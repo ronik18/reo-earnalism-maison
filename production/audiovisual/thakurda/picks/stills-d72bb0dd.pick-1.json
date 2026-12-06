@@ -1,0 +1,26 @@
+{
+  "advisories": {
+    "f01s001-5": {
+      "candidate": 1,
+      "why": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+    },
+    "f01s001-9": {
+      "candidate": 3,
+      "why": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+    }
+  },
+  "choices": {
+    "f01s001-5": {
+      "candidate": 1,
+      "file": "stills/stills-d72bb0dd/f01s001-5--c1.png",
+      "sha256": "ac0b0fbc52a3d851691ff20df5e519641341ffec153cdde481fdf421bf93cd03"
+    },
+    "f01s001-9": {
+      "candidate": 3,
+      "file": "stills/stills-d72bb0dd/f01s001-9--c3.png",
+      "sha256": "f4e396f4a776c56c2c774fd05fd2e0f4269deffd769e4f8c9de7e8e805f4bbca"
+    }
+  },
+  "decided_by": "root-autonomous",
+  "job_id": "stills-d72bb0dd"
+}

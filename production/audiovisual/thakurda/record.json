@@ -126971,6 +126971,532 @@
       },
       "path": "jobs/stills-d72bb0dd/stills.ipynb",
       "sha256": "6894156f091f2bd36495f633feaf883239339cd8620122f32db40994dc530f57"
+    },
+    {
+      "bytes": 915858,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "6ab35bac0113e076054957fa7f6556646ded8ab75f2d80a2163f90bc2698b492",
+        "job_id": "stills-d72bb0dd",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": "FileNotFoundError: [Errno 2] No such file or directory: '/content/gate-models'",
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": false,
+            "refused": [],
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": [
+              "f01s001-5--c1",
+              "f01s001-5--c2",
+              "f01s001-5--c3",
+              "f01s001-9--c1",
+              "f01s001-9--c2",
+              "f01s001-9--c3"
+            ]
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": null,
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.26.0"
+        }
+      },
+      "path": "stills/stills-d72bb0dd/f01s001-5--c1.png",
+      "sha256": "ac0b0fbc52a3d851691ff20df5e519641341ffec153cdde481fdf421bf93cd03"
+    },
+    {
+      "bytes": 886273,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "6ab35bac0113e076054957fa7f6556646ded8ab75f2d80a2163f90bc2698b492",
+        "job_id": "stills-d72bb0dd",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": "FileNotFoundError: [Errno 2] No such file or directory: '/content/gate-models'",
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": false,
+            "refused": [],
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": [
+              "f01s001-5--c1",
+              "f01s001-5--c2",
+              "f01s001-5--c3",
+              "f01s001-9--c1",
+              "f01s001-9--c2",
+              "f01s001-9--c3"
+            ]
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": null,
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.26.0"
+        }
+      },
+      "path": "stills/stills-d72bb0dd/f01s001-5--c2.png",
+      "sha256": "4abcd97cf7dc52cdbffb5a75b33641737786bdae70764402afd84c16f9c359bc"
+    },
+    {
+      "bytes": 1070270,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "6ab35bac0113e076054957fa7f6556646ded8ab75f2d80a2163f90bc2698b492",
+        "job_id": "stills-d72bb0dd",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": "FileNotFoundError: [Errno 2] No such file or directory: '/content/gate-models'",
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": false,
+            "refused": [],
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": [
+              "f01s001-5--c1",
+              "f01s001-5--c2",
+              "f01s001-5--c3",
+              "f01s001-9--c1",
+              "f01s001-9--c2",
+              "f01s001-9--c3"
+            ]
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": null,
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.26.0"
+        }
+      },
+      "path": "stills/stills-d72bb0dd/f01s001-5--c3.png",
+      "sha256": "5292d0dbd0b61345a9d9f73f25de19d1c9cc2fc229419acbc2f6933339363934"
+    },
+    {
+      "bytes": 1094246,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "6ab35bac0113e076054957fa7f6556646ded8ab75f2d80a2163f90bc2698b492",
+        "job_id": "stills-d72bb0dd",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": "FileNotFoundError: [Errno 2] No such file or directory: '/content/gate-models'",
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": false,
+            "refused": [],
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": [
+              "f01s001-5--c1",
+              "f01s001-5--c2",
+              "f01s001-5--c3",
+              "f01s001-9--c1",
+              "f01s001-9--c2",
+              "f01s001-9--c3"
+            ]
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": null,
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.26.0"
+        }
+      },
+      "path": "stills/stills-d72bb0dd/f01s001-9--c1.png",
+      "sha256": "9e12a6d457584d19245d7f8c834bb99e79596e8ccd11f8a7d38bcd1f4c4ffe6a"
+    },
+    {
+      "bytes": 1094624,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "6ab35bac0113e076054957fa7f6556646ded8ab75f2d80a2163f90bc2698b492",
+        "job_id": "stills-d72bb0dd",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": "FileNotFoundError: [Errno 2] No such file or directory: '/content/gate-models'",
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": false,
+            "refused": [],
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": [
+              "f01s001-5--c1",
+              "f01s001-5--c2",
+              "f01s001-5--c3",
+              "f01s001-9--c1",
+              "f01s001-9--c2",
+              "f01s001-9--c3"
+            ]
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": null,
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.26.0"
+        }
+      },
+      "path": "stills/stills-d72bb0dd/f01s001-9--c2.png",
+      "sha256": "6531bddd4164d222f2b58102c5dcc199b29506cafd7e3c11c3748bfcdb5e9427"
+    },
+    {
+      "bytes": 1406187,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "6ab35bac0113e076054957fa7f6556646ded8ab75f2d80a2163f90bc2698b492",
+        "job_id": "stills-d72bb0dd",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": "FileNotFoundError: [Errno 2] No such file or directory: '/content/gate-models'",
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": false,
+            "refused": [],
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": [
+              "f01s001-5--c1",
+              "f01s001-5--c2",
+              "f01s001-5--c3",
+              "f01s001-9--c1",
+              "f01s001-9--c2",
+              "f01s001-9--c3"
+            ]
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": null,
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.26.0"
+        }
+      },
+      "path": "stills/stills-d72bb0dd/f01s001-9--c3.png",
+      "sha256": "f4e396f4a776c56c2c774fd05fd2e0f4269deffd769e4f8c9de7e8e805f4bbca"
+    },
+    {
+      "bytes": 844,
+      "kind": "stills_pick",
+      "meta": {
+        "advisories": {
+          "f01s001-5": {
+            "candidate": 1,
+            "why": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+          },
+          "f01s001-9": {
+            "candidate": 3,
+            "why": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+          }
+        },
+        "choices": {
+          "f01s001-5": {
+            "candidate": 1,
+            "file": "stills/stills-d72bb0dd/f01s001-5--c1.png",
+            "sha256": "ac0b0fbc52a3d851691ff20df5e519641341ffec153cdde481fdf421bf93cd03"
+          },
+          "f01s001-9": {
+            "candidate": 3,
+            "file": "stills/stills-d72bb0dd/f01s001-9--c3.png",
+            "sha256": "f4e396f4a776c56c2c774fd05fd2e0f4269deffd769e4f8c9de7e8e805f4bbca"
+          }
+        },
+        "job_id": "stills-d72bb0dd",
+        "version": 1
+      },
+      "path": "picks/stills-d72bb0dd.pick-1.json",
+      "sha256": "0f01f9305cbf5e4065d39740b29ae78c0b78cb48b43f10a865d4448d81007198"
+    },
+    {
+      "bytes": 38176,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.9937777777777778,
+        "inputs_zip": "jobs/film-clips-b5bf21fb/inputs.zip",
+        "job_id": "film-clips-b5bf21fb",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-b5bf21fb/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-b5bf21fb/film_clips.ipynb",
+      "sha256": "d68e3730ff5bf56fbadf9320aa2860a6cff15e511010fbaae0e2279d1cbf5ded"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -140390,6 +140916,133 @@
       "detail": {
         "job_id": "stills-d72bb0dd",
         "kind": "stills",
+        "scene": "f01s001",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-06T18:52:05.755317+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "stills/stills-d72bb0dd/f01s001-5--c1.png",
+          "stills/stills-d72bb0dd/f01s001-5--c2.png",
+          "stills/stills-d72bb0dd/f01s001-5--c3.png",
+          "stills/stills-d72bb0dd/f01s001-9--c1.png",
+          "stills/stills-d72bb0dd/f01s001-9--c2.png",
+          "stills/stills-d72bb0dd/f01s001-9--c3.png"
+        ],
+        "input_zip_sha256": "6ab35bac0113e076054957fa7f6556646ded8ab75f2d80a2163f90bc2698b492",
+        "job_id": "stills-d72bb0dd",
+        "kind": "stills",
+        "model": {
+          "gate": {
+            "error": "FileNotFoundError: [Errno 2] No such file or directory: '/content/gate-models'",
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": false,
+            "refused": [],
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": [
+              "f01s001-5--c1",
+              "f01s001-5--c2",
+              "f01s001-5--c3",
+              "f01s001-9--c1",
+              "f01s001-9--c2",
+              "f01s001-9--c3"
+            ]
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": null,
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.26.0"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-06T18:52:42.133456+00:00",
+      "detail": {
+        "advisories": {
+          "f01s001-5": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)",
+          "f01s001-9": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+        },
+        "choices": {
+          "f01s001-5": 1,
+          "f01s001-9": 3
+        },
+        "decided_by": "root-autonomous",
+        "job_id": "stills-d72bb0dd",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-06T18:52:55.532408+00:00",
+      "detail": {
+        "forecast_units": 0.9937777777777778,
+        "job_id": "film-clips-b5bf21fb",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-06T18:52:55.677343+00:00",
+      "detail": {
+        "job_id": "film-clips-b5bf21fb",
+        "kind": "film_clips",
         "scene": "f01s001",
         "target": "film-01"
       },
