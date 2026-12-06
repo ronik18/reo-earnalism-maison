@@ -306,10 +306,15 @@ while list(pdir.glob(f"owner-colab-batch-*-{slug}-{n}.md")):
 ppath = pdir / f"owner-colab-batch-{now:%Y-%m-%d-%H%M%S}-{slug}-{n}.md"
 drive_base = f"earnalism-audiovisual/{title}"
 rel_batch = f"production/audiovisual/{title}/batches/{slug}"
+def _mb(path):
+    return f"{path.stat().st_size / 1e6:.1f} MB" if path.is_file() else "size unknown"
+
+
 folders = "\n".join(
-    f"   - `{drive_base}/{e['job_id']}/` must hold `inputs.zip` and `{e['notebook']}`. If either is missing, download it from "
+    f"   - `{drive_base}/{e['job_id']}/`: `inputs.zip` ({_mb(root / 'jobs' / e['job_id'] / 'inputs.zip')}) and `{e['notebook']}` "
+    f"({_mb(root / 'jobs' / e['job_id'] / e['notebook'])}). Download both from "
     f"https://github.com/{gh}/blob/{branch}/production/audiovisual/{title}/jobs/{e['job_id']}/ (Download raw file button, signed in as the owner) "
-    f"and upload it into that Drive folder." for e in entries)
+    f"and upload them into that Drive folder (create the folder if it is absent)." for e in entries)
 ppath.write_text(f"""# Codex prompt: Colab batch {slug} ({title}), {len(entries)} job(s) in ONE runtime
 
 You are operating Google Colab and Google Drive in the owner's signed-in browser (Colab Pro) for the Earnalism project. This is a single
@@ -324,10 +329,13 @@ Jobs in this batch (in this order): {', '.join(e['job_id'] for e in entries)}
 
 ## Steps
 
-1. In Google Drive (My Drive) make sure these exist, and change nothing else:
+1. **Stage the files first. Nothing else may start until this step is verified.** On 6 Dec 2026 the first run of this batch skipped every job
+   in 5 seconds because the job folders were never created in Drive. In Google Drive (My Drive) make sure these exist, and change nothing else:
    - `{drive_base}/batch-{slug}/colab_batch.ipynb`. If missing, download it from
      https://github.com/{gh}/blob/{branch}/{rel_batch}/ (`colab_batch.ipynb`, Download raw file button) and upload it into that Drive folder (create the folder path if absent).
 {folders}
+   Then open each of those folders in Drive and check that both files are listed with about the sizes above. **If any file is missing or
+   any download or upload fails, stop here: do not open Colab, do not run anything, and report which file and what the page said.**
 2. Open `colab_batch.ipynb` from `{drive_base}/batch-{slug}/` in Colab. Runtime → Change runtime type → **A100 GPU** first (an L4 only if no A100 is offered). Save. Do this **before** connecting, so Colab allocates the GPU you chose in one step.
 3. If Colab does not give you an A100 or an L4 (a T4, no GPU, or "unavailable"): Runtime → Disconnect and delete runtime, wait one minute, and try again, A100 first and then L4. Stop after 6 tries and report exactly what Colab said each time. Never keep a T4 runtime.
 4. Open the resources panel (Runtime → View resources) and write down the **compute units balance**.
@@ -340,6 +348,7 @@ Report back in exactly this form:
 
 ```
 Batch: {slug}
+Staging verified (each job folder lists inputs.zip and its notebook, sizes): yes / no
 Runtime: <A100 or L4>
 Allocation tries: <number> (what Colab said on each failed try)
 Balance before: <number>
