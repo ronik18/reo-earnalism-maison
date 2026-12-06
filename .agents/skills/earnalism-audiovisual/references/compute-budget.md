@@ -32,11 +32,11 @@ then forecasts use the Colab L4 rates, and a forecast is never lowered. `rates.j
 pinned value):
 
 ```json
-{"narration":  {"s_per_step": 9.0,  "units_per_hour": 1.94, "steps": 1,  "decode_s": 300, "export_s": 60},
- "stills":     {"s_per_step": 2.5,  "units_per_hour": 1.94, "steps": 4,  "decode_s": 240, "export_s": 60},
- "retouch":    {"s_per_step": 1.0,  "units_per_hour": 1.94, "steps": 30, "decode_s": 900, "export_s": 120},
- "edit":       {"s_per_step": 3.75, "units_per_hour": 1.94, "steps": 40, "decode_s": 1500, "export_s": 120},
- "reel_clips": {"clip_s": 500, "units_per_hour": 1.94, "steps": 24}}
+{"narration":  {"s_per_step": 9.0,  "units_per_hour": 3.2, "steps": 1,  "decode_s": 300, "export_s": 60},
+ "stills":     {"s_per_step": 2.5,  "units_per_hour": 3.2, "steps": 4,  "decode_s": 240, "export_s": 60},
+ "retouch":    {"s_per_step": 1.0,  "units_per_hour": 3.2, "steps": 30, "decode_s": 900, "export_s": 120},
+ "edit":       {"s_per_step": 3.75, "units_per_hour": 3.2, "steps": 40, "decode_s": 1500, "export_s": 120},
+ "reel_clips": {"clip_s": 500, "units_per_hour": 3.2, "steps": 24}}
 ```
 
 `retouch` (SDXL inpainting 0.1, 30 pinned steps, one item per candidate image) has no measured
@@ -66,7 +66,7 @@ refuses a batch that cannot.
 Numbers above are the shape, not measurements to copy. Known observations (L4,
 `earnalism-video/software/WAN22_COLAB.md`): Wan `l4-balanced-v2` steady denoising about
 11.3–11.5 s/step, about 480–500 s per finished clip end to end; full 704×1280/50 steps
-about 31 s/step; an L4 session showed about 1.94 CU/hour. For narration, one "step" is one
+about 31 s/step; the L4 batch b1 (6 Dec 2026) measured about 3.2 CU/hour (earlier estimate 1.94). For narration, one "step" is one
 voice unit (`items` = number of units).
 
 Planning size per title (pre-cinematic reels): narration ~2–10 CU, stills ~3–5 CU, ACE-Step cues
