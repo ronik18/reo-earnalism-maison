@@ -13,7 +13,7 @@ STAGE_SKILLS = ("earnalism-book-production", "earnalism-audiobook-go-live",
                 "earnalism-book-audiovisual")
 REFERENCES = ("earnalism-voice.md", "film-recipe.md", "reel-recipe.md", "free-stack.md",
               "compute-budget.md", "production-record.md", "publishing.md", "pressure-tests.md",
-              "colab-exchange.md", "modal-route.md")
+              "colab-exchange.md", "modal-route.md", "choose.md")
 
 
 def _frontmatter(text: str) -> dict:

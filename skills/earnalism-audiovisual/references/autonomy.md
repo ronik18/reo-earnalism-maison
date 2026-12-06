@@ -46,14 +46,26 @@ at once (Codex reads it only once pushed), with a line telling the owner to past
 `<path>` on branch `<branch>`" into Codex, plus the two lines the owner needs: what the batch redoes and the CU reserved. The
 owner's own manual steps stay in the message too. The prompt holds no signed URL, no `exchange.json`, no secret.
 
+## Pick judge hand-over (owner, 6 Dec 2026: "I want to stop spending my own time - make the eav-skill self-sufficient, autonomous, continuous intelligence built up based upon critique's scrutiny, findings, learnings. ..." and, choosing between the pick judge and the learning loop, "Yes, go with A then B")
+
+This is the hand-over the last line of "Still the owner's" asked for. Root now makes `pick` for **stills and clip takes only**, through `choose`
+(`references/choose.md`, reviewers briefed by `references/briefs/choose.md`): after at least two independent blind critics and the decision rule agree,
+`choose --apply` records the winner. Clip apply is on from the start; stills apply is a recommendation only until `choose --backtest`
+enables it (agreement of at least 0.70 over at least 5 of the owner's own picks). Each autonomous pick is logged in `decisions.jsonl`
+(`decided_by: root-autonomous`) and the owner reverses any one with `choose --revert KEY`. Still owner-only inside this
+hand-over: a certain gate fail and `--override-fail`, deputy-spectacles, and any pick the owner already made (apply never overwrites it).
+The other items of that list below (packaging-pick, review, episodes --approve, make-quote, make-confirm) were not handed over.
+
 ## Still the owner's (stop, say what is needed, carry on with everything else)
 
 - Spending beyond the Modal/Colab delegation below: a job past a cap (Modal US$10 a title, US$42.50 a month), `--allow-wan-over`,
   a new paid provider or plan, ElevenLabs or any other provider's spend. Caps are ceilings, never targets.
 - Publishing or posting anything, staging on Maison, social accounts, and any provider or account mutation.
 - Rights and clearance: source clearance, the publication policy, `publication_clearance`, narration approval and `--accept-*`.
-- The owner's own watch and taste: `pick`, `packaging-pick`, `review`, `episodes --approve`, `make-quote` and `make-confirm`
-  `--record` (the Modal/Colab delegation above covers the film estimate's `--record` only). (If the owner later hands one of these over, add a row above with their words.)
+- The owner's own watch and taste: `packaging-pick`, `review`, `episodes --approve`, `make-quote` and `make-confirm`
+  `--record` (the Modal/Colab delegation above covers the film estimate's `--record` only). `pick` was handed over for stills and clip takes
+  only (the pick judge row above): a certain gate fail with `--override-fail`, deputy-spectacles and any pick the owner already made stay the owner's.
+  (If the owner later hands one of these over, add a row above with their words.)
 - Deviation from the approved HLD, technical solution, LLD, contracts or Maison visual design (AGENTS.md); scope, availability
   or cost assumptions; the active regions (IN, US, GB, SG, PH, TH).
 - Destructive or hard-to-reverse actions: deleting history or assets, force pushes, `git reset`, stashes; never commit
