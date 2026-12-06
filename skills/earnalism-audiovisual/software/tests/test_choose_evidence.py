@@ -113,3 +113,42 @@ def test_clip_candidates_one_per_chain_in_order(tmp_path):
     out = ce.clip_candidates([[a], [b, c]])
     assert [x.key for x in out] == ["X", "X-t2-c1"]
     assert out[0].level is None and out[0].why is None and out[0].eligible
+
+
+def test_gated_missing_sidecar_is_review(tmp_path):
+    p = _png(tmp_path, "k--c1")
+    assert ce.still_level(p, gated=True) == ("review", "gate result missing")
+    [c] = ce.stills_candidates({"k": {1: p}}, gated=True)["k"]
+    assert c.level == "review" and c.eligible is True and c.why == "gate result missing"
+
+
+def test_ungated_missing_sidecar_is_none(tmp_path):
+    p = _png(tmp_path, "k--c1")
+    assert ce.still_level(p, gated=False) == (None, None)
+    [c] = ce.stills_candidates({"k": {1: p}}, gated=False)["k"]
+    assert c.level is None
+
+
+def test_gated_present_pass_is_none(tmp_path):
+    p = _png(tmp_path, "k--c1", {"pass": True, "needs_review": False})
+    assert ce.still_level(p, gated=True) == (None, None)
+    [c] = ce.stills_candidates({"k": {1: p}}, gated=True)["k"]
+    assert c.level is None
+
+
+def test_stale_motion_sidecar_sha_mismatch_is_review(tmp_path):
+    m = _mp4(tmp_path, "x", {"pass": True, "needs_review": False, "sha256": "0" * 64})
+    level, why = ce.clip_level(m)
+    assert level == "review" and "another clip" in why
+    # even a recorded clean verdict of another clip must not hide behind pass=False either
+    m2 = _mp4(tmp_path, "y", {"pass": False, "needs_review": False, "sha256": "f" * 64})
+    assert ce.clip_level(m2)[0] == "review"
+
+
+def test_matching_motion_sha_passes_through(tmp_path):
+    m = _mp4(tmp_path, "x", {"pass": True, "needs_review": False})
+    sha = hashlib.sha256(m.read_bytes()).hexdigest()
+    (tmp_path / "x.motion.json").write_text(json.dumps({"pass": True, "needs_review": False, "sha256": sha}))
+    assert ce.clip_level(m) == (None, None)
+    (tmp_path / "x.motion.json").write_text(json.dumps({"pass": False, "needs_review": False, "sha256": sha}))
+    assert ce.clip_level(m)[0] == "fail"

@@ -51,13 +51,14 @@ def _notes(doc) -> str:
         str(a) for a in doc.get("anachronisms") or []) or "no detail recorded"
 
 
-def still_level(png: Path) -> tuple:
-    """(level, why) from `<stem>.gate.json` beside the still. Missing file: (None, None). Unreadable or not a
-    verdict: "review". needs_review true: "review". pass false with needs_review false: "fail"."""
+def still_level(png: Path, gated: bool = False) -> tuple:
+    """(level, why) from `<stem>.gate.json` beside the still. Missing file: (None, None) when the job was never
+    gated, but ("review", "gate result missing") when `gated` (the job's gate was intended, as cli._gate_of).
+    Unreadable or not a verdict: "review". needs_review true: "review". pass false with needs_review false: "fail"."""
     png = Path(png)
     gate = _read_verdict(png.with_name(png.stem + ".gate.json"))
     if gate is None:
-        return None, None
+        return ("review", "gate result missing") if gated else (None, None)
     if gate == "unreadable":
         return "review", "its gate.json is unreadable"
     if gate["pass"] is True and not gate.get("needs_review"):
@@ -69,13 +70,17 @@ def still_level(png: Path) -> tuple:
 
 def clip_level(mp4: Path) -> tuple:
     """(level, why) from `<stem>.motion.json` beside one clip segment. Missing file: (None, None). Unreadable or
-    not a verdict: "review". pass false: "fail". needs_review true: "review"."""
+    not a verdict: "review". A sidecar whose recorded `sha256` differs from the clip's own is the verdict of another
+    clip with this name: "review". pass false: "fail". needs_review true: "review"."""
     mp4 = Path(mp4)
     motion = _read_verdict(mp4.with_name(mp4.stem + ".motion.json"))
     if motion is None:
         return None, None
     if motion == "unreadable":
         return "review", "its motion.json is unreadable"
+    recorded = motion.get("sha256")
+    if recorded is not None and recorded != _sha256(mp4):
+        return "review", "its motion.json is the verdict of another clip (sha256 differs)"
     if motion["pass"] is False:
         return "fail", "motion gate failed: " + _notes(motion)
     if motion.get("needs_review"):
@@ -92,15 +97,16 @@ def _worst(verdicts):
     return best
 
 
-def stills_candidates(files: dict) -> dict:
+def stills_candidates(files: dict, gated: bool = False) -> dict:
     """{key: {candidate number: path}} (the shape of cli._candidate_files) -> {key: [Candidate]} ordered by
-    candidate number. A still's Candidate.key is str(candidate number)."""
+    candidate number. A still's Candidate.key is str(candidate number). `gated`: the job's gate was intended, so a
+    missing gate.json is "review" (see still_level)."""
     out = {}
     for key, by_n in files.items():
         cands = []
         for n in sorted(by_n):
             path = Path(by_n[n])
-            level, why = still_level(path)
+            level, why = still_level(path, gated)
             cands.append(Candidate(key=str(n), label_hint=f"{key}--c{n}", files=[path],
                                    sha256={str(path): _sha256(path)}, level=level, why=why,
                                    eligible=level != "fail", kind="still"))
