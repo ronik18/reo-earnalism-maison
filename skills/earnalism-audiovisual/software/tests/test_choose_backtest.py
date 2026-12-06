@@ -18,6 +18,12 @@ def pick_file(root, job, n, choices, **extra):
     return path
 
 
+def sheet_of(root, job, key, n):
+    """The sha256 the real pick file records for the candidate (cli.cmd_pick copies it verbatim when carrying over)."""
+    import hashlib
+    return hashlib.sha256((root / "stills" / job / f"{key}--c{n}.png").read_bytes()).hexdigest()
+
+
 def record(root):
     from eav.record import Record
     return Record.load(root)
@@ -64,7 +70,7 @@ def test_state_file_enabled_only_at_70_percent_or_better(tmp_path, agree, enable
     assert state == {"stills_apply_enabled": enabled, "backtest_rate": agree / 100, "n": 100, "policy_version": 3}
     path = choose_backtest.write_state(tmp_path, state)
     assert path == tmp_path / "choose" / "choose-state.json"
-    assert choose_run._state_enabled(tmp_path)[0] is enabled
+    assert choose_run._state_enabled(tmp_path, 3)[0] is enabled
 
 
 def test_fewer_than_five_sets_reports_low_confidence():
@@ -144,3 +150,94 @@ def test_backtest_refuses_other_scope_flags(tmp_path, capsys):
     make_job(tmp_path)
     rc, out = run(capsys, "--root", tmp_path, "--backtest", "--job", JOB)
     assert rc == 2 and "STOP" in out
+
+
+# --- review quorum, stale results, carry-over, adopted jobs, anchors ----------------------------------
+def all_reviewed(root, count, best=(1, 2, 3, 1, 2)):
+    for i in range(1, 6):
+        for nn in range(1, count + 1):
+            review(scope(root, i), nn, f"r{nn}", best=str(best[i - 1]))
+
+
+def test_one_critic_per_set_is_still_waiting(tmp_path, capsys):
+    build(tmp_path, [1, 2, 3, 1, 2])
+    run(capsys, "--root", tmp_path, "--backtest")
+    all_reviewed(tmp_path, 1)
+    rc, out = run(capsys, "--root", tmp_path, "--backtest")
+    assert rc == 0 and out.count("Next:") == 1 and "Waiting for reviews on 5 of 5" in out
+    assert not (tmp_path / "choose" / "backtest" / "report.json").exists()
+    assert not (tmp_path / "choose" / "choose-state.json").exists()
+    # a devil's advocate is not a critic: one critic plus an advocate still waits
+    for i in range(1, 6):
+        review(scope(tmp_path, i), 2, "adv", role="devils_advocate", best=str((1, 2, 3, 1, 2)[i - 1]))
+    run(capsys, "--root", tmp_path, "--backtest")
+    assert not (tmp_path / "choose" / "choose-state.json").exists()
+    # the quorum is met everywhere but one set: still nothing written
+    for i in range(1, 5):
+        review(scope(tmp_path, i), 3, "r2", best=str((1, 2, 3, 1, 2)[i - 1]))
+    run(capsys, "--root", tmp_path, "--backtest")
+    assert not (tmp_path / "choose" / "choose-state.json").exists()
+    review(scope(tmp_path, 5), 3, "r2", best="2")
+    rc, out = run(capsys, "--root", tmp_path, "--backtest")
+    assert (tmp_path / "choose" / "choose-state.json").is_file() and (tmp_path / "choose" / "backtest" / "report.json").is_file()
+
+
+def test_waiting_run_parks_the_old_report_and_state(tmp_path, capsys):
+    build(tmp_path, [1, 2, 3, 1, 2])
+    run(capsys, "--root", tmp_path, "--backtest")
+    all_reviewed(tmp_path, 2)
+    run(capsys, "--root", tmp_path, "--backtest")
+    bt, state = tmp_path / "choose" / "backtest" / "report.json", tmp_path / "choose" / "choose-state.json"
+    assert bt.is_file() and json.loads(state.read_text())["stills_apply_enabled"] is True
+    old_state = state.read_text()
+    # a reviewer's file is withdrawn: that set falls below the quorum, so the old verdict must go
+    (scope(tmp_path, 2) / "choose-review-02-r2.json").unlink()
+    rc, out = run(capsys, "--root", tmp_path, "--backtest")
+    assert rc == 0 and "Waiting for reviews on 1 of 5" in out
+    assert not bt.exists() and not state.exists()
+    assert (bt.parent / "report.json.stale").is_file() and (state.parent / "choose-state.json.stale").read_text() == old_state
+    assert choose_run._state_enabled(tmp_path, 1)[0] is False
+
+
+def entry(root, key, n):
+    return {"candidate": n, "sha256": sheet_of(root, JOB, key, n)}
+
+
+def raw_pick(root, n, entries, **extra):
+    path = root / "picks" / f"{JOB}.pick-{n}.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({"job_id": JOB, "choices": entries, **extra}))
+
+
+def test_carried_over_autonomous_pick_is_not_an_owner_pick(tmp_path):
+    make_job(tmp_path, key="s1-1", cands=(1, 2, 3))
+    add_key(tmp_path, JOB, "s1-2", cands=(1, 2, 3))
+    add_key(tmp_path, JOB, "s1-3", cands=(1, 2, 3))
+    raw_pick(tmp_path, 1, {"s1-1": entry(tmp_path, "s1-1", 1)})
+    raw_pick(tmp_path, 2, {"s1-1": entry(tmp_path, "s1-1", 2), "s1-2": entry(tmp_path, "s1-2", 3)},
+             decided_by="root-autonomous")
+    # the owner's scene pick carries both autonomous entries over unchanged and adds s1-3
+    raw_pick(tmp_path, 3, {"s1-1": entry(tmp_path, "s1-1", 2), "s1-2": entry(tmp_path, "s1-2", 3),
+                           "s1-3": entry(tmp_path, "s1-3", 1)})
+    # s1-2 was never the owner's; s1-1 keeps the owner's own pick-1 value; s1-3 is new
+    assert sets_of(tmp_path) == {(JOB, "s1-1"): 1, (JOB, "s1-3"): 1}
+
+
+def test_owner_repick_of_a_different_candidate_counts(tmp_path):
+    make_job(tmp_path, key="s1-1", cands=(1, 2, 3))
+    raw_pick(tmp_path, 1, {"s1-1": entry(tmp_path, "s1-1", 2)}, decided_by="root-autonomous")
+    raw_pick(tmp_path, 2, {"s1-1": entry(tmp_path, "s1-1", 3)})
+    assert sets_of(tmp_path) == {(JOB, "s1-1"): 3}
+
+
+def test_adopted_jobs_are_excluded(tmp_path):
+    make_job(tmp_path, key="s1-1", cands=(1, 2, 3))
+    pick_file(tmp_path, JOB, 1, {"s1-1": 2}, adopted=True)
+    assert sets_of(tmp_path) == {}
+
+
+def test_anchor_keys_are_not_backtest_sets(tmp_path):
+    make_job(tmp_path, key="s1-1", cands=(1, 2, 3))
+    add_key(tmp_path, JOB, "anchor-narrator-1", cands=(1, 2, 3))
+    pick_file(tmp_path, JOB, 1, {"s1-1": 2, "anchor-narrator-1": 3})
+    assert sets_of(tmp_path) == {(JOB, "s1-1"): 2}

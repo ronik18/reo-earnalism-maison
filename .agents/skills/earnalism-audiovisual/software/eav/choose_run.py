@@ -15,8 +15,8 @@ files root's reviewers write beside it (`choose-review-NN-<reviewer>.json`, sche
 --apply every review is loaded against its request, the request is verified (a changed candidate file or request
 refuses the whole apply and nothing is written or recorded), `choose_decide.decide` rules with the REQUEST's kind, a
 `report.json` is written (not for a redo) and the winner is recorded through `choose_apply` and logged. Stills are
-recorded only when `<root>/choose/choose-state.json` says `"stills_apply_enabled": true` (absent, unreadable or
-anything else: the recommendation is printed and nothing is recorded); clips are always recorded. A key without
+recorded only when `<root>/choose/choose-state.json` says `"stills_apply_enabled": true` for the current policy
+version (absent, unreadable, another version or anything else: the recommendation is printed and nothing is recorded); clips are always recorded. A key without
 reviews yet is reported as waiting and left alone; the others are applied. --revert KEY undoes root's pick.
 
 Nothing here calls a model, a provider or the network. ffmpeg/ffprobe are reached through `RUNNER`/`PROBE` (None: the
@@ -346,15 +346,20 @@ def _decide_unit(unit: Unit, policy):
     return choose_decide.decide(unit.cands, reviews, labels, policy, request["kind"]), reviews, labels, request
 
 
-def _state_enabled(root: Path):
-    """(stills apply enabled, why not). Absent, unreadable or not exactly true: disabled."""
+def _state_enabled(root: Path, policy_version):
+    """(stills apply enabled, why not). Absent, unreadable, not exactly true or written under another policy
+    version than `policy_version`: disabled (a backtest of an older policy certifies nothing about this one)."""
     p = root / "choose" / STATE
     if not p.is_file():
         return False, f"{p} is absent: the backtest has not enabled stills apply"
     doc = _load(p)
-    if isinstance(doc, dict) and doc.get("stills_apply_enabled") is True:
-        return True, ""
-    return False, f"{p} does not say stills_apply_enabled: true"
+    if not (isinstance(doc, dict) and doc.get("stills_apply_enabled") is True):
+        return False, f"{p} does not say stills_apply_enabled: true"
+    v = doc.get("policy_version")
+    if isinstance(v, bool) or v != policy_version:
+        return False, (f"{p} was written for policy version {v!r}, not the current {policy_version}: "
+                       "run the backtest again")
+    return True, ""
 
 
 def _report(unit: Unit, dec, policy, reviews, labels, request) -> dict:
@@ -457,7 +462,7 @@ def _reason(unit, cand, dec, reviews, labels, policy) -> str:
 
 
 def _record_stills(cli, rec, scope, policy, todo, notes):
-    ok, why = _state_enabled(rec.root)
+    ok, why = _state_enabled(rec.root, policy["version"])
     if not ok:
         for u, dec, *_ in todo:
             notes[u.key] = {"recorded": False, "why": f"recommendation only: stills apply is disabled ({why})"}

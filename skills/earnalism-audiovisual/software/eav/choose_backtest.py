@@ -12,20 +12,21 @@ shot. The owner's pick map exists only in `choose/backtest/report.json`, written
 Run again after every set has its reviews: the judge's winners are compared with the owner's picks, `report.json`
 is written, and `<root>/choose/choose-state.json` is written for `choose --apply`:
 `{"stills_apply_enabled": rate >= 0.70 (and at least 5 sets), "backtest_rate", "n", "policy_version"}`. While any set
-still waits for reviews nothing but requests is written. A judge that names no winner (needs_owner) counts as a
+still lacks min_reviewers critic reviews nothing but requests is written, and an earlier run's report.json and
+choose-state.json are renamed to .stale. A judge that names no winner (needs_owner) counts as a
 disagreement (conservative) and is listed under `abstained`. Nothing here calls a model, a provider or the network."""
-import datetime
 import json
 import re
 from pathlib import Path
 
-from eav import choose_decide, choose_evidence, choose_policy, choose_request, choose_run
+from eav import choose_evidence, choose_policy, choose_request, choose_run
 
 REPORT_SCHEMA = "eav.choose-backtest/1"
 ENABLE_RATE = 0.70         # stills apply may be enabled at or above this agreement rate
 MIN_SETS = 5               # below this the rate is reported but never enables anything
 MIN_CANDIDATES = 3
 _PICK = re.compile(r"(?P<job>.+)\.pick-(?P<n>[1-9][0-9]*)\.json")
+_SHOT_KEY = re.compile(r"[^-]+-[1-9][0-9]*")     # <scene id>-<shot>; a key with a hyphenated prefix (anchor-x-1) is no shot
 
 
 def _cli():
@@ -39,23 +40,36 @@ def _load(path: Path):
 
 # ------------------------------------------------------------------------------------------------ owner picks
 def _owner_picks(root: Path) -> dict:
-    """{job id: {key: the owner's choice entry}}: from every pick file without `decided_by`, a later file replacing
-    an earlier one for the same key."""
+    """{job id: {key: the owner's choice entry}}. Every pick file of a job is walked in version order, the
+    autonomous ones (`decided_by`) included, and each entry is credited to its author: a new or changed entry to the
+    file's author, an entry identical (candidate and sha256) to the previous version's entry for that key (a film-wide
+    pick carries the other keys over) to whoever wrote it there. Only the owner's own entries count, and a later
+    autonomous entry never removes the owner's earlier pick. A job with an `adopted` pick file is left out."""
     files = []
     for p in (root / "picks").glob("*.pick-*.json") if (root / "picks").is_dir() else []:
         m = _PICK.fullmatch(p.name)
         if m:
             files.append((m["job"], int(m["n"]), p))
-    out = {}
+    out, current, adopted = {}, {}, set()      # current: {job: {key: (signature, is_owner)}}
     for job, _n, p in sorted(files, key=lambda t: (t[0], t[1])):
         doc = _load(p)
-        if not isinstance(doc, dict) or doc.get("decided_by") or not isinstance(doc.get("choices"), dict):
+        if not isinstance(doc, dict) or not isinstance(doc.get("choices"), dict):
             continue
+        if doc.get("adopted"):
+            adopted.add(job)
+        by_owner = not doc.get("decided_by")
+        seen = current.setdefault(job, {})
         for key, entry in doc["choices"].items():
-            if isinstance(entry, dict) and isinstance(entry.get("candidate"), int) \
-                    and not isinstance(entry["candidate"], bool):
+            if not (isinstance(entry, dict) and isinstance(entry.get("candidate"), int)
+                    and not isinstance(entry["candidate"], bool)):
+                continue
+            sig = (entry["candidate"], entry.get("sha256"))
+            if key in seen and seen[key][0] == sig:
+                continue                                   # carried over: it keeps its author
+            seen[key] = (sig, by_owner)
+            if by_owner:
                 out.setdefault(job, {})[key] = entry
-    return out
+    return {job: picks for job, picks in out.items() if job not in adopted}
 
 
 def _job_files(cli, rec, job: dict) -> dict:
@@ -68,7 +82,8 @@ def _job_files(cli, rec, job: dict) -> dict:
 
 def historical_sets(rec, min_candidates: int = MIN_CANDIDATES) -> list:
     """[(job id, key, the owner's pick entry)] for every key the owner picked (no `decided_by`) from a job that
-    offered at least `min_candidates` candidates for it, with the picked candidate among them."""
+    offered at least `min_candidates` candidates for it, with the picked candidate among them. Shot keys only: a key
+    whose prefix is not a scene id (anchor-<name>-N) is left out, and so is every job with an adopted pick file."""
     cli = _cli()
     picks = _owner_picks(rec.root)
     out = []
@@ -80,7 +95,7 @@ def historical_sets(rec, min_candidates: int = MIN_CANDIDATES) -> list:
         files = _job_files(cli, rec, job)
         for key in sorted(mine):
             offered = files.get(key) or {}
-            if len(offered) >= min_candidates and mine[key]["candidate"] in offered:
+            if _SHOT_KEY.fullmatch(key) and len(offered) >= min_candidates and mine[key]["candidate"] in offered:
                 out.append((job["job_id"], key, dict(mine[key])))
     return out
 
@@ -118,8 +133,8 @@ def write_state(root: Path, state: dict) -> Path:
 
 
 # ------------------------------------------------------------------------------------------------ the command
-def _units(cli, rec, policy) -> list:
-    """[(job id, key, owner entry, Unit)] one per historical set, plus the skipped (set, why)."""
+def _units(cli, rec) -> tuple:
+    """([(job id, key, owner entry, Unit)], [(set, why)]): one unit per usable historical set, and the skipped sets."""
     jobs = {j["job_id"]: j for j in cli._jobs(rec)}
     units, skipped = [], []
     for job_id, key, owner in historical_sets(rec):
@@ -151,6 +166,34 @@ def _ensure_request(unit, policy) -> str:
     return "written"
 
 
+def _quorum(unit, policy) -> bool:
+    """Does the set hold the critics `choose_decide.decide` needs (min_reviewers reviews with role critic)? Read
+    leniently: a review still being written does not count and does not stop the run; `_decide_unit` validates."""
+    critics = 0
+    for p in choose_run._reviews_in(unit.dir):
+        doc = choose_run._load(p)
+        if isinstance(doc, dict) and doc.get("role") == "critic":
+            critics += 1
+    return critics >= int(policy["min_reviewers"])
+
+
+def _park_results(root: Path) -> list:
+    """Rename an earlier run's report.json and choose-state.json to <name>.stale (numbered when taken, never
+    deleted): while the backtest waits for reviews, its old verdict must neither sit beside the new requests nor
+    keep enabling stills apply."""
+    parked = []
+    for p in (root / "choose" / "backtest" / "report.json", root / "choose" / choose_run.STATE):
+        if not p.is_file():
+            continue
+        target, i = p.with_name(p.name + ".stale"), 1
+        while target.exists():
+            i += 1
+            target = p.with_name(f"{p.name}.stale-{i}")
+        p.rename(target)
+        parked.append(target)
+    return parked
+
+
 def run(cli, args):
     """`choose --backtest --root R`. Returns 0; refusals are `choose_run.ChooseStop` (raised by the caller's wrapper
     for cli.Stop, StaleRequest and ReviewError)."""
@@ -160,7 +203,7 @@ def run(cli, args):
                                     "--revert", f"{rr} --backtest")
     rec = cli._record(args.root)
     policy = choose_policy.load_policy()
-    units, skipped = _units(cli, rec, policy)
+    units, skipped = _units(cli, rec)
     print(f"Backtest (policy v{policy['version']}): {len(units)} set(s) from the owner's own picks "
           f"({len(skipped)} skipped).")
     for name, why in skipped:
@@ -168,10 +211,12 @@ def run(cli, args):
     waiting = []
     for _job, _key, _owner, u in units:
         how = _ensure_request(u, policy)
-        if not choose_run._reviews_in(u.dir):
+        if not _quorum(u, policy):
             waiting.append(u)
         print(f"  {u.key}: request {how} ({len(u.eligible)} candidates) -> {u.dir / 'request.json'}")
     if waiting:
+        for old in _park_results(rec.root):
+            print(f"  parked the result of an earlier run: {old.name}")
         print(f"Waiting for reviews on {len(waiting)} of {len(units)} set(s): {', '.join(u.key for u in waiting)}; "
               "nothing else was written.")
         print(f"Next: root's reviewers each write choose-review-NN-<reviewer>.json (schema eav.choose-review/1: "
@@ -185,7 +230,7 @@ def run(cli, args):
 def _finish(cli, rec, policy, units, skipped) -> int:
     owner_map, judge_map, rows, abstained = {}, {}, [], []
     for _job, key, owner, u in units:
-        dec, reviews, labels, _request = choose_run._decide_unit(u, policy)     # raises StaleRequest / ReviewError
+        dec, reviews, *_ = choose_run._decide_unit(u, policy)     # raises StaleRequest / ReviewError
         name = u.key
         owner_map[name] = owner["candidate"]
         judge = int(dec.winner) if dec.status in ("pick", "only_eligible") and dec.winner is not None else None

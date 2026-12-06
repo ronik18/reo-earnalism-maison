@@ -34,7 +34,7 @@ def run(capsys, *argv):
 
 def enable_stills(root, on=True):
     (root / "choose").mkdir(exist_ok=True)
-    (root / "choose" / "choose-state.json").write_text(json.dumps({"stills_apply_enabled": on}))
+    (root / "choose" / "choose-state.json").write_text(json.dumps({"stills_apply_enabled": on, "policy_version": 1}))
 
 
 def gate(root, job, key, n, doc):
@@ -44,6 +44,18 @@ def gate(root, job, key, n, doc):
 def add_key(root, job, key, cands=(1, 2, 3)):
     for c in cands:
         Image.new("RGB", (16, 16), (7 * c, 90, 0)).save(root / "stills" / job / f"{key}--c{c}.png")
+
+
+def test_state_with_another_policy_version_disables_stills_apply(tmp_path):
+    (tmp_path / "choose").mkdir()
+    state = tmp_path / "choose" / "choose-state.json"
+    for doc, want in (({"stills_apply_enabled": True, "policy_version": 1}, True),
+                      ({"stills_apply_enabled": True, "policy_version": 2}, False),
+                      ({"stills_apply_enabled": True}, False),
+                      ({"stills_apply_enabled": True, "policy_version": True}, False)):
+        state.write_text(json.dumps(doc))
+        ok, why = choose_run._state_enabled(tmp_path, 1)
+        assert ok is want and (want or "policy" in why), (doc, why)
 
 
 def picks(root):
