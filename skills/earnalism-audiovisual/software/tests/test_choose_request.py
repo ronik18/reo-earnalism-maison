@@ -1,0 +1,229 @@
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+from eav import choose_evidence as ce
+from eav import choose_policy
+from eav import choose_request as cr
+
+POLICY = choose_policy.load_policy()
+
+
+def _still(d, name, size=(40, 30), colour=(10, 20, 30)):
+    p = d / f"{name}.png"
+    Image.new("RGB", size, colour).save(p)
+    return p
+
+
+def _stills(d, n=3):
+    files = {"k1": {i: _still(d, f"zz-q{i}", colour=(i * 40, 5, 5)) for i in range(1, n + 1)}}
+    return ce.stills_candidates(files)["k1"]
+
+
+def _clip_files(d, takes):
+    """takes: {stem: n_segments} -> chains of fake mp4 (bytes only: the fake runner never decodes them)."""
+    chains = []
+    for stem, n in takes.items():
+        chain = []
+        for i in range(n):
+            p = d / (f"{stem}.mp4" if i == 0 else f"{stem}-c{i}.mp4")
+            p.write_bytes(b"mp4-" + p.name.encode())
+            chain.append(p)
+        chains.append(chain)
+    return chains
+
+
+class FakeFfmpeg:
+    """Records every command and writes a tiny PNG at the command's last argument (the output file)."""
+    def __init__(self):
+        self.cmds = []
+
+    def __call__(self, cmd):
+        self.cmds.append(list(cmd))
+        Image.new("RGB", (16, 9), (len(self.cmds) % 255, 0, 0)).save(cmd[-1], format="PNG")
+
+    def for_input(self, path):
+        return [c for c in self.cmds if str(path) in c]
+
+
+def _write(scope, cands, **kw):
+    kind = cands[0].kind
+    return cr.write_request(scope, "job-x/k1", kind, cands, {"intent": "a quiet doorway", "neighbours": []},
+                            POLICY, **kw)
+
+
+def test_request_has_no_machine_scores(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    cands[1].level, cands[1].why = "review", "gate needs review: soft hands"
+    scope = tmp_path / "scope"
+    p = _write(scope, cands)
+    text = p.read_text("utf-8")
+    assert "needs_review" not in text
+    assert "soft hands" not in text and "gate" not in text
+    for c in cands:
+        assert c.label_hint not in text and str(c.files[0]) not in text and c.sha256[str(c.files[0])] not in text
+    for name in ("labels.private.json", "hashes.private.json"):
+        assert name not in text
+    doc = json.loads(text)
+    assert doc["schema"] == "eav.choose-request/1" and doc["scope"] == "job-x/k1" and doc["kind"] == "still"
+    assert sorted(doc["labels"]) == ["A", "B", "C"]
+    assert set(doc["rubric"]) == {"composition", "anatomy", "period", "identity", "story"}
+    assert doc["context"]["intent"] == "a quiet doorway"
+    for label, sheets in doc["sheets"].items():
+        for rel in sheets:
+            assert (scope / rel).is_file() and ".." not in rel and str(tmp_path) not in rel
+
+
+def test_request_sha256_is_canonical_hash_without_the_field(tmp_path):
+    import hashlib
+    (tmp_path / "src").mkdir()
+    p = _write(tmp_path / "scope", _stills(tmp_path / "src"))
+    doc = json.loads(p.read_text("utf-8"))
+    claimed = doc.pop("request_sha256")
+    canon = json.dumps(doc, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    assert claimed == hashlib.sha256(canon.encode("utf-8")).hexdigest()
+
+
+def test_labels_deterministic_for_same_candidates(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 5)
+    a = json.loads(_write(tmp_path / "s1", cands).read_text("utf-8"))
+    b = json.loads(_write(tmp_path / "s2", list(reversed(cands))).read_text("utf-8"))
+    assert a["labels"] == b["labels"] == ["A", "B", "C", "D", "E"]
+    pa = json.loads((tmp_path / "s1" / "labels.private.json").read_text("utf-8"))["labels"]
+    pb = json.loads((tmp_path / "s2" / "labels.private.json").read_text("utf-8"))["labels"]
+    assert pa == pb
+    # a different set shuffles differently for at least one of several sets (the order is seeded, not fixed)
+    orders = set()
+    for shade in range(6):
+        d = tmp_path / f"o{shade}"
+        d.mkdir()
+        files = {"k": {i: _still(d, f"q{i}", colour=(shade, i, 1)) for i in range(1, 6)}}
+        _write(tmp_path / f"so{shade}", ce.stills_candidates(files)["k"])
+        m = json.loads((tmp_path / f"so{shade}" / "labels.private.json").read_text("utf-8"))["labels"]
+        orders.add(tuple(m[k] for k in sorted(m)))
+    assert len(orders) > 1
+
+
+def test_labels_private_file_maps_back(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    cands[2].eligible, cands[2].level, cands[2].why = False, "fail", "gate failed: two heads"
+    scope = tmp_path / "scope"
+    doc = json.loads(_write(scope, cands).read_text("utf-8"))
+    priv = json.loads((scope / "labels.private.json").read_text("utf-8"))
+    assert sorted(doc["labels"]) == ["A", "B"] and sorted(priv["labels"]) == ["A", "B"]
+    assert sorted(priv["labels"].values()) == [cands[0].key, cands[1].key]
+    assert [i["key"] for i in priv["ineligible"]] == [cands[2].key]
+    assert "two heads" in priv["ineligible"][0]["why"]
+    assert sorted(doc["sheets"]) == ["A", "B"]
+    assert not any((scope / "sheets").glob(f"*{cands[2].key}*"))
+    hashes = json.loads((scope / "hashes.private.json").read_text("utf-8"))["labels"]
+    by_key = {c.key: c for c in cands}
+    for label, key in priv["labels"].items():
+        assert hashes[label] == by_key[key].sha256
+
+
+def test_no_eligible_candidate_is_refused(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 2)
+    for c in cands:
+        c.eligible = False
+    with pytest.raises(ValueError):
+        _write(tmp_path / "scope", cands)
+
+
+def test_apply_refuses_changed_candidate_file(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    scope = tmp_path / "scope"
+    _write(scope, cands)
+    cr.verify_request(scope, cands)                                   # untouched: fine
+    victim = cands[1].files[0]
+    victim.write_bytes(victim.read_bytes() + b"\0")                   # one byte changes
+    with pytest.raises(cr.StaleRequest):
+        cr.verify_request(scope, cands)
+
+
+def test_verify_refuses_tampered_request_and_missing_candidate(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    scope = tmp_path / "scope"
+    p = _write(scope, cands)
+    with pytest.raises(cr.StaleRequest):
+        cr.verify_request(scope, cands[:2])                            # a labelled candidate is gone
+    doc = json.loads(p.read_text("utf-8"))
+    doc["context"]["intent"] = "changed"
+    p.write_text(json.dumps(doc), "utf-8")
+    with pytest.raises(cr.StaleRequest):
+        cr.verify_request(scope, cands)
+    with pytest.raises(cr.StaleRequest):
+        cr.verify_request(tmp_path / "nowhere", cands)
+
+
+def test_still_sheet_is_resized_to_1600(tmp_path):
+    (tmp_path / "src").mkdir()
+    big = _still(tmp_path / "src", "big", size=(3200, 1800))
+    small = _still(tmp_path / "src", "small", size=(100, 50))
+    cands = ce.stills_candidates({"k": {1: big, 2: small}})["k"]
+    scope = tmp_path / "scope"
+    doc = json.loads(_write(scope, cands).read_text("utf-8"))
+    sizes = sorted(Image.open(scope / v[0]).size for v in doc["sheets"].values())
+    assert sizes == [(100, 50), (1600, 900)]
+
+
+def test_clip_sheet_has_strip_per_segment_and_join_strip(tmp_path):
+    (tmp_path / "src").mkdir()
+    chains = _clip_files(tmp_path / "src", {"takeone": 2, "taketwo": 1})
+    cands = ce.clip_candidates(chains)
+    runner = FakeFfmpeg()
+    scope = tmp_path / "scope"
+    doc = json.loads(_write(scope, cands, runner=runner, probe=lambda p: 4.0).read_text("utf-8"))
+    two = next(c for c in cands if len(c.files) == 2)
+    one = next(c for c in cands if len(c.files) == 1)
+    seg_a, seg_b = two.files
+    # about 12 frames per segment, plus 3 frames at each side of the one join
+    assert len(runner.for_input(seg_a)) == 12 + 3
+    assert len(runner.for_input(seg_b)) == 12 + 3
+    assert len(runner.for_input(one.files[0])) == 12            # a one-segment take has no join
+    assert all(c[0] == "ffmpeg" and "-y" in c for c in runner.cmds)
+    # one tiled PNG per label; the two-segment take's sheet is taller (extra join strip) than the single's
+    labels = {v: k for k, v in json.loads((scope / "labels.private.json").read_text("utf-8"))["labels"].items()}
+    img_two = Image.open(scope / doc["sheets"][labels[two.key]][0])
+    img_one = Image.open(scope / doc["sheets"][labels[one.key]][0])
+    assert img_two.size[0] <= 1600 and img_one.size[0] <= 1600
+    assert img_two.size[1] > img_one.size[1]
+    assert all(len(v) == 1 for v in doc["sheets"].values())
+    assert not list((scope / "sheets").glob(".*")) and not list((scope / "sheets").glob("*frames*"))
+    assert "takeone" not in json.dumps(doc) and "taketwo" not in json.dumps(doc)
+
+
+def test_clip_hash_covers_every_segment(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = ce.clip_candidates(_clip_files(tmp_path / "src", {"takeone": 2}))
+    scope = tmp_path / "scope"
+    _write(scope, cands, runner=FakeFfmpeg(), probe=lambda p: 2.0)
+    cr.verify_request(scope, cands)
+    seg = cands[0].files[1]
+    seg.write_bytes(b"other")
+    with pytest.raises(cr.StaleRequest):
+        cr.verify_request(scope, cands)
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None, reason="no ffmpeg")
+def test_real_ffmpeg_default_runner(tmp_path):
+    src = tmp_path / "src"
+    src.mkdir()
+    p = src / "real.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=64x36:rate=10:duration=1.5",
+                    "-pix_fmt", "yuv420p", str(p)], check=True)
+    cands = ce.clip_candidates([[p]])
+    scope = tmp_path / "scope"
+    doc = json.loads(_write(scope, cands).read_text("utf-8"))
+    img = Image.open(scope / doc["sheets"]["A"][0])
+    assert img.size[0] > 64
