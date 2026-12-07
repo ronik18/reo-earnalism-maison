@@ -34,6 +34,7 @@ INDEX_SCHEMA = "eav.choose-report-index/1"
 STATE = "choose-state.json"
 REVIEW_GLOB = "choose-review-*.json"
 SPOT_EVERY = 4      # the first film's spot audit: one autonomous clip pick in four goes to the owner as a one-line glance
+FIRST_FILM = "film-01"     # film numbers start at 1 (cli._film_target); only this film is spot-audited
 RUNNER = None     # test injection: runner(cmd) -> None for ffmpeg (None: subprocess)
 PROBE = None      # test injection: probe(path) -> seconds (None: ffprobe)
 
@@ -436,7 +437,9 @@ def _apply(cli, rec, args, scope, policy):
     notes = _record(cli, rec, scope, policy, out)
     held = _print_outcomes(out, notes)
     if scope.kind == "clip" and any(n["recorded"] for n in notes.values()):
-        print(_spot_audit_line(rec.root, scope.name))
+        line = _spot_audit_line(rec.root, scope.name)
+        if line:
+            print(line)
     for u, dec, reviews, labels, doc in out:     # the report ends up saying what was recorded
         if doc is not None:
             doc["applied"] = notes[u.key]
@@ -562,9 +565,12 @@ def _print_outcomes(out, notes) -> list:
 
 
 def _spot_audit_line(root: Path, scope_name: str) -> str:
-    """One reminder, no gate: the first film's autonomous clip picks are spot-audited, every SPOT_EVERY-th one is sent to
-    the owner as a one-line glance (the pick, its two reviewers' reasons and the sheet path). Nothing here blocks."""
-    film, n = scope_name[:len("film-00")], 0
+    """One reminder, no gate: the first film's (film-01) autonomous clip picks are spot-audited, every SPOT_EVERY-th one is
+    sent to the owner as a one-line glance (the pick, its two reviewers' reasons and the sheet path). Nothing here blocks.
+    Any other film gets "" (no reminder)."""
+    film, n = scope_name[:len(FIRST_FILM)], 0
+    if film != FIRST_FILM:
+        return ""
     try:
         for line in (Path(root) / "decisions.jsonl").read_text("utf-8").splitlines():
             row = json.loads(line)

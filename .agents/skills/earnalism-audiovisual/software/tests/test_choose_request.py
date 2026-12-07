@@ -335,6 +335,17 @@ def test_changed_candidate_content_under_the_same_name_changes_the_request_hash(
     assert after != before
 
 
+def test_a_request_written_before_the_digest_existed_fails_closed_with_a_clear_message(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    scope = tmp_path / "scope"
+    p = _write(scope, cands)
+    cr.verify_request(scope, cands)                                       # the current request verifies
+    _rewrite_request(p, lambda d: d.pop("bindings_sha256"))               # an old request file: its own hash is valid
+    with pytest.raises(cr.StaleRequest, match="no bindings_sha256 .*older version.*write the request again"):
+        cr.verify_request(scope, cands)
+
+
 def _swap_private(scope, both=True):
     lp, hp = scope / "labels.private.json", scope / "hashes.private.json"
     ldoc, hdoc = json.loads(lp.read_text("utf-8")), json.loads(hp.read_text("utf-8"))

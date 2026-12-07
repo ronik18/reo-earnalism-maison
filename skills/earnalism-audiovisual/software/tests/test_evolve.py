@@ -427,6 +427,22 @@ def test_the_tooling_row_is_logged_before_the_policy_is_saved(root, policy_file,
     assert choose_policy.load_policy(policy_file)["version"] == 2
 
 
+def test_a_failed_policy_save_logs_that_the_change_was_not_applied(root, policy_file, monkeypatch):
+    _ledger(root)
+    before = policy_file.read_text()
+
+    def broken(policy, path=None):
+        raise RuntimeError("disk full")
+    monkeypatch.setattr(choose_policy, "save_policy", broken)
+    with pytest.raises(RuntimeError):
+        evolve.evolve(root, FILM, Fake(root, [{"stop": "met", "score": 90.0}]), backtest=lambda p: 0.8, policy_path=policy_file)
+    rows = [json.loads(l) for l in (root / "decisions.jsonl").read_text().splitlines()]
+    assert [r["kind"] for r in rows] == ["tooling", "outcome"]
+    assert rows[1]["outcome"] == "not_applied" and rows[1]["what"] == "NOT applied: " + rows[0]["what"]
+    assert "disk full" in rows[1]["evidence"]
+    assert policy_file.read_text() == before and choose_policy.load_policy(policy_file)["version"] == 1
+
+
 def test_a_crash_after_the_policy_was_saved_keeps_the_mirror_reminder(root, policy_file, monkeypatch, capsys):
     _ledger(root)
     real = evolve._atomic

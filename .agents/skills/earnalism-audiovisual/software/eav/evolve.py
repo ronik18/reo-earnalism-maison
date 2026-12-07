@@ -244,7 +244,8 @@ def default_backtest(root, note=lambda _: None):
 
 def _tune(root, state, backtest, policy_path) -> None:
     """Accept at most one bounded change per round, only when the backtest does not get worse; log its `decide.py --kind
-    tooling` row (decisions.jsonl) and then persist the policy (choose_policy.save_policy). evolve() reconciles the
+    tooling` row (decisions.jsonl) and then persist the policy (choose_policy.save_policy); a save that fails logs an
+    `outcome` row saying the change was not applied. evolve() reconciles the
     version on the next start when a crash lost the state write between the save and the end of the round."""
     from eav import choose_apply, learn_ledger, policy_tune
     note = state["notes"].append
@@ -260,8 +261,13 @@ def _tune(root, state, backtest, policy_path) -> None:
         new = policy_tune.accept(change, policy, before, after) if after is not None else None
         if new is None:
             return note(f"{change['field']}: not accepted, the backtest could not be re-run")
-        choose_apply._append_row(root, policy_tune.tooling_row(change, policy, new, before, after))   # logged first: a crash
-        choose_policy.save_policy(new, policy_path)               # after the save can never leave an unlogged change
+        row = policy_tune.tooling_row(change, policy, new, before, after)
+        choose_apply._append_row(root, row)                       # logged first: a crash after the save can never leave an
+        try:                                                      # unlogged change; a failed save is logged as not applied
+            choose_policy.save_policy(new, policy_path)
+        except Exception as e:
+            choose_apply._append_row(root, policy_tune.not_applied_row(row, e))
+            raise
         state["policy_version"] = new["version"]
         note(f"policy version {policy['version']} -> {new['version']}: {change['field']} {change['old']} -> {change['new']}; "
              + POLICY_MIRROR)

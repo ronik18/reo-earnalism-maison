@@ -98,6 +98,15 @@ def load_review(path: Path, request: dict) -> dict:
         for label in block:
             if label not in labels:
                 bad(f"{field} names label {label!r}, which is not in the request ({', '.join(labels)})")
+    for label, block in evidence.items():     # evidence is {label: {judged dimension: text}}, nothing else
+        if not isinstance(block, dict):
+            bad(f"evidence for label {label} must be an object {{dimension: text}}")
+        for dim, text in block.items():
+            if dim not in dims:
+                bad(f"evidence for label {label} names {dim!r}, which is not a judged dimension "
+                    f"({', '.join(dims)})")
+            if not isinstance(text, str):
+                bad(f"evidence for label {label} dimension {dim} must be text, not {type(text).__name__}")
     for label in labels:
         row = scores.get(label)
         if not isinstance(row, dict):
@@ -223,7 +232,7 @@ def decide(candidates: list, reviews: list, labels: dict, policy: dict, kind: st
     if won.level == "review":
         cited = [f"{r['reviewer']} {dim}: {txt}" for r in critics + advocates
                  for dim, txt in ((r.get("evidence") or {}).get(label) or {}).items()
-                 if isinstance(txt, str) and txt.strip()]
+                 if dim in weights and isinstance(txt, str) and txt.strip()]
         if not cited:
             return needs(f"the winner {label} needs review ({won.why}) and no reviewer gave evidence about it: "
                          "a gate that asks for a look needs a reviewer's written look at that candidate")

@@ -36,6 +36,13 @@ A request is written again only when a candidate file, the label map, the inelig
 `request_sha256` through `bindings_sha256`, so a candidate replaced under the same name changes the request); reviews written for an older
 request are renamed `.stale` and never read. `--apply` re-hashes every candidate and the private files first: a changed file, a hand-edited
 label map or a changed request refuses the whole apply and nothing is written, recorded or logged.
+A request file written before `bindings_sha256` existed binds no candidate file: it is refused with that message and is written again.
+
+Limit of the blindness: `bindings_sha256` and `request_sha256` are integrity digests, not secrets. They carry no per-request salt
+on purpose: a salt would have to be stored where the apply can read it, and `labels.private.json` (the label-to-key map in clear)
+sits beside `request.json`, so any reader who could use a salt could simply read that file. Blindness rests on the reviewers
+reading only `request.json` and `sheets/` (the brief says so; `--apply` does not stop a reviewer from opening the private files), not on
+the digest. Reviewer names are the only identity check; a reviewer who opens the private files is an owner-level breach, not a code error.
 
 ## Eligibility and statuses
 
@@ -67,7 +74,7 @@ review has role `devils_advocate` (without one, `--apply` waits for it); and whe
 wrote evidence about the winner (the request is blind, so the reviewers do not see the gate's note: the recorded reason joins it to
 what they wrote). Weights:
 composition 0.20, anatomy 0.25, period 0.20, identity 0.15, motion 0.10, story 0.10 (stills drop `motion` and the rest are
-renormalised). Scores are whole numbers 0 to 4 and any score under 3 needs evidence. Reviewer names must differ; reviews must all
+renormalised). Scores are whole numbers 0 to 4 and any score under 3 needs evidence. Evidence is `{label: {dimension: text}}` only: a key that is not a judged dimension of the request (a still has no `motion`) or a value that is not text makes the review invalid, and only text under a judged dimension of the winner's label counts as a written look at it. Reviewer names must differ; reviews must all
 answer one request. A key with no reviews yet is reported as waiting and left alone.
 
 Policy changes (`eav evolve`, which is the only command that tunes, or by hand) are version-stamped. `references/choose-policy.json` exists in two trees, `skills/earnalism-audiovisual/references/`
@@ -86,8 +93,8 @@ and `.agents/skills/earnalism-audiovisual/references/`: mirror it to both and co
    least 5 sets, under the current policy version. Absent file, an unreadable one, another policy version or a lower rate keeps it
    disabled and the comparison is printed; record it by hand with `pick --choices` or run the backtest. A judge that names no
    winner counts as a disagreement. Run `--backtest` once to write the backtest requests, have them reviewed, run it again to
-   compare; any earlier report and state are renamed `.stale` while sets still lack reviews.
-3. Spot audit (the first film only; the design spec's default, no gate): one in four of that film's autonomous clip picks goes to the owner
+   compare; any earlier report and state are renamed `.stale` while sets still lack reviews, and also when the run refuses after the quorum (a review that no longer matches its request).
+3. Spot audit (the first film only, `--film 1`, i.e. `film-01`; any other film prints no reminder; the design spec's default, no gate): one in four of that film's autonomous clip picks goes to the owner
    as a one-line glance (winner, margin, sheet path). Clip `--apply` prints a reminder with the running count and says when the fourth is due;
    root sends it and carries on, nothing is held. The rate is reviewed after the film's retro and drops to none when the overrule rate is low.
 4. Every autonomous pick is logged in `<title root>/decisions.jsonl` (kind `pick`, `decided_by: root-autonomous`, with the scope,

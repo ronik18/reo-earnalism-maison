@@ -608,6 +608,13 @@ def test_the_fourth_clip_pick_is_due_for_the_owner(tmp_path):
     assert "pick 4 of film-01" in line and "this one is due" in line
 
 
+def test_the_spot_audit_applies_to_the_first_film_only(tmp_path):
+    choose_apply._append_row(tmp_path, {"kind": "pick", "decided_by": "root-autonomous", "scope": "film-02-sc1-1"})
+    assert choose_run._spot_audit_line(tmp_path, "film-02-sc1-1") == ""
+    assert choose_run._spot_audit_line(tmp_path, "film-10-sc1-1") == ""
+    assert "Spot audit (the first film only)" in choose_run._spot_audit_line(tmp_path, "film-01-sc1-1")
+
+
 # --- face verdicts written by the film pipeline under qc/faces/<scene>/ (P2) -------------------------------------
 def qc_face(root, key, still, doc, scene="s1"):
     """What the film `qc` face stage writes: <root>/qc/faces/<scene>/<key>.face.json keyed by the medium's sha256."""

@@ -217,6 +217,26 @@ def test_missing_evidence_rejected_by_load_review(tmp_path):
         cd.load_review(write(tmp_path, doc), request(("A", "B")))
 
 
+@pytest.mark.parametrize("block, match", [
+    ({"vibes": "looks fine"}, "vibes.*not a judged dimension"),            # not a dimension of the rubric
+    ({"motion": "a still has no motion"}, "motion.*not a judged dimension"),  # a still does not judge motion
+    ({"anatomy": 5}, "anatomy.*must be text"),                              # not a string
+    ({"anatomy": ["the hand"]}, "anatomy.*must be text"),
+    ("looks fine", "must be an object"),                                    # not {dimension: text}
+])
+def test_evidence_must_be_text_keyed_by_a_judged_dimension(tmp_path, block, match):
+    doc = review("r1")
+    doc["evidence"]["A"] = block
+    with pytest.raises(cd.ReviewError, match=match):
+        cd.load_review(write(tmp_path, doc), request(("A", "B")))
+
+
+def test_evidence_for_a_clip_may_name_motion(tmp_path):
+    doc = review("r1", kind="clip")
+    doc["evidence"]["A"] = {"motion": "the join at 0:04 is clean"}
+    assert cd.load_review(write(tmp_path, doc), request(("A", "B"), kind="clip")) == doc
+
+
 def test_unknown_label_rejected(tmp_path):
     doc = review("r1", scores={"A": 4, "B": 2, "Z": 4})
     with pytest.raises(cd.ReviewError, match="Z"):
@@ -384,3 +404,10 @@ def test_evidence_about_the_review_winner_lets_the_pick_stand():
     assert cd.decide(_review_cands(), rs, LABELS, POLICY, "still").status == "needs_owner"
     rs[0]["evidence"] = {"A": {"anatomy": "   "}}
     assert cd.decide(_review_cands(), rs, LABELS, POLICY, "still").status == "needs_owner"
+
+
+def test_winner_evidence_under_a_non_dimension_key_is_not_a_look_at_the_winner():
+    rs = [review("r1"), review("r2"), _advocate()]
+    rs[0]["evidence"] = {"A": {"vibes": "a perfectly reasonable sentence about the winner"}}
+    d = cd.decide(_review_cands(), rs, LABELS, POLICY, "still")
+    assert d.status == "needs_owner" and "no reviewer gave evidence" in d.reasons[0]

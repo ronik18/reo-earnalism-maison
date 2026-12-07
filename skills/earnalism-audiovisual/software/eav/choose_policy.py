@@ -2,9 +2,11 @@
 
 Weights, the per-dimension floor, the winning margin and the reviewer count live in data, never in code. The file
 carries its own `bounds`, which may only narrow the pinned limits of policy_tune.HARD_BOUNDS (a wider one is refused);
-a value outside them, `min_reviewers` under 2, a missing key or weights that do not sum to 1 is refused with an
-error naming the field. Stills drop `motion` and renormalise the remaining weights."""
+a value outside them, `min_reviewers` under 2, `evidence_below` outside the scale, a NaN or Infinity anywhere (a hand
+edit; Python's JSON reader accepts both), a missing key or weights that do not sum to 1 is refused with an error naming
+the field. Stills drop `motion` and renormalise the remaining weights."""
 import json
+import math
 import os
 import tempfile
 from pathlib import Path
@@ -23,6 +25,9 @@ def _num(v) -> bool:
 def _validate(doc, path):
     def bad(field, why):
         raise ValueError(f"{path}: {field}: {why}")
+    def finite(field, v):
+        if _num(v) and not math.isfinite(v):
+            bad(field, f"must be a finite number, not {v!r} (NaN and Infinity are refused)")
     if not isinstance(doc, dict):
         bad("policy", "must be a JSON object")
     for key in ("schema", "version", "scale", "weights", "min_dimension", "margin", "min_reviewers",
@@ -39,17 +44,24 @@ def _validate(doc, path):
     from eav import policy_tune          # the hard limits live there; imported here to avoid an import cycle
     for key in ("margin", "min_dimension", "weight"):
         rng = bounds.get(key)
+        for x in rng if isinstance(rng, list) else ():
+            finite(f"bounds.{key}", x)
         if not (isinstance(rng, list) and len(rng) == 2 and all(_num(x) for x in rng) and rng[0] <= rng[1]):
             bad(f"bounds.{key}", "must be [low, high] numbers")
         hlo, hhi = policy_tune.HARD_BOUNDS[key]
         if rng[0] < hlo or rng[1] > hhi:       # a file may narrow the pinned limits, never widen them
             bad(f"bounds.{key}", f"{rng} is wider than the pinned limits [{hlo}, {hhi}]")
     scale = doc["scale"]
+    for x in scale if isinstance(scale, list) else ():
+        finite("scale", x)
     if not (isinstance(scale, list) and len(scale) == 2 and all(_num(x) for x in scale) and scale[0] < scale[1]):
         bad("scale", "must be [low, high] numbers")
     for key in ("margin", "min_dimension", "min_reviewers", "evidence_below"):
+        finite(key, doc[key])
         if not _num(doc[key]):
             bad(key, "must be a number")
+    if not scale[0] <= doc["evidence_below"] <= scale[1]:
+        bad("evidence_below", f"{doc['evidence_below']} is outside the scale [{scale[0]}, {scale[1]}]")
     for key in ("margin", "min_dimension"):
         lo, hi = bounds[key]
         if not lo <= doc[key] <= hi:
@@ -61,6 +73,7 @@ def _validate(doc, path):
         bad("weights", f"must have exactly the dimensions {', '.join(DIMENSIONS)}")
     lo, hi = bounds["weight"]
     for dim, w in weights.items():
+        finite(f"weights.{dim}", w)
         if not _num(w):
             bad(f"weights.{dim}", "must be a number")
         if not lo <= w <= hi:

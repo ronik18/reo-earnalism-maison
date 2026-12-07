@@ -209,6 +209,26 @@ def test_waiting_run_parks_the_old_report_and_state(tmp_path, capsys):
     assert choose_run._state_enabled(tmp_path, 1)[0] is False
 
 
+def test_a_run_that_fails_after_the_quorum_parks_the_old_report_and_state(tmp_path, capsys):
+    build(tmp_path, [1, 2, 3, 1, 2])
+    run(capsys, "--root", tmp_path, "--backtest")
+    all_reviewed(tmp_path, 2)
+    run(capsys, "--root", tmp_path, "--backtest")
+    bt, state = tmp_path / "choose" / "backtest" / "report.json", tmp_path / "choose" / "choose-state.json"
+    assert bt.is_file() and choose_run._state_enabled(tmp_path, 1)[0] is True
+    old_state = state.read_text()
+    # the quorum still counts the file (role critic) but it no longer matches its request: the whole run refuses
+    path = scope(tmp_path, 2) / "choose-review-02-r2.json"
+    doc = json.loads(path.read_text())
+    doc["winner"] = "Z"
+    path.write_text(json.dumps(doc))
+    rc, out = run(capsys, "--root", tmp_path, "--backtest")
+    assert rc == 2 and "STOP" in out and "not a label of the request" in out
+    assert not bt.exists() and not state.exists()
+    assert (bt.parent / "report.json.stale").is_file() and (state.parent / "choose-state.json.stale").read_text() == old_state
+    assert choose_run._state_enabled(tmp_path, 1)[0] is False
+
+
 def entry(root, key, n):
     return {"candidate": n, "sha256": sheet_of(root, JOB, key, n)}
 

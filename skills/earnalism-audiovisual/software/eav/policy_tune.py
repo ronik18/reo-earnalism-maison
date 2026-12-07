@@ -238,3 +238,15 @@ def tooling_row(change: dict, old_policy: dict, new_policy: dict, backtest_befor
                     f"{change['field']} {change['old']} -> {change['new']}",
             "evidence": f"{change['why']}; backtest {backtest_before} -> {backtest_after} (not worse)",
             "authority": AUTHORITY}
+
+
+def not_applied_row(tooling: dict, error: BaseException, at: str | None = None) -> dict:
+    """The `outcome` row that follows a `tooling_row` whose policy save failed: the log is append-only, so the earlier row
+    stays and this one says the change did not happen (so "a change without a row" and "a row without a change" are both
+    on record)."""
+    at = at or datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    return {"at": at, "kind": "outcome",
+            "what": f"NOT applied: {tooling['what']}",
+            "evidence": f"the policy save failed ({type(error).__name__}: {str(error)[:160]}); the policy file is unchanged "
+                        "and still at its earlier version",
+            "outcome": "not_applied", "authority": AUTHORITY}

@@ -299,6 +299,9 @@ def verify_request(scope_dir: Path, candidates: list) -> None:
     # the private files are authoritative: the request's own label list must agree with them exactly
     if not (set(request.get("labels") or []) == set(label_key) == set(recorded)):
         raise StaleRequest("request.json and the private label files disagree on the labels; write the request again")
+    if "bindings_sha256" not in request:     # a request written before the digest existed: it binds no file, so refuse it
+        raise StaleRequest("request.json has no bindings_sha256 (written by an older version, so it does not bind "
+                           "the candidate files); write the request again")
     if not isinstance(request.get("bindings_sha256"), str) or \
             request["bindings_sha256"] != _bindings_sha256(recorded, private_bytes):
         raise StaleRequest("the private label files changed after the request was written (the label-to-candidate "

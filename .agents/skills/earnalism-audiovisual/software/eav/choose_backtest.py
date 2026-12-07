@@ -229,7 +229,14 @@ def run(cli, args):
               f"{', '.join(str(u.dir) for u in waiting)}, reading only request.json and sheets/; then run "
               f"{rr} --backtest")
         return 0
-    return _finish(cli, rec, policy, units, skipped)
+    try:
+        return _finish(cli, rec, policy, units, skipped)
+    except Exception:
+        # a review that fails against its request (or a stale one) after the quorum: the earlier verdict must not keep
+        # enabling stills apply while this run could not re-judge it
+        for old in _park_results(rec.root):
+            print(f"  parked the result of an earlier run: {old.name}")
+        raise
 
 
 def judge_sets(units, policy) -> list:
