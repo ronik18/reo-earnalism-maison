@@ -13,6 +13,7 @@ changes a hard rule. Each line is a measurable proxy; the reviewer still looks a
   L9  a sound bed (ambience, room tone, rain, birdsong) on the shots either side of a shot that lacks it (a flicker)
   L10 a still prompt FLUX draws badly: reflections or mirrors, or a hand put to a face
   L11 the light family flips and flips back inside one layer (morning, midday, afternoon, dusk, night, rain)
+  L12 a face or a real person's likeness is requested (a face word, or any whole name token of 4+ letters of a named real person)
 L8-L11 (5 Dec 2026) come from the faults the 24 independent reviews of f01s006-f01s028 raised again and again; see
 references/lessons.md.
 """
@@ -38,6 +39,9 @@ LIGHTS = (("rain", ("rain light", "grey rain", "rain clouds", "grey daylight")),
           ("afternoon", ("afternoon",)),
           ("midday", ("midday", "noon", "bright white")),
           ("morning", ("morning", "first light", "dawn", "sunrise")))
+FACE_WORDS = ("face", "faces", "portrait", "likeness", "lookalike", "smiling", "frowning", "grimacing", "expression", "eyes",
+              "close-up of a man", "close-up of a woman")
+MIN_NAME_TOKEN = 4
 FLIP_S = 12.0
 REPEAT = 0.5
 MIN_MOVES = 3
@@ -53,8 +57,10 @@ def _has(text, words) -> bool:
     return any(f" {w} " in low for w in words)
 
 
-def lint(sp) -> list:
-    """[(code, message)] for a shot plan (the `shots` of plan-shots' output). Codes end in '?': advice only."""
+def lint(sp, names=()) -> list:
+    """[(code, message)] for a shot plan (the `shots` of plan-shots' output). Codes end in '?': advice only.
+    `names` is a tuple of real-person names: a subject holding any whole token of 4+ letters of one gets L12."""
+    tokens = tuple({t for n in names for t in re.findall(r"[a-z]+", str(n).lower()) if len(t) >= MIN_NAME_TOKEN})
     shots = sorted(sp.get("shots") or [], key=lambda s: s["start"])
     out = []
     flips = 0
@@ -85,6 +91,8 @@ def lint(sp) -> list:
             out.append(("L8?", f"shot {s['n']}: a negative word in the picture (say what is there, not what is not)"))
         if _has(subj, GARBLE) or HAND_FACE.search(re.sub(r"[^a-z ,.;-]", " ", subj.lower())):
             out.append(("L10?", f"shot {s['n']}: a reflection, mirror or hand to the face: the still will garble it"))
+        if _has(subj, FACE_WORDS) or _has(subj, tokens):
+            out.append(("L12?", f"shot {s['n']}: asks for a face or a real person's likeness (documentary craft draws maps, papers, objects and silhouettes)"))
         if 0 < i < len(shots) - 1:
             def bed(x):
                 return {b for sf in (x.get("sound") or {}).get("sfx") or [] for b in BEDS if b in sf.lower()}

@@ -77,7 +77,7 @@ def test_l9_a_sound_bed_must_not_flicker():
 
 def test_l10_reflections_and_hands_to_faces():
     assert codes([shot(1, 0, 5, "a brass pot with a bright reflection")]) == ["L10?"]
-    assert codes([shot(1, 0, 5, "a man with one hand to his face", refs=["x"])]) == ["L10?"]
+    assert codes([shot(1, 0, 5, "a man with one hand to his face", refs=["x"])]) == ["L10?", "L12?"]   # "face" is also an L12 word
     assert codes([shot(1, 0, 5, "a man with both hands on his knees", refs=["x"])]) == []
 
 
@@ -87,3 +87,36 @@ def test_l11_light_must_not_flip_back_inside_a_layer():
     assert codes(s) == ["L11?"]
     s[1]["layer"] = "memory"; s[1]["transition_in"] = "dissolve"; s[2]["layer"] = "memory"
     assert "L11?" not in codes(s)
+
+
+def test_l12_flags_face_words():
+    out = shotlint.lint({"shots": [shot(1, 0, 5, "a close portrait of a smiling minister", refs=["x"])], "seconds": 5})
+    assert [c for c, _ in out] == ["L12?"]
+    assert out[0][1] == "shot 1: asks for a face or a real person's likeness (documentary craft draws maps, papers, objects and silhouettes)"
+    assert codes([shot(1, 0, 5, "a close-up of a woman at a loom", refs=["x"])]) == ["L12?"]
+    assert codes([shot(1, 0, 5, "a surface of faces", refs=["x"])]) == ["L12?"]
+    assert codes([shot(1, 0, 5, "a farace of fabric")]) == []          # whole words only
+
+
+def test_l12_flags_a_named_person_in_names():
+    sp = {"shots": [shot(1, 0, 5, "a desk under a photograph of VAJPAYEE", refs=["x"])], "seconds": 5}
+    assert [c for c, _ in shotlint.lint(sp, names=("Atal Bihari Vajpayee",))] == ["L12?"]
+    assert [c for c, _ in shotlint.lint(sp)] == []
+    sp = {"shots": [shot(1, 0, 5, "a stool and a lamp")], "seconds": 5}
+    assert [c for c, _ in shotlint.lint(sp, names=("Atal Bihari Vajpayee", "Li Bo"))] == ["L5?"]   # no name token in the subject
+    sp = {"shots": [shot(1, 0, 5, "a bo staff against a wall")], "seconds": 5}
+    assert "L12?" not in [c for c, _ in shotlint.lint(sp, names=("Li Bo",))]   # tokens under 4 letters are ignored
+
+
+def test_l12_quiet_on_maps_and_silhouettes():
+    s = [shot(1, 0, 5, "an aerial map with a red route", move="push_in"),
+         shot(2, 5, 10, "a silhouette at a window", move="drift", refs=["x"]),
+         shot(3, 10, 15, "the back of a head in a dim hall", move="pull_out", refs=["x"])]
+    assert "L12?" not in codes(s)
+
+
+def test_lint_default_args_unchanged():
+    s = [shot(1, 0, 5, "a brass balance on a teak desk", move="push_in"),
+         shot(2, 5, 10, "a ledger on a teak desk", move="drift")]
+    assert shotlint.lint({"shots": s, "seconds": 10}) == shotlint.lint({"shots": s, "seconds": 10}, names=())
+    assert [c for c, _ in shotlint.lint({"shots": s, "seconds": 10})] == ["L3?"]
