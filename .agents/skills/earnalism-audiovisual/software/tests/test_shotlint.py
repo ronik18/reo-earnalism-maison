@@ -95,7 +95,7 @@ def test_l12_flags_face_words():
     assert out[0][1] == "shot 1: asks for a face or a real person's likeness (documentary craft draws maps, papers, objects and silhouettes)"
     assert codes([shot(1, 0, 5, "a close-up of a woman at a loom", refs=["x"])]) == ["L12?"]
     assert codes([shot(1, 0, 5, "a surface of faces", refs=["x"])]) == ["L12?"]
-    assert codes([shot(1, 0, 5, "a farace of fabric")]) == []          # whole words only
+    assert codes([shot(1, 0, 5, "the surface of the fabric")]) == []          # whole words only
 
 
 def test_l12_flags_a_named_person_in_names():
