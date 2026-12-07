@@ -800,6 +800,134 @@
       },
       "result": "run_finished",
       "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:20.273322+00:00",
+      "detail": {
+        "by": "owner",
+        "chosen": null,
+        "proposal_sha256": "d3563d8abe3d52b59a34c2a8bfe455a1065d2ab4861f2d7d2a9fde8e9e8334b6",
+        "quote": "For \"Bharat\", I want to go with Magellan-Deep-Documentary-Narrator voice. (the owner's series narrator pick of 7 Dec 2026, narrator-pick.json; cast is narrator-only)",
+        "roster_path": "/home/user/reo-earnalism-maison/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+        "slot": "cast"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:20.453517+00:00",
+      "detail": {
+        "jid": "40df2391bed640edac7eb94c4830c65e",
+        "mode": "real",
+        "run_id": "ed28ed0720f6"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:20.496430+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "score_arc"
+        ],
+        "jid": "c0f1c8ca261e4eb6b13bfa532db9ee8d",
+        "run_id": "ed28ed0720f6",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:20.501373+00:00",
+      "detail": {
+        "bound": {
+          "cast": null,
+          "plan": "eff7e2e6e4f62a7bd404746e6068180a9c723d255c597ce74bebbfd9472bc1ca",
+          "style_pack": "622333dcd5901e215e6543e02beb4320d475615a585ad057896384c83f674445"
+        },
+        "jid": "7819ac1307d346d486ce032d488004c1",
+        "sha256": "cf31160b8f7a76c1b3c7d8f7961eeafe57acd7b9933efc4334d65df57584ade0",
+        "slot": "score_arc"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:20.502934+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "a54f1abf633f49259968e6b6d4a2f1d5",
+        "run_id": "ed28ed0720f6",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:20.542965+00:00",
+      "detail": {
+        "jid": "84ad7f9ea5bf478b9b4565b87e726464",
+        "run_id": "ed28ed0720f6",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:32.127142+00:00",
+      "detail": {
+        "by": "root, by the owner's delegation",
+        "chosen": null,
+        "proposal_sha256": "cf31160b8f7a76c1b3c7d8f7961eeafe57acd7b9933efc4334d65df57584ade0",
+        "quote": "Owner, 7 Dec 2026, delegating the score choice: 'Choose the background score intelligently like instrumental Indian patriotic song etc.' Root confirms the proposed vcsl route for the body; the closing-sequence cue is the original instrumental raga Desh brief (decisions.jsonl, 11:18Z).",
+        "slot": "score_arc"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:32.362612+00:00",
+      "detail": {
+        "jid": "6687da9a73824841937d253afde91fc9",
+        "mode": "real",
+        "run_id": "e69c131f9d5d"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:32.416124+00:00",
+      "detail": {
+        "jid": "935cfd8d8cde427695c07f896865cc5c",
+        "run_id": "e69c131f9d5d",
+        "stage": "quote",
+        "waiting_on": "operator"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:54.296689+00:00",
+      "detail": {
+        "jid": "24879291718741ef8bf63740ad0172f9",
+        "mode": "real",
+        "run_id": "9f5c2e262407"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:07:54.348486+00:00",
+      "detail": {
+        "jid": "195bdf51444144e795cf4c08aacf35b8",
+        "run_id": "9f5c2e262407",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
     }
   ],
   "ledger": "../../allowance-ledger.json",
