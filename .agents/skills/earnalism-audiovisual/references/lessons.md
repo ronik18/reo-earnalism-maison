@@ -156,3 +156,16 @@ advice (L1-L11) and print when `plan-shots` runs.
   lowest (`eav evolve` takes one change a round and must log it).
 - Cost lesson: 132 reviews took about 15 minutes with 12 parallel sub-agents of 11 sets each; a smaller sample (the 16 decided sets plus
   8 split ones) would have told the same story. Stills stay a recommendation; clips apply is unaffected.
+
+## Thakurda retrospective: what to change for the next title (7 Dec 2026)
+
+Evidence: production/audiovisual/thakurda/decisions.jsonl, modal-requests/*.json, allowance-ledger.json (ledger estimates; no Modal bill was reconciled).
+
+- **Worst-case reserve is the main cost and delay driver.** 26 settled Modal jobs reserved US$85.06 worst case and settled at US$30.96; a single A100 re-roll reserves US$3.60 and settles near US$0.85-1.1, which caused 5 cap refusals and 4 cap raises. `budget.gpu_seconds` prices the SD clip on the A100 with the L4's 435 s, and `decode_s` 900 / `start_overhead` 600 in rates.json are ESTIMATES. Measure them, run `modal-reconcile` before cap checks, and fix the SD A100 figure. Until then, size a title cap with the reserve, not the settled cost.
+- **One re-roll job per review round.** Collect every FAIL or two-critic REDO shot, give each two seeds and a CHANGED prompt, and request one job. Each A100 job carries about US$0.60 of start overhead; s12/11 takes 3-8 as six jobs cost US$5.12, batched about US$2.0. This replaces "plan re-rolls one or two at a time" above.
+- **Change the prompt, not the seed.** Same-prompt re-rolls wasted US$1.68 (s12/11 t3-t4) and US$2.61 (unpicked t5-t7); stop re-rolling after a clean contact sheet.
+- **Gates miss what critics catch.** Motion gate over 98 clips: 40 pass, 43 review, 15 fail, and four picked review flags were false alarms. It missed s14/9 (a brass pan swelling into a disc), s23/10 (a hallucinated face), s15/5 (back-turned narrator with a head pop) and s26/10 (an arm snap). Run two blind critics on every take when it is imported, before it can be picked; when most face samples have no judged eyes, the face gate should say "n/a", not "review".
+- **Pick judge margin.** 8 of 17 clip picks were hand-recorded, three of them below the 0.4 margin (0.2, 0.275, 0.325) with both critics and the advocate's runner-up naming the same winner. Hand-recording with a logged reason is allowed; an owner decision on a "unanimous below margin applies" rule is pending.
+- **Release reservations.** Jobs refused by a cap or never requested still held 20.38 CU of Colab reservations (7 jobs). Close deferred jobs when the route moves to Modal.
+- **Plan the score before assembly.** A film that is assembled with `--shots` needs a per-scene cue for every scene; a title with no confirmed score arc cannot assemble. Confirm the score arc (local VCSL is free) at the start, with the treatment, not at the end.
+- **Owner minutes were never logged.** Log every hand-over with `scripts/timeline.py --owner`; Thakurda has a 9.7-day span and no owner-minute baseline.
