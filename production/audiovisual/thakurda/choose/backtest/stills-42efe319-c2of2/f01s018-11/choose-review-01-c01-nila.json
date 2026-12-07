@@ -1,0 +1,36 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "8b20cb34d1414fc50e8d526a3999010a16e088c3517b0f3636e670fc9e263750",
+  "scope": "backtest/stills-42efe319-c2of2/f01s018-11",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "look only: a partial sign with a few cut-off letters at the top-left corner, otherwise lantern, shutters and lane suit the period",
+      "story": "look only: eyebrows are lifted and eyes bright and engaged, though the mouth reads as a soft smile more than a question"
+    },
+    "B": {
+      "period": "the walker in the lane wears a modern pale-blue shirt and khaki trousers, centre background",
+      "identity": "no moustache or beard, a cap, and an olive collarless top, unlike the white-moustached Kailas of the neighbouring shots",
+      "story": "he gazes aside with a calm smile and level brows, with no eager lifted-eyebrow question"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the cut-off sign lettering in A were judged stray text and the missing moustache in B were accepted"
+}

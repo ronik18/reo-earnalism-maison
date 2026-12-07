@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "ee1040e29b67cc6e9d2f3a22139318fab2746e33147b296bdd3ba284c7df6412",
+  "scope": "backtest/stills-42efe319-c2of2/f01s016-2",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 2, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 1, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "the brass pot hangs on a strap over her shoulder at centre and meets no hand or hip, so it reads as a satchel rather than a pot carried on the hip",
+      "period": "a small plaque with scratch marks near the top left of the wall and the strapped bag look read as stray or modern"
+    },
+    "B": {
+      "anatomy": "the brass pot floats alone to the right of her at lower right with no hand, hip or arm touching it, and her far arm ends in a hand bunched in the sari",
+      "story": "she stands still and looks worried at the bars, not walking along the lane carrying the pot on her hip with a calm face"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its floating pot were judged a separate prop on a wall ledge and A's strapped pot a real defect"
+}

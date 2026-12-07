@@ -1,0 +1,29 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f1201d420d5ba43c146bf1af19557f1268b059cb8ae0d348b3feb7e25b2d16cd",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-20",
+  "reviewer": "c00-nila",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 1, "story": 1},
+    "B": {"composition": 2, "anatomy": 0, "period": 3, "identity": 2, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "identity": "Kailas fills the left foreground in a grey toga with a bare shoulder, not a small white figure; a second white-haired girl in white runs up the lane at right, an extra person who is not in the shot",
+      "story": "he faces the camera at large scale and is not walking away down a long sunlit lane; the lane is dim and misty, no raised asking hand"
+    },
+    "B": {
+      "composition": "the giant floating head competes with the small figure and splits the focal point; the upper left of the frame is dominated by it",
+      "anatomy": "a detached, disembodied giant head with moustache floats in the upper left of the frame beside the small full figure: a duplicated head with no body",
+      "identity": "the small figure wears a collared shirt with a lungi-like cloth, not a plain white chadar",
+      "story": "the small figure faces the camera and walks toward it, not away; the lane is a dim brick passage, not sunlit"
+    },
+    "C": {
+      "story": "he stands facing the camera in an interior hall, not walking away down a long sunlit lane; the raised hand is a small gesture of asking but the setting is wrong"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its floating head were absent, since its small figure waving down the lane is the closest match to the brief"
+}

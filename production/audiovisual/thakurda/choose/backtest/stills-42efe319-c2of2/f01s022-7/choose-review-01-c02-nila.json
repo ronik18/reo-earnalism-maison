@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "e5aa6ee2c6674496450ed180d0bda88c7fd0404ebe212c55e5b5e1fa3af78e09",
+  "scope": "backtest/stills-42efe319-c2of2/f01s022-7",
+  "reviewer": "c02-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "story": 2},
+    "B": {"composition": 4, "anatomy": 3, "period": 2, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "the carriage body floats on one visible wheel with no shaft or axle to the horses, and there are three horses (one black, two bay) instead of a pair, right of centre",
+      "story": "the carriage stands apart from the horses and is not waiting at an arched doorway; the bars take the left third of the frame"
+    },
+    "B": {
+      "period": "boxy wall-mounted floodlight-like fittings on the left and right walls beside the arch look modern",
+      "anatomy": "winner look: the second horse is half hidden behind the first and its legs are muddled below the belly, but the carriage, harness and two bay horses read correctly"
+    }
+  },
+  "runner_up_wins_if": "A would win if B's boxy wall lamps were judged a hard period failure and A's detached carriage and third horse were counted as acceptable"
+}

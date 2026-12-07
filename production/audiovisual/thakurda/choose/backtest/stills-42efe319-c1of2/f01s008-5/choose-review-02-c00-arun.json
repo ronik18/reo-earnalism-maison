@@ -1,0 +1,24 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "94f946c75d495b5e93bcc3159902396ef953369eb62db08fd76bd480738657f9",
+  "scope": "backtest/stills-42efe319-c1of2/f01s008-5",
+  "reviewer": "c00-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "B": {"composition": 2, "anatomy": 2, "period": 2, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "composition": "a large smiling man fills the left third in front of the arch, though the doorway view with seated backs and the far figure still reads"
+    },
+    "B": {
+      "composition": "a pale crescent-shaped light streak hangs on the back wall behind the far figure and distracts from the focal point; the foreground face dominates",
+      "anatomy": "a pair of white legs and feet with no visible torso poke out from behind the foreground man at the mid left, and a small seated child sits in front of the elder, not in the brief",
+      "period": "a scrawled signature-like mark at the lower right corner, and a framed colour portrait on the wall",
+      "story": "the elder sits on the mat rather than on a white-sheeted chouki, there is no standing pair against the wall, and the crowd is thin"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its curtain-canopy depth and lit room were weighed above A's cleaner frame, and its crescent streak and corner mark were treated as harmless"
+}

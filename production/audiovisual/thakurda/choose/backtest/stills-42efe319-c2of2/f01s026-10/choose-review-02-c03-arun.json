@@ -1,0 +1,37 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "c82fa3e476249b3e1b6e3e407267a2557b0df7180a370be8903235a2e30b8446",
+  "scope": "backtest/stills-42efe319-c2of2/f01s026-10",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 1,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "dangling electrical-style cables on the left wall read as modern wiring",
+      "identity": "Kailas wears a collared khaki shirt, not a white dhoti and chadar; Kusum's sari is dark navy rather than faded blue"
+    },
+    "B": {
+      "anatomy": "Kailas's clasped hands in the lower centre have fused, overlong fingers",
+      "period": "paned window at left carries stray script-like marks; a hanging lantern and a tiled floor look un-period",
+      "identity": "Kailas in a waistcoat and trousers, Kusum in a bright orange-red sari with a bindi; neither matches white dhoti or faded blue",
+      "story": "Kailas looks away from Kusum and does not beam; she is not turned up to him"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its brighter, cleaner light mattered more than its costume mismatch"
+}

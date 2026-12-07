@@ -1,0 +1,78 @@
+{
+  "bindings_sha256": "1a58976968d68fae0b8a6ac52d6872b79fb1eb74eafebc5d221dde038993b17e",
+  "context": {
+    "narration": "",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "বৃদ্ধ আমাকে পরম সৎপাত্র জানিয়া একান্তমনে কামনা করিতেছিলেন।",
+        "position": "before",
+        "shot": 15,
+        "subject": "Kailas babu seated cross-legged on the low chouki divan, eyes closed, palms joined at his chest, a faint hopeful smile, in soft morning light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s028",
+    "scene_narration": "সকলে উঠিয়া গেলে আমি অত্যন্ত সলজ্জ মুখে দীনভাবে বৃদ্ধের নিকট একটি প্রস্তাব করিলাম। বলিলাম, যদিও নয়নজোড়ের বাবুদের সহিত আমাদের বংশমর্যাদার তুলনাই হইতে পারে না তথাপি— প্রস্তাবটা শেষ হইবামাত্র বৃদ্ধ আমাকে বক্ষে আলিঙ্গন করিয়া ধরিলেন, এবং আনন্দবেগে বলিয়া উঠিলেন— আমি গরীব— আমার যে এমন সৌভাগ্য হবে তা আমি জানতুম ভাই— আমার কুসুম অনেক পুণ্য করেছে তাই তুমি আজ ধরা দিলে! বলিতে বলিতে বৃদ্ধের চক্ষু দিয়া জল পড়িতে লাগিল। বৃদ্ধ, আজ এই প্রথম, তাঁহার মহিমান্বিত পূর্ব্বপুরুষদের প্রতি কর্ত্তব্য বিস্মৃত হইয়া স্বীকার করিলেন যে, তিনি গরীব, স্বীকার করিলেন যে, আমাকে লাভ করিয়া নয়নজোড় বংশের গৌরব হানি হয় নাই। আমি যখন বৃদ্ধকে অপদস্থ করিবার জন্য চক্রান্ত করিতেছিলাম তখন বৃদ্ধ আমাকে পরম সৎপাত্র জানিয়া একান্তমনে কামনা করিতেছিলেন।",
+    "scene_spine": "With the neighbours gone, the humbled narrator shyly offers himself as Kusum's husband, and the old man, weeping with joy, clasps him to his chest, admits for the first time that he is poor and that Nayanjor's honour is not lowered by the match, while the narrator remembers the plot he once laid against him.",
+    "shot": 16,
+    "shot_intent": {
+      "camera": {
+        "ease": "both",
+        "move": "push_in",
+        "pan_x": 0.0,
+        "zoom": 0.03
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "the arched doorway of Kailas babu's lodging hung with a marigold garland, the lane beyond bright in morning sun",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      67.901,
+      69.601
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "f916a6d67b12f02958130cbf2a4cdb8c498b32b4b1e354f441e368be7630710e",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s028-16",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

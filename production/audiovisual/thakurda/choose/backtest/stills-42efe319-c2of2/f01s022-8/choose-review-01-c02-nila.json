@@ -1,0 +1,31 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "fe5f0db2ab65bce15ce39f51cb3b3fb811fbcebf553b3c360f2a2a048373b1e0",
+  "scope": "backtest/stills-42efe319-c2of2/f01s022-8",
+  "reviewer": "c02-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 3},
+    "B": {"composition": 3, "anatomy": 2, "period": 2, "identity": 2, "story": 2},
+    "C": {"composition": 2, "anatomy": 3, "period": 3, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "identity": "winner look: Kailas wears an ochre robe and has no folded pagri, so he is not in white jamajora and pagri; the friend's face, hat and both hands are clean and there is no melting",
+      "period": "winner look: no modern objects; candle, carved table and window are all in period"
+    },
+    "B": {
+      "anatomy": "the bearded man in the top hat has blank white eyes with no pupils, upper right of centre",
+      "period": "a green board with stray scrawled lettering on the wall at the right edge, and a framed sheet with marks at the top right corner",
+      "identity": "the tall top-hatted figure is a bearded old man in a dark suit, not the friend, and Kailas is not shown in white jamajora and pagri",
+      "story": "three figures stand in a hall; no chouki, shawl or rising motion, so the friend rising is not carried"
+    },
+    "C": {
+      "composition": "four faces are crowded across the frame and the top hats and red cap crowd the top edge, with no clear focal point",
+      "identity": "the old man in a tall red cap and dark coat is not Kailas in white jamajora and pagri; two top-hatted men split the friend",
+      "story": "no chouki and no rising or bowing; the picture reads as a group huddle"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its crowd were accepted as the friend's party and its tall-capped old man as Kailas, with composition crowding forgiven"
+}

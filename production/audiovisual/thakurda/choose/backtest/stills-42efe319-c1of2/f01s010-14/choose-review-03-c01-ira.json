@@ -1,0 +1,42 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "9df7c1d0f336afebb85b170c75694305b74e698e59d83841aeb8e6a630d0aa7f",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-14",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 1,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "rectangular wall switch plate on the wall at left and a glowing lamp shade that reads as an electric lamp",
+      "story": "gaze is level and aimed at the viewer with a broad smile; the brief asks for a lowered gaze and a closed-lip smile"
+    },
+    "B": {
+      "anatomy": "face is lopsided: near eye reads tiny and fused into the nose-bridge contour, far eye larger; mouth line drifts",
+      "period": "framed sign at upper left carries stray lettering (\"RDNEL YOREE\") and a modern brass door knob sits at left"
+    }
+  },
+  "runner_up_wins_if": "A would win only if the wall switch plate and lamp are read as harmless props and its level, smiling gaze is accepted in place of the lowered gaze; its eyes are the sharpest and the rain streaks are visible, whereas C's candle and fretwork carry the stronger period."
+}

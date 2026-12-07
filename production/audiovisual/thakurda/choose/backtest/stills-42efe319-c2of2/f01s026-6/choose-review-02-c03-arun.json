@@ -1,0 +1,42 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "c5df24d290aa905ffdbbe76b3b501e740e970522b626ab8eae80b33fb138a742",
+  "scope": "backtest/stills-42efe319-c2of2/f01s026-6",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "B": {
+      "anatomy": "the brass vessel on the right fuses into the table legs and a second barrel-like vessel beneath it, one object blurring into the next",
+      "story": "the water pot sits raised on a table rather than on the floor, and the flat, even light does not give the pale-gold dawn the scene asks for"
+    },
+    "C": {
+      "anatomy": "a second cloth hangs from a bare rod high on the wall above the rack, duplicating the clothes-rack idea and floating oddly; a stray wooden peg sticks from the left wall",
+      "period": "the pot is a spouted brass kettle shape, a European teapot form, not a village water pot"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its dawn light patch and open doorways outweighed its kettle and doubled cloth"
+}

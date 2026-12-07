@@ -1,0 +1,102 @@
+{
+  "bindings_sha256": "ce84b1c565b09abea8b813e90b10499826b5f20c65794756ea977b1ccbffea40",
+  "context": {
+    "narration": "চাকরকে দেখিতে না পাইয়া ইতস্ততঃ করিতেছি এমন সময়",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "narrator"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "ছিল কাহাকেও কিছু না বলিয়া গোপনে চাকরের হাতে সমস্ত দিয়া আসিব।",
+        "position": "before",
+        "shot": 5,
+        "subject": "the narrator, a handsome young Bengali gentleman in a cream shawl, standing close beside a small shut wooden side door of the lodging, holding the bulky white cloth bundle ready in both arms as if to pass it quietly through, in pale first light",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "narrator"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "অদূরবর্ত্তী ঘরে বৃদ্ধের সহিত বালিকার কথোপকথন শুনিতে পাইলাম।",
+        "position": "after",
+        "shot": 7,
+        "subject": "the narrator, a handsome young Bengali gentleman, seen from behind standing still in the whitewashed outer room of the lodging, the white bundle held to his chest, his head turned toward a half-open inner door, a slit of soft pale-gold early-morning light across the red-oxide floor",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s026",
+    "scene_narration": "সমস্ত রাত্রি নিদ্রা হইল না। পরদিন প্রত্যুষে বৃদ্ধের সমস্ত অপহৃত বহুমূল্য দ্রব্যগুলি লইয়া চোরের ন্যায় চুপি চুপি ঠাকুর্দ্দার বাসায় গিয়া প্রবেশ করিলাম-ইচ্ছা ছিল কাহাকেও কিছু না বলিয়া গোপনে চাকরের হাতে সমস্ত দিয়া আসিব। চাকরকে দেখিতে না পাইয়া ইতস্ততঃ করিতেছি এমন সময় অদূরবর্ত্তী ঘরে বৃদ্ধের সহিত বালিকার কথোপকথন শুনিতে পাইলাম। বালিকা সুমিষ্ট সস্নেহ স্বরে জিজ্ঞাসা করিতেছিল, দাদা মশায়, কাল লাট সাহেব তোমাকে কি বল্লেন? ঠাকুর্দ্দা অত্যন্ত হর্ষিত চিত্তে লাট সাহেবের মুখে প্রাচীন নয়নজোড় বংশের বিস্তর কাল্পনিক গুণানুবাদ বসাইতেছিলেন। বালিকা তাহাই শুনিয়া মহোৎসাহ প্রকাশ করিতেছিল।",
+    "scene_spine": "Sleepless, the narrator carries the old man's stolen treasures at dawn to his lodging like a thief and, unable to find the servant, overhears Kusum tenderly asking her grandfather what the Lat sahib said and Kailas babu happily inventing the governor's praise of Nayanjor while she cheers.",
+    "shot": 6,
+    "shot_intent": {
+      "camera": {
+        "ease": "both",
+        "move": "drift",
+        "pan_x": -0.04,
+        "zoom": 0.03
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "the empty whitewashed outer room of the lodging, a cotton cloth hanging from a wooden clothes rack and a brass water pot on the red-oxide floor, an open doorway at one side, soft pale-gold early-morning light",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      20.025,
+      24.669
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "c5df24d290aa905ffdbbe76b3b501e740e970522b626ab8eae80b33fb138a742",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s026-6",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

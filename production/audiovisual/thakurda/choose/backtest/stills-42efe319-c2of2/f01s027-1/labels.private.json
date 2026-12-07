@@ -1,0 +1,16 @@
+{
+  "ineligible": [
+    {
+      "key": "1",
+      "level": "fail",
+      "why": "gate failed: a hand could not be judged attached or detached; anachronism: modern eyeglasses"
+    }
+  ],
+  "kind": "still",
+  "labels": {
+    "A": "2",
+    "B": "3"
+  },
+  "schema": "eav.choose-private/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s027-1"
+}

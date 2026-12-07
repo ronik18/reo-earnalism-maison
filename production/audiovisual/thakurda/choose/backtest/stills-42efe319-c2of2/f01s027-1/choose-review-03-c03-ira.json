@@ -1,0 +1,36 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "00caab1f2df5e52769e9e40a25b41b76220c6452b3883362b508f78fbe876e9a",
+  "scope": "backtest/stills-42efe319-c2of2/f01s027-1",
+  "reviewer": "c03-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "a stray signature scrawl sits at the bottom-right corner and a lit lattice window glows at upper left",
+      "identity": "Kusum is in a red sari with a short bun, no long plait, and Kailas in a grey-green coat and brown shawl, not white"
+    },
+    "B": {
+      "anatomy": "Kailas's two hands pile into one fused clump on a single knee, fingers overlapping",
+      "identity": "Kusum in a brown sari with a pink blouse and bun, not faded blue with a long plait; Kailas wears an olive shirt with a strap",
+      "story": "Kusum looks anxious with knit brows, not tender, bright and encouraging"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's signature and red sari were judged disqualifying and the fused hands of B were a plain downscale artefact, leaving its warmer early-morning light and smiling Kailas to carry it"
+}

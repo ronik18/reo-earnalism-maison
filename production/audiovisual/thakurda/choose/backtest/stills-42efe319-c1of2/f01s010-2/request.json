@@ -1,0 +1,105 @@
+{
+  "bindings_sha256": "b82d32bc73d89729464cd2e89083ff99f64dac9bae2c78d2d6ceb46ba0f26ac9",
+  "context": {
+    "narration": "সকলে বিদায় লইবার কালে বৃদ্ধ হঠাৎ বলিয়া উঠিতেন,",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": -0.04,
+          "zoom": 0.03
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "শুনিয়া ঠাকুর্দ্দা দ্বিরুক্তি না করিয়া ঈষৎ হাস্য করিতেন।",
+        "position": "before",
+        "shot": 1,
+        "subject": "Kailas babu, thin and upright, seated on the low wooden chouki divan of his whitewashed room, the brass hookah pipe-stem resting across his knee, a thin curl of smoke from the hookah beside him, a faint amused smile and lowered gaze, in warm daylight",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "সে যেন হল, তোমরা কবে আমার এখানে খাবে বলদেখি ভাই?",
+        "position": "after",
+        "shot": 3,
+        "subject": "Kailas babu leaning forward from his divan with eyebrows raised and one open palm held out toward his departing guests, a hopeful inviting smile, in warm daylight",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s010",
+    "scene_narration": "শুনিয়া ঠাকুর্দ্দা দ্বিরুক্তি না করিয়া ঈষৎ হাস্য করিতেন। সকলে বিদায় লইবার কালে বৃদ্ধ হঠাৎ বলিয়া উঠিতেন, সে যেন হল, তোমরা কবে আমার এখানে খাবে বলদেখি ভাই? অমনি সকলে বলিত, সে একটা দিন ঠিক করে দেখা যাবে। ঠাকুর্দ্দা মহাশয় বলিতেন, সেই ভাল, একটু বৃষ্টি পড়ুক, ঠাণ্ডা হোক্‌, নইলে এ গরমে গুরু ভোজনটা কিছু নয়। যখন বৃষ্টি পড়িত তখন ঠাকুর্দ্দাকে কেহ তাঁহার প্রতিজ্ঞা স্মরণ করাইয়া দিত না— বরঞ্চ কথা উঠিলে সকলে বলিত, এই বৃষ্টি বাদলটা না ছাড়লে সুবিধে হচ্ছে না। ক্ষুদ্র বাসাবাড়িতে বাস করাটা তাঁহার পক্ষে ভাল দেখাইতেছে না এবং কষ্টও হইতেছে এ কথা তাঁহার বন্ধুবান্ধব সকলেই তাঁহার সমক্ষে স্বীকার করিত, অথচ কলিকাতায় কিনিবার উপযুক্ত বাড়ি খুঁজিয়া পাওয়া যে কত কঠিন, সে বিষয়েও কাহারও সন্দেহ ছিল না— এমন কি আজ ছয় সাত বৎসর সন্ধান করিয়া ভাড়া লইবার মত একটা বড় বাড়ি পাড়ার কেহ দেখিতে পাইল না— অবশেষে ঠাকুর্দ্দা মশাই বলিতেন, “তা হোক্‌ ভাই, তোমাদের কাছাকাছি আছি এই আমার সুখ, নয়নজোড়ে বড় বাড়ি ত পড়েই আছে কিন্তু সেখানে কি মন টেঁকে?”",
+    "scene_spine": "When the neighbours rise to leave, Kailas babu invites them to dine and they always defer the day to the weather; they humour his small lodging and the 'no big house to be had' pretence, and he answers with a smile that the nearness of friends is his happiness while Nayanjor's big house lies empty.",
+    "shot": 2,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "camera": {
+        "ease": "both",
+        "move": "drift",
+        "pan_x": 0.05,
+        "zoom": 0.03
+      },
+      "framing": "wide",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "Kailas babu's small whitewashed room, the backs of three neighbours in white dhotis at the arched doorway, the last stepping into the sunlit lane, the thin old man half-risen from his divan with one finger lifted as if struck by a thought",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      5.725,
+      10.553
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "7a1341811227dd790bedae0edc6505abd89e0c6bde5cf19839c98baa6e95a8d8",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-2",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

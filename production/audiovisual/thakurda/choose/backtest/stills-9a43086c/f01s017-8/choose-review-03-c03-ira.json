@@ -1,0 +1,26 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "3d100c3ebce20e57eedf5a4c1952821dfea3f581a995ffa6f57bd4cfb5ae904e",
+  "scope": "backtest/stills-9a43086c/f01s017-8",
+  "reviewer": "c03-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 4
+    }
+  },
+  "evidence": {},
+  "runner_up_wins_if": "A would win only if B's gold fountain-style pen and wall of framed portraits were judged modern clutter and A's desk, window and inkwell-less pen read more plainly as the narrator writing his plan"
+}

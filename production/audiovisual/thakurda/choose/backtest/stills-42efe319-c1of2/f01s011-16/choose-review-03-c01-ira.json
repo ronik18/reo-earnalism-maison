@@ -1,0 +1,39 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "fe471164c95dcf71c34a692ac43d73f3d25a4e7bea2c7dec410bb22e13a03695",
+  "scope": "backtest/stills-42efe319-c1of2/f01s011-16",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 1,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "the second neighbour behind the bare-chested man has a head and shoulder with no body of his own, fused into the first man's shoulder (left of frame)",
+      "period": "script-like lettering and a pinned page at the upper right wall edge",
+      "identity": "two neighbours at left where the brief has one",
+      "story": "brief asks one neighbour at left facing Kailas; two heads crowd the left"
+    },
+    "B": {
+      "anatomy": "a red shape melts out of the sofa onto the floor beside Kailas's foot and shoe, which merges into the cushion at lower centre",
+      "period": "red upholstered modern sofa, grey trousers and buttoned modern shirt on Kailas, a bed, and faint sketch marks on the wall",
+      "identity": "Kailas wears a grey beard and no white moustache, and two neighbours sit at left instead of one",
+      "story": "three men in frame; the single neighbour with a clear gap is not what is shown"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's doubled head is judged a fatal fusion defect and the modern sofa and trousers are treated as repairable costume; B has the clear gap between Kailas and the nearest man and both men's hands on their knees."
+}

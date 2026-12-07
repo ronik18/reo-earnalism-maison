@@ -1,0 +1,34 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f916a6d67b12f02958130cbf2a4cdb8c498b32b4b1e354f441e368be7630710e",
+  "scope": "backtest/stills-42efe319-c2of2/f01s028-16",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "a boy in a modern blue short-sleeved shirt at a desk, lower right, and a meter-like box with a hanging cable on the left wall"
+    },
+    "B": {
+      "period": "a woman in a short mint dress with bare legs in the lane at right, and many overhead power-style wires across the arch and lane",
+      "story": "the marigold strands hang on a house front beyond the arch, not on the lodging's arched doorway; faint snowflake wallpaper on the near wall and white bars at top and bottom of the frame"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the moodier, deeper framing outweighed its modern dress and wires"
+}

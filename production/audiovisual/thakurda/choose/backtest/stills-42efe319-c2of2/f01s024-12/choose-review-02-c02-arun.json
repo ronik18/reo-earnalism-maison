@@ -1,0 +1,45 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "c8c0d879d92af71437cdaae622e3fdc986389a7f4726131eb0cb90a0e48922c6",
+  "scope": "backtest/stills-42efe319-c2of2/f01s024-12",
+  "reviewer": "c02-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "story": "interior view with a white daylight sky and shutter almost fully open, not low late-afternoon light seen from the lane"
+    },
+    "B": {
+      "anatomy": "bars wobble and bend and the shutter warps in a curve (about x600-940,y10-585)",
+      "story": "blown-out white window against flat brown wall; no late-afternoon glow"
+    },
+    "C": {
+      "anatomy": "a stray pawn-like finial stands on the sill at right (about x1020,y440-740)",
+      "period": "a small slotted box on the far wall beyond the bars (about x935,y250) reads as a modern letterbox or meter"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its warm late-afternoon light outweighed the stray finial and wall box"
+}

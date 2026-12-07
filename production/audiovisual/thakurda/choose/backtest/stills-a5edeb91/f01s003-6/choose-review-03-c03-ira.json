@@ -1,0 +1,35 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "574e4566d7eab3b386685c1e13f13e876bedf0f8fb7bc3acb71fcd998106e507",
+  "scope": "backtest/stills-a5edeb91/f01s003-6",
+  "reviewer": "c03-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "story": "no iron safe is visible through any window, the door is a louvered shutter pair rather than a heavy iron-bound door, and only one small window shows"
+    },
+    "B": {
+      "anatomy": "faint bird sketches are drawn on the wall at bottom left, centre and lower right, one malformed",
+      "period": "a small nameplate with stray lettering beside the door and a loose overhead wire",
+      "story": "no black safe is visible and the door is plain wood without iron banding"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its bird scribbles and nameplate were judged removable by a crop and its several high windows and fuller house front were preferred to A's bare, near-empty door"
+}

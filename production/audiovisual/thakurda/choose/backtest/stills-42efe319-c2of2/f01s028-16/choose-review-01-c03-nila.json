@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f916a6d67b12f02958130cbf2a4cdb8c498b32b4b1e354f441e368be7630710e",
+  "scope": "backtest/stills-42efe319-c2of2/f01s028-16",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3},
+    "B": {"composition": 2, "anatomy": 3, "period": 2, "identity": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "a boy in a modern blue short-sleeved shirt sits at a desk with books at lower right, a bicycle stands in the lane, and a cable runs across the arch; framed notices and the red shop sign carry pseudo-lettering"
+    },
+    "B": {
+      "composition": "plain white bands run along the top and bottom edges, so the picture looks like a broken letterbox; the dark left wall and large dark foreground pedestals at right crowd the frame and pull the eye from the arch",
+      "period": "a tangle of overhead wires fills the arch and the lane beyond, and the wall carries a printed snowflake wallpaper pattern and pseudo-lettered signs",
+      "identity": "the woman in the lane wears a short teal dress with bare legs, which is not Bengali period costume"
+    }
+  },
+  "runner_up_wins_if": "B would win if its white edge bands were a harmless letterbox and the wire tangle were accepted as lane clutter, since it has no modern seated boy"
+}

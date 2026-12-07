@@ -1,0 +1,81 @@
+{
+  "bindings_sha256": "4daac2d501d3daf6e054c21b9b6bf292edebdfd89aa99d0f59bc0446e035a89d",
+  "context": {
+    "narration": "বৃদ্ধ অভিভাবকের প্রতি মাতৃহৃদয়া",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "kusum"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.05
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "এই ক্ষুদ্র বালিকার সকরুণ ছলনায়",
+        "position": "after",
+        "shot": 2,
+        "subject": "Kusum's gentle oval face in close-up, a warm bright smile held steady, her large dark eyes glistening with unshed tears, in soft pale early-morning light from a shuttered window",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s027",
+    "scene_narration": "বৃদ্ধ অভিভাবকের প্রতি মাতৃহৃদয়া এই ক্ষুদ্র বালিকার সকরুণ ছলনায় আমার দুই চক্ষে জল ছল্‌ ছল্‌ করিয়া আসিল। অনেকক্ষণ চুপ করিয়া বসিয়া রহিলাম— অবশেষে ঠাকুর্দ্দা তাঁহার কাহিনী সমাপন করিয়া চলিয়া আসিলে আমার প্রতারণার বমালগুলি লইয়া বালিকার নিকট উপস্থিত হইলাম এবং নিঃশব্দে তাহার সম্মুখে সমস্ত রাখিয়া বাহিরে চলিয়া আসিলাম। বর্ত্তমান কালের প্রথানুসারে অন্যদিন বৃদ্ধকে দেখিয়া কোন প্রকার অভিবাদন করিতাম না— আজ তাঁহাকে প্রণাম করিলাম। বৃদ্ধ নিশ্চয় মনে ভাবিলেন, গতকল্য ছোট লাট তাঁহার বাড়িতে আসাতেই সহসা তাঁহার প্রতি আমার ভক্তির উদ্রেক হইয়াছে। তিনি পুলকিত হইয়া শতমুখে ছোটলাটের গল্প বানাইয়া বলিতে লাগিলেন— আমিও কোন প্রতিবাদ না করিয়া তাহাতে যোগ দিলাম। বাহিরের অন্য লোক যাহারা শুনিল তাহারা এ কথাটাকে আদ্যোপান্ত গল্প বলিয়া স্থির করিল, এবং সকৌতুকে বৃদ্ধের সহিত সকল কথায় সায় দিয়া গেল।",
+    "scene_spine": "Moved to tears by Kusum's tender make-believe for her grandfather, the narrator silently lays the stolen treasures before her, then humbles himself by bowing to the old man and joins in his inflated stories while the neighbours take it all for a tale.",
+    "shot": 1,
+    "shot_intent": {
+      "bible_refs": [
+        "kusum",
+        "kailas"
+      ],
+      "camera": {
+        "ease": "both",
+        "move": "drift",
+        "pan_x": 0.04,
+        "zoom": 0.03
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "Kusum, a slender young Bengali woman in a faded blue cotton sari with a long plait, seated on the edge of the low chouki beside Kailas babu in white, who talks with his hands resting on his knees, she gazing up at him with tender, bright, encouraging eyes, in pale early-morning light",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      0.0,
+      4.061
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "00caab1f2df5e52769e9e40a25b41b76220c6452b3883362b508f78fbe876e9a",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s027-1",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

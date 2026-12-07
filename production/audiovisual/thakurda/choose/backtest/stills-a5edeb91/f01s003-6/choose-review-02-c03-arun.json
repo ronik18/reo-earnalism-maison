@@ -1,0 +1,34 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "574e4566d7eab3b386685c1e13f13e876bedf0f8fb7bc3acb71fcd998106e507",
+  "scope": "backtest/stills-a5edeb91/f01s003-6",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "story": "one low door-like opening with louvred shutters and a single glazed window at left; no heavy iron-bound shut door, no open ground-floor window and no black iron safe corner, and only one window rather than a high-windowed front"
+    },
+    "B": {
+      "period": "a small plaque with stray lettering beside the blue door, outlined bird doodles drawn on the wall in three places, and power-style cables strung across the facade",
+      "story": "the door is panelled wood without iron binding, the ground-floor window is shuttered shut, and no black iron safe corner is visible"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its multi-window facade read as the high-windowed solid house and the plaque, doodles and wires were treated as removable"
+}

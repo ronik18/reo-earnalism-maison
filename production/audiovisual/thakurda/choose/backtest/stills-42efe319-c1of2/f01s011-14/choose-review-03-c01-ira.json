@@ -1,0 +1,38 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "bf251d67f6a198206965ec9cdd7020dbfafd3bb69917680e783e020d19f67ad6",
+  "scope": "backtest/stills-42efe319-c1of2/f01s011-14",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 2,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "composition": "four sharp neighbours behind compete with the foreground face; the face is cropped hard at top and right so it is not a clean close-up",
+      "story": "brow set in a hard glare with a pipe stem at the mouth, not politely blank; the crowd dilutes the single face"
+    }
+  },
+  "runner_up_wins_if": "B would win only if C's hanging lantern cord reads as an electric flex and its blue-grey eyes on the background man pull attention; B has the grille window, scroll and fuller moustached face."
+}

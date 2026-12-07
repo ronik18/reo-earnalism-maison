@@ -1,0 +1,25 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "fe471164c95dcf71c34a692ac43d73f3d25a4e7bea2c7dec410bb22e13a03695",
+  "scope": "backtest/stills-42efe319-c1of2/f01s011-16",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 2, "period": 2, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "a second bearded head pokes out directly behind the left neighbour's shoulder at upper left, fusing two figures into one cluster",
+      "story": "two neighbours at left instead of the one the shot asks for, though the gap to Kailas babu and hands on knees are right"
+    },
+    "B": {
+      "anatomy": "a stray red shape and a white sliver lie under Kailas babu's foot at bottom centre, and his lower legs do not resolve into feet",
+      "period": "a plump orange-red sofa, a made-up bed with a modern pillow and a faint ghost sketch on the wall at centre read as modern or stray",
+      "identity": "Kailas babu wears grey trousers and an open-collar shirt, not the period dress of the neighbouring shots",
+      "story": "two neighbours rather than one, and Kailas babu leans sideways on a sofa rather than sitting on his low divan"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's overlapping second head were read as a deliberate background figure and B's sofa and trousers as harmless"
+}

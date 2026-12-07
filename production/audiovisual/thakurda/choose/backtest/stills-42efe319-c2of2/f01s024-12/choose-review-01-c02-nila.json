@@ -1,0 +1,26 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "c8c0d879d92af71437cdaae622e3fdc986389a7f4726131eb0cb90a0e48922c6",
+  "scope": "backtest/stills-42efe319-c2of2/f01s024-12",
+  "reviewer": "c02-nila",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "story": 3},
+    "C": {"composition": 4, "anatomy": 3, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "story": "the sky behind the bars is blown out to flat white, not low late-afternoon light, and the shutter is fully open rather than half closed; the right half of the frame is empty wall"
+    },
+    "B": {
+      "anatomy": "the open shutter's inner edge bows in a smooth curve as if melted, and the iron bars wobble and vary in width, centre and right of the window"
+    },
+    "C": {
+      "story": "winner look: the lane is seen from inside the room, not from the lane, and the shutter stands fully open; the low orange light and barred window are right",
+      "period": "winner look: a small boxy fitting on the far wall and a dangling wire on the right are minor; the finial on the sill reads as a bollard-like ornament and is harmless"
+    }
+  },
+  "runner_up_wins_if": "B would win if its warped shutter and wavering bars were seen as hand-drawn charm and the outside-the-window view were weighed above the picture quality"
+}

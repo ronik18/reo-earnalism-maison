@@ -1,0 +1,28 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "c5df24d290aa905ffdbbe76b3b501e740e970522b626ab8eae80b33fb138a742",
+  "scope": "backtest/stills-42efe319-c2of2/f01s026-6",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "B": {"composition": 2, "anatomy": 2, "period": 3, "identity": 3, "story": 2},
+    "C": {"composition": 3, "anatomy": 2, "period": 2, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "story": "winner look: rack with two cloths, brass pot on a red floor and an open dark doorway all match the brief; a thin cord on the floor by the right door is the only loose detail and reads as a rope end"
+    },
+    "B": {
+      "composition": "flat, nearly empty wall with no shaft of pale-gold light; objects line up along the back wall and the right edge is cluttered",
+      "anatomy": "the table at lower right is fused with a barrel-like vessel beneath it and a pot sits on top, so the legs and body merge",
+      "story": "the cloth is tied by strings to a bar and reads as a banner; the brass pot is on a stand, not on the floor, and there is no sense of early-morning light"
+    },
+    "C": {
+      "anatomy": "the upper cloth hangs from a short stick that floats above the rack's crossbar with no support, and a brown peg or bone shape juts from the left wall",
+      "period": "the spouted brass vessel at lower right reads as a modern kettle or teapot, not a brass water pot; scribble marks on the right wall look like stray lettering"
+    }
+  },
+  "runner_up_wins_if": "C would win if its hanging cloth were read as a plain rack with a towel draped and its kettle accepted as a brass pot, since its light shaft is the strongest"
+}

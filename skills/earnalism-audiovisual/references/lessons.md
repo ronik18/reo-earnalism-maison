@@ -143,3 +143,16 @@ advice (L1-L11) and print when `plan-shots` runs.
   look at the contact sheets before spending another take. Gates stay reports; picks are the owner's.
 - Build the next take's spec by copying the last one and changing key, seed (+2 per take) and continue_from; `job film_clips` prints a
   different id in its "Next" hint than the job directory it builds: use the directory name for `modal-request`.
+
+## P4 backtest of the pick judge on the owner's stills picks (Thakurda, 7 Dec 2026)
+
+- 44 sets (three or more candidates, the owner's own picks as truth), each reviewed blind by two model critics and one devil's advocate
+  (12 sub-agents of one tier, same model family: `independence` in the report says so). Result: agree 8 of 44 (18%); the bar is 70%, so
+  `stills_apply_enabled` stays false under policy v1. Of the 16 sets where the judge named a winner it matched the owner on 8 (50%);
+  in 28 sets the critics split, so no winner was named and each counts as a disagreement.
+- The owner's picks skew late: candidate 3 in 27 sets, 2 in 14, 1 in 3. "Take the last candidate" would have matched 61%. Candidate numbers
+  are generation order, which the blind sheets hide; the judge cannot know what the owner knows about later redos. Do not tune the
+  rubric weights from this alone: first test whether the owner's picks follow the identity and period dimensions the critics scored
+  lowest (`eav evolve` takes one change a round and must log it).
+- Cost lesson: 132 reviews took about 15 minutes with 12 parallel sub-agents of 11 sets each; a smaller sample (the 16 decided sets plus
+  8 split ones) would have told the same story. Stills stay a recommendation; clips apply is unaffected.

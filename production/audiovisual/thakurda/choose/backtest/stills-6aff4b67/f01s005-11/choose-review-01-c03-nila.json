@@ -1,0 +1,26 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "df58f9f411822a9aabcc8c584103393969fc46b0536ceb1faae43f5c06eab71e",
+  "scope": "backtest/stills-6aff4b67/f01s005-11",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "both brown walls carry doodle-like triangles, crosses and a drawn column or lamp shape at right that read as stray marks or lettering",
+      "story": "there is no young lad: the two men behind him are a middle-aged man with joined palms and an old man with a stick; Kailas's hands are out of frame"
+    },
+    "B": {
+      "story": "winner look: a smiling Kailas in white with a bamboo stick, a young lad at left and an old man with a stick at right match the brief; the lad is small and half cut by the door frame at the left edge, and Kailas's forearm below the stick hand looks a little long"
+    },
+    "C": {
+      "story": "two old men with sticks stand at right and no young lad is present; the brief's lad is missing"
+    }
+  },
+  "runner_up_wins_if": "C would win if the missing lad mattered less than its cleaner, wider doorway composition and the clear warm midday light on the courtyard"
+}

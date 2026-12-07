@@ -1,0 +1,36 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f14133e804fa811a495a19348185ddc1de35515fce135a4999a4fda389cee166",
+  "scope": "backtest/stills-42efe319-c2of2/f01s021-11",
+  "reviewer": "c02-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 1,
+      "story": 2
+    },
+    "B": {
+      "composition": 2,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "the friend is a faceless black silhouette inside a hooded cloak, hands unreadable; Kailas's reaching hand is clumsy",
+      "identity": "Kailas wears a purple coat with bare grey hair: no white jamajora, no pagri, head not dipped",
+      "story": "the friend stands rather than sits on the shawl-covered chouki; no joined hands"
+    },
+    "B": {
+      "composition": "black bars across top and bottom of the frame",
+      "identity": "Kailas is in a beige tunic with bare grey hair, no pagri, head turned up in profile not dipped low"
+    }
+  },
+  "runner_up_wins_if": "A would win only if the silhouetted standing friend were acceptable and B's bars were fatal"
+}

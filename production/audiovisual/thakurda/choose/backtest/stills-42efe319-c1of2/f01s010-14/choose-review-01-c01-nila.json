@@ -1,0 +1,41 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "9df7c1d0f336afebb85b170c75694305b74e698e59d83841aeb8e6a630d0aa7f",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-14",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 4,
+      "identity": 3,
+      "story": 4
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "rectangular wall switch plate left of centre and a boxy glowing lamp shade on the pedestal, lower left",
+      "story": "gaze meets the camera rather than being lowered; smirk-like expression, eyes not glistening"
+    },
+    "B": {
+      "period": "stray lettering on a framed sign upper left (RDNEL YOREE)"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its sign lettering were legible period signage and not generated text"
+}

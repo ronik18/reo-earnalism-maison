@@ -1,0 +1,101 @@
+{
+  "bindings_sha256": "cfcd813f0a365410ad5a88d74e8dd47485d759679e3d5b40c14e5af0d5f7de21",
+  "context": {
+    "narration": "এই জন্য কাহারও সহিত",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": 0.05,
+          "zoom": 0.03
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "কুশলসংবাদ জিজ্ঞাসা করিয়া হবে তাঁহার শিষ্টতা বিরাম লাভ করিত।",
+        "position": "before",
+        "shot": 13,
+        "subject": "one green tulsi plant in a clay pedestal beside a brass water pot on a lane doorstep, in warm midday light",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "kailas",
+          "neighbours"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "তাঁহার দেখা হইলে একটা সুদীর্ঘ প্রশ্নোত্তরমালার সৃষ্টি হইত;",
+        "position": "after",
+        "shot": 15,
+        "subject": "Kailas babu leaning slightly forward with a smile, a moustached neighbour answering, standing a pace apart in the arched doorway, a paper-wrapped tobacco packet tucked at the neighbour's waist, in midday light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s005",
+    "scene_narration": "তখন বয়স অল্প ছিল সেই জন্য এইরূপ তর্ক করিতাম রাগ করিতাম— এখন বয়স বেশী হইয়াছে এখন মনে করি, ক্ষতি কি! আমার ত বিপুল বিষয় আছে, আমার কিসের অভাব? যাহার কিছু নাই, সে যদি অহঙ্কার করিয়া সুখী হয়, তাহাতে আমার ত শিকি পয়সার লোকসান নাই, বরং সে বেচারার সান্ত্বনা আছে। ইহাও দেখা গিয়াছে আমি ব্যতীত আর কেহ কৈলাস বাবুর উপর রাগ করিত না। কারণ, এত বড় নিরীহ লোক সচরাচর দেখা যায় না। ক্রিয়াকর্ম্মে সুখে দুঃখে প্রতিবেশীদের সহিত তাঁহার সম্পূর্ণ যোগ ছিল। ছেলে হইতে বৃদ্ধ পর্য্যন্ত সকলকেই দেখা হইবামাত্র তিনি হাসিমুখে প্রিয় সম্ভাষণ করিতেন— যেখানে যাহার যে কেহ আছে সকলেরই কুশলসংবাদ জিজ্ঞাসা করিয়া হবে তাঁহার শিষ্টতা বিরাম লাভ করিত। এই জন্য কাহারও সহিত তাঁহার দেখা হইলে একটা সুদীর্ঘ প্রশ্নোত্তরমালার সৃষ্টি হইত; ভাল ত? শশি ভাল আছে? আমাদের বড় বাবু ভাল আছেন? মধুর ছেলেটির জ্বর হয়েছিল শুনে ছিলুম সে এখন ভাল আছে ত? হরিচরণ বাবুকে অনেককাল দেখিনি তাঁর অসুখ বিসুখ কিছু হয় নি? তোমাদের রাখালের খবর কি? বাড়ির এঁয়ারা সকলে ভাল আছেন? ইত্যাদি।",
+    "scene_spine": "The narrator, now older, thinks his old anger at Kailas babu's pride was pointless, and recalls that the whole lane loved the harmless old man, who greeted every neighbour with a long chain of kind questions after their families.",
+    "shot": 14,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas"
+      ],
+      "camera": {
+        "ease": "both",
+        "move": "drift",
+        "pan_x": 0.05,
+        "zoom": 0.03
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "Kailas babu in his white chadar approaching a neighbour's doorstep, seen at an angle from the side as he raises one hand in greeting, in midday light",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      56.613,
+      58.798
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "bc5c0c21bc1bd1c7f63cb903d1868e79fed464e8f129cc38809500cb824b534b",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-14",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

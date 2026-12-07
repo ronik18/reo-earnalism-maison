@@ -1,0 +1,25 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f14133e804fa811a495a19348185ddc1de35515fce135a4999a4fda389cee166",
+  "scope": "backtest/stills-42efe319-c2of2/f01s021-11",
+  "reviewer": "c02-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 2, "identity": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "friend's face under the hat is a flat black void with no features; hat floats over a hooded cloak; Kailas's right hand is splayed in mid-air behind his back instead of joined in front",
+      "period": "friend wears a wide-brimmed hat over a hooded cloak, a stage-wizard silhouette rather than a tall black top hat; window is a plain white-lattice casement, not the barred window",
+      "identity": "Kailas wears a plum-purple robe and bare grey head, no white jamajora and no folded pagri",
+      "story": "head upright looking aside, not dipped low, and hands not joined; the friend stands before a red bed, not seated on the shawl-covered chouki"
+    },
+    "B": {
+      "identity": "Kailas is in a tan shirt with bare grey head, no white jamajora coat and no folded pagri",
+      "story": "Kailas's head is upright in side glance, not dipped low, and his hands are not visible joined; the friend's hands are joined instead"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its blank-faced silhouette is read as a deliberate backlit figure, its cloaked friend as acceptable top-hat shorthand, and B's thin letterbox bars and tan shirt are penalised more heavily; honestly B is the safer, cleaner frame."
+}

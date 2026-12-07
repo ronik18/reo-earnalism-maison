@@ -1,0 +1,29 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "7a1341811227dd790bedae0edc6505abd89e0c6bde5cf19839c98baa6e95a8d8",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-2",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 2, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 1, "identity": 3, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "old man's eyes diverge (wall-eyed) at upper centre and the raised hand has an odd thumb plus index pairing at left",
+      "period": "shirt pocket carries a small pen-like emblem and a fringed electric-style lamp shade stands at the right edge",
+      "story": "the three neighbours face the camera instead of showing their backs, and the old man lounges rather than half-rising"
+    },
+    "B": {
+      "period": "scribbled lettering 'TURNEY EARNNI' on the wall at upper left, a '30m' mark near centre and a lettered framed sheet at right",
+      "story": "only two neighbours instead of three, both facing the camera, and none stepping into the lane"
+    },
+    "C": {
+      "period": "pseudo-script lettering on the framed poster at upper left is stray text",
+      "story": "reads as a medium shot, four men face the camera, the old man sits upright with no lifted finger and is not half-risen"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its wall-eyed gaze were a downscale artefact and the lamp and pocket emblem were judged harmless"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "d718ed79261bc3b6e160b212d232736c79e077f2f2f3810d6509184a1f46be98",
+  "scope": "backtest/stills-42efe319-c2of2/f01s019-4",
+  "reviewer": "c02-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 4, "anatomy": 3, "period": 4, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "story": 2},
+    "C": {"composition": 2, "anatomy": 2, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "winner look: both eyes and the visible ear are well formed, no fused features; the side glance carries the trace of mischief"
+    },
+    "B": {
+      "anatomy": "face is squared and flat; the far ear is a tiny sliver and the nose-to-moustache join is crude, centre of frame",
+      "story": "the glare reads angry and wide-eyed, with no solemn quoting tone or mischief in the eyes"
+    },
+    "C": {
+      "composition": "thin black letterbox bars at the top and bottom edges, and the face is cropped tight at the top",
+      "anatomy": "the eyes have different sizes and gaze directions, and the nose is lopsided, centre of frame",
+      "story": "the expression is alarmed and worried, not earnest and solemn with mischief; a stray figure reading a sheet distracts at lower right"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its alarmed look were taken as the quoting beat and the letterbox bars were trimmed away"
+}

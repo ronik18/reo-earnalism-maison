@@ -1,0 +1,45 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "69e5fa5ec0989e9f7cc3a044c8ee7bfa2c8082a4891db74f49a3f9e171974bee",
+  "scope": "backtest/stills-42efe319-c2of2/f01s023-3",
+  "reviewer": "c02-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "right-hand profile edge swells past the nose line from cheek to jaw and the far eye is a single stroke (about x880-970,y250-600)"
+    },
+    "B": {
+      "anatomy": "winner look: head thrown back, eyes shut, upper teeth, tongue; brows and eyelid highlights are slightly doubled but readable",
+      "period": "candles and a framed picture behind are in period"
+    },
+    "C": {
+      "anatomy": "canines drawn as fangs and orange glow patches across both eyelids and forehead (about x520-760,y150-300)",
+      "identity": "gaunt, menacing look, not a handsome young man"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its profile swell were read as a laughing cheek and its plain wall were wanted over B's busy background"
+}

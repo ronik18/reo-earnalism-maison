@@ -1,0 +1,21 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "07800bc191ee1b9b281d1ba480903ee5a934d961d91e68ef389090dc67ad5c64",
+  "scope": "backtest/stills-42efe319-c2of2/f01s026-12",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "loose cable-like wires sag across the back wall behind her and a bulb-like wall lamp with a framed scrawl hangs at upper left"
+    },
+    "B": {
+      "story": "her eyes look up but her brows are drawn up in the middle, reading as worry or pleading rather than shining delight"
+    }
+  },
+  "runner_up_wins_if": "A would win if its sagging back-wall cables read as rope or cord rather than wiring and its brighter expression counted for more than B's clean period detail"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "53ac9b8b5652d00d37a81e16d9141068f7cb5412a4d5e6c02702b2d6bfc346b3",
+  "scope": "backtest/stills-42efe319-c2of2/f01s024-2",
+  "reviewer": "c02-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "story": "the carriage comes straight toward us with its driver visible and is mid-size, not a tiny dark shape rolling away; one horse, not a pair; long hard shadows rather than flat white midday light"
+    },
+    "B": {
+      "anatomy": "seen from behind, the horse appears in front of the cab between the wheels with only two hind legs showing, so it overlaps the carriage the wrong way round; the body and tail merge into the cab shadow"
+    }
+  },
+  "runner_up_wins_if": "A would win only if B's horse-in-front-of-cab overlap is judged a real anatomy fault that outweighs A's wrong direction of travel; A has a rigid, correct horse-before-carriage build and a clean brick lane, while B has the right direction and a longer, hazier lane."
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "05e4bea8f5b0034112b7a429a72f008c7624b5743c23911285dc5a7f387c2e54",
+  "scope": "backtest/stills-42efe319-c2of2/f01s020-11",
+  "reviewer": "c02-ira",
+  "role": "devils_advocate",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 1},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 3},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "identity": "single grey-bearded man in a skull-cap-like wrap; no silk jamajora coat and folded pagri pair, cannot be Kailas with Ganesh",
+      "story": "only one figure; no second man standing stiffly a step behind, so the pair of the brief is missing"
+    },
+    "B": {
+      "identity": "right-hand man (Ganesh) is bare-chested under a single draped cloth, no white shirt under the chadar; his moustache is smooth grey, not stubble"
+    },
+    "C": {
+      "story": "front man grins slyly with head tilted, not upright and solemn; rear man stands easy with a hand on his hip, not stiffly behind"
+    }
+  },
+  "runner_up_wins_if": "C would win only if B's bare-chested rear man is judged a costume break against the neighbouring shot (white shirt and chadar) that outweighs C's relaxed, smirking front man; C is the costume-faithful pair."
+}

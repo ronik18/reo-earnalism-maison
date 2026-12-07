@@ -1,0 +1,29 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "0564be63ecda42ebf2ca7809bebc0604db3c9fc9f2dc302c29548c1bbed5e99d",
+  "scope": "backtest/stills-42efe319-c1of2/f01s008-7",
+  "reviewer": "c00-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 4, "anatomy": 3, "period": 2, "identity": 4, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 1, "identity": 2, "story": 3},
+    "C": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "a round glass globe pendant like an electric bulb hangs at the top centre, and a upholstered armchair sits in the middle ground",
+      "story": "the neighbour holds nothing at chest height; the paper bundle sits on a chair behind with garbled scribbles on its wrapper"
+    },
+    "B": {
+      "period": "a white column radiator stands beside the window at mid left, plus a framed colour portrait; a modern object in the world",
+      "identity": "a third, young bearded man sits in the middle, and the moustached neighbour is cropped by the left edge, face half out of frame",
+      "composition": "three-way split with the neighbour cut off at the left; the brief's clear gap between two men is lost"
+    },
+    "C": {
+      "period": "Kailas's robe has a shawl collar and sash like a modern bathrobe, and the men wear sleeveless toga-like tunics",
+      "identity": "the neighbour has a goatee, not the moustached cotton-shirt man of the brief, and a second man with a fan is added"
+    }
+  },
+  "runner_up_wins_if": "C would win only if the bundle held at chest height outweighed A's pendant lamp and missing bundle, and the bathrobe and toga drapes were read as stylisation"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "69e5fa5ec0989e9f7cc3a044c8ee7bfa2c8082a4891db74f49a3f9e171974bee",
+  "scope": "backtest/stills-42efe319-c2of2/f01s023-3",
+  "reviewer": "c02-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "story": 3},
+    "B": {"composition": 4, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "C": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "the face is turned in odd profile: the nose melts into the cheek and the jaw line bulges at the right edge of the face, only one eye is drawn, and the upper teeth form a single flat band"
+    },
+    "B": {
+      "anatomy": "winner look: both eyes are shut and crinkled, ears and teeth are whole, and the nose is blunt but readable; the white collar ring at the neck is odd but small",
+      "period": "winner look: candles, a framed picture and a plain collar, with nothing modern"
+    },
+    "C": {
+      "anatomy": "the canines read as fangs and there are bright orange patches painted across the eyelids and forehead, centre of frame",
+      "story": "the staging suits the plain whitewashed wall and thin light bar, but the low angle and fangs read as a grimace more than a laugh"
+    }
+  },
+  "runner_up_wins_if": "C would win if its fanged teeth and orange eyelid patches were judged a stylised light effect, since its plain wall and light bar match the brief best"
+}

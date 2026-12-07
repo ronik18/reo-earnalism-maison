@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "8b20cb34d1414fc50e8d526a3999010a16e088c3517b0f3636e670fc9e263750",
+  "scope": "backtest/stills-42efe319-c2of2/f01s018-11",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "stray partial lettering on the dark signboard at the top left corner of the frame"
+    },
+    "B": {
+      "period": "the walker in the lane at centre wears a pale blue short-sleeved collared shirt and trousers that read as modern",
+      "identity": "the face is clean-shaven under a cap, unlike the white-moustached, bearded Kailas babu of the neighbouring shots",
+      "story": "only one brow is lifted and the gaze slides sideways with a quiet smile, so it is not eager and questioning"
+    }
+  },
+  "runner_up_wins_if": "B would win only if A's signboard lettering were judged a defect that outweighs B's off-model face and modern walker"
+}

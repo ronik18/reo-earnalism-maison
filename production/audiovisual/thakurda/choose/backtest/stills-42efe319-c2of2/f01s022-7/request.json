@@ -1,0 +1,99 @@
+{
+  "bindings_sha256": "582a0854d629dd657906fb55fa95cc242da9c4d933b05c4a6c91d6b8b8c1d46d",
+  "context": {
+    "narration": "মুহূর্ত্তের মধ্যেই বাঙ্গালীর এই ছদ্মবেশ ধরিতে পারিত।",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "ganesh",
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "এবং তাঁহার গর্ব্বান্ধ প্রাচীন ভৃত্যটি ছাড়া আর সকলেই",
+        "position": "before",
+        "shot": 6,
+        "subject": "Ganesh, a wiry old servant in a clean white dhoti and shirt, a cut-glass and silver rose-water sprinkler in his right hand against his chest and a small silver perfume box in his left, chin lifted proudly, standing at attention behind Kailas babu in his white jamajora and pagri, who bows with joined palms, in midday light",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "friend",
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": 0.05,
+          "zoom": 0.03
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "দশমিনিট কাল ঘাড় নাড়িয়া আমার বন্ধু গাত্রোত্থান করিলেন",
+        "position": "after",
+        "shot": 8,
+        "subject": "the disguised friend rising stiffly from the shawl-covered chouki in his tall black top hat, the shawl rumpled beneath and behind him, Kailas babu in white jamajora and pagri bowing at one side, in bright midday light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s022",
+    "scene_narration": "আমার বন্ধু দীর্ঘ হ্যাট্‌ সমেত অত্যন্ত গম্ভীরভাবে মাথা নাড়িতে লাগিলেন। ইংরাজ কায়দা-অনুসারে এরূপ স্থলে মাথায় টুপি না থাকিবার কথা কিন্তু আমার বন্ধু ধরা পড়িবার ভয়ে যথাসম্ভব আচ্ছন্ন থাকিবার চেষ্টায় টুপি খোলেন নাই। কৈলাসবাবু এবং তাঁহার গর্ব্বান্ধ প্রাচীন ভৃত্যটি ছাড়া আর সকলেই মুহূর্ত্তের মধ্যেই বাঙ্গালীর এই ছদ্মবেশ ধরিতে পারিত। দশমিনিট কাল ঘাড় নাড়িয়া আমার বন্ধু গাত্রোত্থান করিলেন এবং পূর্ব্বশিক্ষামত চাপ্‌রাসিগণ সোনার রেকাবীসুদ্ধ আসরফির মালা, চৌকি হইতে সেই শাল, এবং ভৃত্যের হাত হইতে গোলাপপাশ এবং আতরদান সংগ্রহ করিয়া ছদ্মবেশীর গাড়িতে তুলিয়া দিল— কৈলাস বাবু বুঝিলেন ইহাই ছোটলাটের প্রথা। আমি গোপনে এক পাশের ঘরে লুকাইয়া দেখিতেছিলাম এবং রুদ্ধ হাস্যবেগে আমার পঞ্জর বিদীর্ণ হইবার উপক্রম হইতেছিল।",
+    "scene_spine": "The disguised friend nods gravely in his top hat for ten minutes, then rises, and the peons carry the shawl, the gold plate, the sprinkler and the perfume box out to his carriage while Kailas babu takes it for the Lieutenant-Governor's custom and the narrator, hidden in a side room, nearly bursts with suppressed laughter.",
+    "shot": 7,
+    "shot_intent": {
+      "camera": {
+        "ease": "both",
+        "move": "push_in",
+        "pan_x": 0.0,
+        "zoom": 0.03
+      },
+      "framing": "wide",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "through an iron-barred window the sleeping noon lane, every shutter closed, a black carriage and two bay horses waiting at an arched doorway, a bare empty lane in flat white noon light",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      23.162,
+      27.227
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "e5aa6ee2c6674496450ed180d0bda88c7fd0404ebe212c55e5b5e1fa3af78e09",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s022-7",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

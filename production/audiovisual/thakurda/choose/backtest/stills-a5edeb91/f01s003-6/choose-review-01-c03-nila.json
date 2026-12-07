@@ -1,0 +1,24 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "574e4566d7eab3b386685c1e13f13e876bedf0f8fb7bc3acb71fcd998106e507",
+  "scope": "backtest/stills-a5edeb91/f01s003-6",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 2, "period": 3, "identity": 3, "story": 1},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "composition": "one flat framed door fills the centre against an empty plain wall, with a small window cut off at the left edge; no depth and no sense of a high, solid house front",
+      "anatomy": "the door is incoherent: louvered shutter leaves flank a plain panel door with a knob on the panel and a second knob on the right shutter, so the object parts are muddled",
+      "story": "no high windows, no iron-bound heavy door and no black iron safe through an open ground-floor window; it reads as a shuttered window or cupboard, not the solid house"
+    },
+    "B": {
+      "period": "a sagging cable runs across the wall and down at upper right, a small plaque at mid-left carries pseudo-lettering, and chalk-like bird doodles are drawn on the wall in two places",
+      "story": "a solid front with upper windows and a shut double door matches the house, but there is no open ground-floor window with a black iron safe corner, and the door is plain wood, not iron-bound"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its calm, clean facade and absence of wires and doodles counted for more than B's clear house front with high windows"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "e5aa6ee2c6674496450ed180d0bda88c7fd0404ebe212c55e5b5e1fa3af78e09",
+  "scope": "backtest/stills-42efe319-c2of2/f01s022-7",
+  "reviewer": "c02-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "three horses (one black, two bay) with legs fused together at right (about x850-1040,y430-600); carriage stands apart without horses attached",
+      "story": "three horses, not two bay; carriage and horses not waiting together at one arch"
+    },
+    "B": {
+      "period": "rectangular white-panel wall lamps either side of the arch (about x450,y295 and x890,y290) read as modern floodlights",
+      "story": "winner look: iron-barred window, closed shutters both sides, black carriage and two bay horses at the arch; second horse's head is clipped by a bar"
+    }
+  },
+  "runner_up_wins_if": "A would win only if B's wall lamps were judged a fatal modern object and its horses overlapping"
+}

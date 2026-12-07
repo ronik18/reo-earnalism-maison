@@ -1,0 +1,30 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "e8f9878d2435b2210d6b7e3bffe6c185a6bfb0b89404bcd13d206bda83d16f72",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-15",
+  "reviewer": "c00-nila",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 1, "period": 2, "identity": 2, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "identity": "Kailas is clean-shaven in a collared shirt; the neighbours carry the white chadars and he has no beard or moustache",
+      "story": "five bearded men stand in a row, arms crossed, not one moustached neighbour answering a pace apart; no tobacco packet at any waist"
+    },
+    "B": {
+      "anatomy": "Kailas's eyes are blank white ovals with no pupils or irises, centre-left of frame",
+      "period": "stray lettering 'st' at the lower left edge and a smeared orange paint streak down the left edge",
+      "identity": "Kailas is bald on top and clean-shaven in a grey collared shirt, unlike the bearded old man of the neighbouring shots",
+      "story": "four or five neighbours crowd the arch; no single moustached answerer, no tobacco packet at a waist"
+    },
+    "C": {
+      "period": "vertical glyph-like marks on the left door-jamb, a stray lettering artefact; black letterbox bars top and bottom",
+      "story": "four neighbours stand in the arch; none clearly a single moustached answerer, no paper-wrapped packet at a waist"
+    }
+  },
+  "runner_up_wins_if": "A would win only if the clean-shaven Kailas matched the bible and the stray lettering on C's jamb were judged a flaw"
+}

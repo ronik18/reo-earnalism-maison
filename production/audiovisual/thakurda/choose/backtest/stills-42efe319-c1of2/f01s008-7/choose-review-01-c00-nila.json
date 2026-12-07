@@ -1,0 +1,30 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "0564be63ecda42ebf2ca7809bebc0604db3c9fc9f2dc302c29548c1bbed5e99d",
+  "scope": "backtest/stills-42efe319-c1of2/f01s008-7",
+  "reviewer": "c00-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 1, "identity": 2, "story": 2},
+    "C": {"composition": 2, "anatomy": 3, "period": 3, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "a round white glass globe hangs from a cord at the top centre and reads as an electric bulb",
+      "story": "the moustached neighbour is in profile at left with a clear gap, as asked, but his hands hold nothing; the tobacco bundle sits on a chair behind him beside an odd drum-shaped object, and neither man is smiling warmly"
+    },
+    "B": {
+      "period": "a white column radiator stands against the back wall, a modern heating object; the paper bundle carries scribbled stray lettering",
+      "identity": "a third, young bearded man sits in the middle ground and is not in the brief; the moustached neighbour is cropped at the left edge, his face only half in frame",
+      "story": "the bundle in his hand is small, not thick at chest height, and the neighbour is not the clear subject facing Kailas"
+    },
+    "C": {
+      "composition": "three figures plus a fan, pot and patterned panel crowd the frame; the neighbour is cropped at the left edge and the eye wanders between the fan and Kailas",
+      "identity": "the left man has a goatee and no moustache of the brief's neighbour, in a sleeveless cloth; a second man in a cap with a fan is extra; Kailas wears a bathrobe-like gown",
+      "story": "the bundle is a thin stack of papers, not a thick brown-paper packet, and no gap-and-smile exchange with Kailas at right"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its richer period dress outweighed its crowded frame and the extra fan-bearer were read as the neighbour"
+}

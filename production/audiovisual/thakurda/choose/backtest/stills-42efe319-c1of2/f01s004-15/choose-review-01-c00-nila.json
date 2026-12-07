@@ -1,0 +1,24 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "43d20bd93dd1e2b6cabb3f548df1d4844e163093d8f3795c64a06ff2cb7ccf04",
+  "scope": "backtest/stills-42efe319-c1of2/f01s004-15",
+  "reviewer": "c00-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 2, "identity": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "garment reads as a sleeveless tank or sack; a dark muddy blob at its lower third looks like a melted fold, not a hem",
+      "period": "hangs from a wire coat hanger with orange tips (modern), not a wooden peg; a faint stray signature scrawl at the bottom right corner",
+      "identity": "shape is a vest or tunic, not a short dhoti; no hem-above-floor read, it hangs mid-air",
+      "story": "the dhoti-above-the-knee idea is lost; the garment looks like an undershirt"
+    },
+    "B": {
+      "identity": "garment reads as a skirt or shorts rather than a dhoti; hung from clothes pegs on a pole, not a single wooden peg"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its hanger were not a modern wire hanger and the garment read as a dhoti"
+}

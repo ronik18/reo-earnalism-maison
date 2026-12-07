@@ -1,0 +1,37 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "fe471164c95dcf71c34a692ac43d73f3d25a4e7bea2c7dec410bb22e13a03695",
+  "scope": "backtest/stills-42efe319-c1of2/f01s011-16",
+  "reviewer": "c01-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "a second turbaned head sits directly behind the left neighbour head with no visible body, upper left, reading as a fused double figure",
+      "story": "two neighbours at left instead of the single cross-legged man requested"
+    },
+    "B": {
+      "anatomy": "a stray red shape and a white shoe-like form at the bottom centre by the old man foot; the left neighbour is cropped by the frame edge",
+      "period": "modern red sofa and grey trousers with a collared shirt on the old man, right; faint ghost sketch marks on the wall at centre",
+      "identity": "old man in trousers and collared shirt rather than a plain white kurta and dhoti",
+      "story": "two neighbours plus a bed, no single neighbour facing him across a clear gap"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the double head in A were counted fatal and its sofa and trousers were read as a plain divan and dhoti"
+}

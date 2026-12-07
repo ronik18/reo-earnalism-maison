@@ -1,0 +1,28 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "618f2da071ad72fd86aaa5dfc868a49187448156740ea5f550b56c0f4dfbdfc2",
+  "scope": "backtest/stills-42efe319-c2of2/f01s018-18",
+  "reviewer": "c02-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 1, "identity": 3, "story": 1},
+    "B": {"composition": 3, "anatomy": 2, "period": 2, "identity": 3, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "two modern motor scooters parked in the lane, centre right and far centre; overhead cable bundle",
+      "story": "no pair of pumps on the threshold; a single bell-shaped bollard stands in the doorway instead"
+    },
+    "B": {
+      "anatomy": "two identical cross-topped chess-piece-like objects on the threshold, mirrored duplicates, not shoes",
+      "period": "scrawled stray lettering lower right of the wall and at lower left corner; box-like air-conditioner shape on the left balcony",
+      "story": "the threshold carries two cross-topped posts, not a neat pair of old pumps; two flanking doors make it a gateway rather than one lodging doorway"
+    },
+    "C": {
+      "story": "threshold holds one large bell-shaped post plus three small bell-like shapes, none readable as pumps; a parked cart-like vehicle in the lane is not empty-lane stillness"
+    }
+  },
+  "runner_up_wins_if": "B would win only if C's cluttered bell-shaped objects and distant vehicle are judged a worse story miss than B's mirrored pair, and the faint wall lettering in B proves to be a downscale artefact removable by crop."
+}

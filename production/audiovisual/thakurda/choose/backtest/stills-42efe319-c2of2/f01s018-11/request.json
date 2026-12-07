@@ -1,0 +1,102 @@
+{
+  "bindings_sha256": "18becd791c4ff465a0a52b1dc81aa8b2c50bd754c9c83727480066fbb86a70d9",
+  "context": {
+    "narration": "ছোটলাট সাহেব ভাল আছেন? তাঁর মেমসাহেব ভাল আছেন?",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "kailas",
+          "deputy"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "জিজ্ঞাসা করিতেন—",
+        "position": "before",
+        "shot": 10,
+        "subject": "Kailas babu leaning forward eagerly with lifted eyebrows and bright eyes, seen over the black-coated shoulder of the portly deputy babu, the sunlit lane behind him, in morning light",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "deputy"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "তাঁর পুত্রকন্যারা সকলেই ভাল আছেন?",
+        "position": "after",
+        "shot": 12,
+        "subject": "the portly deputy babu with round spectacles and grey side-whiskers nodding gravely on his cane with a perfectly straight face, seen from a low angle, in morning light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s018",
+    "scene_narration": "পূর্ব্বেই বলিয়াছি, বৃদ্ধকে সন্তুষ্ট করিবার জন্য নানা লোকে নানা মিথ্যা কথার সৃজন করিত। পাড়ার একজন পেন্সনভোগী ডেপুটি ম্যাজিষ্ট্রেট্‌ প্রায় বলিতেন, ঠাকুর্দ্দা, ছোটলাটের সঙ্গে যখনি দেখা হয় তিনি নয়নজোড়ের বাবুদের খবর না নিয়ে ছাড়েন না— সাহেব বলেন, বাঙ্গলাদেশে, বর্দ্ধমানের রাজা এবং নয়নজোড়ের বাবু, এই দুটি মাত্র যথার্থ বনেদী বংশ আছে। ঠাকুর্দ্দা ভারি খুসি হইতেন— এবং ভূতপূর্ব্ব ডেপুটি বাবুর সহিত সাক্ষাৎ হইলে অন্যান্য কুশলসংবাদের সহিত জিজ্ঞাসা করিতেন— ছোটলাট সাহেব ভাল আছেন? তাঁর মেমসাহেব ভাল আছেন? তাঁর পুত্রকন্যারা সকলেই ভাল আছেন? সাহেবের সহিত শীঘ্র একদিন সাক্ষাৎ করিতে যাইবেন এমন ইচ্ছাও প্রকাশ করিতেন। কিন্তু ভূতপূর্ব্ব ডেপুটি নিশ্চয় জানিতেন, নয়নজোড়ের বিখ্যাত চৌঘুড়ি প্রস্তুত হইয়া দ্বারে আসিতে আসিতে বিস্তর ছোট লাট এবং বড় লাট বদল হইয়া যাইবে!",
+    "scene_spine": "The neighbours' flatterers invent tall tales to please the old man: the retired deputy magistrate swears the Lieutenant-Governor asks after Nayanjor, Kailas babu glows and asks after the Governor's family in return, and the deputy privately knows the famous carriage will never be ready in any Governor's time.",
+    "shot": 11,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas"
+      ],
+      "camera": {
+        "ease": "both",
+        "move": "push_in",
+        "pan_x": 0.0,
+        "zoom": 0.05
+      },
+      "framing": "close-up",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "Kailas babu's earnest lined face in three-quarter close-up, eyebrows lifted, bright eager eyes, asking a question, the sunlit lane softly blurred behind him, in soft morning light",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      37.879,
+      41.928
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "8b20cb34d1414fc50e8d526a3999010a16e088c3517b0f3636e670fc9e263750",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s018-11",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

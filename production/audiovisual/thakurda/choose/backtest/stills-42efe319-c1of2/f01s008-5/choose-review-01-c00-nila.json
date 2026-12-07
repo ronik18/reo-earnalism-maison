@@ -1,0 +1,24 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "94f946c75d495b5e93bcc3159902396ef953369eb62db08fd76bd480738657f9",
+  "scope": "backtest/stills-42efe319-c1of2/f01s008-5",
+  "reviewer": "c00-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "identity": "a large brown-shirted man fills the left third as the focal point; he is not part of the brief, and the small figure on the chouki is white-clad but shows folded hands rather than a seated host",
+      "story": "only three seated backs and no two men standing at the wall; the room is dim with a candle, not warm daylight, and the row is not tight"
+    },
+    "B": {
+      "period": "a scrawled signature at the lower right corner; a white crescent sliver floats on the back wall with no source",
+      "identity": "a big khaki-shirted man fills the left third as the focal point and is not in the brief; the white-haired man on the mat is not on a white-sheeted chouki",
+      "story": "two turbaned men seated in profile and a child in front of the host, no row of backs and no standing men; the view is not a tight row facing the chouki"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its daylit room and seated host were judged closer to the brief than A's dim room, and its signature and crescent were treated as noise"
+}

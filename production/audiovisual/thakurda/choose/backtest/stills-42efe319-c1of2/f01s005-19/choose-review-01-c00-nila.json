@@ -1,0 +1,21 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "b563a4cc677c54399109d64707c65b56efcae013c0ba92da88769bf76eae5f9a",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-19",
+  "reviewer": "c00-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 4},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "winner check: a few faint scribble marks on the courtyard wall right of the pot read as scratches, not lettering; round wall disc is a plain clock face; black letterbox bars top and bottom"
+    },
+    "B": {
+      "period": "stray scrawled lettering ('Ialof 2 sg 13') at the lower right corner; a framed panel of glyphs on the right wall and a symbol tag on the left door; loose cable lines run across the walls"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its lettering and cables were hidden by the downscale and its richer light were judged to outweigh A's quiet, close read of the line of cloths and the pot"
+}

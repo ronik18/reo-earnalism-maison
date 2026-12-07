@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "fa236122793902019b6ca327244d0d50a51d0cb8d44a185fdde721fd1851cae8",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-8",
+  "reviewer": "c00-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "B": {"composition": 2, "anatomy": 3, "period": 1, "identity": 3, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "period": "winner check: a round wall clock on a scroll bracket is plausible; a few small hairline scratches on the wall read as plaster cracks, not lettering; black letterbox bars top and bottom"
+    },
+    "B": {
+      "composition": "the window is a flat sketched box with a ragged outline floating on a blank wall; the lane is seen through a heavy forest of bars, and the lower band is cluttered with scrawl",
+      "period": "three lines of stray handwritten lettering along the bottom edge ('olberty 26191', 'Z Coffeealzy', 'Earrino9221lly')",
+      "story": "the lane is lit with glowing lanterns in dim night light, not pale early morning, and the window is not left dark at the end of a lit row"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its scrawled text were cropped out and its glowing doorways were judged closer to the lit lane than A's cool misty one"
+}

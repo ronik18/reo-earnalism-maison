@@ -1,0 +1,26 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "4b687e2f25a7df981321317e8e53fe8fede7cdcc0f4d1808e27db9594088b506",
+  "scope": "backtest/stills-42efe319-c2of2/f01s015-5",
+  "reviewer": "c01-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "story": "narrator stands with his back to us at centre rather than facing us on a dais; no marigold garland and no sweets tray anywhere in frame"
+    },
+    "B": {
+      "story": "narrator also faces away and no dais or sweets tray is shown, but the right man's marigold garland and both men's joined palms carry the worship beat at right"
+    },
+    "C": {
+      "identity": "narrator wears a dark green jacket with gold piping, against the cream panjabi of the neighbouring shots, and his round wide-eyed anxious look is not the complacent narrator",
+      "story": "the garland hangs round a man's neck instead of being held across his hands, and the narrator stands rather than sits on a dais; no sweets tray"
+    }
+  },
+  "runner_up_wins_if": "C would win only if facing the camera outweighed its off-tone anxious face and dark jacket"
+}

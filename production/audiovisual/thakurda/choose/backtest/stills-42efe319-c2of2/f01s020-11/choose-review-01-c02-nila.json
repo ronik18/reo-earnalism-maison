@@ -1,0 +1,27 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "05e4bea8f5b0034112b7a429a72f008c7624b5743c23911285dc5a7f387c2e54",
+  "scope": "backtest/stills-42efe319-c2of2/f01s020-11",
+  "reviewer": "c02-nila",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 2, "period": 3, "identity": 2, "story": 3},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "identity": "only one figure, a grey-bearded man in a cap; it cannot be told as Kailas babu or Ganesh and the second man is absent",
+      "story": "the shot needs Kailas upright and solemn with Ganesh a step behind; this is one frightened, wide-eyed man and no pair"
+    },
+    "B": {
+      "anatomy": "the left figure's chest bulges oddly under the robe and his hand is tucked at the belly, merging with the cloth, lower left of centre",
+      "identity": "the left man reads as middle-aged with a purple-banded cap rather than an old man in a white folded pagri; the smirk is not solemn"
+    },
+    "C": {
+      "composition": "winner look: the doorway is blown out to flat white at right, but the two figures read clearly; faces and both hands are clean, and the white curl at the left ear is minor"
+    }
+  },
+  "runner_up_wins_if": "B would win if its left man were accepted as Kailas and the belly hand and chest were only a downscale artefact"
+}

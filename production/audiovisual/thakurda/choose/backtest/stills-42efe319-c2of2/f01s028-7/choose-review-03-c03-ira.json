@@ -1,0 +1,41 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "da65fe3dd71bbb687b7aa9182746b13c6e196db31093a9f3924ebb65e401fd52",
+  "scope": "backtest/stills-42efe319-c2of2/f01s028-7",
+  "reviewer": "c03-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 4,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "B": {
+      "story": "only one gold bangle, not a pair of thin glass bangles; it rests on a table slab, not a plank bed, and no bar of light falls across the cloth"
+    },
+    "C": {
+      "identity": "the sari is a saturated teal-blue with a thick fold, not faded blue with a narrow white border",
+      "story": "a single engraved gold bangle instead of a pair of thin glass bangles, on a bedstead mattress rather than a plank bed"
+    }
+  },
+  "runner_up_wins_if": "A would win only if B's single metal bangle and missing light bar were judged worse than A's copper-looking hoops and dark navy cloth; it leads on matching a pair of bangles on a plank bed with a window light bar"
+}

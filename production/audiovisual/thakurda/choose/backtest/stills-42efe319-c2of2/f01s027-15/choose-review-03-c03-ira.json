@@ -1,0 +1,48 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "6c26176e5137081474089e7decc6872fde795e6b5b274d9a670f37babc443e01",
+  "scope": "backtest/stills-42efe319-c2of2/f01s027-15",
+  "reviewer": "c03-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 1,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "a modern light-switch plate sits on the wall at upper left, scribbled script-like marks on the back wall, and the men wear short-sleeved buttoned shirts",
+      "identity": "four men sit in the half-circle instead of three",
+      "story": "faces look anxious and worried, not amused with sideways smiles, and no paper-wrapped tobacco packet is visible"
+    },
+    "B": {
+      "period": "the right-hand man wears a gold wristwatch on his left wrist and the left man a collared modern shirt"
+    },
+    "C": {
+      "anatomy": "the middle figure is a pair of legs and feet under a hanging dhoti with no torso or head, centre of the frame",
+      "period": "a framed portrait with lettering at upper right and scribbled glyphs on the left wall",
+      "identity": "only two moustached neighbours are readable, the third is missing",
+      "story": "the men look sad and worried, not amused; the packet is a loose paper sheet"
+    }
+  },
+  "runner_up_wins_if": "A would win only if B's wristwatch and wide startled eyes were judged worse than A's fourth man and wall switch plate; it leads over C because C has a headless, torso-less figure"
+}

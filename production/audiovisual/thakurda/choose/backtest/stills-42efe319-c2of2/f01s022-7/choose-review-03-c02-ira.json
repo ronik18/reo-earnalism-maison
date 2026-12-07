@@ -1,0 +1,22 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "e5aa6ee2c6674496450ed180d0bda88c7fd0404ebe212c55e5b5e1fa3af78e09",
+  "scope": "backtest/stills-42efe319-c2of2/f01s022-7",
+  "reviewer": "c02-ira",
+  "role": "devils_advocate",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "three horses (one black, two bay) bunched at the right with overlapping legs and no harness link to the carriage; carriage stands apart at left with its wheels cut by the bars",
+      "story": "the carriage and the two bay horses are not waiting together at the arched doorway; the horses stand loose at the far arch and the carriage is parked at the left wall"
+    },
+    "B": {
+      "period": "two boxy wall-mounted floodlight-style lamps on brackets at both sides of the lane, modern in silhouette"
+    }
+  },
+  "runner_up_wins_if": "A would win only if B's box lamps are read as a clear modern anachronism that outweighs A's loose horses, and the loose horse grouping is accepted as a plausible waiting scene; A has a wider, emptier noon lane and no lamp fixtures."
+}

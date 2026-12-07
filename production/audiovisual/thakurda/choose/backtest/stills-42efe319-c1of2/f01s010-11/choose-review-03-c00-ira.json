@@ -1,0 +1,42 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "b181b9313622cee5a594cacf4b681f6297097b557e1aa422d560dc95f8227cfc",
+  "scope": "backtest/stills-42efe319-c1of2/f01s010-11",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "B": {
+      "period": "a grey metal machine with a spout and a tap sits on the green cabinet at centre right, which reads as a modern appliance",
+      "story": "the window glows warm gold with a lit lamp at lower left, not soft grey rain light; two more men stand in the room, so the seated neighbour is not alone in frame"
+    },
+    "C": {
+      "period": "the second standing man wears a blue wristband or watch strap on his left wrist, lower centre left",
+      "story": "a candle sconce gives warm gold light and there is no rain or grey light at all; three more men crowd the frame, so the single grave-sympathy neighbour is not the subject"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its appliance could be painted out; its seated neighbour is large in the right foreground with a grave, furrowed brow, rain streaks cross the window, and the room feels right for the sympathetic nod, which A shows as a smaller figure in a crowded row."
+}

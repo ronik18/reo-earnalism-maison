@@ -1,0 +1,31 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f1201d420d5ba43c146bf1af19557f1268b059cb8ae0d348b3feb7e25b2d16cd",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-20",
+  "reviewer": "c00-arun",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 2, "period": 3, "identity": 2, "story": 1},
+    "B": {"composition": 2, "anatomy": 0, "period": 3, "identity": 3, "story": 2},
+    "C": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "composition": "a large foreground medium close figure fills the left half, so the brief's small white figure in a long lane is lost; the lane is dim and hazy",
+      "anatomy": "a second, odd white-haired girl-like figure in a white dress walks in the lane at right with a hand at her ear, plus ghost figures behind her; duplicated cast",
+      "identity": "Kailas appears bare-shouldered in a grey drape with green eyes, not in a white chadar",
+      "story": "he stands facing camera inside a room, not walking away down a sunlit lane with a hand raised"
+    },
+    "B": {
+      "composition": "a giant floating head in the upper left competes with the walking figure and breaks the focal point",
+      "anatomy": "a disembodied giant head of Kailas floats at the upper left with no neck or body, a duplicate of the walker's face",
+      "story": "the figure walks toward the camera, not away, in a closed stone alley rather than a long open sunlit lane"
+    },
+    "C": {
+      "identity": "bare chest with a cream sash and a short white skirt-like wrap; no white chadar over the shoulder",
+      "story": "indoor corridor with a patch of light, facing camera; not walking away down a sunlit lane, though the hand is raised"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its floating head were cropped out in the film frame and its walk-and-wave pose were weighed above its closed alley"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "618f2da071ad72fd86aaa5dfc868a49187448156740ea5f550b56c0f4dfbdfc2",
+  "scope": "backtest/stills-42efe319-c2of2/f01s018-18",
+  "reviewer": "c02-arun",
+  "role": "critic",
+  "winner": "C",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 2,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "a modern motor scooter stands in the lane at right of centre (about x830,y530), plus a second one far left of it",
+      "story": "a bell-shaped post stands on the threshold instead of a pair of old pumps"
+    },
+    "B": {
+      "anatomy": "two cross-topped black posts on the threshold (lower centre) read as chess pieces or crosses, not shoes",
+      "period": "stray scribbled lettering at lower right (about x1090,y665) and lower left edge; a white box-like unit on the left balcony top",
+      "story": "two cross-topped posts stand in for the pair of pumps; not recognisable as footwear"
+    },
+    "C": {
+      "anatomy": "three tiny pawn-like objects clustered lower left of the threshold (about x470-580,y560-680) plus a bell post: duplicated, shoe-less shapes",
+      "story": "no pumps on the threshold; pawn-like objects instead of a neatly set pair"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its stray scribble were removed and its two posts accepted as a pair of pumps; its symmetrical doorway is the strongest composition"
+}

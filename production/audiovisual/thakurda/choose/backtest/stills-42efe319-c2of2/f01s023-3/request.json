@@ -1,0 +1,105 @@
+{
+  "bindings_sha256": "683bb2ba226860bcc964a820c2d1b01a3e82764a8b57fef1a5b17e84708d59a9",
+  "context": {
+    "narration": "এবং সেখানে হাসির উচ্ছ্বাস উন্মুক্ত করিয়া দিয়া",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "narrator"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.04,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "ছুটিয়া কিঞ্চিৎদূরবর্ত্তী এক ঘরের মধ্যে গিয়া প্রকাশ করিলাম—",
+        "position": "before",
+        "shot": 2,
+        "subject": "the narrator seen from behind in his cream silk panjabi and white dhoti, hurrying down the whitewashed passage toward a far doorway, bright midday light ahead, one hand pressed to his ribs",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "kusum"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "wide",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "হঠাৎ দেখি, একটি বালিকা",
+        "position": "after",
+        "shot": 4,
+        "subject": "the small inner room seen from its doorway, a wooden plank bed against a plain wall, a shuttered window letting in one thin bar of light, a young woman in a faded blue cotton sari lying face down on the bed",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s023",
+    "scene_narration": "অবশেষে কিছুতে আর থাকিতে না পারিয়া ছুটিয়া কিঞ্চিৎদূরবর্ত্তী এক ঘরের মধ্যে গিয়া প্রকাশ করিলাম— এবং সেখানে হাসির উচ্ছ্বাস উন্মুক্ত করিয়া দিয়া হঠাৎ দেখি, একটি বালিকা তক্তপোষের উপর উপুড় হইয়া পড়িয়া ফুলিয়া ফুলিয়া কাঁদিতেছে। আমাকে হঠাৎ ঘরে প্রবেশ করিয়া হাসিতে দেখিয়া সে তৎক্ষণাৎ তক্তা ছাড়িয়া দাঁড়াইল— এবং অশ্রুরুদ্ধ কণ্ঠে রোষের গর্জ্জন আনিয়া আমার মুখের উপর সজল বিপুল কৃষ্ণচক্ষের সুতীক্ষ্ণ বিদ্যুৎ বর্ষণ করিয়া কহিল— “আমার দাদামশায় তোমাদের কি করেছেন— কেন তোমরা তাঁকে ঠকাতে এসেচ— কেন এসেচ তোমরা”— অবশেষে আর কোন কথা জুটিল না— বাক্‌রুদ্ধ হইয়া মুখে কাপড় দিয়া কঁদিয়া উঠিল।",
+    "scene_spine": "Unable to hold his laughter, the narrator bursts into a far room and finds Kusum sobbing face down on the plank bed; she springs up and turns her tear-filled, flashing eyes on him, asks what her grandfather ever did to them, and, speechless, hides her face in her sari and weeps.",
+    "shot": 3,
+    "shot_intent": {
+      "bible_refs": [
+        "narrator"
+      ],
+      "camera": {
+        "ease": "both",
+        "flat": true,
+        "move": "drift",
+        "pan_x": 0.05,
+        "zoom": 0.03
+      },
+      "framing": "close-up",
+      "layer": "present",
+      "motion": "glide",
+      "subject": "the narrator's face thrown back in a great open-mouthed laugh, eyes crinkled shut, white teeth showing, just inside a dim far room against a plain whitewashed wall, a thin bar of light on his face",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      7.69,
+      11.465
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "69e5fa5ec0989e9f7cc3a044c8ee7bfa2c8082a4891db74f49a3f9e171974bee",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c2of2/f01s023-3",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

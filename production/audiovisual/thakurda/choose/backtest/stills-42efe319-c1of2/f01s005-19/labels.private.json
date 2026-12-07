@@ -1,0 +1,16 @@
+{
+  "ineligible": [
+    {
+      "key": "3",
+      "level": "fail",
+      "why": "gate failed: anachronism: electric cable; possible anachronism: air conditioner"
+    }
+  ],
+  "kind": "still",
+  "labels": {
+    "A": "1",
+    "B": "2"
+  },
+  "schema": "eav.choose-private/1",
+  "scope": "backtest/stills-42efe319-c1of2/f01s005-19"
+}

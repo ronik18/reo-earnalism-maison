@@ -1,0 +1,48 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "6c26176e5137081474089e7decc6872fde795e6b5b274d9a670f37babc443e01",
+  "scope": "backtest/stills-42efe319-c2of2/f01s027-15",
+  "reviewer": "c03-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 2
+    },
+    "C": {
+      "composition": 2,
+      "anatomy": 1,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "a small light-switch-like plate on the wall beside the doorway, top left; short-sleeved collared shirts",
+      "identity": "four men are shown, not three, and two wear modern short-sleeved shirts",
+      "story": "the faces are anxious or startled, not amused sideways smiles; no paper-wrapped packet is visible"
+    },
+    "B": {
+      "period": "a gold wristwatch on the right-hand man's left wrist, right of frame; books on the shelf have modern-looking spines",
+      "story": "all three faces read worried or startled, not amused with raised eyebrows"
+    },
+    "C": {
+      "composition": "the centre of the frame is a headless cloth heap that pulls the eye from the two men",
+      "anatomy": "the middle neighbour has no torso or head: only a draped white cloth over two legs and sandals at centre",
+      "story": "both visible men look concerned rather than amused, and the third is missing, so the half-circle of three does not read"
+    }
+  },
+  "runner_up_wins_if": "A would win only if the wristwatch in B were judged fatal and A's extra fourth man and wall plate tolerable"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "53ac9b8b5652d00d37a81e16d9141068f7cb5412a4d5e6c02702b2d6bfc346b3",
+  "scope": "backtest/stills-42efe319-c2of2/f01s024-2",
+  "reviewer": "c02-arun",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "story": "the carriage faces the camera, rolling toward us with a man visible under the hood, not away down the lane"
+    },
+    "B": {
+      "story": "winner look: carriage seen from behind rolling away between shuttered houses; a small box on the right wall (about x910,y275) and no hanging dust"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its stronger red-brick lane and depth outweighed the wrong direction of travel"
+}

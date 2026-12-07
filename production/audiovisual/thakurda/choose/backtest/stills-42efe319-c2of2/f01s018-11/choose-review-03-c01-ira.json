@@ -1,0 +1,34 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "8b20cb34d1414fc50e8d526a3999010a16e088c3517b0f3636e670fc9e263750",
+  "scope": "backtest/stills-42efe319-c2of2/f01s018-11",
+  "reviewer": "c01-ira",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 2,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "period": "partial lettering on the sign over the doorway at the top left corner"
+    },
+    "B": {
+      "period": "a distant walker in a pale blue modern shirt and khaki trousers in the lane",
+      "identity": "Kailas is clean-shaven here, with no white moustache or beard as in the other shots"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the clean-shaven face is judged a small drift and A's corner lettering a harder period fault; B has the lane fully open behind him and the more sharply raised brows and bright eyes."
+}

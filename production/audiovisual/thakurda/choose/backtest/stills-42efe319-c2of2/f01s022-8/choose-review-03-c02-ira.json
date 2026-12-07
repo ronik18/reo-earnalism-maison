@@ -1,0 +1,34 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "fe5f0db2ab65bce15ce39f51cb3b3fb811fbcebf553b3c360f2a2a048373b1e0",
+  "scope": "backtest/stills-42efe319-c2of2/f01s022-8",
+  "reviewer": "c02-ira",
+  "role": "devils_advocate",
+  "winner": "C",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 2},
+    "B": {"composition": 2, "anatomy": 2, "period": 2, "identity": 1, "story": 1},
+    "C": {"composition": 2, "anatomy": 3, "period": 2, "identity": 1, "story": 1}
+  },
+  "evidence": {
+    "A": {
+      "period": "a curved-neck tap on a small stand at the bottom centre reads as a modern washbasin fitting",
+      "identity": "Kailas on the right is bareheaded in a mustard tunic and brown stole, no white jamajora and no folded white pagri",
+      "story": "the top-hatted friend simply stands in the room; he is not rising from a shawl-covered chouki, and no shawl or chouki is shown"
+    },
+    "B": {
+      "composition": "crowded with a boy, a bearded giant and a man seen from behind; black bars at the top and bottom; the orange drape fills the upper third",
+      "anatomy": "bearded top-hatted man's eyes are blank white ovals with no pupils",
+      "period": "Victorian double-breasted frock coat with necktie and a green board with scrawled marks at upper right",
+      "identity": "no man in white jamajora and pagri; the old bearded man in a suit is not the friend or Kailas",
+      "story": "a group standing in a hall; no one rises from a chouki and no Kailas bowing at one side"
+    },
+    "C": {
+      "composition": "four faces packed edge to edge in a tight frame with black bars top and bottom; no single focal point",
+      "period": "a tall maroon stove-pipe hat, two top hats and a brass figurine; costume mix reads as a European tableau",
+      "identity": "two top-hatted men duplicate the friend; no white-jamajora and pagri Kailas",
+      "story": "a huddle of four men; nobody rises from a shawl-covered chouki and no one bows"
+    }
+  },
+  "runner_up_wins_if": "C would win only if A's tap and bare-headed Kailas are judged worse than C's crowd; honestly C is weaker, but its clean anatomy and bright window light are what a reviewer would point to if A's tap was read as a defect."
+}

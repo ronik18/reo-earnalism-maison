@@ -1,0 +1,101 @@
+{
+  "bindings_sha256": "28eeee01e73785fa1d701aba0a35e9827c7a9b4883c7263ab218bc5d72e162a4",
+  "context": {
+    "narration": "প্রায়ই পাড়ার কেহ না কেহ দুই এক সের তামাক কিনিয়া লইয়া গিয়া তাঁহাকে বলিত,",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": 0.05,
+          "zoom": 0.03
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "কিন্তু দৈন্যাবস্থায় পাছে তাঁহার তামাকের খরচটা গুরুতর হইয়া উঠে এই জন্য",
+        "position": "before",
+        "shot": 6,
+        "subject": "a small round brass tobacco box standing open on the red-oxide floor beside a woven mat, holding only a few dry brown shreds, in warm daylight",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "neighbours"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "ঠাকুর্দ্দামশায় একবার পরীক্ষা করিয়া দেখ দেখি, ভাল গয়ার তামাক পাওয়া গেছে।",
+        "position": "after",
+        "shot": 8,
+        "subject": "a moustached neighbour of about forty in close-up, speaking encouragingly, a warm coaxing smile, in warm daylight",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s008",
+    "scene_narration": "এদিকে কৈলাসবাবু মাটির মানুষ হইলেও কথায় যে অহঙ্কার করিতেন সেটা যেন পূর্ব্বপুরুষদের প্রতি কর্ত্তব্য বোধে করিতেন; সকল লোকেই তাহাতে প্রশ্রয় দিত এবং বিশেষ আমোদ বোধ করিত। পাড়ার লোকে তাঁহাকে ঠাকুর্দ্দামশাই বলিত এবং তাঁহার ওখানে সর্ব্বদা বিস্তর লোক সমাগম হইত; কিন্তু দৈন্যাবস্থায় পাছে তাঁহার তামাকের খরচটা গুরুতর হইয়া উঠে এই জন্য প্রায়ই পাড়ার কেহ না কেহ দুই এক সের তামাক কিনিয়া লইয়া গিয়া তাঁহাকে বলিত, ঠাকুর্দ্দামশায় একবার পরীক্ষা করিয়া দেখ দেখি, ভাল গয়ার তামাক পাওয়া গেছে।",
+    "scene_spine": "Kailas babu boasts of Nayanjor as a duty to his ancestors; the neighbourhood humours him, calls him Thakurdamashai, crowds his room, and, mindful of his poverty, keeps bringing him tobacco to try.",
+    "shot": 7,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "camera": {
+        "ease": "none",
+        "move": "none",
+        "pan_x": 0.0,
+        "zoom": 0.0
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "wan",
+      "subject": "a moustached neighbour in a white dhoti and cotton shirt standing at left in profile, a thick plain brown-paper-wrapped bundle of tobacco held at chest height, Kailas babu seated at right on the white-sheeted chouki facing him, a clear gap between them, both smiling, in warm daylight",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      29.896,
+      36.364
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "request_sha256": "0564be63ecda42ebf2ca7809bebc0604db3c9fc9f2dc302c29548c1bbed5e99d",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c1of2/f01s008-7",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ]
+  }
+}

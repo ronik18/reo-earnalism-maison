@@ -1,0 +1,21 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "3d100c3ebce20e57eedf5a4c1952821dfea3f581a995ffa6f57bd4cfb5ae904e",
+  "scope": "backtest/stills-9a43086c/f01s017-8",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 3, "period": 2, "identity": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "winner look: oil lamp, lantern and teak desk fit the world; the black barrel pen is plain and could pass as a fountain pen, and the page carries no lettering; his pen hand and the paper-holding hand are clean"
+    },
+    "B": {
+      "period": "the open ledger page shows rows of pseudo-lettering, the wall at left is hung with a grid of small framed figure pictures that look like photographs, and the lamp is a shaded table lamp with a flame inside a modern-looking shade"
+    }
+  },
+  "runner_up_wins_if": "B would win if its pseudo-lettering and framed pictures were accepted as soft background and its closer, more sly face and writing hand counted for more than A's wider, cleaner scene"
+}

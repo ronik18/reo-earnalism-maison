@@ -1,0 +1,98 @@
+{
+  "bindings_sha256": "0ca5c8e0b5a9c641469c0deea2720bb9a7c536bece34a27ca2342a7520e390f3",
+  "context": {
+    "narration": "অন্য লোকেও যখন আমোদ করিয়া অথবা তাঁহাকে সন্তুষ্ট করিবার জন্য নয়নজোড়ের কীর্ত্তি কলাপ সম্বন্ধে বিপরীত মাত্রায়",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "medium shot",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "আপনার কথার পরিমাণ রক্ষা করিতে পারিতেন না।",
+        "position": "before",
+        "shot": 15,
+        "subject": "a gigantic stretched dark shadow of a thin upright figure thrown up a plain whitewashed wall to the ceiling by a low shaft of golden afternoon sun from an open doorway, the bare floor below empty",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "অত্যুক্তি প্রয়োগ করিত, তিনি অকাতরে সমস্ত গ্রহণ করিতেন",
+        "position": "after",
+        "shot": 17,
+        "subject": "Kailas babu's face in close-up, eyes shining, a wide childlike smile, eyebrows lifted, in warm daylight",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s011",
+    "scene_narration": "আমার বিশ্বাস, ঠাকুর্দ্দাও জানিতেন যে, সকলে তাঁহার অবস্থা জানে, এবং যখন তিনি ভূতপূর্ব্ব নয়নজোড়কে বর্ত্তমান বলিয়া ভান করিতেন এবং অন্য সকলেও তাহাতে যোগ দিত তখন তিনি মনে মনে বুঝিতেন যে, পরস্পরের এই ছলনা কেবল পরস্পরের প্রতি সৌহার্দ্দ্যবশতঃ। কিন্তু আমার বিষম বিরক্তি বোধ হইত। অল্প বয়সে পরের নিরীহ গর্ব্বও দমন করিতে ইচ্ছা করে এবং সহস্র গুরুতর অপরাধের তুলনায় নির্ব্বুদ্ধিতাই সর্বাপেক্ষা অসহ্য বোধ হয়। কৈলাস বাবু ঠিক নির্ব্বোধ ছিলেন না, কাজে কর্ম্মে তাঁহার সহায়তা এবং পরামর্শ সকলেই প্রার্থনীয় জ্ঞান করিত। কিন্তু নয়নজোড়ের গৌরব প্রকাশ সম্বন্ধে তাঁহার কিছুমাত্র কাণ্ডজ্ঞান ছিল না! সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি আপনার কথার পরিমাণ রক্ষা করিতে পারিতেন না। অন্য লোকেও যখন আমোদ করিয়া অথবা তাঁহাকে সন্তুষ্ট করিবার জন্য নয়নজোড়ের কীর্ত্তি কলাপ সম্বন্ধে বিপরীত মাত্রায় অত্যুক্তি প্রয়োগ করিত, তিনি অকাতরে সমস্ত গ্রহণ করিতেন এবং স্বপ্নেও সন্দেহ করিতেন না যে, অন্য কেহ এ সকল কথা লেশমাত্র অবিশ্বাস করিতে পারে।",
+    "scene_spine": "The narrator believes Kailas babu knew that everyone saw through his Nayanjor pretence and that the mutual make-believe was only friendship, but young and irritated he could not bear the harmless pride, for the old man, wise in practical matters, had no sense of proportion about Nayanjor and swallowed every flattering exaggeration unsuspecting.",
+    "shot": 16,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas",
+        "neighbours"
+      ],
+      "camera": {
+        "ease": "none",
+        "move": "none",
+        "pan_x": 0.0,
+        "zoom": 0.0
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "wan",
+      "subject": "Kailas babu seated on his low divan at right, one moustached neighbour seated cross-legged on a mat at left facing him with a clear gap between them, both men's hands resting on their knees, both in frame, warm afternoon daylight",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      62.966,
+      71.077
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "fe471164c95dcf71c34a692ac43d73f3d25a4e7bea2c7dec410bb22e13a03695",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-42efe319-c1of2/f01s011-16",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

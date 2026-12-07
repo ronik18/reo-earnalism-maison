@@ -1,0 +1,45 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "1e5b84fd70d73bd8363228c4c1ae78cad2809fbf2eab4ae10ae21a48fb705539",
+  "scope": "backtest/stills-42efe319-c1of2/f01s009-11",
+  "reviewer": "c00-ira",
+  "role": "devils_advocate",
+  "winner": "C",
+  "scores": {
+    "A": {
+      "composition": 2,
+      "anatomy": 3,
+      "period": 1,
+      "identity": 3,
+      "story": 2
+    },
+    "B": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 3,
+      "identity": 2,
+      "story": 3
+    },
+    "C": {
+      "composition": 3,
+      "anatomy": 3,
+      "period": 2,
+      "identity": 3,
+      "story": 3
+    }
+  },
+  "evidence": {
+    "A": {
+      "composition": "Kailas babu's large foreground figure and the black letterbox bars crowd the frame; the crowd is squeezed into a small doorway at the middle rather than a wide view of the room",
+      "period": "stray lettering on posters at the left edge, and a framed sign at upper right reading gibberish ('HUPYIVG AIK 333')",
+      "story": "he stands in the foreground gesturing and is not on a chouki facing the seated neighbours; the raised palms are in the far doorway crowd, not the neighbours seated on the mat"
+    },
+    "B": {
+      "identity": "Kailas babu is not clear: the white-haired man at left stands apart in a white shirt, while the central turbaned seated man has a grey beard and a brown drape, so the chouki figure is ambiguous"
+    },
+    "C": {
+      "period": "cardboard cartons with printed labels and a boxy framed device sit on a shelf in the back wall, and a cross-shaped ornament hangs on the wall"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its shelf of cartons and the cross ornament were treated as set dressing that can be fixed; it reads Kailas at once in the foreground, with neighbours on the mat turned his way and two raising palms."
+}

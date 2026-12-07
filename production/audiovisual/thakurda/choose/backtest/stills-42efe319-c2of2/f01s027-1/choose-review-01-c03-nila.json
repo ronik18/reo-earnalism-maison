@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "00caab1f2df5e52769e9e40a25b41b76220c6452b3883362b508f78fbe876e9a",
+  "scope": "backtest/stills-42efe319-c2of2/f01s027-1",
+  "reviewer": "c03-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "Kusum's blouse is a white tee-style top with striped sleeve bands, and a stray signature scrawl sits at the lower right corner",
+      "identity": "Kusum wears a bright red sari, not faded blue, and her hair is a small bun with a hair clip, not a long plait; Kailas is in a dark grey tunic with a brown scarf, not white",
+      "story": "Kailas looks worried and drawn, not talking animatedly; Kusum's gaze is tender but the pair read as a grave exchange, not a mother-hearted encouragement"
+    },
+    "B": {
+      "identity": "Kusum's sari is brown-olive over a pink blouse, not faded blue, and her hair is a low bun, not a long plait; Kailas wears an olive shirt with a dark strap or vest, not white"
+    }
+  },
+  "runner_up_wins_if": "A would win if its dark intimate light and Kusum's clear upward gaze counted for more than its modern-looking tee blouse and corner signature"
+}

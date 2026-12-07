@@ -1,0 +1,81 @@
+{
+  "bindings_sha256": "c90ac0298387e7eb2ce9496a8e63575ee1202e0f91576ab8368f631ac08485e9",
+  "context": {
+    "narration": "কিন্তু একদিন হঠাৎ এমন একটা কৌতুকাবহ প্ল্যান্ মাথায় উদয় হইল, যে, সেটা কাজে খাটাইবার প্রলোভন সম্বরণ করিতে পারিলাম না।",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "narrator"
+        ],
+        "camera": {
+          "ease": "both",
+          "flat": true,
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.07
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "নিপীড়ন করা আমার দ্বারা সম্ভব হইত না—",
+        "position": "before",
+        "shot": 7,
+        "subject": "the narrator's face still, a restrained half-smile as he reflects he could never merely torment the old man",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s017",
+    "scene_narration": "শুনিয়া আমার বড় রাগ হইল। সে রাগ অনেক দিন পর্যন্ত আমার মনের মধ্যে ছিল— কেবল ভাল ছেলে বলিয়াই চুপচাপ করিয়াছিলাম। যেমন বজ্রের সঙ্গে বিদ্যুৎ থাকে, তেমনি আমার চরিত্রে রাগের সঙ্গে সঙ্গে একটা কৌতুকপ্রিয়তা জড়িত ছিল। বৃদ্ধকে শুদ্ধমাত্র নিপীড়ন করা আমার দ্বারা সম্ভব হইত না— কিন্তু একদিন হঠাৎ এমন একটা কৌতুকাবহ প্ল্যান্ মাথায় উদয় হইল, যে, সেটা কাজে খাটাইবার প্রলোভন সম্বরণ করিতে পারিলাম না।",
+    "scene_spine": "Stung by the old man's refusal to offer Kusum, the narrator nurses his anger behind good manners until a mischievous plan strikes him.",
+    "shot": 8,
+    "shot_intent": {
+      "bible_refs": [
+        "narrator"
+      ],
+      "camera": {
+        "ease": "none",
+        "move": "none",
+        "pan_x": 0.0,
+        "zoom": 0.0
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "wan",
+      "subject": "the narrator at his teak desk by lamplight, a sly grin dawning as he dips a pen and begins to write out his plan",
+      "transition_in": "cut"
+    },
+    "what": "still",
+    "window_s": [
+      25.672,
+      37.25
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "still",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "3d100c3ebce20e57eedf5a4c1952821dfea3f581a995ffa6f57bd4cfb5ae904e",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "backtest/stills-9a43086c/f01s017-8",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

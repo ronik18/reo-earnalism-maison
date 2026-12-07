@@ -1,0 +1,30 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "1e5b84fd70d73bd8363228c4c1ae78cad2809fbf2eab4ae10ae21a48fb705539",
+  "scope": "backtest/stills-42efe319-c1of2/f01s009-11",
+  "reviewer": "c00-nila",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 2, "identity": 2, "story": 3},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "story": 2},
+    "C": {"composition": 3, "anatomy": 2, "period": 2, "identity": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "period": "stray lettering: script-like signs on the left wall and a plaque at upper right with gibberish text ('HUPYIVJ AIK 333'); black letterbox bars",
+      "identity": "the foreground man in khaki leans out at the viewer instead of sitting on a white-sheeted chouki, and a huge sack-and-beads shape fills the left edge"
+    },
+    "B": {
+      "identity": "the grey-haired man in front is standing at the left edge and the cross-legged man in tan at centre has no white-sheeted chouki; which one is Kailas is unclear",
+      "story": "the neighbours are not all turned toward Kailas, and only one hand is raised in refusal"
+    },
+    "C": {
+      "anatomy": "a lumpy turban-like cloth with a brooch sits behind the foreground man's head and merges into his shoulder, a fused object at left of frame",
+      "period": "cardboard boxes with printed labels and a boxy device on a shelf, modern storage items; a draped green cloth at the upper left",
+      "identity": "the foreground man in khaki with a head wrap does not sit on a chouki and the man at right in a turban hides the room",
+      "story": "the room is mixed with open daylit arches and the many standing onlookers, but the neighbours are not all turned to Kailas"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its stray lettering were cropped and its raised palms were judged the clearer carrier of the polite refusal"
+}
