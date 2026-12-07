@@ -6,6 +6,8 @@ import re
 import unicodedata
 
 SCHEMA = "eav.claims/1"
+MANIFEST_SCHEMA = "eav.series-manifest/1"   # series-scaffold's manifest.json: the chapter texts a ledger may cite
+_SHA256 = re.compile(r"[0-9a-f]{64}")
 KINDS = ("date", "number", "quote", "label")
 HEDGES = ("reported", "reportedly", "claimed", "alleged", "according to", "estimated", "said to", "about", "nearly", "roughly")
 _GAP = " \u00a0\u202f\u2009"   # the spaces a grouped number is written with (space, no-break, narrow no-break, thin)
@@ -227,6 +229,37 @@ def check(doc: dict, chapter_text: str, shot_plans: list) -> list:
                 lost += [h for h in _declared(c.get("hedge") if isinstance(c.get("hedge"), str) else None)
                          if not _on_screen(s.get("subject"), h) and h not in lost]
             out += [f'shot {sid}: on-screen {lit} drops the hedge "{h}"' for h in lost]
+    return out
+
+
+def manifest_problems(doc, manifest, film_no) -> list:
+    """The series manifest (`series-scaffold`'s manifest.json, schema eav.series-manifest/1) binds the ledger's source to
+    the manuscript: film N is chapter N, so the ledger's `source.sha256` must equal the manifest's sha256 of chapter
+    `film_no`'s text. One line per problem; empty means bound. A malformed manifest, a film with no (or more than one)
+    chapter row and a sha256 that is not 64 lowercase hex digits are problems. Pure: reads nothing from disk."""
+    if not isinstance(manifest, dict):
+        return ["manifest: the manifest is not a JSON object"]
+    out = []
+    if manifest.get("schema") != MANIFEST_SCHEMA:
+        out.append(f"manifest: schema must be {MANIFEST_SCHEMA}")
+    rows = manifest.get("chapters")
+    if not isinstance(rows, list):
+        return out + ["manifest: chapters must be a list of {n, file, sha256}"]
+    if not isinstance(film_no, int) or isinstance(film_no, bool):
+        return out + [f"manifest: film must be a whole number, got {film_no!r}"]
+    for i, r in enumerate(rows):
+        if not isinstance(r, dict) or not isinstance(r.get("sha256"), str) or not _SHA256.fullmatch(r["sha256"]):
+            out.append(f"manifest: chapter row #{i + 1} has no sha256 of 64 lowercase hex digits")
+    mine = [r for r in rows if isinstance(r, dict) and r.get("n") == film_no and not isinstance(r.get("n"), bool)]
+    if not mine:
+        return out + [f"manifest: no chapter {film_no} row, so film {film_no}'s source is not bound to the manuscript"]
+    if len(mine) > 1:
+        return out + [f"manifest: more than one chapter {film_no} row"]
+    src = doc.get("source") if isinstance(doc, dict) and isinstance(doc.get("source"), dict) else {}
+    want = mine[0].get("sha256")
+    if src.get("sha256") != want:
+        out.append(f"manifest: the ledger's source.sha256 {src.get('sha256')!r} is not chapter {film_no}'s text in the "
+                   f"manifest ({str(want)[:12]}...); point source.path at {mine[0].get('file')} and pin its sha256")
     return out
 
 

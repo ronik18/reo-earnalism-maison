@@ -323,3 +323,85 @@ def test_round4_genuine_ends_still_split_and_safe_merges_are_documented():
                "Reportedly there were tents, carts etc. Then 3,000 died."):
         out = _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000")
         assert 'claim c1: drops the book\'s hedge "reportedly"' in out, ch
+
+
+# ----------------------------------------------------------------------------- final fix: the manifest binds the source
+OTHER = "A different chapter: the treaty was signed in 1950."
+
+
+def _sha(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _manifest(rows):
+    return {"schema": "eav.series-manifest/1", "title": "T", "source_ref": "r", "manuscript_sha256": None,
+            "chapters": [{"n": n, "file": f"chapters/{n:02d}.txt", "sha256": sha} for n, sha in rows]}
+
+
+def test_manifest_binds_the_ledger_source_to_the_films_chapter():
+    assert claims.manifest_problems(_doc([]), _manifest([(1, _sha(CHAPTER)), (2, _sha(OTHER))]), 1) == []
+
+
+def test_a_ledger_bound_to_another_text_than_the_manifests_chapter_fails():
+    out = claims.manifest_problems(_doc([], chapter=OTHER), _manifest([(1, _sha(CHAPTER))]), 1)
+    assert len(out) == 1 and "chapter 1" in out[0] and "manifest" in out[0]
+
+
+def test_a_ledger_for_film_3_pointing_at_chapter_14s_text_fails():
+    m = _manifest([(3, _sha(CHAPTER)), (14, _sha(OTHER))])
+    assert claims.manifest_problems(_doc([], chapter=OTHER, film=14), m, 14) == []
+    out = claims.manifest_problems(_doc([], chapter=OTHER, film=3), m, 3)
+    assert len(out) == 1 and "chapter 3" in out[0]
+
+
+@pytest.mark.parametrize("manifest, film, needle", [
+    ({**_manifest([(1, _sha(CHAPTER))]), "schema": "eav.series-outline/1"}, 1, "schema"),
+    (_manifest([(2, _sha(CHAPTER))]), 1, "no chapter 1"),
+    (_manifest([(1, "XYZ")]), 1, "sha256"),
+    (_manifest([(1, _sha(CHAPTER).upper())]), 1, "sha256"),
+    (_manifest([(1, _sha(CHAPTER)), (1, _sha(CHAPTER))]), 1, "more than one"),
+    ({**_manifest([]), "chapters": "all"}, 1, "chapters"),
+    ([1], 1, "JSON object"),
+    (_manifest([(1, _sha(CHAPTER))]), True, "film"),
+])
+def test_a_malformed_manifest_is_a_problem(manifest, film, needle):
+    out = claims.manifest_problems(_doc([]), manifest, film)
+    assert out and any(needle in line for line in out), out
+
+
+def test_a_ledger_without_a_source_sha_fails_the_binding():
+    doc = _doc([])
+    doc["source"] = {"path": "source/ch.txt"}
+    assert claims.manifest_problems(doc, _manifest([(1, _sha(CHAPTER))]), 1)
+
+
+def _manifest_file(path, rows):
+    path.write_text(json.dumps(_manifest(rows)), encoding="utf-8")
+    return path
+
+
+def test_claims_cli_uses_the_default_manifest_at_the_title_root(tmp_path):
+    root, run = _cli_title(tmp_path)
+    _write(root, _doc([]))
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 0 and "no manifest.json" in out and "release pack will hold" in out, out
+    _manifest_file(root / "manifest.json", [(1, _sha(CHAPTER))])
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 0 and "no manifest.json" not in out, out
+    _manifest_file(root / "manifest.json", [(1, _sha(OTHER))])
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 5 and "manifest" in out and "chapter 1" in out, out
+
+
+def test_claims_cli_manifest_option(tmp_path):
+    root, run = _cli_title(tmp_path)
+    _write(root, _doc([]))
+    _manifest_file(root / "manifest.json", [(1, _sha(OTHER))])             # the default is ignored when one is named
+    good = _manifest_file(tmp_path / "elsewhere.json", [(1, _sha(CHAPTER))])
+    code, out = run("claims", "--root", root, "--film", 1, "--manifest", good)
+    assert code == 0, out
+    code, out = run("claims", "--root", root, "--film", 1, "--manifest", tmp_path / "absent.json")
+    assert code == 5 and "manifest" in out and "Traceback" not in out, out
+    (tmp_path / "torn.json").write_text("{torn", encoding="utf-8")
+    code, out = run("claims", "--root", root, "--film", 1, "--manifest", tmp_path / "torn.json")
+    assert code == 5 and "manifest" in out and "Traceback" not in out, out

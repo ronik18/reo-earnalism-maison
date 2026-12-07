@@ -59,8 +59,9 @@ What it does not do:
 ## 2. Scaffold the book
 
 `series-scaffold` turns a book manuscript into the series folder the `series` adapter reads. It writes text only:
-`outline.md` and `episodes/NN.md`. It never writes `factcheck.json` (the reviewer supplies it) or a rights file (the
-owner signs the scripts off). It refuses to overwrite, so use a new `--out` folder.
+`outline.md`, `episodes/NN.md`, `chapters/NN.txt` and `manifest.json` (see "The manifest" below). It never writes
+`factcheck.json` (the reviewer supplies it) or a rights file (the owner signs the scripts off). It refuses to
+overwrite, so use a new `--out` folder.
 
     series-scaffold --manuscript FILE --heading-re RE --title T --language en --source-ref REF --out DIR
                     [--expect N] [--only N ...] [--story FILE.json]
@@ -91,13 +92,29 @@ owner signs the scripts off). It refuses to overwrite, so use a new `--out` fold
 - After scaffolding: the reviewer writes `factcheck.json` beside `outline.md`, the owner signs the scripts off, then
   `source ... --series` builds the export.
 
+### The manifest
+
+The scaffold also writes, for each chapter it scaffolds, `chapters/NN.txt` (NN padded like `episodes/NN.md`): exactly
+the chapter text the scripts were verified against, as UTF-8 bytes with no newline translation. Last of all it writes
+`manifest.json` (schema `eav.series-manifest/1`, so a present manifest means a whole scaffold):
+
+    {"schema": "eav.series-manifest/1", "title": T, "source_ref": REF,
+     "manuscript_sha256": "<sha256 of the manuscript file's bytes>",
+     "chapters": [{"n": 14, "file": "chapters/14.txt", "sha256": "<sha256 of that file's bytes>"}]}
+
+`--only` writes only the chosen chapters' texts and rows. Like the scripts, an existing `chapters/NN.txt` or
+`manifest.json` is never overwritten, and everything is checked before anything is written. Film N is chapter N (the
+title holds one film per chapter, `film-14` is chapter 14), and the manifest is what binds a film's claims ledger to
+that chapter: copy `manifest.json` and `chapters/` unchanged into the title root, point the ledger's `source.path` at
+`chapters/NN.txt` and pin its sha256 (the manifest row's). The binding is the sha256, not the path.
+
 ## 3. Claims ledger
 
 Every date, number, quotation and map label a film puts on screen must trace to the book. The ledger lives at
 `film/film-NN/claims.json` (schema `eav.claims/1`):
 
     {"schema": "eav.claims/1", "film": 14,
-     "source": {"path": "source/chapter-14.txt", "sha256": "<sha256 of the chapter file's raw bytes>"},
+     "source": {"path": "chapters/14.txt", "sha256": "<sha256 of the chapter file's raw bytes>"},
      "people": ["<real people the book names>"],
      "claims": [{"id": "c1", "shot": "<scene_id>-<n>", "kind": "date|number|quote|label",
                  "text": "<exactly what is shown>", "cite": "<verbatim sentence(s) of the chapter>",
@@ -105,10 +122,17 @@ Every date, number, quotation and map label a film puts on screen must trace to 
 
 `source.path` is relative to the title root (or absolute). `film` is a whole number and `people` a list of names. Run
 
-    python3 -m eav.cli claims --root R --film N
+    python3 -m eav.cli claims --root R --film N [--manifest PATH]
 
 It prints one line per problem and exits 5 when there is any; a missing ledger, an unreadable chapter text or a film not
 in `plan.json` exits 2. It also prints the shot lint's `L12?` advice for `people`. It never edits a ledger or a plan.
+
+Manifest binding: with `--manifest PATH`, or `<root>/manifest.json` when that file exists, the ledger's
+`source.sha256` must equal the manifest's sha256 of chapter N (film N). A different text, a film with no chapter row, a
+manifest of another schema or a sha256 that is not 64 lowercase hex digits is a problem line (exit 5); a named manifest
+that is missing or unreadable is one too. With no manifest at all, `claims` prints "claims: no manifest.json; the
+release pack will hold until the source is bound" and its exit status is unchanged, but the release pack holds: it
+requires the manifest.
 
 Rules (all by comparison with the book's own words):
 
@@ -219,7 +243,7 @@ The pack holds unless all four pass:
 
 | Key | Passes when |
 | --- | --- |
-| `claims_ok` | the claims gate (section 3) finds no problem: ledger present, every shot plan approved and unchanged |
+| `claims_ok` | the claims gate (section 3) finds no problem: ledger present, every shot plan approved and unchanged, and the series manifest (`<title>/manifest.json`, required: a missing or unreadable one holds) binds the ledger's source to film N's chapter |
 | `faceless_ok` | every CURRENT picked medium (the picked still of a still shot, every clip of a Wan chain, as `film --shots` would assemble them now) has a `qc/faces/<scene>/<key>.face.json` judged with `expect_no_face`, passing, no review finding, `faces_found` 0, at least one frame sampled, AND recording the sha256 of that very file. A replaced still (its old verdict is "stale"), a pick with no verdict ("missing"), a chain with only some clips judged ("partly judged"), an unreadable image or verdict and a pick the reader cannot find all hold |
 | `sensitivity` | every item of `references/series-sensitivity.json` is `cleared`; the owner clears them in `film-NN/sensitivity.json` as `{"cleared": [ids], "by", "quote"}` (a missing or malformed file clears nothing) |
 | `clearance_ok` | the owner's clearance file (default `<title>/clearance.json`, an `eav.source-clearance/1` block) verifies against its evidence and the policy and covers every active region (IN, US, GB, SG, PH, TH); a missing or malformed file holds, with a reason starting "clearance" |

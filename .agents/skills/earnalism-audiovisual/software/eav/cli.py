@@ -11406,7 +11406,9 @@ def cmd_evolve(args):
 
 def cmd_claims(args):
     """The claims ledger gate (eav/claims.py): every on-screen date, number, quotation and label of the film's approved shot
-    plans has a verbatim, correctly hedged cite in the pinned chapter text. Reads only; writes nothing, approves nothing."""
+    plans has a verbatim, correctly hedged cite in the pinned chapter text, and (with a series manifest: --manifest, else
+    <root>/manifest.json when present) that text is film N's chapter of the manuscript. Reads only; writes nothing,
+    approves nothing."""
     from . import claims   # imported here only, like cmd_evolve
     rec = _record(args.root)
     film_dir = rec.root / "film" / _film_target(args.film)
@@ -11429,6 +11431,14 @@ def cmd_claims(args):
     if doc.get("film") != args.film:
         problems.append(f"claims: the ledger is for film {doc.get('film')!r}, not {args.film}")
     problems += claims.check(doc, chapter.read_bytes().decode("utf-8"), plans)   # bytes: a CRLF file hashes as it is on disk
+    manifest = Path(args.manifest) if args.manifest else rec.root / "manifest.json"
+    if args.manifest or manifest.is_file():   # a named manifest must be usable; the default only when it is there
+        try:
+            problems += claims.manifest_problems(doc, json.loads(manifest.read_text(encoding="utf-8")), args.film)
+        except (OSError, ValueError) as e:
+            problems.append(f"manifest: no usable series manifest at {manifest} ({type(e).__name__})")
+    else:
+        print("claims: no manifest.json; the release pack will hold until the source is bound")
     for line in claims.l12_advice(plans, doc.get("people") if isinstance(doc.get("people"), list) else []):
         print(line)
     for line in problems:
@@ -11471,8 +11481,8 @@ def cmd_lang_root(args):
 
 
 def cmd_series_scaffold(args):
-    """A book manuscript to a series scaffold (eav/bookseries.py): outline.md and one verbatim, cited episodes/NN.md per
-    chapter. Writes text only; the reviewer's factcheck.json and the owner's sign-off are never written here. With --verify
+    """A book manuscript to a series scaffold (eav/bookseries.py): outline.md, one verbatim, cited episodes/NN.md per
+    chapter, chapters/NN.txt and manifest.json (the chapter texts' and the manuscript's sha256). Writes text only; the reviewer's factcheck.json and the owner's sign-off are never written here. With --verify
     DIR it writes nothing and runs the strict verbatim check on every episode file of DIR."""
     from . import bookseries   # imported here only, like cmd_claims
     ms = Path(args.manuscript)
@@ -11512,8 +11522,11 @@ def cmd_series_scaffold(args):
         if not all(isinstance(v, list) for v in story.values()):
             raise Stop(f"story file {args.story}: every chapter maps to a list of lines", "Fix the story file and rerun")
     res = bookseries.scaffold(chapters, args.out, title=args.title, language=args.language, source_ref=args.source_ref,
-                              story=story, only=set(args.only) if args.only else None)
+                              story=story, only=set(args.only) if args.only else None,
+                              manuscript_sha256=hashlib.sha256(ms.read_bytes()).hexdigest())   # the file's bytes, as read
     print(f"series scaffold written: {res['outline']}")
+    print(f"manifest: {res['manifest']} (chapters/NN.txt and their sha256; a claims ledger's source.path names "
+          "chapters/NN.txt of its film and pins that sha256)")
     print("episodes: " + ", ".join(str(n) for n in res["episodes"]))
     print(f"Next: read the scripts, then the reviewer writes factcheck.json beside {Path(res['outline']).name} and the owner signs "
           f"the scripts off ({PROG} source ... --series); {PROG} series-scaffold --manuscript ... --verify {Path(args.out) / 'episodes'} "
@@ -12167,14 +12180,17 @@ def _parser():
                            "plans has a verbatim, hedged cite in the pinned chapter text (film-NN/claims.json); exit 5 on a problem; "
                            "prints the shot lint's L12? advice for the ledger's people")
     s.add_argument("--film", type=int, required=True)
+    s.add_argument("--manifest", help="series-scaffold's manifest.json, binding the ledger's source to film N's chapter "
+                   "(default <root>/manifest.json when it exists; without one the release pack holds)")
     s = add("series-pack", help="the release pack with the legal and sensitivity hold: film-NN/release-pack.json is `held` or "
                                 "`ready_for_owner_review` (never approved or published) from the claims gate, the faceless-still "
                                 "verdicts, the owner's sensitivity.json and the legal clearance; exit 5 when held; reads only")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--clearance", help="the owner's clearance file (default <root>/clearance.json)")
     s.add_argument("--sensitivity", help="the owner's sensitivity.json (default film-NN/sensitivity.json)")
-    s = sub.add_parser("series-scaffold", help="a book manuscript to a series scaffold: outline.md and one verbatim, cited "
-                                               "episodes/NN.md per chapter (writes text only; never a fact-check or a sign-off); "
+    s = sub.add_parser("series-scaffold", help="a book manuscript to a series scaffold: outline.md, one verbatim, cited "
+                                               "episodes/NN.md per chapter, chapters/NN.txt and manifest.json (writes text "
+                                               "only; never a fact-check or a sign-off); "
                                                "prints one line per chapter; --verify DIR re-checks scripts strictly")
     s.add_argument("--manuscript", "--book", required=True, help="the book text (UTF-8)")
     s.add_argument("--heading-re", required=True, help="the chapter heading line, a regex with named groups (?P<n>..) and "

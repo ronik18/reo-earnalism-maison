@@ -1,14 +1,17 @@
 """A book manuscript to a series scaffold: the chapter split, the outline, one verbatim cited script per chapter, and the
 check that a script still says what the book says.
 
-The scaffold writes text only: `outline.md` (schema `eav.series-outline/1`) and `episodes/NN.md`. It never writes the
-reviewer's `factcheck.json` or the owner's rights sign-off; `series.build_series` keeps waiting on them. The chapter
+The scaffold writes text only: `outline.md` (schema `eav.series-outline/1`), `episodes/NN.md`, `chapters/NN.txt` (each
+chapter's text exactly as the scripts were verified against it) and `manifest.json` (schema `eav.series-manifest/1`: the
+sha256 of each chapter text and of the manuscript; a claims ledger's source must be its film's chapter there). It never
+writes the reviewer's `factcheck.json` or the owner's rights sign-off; `series.build_series` keeps waiting on them. The chapter
 heading is data (a regex with named groups `n` and `title`), so no title lives in this code.
 
 Each chapter becomes one episode with the same number and one outline source `{"n": chapter n, "ref":
 "<source_ref>#chapter-<n>"}`. Every block of the chapter is copied verbatim and ends with that source's marker `[n]`;
 the owner's story lines go in as `<!-- story -->` blocks (no claim, no citation): the first after the first paragraph
 (the promise), the last at the end (the pointer), the ones between spread over the section breaks."""
+import hashlib
 import json
 import re
 from dataclasses import dataclass
@@ -255,13 +258,20 @@ def _episode(ch: Chapter, lines: list[str]) -> str:
 
 
 def scaffold(chapters: list[Chapter], out_dir, *, title: str, language: str, source_ref: str,
-             story: dict[int, list[str]] | None = None, only: set[int] | None = None) -> dict:
-    """Write `outline.md` and `episodes/NN.md` under out_dir for the chapters (or just those numbered in `only`) and return
-    {"episodes": [n, ...], "outline": Path}. Everything is checked before anything is written; an existing file is never
-    overwritten. Writes no fact-check and no rights file."""
+             story: dict[int, list[str]] | None = None, only: set[int] | None = None,
+             manuscript_sha256: str | None = None) -> dict:
+    """Write `outline.md`, `episodes/NN.md`, `chapters/NN.txt` and `manifest.json` under out_dir for the chapters (or just
+    those numbered in `only`) and return {"episodes": [n, ...], "outline": Path, "manifest": Path}. `chapters/NN.txt` holds
+    `Chapter.text` as UTF-8 bytes, unchanged (no newline translation), so its sha256 is the manifest row's and the one a
+    claims ledger pins; `manuscript_sha256` (the manuscript file's bytes, or None) is recorded as given. Everything is
+    checked before anything is written; an existing file is never overwritten; the manifest is written last, so its
+    presence means a whole scaffold. Writes no fact-check and no rights file."""
     for what, v in (("title", title), ("language", language), ("source_ref", source_ref)):
         if not isinstance(v, str) or not v.strip():
             raise ValueError(f"scaffold needs a {what}")
+    if manuscript_sha256 is not None and not (isinstance(manuscript_sha256, str)
+                                              and re.fullmatch(r"[0-9a-f]{64}", manuscript_sha256)):
+        raise ValueError("manuscript_sha256 must be 64 lowercase hex digits or None")
     nums = [c.n for c in chapters]
     if not chapters or any(type(n) is not int for n in nums) or any(a >= b for a, b in zip(nums, nums[1:])):
         raise ValueError("chapter numbers must be integers that strictly increase")
@@ -289,15 +299,27 @@ def scaffold(chapters: list[Chapter], out_dir, *, title: str, language: str, sou
                "sources": [{"n": c.n, "ref": refs[c.n]} for c in chosen]}
     notes = (f"Scaffolded from {source_ref}: one episode per chapter, every paragraph verbatim and cited to its chapter. "
              "These notes are never spoken. The reviewer's factcheck.json and the owner's sign-off come separately.")
+    texts = {c.n: (f"chapters/{c.n:0{width}d}.txt", c.text.encode("utf-8")) for c in chosen}
+    manifest = {"schema": claims.MANIFEST_SCHEMA, "title": title.strip(), "source_ref": source_ref,
+                "manuscript_sha256": manuscript_sha256,
+                "chapters": [{"n": n, "file": name, "sha256": hashlib.sha256(raw).hexdigest()}
+                             for n, (name, raw) in texts.items()]}
     out = Path(out_dir)
-    targets = [out / "outline.md"] + [out / n for n, _ in scripts.values()]
+    targets = ([out / "outline.md", out / "manifest.json"] + [out / n for n, _ in scripts.values()]
+               + [out / n for n, _ in texts.values()])
     for t in targets:
         if t.exists() or t.is_symlink():
             raise ValueError(f"{t} already exists; the scaffold never overwrites (use a new --out folder)")
     (out / "episodes").mkdir(parents=True, exist_ok=True)
-    for (_, text), t in zip(scripts.values(), targets[1:]):
-        with open(t, "x", encoding="utf-8", newline="\n") as f:
+    (out / "chapters").mkdir(parents=True, exist_ok=True)
+    for name, text in scripts.values():
+        with open(out / name, "x", encoding="utf-8", newline="\n") as f:
             f.write(text)
-    with open(targets[0], "x", encoding="utf-8", newline="\n") as f:    # the outline last: its presence means a whole scaffold
+    for name, raw in texts.values():
+        with open(out / name, "xb") as f:                                # bytes: exactly what the manifest hashes
+            f.write(raw)
+    with open(out / "outline.md", "x", encoding="utf-8", newline="\n") as f:
         f.write("---\n" + json.dumps(outline, ensure_ascii=False, indent=2) + "\n---\n\n" + notes + "\n")
-    return {"episodes": [c.n for c in chosen], "outline": targets[0]}
+    with open(out / "manifest.json", "x", encoding="utf-8", newline="\n") as f:   # last: its presence means a whole scaffold
+        f.write(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    return {"episodes": [c.n for c in chosen], "outline": out / "outline.md", "manifest": out / "manifest.json"}

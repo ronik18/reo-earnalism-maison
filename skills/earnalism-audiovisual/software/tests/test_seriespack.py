@@ -39,6 +39,7 @@ def title(tmp_path, monkeypatch):
     (root / "source" / "ch.txt").write_text(CHAPTER, encoding="utf-8")
     film = root / "film" / "film-01"
     (film / "claims.json").write_text(json.dumps(_doc([])), encoding="utf-8")
+    _bind(root, CHAPTER)
     plan = json.loads((film / "shots" / "f01s014.json").read_text(encoding="utf-8"))
     (root / "media").mkdir()
     for s in plan["shots"]:
@@ -67,6 +68,14 @@ def title(tmp_path, monkeypatch):
     (film / "sensitivity.json").write_text(json.dumps({"cleared": ids, "by": "owner", "quote": "read and cleared"}),
                                            encoding="utf-8")
     return root, run, plan
+
+
+def _bind(root, chapter_text, n=1):
+    """The scaffold's manifest at the title root: chapter n is the text the ledger must cite."""
+    (root / "manifest.json").write_text(json.dumps({
+        "schema": "eav.series-manifest/1", "title": "T", "source_ref": "r", "manuscript_sha256": None,
+        "chapters": [{"n": n, "file": f"chapters/{n:02d}.txt",
+                      "sha256": hashlib.sha256(chapter_text.encode()).hexdigest()}]}), encoding="utf-8")
 
 
 def _face(root, key, scene="f01s014", **over):
@@ -380,6 +389,41 @@ def test_missing_ledger_or_unapproved_plan_holds(title):
     (root / "film" / "film-01" / "shots" / "f01s014.json").unlink()
     pack = seriespack.build(root, 1)
     assert pack["status"] == "held" and pack["claims_ok"] is False and pack["faceless_ok"] is False
+
+
+def test_a_pack_without_a_manifest_holds(title):
+    root, _, _ = title
+    (root / "manifest.json").unlink()
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["claims_ok"] is False
+    assert any("manifest" in r for r in pack["reasons"]), pack["reasons"]
+
+
+def test_an_unreadable_manifest_holds(title):
+    root, _, _ = title
+    (root / "manifest.json").write_text("{torn", encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["claims_ok"] is False and any("manifest" in r for r in pack["reasons"])
+
+
+def test_a_manifest_bound_to_another_chapter_text_holds(title):
+    root, _, _ = title
+    _bind(root, "another chapter's words")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["claims_ok"] is False
+    assert any("manifest" in r and "chapter 1" in r for r in pack["reasons"]), pack["reasons"]
+    _bind(root, CHAPTER, n=2)              # the right text, but as chapter 2: film 1 has no row
+    assert seriespack.build(root, 1)["status"] == "held"
+    _bind(root, CHAPTER)
+    assert seriespack.build(root, 1)["status"] == "ready_for_owner_review"
+
+
+def test_an_explicit_manifest_path_is_read(title, tmp_path):
+    root, _, _ = title
+    other = tmp_path / "m.json"
+    (root / "manifest.json").rename(other)
+    assert seriespack.build(root, 1)["status"] == "held"
+    assert seriespack.build(root, 1, manifest_path=str(other))["status"] == "ready_for_owner_review"
 
 
 def test_all_green_is_ready_for_owner_review_only(title):

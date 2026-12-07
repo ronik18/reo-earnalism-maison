@@ -6,7 +6,8 @@ anything is approved, published or scheduled. Every gate fails closed: a missing
 usable face verdict, a malformed clearance or sensitivity file and an open sensitivity item each hold the pack. The
 face gate's verdicts are a screening, not a certificate: while its thresholds are not calibrated (the gate's own
 `thresholds_calibrated` flag) the pack says so. Read-only apart from `<film_dir>/release-pack.json`: no spending, no
-provider call, no network, and the owner's files (clearance, sensitivity, claims) are never edited."""
+provider call, no network, and the owner's files (clearance, sensitivity, claims) are never edited. The claims gate also
+requires the series manifest (`<root>/manifest.json`): the ledger's source must be the film's chapter text in it."""
 import json
 from pathlib import Path
 
@@ -28,8 +29,21 @@ def _is_int(v) -> bool:
 
 
 # ------------------------------------------------------------------------------------------------ claims
-def _claims_problems(root: Path, film_dir: Path, film_no: int, scenes: list) -> tuple:
-    """(problems, plans): what `eav.cli claims` would print for this film, a missing ledger included."""
+def _manifest_problems(root: Path, doc, film_no: int, manifest_path) -> list:
+    """The manifest binding (claims.manifest_problems). The pack requires the manifest: a missing or unreadable one is a
+    hold, never a pass."""
+    path = Path(manifest_path) if manifest_path else root / "manifest.json"
+    try:
+        manifest = _read(path)
+    except (OSError, ValueError) as e:
+        return [f"manifest: no usable series manifest at {path} ({type(e).__name__}); the ledger's source is not bound "
+                "to the manuscript chapter (series-scaffold writes manifest.json; put it in the title root)"]
+    return claims.manifest_problems(doc, manifest, film_no)
+
+
+def _claims_problems(root: Path, film_dir: Path, film_no: int, scenes: list, manifest_path=None) -> tuple:
+    """(problems, plans): what `eav.cli claims` would print for this film, a missing ledger included, plus the manifest
+    binding of the ledger's source, which the pack requires."""
     ledger = film_dir / "claims.json"
     plans, problems = claims.load_plans(film_dir, scenes)
     try:
@@ -38,6 +52,7 @@ def _claims_problems(root: Path, film_dir: Path, film_no: int, scenes: list) -> 
         return problems + [f"claims: no usable ledger at {ledger} ({type(e).__name__}: {e})"], plans
     if not isinstance(doc, dict):
         return problems + [f"claims: {ledger} is not a JSON object"], plans
+    problems += _manifest_problems(root, doc, film_no, manifest_path)
     src = doc.get("source") if isinstance(doc.get("source"), dict) else {}
     chapter = Path(str(src.get("path") or ""))
     chapter = chapter if chapter.is_absolute() else root / chapter
@@ -222,14 +237,16 @@ def _scenes(root: Path, film_no: int) -> list:
         raise ValueError(f"film {film_no} is not in {root / 'plan.json'} ({type(e).__name__})") from e
 
 
-def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_path: str | None = None) -> dict:
-    """Read the film's gates and write `<film_dir>/release-pack.json`. ValueError when the film is not in plan.json."""
+def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_path: str | None = None,
+          manifest_path: str | None = None) -> dict:
+    """Read the film's gates and write `<film_dir>/release-pack.json`. ValueError when the film is not in plan.json.
+    `manifest_path`: the series manifest (default `<root>/manifest.json`)."""
     root = Path(root)
     if not _is_int(film_no) or film_no < 1:
         raise ValueError("film must be a whole number from 1")
     scenes = _scenes(root, film_no)
     film_dir = root / "film" / f"film-{film_no:02d}"
-    claim_problems, plans = _claims_problems(root, film_dir, film_no, scenes)
+    claim_problems, plans = _claims_problems(root, film_dir, film_no, scenes, manifest_path)
     face_problems, flags = _faceless(root, film_no, plans)
     sens, sens_problems = _sensitivity(film_dir, sensitivity_path)
     clear_problems = _clearance(root, clearance_path)
