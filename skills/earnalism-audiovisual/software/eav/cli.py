@@ -189,6 +189,11 @@
                          references/period-lexicons.json before any stills; prints findings, exit 1 on any;
                          job stills runs it too, with the prompts, and a reason in picks/gate-overrides.json
                          {"period:<term>": "<reason>"} lets a term stand)
+  python3 -m eav.cli claims --root <dir> --film N
+                         (the claims ledger gate: film/film-NN/claims.json, schema eav.claims/1; every on-screen date,
+                         number, quotation and label of the film's approved shot plans has a verbatim cite in the pinned
+                         chapter text, with the book's own hedge; one line per problem, exit 5; also prints the shot
+                         lint's L12? advice for the ledger's people; reads only)
   python3 -m eav.cli plan-shots --root <dir> --film N --scene ID [--bible <world-bible.json>] [--rates <rates.json>]
                          [--approve --by <name> --reviewer <name> [--allow-wan-over N --reason <text>]]
                          (the paper edit, R11: lays film/film-NN/shots/<scene>.input.json out on its measured timing,
@@ -11394,6 +11399,40 @@ def cmd_evolve(args):
         raise Stop(f"evolve: {type(e).__name__}: {e}", f"fix what it names, then {PROG} evolve --root {args.root} --film {args.film}") from e
 
 
+def cmd_claims(args):
+    """The claims ledger gate (eav/claims.py): every on-screen date, number, quotation and label of the film's approved shot
+    plans has a verbatim, correctly hedged cite in the pinned chapter text. Reads only; writes nothing, approves nothing."""
+    from . import claims   # imported here only, like cmd_evolve
+    rec = _record(args.root)
+    film_dir = rec.root / "film" / _film_target(args.film)
+    ledger = film_dir / "claims.json"
+    if not ledger.is_file():
+        raise Stop(f"no claims ledger at {ledger}", "Write it (schema eav.claims/1, references/series-build.md) and rerun")
+    doc = _json(ledger)
+    if not isinstance(doc, dict):
+        raise Stop(f"{ledger} is not a JSON object", "Fix the ledger and rerun")
+    src = doc.get("source") if isinstance(doc.get("source"), dict) else {}
+    chapter = Path(str(src.get("path") or ""))
+    chapter = chapter if chapter.is_absolute() else rec.root / chapter
+    if not src.get("path") or not chapter.is_file():
+        raise Stop(f"the ledger's source {src.get('path')!r} is not a readable chapter text", "Pin the chapter text under the title and set source.path")
+    try:
+        scenes = [sc["scene_id"] for sc in _plan(rec)["plan"]["films"][args.film - 1]["scenes"]]
+    except (IndexError, KeyError, TypeError):
+        raise Stop(f"film {args.film} is not in plan.json", f"{PROG} status --root {rec.root}") from None
+    plans, problems = claims.load_plans(film_dir, scenes)
+    if doc.get("film") != args.film:
+        problems.append(f"claims: the ledger is for film {doc.get('film')!r}, not {args.film}")
+    problems += claims.check(doc, chapter.read_bytes().decode("utf-8"), plans)   # bytes: a CRLF file hashes as it is on disk
+    for line in claims.l12_advice(plans, doc.get("people") if isinstance(doc.get("people"), list) else []):
+        print(line)
+    for line in problems:
+        print(line)
+    if problems:
+        raise Stop(f"{len(problems)} claims problem(s) in {ledger}", f"Fix the ledger or the shot plan, then {PROG} claims --root {rec.root} --film {args.film}", code=5)
+    print(f"claims ledger ok: {len(doc.get('claims') or [])} claim(s), {len(plans)} shot plan(s)")
+
+
 def cmd_make(args):
     from . import make   # make imports this module
     return make.cmd_make(args)
@@ -11437,7 +11476,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "analytics": lambda a: _growth("analytics", "cmd_analytics", a),
             "critique": lambda a: _growth("critique", "cmd_critique", a),
             "critique-loop": lambda a: _growth("critique", "cmd_critique", a),
-            "choose": cmd_choose, "retro": cmd_retro, "evolve": cmd_evolve}
+            "choose": cmd_choose, "retro": cmd_retro, "evolve": cmd_evolve, "claims": cmd_claims}
 
 
 def _growth(module, name, args):
@@ -12047,6 +12086,10 @@ def _parser():
                            "of its own and approves nothing (eav/evolve.py)")
     s.add_argument("--film", type=int, default=1)
     s.add_argument("--max-rounds", type=int, default=3, help="judged rounds in all, across restarts (default 3)")
+    s = add("claims", help="the claims ledger gate: every on-screen date, number, quotation and label of the film's approved shot "
+                           "plans has a verbatim, hedged cite in the pinned chapter text (film-NN/claims.json); exit 5 on a problem; "
+                           "prints the shot lint's L12? advice for the ledger's people")
+    s.add_argument("--film", type=int, required=True)
     s = add("choose", help="the pick judge: a blind request for root's reviewers, then --apply records the winner "
                            "(a stills job's candidates, or a Wan shot's takes)")
     s.add_argument("--job", help="an imported stills, retouch, touchup or edit job: one request per still key")
