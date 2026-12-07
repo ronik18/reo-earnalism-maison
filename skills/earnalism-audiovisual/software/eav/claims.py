@@ -15,7 +15,10 @@ _DIGITS = re.compile(rf"(?<![\d.,])\d{{1,3}}(?:[{_GAP}]\d{{3}}(?!\d))+(?:[.,]\d+
 _QUOTED = re.compile(r'"([^"]+)"|\u201c([^\u201d]+)\u201d')
 _SENTENCE_END = re.compile(r"[.?!][\"\u201d\u2019')\]]*(?=\s|$)")
 _OPENERS = "\"\u201c\u2018'(["
-_ABBREVIATIONS = frozenset("mr mrs ms dr prof st sr jr col gen lt capt maj sgt hon no nos vs etc approx rs dept govt mt fig e.g i.e".split())
+_ABBREVIATIONS = frozenset((
+    "mr mrs ms dr prof st sr jr col gen lt capt maj sgt hon no nos vs etc approx rs dept govt mt fig e.g i.e "
+    "messrs smt shri cmdr univ corp ltd inc co pvt bros est ref vol ch pp ca cf").split())
+_DOTTED = re.compile(r"(?:[A-Za-z]+\.)+[A-Za-z]+")   # M.P  U.S  a.m  Ph.D  e.g  (the last dot is the candidate's own)
 _GROUPED = re.compile(rf"\d{{1,3}}(?:[{_GAP},]\d{{3}})+(?:\.\d+)?")
 
 
@@ -74,28 +77,47 @@ def _hedges_in(sentence: str) -> list:
 
 def _sentence_ends(chapter: str, m) -> bool:
     """Does the punctuation match `m` end a sentence? Only when what follows is the end of the text or a capital letter
-    or an opening quote; and never a period after an abbreviation (Mr., Dr., ...), a capitalised word of 1-3 letters or a
-    single capital initial (J. L. Nehru). Over-merging is the safe side: it only ever demands more hedges."""
+    or an opening quote; and never a period that is part of an ellipsis (.. or ...), or that follows an abbreviation from
+    the list (Mr, Dr, Messrs, Cmdr, ...), a dotted abbreviation or initials (M.P., U.S., a.m., Ph.D.), a single letter
+    (J. L. Nehru) or a capitalised word of 1-4 letters (Mohd., Corp., Goa.). Over-merging is the safe side: it only ever
+    demands more hedges."""
     rest = chapter[m.end():].lstrip()
     if rest and not (rest[0].isupper() or rest[0] in _OPENERS):
         return False
     if chapter[m.start()] != ".":
         return True
-    w = re.search(r"(?:^|[^A-Za-z.])([A-Za-z][A-Za-z.]*)$", chapter[:m.start()])
-    word = w.group(1) if w else ""
-    if word.lower() in _ABBREVIATIONS or (word.isalpha() and len(word) <= 3 and word[0].isupper()):
+    if m.start() and chapter[m.start() - 1] == ".":
+        return False
+    t = re.search(r"(\S+)$", chapter[:m.start()])
+    tok = re.sub(r"^[^A-Za-z]+", "", t.group(1)) if t else ""
+    if not tok:
+        return True
+    if tok.lower() in _ABBREVIATIONS or _DOTTED.fullmatch(tok) or (tok.isalpha() and (len(tok) == 1 or (len(tok) <= 4 and tok[0].isupper()))):
         return False
     return True
 
 
-def _book_hedges(chapter: str, cite: str) -> list:
+def _paragraphs(chapter_text: str) -> tuple:
+    """(the normalised chapter, the offsets of its blank-line paragraph breaks). The chapter is what `norm` of the whole
+    text gives; a blank line always ends a sentence, so its offset is kept."""
+    paras = [norm(x) for x in re.split(r"[ \t\f\v\r]*\n(?:[ \t\f\v\r]*\n)+", chapter_text)]
+    paras = [x for x in paras if x]
+    breaks, at = [], 0
+    for x in paras[:-1]:
+        at += len(x)
+        breaks.append(at)
+        at += 1
+    return " ".join(paras), breaks
+
+
+def _book_hedges(chapter: str, cite: str, breaks=()) -> list:
     """The hedges the BOOK wrote in every chapter sentence the cite touches (a trimmed cite cannot shed a hedge): the cite
     is located in the (normalised) chapter and widened to whole sentences; every place it occurs counts."""
+    ends = sorted({m.end() for m in _SENTENCE_END.finditer(chapter) if _sentence_ends(chapter, m)} | set(breaks))
     bounds, start = [], 0
-    for m in _SENTENCE_END.finditer(chapter):
-        if _sentence_ends(chapter, m):
-            bounds.append((start, m.end()))
-            start = m.end()
+    for e in ends:
+        bounds.append((start, e))
+        start = e
     bounds.append((start, len(chapter)))
     found, pos = {}, chapter.find(cite)
     while pos != -1:
@@ -144,7 +166,7 @@ def check(doc: dict, chapter_text: str, shot_plans: list) -> list:
         out.append("claims: claims must be a list")
         items = []
     shots = _shot_ids(shot_plans)
-    chapter = norm(chapter_text)
+    chapter, breaks = _paragraphs(chapter_text)
     seen = set()
     by_shot = {}
     for i, c in enumerate(items):
@@ -181,7 +203,7 @@ def check(doc: dict, chapter_text: str, shot_plans: list) -> list:
         if not _contains(cite_n, text_n):
             out.append(f"{label}: text {text!r} does not appear in its cite")
             continue
-        book, declared = _book_hedges(chapter, cite_n), _declared(hedge)
+        book, declared = _book_hedges(chapter, cite_n, breaks), _declared(hedge)
         for h in declared:
             if h not in HEDGES:
                 out.append(f'{label}: hedge "{h}" is not one of the known hedges')

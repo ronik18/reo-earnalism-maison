@@ -181,6 +181,32 @@ def test_round2_an_abbreviation_or_initial_does_not_end_the_hedged_sentence():
         assert _one(ch, [_num(cite=cite, hedge="reportedly")], "a tally reportedly 3,000") == [], ch
 
 
+def test_round3_dotted_initials_long_abbreviations_and_ellipses_do_not_end_the_hedged_sentence():
+    cite = "Rao counted 3,000 dead."
+    for lead in ("Reportedly M.P.", "Reportedly Dr. B.R.", "Reportedly K.R.", "Reportedly the U.S.", "Reportedly in the U.K.",
+                 "Reportedly Ph.D.", "Reportedly at 5 a.m.", "Reportedly Mohd.", "Reportedly Cmdr.", "Reportedly Univ.",
+                 "Reportedly Corp.", "Reportedly Messrs.", "Reportedly Smt.", "Reportedly Shri",
+                 "Reportedly...", "Reportedly..", "Reportedly it was quiet...", "Reportedly it was quiet.."):
+        ch = f"{lead} {cite}"
+        out = _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000")
+        assert 'claim c1: drops the book\'s hedge "reportedly"' in out, ch
+        assert _one(ch, [_num(cite=cite, hedge="reportedly")], "a tally reportedly 3,000") == [], ch
+
+
+def test_round3_genuine_boundaries_and_paragraph_breaks_still_split():
+    cite = "Then 3,000 died."
+    for ch in ("Reportedly it was quiet. Then 3,000 died.", "Reportedly he met Mr. Banerjee. Then 3,000 died.",
+               "Reportedly it was quiet in Goa.\n\nThen 3,000 died.", "Reportedly it was quiet in Goa.\r\n \r\nThen 3,000 died."):
+        assert _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000") == [], repr(ch)
+    # without the blank line the short capitalised word does not end the sentence (over-merging), so the hedge is demanded
+    out = _one("Reportedly it was quiet in Goa. Then 3,000 died.", [_num(cite=cite, hedge=None)], "a tally 3,000")
+    assert 'claim c1: drops the book\'s hedge "reportedly"' in out
+    # a cite that itself spans the paragraph break still reads both paragraphs' hedges
+    ch = "Reportedly it was quiet.\n\nThen 3,000 died."
+    out = _one(ch, [_num(cite="Reportedly it was quiet. Then 3,000 died.", hedge=None)], "a tally 3,000")
+    assert 'claim c1: drops the book\'s hedge "reportedly"' in out
+
+
 def test_round2_a_genuine_sentence_boundary_still_splits_hedges():
     ch = "It was quiet. Reportedly 3,000 died."
     cite = "3,000 died."
