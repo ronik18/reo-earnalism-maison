@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""Write ONE self-contained Python file for a staged Colab job, to run unattended with Google's `colab` CLI
+(`colab exec -s NAME -f JOB.colab.py`, or `colab run`) on a fresh Colab VM: no Drive, no browser.
+
+usage: python3 colab_cli_job.py --root TITLE_ROOT --job JOB_ID --out DIR            writes DIR/JOB_ID.colab.py (mode 0600)
+       python3 colab_cli_job.py --root TITLE_ROOT --job JOB_ID --out DIR --dry-run  prints what would be written
+       python3 colab_cli_job.py --root TITLE_ROOT --job JOB_ID --check              checks only, writes nothing
+
+The job must be built and staged for the R2 exchange (`exchange-stage ... --signed`, references/colab-exchange.md): its folder
+holds <kind>.ipynb, inputs.zip, build-manifest.json and exchange.json. The generated file embeds the notebook's own cells,
+unchanged, and runs them the way eav/modal_run.py does: `RUN = True` is set by the runner (the inert `RUN = False` cell is
+left out), so the job's hard stop, re-run guard and sha256 checks are exactly the notebook's. It fakes only the Colab-only
+calls: `drive.mount` is a no-op, the job folder is local to the VM, and exchange.json is written there from the text embedded
+in the file, so the notebook downloads inputs.zip from, and PUTs outputs.tar to, the signed R2 URLs as it does in a browser.
+`runtime.unassign` is the notebook's hard stop: it ends the cells (it does not delete the VM; the driver runs `colab stop`).
+
+The file holds the two signed URLs (short-lived capabilities): it is written 0600 and never overwritten, nothing here prints
+the URLs, and the output folder may not be inside a git work tree. Delete the file after the run.
+Refused (exit 2, nothing written): an unsupported job kind, a job not staged, an exchange that expires within 2 h or before
+the hard stop, a notebook that differs from its build manifest (sha256, hard stops, GPU floor), a model that needs an
+HF_TOKEN secret, an existing output path.
+"""
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from eav import exchange, modal_run  # noqa: E402  (stdlib-only modules)
+
+BUILD_SCHEMA = "earnalism.audiovisual-build.v1"
+SUPPORTED = tuple(k for k in modal_run.RUNNABLE_KINDS if k in exchange.KINDS)
+WORK_DEFAULT = "/content/eav-jobs"
+SLACK_S = modal_run.SETUP_S + 300   # install, model download and the notebook's own 300 s margin, on top of its hard stop
+
+
+class Refused(Exception):
+    """A refusal: the message says why and what to do; nothing was written."""
+
+
+def _sha256(path: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def _json(path: Path, what: str):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise Refused(f"{what} is not readable ({path.name}): {e}") from None
+
+
+def inspect_job(root: Path, job_id: str, now: datetime = None) -> dict:
+    """Everything the checks establish, or Refused. No file is written; no URL is returned in a message."""
+    now = now or datetime.now(timezone.utc)
+    jobdir = Path(root) / "jobs" / job_id
+    if not jobdir.is_dir():
+        raise Refused(f"no such job: {jobdir} does not exist (build it with `eav job <kind>` first)")
+    build = _json(jobdir / "build-manifest.json", "the build manifest")
+    if not isinstance(build, dict) or build.get("schema") != BUILD_SCHEMA or build.get("job_id") != job_id:
+        raise Refused(f"{jobdir.name}/build-manifest.json is not the build manifest of {job_id}")
+    kind = build.get("kind")
+    if kind not in SUPPORTED:
+        raise Refused(f"{kind} jobs cannot run this way: only {', '.join(SUPPORTED)} (reel_clips has the Wan batch "
+                      "builder's own route; sfx is a CPU job whose notebook fetches from Wikimedia Commons)")
+    notebook = jobdir / f"{kind}.ipynb"
+    if not notebook.is_file():
+        raise Refused(f"{notebook.name} is missing from {jobdir}")
+    if _sha256(notebook) != build.get("notebook_sha256"):
+        raise Refused(f"{notebook.name} differs from its build manifest (notebook_sha256); never run a notebook that "
+                      "changed since it was built: report this, do not rebuild to get past it")
+    try:
+        cells = modal_run.extract_cells(notebook)
+    except ValueError as e:
+        raise Refused(str(e)) from None
+    config = modal_run.read_config(cells[0])
+    if config["JOB_ID"] != job_id or config["KIND"] != kind \
+            or config["INPUT_ZIP_SHA256"] != build.get("inputs_sha256"):
+        raise Refused(f"the notebook's config cell (job, kind, inputs sha256) differs from the build manifest of {job_id}")
+    deadline = int(config["DEADLINE_SECONDS"])
+    l4 = ((build.get("gpu") or {}).get("l4_settings") or {}).get("deadline_seconds")
+    want_fallback = int(l4) if l4 else int(build["deadline_seconds"])
+    have_fallback = int(config.get("FALLBACK_DEADLINE_SECONDS", deadline))
+    if deadline != int(build["deadline_seconds"]) or have_fallback != want_fallback \
+            or int(config.get("MIN_VRAM_GIB", 0)) != int(build.get("min_vram_gib") or 0):
+        raise Refused(f"the notebook's hard stops ({deadline} s, L4 {have_fallback} s) or GPU floor differ from its build "
+                      "manifest; never run a notebook that changed since it was built")
+    repo = modal_run.gated_model_repo(notebook)
+    if repo:
+        raise Refused(f"{repo} is gated: it needs an accepted-terms HF_TOKEN, which a headless colab VM cannot hold "
+                      "(no Colab secret, and the token must not be embedded); run this job in the browser notebook")
+    zip_path = jobdir / "inputs.zip"
+    if zip_path.is_file() and _sha256(zip_path) != build.get("inputs_sha256"):
+        raise Refused("inputs.zip differs from its build manifest")
+    ex_path = jobdir / exchange.FILENAME
+    if not ex_path.is_file():
+        raise Refused(f"job {job_id} is not staged for the exchange: {ex_path.name} is missing "
+                      "(run `exchange-stage` and `exchange-stage --signed`, references/colab-exchange.md)")
+    ex_text = ex_path.read_text(encoding="utf-8")
+    ex = _json(ex_path, "the exchange")
+    if not isinstance(ex, dict) or ex.get("schema") != exchange.SCHEMA or ex.get("job_id") != job_id:
+        raise Refused(f"{ex_path.name} belongs to a different job (or has the wrong schema); ask for this job's exchange")
+    ins, outs = ex.get("inputs"), ex.get("outputs")
+    if not (isinstance(ins, dict) and isinstance(outs, dict) and isinstance(ins.get("url"), str)
+            and isinstance(outs.get("url"), str) and isinstance(outs.get("headers"), dict)):
+        raise Refused(f"{ex_path.name} lacks the inputs/outputs requests")
+    if ins.get("sha256") != build.get("inputs_sha256"):
+        raise Refused(f"{ex_path.name} inputs sha256 differs from the build manifest")
+    try:
+        expires = datetime.fromisoformat(str(ex["expires_at"]).replace("Z", "+00:00"))
+        if expires.tzinfo is None:
+            raise ValueError("no time zone")
+    except (KeyError, ValueError) as e:
+        raise Refused(f"{ex_path.name} expires_at is unreadable: {e}") from None
+    left = (expires - now).total_seconds()
+    reserve = int(config.get("MANIFEST_RESERVE_S", 60))
+    hard = max(deadline, have_fallback) + reserve + SLACK_S
+    need, why = max(exchange.MIN_VALIDITY_S, hard), "2 h minimum"
+    if hard > exchange.MIN_VALIDITY_S:
+        why = "the job's hard stop plus set-up and the notebook's margin"
+    if left < need:
+        raise Refused(f"exchange.json expires in {left / 3600:.1f} h; this job needs at least {need / 3600:.1f} h "
+                      f"({why}): re-sign them (`exchange-stage --signed`)")
+    return {"job_id": job_id, "kind": kind, "title": build.get("title"), "jobdir": jobdir, "notebook": notebook,
+            "notebook_sha256": build["notebook_sha256"], "cells": cells, "exchange_text": ex_text,
+            "expires_at": expires, "hours_left": left / 3600, "deadline_seconds": deadline,
+            "fallback_deadline_seconds": have_fallback, "min_vram_gib": int(build.get("min_vram_gib") or 0),
+            "gpu": build.get("gpu"), "model": (build.get("model") or {}).get("repo")}
+
+
+def refuse_output(path: Path):
+    if path.exists() or path.is_symlink():
+        raise Refused(f"{path} exists; it is never overwritten (delete it yourself if it is yours)")
+    probe = path.parent
+    while not probe.exists() and probe != probe.parent:
+        probe = probe.parent
+    for d in (probe.resolve(), *probe.resolve().parents):
+        if (d / ".git").exists():
+            raise Refused(f"{path.parent} is inside a git work tree ({d}); the file holds signed URLs and must never be "
+                          "committed: write it outside the repository")
+
+
+# ---------------------------------------------------------------------------------------------- the generated file
+HEADER = '''#!/usr/bin/env python3
+# Earnalism %(kind)s job %(job_id)s, as one file for `colab exec -f` (generated by scripts/colab_cli_job.py; do not edit).
+# SECRET: this file holds two signed R2 URLs (GET inputs.zip, PUT outputs.tar), valid until %(expires)s.
+# Keep it mode 0600, never commit, paste or print it, and delete it after the run.
+# Run:  colab new -s %(job_id)s --gpu A100   (else --gpu L4)   then   colab exec -s %(job_id)s -f %(job_id)s.colab.py --timeout 0
+# ALWAYS finish with `colab stop -s %(job_id)s`: the notebook's hard stop ends the cells, not the VM.
+import hashlib, json, os, re, sys, tempfile, threading, time, types, _thread
+import importlib.machinery
+from pathlib import Path
+
+JOB_ID = %(job_id_r)s
+KIND = %(kind_r)s
+NOTEBOOK_SHA256 = %(nb_sha_r)s   # the sha256 of the notebook these cells came from (equals its build manifest)
+EXPIRES_AT = %(expires_r)s
+EXCHANGE_JSON = %(exchange_r)s   # exactly the exchange.json `exchange-stage` wrote: the signed URLs
+'''
+
+SHIM = '''
+# --- colab shim: the Colab-only calls the notebook makes, with no Drive and no browser -------------------------------
+class _drive:
+    mounted = []
+
+    @staticmethod
+    def mount(path, *args, **kwargs):   # no-op: the job folder is local to this VM (see _stage)
+        _drive.mounted.append(path)
+
+
+# interrupt_main() cannot wake a blocking call (a download, a CUDA call): if the cells have not ended this long after the
+# hard stop, the process exits (status 3) so the stop is a stop. Only the tests change the 60 s.
+_KILL_AFTER_S = float(os.environ.get("EAV_COLAB_KILL_AFTER_S") or 60)
+
+
+def _kill():
+    sys.stderr.write("HARD STOP: the cells did not end within %g s of the notebook's hard stop; exiting the process\\n"
+                     % _KILL_AFTER_S)
+    sys.stderr.flush()
+    os._exit(3)
+
+
+class _runtime:
+    """unassign() is the notebook's hard stop (its Timer thread calls it). It does not delete the VM (the driver runs
+    `colab stop`); it ends the cells, as unassigning a Colab runtime ends the notebook, so a stuck item cannot run on."""
+    stopped = False
+    closed = False   # set once the cells are over: a later stop does nothing
+    lock = threading.Lock()
+    interrupted = threading.Event()
+    kill_timer = None
+
+    @staticmethod
+    def unassign():
+        with _runtime.lock:
+            if _runtime.closed:
+                return
+            _runtime.stopped = True
+        sys.stdout.flush()
+        sys.stderr.flush()
+        if threading.current_thread() is not threading.main_thread():
+            _runtime.kill_timer = threading.Timer(_KILL_AFTER_S, _kill)
+            _runtime.kill_timer.daemon = True
+            _runtime.kill_timer.start()
+            _thread.interrupt_main()
+            _runtime.interrupted.set()
+            return
+        _runtime.interrupted.set()
+        raise SystemExit("runtime unassigned")
+
+
+def _install_shim():
+    """google.colab = the shim (drive, runtime; no userdata, so the notebook's guarded secret read falls back to
+    $HF_TOKEN). The real `google` namespace package, if any, is kept: protobuf and the auth libraries live in it."""
+    mod = types.ModuleType("google.colab")
+    mod.__spec__ = importlib.machinery.ModuleSpec("google.colab", None)   # find_spec("google.colab") must not raise
+    mod.drive, mod.runtime = _drive, _runtime
+    pkg = sys.modules.get("google") or types.ModuleType("google")
+    if not hasattr(pkg, "__path__"):
+        pkg.__path__ = []
+    if getattr(pkg, "__spec__", None) is None:
+        pkg.__spec__ = importlib.machinery.ModuleSpec("google", None, is_package=True)
+    saved = {name: sys.modules.get(name) for name in ("google", "google.colab")}
+    sys.modules["google"], sys.modules["google.colab"] = pkg, mod
+    return saved
+
+
+def _restore_modules(saved):
+    for name, old in saved.items():
+        if old is None:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = old
+# --- end colab shim ---------------------------------------------------------------------------------------------------
+'''
+
+CELLS_MARK = "\n# --- notebook cells: the job notebook's own code cells, in order, without the inert `RUN = False` cell -------------\n"
+
+RUNNER = '''
+# --- runner -----------------------------------------------------------------------------------------------------------
+_UPLOAD = re.compile(r"outputs\\.tar upload: HTTP (\\d+)")
+
+
+class _Tee:
+    """Passes text through, hides the signed URLs if one ever reaches it, and notes the notebook's upload status line."""
+
+    def __init__(self, stream, secrets):
+        self._s, self._secrets, self._buf, self.upload_status = stream, secrets, "", None
+
+    def write(self, text):
+        if not isinstance(text, str):
+            return self._s.write(text)
+        for secret in self._secrets:
+            text = text.replace(secret, "<signed-url>")
+        *lines, self._buf = (self._buf + text).split("\\n")
+        self._buf = self._buf[-4096:]
+        for line in lines:
+            m = _UPLOAD.match(line)
+            if m:
+                self.upload_status = int(m.group(1))
+        return self._s.write(text)
+
+    def __getattr__(self, name):
+        return getattr(self._s, name)
+
+
+def _work_dir():
+    base = os.environ.get("EAV_COLAB_WORK") or (%(work_r)s if os.path.isdir("/content")
+                                              else os.path.join(tempfile.gettempdir(), "eav-jobs"))
+    return Path(base) / JOB_ID
+
+
+def _stage(work, g):
+    """After the config cell: the job folder is local, exchange.json (the signed URLs) goes in it, mode 0600."""
+    if g.get("JOB_ID") != JOB_ID or g.get("KIND") != KIND:
+        raise RuntimeError("the config cell is not job %%s (%%s)" %% (JOB_ID, KIND))
+    g["DRIVE_JOB_DIR"] = str(work)
+    path = work / "exchange.json"
+    fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(EXCHANGE_JSON)
+    os.chmod(str(path), 0o600)
+
+
+def _heartbeat(stop, t0):
+    while not stop.wait(300):   # a line every 5 minutes: a long silent stretch (model download, generation) is not a hang
+        print("colab_cli_job: %%s still running, %%d s" %% (JOB_ID, time.time() - t0), flush=True)
+
+
+def _manifest_status(work):
+    try:
+        return json.loads((work / "manifest.json").read_text(encoding="utf-8")).get("status")
+    except (OSError, ValueError):
+        return None
+
+
+def _main():
+    work = _work_dir()
+    work.mkdir(parents=True, exist_ok=True)
+    os.chmod(str(work), 0o700)
+    exchange = json.loads(EXCHANGE_JSON)
+    secrets = [u for u in (exchange["inputs"]["url"], exchange["outputs"]["url"]) if u]
+    real_out, real_err = sys.stdout, sys.stderr
+    out = sys.stdout = _Tee(real_out, secrets)
+    sys.stderr = _Tee(real_err, secrets)
+    stop_beat = threading.Event()
+    t0 = time.time()
+    threading.Thread(target=_heartbeat, args=(stop_beat, t0), daemon=True).start()
+    g = {"__name__": "__main__", "RUN": True, "HARD_STOPPED": False}
+    saved = _install_shim()
+    finished = failed = False
+    try:
+        try:
+            try:
+                for i, source in enumerate(CELLS):
+                    if _runtime.stopped:   # the stop fired between cells: no later cell starts
+                        raise SystemExit("runtime unassigned")
+                    exec(compile(source, "<eav cell %%d>" %% i, "exec"), g)
+                    if i == 0:
+                        _stage(work, g)
+                finished = True
+            finally:
+                guard = g.get("STOP_GUARD")
+                if guard is not None:
+                    guard.cancel()
+                beat = g.get("HEARTBEAT_STOP")
+                if beat is not None:
+                    beat.set()
+                with _runtime.lock:   # from here a stop does nothing; one already under way is awaited
+                    _runtime.closed = True
+                    stopping = _runtime.stopped
+                if stopping:
+                    _runtime.interrupted.wait(5.0)
+                    for _ in range(10):
+                        time.sleep(0.01)
+                sys.stdout.flush()
+        except (SystemExit, KeyboardInterrupt):
+            if not _runtime.stopped:
+                raise
+        except Exception:   # a cell failed: show its traceback with the signed URLs hidden, then fail below
+            import traceback
+            text = traceback.format_exc()
+            for secret in secrets:
+                text = text.replace(secret, "<signed-url>")
+            sys.stderr.write(text)
+            failed = True
+    finally:
+        stop_beat.set()
+        if _runtime.kill_timer is not None:   # the main thread is out of the cells: the stop worked
+            _runtime.kill_timer.cancel()
+        _restore_modules(saved)
+        sys.stdout, sys.stderr = real_out, real_err
+    if _runtime.stopped and not finished:
+        raise RuntimeError("HARD STOP: the notebook's own hard stop ended %%s before it finished; nothing was uploaded. "
+                           "Next: colab stop -s %%s; the controller closes the job with the CU Colab shows" %% (JOB_ID, JOB_ID))
+    if failed:
+        raise RuntimeError("%%s: a notebook cell failed (traceback above, signed URLs hidden); nothing was imported. "
+                           "Next: colab stop -s %%s; the controller closes the job with the CU Colab shows" %% (JOB_ID, JOB_ID))
+    if out.upload_status != 200:
+        raise RuntimeError("the outputs.tar PUT did not print 'HTTP 200' (saw %%r); the outputs are only on this VM. "
+                           "Do not stop it before telling the controller" %% (out.upload_status,))
+    status = _manifest_status(work)
+    if status != "COMPLETE":
+        raise RuntimeError("%%s: outputs.tar was uploaded (HTTP 200) but the manifest says %%s (INCOMPLETE: the hard stop "
+                           "left items undone); `exchange-collect` will hold it: close it with the CU Colab shows, "
+                           "then run `colab stop -s %%s`" %% (JOB_ID, status, JOB_ID))
+    print("colab_cli_job: %%s done in %%d s: outputs.tar uploaded (HTTP 200), manifest COMPLETE. Now: colab stop -s %%s; "
+          "the controller runs exchange-collect" %% (JOB_ID, time.time() - t0, JOB_ID))
+
+
+if __name__ == "__main__":
+    _main()
+'''
+
+
+def render(info: dict) -> str:
+    head = HEADER % {"kind": info["kind"], "job_id": info["job_id"], "expires": info["expires_at"].isoformat(),
+                     "job_id_r": repr(info["job_id"]), "kind_r": repr(info["kind"]),
+                     "nb_sha_r": repr(info["notebook_sha256"]), "expires_r": repr(info["expires_at"].isoformat()),
+                     "exchange_r": repr(info["exchange_text"])}
+    cells = "CELLS = [\n" + "".join(f"    # cell {i}\n    {src!r},\n" for i, src in enumerate(info["cells"])) + "]\n"
+    text = head + SHIM + CELLS_MARK + cells + RUNNER % {"work_r": repr(WORK_DEFAULT)}
+    compile(text, f"{info['job_id']}.colab.py", "exec")   # a generator bug must never reach the owner's VM
+    return text
+
+
+def describe(info: dict, target: Path = None) -> str:
+    gpu = info["gpu"] or {}
+    lines = [f"job {info['job_id']} ({info['kind']}, model {info['model']}): {len(info['cells'])} notebook cells",
+             f"notebook sha256 {info['notebook_sha256']} (equals its build manifest)",
+             f"hard stop {info['deadline_seconds']} s (L4 {info['fallback_deadline_seconds']} s); GPU floor "
+             f"{info['min_vram_gib']} GiB; build prefers {gpu.get('preferred', 'any')}, fallback {gpu.get('fallback')}",
+             f"exchange staged: URLs valid until {info['expires_at'].isoformat()} ({info['hours_left']:.1f} h left)"]
+    if target is not None:
+        lines.append(f"output: {target} (mode 0600)")
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
+                                 usage="colab_cli_job.py --root TITLE_ROOT --job JOB_ID (--out DIR [--dry-run] | --check)")
+    ap.add_argument("--root", required=True, help="the title root (holds jobs/<job_id>/)")
+    ap.add_argument("--job", required=True, help="the job id")
+    ap.add_argument("--out", help="folder for <job_id>.colab.py (outside any git work tree)")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="verify the job is staged and unchanged; write nothing")
+    mode.add_argument("--dry-run", action="store_true", help="print what would be written; write nothing")
+    args = ap.parse_args(argv)
+    try:
+        info = inspect_job(Path(args.root), args.job)
+        if args.check:
+            if args.out:
+                refuse_output(Path(args.out) / f"{args.job}.colab.py")
+            print(describe(info))
+            print("check OK: staged and unchanged; nothing was written")
+            return 0
+        if not args.out:
+            raise Refused("--out DIR is required (the folder for the generated file; use --check to only verify)")
+        target = Path(args.out) / f"{args.job}.colab.py"
+        refuse_output(target)
+        text = render(info)
+        if args.dry_run:
+            print(describe(info, target))
+            print(f"dry run: would write {len(text.encode('utf-8'))} bytes; nothing was written")
+            return 0
+        target.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(str(target), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)   # O_EXCL: never overwrites, even in a race
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+        print(describe(info, target))
+        print(f"WARNING: {target} contains signed R2 URLs (short-lived capabilities, valid until "
+              f"{info['expires_at'].isoformat()}). Keep it private, never commit or paste it, delete it after the run.")
+        print(f"run: colab new -s {args.job} --gpu A100 (else L4); colab exec -s {args.job} -f {target.name} --timeout 0; "
+              f"then ALWAYS colab stop -s {args.job}")
+        return 0
+    except Refused as e:
+        print(f"Refused: {e}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

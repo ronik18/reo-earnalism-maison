@@ -106,3 +106,37 @@ After the image fix the first film_clips job on Modal ran to the end (`film-clip
 
 **Drive files over 10 MB (6 Dec 2026):** the Drive connector refuses to download any file over 10 MB, and every Wan clip is 15-40 MB, so a Colab clip job's PNGs, manifest and journal can be fetched but its `.mp4` files cannot (Modal jobs come back through R2, which has no such limit). `scripts/drive_chunks.py TITLE_ROOT SLUG JOB...` writes a CPU-only Colab notebook and a Codex prompt (`owner-colab-chunks-...`) that copy each big output into 8 MiB parts under `<title>/_chunks/<job>/` with a `.parts.json` of part and whole-file sha256 (it never writes into a job folder); fetch the parts with the Drive connector, then `scripts/join_chunks.py CHUNK_DIR OUT_DIR` rejoins and verifies them before `eav import`. Better for the next batch: have the batch notebook do this split itself as its last step so the owner runs nothing extra. The fetch agents also found no `progress.jsonl` in a clip job's folder (the importer does not need it).
 
+
+## 11. Running a staged job unattended with the colab CLI (7 Dec 2026; written, never run on a real Colab VM)
+
+Google's `colab` CLI (PyPI `google-colab-cli`, 0.8.1 when checked) lets the owner run a Colab GPU session without a browser. It runs on the owner's Linux or macOS machine with Python 3.12 or newer, signed in with the owner's Google account; nothing in the sandbox or in root's tooling calls it. `scripts/colab_cli_job.py` turns one job that is already staged for the R2 exchange (`colab-exchange.md`, steps 1-4) into ONE self-contained file, `<job_id>.colab.py`, that `colab exec -f` can run on a fresh VM with no Drive: the notebook's own cells, unchanged, run by a small runner the way `modal_run.py` runs them (`RUN = True` set by the runner, the `RUN = False` cell left out, so the hard stop, the re-run guard and the sha256 checks are the notebook's own). Only the Colab-only calls are faked: `drive.mount` is a no-op, the job folder is a local folder on the VM (`/content/eav-jobs/<job_id>`), and `exchange.json` is written there from the text embedded in the file, so the notebook downloads `inputs.zip` from, and PUTs `outputs.tar` to, the signed R2 URLs exactly as it does in a browser. There is no `userdata` (no Colab secrets), so a gated model (the Indic Parler narration job) is refused; run that one in the browser.
+
+Per job (the controller does the first block, the owner's machine the second, the controller the third):
+
+```sh
+# 1. controller: stage and sign as in colab-exchange.md, then
+python3 skills/earnalism-audiovisual/software/scripts/colab_cli_job.py --root <title root> --job <job_id> --check
+python3 skills/earnalism-audiovisual/software/scripts/colab_cli_job.py --root <title root> --job <job_id> --out <dir outside the repo>
+# 2. owner's machine, with the file copied there (it holds the signed URLs: mode 0600, never committed or pasted)
+colab new -s <job_id> --gpu A100              # no A100: colab new -s <job_id> --gpu L4
+colab exec -s <job_id> -f <job_id>.colab.py --timeout 0
+colab stop -s <job_id>                        # ALWAYS, after success and after any failure; then delete <job_id>.colab.py
+# 3. controller
+python3 -m eav.cli exchange-collect <job_id> --root <title root> --units <CU Colab shows>
+```
+
+`--check` verifies and writes nothing; `--dry-run` prints what would be written. Both, and the real run, refuse (exit 2, nothing written) a job kind that cannot run this way (`reel_clips`, `sfx`), a job with no `exchange.json`, an exchange that expires in under 2 h or before the job's hard stop plus set-up, a notebook whose sha256, hard stops or GPU floor differ from its build manifest, a gated model, an output path that exists (never overwritten), and an output folder inside a git work tree.
+
+- **Always `colab stop`.** The script never releases the VM: a finished job, a failed job and the notebook's hard stop all leave it allocated, and an idle A100 keeps burning compute units (about 2 CU by the brief's estimate; unmeasured here). `colab run` (new, exec, stop in one) removes the step to forget, at the cost of choosing the GPU in one command.
+- **GPU order: A100, then an L4 with at least 22 GiB, and H100 only if the owner asks.** The jobs are L4-class (the notebook's GPU cell checks the memory and logs `gpu chosen:`; a smaller GPU, a T4 with 15 GiB, is refused before any download). Every job's forecast already reserves the dearer of its A100 and L4 runs, so an A100 session settles under its reservation (section 2). An H100 is faster than the notebooks need and its CU rate is unmeasured.
+- **Reading the result.** Success is the last line `colab_cli_job: <job_id> done ...: outputs.tar uploaded (HTTP 200), manifest COMPLETE` and exit 0. Non-zero means: the notebook's hard stop ended the cells (the runner ends the cells, and the process itself 60 s later if a blocking call ignores the interrupt; nothing is uploaded), a cell failed (its traceback is printed with the signed URLs hidden), the PUT did not print exactly `HTTP 200`, or the manifest says INCOMPLETE (the tar did go up; `exchange-collect` will hold it, so `close` the job with the CU Colab shows). A line `still running, N s` is printed every 5 minutes so a long silent stretch (model download, generation) is visible.
+- **No resume on the VM's death.** The browser notebook keeps progress in Drive and continues after a disconnect; this route keeps it on the VM only. A VM that dies mid-job loses its unsaved items, and the job's reservation is closed or re-run as for any failed Colab session; running `colab exec` again in the same live session should resume from the local folder (untested), and the notebook's re-run guard refuses a folder already holding a COMPLETE manifest.
+
+**Unverified (nothing here has been run on a real Colab VM; the script was run only against a loopback stand-in for the two signed URLs with a tiny test notebook made of the real re-run, clock, verify and manifest cells, and generated, not run, for a real `film_clips` job):**
+- that `colab exec` runs a script to completion across a long silent period (up to the job's hard stop, 3192 s for a film clip session) and returns its exit status, rather than dropping the call; the 5-minute line is a mitigation, not a test;
+- that no Drive is needed on a real VM (the cells' only Drive use is the mount and the job folder, both replaced; every other path they use is local);
+- that the hard stop's interrupt reaches the cells inside the CLI's execution context (the 60 s process exit is the fallback);
+- that a notebook's pip cell does not break a process that has already imported `huggingface_hub` (the Modal failure of section 7 came from exactly this; the same cell order ran in the browser kernel, so it is a risk, not a known failure);
+- the concurrency limit: the owner reports that browser Colab sessions cannot run in parallel; whether two `colab` sessions can is unknown, so run one job at a time until measured;
+- the CU the CLI session consumes and where the owner reads it (report the balance before and after, as in section 1).
+Add a line here after the first real run, with the figures (retro rule 6, `autonomy.md`).
