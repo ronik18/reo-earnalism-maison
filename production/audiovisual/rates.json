@@ -82,9 +82,12 @@
   "modal_title_cap_usd_overrides": {
     "atithi": 10,
     "samapti": 10,
-    "megh-o-roudra": 10
+    "megh-o-roudra": 10,
+    "thakurda": 20
   },
-  "modal_title_cap_usd_overrides_source": "owner, 29 Nov 2026 allowed US$7 for atithi, samapti and megh-o-roudra; set to equal the title cap (US$10, owner 5 Dec 2026) because an override below modal_title_cap_usd refuses every Modal request. Keys are title slugs",
+  "modal_title_cap_usd_overrides_source": "owner, 29 Nov 2026 allowed US$7 for atithi, samapti and megh-o-roudra; set to equal the title cap (US$10, owner 5 Dec 2026) because an override below modal_title_cap_usd refuses every Modal request. Keys are title slugs. Owner, 7 Dec 2026: thakurda US$20 (US$10 more than the title cap, still inside the US$42.50 month cap), for its remaining Wan clip jobs",
+  "usd_inr": 92.75,
+  "usd_inr_source": "owner, 7 Dec 2026: 1 USD = 92.75 INR (for converting the owner's INR figures and bills; no cap is computed from it)",
   "modal_usd_per_hour": {
     "L4": {
       "usd_per_hour": 0.8,
