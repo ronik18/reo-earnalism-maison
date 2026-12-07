@@ -1,0 +1,131 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": -0.019,
+      "expected_s": 25.455,
+      "kind": "comma",
+      "local_s_per_char": 0.0736,
+      "passage": "f01s003-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": -0.075,
+      "expected_s": 26.364,
+      "kind": "comma",
+      "local_s_per_char": 0.084,
+      "passage": "f01s003-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": null,
+      "expected_s": 26.905,
+      "kind": "comma",
+      "local_s_per_char": 0.086,
+      "passage": "f01s003-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 1,
+      "error_s": -0.064,
+      "expected_s": 40.529,
+      "kind": "comma",
+      "local_s_per_char": 0.0741,
+      "passage": "f01s003-p02",
+      "tol_s": 0.831
+    },
+    {
+      "clause": 2,
+      "error_s": 0.075,
+      "expected_s": 41.361,
+      "kind": "comma",
+      "local_s_per_char": 0.0723,
+      "passage": "f01s003-p02",
+      "tol_s": 0.6
+    }
+  ],
+  "breaths": [
+    {
+      "end": 6.249,
+      "start": 5.713
+    },
+    {
+      "end": 9.874,
+      "start": 9.324
+    },
+    {
+      "end": 17.117,
+      "start": 16.575
+    },
+    {
+      "end": 21.693,
+      "start": 21.23
+    },
+    {
+      "end": 28.553,
+      "start": 28.014
+    },
+    {
+      "end": 35.845,
+      "start": 35.265
+    },
+    {
+      "end": 45.244,
+      "start": 44.727
+    },
+    {
+      "end": 49.465,
+      "start": 49.194
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 51.465,
+  "merge_unpaused": true,
+  "merged_boundaries": 1,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s003",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 49.465,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 25.436,
+      "start": 0.85,
+      "text": "The India Nehru inherited was not yet the India printed in school atlases. Partition had torn Punjab and Bengal open. Refugee columns moved across roads that only weeks earlier had been ordinary routes of commerce and family travel. The British Indian Army had been divided between two new dominions. Princely states still stood in varying degrees of uncertainty,"
+    },
+    {
+      "end": 26.29,
+      "start": 25.608,
+      "text": "ambition,"
+    },
+    {
+      "end": 30.197,
+      "start": 26.475,
+      "text": "fear, and defiance. Kashmir was undecided."
+    },
+    {
+      "end": 40.465,
+      "start": 30.759,
+      "text": "Junagadh had chosen Pakistan despite geography and demography. Hyderabad imagined a sovereignty of its own in the middle of the Indian Union. Goa,"
+    },
+    {
+      "end": 41.436,
+      "start": 40.927,
+      "text": "Daman,"
+    },
+    {
+      "end": 49.465,
+      "start": 41.595,
+      "text": "and Diu remained under Portuguese rule. The republic had been proclaimed before the state had fully gathered itself."
+    }
+  ],
+  "voice_sha256": "de60a3a54e1d2997b803024e9a456b26f0c29f57747815e70f63f80840e453c9"
+}

@@ -1,0 +1,141 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": -0.168,
+      "expected_s": 9.281,
+      "kind": "comma",
+      "local_s_per_char": 0.0706,
+      "passage": "f01s005-p01",
+      "tol_s": 0.808
+    },
+    {
+      "clause": 2,
+      "error_s": 0.015,
+      "expected_s": 10.669,
+      "kind": "comma",
+      "local_s_per_char": 0.0815,
+      "passage": "f01s005-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": 0.255,
+      "expected_s": 17.522,
+      "kind": "comma",
+      "local_s_per_char": 0.0782,
+      "passage": "f01s005-p01",
+      "tol_s": 0.789
+    },
+    {
+      "clause": 4,
+      "error_s": null,
+      "expected_s": 19.529,
+      "kind": "comma",
+      "local_s_per_char": 0.0763,
+      "passage": "f01s005-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 5,
+      "error_s": null,
+      "expected_s": 23.21,
+      "kind": "comma",
+      "local_s_per_char": 0.0763,
+      "passage": "f01s005-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 1,
+      "error_s": 0.173,
+      "expected_s": 53.376,
+      "kind": "comma",
+      "local_s_per_char": 0.0728,
+      "passage": "f01s005-p02",
+      "tol_s": 0.889
+    }
+  ],
+  "breaths": [
+    {
+      "end": 4.267,
+      "start": 4.032
+    },
+    {
+      "end": 5.902,
+      "start": 5.326
+    },
+    {
+      "end": 13.147,
+      "start": 12.817
+    },
+    {
+      "end": 21.119,
+      "start": 20.871
+    },
+    {
+      "end": 24.289,
+      "start": 24.039
+    },
+    {
+      "end": 27.322,
+      "start": 26.769
+    },
+    {
+      "end": 35.254,
+      "start": 34.684
+    },
+    {
+      "end": 44.154,
+      "start": 43.56
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 59.741,
+  "merge_unpaused": true,
+  "merged_boundaries": 2,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s005",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 57.741,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 9.112,
+      "start": 0.85,
+      "text": "Yet architecture is tested not by drawings but by storms. The first storm came almost immediately in Kashmir. In India's account,"
+    },
+    {
+      "end": 10.684,
+      "start": 9.528,
+      "text": "in October 1947,"
+    },
+    {
+      "end": 17.776,
+      "start": 10.86,
+      "text": "tribal fighters and Pakistani-supported forces entered Jammu and Kashmir. In India's account,"
+    },
+    {
+      "end": 29.582,
+      "start": 18.155,
+      "text": "Maharaja Hari Singh, who had delayed choosing between India and Pakistan, signed the Instrument of Accession to India. Indian troops were flown into the Valley."
+    },
+    {
+      "end": 53.549,
+      "start": 30.148,
+      "text": "A war began before either country had properly learned the habits of statehood. The Indian decision to take the matter to the United Nations placed Kashmir inside an international frame from which it never fully emerged. Security Council Resolution 47 of 1948 recommended the withdrawal of tribesmen and Pakistani nationals who had entered the state to fight,"
+    },
+    {
+      "end": 57.741,
+      "start": 54.128,
+      "text": "followed by steps toward demilitarisation and a plebiscite."
+    }
+  ],
+  "voice_sha256": "b212f610c746f9b2f506184c68cd194ceaf46048d8e13cd2a18c2e104f2ed148"
+}

@@ -1,0 +1,173 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": -0.083,
+      "expected_s": 3.999,
+      "kind": "comma",
+      "local_s_per_char": 0.0732,
+      "passage": "f01s017-p01",
+      "tol_s": 0.845
+    },
+    {
+      "clause": 2,
+      "error_s": 0.104,
+      "expected_s": 9.291,
+      "kind": "comma",
+      "local_s_per_char": 0.0729,
+      "passage": "f01s017-p01",
+      "tol_s": 0.827
+    },
+    {
+      "clause": 3,
+      "error_s": -0.573,
+      "expected_s": 15.787,
+      "kind": "comma",
+      "local_s_per_char": 0.0792,
+      "passage": "f01s017-p01",
+      "tol_s": 0.867
+    },
+    {
+      "clause": 4,
+      "error_s": null,
+      "expected_s": 17.819,
+      "kind": "comma",
+      "local_s_per_char": 0.09,
+      "passage": "f01s017-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 5,
+      "error_s": 0.161,
+      "expected_s": 20.66,
+      "kind": "comma",
+      "local_s_per_char": 0.0869,
+      "passage": "f01s017-p01",
+      "tol_s": 0.834
+    },
+    {
+      "clause": 1,
+      "error_s": null,
+      "expected_s": 28.607,
+      "kind": "comma",
+      "local_s_per_char": 0.0806,
+      "passage": "f01s017-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 2,
+      "error_s": null,
+      "expected_s": 29.413,
+      "kind": "comma",
+      "local_s_per_char": 0.0806,
+      "passage": "f01s017-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 3,
+      "error_s": 0.273,
+      "expected_s": 29.946,
+      "kind": "comma",
+      "local_s_per_char": 0.0757,
+      "passage": "f01s017-p02",
+      "tol_s": 0.783
+    },
+    {
+      "clause": 4,
+      "error_s": -0.184,
+      "expected_s": 32.539,
+      "kind": "comma",
+      "local_s_per_char": 0.0724,
+      "passage": "f01s017-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 5,
+      "error_s": null,
+      "expected_s": 36.294,
+      "kind": "comma",
+      "local_s_per_char": 0.0739,
+      "passage": "f01s017-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    }
+  ],
+  "breaths": [
+    {
+      "end": 19.34,
+      "start": 19.037
+    },
+    {
+      "end": 22.253,
+      "start": 22.099
+    },
+    {
+      "end": 25.191,
+      "start": 24.933
+    },
+    {
+      "end": 35.133,
+      "start": 34.546
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 43.839,
+  "merge_unpaused": true,
+  "merged_boundaries": 4,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s017",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 41.839,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 3.917,
+      "start": 0.85,
+      "text": "The terrain in 1962 was cruel. By October that year,"
+    },
+    {
+      "end": 9.395,
+      "start": 4.406,
+      "text": "the India-China dispute had moved beyond diplomatic notes. In India's account,"
+    },
+    {
+      "end": 15.214,
+      "start": 9.849,
+      "text": "Chinese forces attacked in both the western and eastern sectors. In the eastern theatre,"
+    },
+    {
+      "end": 20.821,
+      "start": 15.749,
+      "text": "then known to India as NEFA, the collapse was severe. In Ladakh,"
+    },
+    {
+      "end": 25.192,
+      "start": 21.29,
+      "text": "Indian positions also came under heavy pressure."
+    },
+    {
+      "end": 30.218,
+      "start": 25.707,
+      "text": "The war exposed failures in intelligence, logistics, equipment,"
+    },
+    {
+      "end": 32.355,
+      "start": 30.584,
+      "text": "mountain warfare preparation,"
+    },
+    {
+      "end": 41.839,
+      "start": 32.527,
+      "text": "and civil-military decision-making. After 1962, India could no longer treat defence planning as secondary to developmental aspiration."
+    }
+  ],
+  "voice_sha256": "c825000c286c5d4e3912b99310781cf467f210dbbe44b4d1fe3d73dc952b6b7f"
+}

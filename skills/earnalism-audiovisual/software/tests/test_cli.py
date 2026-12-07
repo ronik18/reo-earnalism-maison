@@ -3164,6 +3164,25 @@ class SceneTimingPositionTests(unittest.TestCase):
         self.assertIn("ends at no measured pause", msg)
         self.assertIn("too far to be it", msg)
 
+    def test_merge_unpaused_joins_a_comma_the_narrator_ran_through_but_never_a_sentence_end(self):
+        """A comma with no pause joins its two clauses (no cut is invented); a sentence end with no pause still stops."""
+        with tempfile.TemporaryDirectory() as d:
+            wav = Path(d) / "p.wav"
+            pauses = self.take(wav, [0.05, 0.9])
+            with self.assertRaises(cli.Stop):
+                cli._passage_clauses(wav, self.TEXT, 0.0, "p", -38, 0.3)
+            rows, breaths, bounds = cli._passage_clauses(wav, self.TEXT, 0.0, "p", -38, 0.3, merge_unpaused=True)
+            self.assertEqual(len(rows), 2)
+            self.assertEqual([r["text"][-1] for r in rows], ["।", "!"])
+            self.assertIn(",", rows[0]["text"])
+            self.assertAlmostEqual(rows[0]["end"], pauses[1][0], delta=0.03)
+            self.assertEqual([b.get("unpaused", False) for b in bounds], [True, False])
+            wav2 = Path(d) / "q.wav"
+            self.take(wav2, [0.5, 0.05])
+            with self.assertRaises(cli.Stop) as stop:
+                cli._passage_clauses(wav2, self.TEXT, 0.0, "q", -38, 0.3, merge_unpaused=True)
+            self.assertIn("clause 2", str(stop.exception))
+
     def test_a_mislabelled_clause_stops_with_its_name(self):
         """The count matches (two pauses for two boundaries), but the sentence end has no pause and a breath sits
         inside the last clause: the old count-only mapping wrote it; now it stops and names the clause."""

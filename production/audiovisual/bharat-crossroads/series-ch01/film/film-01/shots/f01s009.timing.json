@@ -1,0 +1,143 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": 0.128,
+      "expected_s": 1.364,
+      "kind": "comma",
+      "local_s_per_char": 0.0733,
+      "passage": "f01s009-p01",
+      "tol_s": 0.818
+    },
+    {
+      "clause": 2,
+      "error_s": null,
+      "expected_s": 11.734,
+      "kind": "comma",
+      "local_s_per_char": 0.0726,
+      "passage": "f01s009-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 3,
+      "error_s": 0.66,
+      "expected_s": 15.796,
+      "kind": "comma",
+      "local_s_per_char": 0.0691,
+      "passage": "f01s009-p01",
+      "tol_s": 0.829
+    },
+    {
+      "clause": 4,
+      "error_s": -0.065,
+      "expected_s": 19.564,
+      "kind": "comma",
+      "local_s_per_char": 0.0564,
+      "passage": "f01s009-p01",
+      "tol_s": 0.774
+    },
+    {
+      "clause": 1,
+      "error_s": -0.065,
+      "expected_s": 26.499,
+      "kind": "comma",
+      "local_s_per_char": 0.0748,
+      "passage": "f01s009-p02",
+      "tol_s": 0.826
+    },
+    {
+      "clause": 2,
+      "error_s": 0.121,
+      "expected_s": 28.175,
+      "kind": "comma",
+      "local_s_per_char": 0.0716,
+      "passage": "f01s009-p02",
+      "tol_s": 0.83
+    },
+    {
+      "clause": 3,
+      "error_s": -0.097,
+      "expected_s": 33.354,
+      "kind": "comma",
+      "local_s_per_char": 0.0712,
+      "passage": "f01s009-p02",
+      "tol_s": 0.816
+    }
+  ],
+  "breaths": [
+    {
+      "end": 6.572,
+      "start": 6.033
+    },
+    {
+      "end": 9.507,
+      "start": 8.885
+    },
+    {
+      "end": 25.146,
+      "start": 24.673
+    },
+    {
+      "end": 31.122,
+      "start": 30.51
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 37.637,
+  "merge_unpaused": true,
+  "merged_boundaries": 1,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s009",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 35.637,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 1.491,
+      "start": 0.85,
+      "text": "Abroad,"
+    },
+    {
+      "end": 16.455,
+      "start": 1.927,
+      "text": "Nehru sought room for India in a world that demanded alignment. The Korean War gave him one such opening. India did not join combat operations, but it played a prominent diplomatic role in prisoner-of-war repatriation,"
+    },
+    {
+      "end": 19.498,
+      "start": 16.912,
+      "text": "chaired the Neutral Nations Repatriation Commission,"
+    },
+    {
+      "end": 21.45,
+      "start": 19.919,
+      "text": "and supplied guard personnel."
+    },
+    {
+      "end": 26.435,
+      "start": 21.989,
+      "text": "This was the Nehruvian method at its best: present at the crisis,"
+    },
+    {
+      "end": 28.296,
+      "start": 26.886,
+      "text": "useful to both sides,"
+    },
+    {
+      "end": 33.258,
+      "start": 28.756,
+      "text": "not absorbed by either camp. India could not yet command the world,"
+    },
+    {
+      "end": 35.637,
+      "start": 33.689,
+      "text": "but it could mediate within it."
+    }
+  ],
+  "voice_sha256": "332c50b8bff97ecc91385ff1884d54c52caa02e314b52d8c95628ae75902d725"
+}

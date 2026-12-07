@@ -1,0 +1,144 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": null,
+      "expected_s": 1.847,
+      "kind": "comma",
+      "local_s_per_char": 0.0831,
+      "passage": "f01s025-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 2,
+      "error_s": 0.469,
+      "expected_s": 9.477,
+      "kind": "comma",
+      "local_s_per_char": 0.0781,
+      "passage": "f01s025-p01",
+      "tol_s": 0.842
+    },
+    {
+      "clause": 3,
+      "error_s": 0.125,
+      "expected_s": 12.491,
+      "kind": "comma",
+      "local_s_per_char": 0.059,
+      "passage": "f01s025-p01",
+      "tol_s": 0.847
+    },
+    {
+      "clause": 4,
+      "error_s": -0.668,
+      "expected_s": 15.829,
+      "kind": "comma",
+      "local_s_per_char": 0.0759,
+      "passage": "f01s025-p01",
+      "tol_s": 0.862
+    },
+    {
+      "clause": 5,
+      "error_s": 0.432,
+      "expected_s": 19.306,
+      "kind": "comma",
+      "local_s_per_char": 0.0827,
+      "passage": "f01s025-p01",
+      "tol_s": 0.867
+    },
+    {
+      "clause": 6,
+      "error_s": 0.28,
+      "expected_s": 27.914,
+      "kind": "comma",
+      "local_s_per_char": 0.0751,
+      "passage": "f01s025-p01",
+      "tol_s": 0.835
+    }
+  ],
+  "breaths": [
+    {
+      "end": 3.978,
+      "start": 3.65
+    },
+    {
+      "end": 5.399,
+      "start": 4.821
+    },
+    {
+      "end": 8.527,
+      "start": 8.149
+    },
+    {
+      "end": 11.401,
+      "start": 11.169
+    },
+    {
+      "end": 14.106,
+      "start": 13.837
+    },
+    {
+      "end": 16.983,
+      "start": 16.738
+    },
+    {
+      "end": 18.605,
+      "start": 18.123
+    },
+    {
+      "end": 21.806,
+      "start": 21.224
+    },
+    {
+      "end": 31.832,
+      "start": 31.446
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 35.426,
+  "merge_unpaused": true,
+  "merged_boundaries": 1,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s025",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 33.426,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 9.946,
+      "start": 0.85,
+      "text": "On 27 May 1964, Nehru died. The country mourned not simply a prime minister but a founding presence. In the north,"
+    },
+    {
+      "end": 12.616,
+      "start": 10.43,
+      "text": "the mountains remained. In the west,"
+    },
+    {
+      "end": 15.161,
+      "start": 13.13,
+      "text": "Kashmir remained. Across the rivers,"
+    },
+    {
+      "end": 19.738,
+      "start": 15.685,
+      "text": "Pakistan remained. Beyond the Himalaya,"
+    },
+    {
+      "end": 28.195,
+      "start": 20.273,
+      "text": "China remained. The institutions Nehru had built would now be tested by men who had not stood at midnight in 1947,"
+    },
+    {
+      "end": 33.426,
+      "start": 28.664,
+      "text": "men who inherited not the dream’s first music but its unfinished accounts."
+    }
+  ],
+  "voice_sha256": "32bcfc7a31291ec295fe180bfc5c666a40f767bb0cc8e340112f47c26046134f"
+}

@@ -1,0 +1,202 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": -0.232,
+      "expected_s": 5.806,
+      "kind": "comma",
+      "local_s_per_char": 0.0706,
+      "passage": "f01s019-p01",
+      "tol_s": 0.877
+    },
+    {
+      "clause": 1,
+      "error_s": 0.081,
+      "expected_s": 27.389,
+      "kind": "comma",
+      "local_s_per_char": 0.0774,
+      "passage": "f01s019-p02",
+      "tol_s": 0.858
+    },
+    {
+      "clause": 2,
+      "error_s": null,
+      "expected_s": 28.832,
+      "kind": "comma",
+      "local_s_per_char": 0.0768,
+      "passage": "f01s019-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 3,
+      "error_s": null,
+      "expected_s": 38.152,
+      "kind": "comma",
+      "local_s_per_char": 0.0768,
+      "passage": "f01s019-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 4,
+      "error_s": null,
+      "expected_s": 38.69,
+      "kind": "comma",
+      "local_s_per_char": 0.0768,
+      "passage": "f01s019-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 5,
+      "error_s": null,
+      "expected_s": 39.151,
+      "kind": "comma",
+      "local_s_per_char": 0.0768,
+      "passage": "f01s019-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 6,
+      "error_s": -0.548,
+      "expected_s": 40.391,
+      "kind": "comma",
+      "local_s_per_char": 0.0806,
+      "passage": "f01s019-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 7,
+      "error_s": null,
+      "expected_s": 40.884,
+      "kind": "comma",
+      "local_s_per_char": 0.0908,
+      "passage": "f01s019-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 8,
+      "error_s": 0.543,
+      "expected_s": 45.118,
+      "kind": "comma",
+      "local_s_per_char": 0.0807,
+      "passage": "f01s019-p02",
+      "tol_s": 0.858
+    },
+    {
+      "clause": 9,
+      "error_s": 0.006,
+      "expected_s": 49.421,
+      "kind": "comma",
+      "local_s_per_char": 0.069,
+      "passage": "f01s019-p02",
+      "tol_s": 0.884
+    }
+  ],
+  "breaths": [
+    {
+      "end": 5.575,
+      "start": 5.422
+    },
+    {
+      "end": 10.016,
+      "start": 9.352
+    },
+    {
+      "end": 12.666,
+      "start": 12.218
+    },
+    {
+      "end": 16.471,
+      "start": 15.906
+    },
+    {
+      "end": 19.692,
+      "start": 19.176
+    },
+    {
+      "end": 32.46,
+      "start": 31.903
+    },
+    {
+      "end": 36.234,
+      "start": 36.077
+    },
+    {
+      "end": 44.161,
+      "start": 43.559
+    },
+    {
+      "end": 50.769,
+      "start": 50.609
+    },
+    {
+      "end": 55.766,
+      "start": 55.184
+    },
+    {
+      "end": 57.871,
+      "start": 57.329
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 67.623,
+  "merge_unpaused": true,
+  "merged_boundaries": 5,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s019",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 65.623,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 5.575,
+      "start": 0.85,
+      "text": "For a leader who had built India’s international identity around non-alignment,"
+    },
+    {
+      "end": 23.532,
+      "start": 6.129,
+      "text": "the appeal carried an unmistakable humiliation. It did not mean non-alignment had ended. It meant non-alignment had encountered emergency. The border had done what critics had failed to do: it had forced Nehru to measure aspiration against capacity."
+    },
+    {
+      "end": 27.47,
+      "start": 24.215,
+      "text": "The nation’s pulse changed after 1962. The press,"
+    },
+    {
+      "end": 39.843,
+      "start": 27.986,
+      "text": "Parliament, and public conversation turned harsher. The earlier moral confidence of anti-colonial diplomacy gave way to questions about maps, rifles, roads, air power,"
+    },
+    {
+      "end": 45.661,
+      "start": 40.157,
+      "text": "command, and ministerial responsibility. V. K. Krishna Menon,"
+    },
+    {
+      "end": 49.427,
+      "start": 46.176,
+      "text": "Nehru’s controversial defence minister and close ally,"
+    },
+    {
+      "end": 50.769,
+      "start": 49.994,
+      "text": "resigned."
+    },
+    {
+      "end": 65.623,
+      "start": 51.33,
+      "text": "The armed forces entered a period of expansion and reform. Defence spending rose. A country that had imagined development and security as competing claims discovered that neglecting one could imperil the other."
+    }
+  ],
+  "voice_sha256": "547d7425c95621d0d9ab6829b03e2a163e5787c427eeddfe4fe8d3009abf7c28"
+}

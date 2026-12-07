@@ -1,0 +1,155 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": 0.21,
+      "expected_s": 2.315,
+      "kind": "comma",
+      "local_s_per_char": 0.0732,
+      "passage": "f01s007-p01",
+      "tol_s": 0.854
+    },
+    {
+      "clause": 2,
+      "error_s": -0.608,
+      "expected_s": 13.411,
+      "kind": "comma",
+      "local_s_per_char": 0.0764,
+      "passage": "f01s007-p01",
+      "tol_s": 0.822
+    },
+    {
+      "clause": 3,
+      "error_s": 0.135,
+      "expected_s": 17.406,
+      "kind": "comma",
+      "local_s_per_char": 0.0867,
+      "passage": "f01s007-p01",
+      "tol_s": 0.845
+    },
+    {
+      "clause": 4,
+      "error_s": 0.395,
+      "expected_s": 22.434,
+      "kind": "comma",
+      "local_s_per_char": 0.0758,
+      "passage": "f01s007-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 5,
+      "error_s": -0.202,
+      "expected_s": 25.824,
+      "kind": "comma",
+      "local_s_per_char": 0.0709,
+      "passage": "f01s007-p01",
+      "tol_s": 0.859
+    },
+    {
+      "clause": 6,
+      "error_s": 0.126,
+      "expected_s": 27.209,
+      "kind": "comma",
+      "local_s_per_char": 0.0763,
+      "passage": "f01s007-p01",
+      "tol_s": 0.823
+    },
+    {
+      "clause": 1,
+      "error_s": -0.105,
+      "expected_s": 42.36,
+      "kind": "comma",
+      "local_s_per_char": 0.0712,
+      "passage": "f01s007-p02",
+      "tol_s": 0.854
+    }
+  ],
+  "breaths": [
+    {
+      "end": 6.566,
+      "start": 5.887
+    },
+    {
+      "end": 14.132,
+      "start": 13.959
+    },
+    {
+      "end": 20.903,
+      "start": 20.218
+    },
+    {
+      "end": 36.161,
+      "start": 35.641
+    },
+    {
+      "end": 48.823,
+      "start": 48.188
+    },
+    {
+      "end": 51.356,
+      "start": 50.844
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 56.053,
+  "merge_unpaused": true,
+  "merged_boundaries": 0,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s007",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 54.053,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 2.525,
+      "start": 0.85,
+      "text": "Even as Kashmir burned,"
+    },
+    {
+      "end": 12.803,
+      "start": 3.032,
+      "text": "New Delhi moved on Junagadh and Hyderabad. Junagadh’s accession to Pakistan was rejected by India on grounds of geography and popular will. Hyderabad,"
+    },
+    {
+      "end": 17.542,
+      "start": 13.247,
+      "text": "ruled by the Nizam and surrounded by Indian territory,"
+    },
+    {
+      "end": 22.829,
+      "start": 18.033,
+      "text": "attempted to remain outside the Union. In September 1948,"
+    },
+    {
+      "end": 25.623,
+      "start": 23.059,
+      "text": "India launched what it called a police action,"
+    },
+    {
+      "end": 27.335,
+      "start": 26.141,
+      "text": "Operation Polo,"
+    },
+    {
+      "end": 30.478,
+      "start": 27.78,
+      "text": "and incorporated Hyderabad into the Union."
+    },
+    {
+      "end": 42.255,
+      "start": 31.091,
+      "text": "The official story of consolidation sat alongside darker aftermaths: communal violence after the operation remains one of the most contested and painful subjects of the period,"
+    },
+    {
+      "end": 54.053,
+      "start": 42.763,
+      "text": "with casualty estimates varying sharply and demanding care rather than rhetorical certainty. The state had asserted itself. The nation had not done so without scars."
+    }
+  ],
+  "voice_sha256": "7db3f978ea94b918c3033a8de2b3ae2e4b3fb2558f0eeda760a452a3eb19714f"
+}

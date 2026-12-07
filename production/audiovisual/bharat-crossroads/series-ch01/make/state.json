@@ -95,7 +95,7 @@
     "path": "make/quote.json",
     "sha256": "91d2fcfc729337fc4e197b9c415e97f626f454fdc918f307880e2a5598a6e028"
   },
-  "run_id": "c901a10b035c",
+  "run_id": "fcd1f41384d4",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
@@ -172,7 +172,7 @@
     }
   },
   "title_slug": "bharat-crossroads-ch01",
-  "updated_at": "2026-12-07T19:44:16.258793+00:00",
+  "updated_at": "2026-12-07T19:57:43.436812+00:00",
   "waiting": {
     "gate": null,
     "next": "Root (the integration line) voices order make/narration/order-001.json (43 take(s), at most 19599 credits): python3 -m eav.cli eleven reserve --ledger <elevenlabs-ledger.json> --plan /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/make/narration/takes-film-01/takes-plan.json --scripts <scripts> --remaining <credits left> --order /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/make/narration/order-001.json; then issue, generate and settle each take, and python3 -m eav.cli import-take film-01 --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --manifest /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/make/narration/takes-film-01/takes-plan.json --scripts <scripts> --audio <audio> --engine elevenlabs --model eleven_v3 --eleven-ledger <elevenlabs-ledger.json>. make never reserves, issues, settles or imports",

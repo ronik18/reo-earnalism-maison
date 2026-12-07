@@ -1,0 +1,144 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": null,
+      "expected_s": 9.241,
+      "kind": "comma",
+      "local_s_per_char": 0.0812,
+      "passage": "f01s013-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 2,
+      "error_s": null,
+      "expected_s": 16.357,
+      "kind": "comma",
+      "local_s_per_char": 0.0812,
+      "passage": "f01s013-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 3,
+      "error_s": null,
+      "expected_s": 21.05,
+      "kind": "comma",
+      "local_s_per_char": 0.0812,
+      "passage": "f01s013-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 1,
+      "error_s": 0.014,
+      "expected_s": 26.49,
+      "kind": "comma",
+      "local_s_per_char": 0.0709,
+      "passage": "f01s013-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": -0.059,
+      "expected_s": 30.814,
+      "kind": "comma",
+      "local_s_per_char": 0.0717,
+      "passage": "f01s013-p02",
+      "tol_s": 0.892
+    },
+    {
+      "clause": 3,
+      "error_s": null,
+      "expected_s": 41.637,
+      "kind": "comma",
+      "local_s_per_char": 0.072,
+      "passage": "f01s013-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 4,
+      "error_s": null,
+      "expected_s": 42.862,
+      "kind": "comma",
+      "local_s_per_char": 0.072,
+      "passage": "f01s013-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    }
+  ],
+  "breaths": [
+    {
+      "end": 8.191,
+      "start": 7.594
+    },
+    {
+      "end": 14.575,
+      "start": 13.954
+    },
+    {
+      "end": 17.637,
+      "start": 17.41
+    },
+    {
+      "end": 35.721,
+      "start": 35.376
+    },
+    {
+      "end": 38.497,
+      "start": 37.837
+    },
+    {
+      "end": 47.943,
+      "start": 47.426
+    },
+    {
+      "end": 51.843,
+      "start": 51.328
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 58.362,
+  "merge_unpaused": true,
+  "merged_boundaries": 5,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s013",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 56.362,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 24.785,
+      "start": 0.85,
+      "text": "The tragedy of 1962 was that many of these arguments became clear only after men had died. Before that humiliation, Nehru’s foreign policy had known moments of undeniable stature. During the Suez Crisis of 1956, India opposed the Anglo-French-Israeli intervention in Egypt, aligning its rhetoric with anti-colonial principle."
+    },
+    {
+      "end": 26.504,
+      "start": 25.426,
+      "text": "Yet the same year,"
+    },
+    {
+      "end": 30.755,
+      "start": 26.655,
+      "text": "India’s response to Soviet intervention in Hungary was more guarded,"
+    },
+    {
+      "end": 44.374,
+      "start": 31.338,
+      "text": "creating the charge that non-alignment was not always equidistance but sometimes selective caution. Nehru’s defenders saw the pressures of geography, military weakness, and Cold War dependence."
+    },
+    {
+      "end": 56.362,
+      "start": 45.095,
+      "text": "His critics saw moral asymmetry. The charge would follow India’s foreign policy for decades: could a postcolonial state speak universally while calculating locally?"
+    }
+  ],
+  "voice_sha256": "b1c20142a9c40387761a72d813d84de588922bc8452617d2a31559d1865fcd50"
+}

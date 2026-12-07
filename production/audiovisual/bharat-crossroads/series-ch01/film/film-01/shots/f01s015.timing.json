@@ -1,0 +1,160 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": -0.57,
+      "expected_s": 19.606,
+      "kind": "comma",
+      "local_s_per_char": 0.0722,
+      "passage": "f01s015-p01",
+      "tol_s": 0.876
+    },
+    {
+      "clause": 2,
+      "error_s": 0.356,
+      "expected_s": 23.339,
+      "kind": "comma",
+      "local_s_per_char": 0.0765,
+      "passage": "f01s015-p01",
+      "tol_s": 0.852
+    },
+    {
+      "clause": 3,
+      "error_s": -0.143,
+      "expected_s": 25.9,
+      "kind": "comma",
+      "local_s_per_char": 0.068,
+      "passage": "f01s015-p01",
+      "tol_s": 0.863
+    },
+    {
+      "clause": 1,
+      "error_s": null,
+      "expected_s": 61.254,
+      "kind": "comma",
+      "local_s_per_char": 0.0723,
+      "passage": "f01s015-p03",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 2,
+      "error_s": null,
+      "expected_s": 63.568,
+      "kind": "comma",
+      "local_s_per_char": 0.0723,
+      "passage": "f01s015-p03",
+      "tol_s": 0.6,
+      "unpaused": true
+    }
+  ],
+  "breaths": [
+    {
+      "end": 3.253,
+      "start": 2.77
+    },
+    {
+      "end": 5.571,
+      "start": 5.014
+    },
+    {
+      "end": 12.685,
+      "start": 12.174
+    },
+    {
+      "end": 15.005,
+      "start": 14.517
+    },
+    {
+      "end": 17.362,
+      "start": 16.959
+    },
+    {
+      "end": 28.523,
+      "start": 28.058
+    },
+    {
+      "end": 30.566,
+      "start": 30.359
+    },
+    {
+      "end": 34.216,
+      "start": 33.726
+    },
+    {
+      "end": 36.989,
+      "start": 36.757
+    },
+    {
+      "end": 40.672,
+      "start": 40.184
+    },
+    {
+      "end": 47.121,
+      "start": 46.603
+    },
+    {
+      "end": 51.969,
+      "start": 51.422
+    },
+    {
+      "end": 56.744,
+      "start": 56.575
+    },
+    {
+      "end": 65.41,
+      "start": 64.833
+    },
+    {
+      "end": 67.219,
+      "start": 66.63
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 76.131,
+  "merge_unpaused": true,
+  "merged_boundaries": 2,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s015",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 74.131,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 19.036,
+      "start": 0.85,
+      "text": "Goa posed the opposite problem. Portugal refused to leave. India argued that European colonial possession on the subcontinent had become an anachronism after independence. Diplomatic efforts failed. Operation Vijay was swift. Portugal’s rule collapsed. At the UN,"
+    },
+    {
+      "end": 23.694,
+      "start": 19.588,
+      "text": "a Western-backed draft resolution called for ceasefire,"
+    },
+    {
+      "end": 25.757,
+      "start": 24.199,
+      "text": "withdrawal of Indian forces,"
+    },
+    {
+      "end": 30.568,
+      "start": 26.284,
+      "text": "and resumption of negotiations. The Soviet Union vetoed it."
+    },
+    {
+      "end": 58.908,
+      "start": 31.141,
+      "text": "Here was Nehru in apparent contradiction. The man who invoked the UN over Kashmir accepted Soviet protection at the UN over Goa. The leader of non-alignment used great-power veto when it suited India’s anti-colonial claim. But statesmen often live inside contradictions that pamphleteers can avoid. Nehru’s argument was that Goa was not an ordinary territorial dispute but unfinished decolonisation."
+    },
+    {
+      "end": 74.131,
+      "start": 59.88,
+      "text": "Western governments, especially those allied to Portugal, were not persuaded. Many Indians were. The liberation of Goa gave the country an emotional satisfaction that legal caution alone could not have supplied."
+    }
+  ],
+  "voice_sha256": "7fc7a9a97f138c0faa324a43fe7fb19cdd9cf20199c267305eec60fdb2f86c1f"
+}

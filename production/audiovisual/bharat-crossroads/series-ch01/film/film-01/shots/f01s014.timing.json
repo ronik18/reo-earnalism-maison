@@ -1,0 +1,188 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": 0.265,
+      "expected_s": 1.576,
+      "kind": "comma",
+      "local_s_per_char": 0.0558,
+      "passage": "f01s014-p01",
+      "tol_s": 0.558
+    },
+    {
+      "clause": 2,
+      "error_s": -0.165,
+      "expected_s": 5.694,
+      "kind": "comma",
+      "local_s_per_char": 0.0544,
+      "passage": "f01s014-p01",
+      "tol_s": 0.544
+    },
+    {
+      "clause": 3,
+      "error_s": -0.321,
+      "expected_s": 6.718,
+      "kind": "comma",
+      "local_s_per_char": 0.1029,
+      "passage": "f01s014-p01",
+      "tol_s": 0.844
+    },
+    {
+      "clause": 4,
+      "error_s": null,
+      "expected_s": 7.56,
+      "kind": "comma",
+      "local_s_per_char": 0.1126,
+      "passage": "f01s014-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 5,
+      "error_s": 0.795,
+      "expected_s": 10.233,
+      "kind": "comma",
+      "local_s_per_char": 0.0885,
+      "passage": "f01s014-p01",
+      "tol_s": 0.837
+    },
+    {
+      "clause": 6,
+      "error_s": -0.0,
+      "expected_s": 23.336,
+      "kind": "comma",
+      "local_s_per_char": 0.0827,
+      "passage": "f01s014-p01",
+      "tol_s": 0.84
+    },
+    {
+      "clause": 1,
+      "error_s": null,
+      "expected_s": 47.526,
+      "kind": "comma",
+      "local_s_per_char": 0.0775,
+      "passage": "f01s014-p03",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 2,
+      "error_s": 0.786,
+      "expected_s": 52.24,
+      "kind": "comma",
+      "local_s_per_char": 0.0683,
+      "passage": "f01s014-p03",
+      "tol_s": 0.836
+    },
+    {
+      "clause": 3,
+      "error_s": -0.172,
+      "expected_s": 64.993,
+      "kind": "comma",
+      "local_s_per_char": 0.0644,
+      "passage": "f01s014-p03",
+      "tol_s": 0.82
+    }
+  ],
+  "breaths": [
+    {
+      "end": 10.542,
+      "start": 10.114
+    },
+    {
+      "end": 17.765,
+      "start": 17.259
+    },
+    {
+      "end": 30.179,
+      "start": 29.673
+    },
+    {
+      "end": 32.164,
+      "start": 31.69
+    },
+    {
+      "end": 35.62,
+      "start": 35.116
+    },
+    {
+      "end": 42.057,
+      "start": 41.492
+    },
+    {
+      "end": 58.275,
+      "start": 57.591
+    },
+    {
+      "end": 61.132,
+      "start": 60.503
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 70.592,
+  "merge_unpaused": true,
+  "merged_boundaries": 2,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s014",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 68.592,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 1.841,
+      "start": 0.85,
+      "text": "With Pakistan,"
+    },
+    {
+      "end": 5.53,
+      "start": 1.998,
+      "text": "Nehru’s most durable settlement was not over land but water. On 19 September 1960,"
+    },
+    {
+      "end": 6.398,
+      "start": 5.689,
+      "text": "in Karachi,"
+    },
+    {
+      "end": 11.028,
+      "start": 6.885,
+      "text": "Nehru, Pakistani President Ayub Khan,"
+    },
+    {
+      "end": 23.336,
+      "start": 11.501,
+      "text": "and the World Bank’s representative signed the Indus Waters Treaty. The treaty allocated the eastern rivers to India and the western rivers primarily to Pakistan,"
+    },
+    {
+      "end": 26.213,
+      "start": 23.815,
+      "text": "subject to specified Indian uses."
+    },
+    {
+      "end": 45.552,
+      "start": 26.855,
+      "text": "The treaty was both practical and symbolic. It did not solve Kashmir. It did not produce trust between India and Pakistan. But it showed that even adversarial states could create a working mechanism around a shared necessity. Water forced a realism that territory had denied."
+    },
+    {
+      "end": 53.026,
+      "start": 46.365,
+      "text": "In later decades, the treaty would acquire an almost mythic reputation for surviving wars and crises,"
+    },
+    {
+      "end": 64.821,
+      "start": 53.499,
+      "text": "though its endurance would itself come under strain in the twenty-first century. The larger lesson was less sentimental: peace sometimes survives not because countries like each other,"
+    },
+    {
+      "end": 68.592,
+      "start": 65.262,
+      "text": "but because institutions make hostility administrable."
+    }
+  ],
+  "voice_sha256": "819d343966fc015743201b5bcbff5d7c132888a553535d346fadfd9ab11ebb7f"
+}

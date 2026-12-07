@@ -1,0 +1,167 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": null,
+      "expected_s": 11.15,
+      "kind": "comma",
+      "local_s_per_char": 0.0792,
+      "passage": "f01s021-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 2,
+      "error_s": 0.717,
+      "expected_s": 12.777,
+      "kind": "comma",
+      "local_s_per_char": 0.0741,
+      "passage": "f01s021-p01",
+      "tol_s": 0.84
+    },
+    {
+      "clause": 3,
+      "error_s": -0.243,
+      "expected_s": 16.981,
+      "kind": "comma",
+      "local_s_per_char": 0.064,
+      "passage": "f01s021-p01",
+      "tol_s": 0.842
+    },
+    {
+      "clause": 4,
+      "error_s": -0.185,
+      "expected_s": 22.064,
+      "kind": "comma",
+      "local_s_per_char": 0.0702,
+      "passage": "f01s021-p01",
+      "tol_s": 0.835
+    },
+    {
+      "clause": 1,
+      "error_s": 0.048,
+      "expected_s": 27.96,
+      "kind": "comma",
+      "local_s_per_char": 0.0835,
+      "passage": "f01s021-p02",
+      "tol_s": 0.832
+    },
+    {
+      "clause": 2,
+      "error_s": 0.26,
+      "expected_s": 31.919,
+      "kind": "comma",
+      "local_s_per_char": 0.0766,
+      "passage": "f01s021-p02",
+      "tol_s": 0.848
+    },
+    {
+      "clause": 3,
+      "error_s": 0.139,
+      "expected_s": 34.499,
+      "kind": "comma",
+      "local_s_per_char": 0.0629,
+      "passage": "f01s021-p02",
+      "tol_s": 0.844
+    },
+    {
+      "clause": 4,
+      "error_s": -0.268,
+      "expected_s": 37.203,
+      "kind": "comma",
+      "local_s_per_char": 0.067,
+      "passage": "f01s021-p02",
+      "tol_s": 0.813
+    },
+    {
+      "clause": 5,
+      "error_s": -0.016,
+      "expected_s": 39.588,
+      "kind": "comma",
+      "local_s_per_char": 0.0768,
+      "passage": "f01s021-p02",
+      "tol_s": 0.78
+    }
+  ],
+  "breaths": [
+    {
+      "end": 5.619,
+      "start": 4.983
+    },
+    {
+      "end": 9.126,
+      "start": 8.565
+    },
+    {
+      "end": 11.52,
+      "start": 11.233
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 46.405,
+  "merge_unpaused": true,
+  "merged_boundaries": 1,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s021",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 44.405,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 13.494,
+      "start": 0.85,
+      "text": "Yet a fair verdict cannot reduce Nehru to 1962. His tenure created diplomatic habits that endured: suspicion of alliance entanglement, belief in strategic autonomy,"
+    },
+    {
+      "end": 16.737,
+      "start": 13.974,
+      "text": "preference for negotiated settlement where possible,"
+    },
+    {
+      "end": 21.879,
+      "start": 17.222,
+      "text": "willingness to use force for territorial consolidation where deemed necessary,"
+    },
+    {
+      "end": 25.27,
+      "start": 22.349,
+      "text": "and investment in international legitimacy."
+    },
+    {
+      "end": 28.009,
+      "start": 25.874,
+      "text": "He left unresolved disputes,"
+    },
+    {
+      "end": 32.18,
+      "start": 28.472,
+      "text": "but he also left an India that had survived Partition,"
+    },
+    {
+      "end": 34.638,
+      "start": 32.676,
+      "text": "integrated most princely states,"
+    },
+    {
+      "end": 36.935,
+      "start": 35.125,
+      "text": "built parliamentary institutions,"
+    },
+    {
+      "end": 39.572,
+      "start": 37.36,
+      "text": "spoken beyond its material power,"
+    },
+    {
+      "end": 44.405,
+      "start": 39.932,
+      "text": "and begun to define itself as neither camp follower nor hermit state."
+    }
+  ],
+  "voice_sha256": "5734e74e20d5af78cb072eda50aea3f8d917b8a0fa2bda5ebf349e686a05cfe9"
+}

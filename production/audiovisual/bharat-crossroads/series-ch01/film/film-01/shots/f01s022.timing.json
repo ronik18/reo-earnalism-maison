@@ -1,0 +1,161 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": 0.011,
+      "expected_s": 6.103,
+      "kind": "comma",
+      "local_s_per_char": 0.0775,
+      "passage": "f01s022-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": null,
+      "expected_s": 16.271,
+      "kind": "comma",
+      "local_s_per_char": 0.0774,
+      "passage": "f01s022-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 3,
+      "error_s": null,
+      "expected_s": 21.069,
+      "kind": "comma",
+      "local_s_per_char": 0.0774,
+      "passage": "f01s022-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 4,
+      "error_s": 0.681,
+      "expected_s": 21.239,
+      "kind": "comma",
+      "local_s_per_char": 0.0737,
+      "passage": "f01s022-p01",
+      "tol_s": 0.846
+    },
+    {
+      "clause": 5,
+      "error_s": -0.461,
+      "expected_s": 24.33,
+      "kind": "comma",
+      "local_s_per_char": 0.0662,
+      "passage": "f01s022-p01",
+      "tol_s": 0.838
+    },
+    {
+      "clause": 1,
+      "error_s": 0.213,
+      "expected_s": 29.463,
+      "kind": "comma",
+      "local_s_per_char": 0.0733,
+      "passage": "f01s022-p02",
+      "tol_s": 0.874
+    },
+    {
+      "clause": 2,
+      "error_s": 0.018,
+      "expected_s": 36.959,
+      "kind": "comma",
+      "local_s_per_char": 0.0707,
+      "passage": "f01s022-p02",
+      "tol_s": 0.865
+    },
+    {
+      "clause": 3,
+      "error_s": -0.04,
+      "expected_s": 42.192,
+      "kind": "comma",
+      "local_s_per_char": 0.0711,
+      "passage": "f01s022-p02",
+      "tol_s": 0.6
+    }
+  ],
+  "breaths": [
+    {
+      "end": 5.267,
+      "start": 4.816
+    },
+    {
+      "end": 8.714,
+      "start": 8.474
+    },
+    {
+      "end": 13.432,
+      "start": 12.98
+    },
+    {
+      "end": 15.408,
+      "start": 15.017
+    },
+    {
+      "end": 35.412,
+      "start": 34.827
+    },
+    {
+      "end": 41.456,
+      "start": 41.034
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 48.813,
+  "merge_unpaused": true,
+  "merged_boundaries": 2,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s022",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 46.813,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 6.115,
+      "start": 0.85,
+      "text": "His ledger is therefore neither hagiography nor indictment. On Kashmir,"
+    },
+    {
+      "end": 21.921,
+      "start": 6.366,
+      "text": "he achieved military stabilisation but accepted an international process that later governments would resist. On Hyderabad and Goa, he consolidated the Union but left historical controversies over force, legitimacy,"
+    },
+    {
+      "end": 23.869,
+      "start": 22.412,
+      "text": "and aftermath. On Korea and Congo,"
+    },
+    {
+      "end": 27.651,
+      "start": 24.345,
+      "text": "India gained diplomatic stature through UN roles."
+    },
+    {
+      "end": 29.676,
+      "start": 28.216,
+      "text": "On Suez and Hungary,"
+    },
+    {
+      "end": 36.976,
+      "start": 30.223,
+      "text": "non-alignment revealed both moral ambition and strategic inconsistency. On the Indus Waters Treaty,"
+    },
+    {
+      "end": 42.152,
+      "start": 37.506,
+      "text": "he accepted material compromise for durable risk reduction. On China,"
+    },
+    {
+      "end": 46.813,
+      "start": 42.438,
+      "text": "his policy ended in battlefield defeat and a deep strategic correction."
+    }
+  ],
+  "voice_sha256": "ceeaae7081e69a679ecfc2a768812182d6ecf0e47503f288e5e5611558e99f88"
+}

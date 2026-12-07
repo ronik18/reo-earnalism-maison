@@ -1,0 +1,154 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": 0.079,
+      "expected_s": 12.061,
+      "kind": "comma",
+      "local_s_per_char": 0.0718,
+      "passage": "f01s012-p01",
+      "tol_s": 0.837
+    },
+    {
+      "clause": 2,
+      "error_s": 0.181,
+      "expected_s": 16.374,
+      "kind": "comma",
+      "local_s_per_char": 0.0672,
+      "passage": "f01s012-p01",
+      "tol_s": 0.841
+    },
+    {
+      "clause": 1,
+      "error_s": 0.093,
+      "expected_s": 24.014,
+      "kind": "comma",
+      "local_s_per_char": 0.0731,
+      "passage": "f01s012-p02",
+      "tol_s": 0.853
+    },
+    {
+      "clause": 2,
+      "error_s": 0.06,
+      "expected_s": 26.435,
+      "kind": "comma",
+      "local_s_per_char": 0.0675,
+      "passage": "f01s012-p02",
+      "tol_s": 0.838
+    },
+    {
+      "clause": 3,
+      "error_s": -0.136,
+      "expected_s": 28.465,
+      "kind": "comma",
+      "local_s_per_char": 0.0711,
+      "passage": "f01s012-p02",
+      "tol_s": 0.847
+    },
+    {
+      "clause": 4,
+      "error_s": null,
+      "expected_s": 30.336,
+      "kind": "comma",
+      "local_s_per_char": 0.0721,
+      "passage": "f01s012-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 1,
+      "error_s": -0.166,
+      "expected_s": 46.397,
+      "kind": "comma",
+      "local_s_per_char": 0.0702,
+      "passage": "f01s012-p03",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": null,
+      "expected_s": 48.824,
+      "kind": "comma",
+      "local_s_per_char": 0.0717,
+      "passage": "f01s012-p03",
+      "tol_s": 0.6,
+      "unpaused": true
+    }
+  ],
+  "breaths": [
+    {
+      "end": 7.17,
+      "start": 6.584
+    },
+    {
+      "end": 33.668,
+      "start": 33.084
+    },
+    {
+      "end": 43.105,
+      "start": 42.557
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 56.2,
+  "merge_unpaused": true,
+  "merged_boundaries": 2,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s012",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 54.2,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 12.14,
+      "start": 0.85,
+      "text": "Nehru’s China policy remains one of the most disputed legacies in Indian strategic history. Some historians and strategists argue that he underestimated Chinese intentions,"
+    },
+    {
+      "end": 16.555,
+      "start": 12.614,
+      "text": "allowed slogans of Asian solidarity to cloud military judgement,"
+    },
+    {
+      "end": 19.678,
+      "start": 17.038,
+      "text": "and neglected infrastructure and preparedness."
+    },
+    {
+      "end": 24.107,
+      "start": 20.284,
+      "text": "Others contend that the crisis grew from incompatible maps,"
+    },
+    {
+      "end": 26.494,
+      "start": 24.613,
+      "text": "inherited imperial frontiers,"
+    },
+    {
+      "end": 28.328,
+      "start": 26.971,
+      "text": "Tibet’s transformation,"
+    },
+    {
+      "end": 39.641,
+      "start": 28.822,
+      "text": "Chinese consolidation, and a young state’s limited resources. The still-classified Henderson Brooks–Bhagat report has become a symbol of this unresolved reckoning."
+    },
+    {
+      "end": 46.231,
+      "start": 40.307,
+      "text": "Its public status remains contested: the Government of India has not officially released it,"
+    },
+    {
+      "end": 54.2,
+      "start": 46.387,
+      "text": "though a leaked version has circulated, and scholars have debated its implications for military and political responsibility."
+    }
+  ],
+  "voice_sha256": "a3fb2853b14dfe924ffa9ef46560d4a9b4c9ac70fed6dbd04060784c27f5db6b"
+}

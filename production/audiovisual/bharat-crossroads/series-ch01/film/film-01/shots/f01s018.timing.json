@@ -1,0 +1,151 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": null,
+      "expected_s": 8.546,
+      "kind": "comma",
+      "local_s_per_char": 0.0781,
+      "passage": "f01s018-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 2,
+      "error_s": null,
+      "expected_s": 19.405,
+      "kind": "comma",
+      "local_s_per_char": 0.0781,
+      "passage": "f01s018-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 3,
+      "error_s": -0.039,
+      "expected_s": 27.467,
+      "kind": "comma",
+      "local_s_per_char": 0.0782,
+      "passage": "f01s018-p01",
+      "tol_s": 0.84
+    },
+    {
+      "clause": 4,
+      "error_s": 0.0,
+      "expected_s": 28.416,
+      "kind": "comma",
+      "local_s_per_char": 0.0847,
+      "passage": "f01s018-p01",
+      "tol_s": 0.888
+    },
+    {
+      "clause": 5,
+      "error_s": 0.085,
+      "expected_s": 29.416,
+      "kind": "comma",
+      "local_s_per_char": 0.0705,
+      "passage": "f01s018-p01",
+      "tol_s": 0.853
+    },
+    {
+      "clause": 1,
+      "error_s": -0.004,
+      "expected_s": 33.892,
+      "kind": "comma",
+      "local_s_per_char": 0.0675,
+      "passage": "f01s018-p02",
+      "tol_s": 0.857
+    },
+    {
+      "clause": 2,
+      "error_s": -0.101,
+      "expected_s": 39.786,
+      "kind": "comma",
+      "local_s_per_char": 0.069,
+      "passage": "f01s018-p02",
+      "tol_s": 0.85
+    }
+  ],
+  "breaths": [
+    {
+      "end": 6.208,
+      "start": 5.617
+    },
+    {
+      "end": 10.019,
+      "start": 9.701
+    },
+    {
+      "end": 16.938,
+      "start": 16.722
+    },
+    {
+      "end": 18.265,
+      "start": 17.622
+    },
+    {
+      "end": 20.166,
+      "start": 20.002
+    },
+    {
+      "end": 22.198,
+      "start": 21.678
+    },
+    {
+      "end": 36.553,
+      "start": 35.862
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 49.323,
+  "merge_unpaused": true,
+  "merged_boundaries": 2,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s018",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 47.323,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 27.427,
+      "start": 0.85,
+      "text": "Nehru’s public voice after the defeat carried strain beneath formality. In the Lok Sabha on 10 December 1962, he remarked with dry weariness that since the war began there was “no lack of experts on military strategy” in the country. It was a defensive sentence, but also a human one. The prime minister who had once embodied national confidence was now surrounded by advice,"
+    },
+    {
+      "end": 28.416,
+      "start": 27.908,
+      "text": "anger,"
+    },
+    {
+      "end": 29.501,
+      "start": 28.993,
+      "text": "grief,"
+    },
+    {
+      "end": 30.838,
+      "start": 30.006,
+      "text": "and hindsight."
+    },
+    {
+      "end": 33.887,
+      "start": 31.463,
+      "text": "In private and diplomatic communication,"
+    },
+    {
+      "end": 39.685,
+      "start": 34.402,
+      "text": "the shift was starker. In a letter to President John F. Kennedy during the crisis,"
+    },
+    {
+      "end": 47.323,
+      "start": 40.186,
+      "text": "Nehru stressed that assistance sought from the United States would be used “entirely for resistance against the Chinese.”"
+    }
+  ],
+  "voice_sha256": "a98901181d31d45fd11f5f99df63d2e0f50b5c3faf8712de42b5b077ab384b03"
+}

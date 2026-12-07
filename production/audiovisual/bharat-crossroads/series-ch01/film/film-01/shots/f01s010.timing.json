@@ -1,0 +1,187 @@
+{
+  "boundaries": [
+    {
+      "clause": 1,
+      "error_s": -0.449,
+      "expected_s": 3.291,
+      "kind": "comma",
+      "local_s_per_char": 0.0718,
+      "passage": "f01s010-p01",
+      "tol_s": 0.836
+    },
+    {
+      "clause": 2,
+      "error_s": 0.239,
+      "expected_s": 18.28,
+      "kind": "comma",
+      "local_s_per_char": 0.0729,
+      "passage": "f01s010-p01",
+      "tol_s": 0.851
+    },
+    {
+      "clause": 3,
+      "error_s": -0.067,
+      "expected_s": 19.944,
+      "kind": "comma",
+      "local_s_per_char": 0.0615,
+      "passage": "f01s010-p01",
+      "tol_s": 0.843
+    },
+    {
+      "clause": 4,
+      "error_s": -0.075,
+      "expected_s": 21.55,
+      "kind": "comma",
+      "local_s_per_char": 0.0698,
+      "passage": "f01s010-p01",
+      "tol_s": 0.854
+    },
+    {
+      "clause": 5,
+      "error_s": 0.007,
+      "expected_s": 23.797,
+      "kind": "comma",
+      "local_s_per_char": 0.0726,
+      "passage": "f01s010-p01",
+      "tol_s": 0.835
+    },
+    {
+      "clause": 1,
+      "error_s": -0.052,
+      "expected_s": 30.724,
+      "kind": "comma",
+      "local_s_per_char": 0.0735,
+      "passage": "f01s010-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": 0.009,
+      "expected_s": 31.695,
+      "kind": "comma",
+      "local_s_per_char": 0.0774,
+      "passage": "f01s010-p02",
+      "tol_s": 0.844
+    },
+    {
+      "clause": 3,
+      "error_s": 0.037,
+      "expected_s": 32.766,
+      "kind": "comma",
+      "local_s_per_char": 0.0715,
+      "passage": "f01s010-p02",
+      "tol_s": 0.845
+    },
+    {
+      "clause": 4,
+      "error_s": 0.086,
+      "expected_s": 40.123,
+      "kind": "comma",
+      "local_s_per_char": 0.0701,
+      "passage": "f01s010-p02",
+      "tol_s": 0.88
+    }
+  ],
+  "breaths": [
+    {
+      "end": 4.949,
+      "start": 4.758
+    },
+    {
+      "end": 10.957,
+      "start": 10.467
+    },
+    {
+      "end": 15.731,
+      "start": 15.158
+    },
+    {
+      "end": 29.565,
+      "start": 29.069
+    },
+    {
+      "end": 34.843,
+      "start": 34.331
+    },
+    {
+      "end": 37.038,
+      "start": 36.607
+    },
+    {
+      "end": 42.73,
+      "start": 42.505
+    }
+  ],
+  "lead_in_s": 0.85,
+  "length_s": 44.73,
+  "merge_unpaused": true,
+  "merged_boundaries": 0,
+  "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
+  "min_pause_s": 0.15,
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "r9_lead_in_ok": true,
+  "scene": "f01s010",
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "speech_end": 42.73,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
+  "threshold_db": -38.0,
+  "timing": [
+    {
+      "end": 2.843,
+      "start": 0.85,
+      "text": "The harder test came from China. In 1954,"
+    },
+    {
+      "end": 18.519,
+      "start": 3.315,
+      "text": "India and China signed the Agreement on Trade and Intercourse with the Tibet Region of China. The preamble carried the five principles that came to be known as Panchsheel: respect for territorial integrity and sovereignty,"
+    },
+    {
+      "end": 19.877,
+      "start": 19.022,
+      "text": "non-aggression,"
+    },
+    {
+      "end": 21.475,
+      "start": 20.363,
+      "text": "non-interference,"
+    },
+    {
+      "end": 23.804,
+      "start": 21.983,
+      "text": "equality and mutual benefit,"
+    },
+    {
+      "end": 25.937,
+      "start": 24.274,
+      "text": "and peaceful coexistence."
+    },
+    {
+      "end": 30.673,
+      "start": 26.551,
+      "text": "The language seemed made for Nehru’s mind: civilisational,"
+    },
+    {
+      "end": 31.705,
+      "start": 30.844,
+      "text": "legalistic,"
+    },
+    {
+      "end": 32.803,
+      "start": 32.194,
+      "text": "hopeful,"
+    },
+    {
+      "end": 40.209,
+      "start": 33.294,
+      "text": "anti-imperial. It was also incomplete. The agreement dealt with trade and intercourse with Tibet;"
+    },
+    {
+      "end": 42.73,
+      "start": 40.769,
+      "text": "it did not settle the boundary."
+    }
+  ],
+  "voice_sha256": "2d21cb159f404f2c0c09ec07eae3f32225e37f350a4dea51b5ea61d8e0bbbad5"
+}

@@ -10033,11 +10033,14 @@ TIMING_TOLERANCE = (f"each clause boundary's pause within {retime.POS_TOL_CHARS}
                     f"{retime.POS_TOL_LONG_MAX_S:g} s); see each boundary's tol_s")
 
 
-def _passage_clauses(wav: Path, plain: str, offset: float, pid: str, threshold_db: float, min_pause: float) -> tuple:
+def _passage_clauses(wav: Path, plain: str, offset: float, pid: str, threshold_db: float, min_pause: float,
+                     merge_unpaused: bool = False) -> tuple:
     """(clauses, breaths, boundaries with their tolerance) of one retimed passage: its clauses (retime.clauses) with each boundary at the measured
     pause its punctuation matches by position (retime.match_pauses), and the pauses no mark explains (breaths inside
     a clause, kept as they are). A boundary with no pause near its words, or whose pause lies far from them, is a
-    mislabelled clause: it stops, nothing is guessed."""
+    mislabelled clause: it stops, nothing is guessed. With merge_unpaused a COMMA-kind boundary (comma, semicolon,
+    dash) the narrator did not pause at joins its two clauses into one timed clause (the narrator ran them together:
+    no cut can fall there, and none is invented); a sentence end, turn or heading without its pause still stops."""
     cl = retime.clauses(plain)
     x = retime.read(wav)
     a, b = passages._bounds(x)
@@ -10051,6 +10054,8 @@ def _passage_clauses(wav: Path, plain: str, offset: float, pid: str, threshold_d
     bad = []
     for r in rows:
         where = f"clause {r['clause'] + 1} «{short(cl[r['clause']][0])}» ({r['kind']})"
+        if r["pause"] is None and merge_unpaused and r["kind"] == "comma":
+            continue   # run together by the narrator: one timed clause, no cut here
         if r["pause"] is None:
             near = min(pauses, key=lambda p_: abs(p_[0] - r["expected_s"]), default=None)
             bad.append(f"{where} ends at no measured pause of at least {min_pause:g} s within {r['tol_s']:.2f} s of where "
@@ -10064,16 +10069,21 @@ def _passage_clauses(wav: Path, plain: str, offset: float, pid: str, threshold_d
                    f"{'y' if len(rows) == 1 else 'ies'}); the clause times would be guessed, so none are written",
                    "Listen to the passage: tune --min-pause / --threshold-db until every clause boundary has its pause, "
                    "or time this scene's clauses by ear into the planner input's \"timing\"")
-    cuts = [pauses[r["pause"]] for r in rows]
-    used = {r["pause"] for r in rows}
-    marks = [t0] + [v for ps in cuts for v in ps] + [t1]
-    out = [{"start": round(offset + marks[2 * i], 3), "end": round(offset + marks[2 * i + 1], 3), "text": c}
-           for i, (c, _) in enumerate(cl)]
+    used = {r["pause"] for r in rows if r["pause"] is not None}
+    out, start, text = [], t0, []
+    for i, (c, _) in enumerate(cl):
+        text.append(c)
+        if i < len(rows) and rows[i]["pause"] is not None:
+            ps, pe = pauses[rows[i]["pause"]]
+            out.append({"start": round(offset + start, 3), "end": round(offset + ps, 3), "text": " ".join(text)})
+            start, text = pe, []
+    out.append({"start": round(offset + start, 3), "end": round(offset + t1, 3), "text": " ".join(text)})
     breaths = [{"start": round(offset + ps, 3), "end": round(offset + pe, 3)}
                for j, (ps, pe) in enumerate(pauses) if j not in used]
     bounds_ = [{"passage": pid, "clause": r["clause"] + 1, "kind": r["kind"],
                 "expected_s": round(offset + r["expected_s"], 3), "error_s": r["error_s"], "tol_s": r["tol_s"],
-                "local_s_per_char": r["local_s_per_char"]} for r in rows]
+                "local_s_per_char": r["local_s_per_char"], **({"unpaused": True} if r["pause"] is None else {})}
+               for r in rows]
     return out, breaths, bounds_
 
 
@@ -10115,11 +10125,13 @@ def cmd_scene_timing(args):
             plains = passages.check_passage_scripts(text, [(rec.root / p_["script"]).read_text(encoding="utf-8")
                                                            for p_ in man["passages"]])
         for p_, plain, off in zip(man["passages"], plains, offsets):
-            got, br, bd = _passage_clauses(rec.root / p_["retimed"], plain, off, p_["id"], args.threshold_db, args.min_pause)
+            got, br, bd = _passage_clauses(rec.root / p_["retimed"], plain, off, p_["id"], args.threshold_db, args.min_pause,
+                                           args.merge_unpaused)
             rows, breaths, bounds_ = rows + got, breaths + br, bounds_ + bd
     else:
         text, _ = _scene_text(sc, plan["language"])
-        rows, breaths, bounds_ = _passage_clauses(voice, text, 0.0, args.scene, args.threshold_db, args.min_pause)
+        rows, breaths, bounds_ = _passage_clauses(voice, text, 0.0, args.scene, args.threshold_db, args.min_pause,
+                                                  args.merge_unpaused)
     length = len(retime.read(voice)) / retime.SR
     lead, tail = rows[0]["start"], length - rows[-1]["end"]
     lo, hi = passages.LEAD_IN_RANGE
@@ -10130,10 +10142,13 @@ def cmd_scene_timing(args):
         "tail_s": round(tail, 3), "r9_lead_in_ok": lo <= lead <= hi, "voice_sha256": sha256_file(voice),
         "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to "
                   "retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-        "threshold_db": args.threshold_db, "min_pause_s": args.min_pause})
+        "threshold_db": args.threshold_db, "min_pause_s": args.min_pause,
+        "merge_unpaused": bool(args.merge_unpaused), "merged_boundaries": sum(1 for b_ in bounds_ if b_.get("unpaused"))})
     rec.add_artifact("scene_timing", out, {"target": t, "scene": args.scene})
     print(f"Timed {len(rows)} clause(s) of {args.scene}: speech {rows[0]['start']:.2f}-{rows[-1]['end']:.2f} s of "
           f"{length:.2f} s (lead-in {lead:.2f} s, tail {tail:.2f} s); wrote {out}."
+          + (f" {sum(1 for b_ in bounds_ if b_.get('unpaused'))} unpaused comma(s) merged into their clauses."
+             if any(b_.get("unpaused") for b_ in bounds_) else "")
           + (f" {len(breaths)} unpunctuated breath(s) kept inside their clauses: "
              + ", ".join(f"{b_['start']:.2f}-{b_['end']:.2f} s" for b_ in breaths) if breaths else ""))
     if not lo <= lead <= hi:
@@ -12168,6 +12183,9 @@ def _parser():
     s.add_argument("--min-pause", type=float, default=TIMING_MIN_PAUSE_S,
                    help=f"shortest pause that ends a clause (default {TIMING_MIN_PAUSE_S:g} s)")
     s.add_argument("--threshold-db", type=float, default=-38.0, help="silence threshold (default -38 dBFS)")
+    s.add_argument("--merge-unpaused", action="store_true",
+                   help="a comma, semicolon or dash the narrator ran through without a pause joins its two clauses "
+                        "into one timed clause (no cut is invented there); a sentence end without its pause still stops")
     s = add("episodes", help="the film's 3-5 minute episodes on scene ends (acts from chapter headings): "
                              "film/film-NN/episodes.plan.json")
     s.add_argument("--film", type=int, required=True)
