@@ -15,10 +15,15 @@ _DIGITS = re.compile(rf"(?<![\d.,])\d{{1,3}}(?:[{_GAP}]\d{{3}}(?!\d))+(?:[.,]\d+
 _QUOTED = re.compile(r'"([^"]+)"|\u201c([^\u201d]+)\u201d')
 _SENTENCE_END = re.compile(r"[.?!][\"\u201d\u2019')\]]*(?=\s|$)")
 _OPENERS = "\"\u201c\u2018'(["
-_ABBREVIATIONS = frozenset((
-    "mr mrs ms dr prof st sr jr col gen lt capt maj sgt hon no nos vs etc approx rs dept govt mt fig e.g i.e "
-    "messrs smt shri cmdr univ corp ltd inc co pvt bros est ref vol ch pp ca cf").split())
-_DOTTED = re.compile(r"(?:[A-Za-z]+\.)+[A-Za-z]+")   # M.P  U.S  a.m  Ph.D  e.g  (the last dot is the candidate's own)
+_CLOSERS = "\"\u201d\u2019')]\u00bb"
+# lowercase abbreviations that look like a word yet never end a sentence (only wholly lowercase words of 3+ letters can)
+_LOWER_ABBREVIATIONS = frozenset((
+    "retd rtd approx etc vs viz esp incl excl ibid misc resp est ref vol vols dept govt fig figs nos ors anr eds trans "
+    "repr appx abbr seq sqq cit ltd pvt bros hrs mins secs yds lbs kms sec para paras sch avg dist distt "
+    "vill teh tah asst addl supdt secy insp commr mrs hon capt maj col gen brig cmdr comdr lieut sergt sgt cpl pte "
+    "prof sri shri smt kum mohd mohmd jan feb mar apr jun jul aug sep sept oct nov dec tue tues wed thu thur thurs "
+    "fri sr jr nr opp regt bde div coy sqn bty hqrs natl intl assn corpn estt deptt").split())
+_ROMAN = re.compile(r"m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})")   # ch. xiv. (also "mix": safe side)
 _GROUPED = re.compile(rf"\d{{1,3}}(?:[{_GAP},]\d{{3}})+(?:\.\d+)?")
 
 
@@ -76,25 +81,25 @@ def _hedges_in(sentence: str) -> list:
 
 
 def _sentence_ends(chapter: str, m) -> bool:
-    """Does the punctuation match `m` end a sentence? Only when what follows is the end of the text or a capital letter
-    or an opening quote; and never a period that is part of an ellipsis (.. or ...), or that follows an abbreviation from
-    the list (Mr, Dr, Messrs, Cmdr, ...), a dotted abbreviation or initials (M.P., U.S., a.m., Ph.D.), a single letter
-    (J. L. Nehru) or a capitalised word of 1-4 letters (Mohd., Corp., Goa.). Over-merging is the safe side: it only ever
-    demands more hedges."""
+    """Does the terminator match `m` (. ? ! with any closing quotes or brackets) end a sentence? Only when the end of the
+    text, a capital letter or an opening quote follows, AND the token right before the terminator is (a) a wholly
+    lowercase word of 3+ letters that is not a lowercase abbreviation (retd, etc, approx, ...), (b) a token ending in a
+    digit, or (c) a token ending in a closing quote or bracket. Everything else never ends one: a capitalised or ALL-CAPS
+    word of any length (Mr, Banerjee, Lieut, NDRF), a dotted or hyphen-joined token (M.P., Lt.-Gen., Gen'l), a single
+    letter, a 1-2 letter word, a lowercase roman numeral (xiv) and any ellipsis (..., . . ., \u2026). Over-merging is the
+    safe side: it only ever demands more hedges; a blank line (see `_paragraphs`) always ends a sentence."""
     rest = chapter[m.end():].lstrip()
     if rest and not (rest[0].isupper() or rest[0] in _OPENERS):
         return False
-    if chapter[m.start()] != ".":
-        return True
-    if m.start() and chapter[m.start() - 1] == ".":
-        return False
     t = re.search(r"(\S+)$", chapter[:m.start()])
-    tok = re.sub(r"^[^A-Za-z]+", "", t.group(1)) if t else ""
-    if not tok:
-        return True
-    if tok.lower() in _ABBREVIATIONS or _DOTTED.fullmatch(tok) or (tok.isalpha() and (len(tok) == 1 or (len(tok) <= 4 and tok[0].isupper()))):
+    raw = t.group(1) if t else ""      # empty: the terminator stands alone (". . .")
+    if not raw or raw[-1] in ".\u2026":
         return False
-    return True
+    if raw[-1] in _CLOSERS or raw[-1].isdigit():
+        return True
+    tok = re.sub(r"^[^\w]+", "", raw)
+    return (len(tok) >= 3 and tok.isalpha() and tok.islower() and tok not in _LOWER_ABBREVIATIONS
+            and not _ROMAN.fullmatch(tok))
 
 
 def _paragraphs(chapter_text: str) -> tuple:

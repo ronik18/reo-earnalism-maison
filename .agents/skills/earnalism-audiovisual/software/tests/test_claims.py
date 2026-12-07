@@ -195,7 +195,7 @@ def test_round3_dotted_initials_long_abbreviations_and_ellipses_do_not_end_the_h
 
 def test_round3_genuine_boundaries_and_paragraph_breaks_still_split():
     cite = "Then 3,000 died."
-    for ch in ("Reportedly it was quiet. Then 3,000 died.", "Reportedly he met Mr. Banerjee. Then 3,000 died.",
+    for ch in ("Reportedly it was quiet. Then 3,000 died.", "Reportedly he met Mr. Banerjee at home. Then 3,000 died.",
                "Reportedly it was quiet in Goa.\n\nThen 3,000 died.", "Reportedly it was quiet in Goa.\r\n \r\nThen 3,000 died."):
         assert _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000") == [], repr(ch)
     # without the blank line the short capitalised word does not end the sentence (over-merging), so the hedge is demanded
@@ -215,7 +215,7 @@ def test_round2_a_genuine_sentence_boundary_still_splits_hedges():
     cite = "Then 3,000 died."
     ch = "Reportedly it was quiet. Then 3,000 died."      # the hedge is the previous sentence's: not this cite's
     assert _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000") == []
-    ch = "Reportedly he met Mr. Banerjee. Then 3,000 died."   # an abbreviation in the earlier sentence changes nothing
+    ch = "Reportedly he met Mr. Banerjee at home. Then 3,000 died."   # an abbreviation in the earlier sentence changes nothing
     assert _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000") == []
 
 
@@ -291,3 +291,35 @@ def test_claims_cli_hashes_the_chapter_bytes_so_a_crlf_file_passes(tmp_path):
     _write(root, doc)
     code, out = run("claims", "--root", root, "--film", 1)
     assert code == 0, out
+
+
+# ----------------------------------------------------------------------------- fix round 4: inverted default
+_R4_LEADS = ("Lt.-Gen.", "Maj.-Gen.", "Lt.-Col.", "Brig.-Gen.", "Lieut.-Col.", "Lt-Gen.", "Dr.-Ing.", "Col. (retd.)",
+             "Comdr.", "Commr.", "Lieut.", "Sergt.", "Const.", "Mohmd.", "Gen'l.", ". . .", "it was quiet . . .",
+             "Mr.", "Dr.", "J. L.", "M.P.", "Dr. B.R.", "the U.S.", "in the U.K.", "Ph.D.", "at 5 a.m.", "Mohd.", "Cmdr.",
+             "Univ.", "Corp.", "Messrs.", "Gen.", "Sri.", "Pt.", "Sardar V.", "...", "…", "it was quiet…",
+             "Col. Rao (retd.)", "the dist.", "the 4 regt.", "ch. xiv.", "Lt. gen.", "Yahoo!", "WHO?", "the NDRF.", "St.", "Goa.")
+
+
+def test_round4_only_lowercase_words_digits_or_closing_marks_end_a_sentence():
+    cite = "Rao killed 3,000 people in the riots."
+    for lead in _R4_LEADS:
+        ch = f"Reportedly {lead} {cite}"
+        out = _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000")
+        assert 'claim c1: drops the book\'s hedge "reportedly"' in out, ch
+        assert _one(ch, [_num(cite=cite, hedge="reportedly")], "a tally reportedly 3,000") == [], ch
+
+
+def test_round4_genuine_ends_still_split_and_safe_merges_are_documented():
+    cite = "Then 3,000 died."
+    for ch in ("Reportedly it was quiet. Then 3,000 died.", "Reportedly it was quiet! Then 3,000 died.",
+               "Reportedly was it quiet? Then 3,000 died.", "Reportedly it ended in 1947. Then 3,000 died.",
+               'Reportedly he said "enough". Then 3,000 died.', "Reportedly it was quiet (for once). Then 3,000 died.",
+               'Reportedly it was quiet. “Then 3,000 died.', "Reportedly he met Mr. Banerjee.\n\nThen 3,000 died."):
+        assert _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000") == [], repr(ch)
+    # the safe side: a capitalised word, a short or hyphenated word, or a listed lowercase abbreviation never ends one
+    for ch in ("Reportedly he met Mr. Banerjee. Then 3,000 died.", "Reportedly he left for Goa. Then 3,000 died.",
+               "Reportedly it was so. Then 3,000 died.", "Reportedly it was well-known. Then 3,000 died.",
+               "Reportedly there were tents, carts etc. Then 3,000 died."):
+        out = _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000")
+        assert 'claim c1: drops the book\'s hedge "reportedly"' in out, ch
