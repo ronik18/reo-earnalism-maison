@@ -160656,6 +160656,17 @@
       },
       "result": "clip_pick",
       "stage": "choose"
+    },
+    {
+      "at": "2026-12-07T17:04:07.007633+00:00",
+      "detail": {
+        "decided_by": "root-autonomous",
+        "entry": "f01s012/11",
+        "previous": null,
+        "winner": "f01s012-11-t8-c1"
+      },
+      "result": "clip_pick",
+      "stage": "choose"
     }
   ],
   "ledger": "../allowance-ledger.json",
