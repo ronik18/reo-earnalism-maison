@@ -337,7 +337,7 @@ def _sha(text):
 
 
 def _manifest(rows):
-    return {"schema": "eav.series-manifest/1", "title": "T", "source_ref": "r", "manuscript_sha256": None,
+    return {"schema": "eav.series-manifest/1", "title": "T", "source_ref": "r", "manuscript_sha256": "ab" * 32,
             "chapters": [{"n": n, "file": f"chapters/{n:02d}.txt", "sha256": sha} for n, sha in rows]}
 
 
@@ -468,3 +468,50 @@ def test_other_script_digits_are_digits_as_before():
     """`\\d` on str matches Unicode digits: Bengali digits make a literal, as they did before this change (recorded)."""
     assert claims.onscreen_literals("year ১৯৭১ and ১২ men") == ["১৯৭১", "১২"]
     assert claims._covers("in ১৯৭১", "১৯৭১") and not claims._covers("in 1971", "১৯৭১")
+
+
+# ----------------------------------------------------------------------------- final fix round 1: a stub manifest fails
+def _row(**over):
+    m = _manifest([(1, _sha(CHAPTER))])
+    m["chapters"][0].update(over)
+    return m
+
+
+@pytest.mark.parametrize("manifest, needle", [
+    ({**_manifest([(1, _sha(CHAPTER))]), "title": ""}, "title"),
+    ({k: v for k, v in _manifest([(1, _sha(CHAPTER))]).items() if k != "title"}, "title"),
+    ({**_manifest([(1, _sha(CHAPTER))]), "source_ref": "  "}, "source_ref"),
+    ({**_manifest([(1, _sha(CHAPTER))]), "manuscript_sha256": None}, "manuscript_sha256"),
+    ({**_manifest([(1, _sha(CHAPTER))]), "manuscript_sha256": "AB" * 32}, "manuscript_sha256"),
+    (_row(file="chapters/02.txt"), "chapters/NN.txt"),
+    (_row(file="source/ch.txt"), "chapters/NN.txt"),
+    (_row(file="chapters/01.md"), "chapters/NN.txt"),
+    (_row(file="../chapters/01.txt"), "chapters/NN.txt"),
+    (_row(file=None), "chapters/NN.txt"),
+    (_row(n=1.0), "whole number"),
+    (_row(n=True), "whole number"),
+])
+def test_a_hand_typed_stub_manifest_is_a_problem(manifest, needle):
+    out = claims.manifest_problems(_doc([]), manifest, 1)
+    assert out and any(needle in line for line in out), out
+
+
+def test_the_file_width_comes_from_the_rows_own_name():
+    for name in ("chapters/1.txt", "chapters/01.txt", "chapters/001.txt"):
+        assert claims.manifest_problems(_doc([]), _row(file=name), 1) == [], name
+
+
+def test_a_slash_ratio_of_grouped_numbers_is_one_coverable_literal():
+    assert claims.onscreen_literals("a tally 5,000/10,000 men") == ["5,000/10,000"]
+    assert claims.onscreen_literals("a stamp 1.26/11 here") == ["1.26/11"]
+    assert claims.onscreen_literals("the attacks of 26/11.") == ["26/11"]
+    ch = "Of them 5,000/10,000 returned. The file 1.26/11 was lost."
+    ratio = _claim(kind="number", text="5,000/10,000", cite="Of them 5,000/10,000 returned.")
+    stamp = _claim(kind="label", text="1.26/11", cite="The file 1.26/11 was lost.")
+    assert _one(ch, [ratio], "a tally 5,000/10,000") == []
+    assert _one(ch, [], "a tally 5,000/10,000") == ["shot s1-1: on-screen 5,000/10,000 has no claim"]
+    out = _one(ch, [{**ratio, "text": "5,000"}], "a tally 5,000/10,000")   # a part is neither the token nor its cover
+    assert "shot s1-1: on-screen 5,000/10,000 has no claim" in out and any("does not appear in its cite" in x for x in out)
+    assert _one(ch, [stamp], "a card 1.26/11") == []
+    assert _one(ch, [], "a card 1.26/11") == ["shot s1-1: on-screen 1.26/11 has no claim"]
+    assert not claims._covers("file 21.26/11", "1.26/11") and not claims._covers("5,000/10,0000", "5,000/10,000")

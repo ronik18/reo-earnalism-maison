@@ -70,12 +70,17 @@ def title(tmp_path, monkeypatch):
     return root, run, plan
 
 
-def _bind(root, chapter_text, n=1):
-    """The scaffold's manifest at the title root: chapter n is the text the ledger must cite."""
+MANUSCRIPT_SHA = "cd" * 32
+
+
+def _bind(root, chapter_text, n=1, **over):
+    """The scaffold's manifest and chapter text at the title root: chapter n is the text the ledger must cite."""
+    (root / "chapters").mkdir(exist_ok=True)
+    (root / "chapters" / f"{n:02d}.txt").write_bytes(chapter_text.encode())
     (root / "manifest.json").write_text(json.dumps({
-        "schema": "eav.series-manifest/1", "title": "T", "source_ref": "r", "manuscript_sha256": None,
+        "schema": "eav.series-manifest/1", "title": "T", "source_ref": "r", "manuscript_sha256": MANUSCRIPT_SHA,
         "chapters": [{"n": n, "file": f"chapters/{n:02d}.txt",
-                      "sha256": hashlib.sha256(chapter_text.encode()).hexdigest()}]}), encoding="utf-8")
+                      "sha256": hashlib.sha256(chapter_text.encode()).hexdigest()}], **over}), encoding="utf-8")
 
 
 def _face(root, key, scene="f01s014", **over):
@@ -424,6 +429,34 @@ def test_an_explicit_manifest_path_is_read(title, tmp_path):
     (root / "manifest.json").rename(other)
     assert seriespack.build(root, 1)["status"] == "held"
     assert seriespack.build(root, 1, manifest_path=str(other))["status"] == "ready_for_owner_review"
+
+
+def test_the_pack_rehashes_the_manifests_chapter_file(title):
+    root, _, _ = title
+    (root / "chapters" / "01.txt").write_text("edited after the scaffold", encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["claims_ok"] is False
+    assert any("chapters/01.txt" in r and "sha256" in r for r in pack["reasons"]), pack["reasons"]
+    (root / "chapters" / "01.txt").unlink()
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and any("chapters/01.txt" in r for r in pack["reasons"]), pack["reasons"]
+
+
+@pytest.mark.parametrize("over", [{"manuscript_sha256": None}, {"title": ""}, {"source_ref": None}])
+def test_a_stub_manifest_holds_the_pack(title, over):
+    root, _, _ = title
+    _bind(root, CHAPTER, **over)
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["claims_ok"] is False and any("manifest" in r for r in pack["reasons"])
+
+
+def test_the_pack_records_the_manifest_it_read(title):
+    root, _, _ = title
+    pack = seriespack.build(root, 1)
+    assert pack["manifest"] == {"path": "manifest.json", "manuscript_sha256": MANUSCRIPT_SHA,
+                                "sha256": hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest()}
+    (root / "manifest.json").unlink()
+    assert seriespack.build(root, 1)["manifest"] is None
 
 
 def test_all_green_is_ready_for_owner_review_only(title):

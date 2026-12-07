@@ -367,3 +367,15 @@ def test_cli_scaffold_pins_the_manuscript_bytes_in_the_manifest(tmp_path, capsys
     assert m["manuscript_sha256"] == _sha(raw) and [r["n"] for r in m["chapters"]] == [3]
     assert (out / "chapters" / "03.txt").read_bytes() == b"Only one paragraph here."
     assert "manifest" in text
+    assert f"cp -r {out / 'manifest.json'} {out / 'chapters'} <title root>/" in text   # the exact copy step
+    from eav import claims
+    doc = {"source": {"sha256": m["chapters"][0]["sha256"]}}
+    assert claims.manifest_problems(doc, m, 3) == []                                  # a real scaffold's manifest binds
+
+
+def test_a_library_scaffold_without_the_manuscript_sha_does_not_bind(tmp_path):
+    from eav import claims
+    _scaffold(tmp_path)
+    m = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))
+    out = claims.manifest_problems({"source": {"sha256": m["chapters"][0]["sha256"]}}, m, 1)
+    assert any("manuscript_sha256" in line for line in out), out

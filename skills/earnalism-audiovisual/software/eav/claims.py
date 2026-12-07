@@ -15,8 +15,10 @@ _GAP = " \u00a0\u202f\u2009"   # the spaces a grouped number is written with (sp
 # with dots or commas inside ("3,000", "1.5")
 _DIGITS = re.compile(rf"(?<![\d.,])\d{{1,3}}(?:[{_GAP}]\d{{3}}(?!\d))+(?:[.,]\d+)*|\d+(?:[.,]\d+)*")
 _QUOTED = re.compile(r'"([^"]+)"|\u201c([^\u201d]+)\u201d')
-# a date written with slashes ("26/11", "26/11/2008") is ONE literal, never its numbers
-_DATE = re.compile(r"(?<![\d/])\d+(?:/\d+)+")
+# a date or ratio written with slashes ("26/11", "26/11/2008", "5,000/10,000", "1.26/11") is ONE literal, never its
+# numbers: each part is digits with commas or dots inside (a trailing full stop is not part of it)
+_DATE = re.compile(r"(?<![\d/.,])\d+(?:[.,]\d+)*(?:/\d+(?:[.,]\d+)*)+")
+_CHAPTER_FILE = re.compile(r"chapters/([0-9]+)\.txt")
 # a single-curly-quoted span: the opening mark not after a word character, the closing one not before one, so the
 # apostrophe of "don\u2019t" or "India\u2019s" never opens or closes a span (the span may contain such an apostrophe)
 _SINGLE = re.compile(r"(?<!\w)\u2018([^\u2018]+?)\u2019(?!\w)")
@@ -54,7 +56,8 @@ def onscreen_literals(subject: str) -> list:
     - Every number, of any length (a 1- or 2-digit figure, a shot number or an ordinal's digits too): digits with commas
       or dots inside ("3,000", "1.5", "26.11.08"), a number grouped with spaces, no-break or thin spaces ("5 000") is
       one number. `\\d` matches any script's digits (Bengali digits are digits).
-    - A date written with slashes ("26/11", "26/11/2008") is ONE literal, not its numbers.
+    - A date or ratio written with slashes ("26/11", "26/11/2008", "5,000/10,000", "1.26/11") is ONE literal, not its
+      numbers; it is covered only by a claim text holding it as a whole token.
     - A double-quoted span ("..." or \u201c...\u201d) and a single-curly-quoted span (\u2018...\u2019) whose opening mark
       does not follow a word character, whose closing mark is not followed by one, and that holds a space or 2+ letters
       (an apostrophe inside a word, as in don\u2019t or India\u2019s, never opens a span).
@@ -262,12 +265,23 @@ def manifest_problems(doc, manifest, film_no) -> list:
     """The series manifest (`series-scaffold`'s manifest.json, schema eav.series-manifest/1) binds the ledger's source to
     the manuscript: film N is chapter N, so the ledger's `source.sha256` must equal the manifest's sha256 of chapter
     `film_no`'s text. One line per problem; empty means bound. A malformed manifest, a film with no (or more than one)
-    chapter row and a sha256 that is not 64 lowercase hex digits are problems. Pure: reads nothing from disk."""
+    chapter row and a sha256 that is not 64 lowercase hex digits are problems. So is a hand-typed stub: an empty
+    `title` or `source_ref`, a `manuscript_sha256` that is not 64 lowercase hex digits (the scaffold library may record
+    null; such a manifest never binds), a row whose `n` is not a whole number, or a row whose `file` is not
+    `chapters/<digits>.txt` naming that n (any zero padding). Pure: reads nothing from disk (the release pack re-hashes
+    the chapter file itself)."""
     if not isinstance(manifest, dict):
         return ["manifest: the manifest is not a JSON object"]
     out = []
     if manifest.get("schema") != MANIFEST_SCHEMA:
         out.append(f"manifest: schema must be {MANIFEST_SCHEMA}")
+    for key in ("title", "source_ref"):
+        if not isinstance(manifest.get(key), str) or not manifest[key].strip():
+            out.append(f"manifest: {key} must be a non-empty string (series-scaffold writes it)")
+    ms = manifest.get("manuscript_sha256")
+    if not isinstance(ms, str) or not _SHA256.fullmatch(ms):
+        out.append(f"manifest: manuscript_sha256 {ms!r} is not 64 lowercase hex digits; rerun series-scaffold from the "
+                   "CLI, which pins the manuscript file's bytes")
     rows = manifest.get("chapters")
     if not isinstance(rows, list):
         return out + ["manifest: chapters must be a list of {n, file, sha256}"]
@@ -276,7 +290,17 @@ def manifest_problems(doc, manifest, film_no) -> list:
     for i, r in enumerate(rows):
         if not isinstance(r, dict) or not isinstance(r.get("sha256"), str) or not _SHA256.fullmatch(r["sha256"]):
             out.append(f"manifest: chapter row #{i + 1} has no sha256 of 64 lowercase hex digits")
-    mine = [r for r in rows if isinstance(r, dict) and r.get("n") == film_no and not isinstance(r.get("n"), bool)]
+        if not isinstance(r, dict):
+            continue
+        n = r.get("n")
+        if not isinstance(n, int) or isinstance(n, bool):
+            out.append(f"manifest: chapter row #{i + 1}: n {n!r} is not a whole number")
+            continue
+        f = _CHAPTER_FILE.fullmatch(r["file"]) if isinstance(r.get("file"), str) else None
+        if not f or int(f.group(1)) != n:
+            out.append(f"manifest: chapter row #{i + 1}: file {r.get('file')!r} is not chapters/NN.txt of chapter {n}")
+    mine = [r for r in rows if isinstance(r, dict) and isinstance(r.get("n"), int) and not isinstance(r.get("n"), bool)
+            and r["n"] == film_no]
     if not mine:
         return out + [f"manifest: no chapter {film_no} row, so film {film_no}'s source is not bound to the manuscript"]
     if len(mine) > 1:
