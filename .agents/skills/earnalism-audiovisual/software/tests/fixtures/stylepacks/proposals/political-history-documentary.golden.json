@@ -1,0 +1,307 @@
+{
+ "cast": {
+  "alternatives": [],
+  "bound": {
+   "cast": "79c69446042216e5eeecb042a55955c804341dcc68395defbc8f45ca84f42d17",
+   "plan": "432fd76c3d73b337a7738469516121871f2eb795eeebd2bf5a79e4ca9668f432",
+   "roster": "8528ca724eece24c013e08fcd6545ced8856733f887d462842954acefc06dc42",
+   "style_pack": "622333dcd5901e215e6543e02beb4320d475615a585ad057896384c83f674445"
+  },
+  "complete": true,
+  "decision": null,
+  "missing": [],
+  "proposed": {
+   "en": {
+    "label": "AI translation",
+    "narrator": {
+     "label": "narrator",
+     "rights": {
+      "basis": "fixture basis",
+      "consent": "fixture consent",
+      "licence": "fixture licence",
+      "recorded_by": "fixture recorder"
+     },
+     "voice_id": "FixtureEnglish0001",
+     "voice_name": "Fixture English narrator",
+     "why": "the en narrator"
+    },
+    "reasons": [
+     "narrator-only: en is an AI translation, read by its narrator; the cast belongs to bn"
+    ],
+    "speakers": {}
+   }
+  },
+  "reasons": [
+   "en: narrator-only: en is an AI translation, read by its narrator; the cast belongs to bn"
+  ],
+  "schema": "eav.cast-proposal/1",
+  "status": "proposal",
+  "version": "1"
+ },
+ "score_arc": {
+  "bound": {
+   "cast": "e12a9d639c30265660c415ce0bcc086f4311e9c79979b1cec3e6fa089c5b789d",
+   "plan": "a52f5dd81fe00e63146a5d562617c1824a3d34110b745b12250942ddacb557ba",
+   "style_pack": "622333dcd5901e215e6543e02beb4320d475615a585ad057896384c83f674445"
+  },
+  "decision": null,
+  "edges": {
+   "cliffhanger_sting_s": 3.0,
+   "end_sting_s": 5.0,
+   "recap_bed_s": 13.0
+  },
+  "motif": {
+   "degrees": [
+    1,
+    5,
+    1,
+    2,
+    3,
+    5
+   ],
+   "mode": "lydian",
+   "seed": 3084996269,
+   "tempo_bpm": 86,
+   "tonic": "F"
+  },
+  "prompt_anchor": "slow piano and low drone, grave and measured, one recurring motif",
+  "route": "vcsl",
+  "scenes": {
+   "f01s001": {
+    "mood": "calm",
+    "palette": {
+     "instrumentation": "low piano with held drone",
+     "mode": "dorian",
+     "tempo_bpm": 54,
+     "tonic": "D"
+    }
+   },
+   "f01s002": {
+    "mood": "calm",
+    "palette": {
+     "instrumentation": "low piano with held drone",
+     "mode": "dorian",
+     "tempo_bpm": 54,
+     "tonic": "D"
+    }
+   }
+  },
+  "schema": "eav.score-arc/1",
+  "skip_scenes": [],
+  "status": "proposal",
+  "version": "1"
+ },
+ "style_pack": {
+  "alternatives": [],
+  "bound": {
+   "treatment": "cc931fa3d255e0fd669b83abb0db54352859fc8f3b03eba2d3b9cf5398e96873"
+  },
+  "decision": null,
+  "proposed": {
+   "definition": {
+    "classifier": {
+     "cues": {
+      "en": [
+       "prime minister",
+       "parliament",
+       "cabinet",
+       "viceroy",
+       "constituent assembly",
+       "partition",
+       "republic",
+       "election",
+       "independence",
+       "legislature",
+       "ministry"
+      ]
+     },
+     "features": {
+      "cue_hits": 3.0,
+      "year_mentions": 1.0
+     },
+     "source_kinds": [
+      "series"
+     ]
+    },
+    "id": "political-history-documentary",
+    "label": "Political history documentary",
+    "pacing": {
+     "pauses": {
+      "comma": 0.35,
+      "paragraph": 1.5,
+      "sentence": 0.7
+     },
+     "shot_seconds_hint": [
+      5.0,
+      6.0
+     ],
+     "transitions": [
+      "cut",
+      "dissolve"
+     ]
+    },
+    "schema": "eav.style-pack/1",
+    "score": {
+     "anchor": "slow piano and low drone, grave and measured, one recurring motif",
+     "edges": {
+      "cliffhanger_sting_s": 3.0,
+      "end_sting_s": 5.0,
+      "recap_bed_s": 13.0
+     },
+     "palette": {
+      "anger": {
+       "instrumentation": "low pulse and drone",
+       "mode": "phrygian",
+       "tempo_bpm": 72,
+       "tonic": "E"
+      },
+      "calm": {
+       "instrumentation": "low piano with held drone",
+       "mode": "dorian",
+       "tempo_bpm": 54,
+       "tonic": "D"
+      },
+      "disgust": {
+       "instrumentation": "muted low piano",
+       "mode": "phrygian",
+       "tempo_bpm": 60,
+       "tonic": "A"
+      },
+      "fear": {
+       "instrumentation": "sparse drone",
+       "mode": "locrian",
+       "tempo_bpm": 50,
+       "tonic": "B"
+      },
+      "happy": {
+       "instrumentation": "piano and harp, steady",
+       "mode": "mixolydian",
+       "tempo_bpm": 78,
+       "tonic": "G"
+      },
+      "sad": {
+       "instrumentation": "slow solo piano",
+       "mode": "aeolian",
+       "tempo_bpm": 46,
+       "tonic": "D"
+      },
+      "surprise": {
+       "instrumentation": "rising piano phrase",
+       "mode": "lydian",
+       "tempo_bpm": 86,
+       "tonic": "F"
+      }
+     },
+     "route": "vcsl"
+    },
+    "version": "1",
+    "visual": {
+     "anchors": {
+      "framing": "wide frames of maps and documents, objects, architecture and landscapes, hands, silhouettes and the backs of heads at a distance",
+      "light": "flat archive light with a soft lamp glow",
+      "palette": "muted ochre, ink-blue, newsprint grey",
+      "texture": "aged paper grain, ink lines and folded map creases"
+     },
+     "prompt_prefix": "Archival maps with animated routes, period papers and documents, a rifle, a wireless set, a briefcase, architecture, landscapes, hands and backs of heads at a distance, silhouettes, instruments, timelines, muted ochre, ink-blue and newsprint grey, wide frames."
+    },
+    "voices": {
+     "narrator": {
+      "bn": [
+       "documentary",
+       "authoritative",
+       "clear"
+      ],
+      "en": [
+       "documentary",
+       "authoritative",
+       "clear"
+      ]
+     },
+     "roles": {
+      "antagonist": [
+       "stern",
+       "low"
+      ],
+      "child": [
+       "young"
+      ],
+      "elder": [
+       "measured elder"
+      ],
+      "protagonist": [
+       "resolute",
+       "adult"
+      ]
+     }
+    }
+   },
+   "pack": "political-history-documentary",
+   "path": "references/style-packs/political-history-documentary.json",
+   "sha256": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a"
+  },
+  "reasons": [
+   "the style pack follows the proposed treatment (fable); the owner confirms both in one step"
+  ],
+  "schema": "eav.style-pack-choice/1",
+  "status": "proposal",
+  "version": "1"
+ },
+ "treatment": {
+  "alternatives": [
+   "fable",
+   "classic-literature",
+   "interview-prep",
+   "science-explainer",
+   "history"
+  ],
+  "bound": {
+   "packs": {
+    "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+    "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+    "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+    "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+    "political-history-documentary": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a",
+    "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+   },
+   "source": "59d5148869970fcc10db627e537706e5134f7007be6f68d578a744ac4b613837"
+  },
+  "decision": null,
+  "features": {
+   "citations": 0,
+   "cue_hits": {
+    "classic-literature": 0,
+    "fable": 14,
+    "history": 0,
+    "interview-prep": 0,
+    "political-history-documentary": 0,
+    "science-explainer": 0
+   },
+   "dialogue_share": 0.3333,
+   "question_share": 0.1538,
+   "year_mentions": 0
+  },
+  "proposed": {
+   "audience": "adult",
+   "genre": "Fable and folk tale",
+   "pack": "fable",
+   "period": "unstated",
+   "scores": {
+    "classic-literature": 0.5208,
+    "fable": 0.9444,
+    "history": 0.0,
+    "interview-prep": 0.3554,
+    "political-history-documentary": null,
+    "science-explainer": 0.057
+   },
+   "setting": "unstated",
+   "tone": "unstated"
+  },
+  "reasons": [
+   "political-history-documentary: scores None; its source_kinds ['series'] exclude the source kind 'maison_export'",
+   "'fable' scores 0.9444, 0.4236 above the next pack (MIN_MARGIN 0.1); this is a proposal and the owner confirms or chooses"
+  ],
+  "schema": "eav.treatment/1",
+  "status": "proposal",
+  "version": "1"
+ }
+}

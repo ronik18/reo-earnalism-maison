@@ -94,7 +94,7 @@
  "style_pack": {
   "alternatives": [],
   "bound": {
-   "treatment": "4745671be1cfc23925421698f4c2a754b82480c9bcb8050ecfd2fad3de71ee20"
+   "treatment": "cc931fa3d255e0fd669b83abb0db54352859fc8f3b03eba2d3b9cf5398e96873"
   },
   "decision": null,
   "proposed": {
@@ -266,6 +266,7 @@
     "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
     "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
     "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+    "political-history-documentary": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a",
     "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
    },
    "source": "59d5148869970fcc10db627e537706e5134f7007be6f68d578a744ac4b613837"
@@ -278,6 +279,7 @@
     "fable": 14,
     "history": 0,
     "interview-prep": 0,
+    "political-history-documentary": 0,
     "science-explainer": 0
    },
    "dialogue_share": 0.3333,
@@ -294,12 +296,14 @@
     "fable": 0.9444,
     "history": 0.0,
     "interview-prep": 0.3554,
+    "political-history-documentary": null,
     "science-explainer": 0.057
    },
    "setting": "unstated",
    "tone": "unstated"
   },
   "reasons": [
+   "political-history-documentary: scores None; its source_kinds ['series'] exclude the source kind 'maison_export'",
    "'fable' scores 0.9444, 0.4236 above the next pack (MIN_MARGIN 0.1); this is a proposal and the owner confirms or chooses"
   ],
   "schema": "eav.treatment/1",

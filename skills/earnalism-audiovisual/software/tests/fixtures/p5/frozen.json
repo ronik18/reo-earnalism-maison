@@ -401,7 +401,7 @@
    ],
    "next_patterns": [
     "The\\ owner\\ writes\\ the\\ rights\\ evidence\\ as\\ an\\ eav\\.source\\-rights/1\\ file\\ at\\ <ROOT>/make/rights/text\\-giant\\.json\\ \\(basis,\\ by,\\ quote,\\ at,\\ input_sha256\\ [0-9a-f]{64},\\ a\\ status\\ for\\ every\\ region\\ IN,\\ US,\\ GB,\\ SG,\\ PH,\\ TH,\\ the\\ evidence\\ files;\\ see\\ references/sources\\.md\\),\\ then\\ re\\-run\\ python3\\ \\-m\\ eav\\.cli\\ make\\ <TMP>/owner/giant\\.md\\ \\-\\-root\\ <ROOT>\\ \\-\\-langs\\ en\\ \\-\\-slug\\ text\\-giant\\ \\-\\-source\\-lang\\ en\\ \\-\\-rights\\ <ROOT>/make/rights/text\\-giant\\.json;\\ make\\ never\\ writes\\ it\\ or\\ infers\\ a\\ basis\\ \\(no\\ rights\\ evidence:\\ the\\ owner\\ writes\\ an\\ eav\\.source\\-rights/1\\ file\\ and\\ passes\\ it\\ with\\ \\-\\-rights\\ \\(see\\ references/sources\\.md\\)\\)",
-    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|science\\-explainer>",
+    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
     "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
     "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1620287272,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
     "The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
@@ -578,7 +578,7 @@
      null
     ]
    ],
-   "sha256": "2feb2000777461a713861a2859286c87067ea09399ca0bd48e059f6e47fe806c"
+   "sha256": "543f62621f58bd0a7f05116de0984e463186e3dfef74fbd9f8ec29aadb9263c7"
   },
   "thakurda": {
    "langs": [
@@ -992,7 +992,7 @@
     "en"
    ],
    "next_patterns": [
-    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|science\\-explainer>",
+    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
     "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
     "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1332947073,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
     "The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
@@ -1163,7 +1163,7 @@
      null
     ]
    ],
-   "sha256": "f463d9690952a5551cc3d56460d21289fef55ffd213ff064df1a7440ec44789a"
+   "sha256": "5a1d25679be0a669c067a824a50236c92cf9adfc012f1dd60dec4f40912e1461"
   }
  },
  "lists": {
@@ -1266,6 +1266,7 @@
   "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
   "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
   "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+  "political-history-documentary": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a",
   "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
  },
  "quote": {

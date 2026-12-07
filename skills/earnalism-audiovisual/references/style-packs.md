@@ -11,7 +11,7 @@ command. The files are `eav/stylepacks.py`, `treatment.py`, `autocast.py`, `scor
 A style pack is a data file `references/style-packs/<id>.json` (schema `eav.style-pack/1`, the id is the file stem).
 **A new genre is a new pack file, never code**: nothing branches on a pack id (an AST test), and no pack names a title
 (`test_title_literals.py` scans the packs). Shipped: `fable`, `classic-literature`, `history`, `science-explainer`,
-`interview-prep`. Top-level keys: `schema`, `id`, `version`, `label`, `classifier`, `visual`, `pacing`, `voices`,
+`interview-prep`, `political-history-documentary` (series sources only; [series build](series-build.md)). Top-level keys: `schema`, `id`, `version`, `label`, `classifier`, `visual`, `pacing`, `voices`,
 `score`.
 
 | Block | Holds |

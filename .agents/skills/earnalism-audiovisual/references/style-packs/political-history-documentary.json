@@ -1,0 +1,137 @@
+{
+  "schema": "eav.style-pack/1",
+  "id": "political-history-documentary",
+  "version": "1",
+  "label": "Political history documentary",
+  "classifier": {
+    "source_kinds": [
+      "series"
+    ],
+    "cues": {
+      "en": [
+        "prime minister",
+        "parliament",
+        "cabinet",
+        "viceroy",
+        "constituent assembly",
+        "partition",
+        "republic",
+        "election",
+        "independence",
+        "legislature",
+        "ministry"
+      ]
+    },
+    "features": {
+      "cue_hits": 3.0,
+      "year_mentions": 1.0
+    }
+  },
+  "visual": {
+    "prompt_prefix": "Archival maps with animated routes, period papers and documents, a rifle, a wireless set, a briefcase, architecture, landscapes, hands and backs of heads at a distance, silhouettes, instruments, timelines, muted ochre, ink-blue and newsprint grey, wide frames.",
+    "anchors": {
+      "palette": "muted ochre, ink-blue, newsprint grey",
+      "light": "flat archive light with a soft lamp glow",
+      "framing": "wide frames of maps and documents, objects, architecture and landscapes, hands, silhouettes and the backs of heads at a distance",
+      "texture": "aged paper grain, ink lines and folded map creases"
+    }
+  },
+  "pacing": {
+    "shot_seconds_hint": [
+      5.0,
+      6.0
+    ],
+    "transitions": [
+      "cut",
+      "dissolve"
+    ],
+    "pauses": {
+      "sentence": 0.7,
+      "comma": 0.35,
+      "paragraph": 1.5
+    }
+  },
+  "voices": {
+    "narrator": {
+      "bn": [
+        "documentary",
+        "authoritative",
+        "clear"
+      ],
+      "en": [
+        "documentary",
+        "authoritative",
+        "clear"
+      ]
+    },
+    "roles": {
+      "protagonist": [
+        "resolute",
+        "adult"
+      ],
+      "elder": [
+        "measured elder"
+      ],
+      "child": [
+        "young"
+      ],
+      "antagonist": [
+        "stern",
+        "low"
+      ]
+    }
+  },
+  "score": {
+    "palette": {
+      "calm": {
+        "instrumentation": "low piano with held drone",
+        "tempo_bpm": 54,
+        "mode": "dorian",
+        "tonic": "D"
+      },
+      "happy": {
+        "instrumentation": "piano and harp, steady",
+        "tempo_bpm": 78,
+        "mode": "mixolydian",
+        "tonic": "G"
+      },
+      "sad": {
+        "instrumentation": "slow solo piano",
+        "tempo_bpm": 46,
+        "mode": "aeolian",
+        "tonic": "D"
+      },
+      "anger": {
+        "instrumentation": "low pulse and drone",
+        "tempo_bpm": 72,
+        "mode": "phrygian",
+        "tonic": "E"
+      },
+      "fear": {
+        "instrumentation": "sparse drone",
+        "tempo_bpm": 50,
+        "mode": "locrian",
+        "tonic": "B"
+      },
+      "surprise": {
+        "instrumentation": "rising piano phrase",
+        "tempo_bpm": 86,
+        "mode": "lydian",
+        "tonic": "F"
+      },
+      "disgust": {
+        "instrumentation": "muted low piano",
+        "tempo_bpm": 60,
+        "mode": "phrygian",
+        "tonic": "A"
+      }
+    },
+    "anchor": "slow piano and low drone, grave and measured, one recurring motif",
+    "edges": {
+      "recap_bed_s": 13.0,
+      "cliffhanger_sting_s": 3.0,
+      "end_sting_s": 5.0
+    },
+    "route": "vcsl"
+  }
+}

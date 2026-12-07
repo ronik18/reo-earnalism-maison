@@ -151,3 +151,32 @@ def test_classifier_reads_cues_from_data():
     assert not [c for c in cues if c in hay]
     ids = set(stylepacks.ids())
     assert not [s for s in strings if s.strip("'\"") in ids]
+
+
+HISTORY_TEXT = ("In the year 1526 the dynasty founded an empire that held the kingdom for three centuries.\n\n"
+                "The war ended in 1761 and a treaty followed; a century later the empire fell to another war.")
+POLITICS_TEXT = ("The prime minister rose in parliament in 1947 and the cabinet met that evening.\n\n"
+                 "The viceroy sent a telegram to the prime minister; parliament debated the partition and the "
+                 "constituent assembly drafted the republic's charter.")
+
+
+def test_documentary_pack_does_not_hijack_history():
+    packs = stylepacks.load_all()
+    doc_id = "political-history-documentary"
+    out = treatment.classify(_doc(HISTORY_TEXT), "text", packs)       # a Maison export or text source is unaffected
+    assert out["proposed"]["pack"] == "history" and out["proposed"]["scores"][doc_id] is None
+    series_out = treatment.classify(_doc(HISTORY_TEXT), "series", packs)   # history text without political cues
+    assert series_out["proposed"]["pack"] == "history"
+    assert series_out["proposed"]["scores"][doc_id] < series_out["proposed"]["scores"]["history"]
+
+
+def test_documentary_pack_outranks_history_on_political_series_text():
+    packs = stylepacks.load_all()
+    out = treatment.classify(_doc(POLITICS_TEXT), "series", packs)
+    s = out["proposed"]["scores"]
+    assert s["political-history-documentary"] > s["history"]
+    assert out["alternatives"][0] == "political-history-documentary"
+    assert out["proposed"]["pack"] == "political-history-documentary"
+    # the same text as a plain text source never reaches the documentary pack
+    assert treatment.classify(_doc(POLITICS_TEXT), "text", packs)["proposed"]["scores"][
+        "political-history-documentary"] is None
