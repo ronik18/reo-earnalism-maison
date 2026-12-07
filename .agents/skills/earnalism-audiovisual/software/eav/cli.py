@@ -11527,8 +11527,9 @@ def cmd_series_scaffold(args):
     print(f"series scaffold written: {res['outline']}")
     print(f"manifest: {res['manifest']} (chapters/NN.txt and their sha256; a claims ledger's source.path names "
           "chapters/NN.txt of its film and pins that sha256)")
-    print("Copy the manifest and the chapter texts into the title root (the folder claims and series-pack read): "
-          f"cp -r {Path(res['manifest'])} {Path(args.out) / 'chapters'} <title root>/")
+    print("Copy the manifest, the chapter texts and the scripts into the title root (the folder claims and series-pack read; "
+          "the clearance is bound to the film's episodes/NN.md bytes): "
+          f"cp -r {Path(res['manifest'])} {Path(args.out) / 'chapters'} {Path(args.out) / 'episodes'} <title root>/")
     print("episodes: " + ", ".join(str(n) for n in res["episodes"]))
     print(f"Next: read the scripts, then the reviewer writes factcheck.json beside {Path(res['outline']).name} and the owner signs "
           f"the scripts off ({PROG} source ... --series); {PROG} series-scaffold --manuscript ... --verify {Path(args.out) / 'episodes'} "

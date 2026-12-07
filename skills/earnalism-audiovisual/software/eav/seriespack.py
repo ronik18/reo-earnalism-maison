@@ -234,27 +234,60 @@ def _sensitivity(film_dir: Path, sensitivity_path) -> tuple:
 
 
 # ------------------------------------------------------------------------------------------------ clearance
-def _clearance(root: Path, clearance_path) -> list:
-    """Why the legal clearance does not hold (empty: it does). The owner's clearance block is re-verified against its
-    evidence, the policy and the exact input as they are now, and must cover every active region."""
+def _script_name(root: Path, film_no: int, manifest_path=None) -> str:
+    """`episodes/NN.md` for the film: NN is the stem of the film's manifest row file (`chapters/NN.txt`), the scaffold's own
+    padding. Without a readable row it is the two-digit default."""
+    try:
+        rows = _read(Path(manifest_path) if manifest_path else root / "manifest.json")["chapters"]
+        for r in rows:
+            m = claims._CHAPTER_FILE.fullmatch(r["file"]) if _is_int(r.get("n")) and r["n"] == film_no else None
+            if m:
+                return f"episodes/{m.group(1)}.md"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return f"episodes/{film_no:02d}.md"
+
+
+def _clearance(root: Path, clearance_path, film_no: int, manifest_path=None) -> tuple:
+    """(reasons, binding): why the legal clearance does not hold (empty: it does), and `{"script", "sha256"}`, the film's own
+    script `<root>/episodes/NN.md` and the sha256 of its raw bytes (None when unreadable). The owner's clearance block is
+    re-verified against its evidence, the policy and the exact input as they are now, must cover every active region, and
+    its `input_sha256` must be the sha256 of that script: the legal read covers what the film actually says."""
+    script = _script_name(root, film_no, manifest_path)
+    try:
+        have = sourcerights.sha256_file(root / script)
+    except OSError as e:
+        have = None
+        script_problem = (f"clearance: the film's script {script} is missing or unreadable in the title root ({type(e).__name__}); "
+                          "the clearance is bound to its bytes, so copy episodes/ from the scaffold")
+    else:
+        script_problem = None
+    extra = [script_problem] if script_problem else []
+    binding = {"script": script, "sha256": have}
     path = Path(clearance_path) if clearance_path else root / "clearance.json"
     try:
         doc = _read(path)
     except (OSError, ValueError) as e:
-        return [f"clearance: no usable clearance file at {path} ({type(e).__name__}); held until the owner's legal clearance is recorded"]
+        return [f"clearance: no usable clearance file at {path} ({type(e).__name__}); held until the owner's legal clearance is recorded"] + extra, binding
     block = doc.get("clearance") if isinstance(doc, dict) and isinstance(doc.get("clearance"), dict) else doc
     if not isinstance(block, dict):
-        return [f"clearance: {path} is not a clearance object"]
+        return [f"clearance: {path} is not a clearance object"] + extra, binding
     try:
         reasons = list(sourcerights.verify_clearance(block, policy_path=sourcerights.POLICY))
         want = sourcerights.active_regions(sourcerights.POLICY)[0]
     except (ValueError, OSError, KeyError, TypeError) as e:
-        return [f"clearance: could not be verified ({type(e).__name__}: {e})"]
+        return [f"clearance: could not be verified ({type(e).__name__}: {e})"] + extra, binding
     regions = block.get("regions")
     if not isinstance(regions, list) or not set(want) <= set(regions):
         missing = sorted(set(want) - set(regions if isinstance(regions, list) else []))
         reasons.append(f"region coverage: the clearance does not cover every active region (missing {missing})")
-    return [r if r.startswith("clearance") else f"clearance: {r}" for r in reasons]
+    bound = block.get("input_sha256")
+    if script_problem:
+        reasons += extra
+    elif isinstance(bound, str) and bound and bound != have:   # an absent hash already holds in verify_clearance
+        reasons.append(f"the clearance is bound to input {bound[:12]}..., not this film's script {script} ({have[:12]}...); "
+                       "the owner must re-clear after any script edit")
+    return [r if r.startswith("clearance") else f"clearance: {r}" for r in reasons], binding
 
 
 # ------------------------------------------------------------------------------------------------ the pack
@@ -278,7 +311,7 @@ def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_
     claim_problems, plans, manifest = _claims_problems(root, film_dir, film_no, scenes, manifest_path)
     face_problems, flags = _faceless(root, film_no, plans)
     sens, sens_problems = _sensitivity(film_dir, sensitivity_path)
-    clear_problems = _clearance(root, clearance_path)
+    clear_problems, binding = _clearance(root, clearance_path, film_no, manifest_path)
     calibrated = bool(flags) and all(flags)
     notes = []
     if not calibrated:
@@ -292,6 +325,7 @@ def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_
             "faceless_ok": not face_problems,
             "sensitivity": sens,
             "clearance_ok": not clear_problems,
+            "clearance_binding": binding,
             "face_gate": {"thresholds_calibrated": calibrated},
             "manifest": manifest,
             "notes": notes}

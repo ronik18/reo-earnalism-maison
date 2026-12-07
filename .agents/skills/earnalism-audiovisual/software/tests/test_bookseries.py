@@ -367,7 +367,7 @@ def test_cli_scaffold_pins_the_manuscript_bytes_in_the_manifest(tmp_path, capsys
     assert m["manuscript_sha256"] == _sha(raw) and [r["n"] for r in m["chapters"]] == [3]
     assert (out / "chapters" / "03.txt").read_bytes() == b"Only one paragraph here."
     assert "manifest" in text
-    assert f"cp -r {out / 'manifest.json'} {out / 'chapters'} <title root>/" in text   # the exact copy step
+    assert f"cp -r {out / 'manifest.json'} {out / 'chapters'} {out / 'episodes'} <title root>/" in text   # the exact copy step
     from eav import claims
     doc = {"source": {"sha256": m["chapters"][0]["sha256"]}}
     assert claims.manifest_problems(doc, m, 3) == []                                  # a real scaffold's manifest binds

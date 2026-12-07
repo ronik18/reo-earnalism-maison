@@ -10,7 +10,8 @@ from tests.test_claims import CHAPTER, _doc
 
 REAL_SCENE_FACE_MEDIA = cli._scene_face_media
 
-INPUT = hashlib.sha256(b"a cleared input\n").hexdigest()
+SCRIPT = b"Film one's script, word for word.\n"
+INPUT = hashlib.sha256(SCRIPT).hexdigest()    # the clearance binds the film's own script bytes (episodes/01.md)
 FORBIDDEN_KEYS = {"approved", "published", "scheduled"}
 
 
@@ -53,6 +54,8 @@ def title(tmp_path, monkeypatch):
                   "expect_face": False} for s in plan["shots"] for key in _keys(s)]
         return found, []
     monkeypatch.setattr(cli, "_scene_face_media", current_picks)
+    (root / "episodes").mkdir()
+    (root / "episodes" / "01.md").write_bytes(SCRIPT)
     ev = tmp_path / "evidence"
     ev.mkdir()
     (ev / "deed.txt").write_text("the deed\n", encoding="utf-8")
@@ -128,6 +131,93 @@ def test_changed_evidence_voids_the_clearance(title, tmp_path):
     (tmp_path / "evidence" / "rights.json").write_text("{}", encoding="utf-8")
     pack = seriespack.build(root, 1)
     assert pack["status"] == "held" and pack["clearance_ok"] is False
+
+
+def _clearance_reasons(pack):
+    return [r for r in pack["reasons"] if r.startswith("clearance")]
+
+
+def test_a_script_edited_after_the_clearance_holds(title):
+    root, _, _ = title
+    (root / "episodes" / "01.md").write_bytes(SCRIPT + b"One more sentence.\n")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["clearance_ok"] is False
+    why = _clearance_reasons(pack)
+    assert len(why) == 1 and "script" in why[0] and "episodes/01.md" in why[0], why
+    assert INPUT[:12] in why[0] and hashlib.sha256(SCRIPT + b"One more sentence.\n").hexdigest()[:12] in why[0]
+    assert "re-clear" in why[0]
+
+
+def test_a_clearance_bound_to_another_input_holds(title, tmp_path):
+    root, _, _ = title
+    other = hashlib.sha256(b"some other text\n").hexdigest()
+    ev = tmp_path / "evidence" / "rights.json"
+    doc = json.loads(ev.read_text(encoding="utf-8"))
+    doc["input_sha256"] = other
+    ev.write_text(json.dumps(doc), encoding="utf-8")
+    res = sourcerights.check(ev, other)
+    assert res["ok"], res["reasons"]               # a valid clearance, for a different text
+    (root / "clearance.json").write_text(json.dumps(res["clearance"]), encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["clearance_ok"] is False
+    assert any("script" in r and other[:12] in r for r in _clearance_reasons(pack)), pack["reasons"]
+
+
+def test_a_missing_script_holds_and_says_where_to_copy_it_from(title):
+    root, _, _ = title
+    (root / "episodes" / "01.md").unlink()
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["clearance_ok"] is False
+    why = _clearance_reasons(pack)
+    assert len(why) == 1 and "episodes/01.md" in why[0] and "scaffold" in why[0], why
+    assert pack["clearance_binding"] == {"script": "episodes/01.md", "sha256": None}
+
+
+def test_a_script_that_cannot_be_read_holds(title):
+    root, _, _ = title
+    (root / "episodes" / "01.md").unlink()
+    (root / "episodes" / "01.md").mkdir()           # a directory where the script should be
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and any("episodes/01.md" in r for r in _clearance_reasons(pack))
+
+
+def test_the_script_name_comes_from_the_manifest_row(title):
+    root, _, _ = title
+    row = {"n": 1, "file": "chapters/001.txt", "sha256": "0" * 64}
+    (root / "manifest.json").write_text(json.dumps({"chapters": [row]}), encoding="utf-8")
+    assert any("episodes/001.md" in r for r in seriespack._clearance(root, None, 1)[0])   # 01.md is not the name here
+    (root / "episodes" / "01.md").rename(root / "episodes" / "001.md")
+    assert seriespack._clearance(root, None, 1)[0] == []
+
+
+def test_the_script_name_falls_back_to_two_digits_without_a_manifest_row(title):
+    root, _, _ = title
+    for body in (None, "{torn", json.dumps({"chapters": []}), json.dumps({"chapters": [{"n": 1, "file": "x.txt"}]})):
+        if body is None:
+            (root / "manifest.json").unlink()
+        else:
+            (root / "manifest.json").write_text(body, encoding="utf-8")
+        assert seriespack._clearance(root, None, 1)[0] == []
+
+
+def test_the_pack_records_the_script_the_clearance_is_bound_to(title):
+    root, _, _ = title
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "ready_for_owner_review"
+    assert pack["clearance_binding"] == {"script": "episodes/01.md", "sha256": INPUT}
+    assert json.loads((root / "film" / "film-01" / "release-pack.json").read_text(encoding="utf-8"))["clearance_binding"] \
+        == pack["clearance_binding"]
+    (root / "episodes" / "01.md").write_bytes(b"changed")     # the binding records the script as it is now
+    assert seriespack.build(root, 1)["clearance_binding"]["sha256"] == hashlib.sha256(b"changed").hexdigest()
+
+
+def test_a_clearance_without_an_input_hash_holds_once(title):
+    root, _, _ = title
+    c = json.loads((root / "clearance.json").read_text(encoding="utf-8"))
+    c.pop("input_sha256")
+    (root / "clearance.json").write_text(json.dumps(c), encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and not any("script" in r for r in _clearance_reasons(pack)), pack["reasons"]
 
 
 def test_clearance_may_sit_in_a_clearance_key(title):

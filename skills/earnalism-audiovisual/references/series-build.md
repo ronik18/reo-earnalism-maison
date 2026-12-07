@@ -20,7 +20,9 @@ series commands build on [make](make.md) (`--series`), [style packs](style-packs
   (it records only when there is no false negative). Until then the release pack notes that a faceless pass is a
   screening result.
 - **Clearance file.** It must be the owner's (`<title>/clearance.json`, or `--clearance`); the pack stays held without
-  one. Sensitivity clearance (`film-NN/sensitivity.json`) is the owner's too.
+  one. Its `input_sha256` is the sha256 of the film's own script, the raw bytes of `<title>/episodes/NN.md` (NN as in the
+  manifest row's `chapters/NN.txt`), so the legal read covers what is actually said; any later edit to that script voids
+  the clearance until the owner re-clears. Sensitivity clearance (`film-NN/sensitivity.json`) is the owner's too.
 - **Decisions.** Choosing the pack, signing off scripts, picking stills, approving, uploading and scheduling.
 
 ## 1. Documentary pack
@@ -105,11 +107,11 @@ the chapter text the scripts were verified against, as UTF-8 bytes with no newli
 `--only` writes only the chosen chapters' texts and rows. Like the scripts, an existing `chapters/NN.txt` or
 `manifest.json` is never overwritten, and everything is checked before anything is written. Film N is chapter N (the
 title holds one film per chapter, `film-14` is chapter 14), and the manifest is what binds a film's claims ledger to
-that chapter: copy `manifest.json` and `chapters/` unchanged into the title root, point the ledger's `source.path` at
+that chapter: copy `manifest.json`, `chapters/` and `episodes/` unchanged into the title root, point the ledger's `source.path` at
 `chapters/NN.txt` and pin its sha256 (the manifest row's). The binding is the sha256, not the path. The scaffold
 prints this copy step; with `--out DIR`, from wherever DIR is named:
 
-    cp -r DIR/manifest.json DIR/chapters <title root>/
+    cp -r DIR/manifest.json DIR/chapters DIR/episodes <title root>/
 
 What is checked (a present manifest alone proves nothing; a hand-typed stub fails): `claims` and `series-pack` require
 the schema, a non-empty `title` and `source_ref`, a `manuscript_sha256` of 64 lowercase hex digits (the library
@@ -274,7 +276,7 @@ The pack holds unless all four pass:
 | `claims_ok` | the claims gate (section 3) finds no problem: ledger present, every shot plan approved and unchanged, and the series manifest (`<title>/manifest.json`, required: a missing or unreadable one holds) binds the ledger's source to film N's chapter |
 | `faceless_ok` | every CURRENT picked medium (the picked still of a still shot, every clip of a Wan chain, as `film --shots` would assemble them now) has a `qc/faces/<scene>/<key>.face.json` judged with `expect_no_face`, passing, no review finding, `faces_found` 0, at least one frame sampled, AND recording the sha256 of that very file. A replaced still (its old verdict is "stale"), a pick with no verdict ("missing"), a chain with only some clips judged ("partly judged"), an unreadable image or verdict and a pick the reader cannot find all hold |
 | `sensitivity` | every item of `references/series-sensitivity.json` is `cleared`; the owner clears them in `film-NN/sensitivity.json` as `{"cleared": [ids], "by", "quote"}` (a missing or malformed file clears nothing) |
-| `clearance_ok` | the owner's clearance file (default `<title>/clearance.json`, an `eav.source-clearance/1` block) verifies against its evidence and the policy and covers every active region (IN, US, GB, SG, PH, TH); a missing or malformed file holds, with a reason starting "clearance" |
+| `clearance_ok` | the owner's clearance file (default `<title>/clearance.json`, an `eav.source-clearance/1` block) verifies against its evidence and the policy and covers every active region (IN, US, GB, SG, PH, TH), and its `input_sha256` equals the sha256 of the film's own script (`<title>/episodes/NN.md`, raw bytes; a missing script or any edit after clearing holds, and the pack records it as `clearance_binding {script, sha256}`); a missing or malformed file holds, with a reason starting "clearance" |
 
 The sensitivity items: contested figures keep the book's graded wording; no private conversation is dramatised; no
 partisan framing of a living leader; Kashmir, 1984, the Emergency and communal violence use the book's wording only;
