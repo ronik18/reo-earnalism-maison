@@ -39,6 +39,10 @@ else runs in Claude's container (CPU, ffmpeg).
   the owner-approved narration route (below),
   Suno, Runway, Adobe/Canva generative credits, Veo, Luma, HeyGen and the like. Not for a
   test, not "just the hook". The one permitted spend is Modal GPU time inside its US$42.50 UTC-month and US$10 per-title caps.
+  Exception, owner-approved 7 Dec 2026: film clips on the vidIQ hosted route for MiniMax H3 768p and Veo 3.1 Lite/Fast
+  720p only (any other hosted model, including full Veo 3.1, stays forbidden), inside 900 vidIQ credits per film and
+  3,600 per month, imported by hash with the model's terms recorded by the owner (still open: nothing hosted is
+  imported until then): [hosted clips](hosted-clips.md).
 
 The one exception is ElevenLabs narration (Eleven v4, previously v3) within the Creator plan's
 included credits (owner decisions 24 and 26 Nov 2026, `references/earnalism-voice.md`). Excluded

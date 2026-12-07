@@ -151,3 +151,12 @@ pinned in `software/models-identity.txt` (the Git LFS oids at opencv_zoo commit
 Both licences allow commercial use; their notice obligations attach to redistributing the files, which we do not do.
 SFace's training data carries its own terms: the gate uses it only as an internal measurement of our own stills and
 takes, and nothing it produces appears in published media.
+
+## Hosted models on vidIQ: MiniMax H3 768p, Veo 3.1 Lite and Fast 720p (film clips)
+
+Owner approval, 7 Dec 2026: these three models, at these sizes only, may make film clips on the vidIQ hosted route
+(a deviation from the free stack, [free stack](free-stack.md)). **Their terms are not recorded.** This file states no
+provider terms: the owner reads each model's terms and records the version, the date read, who read them and whether
+commercial use of the outputs is allowed in `references/hosted-terms.json` (all null as shipped); the import refuses a
+model whose entry is not fully filled. Rules, caps and gates: [hosted clips](hosted-clips.md). Hosted clips are not in
+`adopt.MODEL_LICENCES`, so `clip-touchup` and promos refuse them.

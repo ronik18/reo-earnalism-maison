@@ -406,6 +406,8 @@ for the exact still it was made from (same image sha256; its job must record Dep
 own notebook name it); a glide still with no matching map still refuses at assembly. Licences and provenance go
 into `jobs/<adopted job>/adoption.json`; the stills get a recorded pick. The same adoption again changes nothing.
 
+Hosted clips (the vidIQ route, owner-approved 7 Dec 2026 for MiniMax H3 768p and Veo 3.1 Lite/Fast 720p; the model terms are still to be recorded by the owner): a `hosted` shot's clip is imported by `import-hosted`, never by `adopt` (`adopt` still binds its start still): [hosted clips](hosted-clips.md).
+
 ## 9. Assembly (`film --film N --shots --logo … --end-card … --title T --author A [--burn]`)
 
 Every scene needs its **approved** plan (`film/film-NN/shots/<scene>.json`) and its scene mix. Each
