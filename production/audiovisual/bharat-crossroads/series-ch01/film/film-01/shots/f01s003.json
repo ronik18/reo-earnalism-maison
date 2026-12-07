@@ -16,7 +16,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "An open 1950s school atlas on a wooden desk in morning light, its map page a clean unlettered outline of India washed in pale ochre and teal, a wooden ruler and a pencil beside it",
+      "subject": "An open mid-century school atlas on a wooden desk in morning light, its map page only river lines and washes of pale ochre and teal fading into blank paper, a wooden ruler and a pencil beside it",
       "bible_refs": [],
       "sound": {
         "vo": "The India Nehru inherited was not yet the India printed in school atlases.",
@@ -40,7 +40,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A hand-inked map of the subcontinent on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, torn open along two jagged lines, one through the north-west and one through the east, the paper edges curling, morning light",
+      "subject": "A hand-inked map on warm cream paper, ridge hachures, river lines and washes of ochre and teal, edges fading into blank paper, ink-blue lines, brass, plain unlettered paper, torn open along two jagged lines on opposite sides of the sheet, the paper edges curling, morning light",
       "bible_refs": [],
       "sound": {
         "vo": "Partition had torn Punjab and Bengal open.",
@@ -63,7 +63,7 @@
       },
       "motion": "hosted",
       "wan_res": null,
-      "subject": "A long column of refugees in 1947 seen from behind and far away, walking along a dusty country road with bundles and bullock carts, dust hanging in low golden light, flat fields on both sides",
+      "subject": "A long column of refugees seen from behind and far away, walking along a dusty country road with bundles and bullock carts, dust hanging in low golden light, flat fields on both sides",
       "bible_refs": [],
       "sound": {
         "vo": "Refugee columns moved across roads that only weeks earlier had been",
@@ -90,7 +90,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "An ordinary country road lined with shisham trees in soft morning light, the ruts of bullock-cart wheels in the dust, a roadside well and a small wayside shrine",
+      "subject": "An ordinary country road lined with shisham trees in soft morning light, the ruts of bullock-cart wheels in the dust, a roadside well and a stack of earthen water pots",
       "bible_refs": [],
       "sound": {
         "vo": "ordinary routes of commerce and family travel.",
@@ -113,7 +113,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Two equal rows of steel army helmets and rifles laid out on long trestle tables in a whitewashed barracks hall, divided by a bare empty aisle, daylight from high windows, 1947",
+      "subject": "Two rows of helmets and rifles laid out on trestle tables, a bare aisle between them, in a whitewashed barracks hall, daylight from high windows",
       "bible_refs": [],
       "sound": {
         "vo": "The British Indian Army had been divided between two new dominions.",
@@ -156,11 +156,12 @@
         "zoom": 0.05,
         "pan_x": 0.02,
         "ease": "both",
-        "flat": true
+        "flat": true,
+        "pan_y": 0.05
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A patchwork map of princely states hand-painted in many small washes of ochre, teal and rose on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, the far northern mountain region left as bare uncoloured paper",
+      "subject": "A patchwork of many small hand-painted washes of ochre, teal and rose on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, edges fading into blank paper, the top of the sheet left as bare uncoloured paper with faint ridge hachures",
       "bible_refs": [],
       "sound": {
         "vo": "fear, and defiance. Kashmir was undecided.",
@@ -174,17 +175,16 @@
       "n": 8,
       "start": 30.478,
       "end": 35.555,
-      "framing": "top-down",
+      "framing": "slanted close-up",
       "camera": {
         "move": "drift",
         "zoom": 0.03,
         "pan_x": 0.05,
-        "ease": "both",
-        "flat": true
+        "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A small coastal state on a hand-inked map of India's western coast, washed pale green, a thin ink-blue thread running from it out across the sea, the land all around it washed ochre, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper",
+      "subject": "A brass divider laid on a coastal strip of a hand-inked map, seen at a slant, a thin ink-blue thread leading off over the sea, warm cream paper, plain unlettered paper, edges fading into blank paper",
       "bible_refs": [],
       "sound": {
         "vo": "Junagadh had chosen Pakistan despite geography and demography.",
@@ -209,7 +209,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "On the hand-inked map, one large region in the middle of the Deccan washed deep teal and ringed entirely by ochre-washed land, a brass paperweight resting beside it, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
+      "subject": "On a hand-inked map, one large patch in the middle of the sheet washed deep teal and ringed entirely by ochre wash, the two colours meeting soft-edged, a brass paperweight resting beside it, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, edges fading into blank paper, warm daylight",
       "bible_refs": [],
       "sound": {
         "vo": "Hyderabad imagined a sovereignty of its own in the middle of the Indian Union. Goa,",
@@ -235,7 +235,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A whitewashed Portuguese colonial church facade with red-tiled roofs above a sunlit Goan street of laterite walls and coconut palms in the 1950s",
+      "subject": "A whitewashed Portuguese colonial church facade with red-tiled roofs above a sunlit Goan street of laterite walls and coconut palms of the mid-century",
       "bible_refs": [],
       "sound": {
         "vo": "Daman, and Diu remained under Portuguese rule.",
@@ -305,7 +305,7 @@
     "the Atlas Table from f01s001-f01s002, now with the map pieces being gathered together",
     "the school atlas: the clean printed India the narration says did not yet exist (introduced)"
   ],
-  "fidelity": "Checked against f01s003's text, f01s002's end (grey daylight over the unfinished map) and f01s004's opening (Nehru as prime minister). Daylight run from shot 1 to shot 9, lamplight at the peak, dusk in the tail. Refugees only from behind and far away (hosted: the moving column is the point), no violence; the army's division as two equal rows of helmets and rifles; princely states as a guarded gateway seen from far away and a patchwork map; Kashmir as bare uncoloured paper ('undecided'); Junagadh as a coastal state with a thread across the sea, the book's words only ('chosen Pakistan despite geography'); Hyderabad (peak shot 9, 38.3 s) as a teal region ringed by ochre ('in the middle of the Indian Union'), planted by the patchwork map (shot 7); Goa as a Portuguese church street. No lettering, no names on maps, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pause 13.600-13.739; pictures may sit up to about 1 s off.",
+  "fidelity": "Checked against f01s003's text, f01s002's end (grey daylight over the unfinished map) and f01s004's opening (Nehru as prime minister). Daylight run from shot 1 to shot 9, lamplight at the peak, dusk in the tail. Refugees only from behind and far away (hosted: the moving column is the point), no violence; the army's division as two equal rows of helmets and rifles; princely states as a guarded gateway seen from far away and a patchwork map; Kashmir as bare uncoloured paper ('undecided'); Junagadh as a coastal state with a thread across the sea, the book's words only ('chosen Pakistan despite geography'); Hyderabad (peak shot 9, 38.3 s) as a teal region ringed by ochre ('in the middle of the Indian Union'), planted by the patchwork map (shot 7); Goa as a Portuguese church street. No lettering, no names on maps, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pause 13.600-13.739; pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; maps are fragments with edges fading to blank paper (no outline of India or any border; the teal patch is soft-edged wash with no ink outline); shot 5 shows two rows with a bare aisle, not 'equal' rows (the division was unequal); shot 4 shows stacked earthen water pots instead of a religion-specific shrine. Tail at dusk and f01s004's morning opener: a deliberate passing of time to the Delhi offices, recorded for root.",
   "breath_min": {
     "seconds": 0.13,
     "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 13.6-13.739 s inside unpunctuated clauses, measured on voice/f01s003.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
@@ -317,5 +317,16 @@
     "wan_clips": 0,
     "cu": 0,
     "hosted_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-07T21:09:00+00:00",
+    "reviewer": "independent-reviewer-1-7",
+    "plan_sha256": "b950e3b5cadf286720259d63db4708c38de68404a0ba4d15fc049c2a9a688583",
+    "input_sha256": "c32c330feec5bdb74bced48225654a9e25d9efd6a6911a0c794b6e117f904685",
+    "wan_shots": [],
+    "hosted_shots": [
+      3
+    ]
   }
 }

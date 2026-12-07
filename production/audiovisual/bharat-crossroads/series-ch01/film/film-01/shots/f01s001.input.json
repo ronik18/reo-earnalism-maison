@@ -1,9 +1,9 @@
 {
  "spine": "The cold open: the film names its subject, Nehru from the midnight of 1947 to the ridges of 1962, then drops into an illustrated 1962 ridge where a soldier waits in the dark while Delhi's files, speeches and maps had drawn lines the mountains refused.",
- "fidelity": "Checked against f01s001's text and f01s002's opening (midnight 1947, rupture). Intro (shots 1-8) is the present Atlas Table layer: map, Parliament House colonnade at night (1947), a crossroads for 'Bharat at the Crossroads', the Nehru pencil sketch on his spoken name, cold ridges on '1962', a map on rock and a ridge for 'a border that would not honour a map'. The cold open (shots 9-16, 19-20) is the imagined layer, every subject worded 'illustration' (sensitivity condition: the soldier-on-the-ridge opening is labelled as illustration if shown; root must add an on-screen 'illustration' label at assembly, since only sketch shots draw a label): night at three in the morning, breath white (hosted shot 10), the soldier only from behind or as hands, boots and silhouette, rifle and wireless as objects, Chinese troops only as tiny distant figures with no faces or insignia and as boot prints (no claim beyond 'moving with discipline and preparation'); no gore. Delhi (shots 17-18) is memory (past perfect 'had passed', 'had carried'): files and a ruled map, no people. Shot 21 tail returns to the lamplit Atlas Table, the light f01s002 opens in. No legible lettering or numerals; no invented faces; no living leaders. Timing: rows are position-split at the scene-timing file's own -38 dB breaths, plus two grant_breath pauses (21.615-21.762, 53.781-53.898), so pictures may sit up to about 1 s off their words.",
+ "fidelity": "Checked against f01s001's text and f01s002's opening (midnight 1947, rupture). Intro (shots 1-8) is the present Atlas Table layer: map, Parliament House colonnade at night (1947), a crossroads for 'Bharat at the Crossroads', the Nehru pencil sketch on his spoken name, cold ridges on '1962', a map on rock and a ridge for 'a border that would not honour a map'. The cold open (shots 9-16, 19-20) is the imagined layer, every subject worded 'illustration' (sensitivity condition: the soldier-on-the-ridge opening is labelled as illustration if shown; root must add an on-screen 'illustration' label at assembly, since only sketch shots draw a label): night at three in the morning, breath white (hosted shot 10), the soldier only from behind or as hands, boots and silhouette, rifle and wireless as objects, Chinese troops only as tiny distant figures with no faces or insignia and as boot prints (no claim beyond 'moving with discipline and preparation'); no gore. Delhi (shots 17-18) is memory (past perfect 'had passed', 'had carried'): files and a ruled map, no people. Shot 21 tail returns to the lamplit Atlas Table, the light f01s002 opens in. No legible lettering or numerals; no invented faces; no living leaders. Timing: rows are position-split at the scene-timing file's own -38 dB breaths, plus two grant_breath pauses (21.615-21.762, 53.781-53.898), so pictures may sit up to about 1 s off their words. Review fixes 7 Dec 2026: no digits in any still prompt; maps are ridge-and-hachure fragments with edges fading to blank paper (no outline or frontier); shot 11 shows no figure (a parapet, skyline, tin mug) and shot 19 is still deep starlight with only a faint paler horizon, consistent with 'a dawn he could not yet see'; the illustration lower-third across shots 9-16 and 19-20 is root's at assembly.",
  "motifs": [
-  "the Atlas Table: a hand-inked map on warm paper under a green-shaded reading light (introduced; returns in every scene)",
-  "the ink line: one ink-blue boundary line ruled across mountains, which the ridge refuses (introduced; changes through the film)",
+  "the Atlas Table: a fragment of hand-inked mountain map (ridge hachures, edges fading to blank paper, no frontier drawn) on warm paper under a green-shaded reading light (introduced; returns in every scene)",
+  "the ink line: one straight ruled ink-blue line across a mountain fragment, which the ridge refuses (introduced; changes through the film)",
   "the ridge: the cold blue-grey Himalayan crest of 1962 (introduced)",
   "the file: cloth-bound Delhi files tied with red tape (introduced)"
  ],
@@ -13,7 +13,7 @@
     0,
     1
    ],
-   "subject": "A hand-inked map of the Himalayan frontier on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, brass dividers resting across the ridges, lit by the warm glow of a green-shaded electric reading light in a dark room",
+   "subject": "A fragment of a hand-inked mountain map on warm cream paper, ridge hachures and a river line, edges fading into blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, brass dividers resting across the ridges, lit by the warm glow of a green-shaded electric reading light in a dark room",
    "framing": "top-down insert",
    "motion": "glide",
    "camera": {
@@ -36,7 +36,7 @@
     2,
     2
    ],
-   "subject": "The circular sandstone colonnade of Parliament House, New Delhi, at night in 1947, rows of pale columns lit warm gold by electric floodlight under a deep blue sky, the forecourt deserted",
+   "subject": "The circular sandstone colonnade of Parliament House, New Delhi, at night, rows of pale columns lit warm gold by electric floodlight under a deep blue sky, the forecourt deserted",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -58,7 +58,7 @@
     3,
     3
    ],
-   "subject": "Two dusty unpaved roads crossing on the open Indian plains at first light, a plain uncarved stone milestone at the junction, a lone neem tree, ochre earth and a pale teal sky",
+   "subject": "Two dusty unpaved roads crossing on the open Indian plains in low amber late light, a squat rounded whitewashed marker post at the junction, a lone neem tree, ochre earth and a pale teal sky",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -103,7 +103,7 @@
     6,
     6
    ],
-   "subject": "A long Himalayan ridgeline under deep snow before dawn, jagged rock crests and a pale band of sky along the horizon, cold blue-grey light, 1962 Himalaya",
+   "subject": "A long Himalayan ridgeline under deep snow before dawn, jagged rock crests and a pale band of sky along the horizon, cold blue-grey light",
    "framing": "extreme wide",
    "motion": "glide",
    "camera": {
@@ -127,7 +127,7 @@
     7,
     7
    ],
-   "subject": "A folded paper map with one ink-blue line drawn across it, lying open on snow-covered rock high on a mountain ridge, frost along its edges, cold blue-grey light, 1962 Himalaya",
+   "subject": "A paper map lying flat on snow-covered rock high on a mountain ridge, a fragment of ridge hachures with one straight ruled ink-blue line across it, edges fading into blank paper, frost along its edges, cold blue-grey light",
    "framing": "close-up insert",
    "motion": "glide",
    "camera": {
@@ -151,7 +151,7 @@
     8,
     8
    ],
-   "subject": "A steep knife-edge of rock and ice rising out of cloud, its crest running at a sharp angle, wind lifting a plume of snow off the top, cold blue-grey light, 1962 Himalaya",
+   "subject": "A steep knife-edge of rock and ice rising out of cloud, its crest running at a sharp angle, wind lifting a plume of snow off the top, cold blue-grey light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -221,7 +221,7 @@
     13,
     14
    ],
-   "subject": "An Indian soldier seen from behind in a 1960s woollen greatcoat and knitted cap, crouched in a stone trench on a snowy ridge at night, a white plume of breath rising from him into the frozen air, fine snow drifting past, illustration",
+   "subject": "An Indian soldier seen from behind in a woollen greatcoat of the early nineteen-sixties and knitted cap, crouched in a stone trench on a snowy ridge at night, he does not turn, a white plume of breath rising from him into the frozen air, fine snow drifting past, illustration",
    "framing": "medium shot from behind",
    "motion": "hosted",
    "hosted_res": "1280x720",
@@ -240,8 +240,8 @@
     15,
     15
    ],
-   "subject": "A lone soldier seen from behind as a dark shape, in a stone trench on a snow ridge, facing a black eastern skyline with the faintest blue edge, stars above, illustration",
-   "framing": "wide from behind",
+   "subject": "Over a sandbagged parapet, a black jagged skyline with the faintest blue edge, a few stars, a tin mug hanging on a stake, no figure, illustration",
+   "framing": "wide over the parapet",
    "motion": "glide",
    "camera": {
     "move": "pull_out",
@@ -289,7 +289,7 @@
     17,
     17
    ],
-   "subject": "A 1960s olive-green army field wireless set on a sandbag, plain unmarked dials glowing faint green, a black handset on a coiled cord, frost on its metal case, night, illustration",
+   "subject": "A mid-century olive-green army field wireless set on a sandbag, plain unmarked dials glowing faint green, a black handset on a coiled cord, frost on its metal case, night, illustration",
    "framing": "close-up insert",
    "motion": "glide",
    "camera": {
@@ -363,7 +363,7 @@
     20,
     20
    ],
-   "subject": "A neat line of fresh boot prints pressed deep into snow, running up a slope toward a dark pass, coils of rope and plain wooden ammunition boxes stacked beside the track, cold blue-grey light, 1962 Himalaya, illustration",
+   "subject": "A neat line of fresh boot prints pressed deep into snow, running up a slope toward a dark pass, coils of rope and plain wooden ammunition boxes stacked beside the track, cold blue-grey light, illustration",
    "framing": "medium",
    "motion": "glide",
    "camera": {
@@ -401,11 +401,10 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone, silence at the peak"
+    "music": "low drone, silence at the peak"
    },
    "plants": [
-    10,
-    13
+    16
    ]
   },
   {
@@ -413,7 +412,7 @@
     24,
     24
    ],
-   "subject": "A large hand-inked map of high mountains on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, one firm ink-blue line ruled straight across the ridges, brass weights holding its corners, amber electric light",
+   "subject": "A large fragment of hand-inked mountain map on warm cream paper, ridge hachures with edges fading into blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, one firm straight ink-blue line ruled across the ridges, brass weights holding its corners, amber electric light",
    "framing": "top-down",
    "motion": "glide",
    "camera": {
@@ -436,7 +435,7 @@
     25,
     26
    ],
-   "subject": "First grey dawn spreading along a frozen ridge crest, ice on the stacked stones of a trench parapet, a rifle barrel resting on the stones, cold blue-grey light, 1962 Himalaya, illustration",
+   "subject": "Ice on the stacked stones of a trench parapet in deep blue starlight, a rifle barrel resting on the stones, only a faint paler line along the horizon, illustration",
    "framing": "medium wide",
    "motion": "glide",
    "camera": {
@@ -460,7 +459,7 @@
     27,
     27
    ],
-   "subject": "A soldier's boots planted in trampled snow at the bottom of a stone trench, the hem of a greatcoat above them, cold blue-grey light, 1962 Himalaya, illustration",
+   "subject": "A soldier's boots planted in trampled snow at the bottom of a stone trench, the hem of a greatcoat above them, cold blue-grey light, illustration",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -481,7 +480,7 @@
   },
   {
    "beats": "tail",
-   "subject": "The hand-inked frontier map on the atlas table under the green-shaded reading light, its single ink-blue line catching the warm light, darkness all around, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper",
+   "subject": "A fragment of hand-inked mountain map on the atlas table under the green-shaded reading light, ridge hachures with edges fading into blank paper, its single straight ink-blue line catching the warm light, darkness all around, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper",
    "framing": "top-down",
    "motion": "glide",
    "camera": {

@@ -1,9 +1,9 @@
 {
  "spine": "India is born at midnight in rupture: Nehru's 'tryst' sentence promised freedom, but its own qualification, 'not wholly or in full measure', admitted the absences, amputations and unfinished business that came with it.",
- "fidelity": "Checked against f01s002's text, f01s001's end (lamplit Atlas Table) and f01s003's opening (school atlases, daylight). Midnight light throughout shots 2-9 (14-15 August 1947): Parliament House colonnade, the Constituent Assembly chamber with members only from behind, a microphone and lectern, the Nehru pencil sketch on the quoted sentence (17.3-23.1 s), the tricolour over a crowd from behind (hosted: the flag lifting is the motion), oil lamps for 'the ceremonial light of that night'. The speech page is blank-faced (no legible text). The peak (shot 8, a half-lit chamber at 34.77 s, between 'full measure.' and 'He knew,') draws 'not wholly or in full measure' and is planted by the lectern and page (shots 4, 7). Absences and amputations are the torn map (no violence shown); 'unfinished business' an unfinished ink border. Tail: grey daylight through a window, the light f01s003 opens in. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 10.403-10.810 and 12.909-13.020; the split text 'he stood before | the Constituent Assembly' was moved one word from the even-rate guess; pictures may sit up to about 1 s off.",
+ "fidelity": "Checked against f01s002's text, f01s001's end (lamplit Atlas Table) and f01s003's opening (school atlases, daylight). Midnight light throughout shots 2-9 (14-15 August 1947): Parliament House colonnade, the Constituent Assembly chamber with members only from behind, a microphone and lectern, the Nehru pencil sketch on the quoted sentence (17.3-23.1 s), the tricolour over a crowd from behind (hosted: the flag lifting is the motion), oil lamps for 'the ceremonial light of that night'. The speech page is blank-faced (no legible text). The peak (shot 8, a half-lit chamber at 34.77 s, between 'full measure.' and 'He knew,') draws 'not wholly or in full measure' and is planted by the lectern and page (shots 4, 7). Absences and amputations are the torn map (no violence shown); 'unfinished business' an unfinished ink border. Tail: grey daylight through a window, the light f01s003 opens in. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 10.403-10.810 and 12.909-13.020; the split text 'he stood before | the Constituent Assembly' was moved one word from the even-rate guess; pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; shot 1 and 10 show torn paper as fragment/edge with no outline; shot 7 is a pen on a blank cream sheet (no pseudo-text) and no longer repeats shot 4's lectern composition.",
  "motifs": [
   "the Atlas Table from f01s001, now holding a map torn in two (the torn map, introduced)",
-  "the ink line from f01s001, now an unfinished border with the pen resting at its open end",
+  "the ink line from f01s001, now an unfinished ink line drawn part of the way along a river, the pen resting at its open end",
   "the Parliament House colonnade from f01s001 shot 2, now at midnight with the crowd below"
  ],
  "shots": [
@@ -12,7 +12,7 @@
     0,
     1
    ],
-   "subject": "A hand-inked map of the subcontinent on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, torn roughly in two across its middle, the two pieces lying a finger's width apart on a wooden table under warm lamplight",
+   "subject": "A hand-inked map on warm cream paper, ridge hachures, river lines and coast washes only, its edges fading into blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, torn roughly in two across its middle, the two pieces lying a finger's width apart on a wooden table under warm lamplight",
    "framing": "top-down",
    "motion": "glide",
    "camera": {
@@ -35,7 +35,7 @@
     2,
     2
    ],
-   "subject": "The circular colonnade of Parliament House, New Delhi, at midnight in August 1947, pale columns lit gold by electric floodlight, a dense crowd gathered far below seen from behind, deep blue night sky",
+   "subject": "The circular colonnade of Parliament House, New Delhi, at midnight, pale columns lit gold by electric floodlight, a dense crowd gathered far below seen from behind, deep blue night sky",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -59,7 +59,7 @@
     3,
     3
    ],
-   "subject": "Inside the Constituent Assembly chamber at midnight in 1947, curved rows of green leather benches under a high dome, members seen from behind in white caps and pale coats, warm chandelier light",
+   "subject": "Inside the Constituent Assembly chamber at midnight, curved rows of green leather benches under a high dome, members seen from behind in white caps and pale coats, warm chandelier light",
    "framing": "wide from behind",
    "motion": "glide",
    "camera": {
@@ -81,7 +81,7 @@
     4,
     4
    ],
-   "subject": "A 1940s ribbon microphone on a polished wooden lectern in a lamplit chamber, a single blank sheet of paper beside it, the dark curve of the galleries behind",
+   "subject": "A mid-century ribbon microphone on a polished wooden lectern in a lamplit chamber, a single blank sheet of paper beside it, the dark curve of the galleries behind",
    "framing": "medium close-up",
    "motion": "glide",
    "camera": {
@@ -125,7 +125,7 @@
     7,
     7
    ],
-   "subject": "A large Indian tricolour flag lifting and unfurling in a night breeze on a tall pole above a dense crowd seen from behind, strings of electric bulbs glowing along a sandstone balustrade, deep blue sky, August 1947",
+   "subject": "A large Indian tricolour flag lifting and unfurling in a night breeze on a tall pole above a dense crowd seen from behind, strings of electric bulbs glowing along a sandstone balustrade, deep blue sky",
    "framing": "wide low angle",
    "motion": "hosted",
    "hosted_res": "1280x720",
@@ -145,7 +145,7 @@
     8,
     8
    ],
-   "subject": "Close on a blank-faced typed sheet lying on a wooden lectern beside a ribbon microphone, its lines only soft unlettered grey bars, one bar underlined in ink-blue, warm lamplight",
+   "subject": "A steel pen lying across the margin of a cream sheet under the lectern lamp, ink-blue drop on the nib",
    "framing": "close-up insert",
    "motion": "glide",
    "camera": {
@@ -218,15 +218,14 @@
     12,
     12
    ],
-   "subject": "The two torn halves of the hand-inked map on the atlas table, a strip of bare dark wood showing between them, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
-   "framing": "top-down",
+   "subject": "Low raking light across the torn paper edge, fibres visible, the strip of dark wood between the halves, warm cream paper",
+   "framing": "close-up, low raking angle",
    "motion": "glide",
    "camera": {
     "move": "pull_out",
     "zoom": -0.04,
     "pan_x": 0.03,
     "ease": "both",
-    "flat": true,
     "zoom0": 1.15
    },
    "layer": "present",
@@ -242,7 +241,7 @@
     13,
     14
    ],
-   "subject": "A half-finished hand-inked map on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, an ink-blue border drawn only part of the way along a river, a steel dip pen resting at the line's open end beside an ink bottle, warm electric light",
+   "subject": "A half-finished fragment of hand-inked map on warm cream paper, river and ridge hachures, edges fading into blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, a single ink-blue line drawn only part of the way along the river, a steel dip pen resting at the line's open end beside an ink bottle, warm electric light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {

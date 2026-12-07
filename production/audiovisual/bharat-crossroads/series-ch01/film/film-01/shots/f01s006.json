@@ -16,7 +16,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "The horseshoe council table at Lake Success seen from the public gallery above, empty chairs and small microphones, pale daylight",
+      "subject": "The horseshoe council table at Lake Success seen from the public gallery above, empty chairs and small microphones, pale dusk light",
       "bible_refs": [],
       "sound": {
         "vo": "For Nehru, the UN was not simply a courtroom.",
@@ -109,7 +109,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Soldiers seen from behind on a snowy Kashmir ridge in 1948, halted beside a stone cairn with rifles grounded, looking down at a wide valley, grey winter light",
+      "subject": "Soldiers seen from behind on a snowy Kashmir ridge, halted beside a stone cairn with rifles grounded, looking down at a wide valley, grey winter light",
       "bible_refs": [],
       "sound": {
         "vo": "India had surrendered diplomatic initiative after gaining military traction.",
@@ -135,7 +135,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A battered 1940s field telephone and a leather map case lying on a rock above a snowy valley, a thin column of smoke rising far below",
+      "subject": "A battered mid-century field telephone and a leather map case lying on a rock above a snowy valley, a thin column of smoke rising far below",
       "bible_refs": [],
       "sound": {
         "vo": "For defenders, it reflected both the facts of a dangerous war",
@@ -187,7 +187,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Two hand-inked maps of Kashmir lying side by side on the atlas table, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, each with its own ink-blue line drawn differently across the mountains, warm electric light",
+      "subject": "Two sheets side by side on the atlas table, each showing only ridge hachures and a river with its own ink-blue line, paper edges fading blank, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
       "bible_refs": [],
       "sound": {
         "vo": "The result contained both readings. As India and Pakistan each describe it,",
@@ -211,7 +211,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "The Kashmir Valley seen from high above in clear light, a lake and poplar-lined fields on the green valley floor, ringed by snow mountains",
+      "subject": "The Kashmir Valley seen from high above in clear light, a lake and poplar-lined fields on the green valley floor, ringed by snow mountains, and beyond the green valley and snow ring, bare brown high-desert ridges to one side",
       "bible_refs": [],
       "sound": {
         "vo": "India retained the Kashmir Valley, Jammu, and Ladakh.",
@@ -237,7 +237,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "High mountains of the far north-west under snow, a river gorge running between bare brown slopes, cold clear light",
+      "subject": "A grey river in a rock gorge seen from the rim, spray, brown slopes, cold clear light",
       "bible_refs": [],
       "sound": {
         "vo": "Pakistan retained territory that would later be",
@@ -276,15 +276,16 @@
       "end": 49.767,
       "framing": "top-down",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.05,
+        "move": "pull_out",
+        "zoom": -0.05,
         "pan_x": 0.0,
         "ease": "both",
-        "flat": true
+        "flat": true,
+        "zoom0": 1.15
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A single ink-blue line drawn across a hand-inked mountain map on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, frost crystals forming along the line on the paper, cold blue light",
+      "subject": "A single ink-blue line drawn across a fragment of hand-inked mountain map on warm cream paper, ridge hachures, edges fading into blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, frost crystals forming along the line on the paper, cold blue light",
       "bible_refs": [],
       "sound": {
         "vo": "The ceasefire line froze",
@@ -352,7 +353,7 @@
     "the ridge from f01s001, now a 1948 Kashmir ridge with soldiers halted",
     "the reading light of the Atlas Table, now a small oil lamp against a storm"
   ],
-  "fidelity": "Checked against f01s006's text, f01s005's end (the empty Lake Success hall at dusk) and f01s007's opening ('Even as Kashmir burned'). Each reading is pictured only as the narration attributes it: 'courtroom' and 'stage' as the council table and a hall seen from behind; the critics' view as a toppled chess piece (a metaphor, no claim); the defenders' 'dangerous war' as soldiers from behind and objects, no fighting; Nehru's desire as a small lamp in a storm (no sketch here, he was drawn in f01s001-f01s002). 'As India and Pakistan each describe it' is two maps with differently drawn lines (no names, no lettering, no coloured claim). The peak (shot 9, 38.35 s, in the pause after 'the Kashmir Valley') is the valley from above, planted by the two maps (shot 8); the territories Pakistan retained are landscapes only (a north-western gorge, the Karakoram above Gilgit), without boundaries drawn on them. The ceasefire line is a frosted ink line, then two empty chairs for 'argument'. Light: grey UN daylight, winter ridge, storm, lamplit table, clear valley, cold dusk in the tail. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 8.684-8.824, 24.945-25.137 and 43.609-43.770 (breath_min 0.14); pictures may sit up to about 1 s off.",
+  "fidelity": "Checked against f01s006's text, f01s005's end (the empty Lake Success hall at dusk) and f01s007's opening ('Even as Kashmir burned'). Each reading is pictured only as the narration attributes it: 'courtroom' and 'stage' as the council table and a hall seen from behind; the critics' view as a toppled chess piece (a metaphor, no claim); the defenders' 'dangerous war' as soldiers from behind and objects, no fighting; Nehru's desire as a small lamp in a storm (no sketch here, he was drawn in f01s001-f01s002). 'As India and Pakistan each describe it' is two maps with differently drawn lines (no names, no lettering, no coloured claim). The peak (shot 9, 38.35 s, in the pause after 'the Kashmir Valley') is the valley from above, planted by the two maps (shot 8); the territories Pakistan retained are landscapes only (a north-western gorge, the Karakoram above Gilgit), without boundaries drawn on them. The ceasefire line is a frosted ink line, then two empty chairs for 'argument'. Light: grey UN daylight, winter ridge, storm, lamplit table, clear valley, cold dusk in the tail. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 8.684-8.824, 24.945-25.137 and 43.609-43.770 (breath_min 0.14); pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; shot 8 shows two hachure-and-river sheets with no outline; shot 9 adds the high-desert ridges beyond the Valley for 'Jammu, and Ladakh'; shot 10 is a river gorge from the rim so shots 9-11 are not three snow-mountain wides; shot 1 opens in pale dusk light to continue f01s005's dusk tail (X4). Tail cold dusk then f01s007's warm lamplit table: deliberate, a cut from the cold ridge to the Atlas Table's light.",
   "breath_min": {
     "seconds": 0.14,
     "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 8.684-8.824 s, 24.945-25.137 s, 43.609-43.77 s inside unpunctuated clauses, measured on voice/f01s006.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
@@ -363,5 +364,13 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-07T21:09:00+00:00",
+    "reviewer": "independent-reviewer-1-7",
+    "plan_sha256": "94ec026e7448401416fd56db3483542d7cb2e691f9ea78d30ae3548be6fea8dc",
+    "input_sha256": "77c054614fd5a74ab08a8bc7cd1a57eb6613fab30fc4c751b9d8f1db57e4b372",
+    "wan_shots": []
   }
 }

@@ -1,6 +1,6 @@
 {
  "spine": "While Kashmir burned, Delhi settled Junagadh and took Hyderabad in Operation Polo: the state asserted itself, but the communal violence after it remains contested and painful, so the nation was not consolidated without scars.",
- "fidelity": "Checked against f01s007's text, f01s006's end (smoke over Kashmir at dusk) and f01s008's text (Nehru pulled between moral voice and hard state; 'Hyderabad required force'). 'Kashmir burned' is a scorched map corner, not a burning place. Junagadh is its domed mausoleums, no claim beyond the narration; Hyderabad's ruler appears only as the NIZAM OF HYDERABAD pencil sketch (shot 4, on 'ruled by the Nizam'); 'what it called a police action, Operation Polo' is a distant armoured column on a road (hosted; no firing, no casualties). Sensitivity: the communal violence (peak shot 10, 39.7 s, planted by the column, shot 7) is a deserted lane with shut doors and an old scorched wall, then left sandals and a lamp beside a closed register for 'demanding care rather than rhetorical certainty': no bodies, no numbers, no attribution of blame, nothing beyond the book's words. The mended map closes the torn-map motif honestly: whole, seams showing ('not without scars'). No lettering, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 11.923-12.092 and 40.195-40.324 (breath_min 0.12); pictures may sit up to about 1 s off.",
+ "fidelity": "Checked against f01s007's text, f01s006's end (smoke over Kashmir at dusk) and f01s008's text (Nehru pulled between moral voice and hard state; 'Hyderabad required force'). 'Kashmir burned' is a scorched map corner, not a burning place. Junagadh is its domed mausoleums, no claim beyond the narration; Hyderabad's ruler appears only as the NIZAM OF HYDERABAD pencil sketch (shot 4, on 'ruled by the Nizam'); 'what it called a police action, Operation Polo' is a distant armoured column on a road (hosted; no firing, no casualties). Sensitivity: the communal violence (peak shot 10, 39.7 s, planted by the column, shot 7) is a deserted lane with shut doors and an old scorched wall, then left sandals and a lamp beside a closed register for 'demanding care rather than rhetorical certainty': no bodies, no numbers, no attribution of blame, nothing beyond the book's words. The mended map closes the torn-map motif honestly: whole, seams showing ('not without scars'). No lettering, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 11.923-12.092 and 40.195-40.324 (breath_min 0.12); pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; maps are fragments with edges fading to blank paper (no Kashmir or India outline); shot 3 is the Girnar hills and a pale walled hill-fort (no domed mausoleums); the peak shot 10 is a deserted whitewashed lane at dusk with shut doors and long shadows (no scorch marks, so no arson beyond the book); shot 11 is a pair of worn leather sandals (no implied children); shot 5 is a dry stone fountain basin; shot 15 is a low angle toward the window so shots 13-15 are not three top-down maps. Tail morning light and f01s008's morning opener match.",
  "motifs": [
   "the torn map from f01s002-f01s003, now whole and mended with visible seams",
   "the Deccan region washed teal at f01s003's peak, now washed over in ochre",
@@ -13,7 +13,7 @@
     0,
     0
    ],
-   "subject": "A hand-inked map of Kashmir at the top edge of the atlas table, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, its corner scorched brown and curling, warm electric light",
+   "subject": "A fragment of hand-inked mountain map, ridge hachures and a river valley, edges fading into blank paper, at the top edge of the atlas table, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, its corner scorched brown and curling, warm electric light",
    "framing": "top-down",
    "motion": "glide",
    "camera": {
@@ -36,7 +36,7 @@
     1,
     1
    ],
-   "subject": "Brass dividers standing open on a hand-inked map of western and southern India, one point near the north and the other reaching toward two ochre-washed states, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
+   "subject": "Brass dividers standing open on a hand-inked coastal map of ochre and teal washes fading into blank paper, one point near the top of the sheet and the other reaching toward two ochre-washed patches, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
    "framing": "top-down",
    "motion": "glide",
    "camera": {
@@ -59,7 +59,7 @@
     2,
     2
    ],
-   "subject": "White domed mausoleums with tall minarets in Junagadh under a hot hazy sky, the Girnar hills blue behind them, 1947",
+   "subject": "The Girnar hills rising steeply above flat fields and a pale walled hill-fort, hot hazy light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -104,7 +104,7 @@
     6,
     6
    ],
-   "subject": "A Hyderabad palace courtyard in the 1940s, long arcaded facades around a still reflecting pool, deserted, hot afternoon light",
+   "subject": "A Hyderabad palace courtyard, long arcaded facades around a dry stone fountain basin, deserted, hot afternoon light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -126,7 +126,7 @@
     7,
     7
    ],
-   "subject": "An officer's map board propped on the bonnet of a 1948 army jeep at dawn, a hand-drawn ink-blue route on it, a steel helmet resting beside it, red Deccan earth",
+   "subject": "An officer's map board propped on the bonnet of a mid-century army jeep at dawn, a hand-drawn ink-blue route on it, a steel helmet resting beside it, red Deccan earth",
    "framing": "medium close-up",
    "motion": "glide",
    "camera": {
@@ -148,7 +148,7 @@
     8,
     9
    ],
-   "subject": "A column of 1948 armoured cars and army trucks moving along a straight Deccan road between granite boulder hills, dust rising in morning light, seen from far away",
+   "subject": "A column of mid-century armoured cars and army trucks moving along a straight Deccan road between granite boulder hills, dust rising in morning light, seen from far away",
    "framing": "extreme wide",
    "motion": "hosted",
    "hosted_res": "1280x720",
@@ -167,7 +167,7 @@
     10,
     10
    ],
-   "subject": "On the atlas table, the Deccan region of the map now washed over in the same ochre as the land around it, the brass paperweight set aside, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
+   "subject": "On the atlas table, a hand-inked map whose central Deccan patch is now washed over in ochre, matching the land around it, a brush loaded with ochre resting at the edge of the patch, a teal paint pan beside it, the brass paperweight set aside, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, edges fading into blank paper, warm electric light",
    "framing": "top-down",
    "motion": "glide",
    "camera": {
@@ -213,7 +213,7 @@
     12,
     12
    ],
-   "subject": "A deserted village lane in the Deccan at dusk, doors shut along whitewashed walls, one wall darkened by old scorch marks, a thin haze in the air",
+   "subject": "A deserted whitewashed village lane at dusk, shut doors, long shadows, thin haze",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -238,7 +238,7 @@
     13,
     13
    ],
-   "subject": "A pair of small worn leather sandals left on the step of a shuttered house, dust, low grey light",
+   "subject": "A pair of worn leather sandals left on the step of a shuttered house, dust, low grey light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -284,7 +284,7 @@
     15,
     15
    ],
-   "subject": "The hand-inked map on the atlas table now whole, a plain brass seal pressed into red wax beside it, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
+   "subject": "A hand-inked map on the atlas table, now whole, a plain brass seal pressed into red wax beside it, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, edges fading into blank paper, warm electric light",
    "framing": "top-down",
    "motion": "glide",
    "camera": {
@@ -328,15 +328,14 @@
   },
   {
    "beats": "tail",
-   "subject": "The mended map on the atlas table as morning light from the window joins the warm electric light",
-   "framing": "top-down",
+   "subject": "Low across the table edge toward a tall window, the mended map in morning light",
+   "framing": "low across the table edge",
    "motion": "glide",
    "camera": {
     "move": "push_in",
     "zoom": 0.03,
     "pan_x": 0.0,
-    "ease": "both",
-    "flat": true
+    "ease": "both"
    },
    "layer": "present",
    "transition_in": "cut",

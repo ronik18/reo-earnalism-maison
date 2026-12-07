@@ -16,7 +16,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "South Block in New Delhi in the 1950s, the red and cream sandstone secretariat with its domed tower in clear morning light, a broad empty forecourt",
+      "subject": "South Block in New Delhi of the mid-century, the red and cream sandstone secretariat with its domed tower in clear morning light, a broad empty forecourt",
       "bible_refs": [],
       "sound": {
         "vo": "Nehru was not merely India’s first prime minister.",
@@ -39,7 +39,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A 1950s prime minister's office: a broad teak desk with two neat stacks of tied cloth-bound files, an inkstand, a black telephone and a globe on a stand, morning light from tall windows",
+      "subject": "A mid-century prime minister's office: a broad teak desk with two neat stacks of tied cloth-bound files, an inkstand, a black telephone and a globe on a stand, morning light from tall windows",
       "bible_refs": [],
       "sound": {
         "vo": "For much of his tenure he also held the External Affairs portfolio,",
@@ -86,7 +86,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A large terrestrial globe on a brass stand in a high-ceilinged office, turned to show Asia in ochre and teal, warm side light, unlettered",
+      "subject": "A large plain ochre and teal globe, smooth surface, on a brass stand in a high-ceilinged office, warm side light, unlettered",
       "bible_refs": [],
       "sound": {
         "vo": "His worldview became, to an unusual degree,",
@@ -109,7 +109,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A long polished conference table in a 1950s Delhi ministry with empty chairs, a small brass bell and a plain notepad at each place, morning light",
+      "subject": "A long polished conference table in a mid-century Delhi ministry with empty chairs, a small brass bell and a plain notepad at each place, morning light",
       "bible_refs": [],
       "sound": {
         "vo": "the young republic’s diplomatic temperament.",
@@ -132,7 +132,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A folded British Union flag lying on a bare wooden table beside an unfolded Indian tricolour, late golden light",
+      "subject": "A folded British Union flag lying on a bare wooden table beside an unfolded Indian tricolour, soft morning light",
       "bible_refs": [],
       "sound": {
         "vo": "Anti-colonialism, non-alignment,",
@@ -156,7 +156,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A 1950s conference room in London, a long table under chandeliers with empty chairs and a row of many small table flags, soft daylight",
+      "subject": "A mid-century conference room in London, a long table under chandeliers with empty chairs and a row of many small table flags, soft daylight",
       "bible_refs": [],
       "sound": {
         "vo": "Commonwealth pragmatism,",
@@ -180,7 +180,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "A hand-inked world map on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, two great blocs of continents washed in cold grey on either side, and between them a broad band of Asian and African countries left in warm cream paper, a brass compass standing at its centre",
+      "subject": "A hand-inked world map on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, its left third and right third washed cold grey, a broad middle band left warm cream, a brass compass at centre",
       "bible_refs": [],
       "sound": {
         "vo": "Asian solidarity, United Nations faith, and suspicion of military blocs were",
@@ -268,14 +268,14 @@
   ],
   "peak": {
     "shot": 8,
-    "at": 26.05
+    "at": 29.9
   },
   "motifs": [
     "the file from f01s001, now two portfolios drawn into one stack on one desk",
     "the Atlas Table from f01s001-f01s003, now holding a world map of blocs, then an architect's drawing",
     "the Parliament House sandstone from f01s001-f01s002, now South Block and a load-bearing column"
   ],
-  "fidelity": "Checked against f01s004's text, f01s003's end (dusk Atlas Table) and f01s005's opening ('architecture is tested not by drawings but by storms'). No sketch here: Nehru is named, but his portrait was drawn in f01s001 and f01s002, so the office and its objects stand for him (no person on screen). South Block and the office are 1950s daylight; the two file stacks are the two portfolios, drawn into one stack for 'concentrated in his own hands'. The list of principles is objects: flags, a Commonwealth room with small flags, and at the peak (shot 8, 26.05 s, in the pause before 'United Nations faith') a world map with two grey blocs and a cream non-aligned band, planted by the globe (shot 4). 'Architecture' is a plain load-bearing column and an architect's drawing; the tail's storm shadow hands to f01s005. No lettering, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pause 29.834-30.152 (0.32 s, breath_min left at the 0.15 s standard); pictures may sit up to about 1 s off.",
+  "fidelity": "Checked against f01s004's text, f01s003's end (dusk Atlas Table) and f01s005's opening ('architecture is tested not by drawings but by storms'). No sketch here: Nehru is named, but his portrait was drawn in f01s001 and f01s002, so the office and its objects stand for him (no person on screen). South Block and the office are 1950s daylight; the two file stacks are the two portfolios, drawn into one stack for 'concentrated in his own hands'. The list of principles is objects: flags, a Commonwealth room with small flags, and at the peak (shot 8, 26.05 s, in the pause before 'United Nations faith') a world map with two grey blocs and a cream non-aligned band, planted by the globe (shot 4). 'Architecture' is a plain load-bearing column and an architect's drawing; the tail's storm shadow hands to f01s005. No lettering, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pause 29.834-30.152 (0.32 s, breath_min left at the 0.15 s standard); pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; shot 8 is a washed world map in three bands (cold grey left and right thirds, warm cream middle, brass compass) with no country-level claim; shot 4 is a plain smooth globe; the peak moves to 29.9 s in the pause before 'not ornaments' where the blocs payoff lands. Tail storm shadow and f01s005's dark storm opener match.",
   "breath_min": {
     "seconds": 0.15,
     "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 29.834-30.152 s inside unpunctuated clauses, measured on voice/f01s004.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
@@ -286,5 +286,13 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-07T21:09:00+00:00",
+    "reviewer": "independent-reviewer-1-7",
+    "plan_sha256": "5b3e1ca712de4055320ba7a0e11bb392014ba6cfda701a622d05f3d06ee1b60a",
+    "input_sha256": "5d92fe51d928b6a77e4a14d17b261671a83d443c70b3bd36e37205467ccff067",
+    "wan_shots": []
   }
 }
