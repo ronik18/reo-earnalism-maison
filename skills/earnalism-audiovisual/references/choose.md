@@ -40,7 +40,9 @@ label map or a changed request refuses the whole apply and nothing is written, r
 ## Eligibility and statuses
 
 Machine evidence decides who may be picked, read from three places and the worst level wins: the still gate or the clip's motion gate
-(`<stem>.gate.json`, `<stem>.motion.json`), the face and eye gate (`<stem>.face.json` beside the file, written by `facegate`) and the identity
+(`<stem>.gate.json`, `<stem>.motion.json`), the face and eye gate (`<stem>.face.json` beside the file, and the verdicts the film `qc` and touched-stills runs write to
+`qc/faces/<scene>/<key>.face.json`, matched by the file's sha256 recorded in each; one that is unreadable or records no sha256 is not
+attributed to any file) and the identity
 gate (`qc/identity/<scene>.json`, found by the file's sha256 in a shot's media rows; the gate runs on the assembled cut, so most candidates are
 not covered). A candidate with a certain fail (gate `fail`, motion `pass: false`, red face, identity `fail`) is ineligible and can never win. A
 candidate that needs review (gate review, motion `needs_review`, amber face, identity `review`, or any sidecar that is unreadable, not a

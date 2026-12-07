@@ -142,7 +142,8 @@ def _units(cli, rec) -> tuple:
         files = _job_files(cli, rec, job)
         cands = choose_evidence.stills_candidates(
             {key: files[key]}, gated=cli._job_gated(rec, job_id),
-            identity=choose_evidence.identity_index(rec.root / "qc" / "identity"))[key]
+            identity=choose_evidence.identity_index(rec.root / "qc" / "identity"),
+            faces=choose_evidence.face_index(rec.root / "qc" / "faces"))[key]
         sid, _, n = key.rpartition("-")
         shot = int(n) if sid and n.isdigit() else None
         plan = choose_run._plan(rec.root, job["target"], sid) if shot else None

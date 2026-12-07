@@ -4,8 +4,9 @@ A Candidate is one thing a reviewer can pick: a still image (one `<key>--cN` ima
 segments, e.g. `X.mp4` then `X-c1.mp4`). Each carries the machine verdict read from the sidecar beside its
 file(s): level None (nothing to say, or ungated), "review" (advisory) or "fail" (a certain fail). Only "fail"
 makes a candidate ineligible. Three gates are read, the worst level wins: the still gate or the clip motion gate
-(`<stem>.gate.json`, `<stem>.motion.json`), the face and eye gate (`<stem>.face.json`, written by facegate beside the
-file) and the character-identity gate (`qc/identity/<scene>.json`, found by the media's sha256). Red is a certain fail,
+(`<stem>.gate.json`, `<stem>.motion.json`), the face and eye gate (`<stem>.face.json` beside the file, and the verdicts
+the film pipeline writes under `qc/faces/<scene>/<key>.face.json`, found by the media's sha256) and the
+character-identity gate (`qc/identity/<scene>.json`, found by the media's sha256). Red is a certain fail,
 amber is "review", and a face or identity gate that never ran says nothing (level None). This module imports nothing
 from `cli`; the still semantics mirror `cli._gate_of` (a missing sidecar here means ungated, level None; an unreadable
 or invalid one is "review")."""
@@ -113,6 +114,31 @@ def face_level(path: Path, digest: str | None = None) -> tuple:
     return None, None
 
 
+def face_index(faces_dir) -> dict:
+    """{media sha256: [(level, text)]} from the face verdicts the film pipeline writes into `faces_dir` (qc/faces:
+    `<scene>/<key>.face.json`, also files directly in the folder). Each verdict records the `sha256` of the medium it
+    judged, which is how a candidate is matched. Level "fail" when `pass` is false, "review" when `needs_review` is
+    true; a clean verdict adds nothing. A missing folder, an unreadable file, one that is not a verdict or records no
+    string `sha256` belongs to no medium and gives nothing."""
+    out = {}
+    d = Path(faces_dir) if faces_dir else None
+    files = sorted(d.glob("*/*.face.json")) + sorted(d.glob("*.face.json")) if d is not None and d.is_dir() else []
+    for p in files:
+        doc = _read_verdict(p)
+        if not isinstance(doc, dict) or not isinstance(doc.get("sha256"), str):
+            continue
+        level = "fail" if doc["pass"] is False else "review" if doc.get("needs_review") else None
+        if level is not None:
+            verdict = "failed" if level == "fail" else "needs review"
+            out.setdefault(doc["sha256"], []).append((level, f"face gate {verdict} ({p.name}): {_notes(doc)}"))
+    return out
+
+
+def face_index_level(digest: str, index: dict | None) -> tuple:
+    """(level, why) of the face verdicts in face_index(...) that judged the medium with this sha256: the worst one."""
+    return _worst((index or {}).get(digest, []))
+
+
 def identity_index(identity_dir) -> dict:
     """{media sha256: [(verdict, text)]} from the scene reports in `identity_dir` (qc/identity/*.json, schema
     earnalism.audiovisual-identity.v1; identityfilm.load_scene_reports reads the same files). One entry per character
@@ -160,10 +186,12 @@ def _worst(verdicts):
     return best
 
 
-def stills_candidates(files: dict, gated: bool = False, identity: dict | None = None) -> dict:
+def stills_candidates(files: dict, gated: bool = False, identity: dict | None = None,
+                      faces: dict | None = None) -> dict:
     """{key: {candidate number: path}} (the shape of cli._candidate_files) -> {key: [Candidate]} ordered by
     candidate number. A still's Candidate.key is str(candidate number). `gated`: the job's gate was intended, so a
-    missing gate.json is "review" (see still_level). `identity`: identity_index(...) of the film's qc/identity."""
+    missing gate.json is "review" (see still_level). `identity`: identity_index(...) of the film's qc/identity.
+    `faces`: face_index(...) of the film's qc/faces."""
     out = {}
     for key, by_n in files.items():
         cands = []
@@ -171,7 +199,7 @@ def stills_candidates(files: dict, gated: bool = False, identity: dict | None = 
             path = Path(by_n[n])
             digest = _sha256(path)
             level, why = _worst([still_level(path, gated), face_level(path, digest),
-                                 identity_level(digest, identity)])
+                                 face_index_level(digest, faces), identity_level(digest, identity)])
             cands.append(Candidate(key=str(n), label_hint=f"{key}--c{n}", files=[path],
                                    sha256={str(path): digest}, level=level, why=why,
                                    eligible=level != "fail", kind="still"))
@@ -179,9 +207,10 @@ def stills_candidates(files: dict, gated: bool = False, identity: dict | None = 
     return out
 
 
-def clip_candidates(chains: list, identity: dict | None = None) -> list:
+def clip_candidates(chains: list, identity: dict | None = None, faces: dict | None = None) -> list:
     """One Candidate per take chain (segments in play order). key = the chain's last segment stem; the level is
-    the worst of every segment's motion, face and identity verdicts (fail > review > None) and `why` names it."""
+    the worst of every segment's motion, face (beside the file and `faces`: face_index(...)) and identity verdicts
+    (fail > review > None) and `why` names it."""
     out = []
     for chain in chains:
         segs = [Path(p) for p in chain]
@@ -191,7 +220,8 @@ def clip_candidates(chains: list, identity: dict | None = None) -> list:
         digests = {str(p): _sha256(p) for p in segs}
         for seg in segs:
             digest = digests[str(seg)]
-            for level, why in (clip_level(seg), face_level(seg, digest), identity_level(digest, identity)):
+            for level, why in (clip_level(seg), face_level(seg, digest), face_index_level(digest, faces),
+                               identity_level(digest, identity)):
                 verdicts.append((level, f"{seg.stem}: {why}" if why else None))
         level, why = _worst(verdicts)
         out.append(Candidate(key=segs[-1].stem, label_hint=segs[0].stem, files=segs,

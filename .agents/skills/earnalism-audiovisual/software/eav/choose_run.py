@@ -183,7 +183,8 @@ def _stills_scope(cli, rec, job_id, policy):
         raise ChooseStop(f"stills job {job_id} has no candidate files (<key>--cN.png)",
                          "build the redone shots with \"candidates\": N in the stills spec, import, then choose")
     by_key = choose_evidence.stills_candidates(files, gated=cli._job_gated(rec, job_id),
-                                               identity=choose_evidence.identity_index(rec.root / "qc" / "identity"))
+                                               identity=choose_evidence.identity_index(rec.root / "qc" / "identity"),
+                                               faces=choose_evidence.face_index(rec.root / "qc" / "faces"))
     name = f"stills-{job_id}"
     folder = rec.root / "choose" / name
     picked = cli._latest_pick(rec, job_id) or {}
@@ -218,7 +219,8 @@ def _clip_scope(cli, rec, film_n, shot_arg):
         if gone:
             raise ChooseStop(f"take {end}: clip file {gone[0]} is missing", "restore the imported clip files, then rerun")
         chains.append(files)
-    cands = choose_evidence.clip_candidates(chains, identity=choose_evidence.identity_index(rec.root / "qc" / "identity"))
+    cands = choose_evidence.clip_candidates(chains, identity=choose_evidence.identity_index(rec.root / "qc" / "identity"),
+                                            faces=choose_evidence.face_index(rec.root / "qc" / "faces"))
     film_dir = rec.root / "film" / t
     name = f"film-{film_n:02d}-{sid}-{n}"
     plan = _plan(rec.root, t, sid)

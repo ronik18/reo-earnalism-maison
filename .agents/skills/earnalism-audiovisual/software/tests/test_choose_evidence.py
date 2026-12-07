@@ -257,3 +257,103 @@ def test_identity_applies_to_clip_segments(tmp_path):
     _identity_report(idir, hashlib.sha256(a.read_bytes()).hexdigest(), "review", ["no face found"])
     [c] = ce.clip_candidates([[a]], identity=ce.identity_index(idir))
     assert c.level == "review" and "no face found" in c.why and c.eligible
+
+
+# --- face verdicts the film pipeline writes under qc/faces/<scene>/<key>.face.json (P2) -------------------------
+def _sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _qc_face(faces, scene, key, media_sha, doc=None, raw=None):
+    d = faces / scene if scene else faces
+    d.mkdir(parents=True, exist_ok=True)
+    out = d / f"{key}.face.json"
+    out.write_text(raw if raw is not None else json.dumps({"sha256": media_sha, **doc}), encoding="utf-8")
+    return out
+
+
+RED = {"pass": False, "needs_review": False, "notes": ["double pupil"]}
+AMBER = {"pass": True, "needs_review": True, "notes": ["pupil asymmetry"]}
+
+
+def test_face_index_red_verdict_elsewhere_makes_the_still_ineligible(tmp_path):
+    p = _png(tmp_path, "a--c1")
+    faces = tmp_path / "qc" / "faces"
+    _qc_face(faces, "s1", "s1-1", _sha(p), RED)
+    assert not p.with_name("a--c1.face.json").exists()                          # nothing beside the file
+    index = ce.face_index(faces)
+    assert [lv for lv, _ in index[_sha(p)]] == ["fail"] and "double pupil" in index[_sha(p)][0][1]
+    [c] = ce.stills_candidates({"k": {1: p}}, faces=index)["k"]
+    assert c.level == "fail" and c.eligible is False and "double pupil" in c.why and "s1-1.face.json" in c.why
+    assert ce.stills_candidates({"k": {1: p}})["k"][0].level is None             # without the index: unchanged
+
+
+def test_face_index_needs_review_gives_review_and_clean_says_nothing(tmp_path):
+    a, b = _png(tmp_path, "a--c1"), _png(tmp_path, "a--c2")
+    faces = tmp_path / "qc" / "faces"
+    _qc_face(faces, "s1", "s1-1", _sha(a), AMBER)
+    _qc_face(faces, "s1", "s1-2", _sha(b), {"pass": True, "needs_review": False, "notes": []})
+    index = ce.face_index(faces)
+    assert _sha(b) not in index
+    c1, c2 = ce.stills_candidates({"k": {1: a, 2: b}}, faces=index)["k"]
+    assert c1.level == "review" and c1.eligible and "pupil asymmetry" in c1.why
+    assert c2.level is None and c2.eligible
+
+
+def test_face_index_verdict_of_another_file_does_not_touch_this_candidate(tmp_path):
+    a, b = _png(tmp_path, "a--c1"), _png(tmp_path, "a--c2")
+    faces = tmp_path / "qc" / "faces"
+    _qc_face(faces, "s1", "s1-2", _sha(b), RED)
+    c1, c2 = ce.stills_candidates({"k": {1: a, 2: b}}, faces=ce.face_index(faces))["k"]
+    assert c1.level is None and c1.eligible
+    assert c2.level == "fail" and not c2.eligible
+
+
+def test_face_index_unreadable_or_shaless_files_mark_nothing_and_do_not_crash(tmp_path):
+    a = _png(tmp_path, "a--c1")
+    faces = tmp_path / "qc" / "faces"
+    _qc_face(faces, "s1", "bad", None, raw="{not json")
+    _qc_face(faces, "s1", "list", None, raw="[1]")
+    _qc_face(faces, "s1", "nosha", None, raw=json.dumps(RED))                   # a red verdict with no sha256
+    _qc_face(faces, "s1", "numsha", None, raw=json.dumps({**RED, "sha256": 7}))
+    (faces / "s2").mkdir()
+    (faces / "s2" / "empty.face.json").write_bytes(b"")
+    index = ce.face_index(faces)
+    assert index == {}
+    assert ce.face_index(tmp_path / "nowhere") == {} and ce.face_index(None) == {}
+    [c] = ce.stills_candidates({"k": {1: a}}, faces=index)["k"]
+    assert c.level is None and c.eligible
+
+
+def test_face_index_reads_files_directly_in_the_folder_too(tmp_path):
+    a = _png(tmp_path, "a--c1")
+    faces = tmp_path / "qc" / "faces"
+    _qc_face(faces, None, "loose", _sha(a), RED)
+    assert ce.stills_candidates({"k": {1: a}}, faces=ce.face_index(faces))["k"][0].level == "fail"
+
+
+def test_face_index_red_segment_excludes_the_clip_chain(tmp_path):
+    a = _mp4(tmp_path, "t", {"pass": True, "needs_review": False})
+    b = _mp4(tmp_path, "t-c1", {"pass": True, "needs_review": False})
+    other = _mp4(tmp_path, "u")
+    faces = tmp_path / "qc" / "faces"
+    _qc_face(faces, "s1", "s1-1-c1", _sha(b), RED)
+    index = ce.face_index(faces)
+    bad, fine = ce.clip_candidates([[a, b], [other]], faces=index)
+    assert bad.level == "fail" and not bad.eligible and "t-c1" in bad.why and "double pupil" in bad.why
+    assert fine.level is None and fine.eligible
+
+
+def test_worst_of_beside_file_index_and_identity_wins(tmp_path):
+    p1, p2, p3 = (_png(tmp_path, f"a--c{i}", {"pass": True, "needs_review": False, "notes": []}) for i in (1, 2, 3))
+    faces = tmp_path / "qc" / "faces"
+    _face(p1, AMBER)                                                           # beside: review ...
+    _qc_face(faces, "s1", "x1", _sha(p1), RED)                                 # ... index: fail
+    _qc_face(faces, "s1", "x2", _sha(p2), AMBER)                               # index: review ...
+    _identity_report(tmp_path / "qc" / "identity", _sha(p2), "fail", ["ear_ratio off"])   # ... identity: fail
+    _face(p3, RED)                                                             # beside: fail ...
+    _qc_face(faces, "s1", "x3", _sha(p3), AMBER)                               # ... index: review
+    c1, c2, c3 = ce.stills_candidates({"k": {1: p1, 2: p2, 3: p3}}, faces=ce.face_index(faces),
+                                      identity=ce.identity_index(tmp_path / "qc" / "identity"))["k"]
+    assert (c1.level, c2.level, c3.level) == ("fail", "fail", "fail")
+    assert "double pupil" in c1.why and "identity gate" in c2.why and "face gate failed" in c3.why

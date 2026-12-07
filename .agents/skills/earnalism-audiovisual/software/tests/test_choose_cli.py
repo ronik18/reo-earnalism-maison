@@ -606,3 +606,45 @@ def test_the_fourth_clip_pick_is_due_for_the_owner(tmp_path):
     choose_apply._append_row(tmp_path, {"kind": "pick", "decided_by": "root-autonomous", "scope": "film-02-sc1-1"})
     line = choose_run._spot_audit_line(tmp_path, "film-01-sc3-1")
     assert "pick 4 of film-01" in line and "this one is due" in line
+
+
+# --- face verdicts written by the film pipeline under qc/faces/<scene>/ (P2) -------------------------------------
+def qc_face(root, key, still, doc, scene="s1"):
+    """What the film `qc` face stage writes: <root>/qc/faces/<scene>/<key>.face.json keyed by the medium's sha256."""
+    import hashlib
+    d = root / "qc" / "faces" / scene
+    d.mkdir(parents=True, exist_ok=True)
+    sha = hashlib.sha256(still.read_bytes()).hexdigest()
+    (d / f"{key}.face.json").write_text(json.dumps({"sha256": sha, "pass": True, "needs_review": False, "notes": [], **doc}))
+
+
+def test_red_qc_face_verdict_keeps_a_candidate_from_being_picked(tmp_path, capsys):
+    make_job(tmp_path)
+    enable_stills(tmp_path)
+    c = lambda n: tmp_path / "stills" / JOB / f"{KEY}--c{n}.png"
+    for n in (1, 2, 3):
+        assert not c(n).with_suffix(".face.json").exists()                      # nothing beside any candidate
+    qc_face(tmp_path, f"{KEY}-a", c(1), {"pass": False, "notes": ["double pupil"]})
+    qc_face(tmp_path, f"{KEY}-b", c(3), {"pass": False, "notes": ["missing pupil"]})
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB)
+    assert "only eligible" in out and not (stills_scope(tmp_path) / "request.json").exists()
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB, "--apply")
+    assert rc == 0, out
+    assert pick_doc(tmp_path)["choices"][KEY]["candidate"] == 2                  # c1 and c3 were never picked
+    assert rows(tmp_path)[0]["status"] == "only_eligible"
+
+
+def test_red_qc_face_verdict_drops_the_candidate_from_the_judged_set(tmp_path, capsys):
+    make_job(tmp_path)
+    enable_stills(tmp_path)
+    qc_face(tmp_path, f"{KEY}-a", tmp_path / "stills" / JOB / f"{KEY}--c2.png", {"pass": False, "notes": ["double pupil"]})
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB)
+    scope = stills_scope(tmp_path)
+    assert rc == 0 and (scope / "request.json").is_file()
+    req = json.loads((scope / "request.json").read_text())
+    priv = json.loads((scope / "labels.private.json").read_text())["labels"]
+    assert sorted(priv.values()) == ["1", "3"] and len(req["labels"]) == 2       # candidate 2 never reaches the judge
+    two_critics(scope, best="3")
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB, "--apply")
+    assert rc == 0, out
+    assert pick_doc(tmp_path)["choices"][KEY]["candidate"] == 3
