@@ -1,0 +1,22 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "61a4a678c4877c5bfde31f97983f12f0832b6d510215189e6278015cab78dacd",
+  "scope": "film-01-f01s027-14",
+  "reviewer": "rohan2",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "motion": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "motion": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "segment 2, row 2 first frame: Kailas's gripping hand and the book blur into a smeared blob; row 2 fifth frame: moustache and cheek smear. Both pass within a frame or two."
+    },
+    "B": {
+      "anatomy": "segment 1 row 2 first frame and segment 2 row 1: Kailas's raised hand overlaps and touches the narrator's hair/forehead, nearly fusing with his head; the book is held upright in a stiff claw grip.",
+      "motion": "segment 2 row 1, fourth to fifth frame: Kailas abruptly drops from an outstretched-arm pose to a lowered seated pose with the book reset in his lap, a visible jump; later the raised hand pops in and out."
+    }
+  },
+  "runner_up_wins_if": "B would win only if its hand overlapping the narrator's head and the mid-segment pose jump were sheet-downscale artifacts and its upright book read better as the storytelling prop."
+}

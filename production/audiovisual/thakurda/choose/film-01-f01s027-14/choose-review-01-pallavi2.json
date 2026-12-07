@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "61a4a678c4877c5bfde31f97983f12f0832b6d510215189e6278015cab78dacd",
+  "scope": "film-01-f01s027-14",
+  "reviewer": "pallavi2",
+  "role": "critic",
+  "winner": "A",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "motion": 3, "story": 3},
+    "B": {"composition": 2, "anatomy": 2, "period": 3, "identity": 3, "motion": 2, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "segment 2 bottom row, first and fifth frames: an orange/yellow blob fuses with Kailas's hand and book, and a bun-like lump sits at his temple; the face reshapes slightly by the last frame"
+    },
+    "B": {
+      "composition": "Kailas's raised hand sits directly over the narrator's head through segment 1 and the start of segment 2, crowding the narrator and reading as a hand on his hair",
+      "anatomy": "the held book looks like a flat tablet gripped upright, and the outstretched hand merges with the narrator's hair line (segment 1 row 2, first frame)",
+      "motion": "segment 2 top row, fourth to fifth frame: Kailas's pose and book position jump abruptly (arm drops, torso shifts) instead of gliding"
+    }
+  },
+  "runner_up_wins_if": "B would win only if its expressive beaming gestures read well at film size and the pose jump in segment 2 fell on a cut in the edit, so that the hand over the narrator's head were a trimmed-away moment"
+}

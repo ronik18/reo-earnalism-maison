@@ -1,0 +1,25 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "981e4911b36d996f674b5020efa8817de10834355a5c59ca0487eccfe88cafde",
+  "scope": "film-01-f01s021-3",
+  "reviewer": "rohan2",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 1, "period": 3, "identity": 2, "motion": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 4, "identity": 3, "motion": 3, "story": 3}
+  },
+  "evidence": {
+    "A": {
+      "composition": "segment 2, last row: Kailas lunges into the friend's space, both heads collapse into one cluster at centre; the focal point is lost and the friend's upright seated pose is abandoned",
+      "anatomy": "segment 2, last row: Kailas's face is pressed into the paper and merges with it; the friend's face disappears under the tilted hat and the two heads and the paper fuse into one mass; the hat brim looks warped",
+      "identity": "segment 2, last 6 frames: the friend's face is not visible under the hat and the figure hunches, no longer sitting upright facing the viewer as described",
+      "motion": "segment 2: abrupt lean-in over about 6 frames, with the hat tipping and a sudden change of scale of both figures, reads as a lurch, not a glide",
+      "story": "a humble formal speech is not shown; the bodies and faces mash together as if reading over the friend's lap, and the friend loses the dignified seated pose"
+    },
+    "B": {
+      "anatomy": "extended arm and hand holding the paper in segment 2 row 1 are clean, with five-finger silhouette plausible; in the last frames the bowed Kailas has his face hidden but no fused limbs; hat stays intact and separate from his head"
+    }
+  },
+  "runner_up_wins_if": "A would win only if its lean-in were a mild downscale artifact and the head overlap were not really a fusion of faces and paper"
+}

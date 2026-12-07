@@ -1,0 +1,104 @@
+{
+  "bindings_sha256": "78b19601a5b385fac04e5678389f6b8a6508dbaaebd4a887212b86ab9d5eb9f8",
+  "context": {
+    "narration": "সুতীক্ষ্ণ বিদ্যুৎ বর্ষণ করিয়া কহিল— “আমার দাদামশায় তোমাদের কি করেছেন—",
+    "neighbours": [
+      {
+        "bible_refs": [
+          "kusum"
+        ],
+        "camera": {
+          "ease": "both",
+          "flat": true,
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "আমার মুখের উপর সজল বিপুল কৃষ্ণচক্ষের",
+        "position": "before",
+        "shot": 9,
+        "subject": "extreme close-up of Kusum's large dark tear-filled eyes flashing with anger, lashes wet, a single bar of light across them",
+        "transition_in": "cut"
+      },
+      {
+        "bible_refs": [
+          "kailas"
+        ],
+        "camera": {
+          "ease": "both",
+          "move": "pull_out",
+          "pan_x": 0.0,
+          "zoom": -0.05,
+          "zoom0": 1.17
+        },
+        "framing": "wide",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "কেন তোমরা তাঁকে ঠকাতে এসেচ—",
+        "position": "after",
+        "shot": 11,
+        "subject": "Kailas babu in a white jamajora coat and pagri, centred in the arched front doorway seen from the bright lane, his face in smiling three-quarter view, palms joined in a last courteous bow toward a pair-horse carriage small and far down the lane, a little dust settling behind it, the dim passage dark behind him",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s023",
+    "scene_narration": "অবশেষে কিছুতে আর থাকিতে না পারিয়া ছুটিয়া কিঞ্চিৎদূরবর্ত্তী এক ঘরের মধ্যে গিয়া প্রকাশ করিলাম— এবং সেখানে হাসির উচ্ছ্বাস উন্মুক্ত করিয়া দিয়া হঠাৎ দেখি, একটি বালিকা তক্তপোষের উপর উপুড় হইয়া পড়িয়া ফুলিয়া ফুলিয়া কাঁদিতেছে। আমাকে হঠাৎ ঘরে প্রবেশ করিয়া হাসিতে দেখিয়া সে তৎক্ষণাৎ তক্তা ছাড়িয়া দাঁড়াইল— এবং অশ্রুরুদ্ধ কণ্ঠে রোষের গর্জ্জন আনিয়া আমার মুখের উপর সজল বিপুল কৃষ্ণচক্ষের সুতীক্ষ্ণ বিদ্যুৎ বর্ষণ করিয়া কহিল— “আমার দাদামশায় তোমাদের কি করেছেন— কেন তোমরা তাঁকে ঠকাতে এসেচ— কেন এসেচ তোমরা”— অবশেষে আর কোন কথা জুটিল না— বাক্‌রুদ্ধ হইয়া মুখে কাপড় দিয়া কঁদিয়া উঠিল।",
+    "scene_spine": "Unable to hold his laughter, the narrator bursts into a far room and finds Kusum sobbing face down on the plank bed; she springs up and turns her tear-filled, flashing eyes on him, asks what her grandfather ever did to them, and, speechless, hides her face in her sari and weeps.",
+    "shot": 10,
+    "shot_intent": {
+      "bible_refs": [
+        "kusum",
+        "narrator"
+      ],
+      "camera": {
+        "ease": "none",
+        "move": "none",
+        "pan_x": 0.0,
+        "zoom": 0.0
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "wan",
+      "subject": "Kusum in her faded blue sari stands before the plank bed facing us, the narrator in his cream panjabi seen from behind in the doorway, the dim room with one bar of light between them",
+      "transition_in": "cut"
+    },
+    "what": "clip",
+    "window_s": [
+      32.417,
+      39.367
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "clip",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "2876f591c4246e0a6d40a85cda249ab93900348da73409659f2c24d99efcf61a",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "motion": "motion naturalness: glide, no stutter or freeze, a clean join between segments",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "film-01-f01s023-10",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "bindings_sha256": "63328c0ce74b79be001f9a6c5332ecec4393d42818e3aebfcbeced1a00b7f3bf",
+  "context": {
+    "narration": "তাহারই উপর কৃত্রিম ছোটলাটকে বসাইয়া উর্দ্দুভাষায় এক অতি বিনীত সুদীর্ঘ বক্তৃতা পাঠ করিলেন,",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "একমাত্র বহুমূল্য শালটি পাতিয়া রাখিয়াছিলেন",
+        "position": "before",
+        "shot": 2,
+        "subject": "a fine old cashmere shawl with a plain woven border in indigo and old gold, spread smooth on a white sheet, in bright midday light",
+        "transition_in": "cut"
+      },
+      {
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": -0.05,
+          "zoom": 0.03
+        },
+        "framing": "close-up",
+        "layer": "present",
+        "motion": "glide",
+        "narration": "এবং নজরের স্বরূপে স্বর্ণ রেকাবীতে তাঁহাদের বহুকষ্টরক্ষিত",
+        "position": "after",
+        "shot": 4,
+        "subject": "the old brass-bound wooden chest standing open in a corner of the whitewashed room, a gold plate gleaming on folded white cloth inside it, in bright midday light",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s021",
+    "scene_narration": "সেখানে চৌকির উপরে তাঁহার একমাত্র বহুমূল্য শালটি পাতিয়া রাখিয়াছিলেন তাহারই উপর কৃত্রিম ছোটলাটকে বসাইয়া উর্দ্দুভাষায় এক অতি বিনীত সুদীর্ঘ বক্তৃতা পাঠ করিলেন, এবং নজরের স্বরূপে স্বর্ণ রেকাবীতে তাঁহাদের বহুকষ্টরক্ষিত কুলক্রমাগত এক আস্‌রফির মালা ধরিলেন। প্রাচীন ভৃত্য গণেশ গোলাপপাশ এবং আতরদান লইয়া উপস্থিত ছিল। কৈলাস বাবু বারম্বার আক্ষেপ করিতে লাগিলেন যে, তাঁহাদের নয়নজাড়ের বাড়িতে হজুর বাহাদুরের পদধূলি পড়িলে তাঁহাদের যথাসাধ্য যথোচিত আতিথ্যের আয়োজন করিতে পারিতেন— কলিকাতায় তিনি প্রবাসী— এখানে তিনি জলহীন মীনের ন্যায় সর্ব্ব বিষয়েই অক্ষম— ইত্যাদি।",
+    "scene_spine": "Kailas babu, taking the disguised friend for the Lieutenant-Governor, seats him on his one precious shawl, reads him a long humble speech in Urdu, offers the heirloom gold-mohur necklace on a gold plate, and laments that in Calcutta, far from Nayanjor, he is helpless to host him as he should.",
+    "shot": 3,
+    "shot_intent": {
+      "bible_refs": [
+        "kailas",
+        "friend"
+      ],
+      "camera": {
+        "ease": "none",
+        "move": "none",
+        "pan_x": 0.0,
+        "zoom": 0.0
+      },
+      "framing": "medium shot",
+      "layer": "present",
+      "motion": "wan",
+      "subject": "Kailas babu stands at left in profile facing right, holding a blank sheet of paper at chest height with its blank back toward the camera; the disguised friend sits upright at right on a shawl-draped low chouki, facing the viewer, top hat on, in bright midday light",
+      "transition_in": "cut"
+    },
+    "what": "clip",
+    "window_s": [
+      6.401,
+      13.87
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "clip",
+  "labels": [
+    "A",
+    "B"
+  ],
+  "request_sha256": "981e4911b36d996f674b5020efa8817de10834355a5c59ca0487eccfe88cafde",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "motion": "motion naturalness: glide, no stutter or freeze, a clean join between segments",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "film-01-f01s021-3",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ]
+  }
+}

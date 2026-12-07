@@ -1,0 +1,181 @@
+{
+  "applied": {
+    "recorded": true,
+    "why": "recorded in clip-picks.json as a root-autonomous pick"
+  },
+  "candidates": [
+    {
+      "eligible": false,
+      "key": "f01s021-3-c1",
+      "label": null,
+      "level": "fail",
+      "score": null,
+      "why": "f01s021-3-c1: motion gate failed: periodic near-duplicate frames: 3 runs, spacing 4-4 frames (stutter)"
+    },
+    {
+      "eligible": true,
+      "key": "f01s021-3-t2-c1",
+      "label": "B",
+      "level": "review",
+      "score": 3.1,
+      "why": "f01s021-3-t2: motion gate needs review: difference spike at frame 65 looks like motion, not an outlier: 4.5x the median; difference spike at frame 74 looks like motion, not an outlier: 4.7x the median"
+    },
+    {
+      "eligible": true,
+      "key": "f01s021-3-t3-c1",
+      "label": "A",
+      "level": null,
+      "score": 2.15,
+      "why": null
+    }
+  ],
+  "decided_at": "2026-12-07T17:52:06+00:00",
+  "kind": "clip",
+  "margin": 0.95,
+  "policy": {
+    "evidence_below": 3,
+    "margin": 0.4,
+    "min_dimension": 2,
+    "min_reviewers": 2
+  },
+  "policy_version": 1,
+  "reasons": [
+    "devil's advocate meera2 (winner A): A would win only if its late lunge toward the friend were accepted as an intentional over-eager reading of the speech and the overlap of bodies were a sheet artefact. I do not expect that, so B leads."
+  ],
+  "request_sha256": "981e4911b36d996f674b5020efa8817de10834355a5c59ca0487eccfe88cafde",
+  "reviewers": [
+    {
+      "reviewer": "pallavi2",
+      "role": "critic",
+      "runner_up_wins_if": "A would win only if its close lean-in were read as an intended intimate beat and the friend's face stayed legible, which the sheet does not show",
+      "winner_key": "f01s021-3-t2-c1",
+      "winner_label": "B"
+    },
+    {
+      "reviewer": "rohan2",
+      "role": "critic",
+      "runner_up_wins_if": "A would win only if its lean-in were a mild downscale artifact and the head overlap were not really a fusion of faces and paper",
+      "winner_key": "f01s021-3-t2-c1",
+      "winner_label": "B"
+    },
+    {
+      "reviewer": "meera2",
+      "role": "devils_advocate",
+      "runner_up_wins_if": "A would win only if its late lunge toward the friend were accepted as an intentional over-eager reading of the speech and the overlap of bodies were a sheet artefact. I do not expect that, so B leads.",
+      "winner_key": "f01s021-3-t3-c1",
+      "winner_label": "A"
+    }
+  ],
+  "reviews": [
+    {
+      "evidence": {
+        "f01s021-3-t2-c1": {
+          "composition": "segment 2: Kailas bows low at the end, shrinking him toward the lower left, but both figures stay separate and readable"
+        },
+        "f01s021-3-t3-c1": {
+          "anatomy": "segment 2, last row: Kailas's face merges with the paper and the friend's head/hat tilts and sinks into the torso, faces fused and unreadable",
+          "composition": "segment 2, last row: Kailas leans in until his head and the paper sit on the friend's lap/face; the two figures overlap and the friend's face is hidden under the tilted hat, so the shot loses its two-figure medium composition",
+          "motion": "segment 2, second half: abrupt drift from standing to a stooped lunge toward the friend, with the friend's hat tilting inconsistently; a late slide rather than a glide",
+          "story": "a long humble speech read aloud is not shown; Kailas crowds the friend and peers into the paper, the friend no longer faces the viewer upright on the chouki"
+        }
+      },
+      "reviewer": "pallavi2",
+      "role": "critic",
+      "scores": {
+        "f01s021-3-t2-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 3,
+          "story": 3
+        },
+        "f01s021-3-t3-c1": {
+          "anatomy": 2,
+          "composition": 2,
+          "identity": 3,
+          "motion": 2,
+          "period": 3,
+          "story": 2
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s021-3-t2-c1": {
+          "anatomy": "extended arm and hand holding the paper in segment 2 row 1 are clean, with five-finger silhouette plausible; in the last frames the bowed Kailas has his face hidden but no fused limbs; hat stays intact and separate from his head"
+        },
+        "f01s021-3-t3-c1": {
+          "anatomy": "segment 2, last row: Kailas's face is pressed into the paper and merges with it; the friend's face disappears under the tilted hat and the two heads and the paper fuse into one mass; the hat brim looks warped",
+          "composition": "segment 2, last row: Kailas lunges into the friend's space, both heads collapse into one cluster at centre; the focal point is lost and the friend's upright seated pose is abandoned",
+          "identity": "segment 2, last 6 frames: the friend's face is not visible under the hat and the figure hunches, no longer sitting upright facing the viewer as described",
+          "motion": "segment 2: abrupt lean-in over about 6 frames, with the hat tipping and a sudden change of scale of both figures, reads as a lurch, not a glide",
+          "story": "a humble formal speech is not shown; the bodies and faces mash together as if reading over the friend's lap, and the friend loses the dignified seated pose"
+        }
+      },
+      "reviewer": "rohan2",
+      "role": "critic",
+      "scores": {
+        "f01s021-3-t2-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 4,
+          "story": 3
+        },
+        "f01s021-3-t3-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 2
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s021-3-t2-c1": {
+          "anatomy": "Segment 2 arm-extension frames: Kailas's arm looks long, but the hand and paper hold together and the later bow is intact. Treated as acceptable, not a defect."
+        },
+        "f01s021-3-t3-c1": {
+          "anatomy": "Segment 2, final two strip rows: Kailas's head and torso overlap the friend's shoulder and hat; the hat tilts almost horizontal and the two bodies read as fused, with the paper pressed against Kailas's face.",
+          "composition": "Last third of segment 2: Kailas lunges across the frame into the seated friend, both heads and the paper pile up in the centre; the shot loses its left/right split.",
+          "identity": "Late segment 2: the friend's face disappears under the tilted hat and Kailas's face goes behind the paper, so neither reads as the described characters.",
+          "motion": "Segment 2 swings from near-static to a sudden large lunge and hat tilt within a few frames; the join itself is clean.",
+          "story": "A humble speech is read, but here the old man crowds and nearly climbs onto the friend; this is not the composed delivery the narration describes."
+        }
+      },
+      "reviewer": "meera2",
+      "role": "devils_advocate",
+      "scores": {
+        "f01s021-3-t2-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 3,
+          "story": 3
+        },
+        "f01s021-3-t3-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 2
+        }
+      }
+    }
+  ],
+  "schema": "eav.choose-report/1",
+  "scope": "film-01-f01s021-3",
+  "scores": {
+    "f01s021-3-t2-c1": 3.1,
+    "f01s021-3-t3-c1": 2.15
+  },
+  "status": "pick",
+  "winner": "f01s021-3-t2-c1",
+  "winner_label": "B"
+}

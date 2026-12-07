@@ -1,0 +1,16 @@
+{
+  "ineligible": [
+    {
+      "key": "f01s027-14-c1",
+      "level": "fail",
+      "why": "f01s027-14: motion gate failed: periodic near-duplicate frames: 4 runs, spacing 3-4 frames (stutter); difference spike at frame 14 looks like motion, not an outlier: 4.2x the median; difference spike at frame 64 looks like motion, not an outlier: 4.8x the median; difference spike at frame 86 looks like motion, not an outlier: 6.6x the median"
+    }
+  ],
+  "kind": "clip",
+  "labels": {
+    "A": "f01s027-14-t3-c1",
+    "B": "f01s027-14-t2-c1"
+  },
+  "schema": "eav.choose-private/1",
+  "scope": "film-01-f01s027-14"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "61a4a678c4877c5bfde31f97983f12f0832b6d510215189e6278015cab78dacd",
+  "scope": "film-01-f01s027-14",
+  "reviewer": "meera2",
+  "role": "devils_advocate",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 3, "period": 3, "identity": 3, "motion": 3, "story": 3},
+    "B": {"composition": 3, "anatomy": 2, "period": 3, "identity": 3, "motion": 2, "story": 4}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "last two frames of segment 2 (bottom-left of the middle block): Kailas turns his head away and the face/ear region softens slightly, but no fused or extra limbs",
+      "motion": "segment 2 is mostly a held pose; the join frames are continuous and the arm drift is smooth, with only a slight face turn at the end"
+    },
+    "B": {
+      "anatomy": "in segment 1 second row and the join strip Kailas's raised hand sits directly over the narrator's hair, so the fingers and the head overlap and read as nearly fused",
+      "motion": "segment 2, top row, between the fourth and fifth frames: Kailas drops from the outstretched pose to a lowered pose, and the book and torso jump position. This reads as a pop or reset rather than a glide"
+    }
+  },
+  "runner_up_wins_if": "B would win only if the segment 2 pose jump is hidden by the planned cut or trim, so the sweeping gesture and beaming smile (a stronger match for the narration) are used, and the hand over the narrator's head reads as a friendly pat rather than a fused overlap. Then its more expressive storytelling would outweigh A's blander, safer hold."
+}

@@ -1,0 +1,176 @@
+{
+  "applied": {
+    "recorded": false,
+    "why": "needs_owner: nothing to record"
+  },
+  "candidates": [
+    {
+      "eligible": false,
+      "key": "f01s027-14-c1",
+      "label": null,
+      "level": "fail",
+      "score": null,
+      "why": "f01s027-14: motion gate failed: periodic near-duplicate frames: 4 runs, spacing 3-4 frames (stutter); difference spike at frame 14 looks like motion, not an outlier: 4.2x the median; difference spike at frame 64 looks like motion, not an outlier: 4.8x the median; difference spike at frame 86 looks like motion, not an outlier: 6.6x the median"
+    },
+    {
+      "eligible": true,
+      "key": "f01s027-14-t2-c1",
+      "label": "B",
+      "level": "review",
+      "score": 2.55,
+      "why": "f01s027-14-t2: motion gate needs review: borderline isolated jump at frame 18: 5.0 = 4.1x the median, under the clear-fail level (6x and 3); difference spike at frame 33 looks like motion, not an outlier: 5.1x the median; difference spike at frame 35 looks like motion, not an outlier: 5.1x the median"
+    },
+    {
+      "eligible": true,
+      "key": "f01s027-14-t3-c1",
+      "label": "A",
+      "level": "review",
+      "score": 2.75,
+      "why": "f01s027-14-t3-c1: motion gate needs review: difference spike at frame 13 looks like motion, not an outlier: 7.3x the median; difference spike at frame 22 looks like motion, not an outlier: 4.4x the median; difference spike at frame 26 looks like motion, not an outlier: 4.0x the median; difference spike at frame 46 looks like motion, not an outlier: 4.7x the median; difference spike at frame 57 looks like motion, not an outlier: 4.0x the median; borderline isolated jump at frame 70: 2.4 = 4.1x the median, under the clear-fail level (6x and 3)"
+    }
+  ],
+  "decided_at": "2026-12-07T17:52:07+00:00",
+  "kind": "clip",
+  "margin": 0.2,
+  "policy": {
+    "evidence_below": 3,
+    "margin": 0.4,
+    "min_dimension": 2,
+    "min_reviewers": 2
+  },
+  "policy_version": 1,
+  "reasons": [
+    "the lead over the runner-up is 0.2, under the margin 0.4",
+    "devil's advocate meera2 (winner B): B would win only if the segment 2 pose jump is hidden by the planned cut or trim, so the sweeping gesture and beaming smile (a stronger match for the narration) are used, and the hand over the narrator's head reads as a friendly pat rather than a fused overlap. Then its more expressive storytelling would outweigh A's blander, safer hold."
+  ],
+  "request_sha256": "61a4a678c4877c5bfde31f97983f12f0832b6d510215189e6278015cab78dacd",
+  "reviewers": [
+    {
+      "reviewer": "pallavi2",
+      "role": "critic",
+      "runner_up_wins_if": "B would win only if its expressive beaming gestures read well at film size and the pose jump in segment 2 fell on a cut in the edit, so that the hand over the narrator's head were a trimmed-away moment",
+      "winner_key": "f01s027-14-t3-c1",
+      "winner_label": "A"
+    },
+    {
+      "reviewer": "rohan2",
+      "role": "critic",
+      "runner_up_wins_if": "B would win only if its hand overlapping the narrator's head and the mid-segment pose jump were sheet-downscale artifacts and its upright book read better as the storytelling prop.",
+      "winner_key": "f01s027-14-t3-c1",
+      "winner_label": "A"
+    },
+    {
+      "reviewer": "meera2",
+      "role": "devils_advocate",
+      "runner_up_wins_if": "B would win only if the segment 2 pose jump is hidden by the planned cut or trim, so the sweeping gesture and beaming smile (a stronger match for the narration) are used, and the hand over the narrator's head reads as a friendly pat rather than a fused overlap. Then its more expressive storytelling would outweigh A's blander, safer hold.",
+      "winner_key": "f01s027-14-t2-c1",
+      "winner_label": "B"
+    }
+  ],
+  "reviews": [
+    {
+      "evidence": {
+        "f01s027-14-t2-c1": {
+          "anatomy": "the held book looks like a flat tablet gripped upright, and the outstretched hand merges with the narrator's hair line (segment 1 row 2, first frame)",
+          "composition": "Kailas's raised hand sits directly over the narrator's head through segment 1 and the start of segment 2, crowding the narrator and reading as a hand on his hair",
+          "motion": "segment 2 top row, fourth to fifth frame: Kailas's pose and book position jump abruptly (arm drops, torso shifts) instead of gliding"
+        },
+        "f01s027-14-t3-c1": {
+          "anatomy": "segment 2 bottom row, first and fifth frames: an orange/yellow blob fuses with Kailas's hand and book, and a bun-like lump sits at his temple; the face reshapes slightly by the last frame"
+        }
+      },
+      "reviewer": "pallavi2",
+      "role": "critic",
+      "scores": {
+        "f01s027-14-t2-c1": {
+          "anatomy": 2,
+          "composition": 2,
+          "identity": 3,
+          "motion": 2,
+          "period": 3,
+          "story": 3
+        },
+        "f01s027-14-t3-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 3,
+          "story": 3
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s027-14-t2-c1": {
+          "anatomy": "segment 1 row 2 first frame and segment 2 row 1: Kailas's raised hand overlaps and touches the narrator's hair/forehead, nearly fusing with his head; the book is held upright in a stiff claw grip.",
+          "motion": "segment 2 row 1, fourth to fifth frame: Kailas abruptly drops from an outstretched-arm pose to a lowered seated pose with the book reset in his lap, a visible jump; later the raised hand pops in and out."
+        },
+        "f01s027-14-t3-c1": {
+          "anatomy": "segment 2, row 2 first frame: Kailas's gripping hand and the book blur into a smeared blob; row 2 fifth frame: moustache and cheek smear. Both pass within a frame or two."
+        }
+      },
+      "reviewer": "rohan2",
+      "role": "critic",
+      "scores": {
+        "f01s027-14-t2-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 3,
+          "motion": 2,
+          "period": 3,
+          "story": 3
+        },
+        "f01s027-14-t3-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 3,
+          "story": 3
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s027-14-t2-c1": {
+          "anatomy": "in segment 1 second row and the join strip Kailas's raised hand sits directly over the narrator's hair, so the fingers and the head overlap and read as nearly fused",
+          "motion": "segment 2, top row, between the fourth and fifth frames: Kailas drops from the outstretched pose to a lowered pose, and the book and torso jump position. This reads as a pop or reset rather than a glide"
+        },
+        "f01s027-14-t3-c1": {
+          "anatomy": "last two frames of segment 2 (bottom-left of the middle block): Kailas turns his head away and the face/ear region softens slightly, but no fused or extra limbs",
+          "motion": "segment 2 is mostly a held pose; the join frames are continuous and the arm drift is smooth, with only a slight face turn at the end"
+        }
+      },
+      "reviewer": "meera2",
+      "role": "devils_advocate",
+      "scores": {
+        "f01s027-14-t2-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 3,
+          "motion": 2,
+          "period": 3,
+          "story": 4
+        },
+        "f01s027-14-t3-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 3,
+          "story": 3
+        }
+      }
+    }
+  ],
+  "schema": "eav.choose-report/1",
+  "scope": "film-01-f01s027-14",
+  "scores": {
+    "f01s027-14-t2-c1": 2.55,
+    "f01s027-14-t3-c1": 2.75
+  },
+  "status": "needs_owner",
+  "winner": null,
+  "winner_label": null
+}
