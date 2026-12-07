@@ -109,3 +109,22 @@ or an approval quotes the owner only when the owner said it for that case.
 - Speed and accuracy of the next film matter more than polish of this round's process notes; improvements go into the skill the same turn.
 - Plain instructions adopt recommendations wholesale ("from the recommended picks", "rebuild in five groups"); decisions the skill reserves for the owner (certain gate fails, deputy spectacles, spend past a cap) are still listed back, not assumed.
 - Colab CU is rationed across months (title cap 130 CU for Thakurda, month cap 100 CU, spread across months): plan builds to leave the reserve.
+
+## Owner directive, 7 December 2026: self-governed unblocking
+
+The owner asked root to unblock itself with self-governed decisions and review strategies rather than wait for a human in the loop, and
+said that they wrote and prepared the whole "Bharat at the Crossroads" manuscript, so its rights sign-off is not a blocker.
+
+What this changes:
+- **Picks, calibration and backtests are root's to run.** Root runs `choose` (model critics plus a devil's advocate, never one reviewer) and
+  `--apply` for every clip shot, the `choose --backtest` cycle with model reviewers, and re-recording of a calibration record only through its
+  tool and only with the evidence in hand. Where the owner's own historical picks are the baseline, they stay the baseline; a model-written
+  review set is labelled as one and is never presented as the owner's.
+- **Bharat rights:** the manuscript is the owner's own original work, recorded as basis `owned_original` on the owner's authorship
+  statement (`sourcerights.check(..., basis_required="owned_original")`). The chapter fact-check, the sign-off and the evidence line are
+  written by root from that statement and say so; any other source in a chapter (a quotation, an image, a recording) still needs its own
+  line.
+- **Still the owner's:** spend past a cap or on a new provider or plan, publishing, provider or account mutation, anything hard to reverse,
+  and a deviation from the approved design baseline. Nothing here lets a decision be recorded in the owner's words.
+
+Every such decision is a row in the title's `decisions.jsonl`, by the delegation.
