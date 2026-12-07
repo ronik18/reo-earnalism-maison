@@ -144743,6 +144743,20 @@
       },
       "path": "film_clips/film-clips-b4c98b38/clips/f01s012-11-t6.motion.json",
       "sha256": "d40d20aff155d11bbec38ccbc62f45f3d92c316d6c4a4fff74d98c87a8703626"
+    },
+    {
+      "bytes": 38178,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 2.653125,
+        "inputs_zip": "jobs/film-clips-ebca85f3/inputs.zip",
+        "job_id": "film-clips-ebca85f3",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-ebca85f3/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-ebca85f3/film_clips.ipynb",
+      "sha256": "41f2cde4a55db9fa5dc1548e7ac07b9acd63db2af53f83775604a6bd2b3a816f"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -159830,6 +159844,29 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-07T14:14:26.866525+00:00",
+      "detail": {
+        "forecast_units": 2.653125,
+        "job_id": "film-clips-ebca85f3",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-07T14:14:27.034756+00:00",
+      "detail": {
+        "job_id": "film-clips-ebca85f3",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s012"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
