@@ -152,13 +152,13 @@ def test_c3_spaced_numbers_are_one_literal_and_need_their_own_claim():
     assert claims.onscreen_literals("a tally 5 000 dead") == ["5 000"]
     assert claims.onscreen_literals("a tally 5\u00a0000 and 12\u202f345\u2009678") == ["5\u00a0000", "12\u202f345\u2009678"]
     assert claims.onscreen_literals("in 1971 300 people") == ["1971", "300"]
-    ch = "Reportedly 3,000 were killed; 5 000 fled."
-    item = _num(cite="Reportedly 3,000 were killed;", hedge="reportedly")
+    ch = "Reportedly 3,000 were killed. Then 5 000 fled."
+    item = _num(cite="Reportedly 3,000 were killed.", hedge="reportedly")
     out = _one(ch, [item], "a tally reportedly 5 000 dead")
     assert "shot s1-1: on-screen 5 000 has no claim" in out
     out = _one(ch, [item], "a tally reportedly 5\u00a0000 dead")
     assert "shot s1-1: on-screen 5\u00a0000 has no claim" in out
-    fled = _num(text="5 000", cite="5 000 fled.")
+    fled = _num(text="5 000", cite="Then 5 000 fled.")
     assert _one(ch, [fled], "a tally 5 000 fled") == []
 
 
@@ -168,6 +168,29 @@ def test_i3_the_screen_keeps_the_hedge():
     out = _one(ch, [item], "a card 3,000 KILLED")
     assert 'shot s1-1: on-screen 3,000 drops the hedge "reportedly"' in out
     assert _one(ch, [item], "a card REPORTEDLY 3,000 killed") == []
+
+
+def test_round2_an_abbreviation_or_initial_does_not_end_the_hedged_sentence():
+    for ch, cite in (("Reportedly Mr. Rao counted 3,000 dead.", "Rao counted 3,000 dead."),
+                     ("Reportedly, Dr. Rao counted 3,000 dead.", "Rao counted 3,000 dead."),
+                     ("Reportedly J. L. Nehru counted 3,000 dead.", "Nehru counted 3,000 dead."),
+                     ("Reportedly Prof. S. Rao counted 3,000 dead, i.e. all.", "Rao counted 3,000 dead, i.e. all."),
+                     ("Reportedly Col. Rao counted 3,000 dead.", "Rao counted 3,000 dead.")):
+        out = _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000")
+        assert 'claim c1: drops the book\'s hedge "reportedly"' in out, ch
+        assert _one(ch, [_num(cite=cite, hedge="reportedly")], "a tally reportedly 3,000") == [], ch
+
+
+def test_round2_a_genuine_sentence_boundary_still_splits_hedges():
+    ch = "It was quiet. Reportedly 3,000 died."
+    cite = "3,000 died."
+    assert _one(ch, [_num(cite=cite, hedge="reportedly")], "a tally reportedly 3,000") == []
+    assert 'claim c1: drops the book\'s hedge "reportedly"' in _one(ch, [_num(cite=cite)], "a tally 3,000")
+    cite = "Then 3,000 died."
+    ch = "Reportedly it was quiet. Then 3,000 died."      # the hedge is the previous sentence's: not this cite's
+    assert _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000") == []
+    ch = "Reportedly he met Mr. Banerjee. Then 3,000 died."   # an abbreviation in the earlier sentence changes nothing
+    assert _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000") == []
 
 
 def test_people_must_be_a_list_and_film_an_int():

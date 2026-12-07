@@ -13,7 +13,9 @@ _GAP = " \u00a0\u202f\u2009"   # the spaces a grouped number is written with (sp
 # with dots or commas inside ("3,000", "1.5")
 _DIGITS = re.compile(rf"(?<![\d.,])\d{{1,3}}(?:[{_GAP}]\d{{3}}(?!\d))+(?:[.,]\d+)*|\d+(?:[.,]\d+)*")
 _QUOTED = re.compile(r'"([^"]+)"|\u201c([^\u201d]+)\u201d')
-_SENTENCE_END = re.compile(r"[.;!?][\"\u201d\u2019')\]]*(?=\s|$)")
+_SENTENCE_END = re.compile(r"[.?!][\"\u201d\u2019')\]]*(?=\s|$)")
+_OPENERS = "\"\u201c\u2018'(["
+_ABBREVIATIONS = frozenset("mr mrs ms dr prof st sr jr col gen lt capt maj sgt hon no nos vs etc approx rs dept govt mt fig e.g i.e".split())
 _GROUPED = re.compile(rf"\d{{1,3}}(?:[{_GAP},]\d{{3}})+(?:\.\d+)?")
 
 
@@ -70,13 +72,30 @@ def _hedges_in(sentence: str) -> list:
     return sorted((m.start(), h) for h in HEDGES for m in [re.search(rf"(?<!\w){re.escape(h)}(?!\w)", low)] if m)
 
 
+def _sentence_ends(chapter: str, m) -> bool:
+    """Does the punctuation match `m` end a sentence? Only when what follows is the end of the text or a capital letter
+    or an opening quote; and never a period after an abbreviation (Mr., Dr., ...), a capitalised word of 1-3 letters or a
+    single capital initial (J. L. Nehru). Over-merging is the safe side: it only ever demands more hedges."""
+    rest = chapter[m.end():].lstrip()
+    if rest and not (rest[0].isupper() or rest[0] in _OPENERS):
+        return False
+    if chapter[m.start()] != ".":
+        return True
+    w = re.search(r"(?:^|[^A-Za-z.])([A-Za-z][A-Za-z.]*)$", chapter[:m.start()])
+    word = w.group(1) if w else ""
+    if word.lower() in _ABBREVIATIONS or (word.isalpha() and len(word) <= 3 and word[0].isupper()):
+        return False
+    return True
+
+
 def _book_hedges(chapter: str, cite: str) -> list:
     """The hedges the BOOK wrote in every chapter sentence the cite touches (a trimmed cite cannot shed a hedge): the cite
     is located in the (normalised) chapter and widened to whole sentences; every place it occurs counts."""
     bounds, start = [], 0
     for m in _SENTENCE_END.finditer(chapter):
-        bounds.append((start, m.end()))
-        start = m.end()
+        if _sentence_ends(chapter, m):
+            bounds.append((start, m.end()))
+            start = m.end()
     bounds.append((start, len(chapter)))
     found, pos = {}, chapter.find(cite)
     while pos != -1:
