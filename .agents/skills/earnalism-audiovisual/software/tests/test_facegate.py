@@ -136,6 +136,63 @@ class FaceGateStillTests(unittest.TestCase):
         self.assertEqual([f["kind"] for f in r["findings"]], ["not_judged"])
         self.assertFalse(facegate.check(wall)["needs_review"])           # nothing expected: noted, not a finding
 
+    def test_expect_no_face_fails_a_still_with_a_face(self):
+        r = facegate.gate(self.still("face.png", face()), self.d / "o", expect_no_face=True)
+        self.assertFalse(r["pass"])
+        self.assertGreaterEqual(r["faces_found"], 1)
+        self.assertTrue(r["expect_no_face"])
+        self.assertIn("a face was found where none is allowed", " ".join(r["notes"]))
+        self.assertFalse(r["needs_review"])
+
+    def test_expect_no_face_passes_a_map_like_image(self):
+        im = Image.new("RGB", (640, 360), WALL)
+        d = ImageDraw.Draw(im)
+        for i in range(0, 640, 40):
+            d.line([i, 0, 640 - i, 360], fill=OUTLINE, width=2)
+        d.rectangle([100, 80, 300, 220], outline=OUTLINE, width=3)
+        r = facegate.gate(self.still("map.png", im), self.d / "o", expect_no_face=True)
+        self.assertTrue(r["pass"], r["notes"])
+        self.assertEqual(r["faces_found"], 0)
+        self.assertTrue(r["expect_no_face"])
+        self.assertNotIn("NOT JUDGED", " ".join(r["notes"]))     # no face judged is what this mode wants
+
+    def test_back_of_head_silhouette_passes(self):
+        im = Image.new("RGB", (640, 360), (238, 232, 220))
+        ImageDraw.Draw(im).ellipse([240, 40, 400, 220], fill=(30, 24, 22))
+        r = facegate.gate(self.still("head.png", im), self.d / "o", expect_no_face=True)
+        self.assertTrue(r["pass"], r["notes"])
+        self.assertEqual(r["faces_found"], 0)
+
+    def test_unreadable_file_is_not_faceless(self):
+        bad = self.d / "empty.png"
+        bad.write_bytes(b"")
+        r = facegate.gate(bad, self.d / "o", expect_no_face=True)
+        self.assertFalse(r["pass"])
+        self.assertIn("could not be judged", " ".join(r["notes"]))
+        self.assertTrue(r["expect_no_face"])
+        self.assertFalse((self.d / "o" / "empty.faces.png").exists())
+
+    def test_both_expectations_raise(self):
+        p = self.still("face.png", face())
+        for fn in (facegate.check, facegate.gate):
+            with self.assertRaises(ValueError):
+                fn(p, expect_face=True, expect_no_face=True)
+        with self.assertRaises(ValueError):
+            facegate.judge([], "still", expect_face=True, expect_no_face=True)
+
+    def test_cache_not_reused_across_expect_no_face(self):
+        p = self.still("face.png", face())
+        out = self.d / "o"
+        first = facegate.gate(p, out)
+        self.assertTrue(first["pass"])
+        self.assertFalse(first["expect_no_face"])
+        second = facegate.gate(p, out, expect_no_face=True)          # same sha256: must be re-judged, not reused
+        self.assertFalse(second["pass"])
+        self.assertTrue(second["expect_no_face"])
+        third = facegate.gate(p, out)
+        self.assertTrue(third["pass"])
+        self.assertFalse(third["expect_no_face"])
+
     def test_pupil_pressed_into_the_corner_is_not_missing(self):
         r = facegate.check(self.still("side.png", face(dx=-20)))       # both pupils look hard left
         self.assertNotIn("missing_pupil", [f["kind"] for f in r["findings"]], r["notes"])
@@ -343,6 +400,20 @@ class FaceGateCliTests(unittest.TestCase):
             facegate.cv2 = saved
         self.assertEqual(code, 2, out)
         self.assertIn("cannot run", out)
+
+    def test_facegate_command_expect_no_face(self):
+        face().save(self.d / "face.png")
+        Image.new("RGB", (320, 180), WALL).save(self.d / "wall.png")
+        code, out = self.run_cli("facegate", self.d / "face.png", "--out", self.d / "o1", "--expect-no-face")
+        self.assertEqual(code, 5, out)
+        self.assertIn("FAIL   face.png", out)
+        self.assertIn("faces_found=1", out)
+        code, out = self.run_cli("facegate", self.d / "wall.png", "--out", self.d / "o2", "--expect-no-face")
+        self.assertEqual(code, 0, out)
+        self.assertIn("faces_found=0", out)
+        code, out = self.run_cli("facegate", self.d / "wall.png", "--out", self.d / "o3", "--expect-face",
+                                 "--expect-no-face")
+        self.assertEqual(code, 2, out)
 
 
 def _shots_film(test, still_im, override=None, shot_extra=None, face_media=None, legacy=False):

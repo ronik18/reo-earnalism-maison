@@ -268,10 +268,13 @@
                          3 (double) or 4 (missing) sampled frames of a take, fails unless picks/gate-overrides.json has
                          "faces:<key>": reason; a pick changed since the cut fails until film --shots rebuilds it; a
                          shot with a character but no face judged is listed as not judged)
-  python3 -m eav.cli facegate <clip|still|folder> ... [--out <dir>] [--fresh] [--expect-face]
+  python3 -m eav.cli facegate <clip|still|folder> ... [--out <dir>] [--fresh] [--expect-face | --expect-no-face]
                          (no --root: double/missing pupils, eye asymmetry, eyes off the face (takes only), morphing
                          eyes, LED-like glows; <key>.face.json and the face close-up sheet <key>.faces.png; media
-                         untouched; --expect-face: a file with no face judged is a review finding)
+                         untouched; --expect-face: a file with no face judged is a review finding;
+                         --expect-no-face: a faceless documentary still fails when a face is found or the file
+                         cannot be read, and the face.json carries faces_found; a pass means none was found, not
+                         that none exists; not with --expect-face)
   python3 -m eav.cli fetch-models [--dir <dir>]
                          (no --root: the only networked step of the identity gate; downloads the YuNet and SFace weights
                          pinned in software/models-identity.txt over HTTPS, checks size and sha256 and renames each into
@@ -6544,6 +6547,8 @@ def cmd_fetch_models(args):
 
 
 def cmd_facegate(args):
+    if args.expect_face and args.expect_no_face:
+        raise Stop("--expect-face and --expect-no-face contradict each other", "Pass at most one of them")
     if not facegate.available():
         raise Stop("OpenCV (opencv-python-headless) is not importable: the face gate cannot run, so nothing passed",
                    "pip install -r skills/earnalism-audiovisual/software/requirements-touchup.txt and rerun")
@@ -6564,14 +6569,16 @@ def cmd_facegate(args):
     failed, cal = 0, None
     for m in media:
         try:
-            r = facegate.gate(m, out, reuse=not args.fresh, expect_face=args.expect_face)
+            r = facegate.gate(m, out, reuse=not args.fresh, expect_face=args.expect_face,
+                              expect_no_face=args.expect_no_face)
             cal = r.get("calibrated_on")
         except facegate.Unavailable as e:
             failed += 1
             print(f"NOT RUN {m.name}: {e} (counts as a failure)")
             continue
         failed += not r["pass"]
-        print(facegate.summary_line(r) + (f" Sheet: {r['sheet']}" if r.get("sheet") else ""))
+        print(facegate.summary_line(r) + (f" faces_found={r['faces_found']}" if args.expect_no_face else "")
+              + (f" Sheet: {r['sheet']}" if r.get("sheet") else ""))
     print(f"{len(media)} file(s) gated, {failed} failed. Written beside each file (or in --out): <key>.face.json and "
           "<key>.faces.png; the media are untouched. "
           + (f"Thresholds calibrated on the labels {cal[:12]} only (references/calibration/). " if cal
@@ -11723,6 +11730,9 @@ def _parser():
     s.add_argument("--fresh", action="store_true", help="re-measure even when a matching face.json exists")
     s.add_argument("--expect-face", action="store_true",
                    help="every file shows a character: one where no face is judged is a review finding, not a pass")
+    s.add_argument("--expect-no-face", action="store_true",
+                   help="every file is a faceless still (map, document, back of a head): a face found, or a file "
+                   "that cannot be read, fails; a pass means no face was found, not that none exists")
     s = sub.add_parser("calibrate", help="evaluate, propose or record a gate's thresholds on labelled evidence "
                        "(standalone: no record; media untouched)")
     s.add_argument("--gate", required=True, choices=calibrate.GATES)
