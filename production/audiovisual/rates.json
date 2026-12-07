@@ -83,9 +83,9 @@
     "atithi": 10,
     "samapti": 10,
     "megh-o-roudra": 10,
-    "thakurda": 26
+    "thakurda": 34
   },
-  "modal_title_cap_usd_overrides_source": "owner, 29 Nov 2026 allowed US$7 for atithi, samapti and megh-o-roudra; set to equal the title cap (US$10, owner 5 Dec 2026) because an override below modal_title_cap_usd refuses every Modal request. Keys are title slugs. Owner, 7 Dec 2026: thakurda US$20 (US$10 more than the title cap, still inside the US$42.50 month cap), for its remaining Wan clip jobs; raised to US$26 the same day (owner: \"Raise Thakurda's cap by US$6\") for the A100 take-1 jobs and re-rolls",
+  "modal_title_cap_usd_overrides_source": "owner, 29 Nov 2026 allowed US$7 for atithi, samapti and megh-o-roudra; set to equal the title cap (US$10, owner 5 Dec 2026) because an override below modal_title_cap_usd refuses every Modal request. Keys are title slugs. Owner, 7 Dec 2026: thakurda US$20 (US$10 more than the title cap, still inside the US$42.50 month cap), for its remaining Wan clip jobs; raised to US$26 the same day (owner: \"Raise Thakurda's cap by US$6\"), then to US$34 (owner: \"Raise to US$34 and request both.\") so the three A100 take-1 jobs and the re-roll can all be reserved at once; the month cap still bounds the total",
   "usd_inr": 92.75,
   "usd_inr_source": "owner, 7 Dec 2026: 1 USD = 92.75 INR (for converting the owner's INR figures and bills; no cap is computed from it)",
   "modal_usd_per_hour": {
