@@ -6,7 +6,9 @@ anything is approved, published or scheduled. Every gate fails closed: a missing
 usable face verdict, a malformed clearance or sensitivity file and an open sensitivity item each hold the pack. The
 face gate's verdicts are a screening, not a certificate: while its thresholds are not calibrated (the gate's own
 `thresholds_calibrated` flag) the pack says so. Read-only apart from `<film_dir>/release-pack.json`: no spending, no
-provider call, no network, and the owner's files (clearance, sensitivity, claims) are never edited."""
+provider call, no network, and the owner's files (clearance, sensitivity, claims) are never edited. The claims gate also
+requires the series manifest (`<root>/manifest.json`): the ledger's source must be the film's chapter text in it."""
+import hashlib
 import json
 from pathlib import Path
 
@@ -28,28 +30,70 @@ def _is_int(v) -> bool:
 
 
 # ------------------------------------------------------------------------------------------------ claims
-def _claims_problems(root: Path, film_dir: Path, film_no: int, scenes: list) -> tuple:
-    """(problems, plans): what `eav.cli claims` would print for this film, a missing ledger included."""
+def _manifest_problems(root: Path, doc, film_no: int, manifest_path) -> tuple:
+    """(problems, record): the manifest binding (claims.manifest_problems), plus the pack's own re-hash of the film's
+    chapter file `<root>/<row file>` against the row's sha256. The pack requires the manifest: a missing or unreadable
+    one is a hold, never a pass. `record` is {"path", "sha256", "manuscript_sha256"} of the manifest read, or None."""
+    path = Path(manifest_path) if manifest_path else root / "manifest.json"
+    try:
+        raw = path.read_bytes()
+        manifest = json.loads(raw.decode("utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"manifest: no usable series manifest at {path} ({type(e).__name__}); the ledger's source is not bound "
+                "to the manuscript chapter (series-scaffold writes manifest.json; copy it and chapters/ into the title "
+                "root)"], None
+    try:
+        shown = path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        shown = path.resolve().as_posix()
+    record = {"path": shown, "sha256": hashlib.sha256(raw).hexdigest(),
+              "manuscript_sha256": manifest.get("manuscript_sha256") if isinstance(manifest, dict) else None}
+    problems = claims.manifest_problems(doc, manifest, film_no)
+    rows = [r for r in (manifest.get("chapters") if isinstance(manifest, dict) else None) or []
+            if isinstance(r, dict) and _is_int(r.get("n")) and r["n"] == film_no and isinstance(r.get("file"), str)]
+    if len(rows) == 1 and claims._CHAPTER_FILE.fullmatch(rows[0]["file"]):
+        f = root / rows[0]["file"]
+        try:
+            have = hashlib.sha256(f.read_bytes()).hexdigest()
+        except OSError as e:
+            problems.append(f"manifest: the chapter file {rows[0]['file']} is missing from the title root "
+                            f"({type(e).__name__}); copy chapters/ from the scaffold")
+        else:
+            if have != rows[0].get("sha256"):
+                problems.append(f"manifest: {rows[0]['file']} has sha256 {have[:12]}..., not the manifest's "
+                                f"{str(rows[0].get('sha256'))[:12]}...; the chapter text changed since the scaffold")
+    return problems, record
+
+
+def _claims_problems(root: Path, film_dir: Path, film_no: int, scenes: list, manifest_path=None) -> tuple:
+    """(problems, plans, manifest record): what `eav.cli claims` would print for this film, a missing ledger included,
+    plus the manifest binding of the ledger's source, which the pack requires."""
     ledger = film_dir / "claims.json"
     plans, problems = claims.load_plans(film_dir, scenes)
     try:
         doc = _read(ledger)
     except (OSError, ValueError) as e:
-        return problems + [f"claims: no usable ledger at {ledger} ({type(e).__name__}: {e})"], plans
+        doc = None
+        problems.append(f"claims: no usable ledger at {ledger} ({type(e).__name__}: {e})")
+    else:
+        if not isinstance(doc, dict):
+            problems.append(f"claims: {ledger} is not a JSON object")
+    found, record = _manifest_problems(root, doc if isinstance(doc, dict) else {}, film_no, manifest_path)
     if not isinstance(doc, dict):
-        return problems + [f"claims: {ledger} is not a JSON object"], plans
+        return problems, plans, record
+    problems += found
     src = doc.get("source") if isinstance(doc.get("source"), dict) else {}
     chapter = Path(str(src.get("path") or ""))
     chapter = chapter if chapter.is_absolute() else root / chapter
     if not src.get("path") or not chapter.is_file():
-        return problems + [f"claims: the ledger's source {src.get('path')!r} is not a readable chapter text"], plans
+        return problems + [f"claims: the ledger's source {src.get('path')!r} is not a readable chapter text"], plans, record
     if doc.get("film") != film_no:
         problems.append(f"claims: the ledger is for film {doc.get('film')!r}, not {film_no}")
     try:
         text = chapter.read_bytes().decode("utf-8")   # bytes: a CRLF file hashes as it is on disk
     except (OSError, ValueError) as e:
-        return problems + [f"claims: the chapter text {chapter} is unreadable ({type(e).__name__}: {e})"], plans
-    return problems + claims.check(doc, text, plans), plans
+        return problems + [f"claims: the chapter text {chapter} is unreadable ({type(e).__name__}: {e})"], plans, record
+    return problems + claims.check(doc, text, plans), plans, record
 
 
 # ------------------------------------------------------------------------------------------------ faceless stills
@@ -222,14 +266,16 @@ def _scenes(root: Path, film_no: int) -> list:
         raise ValueError(f"film {film_no} is not in {root / 'plan.json'} ({type(e).__name__})") from e
 
 
-def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_path: str | None = None) -> dict:
-    """Read the film's gates and write `<film_dir>/release-pack.json`. ValueError when the film is not in plan.json."""
+def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_path: str | None = None,
+          manifest_path: str | None = None) -> dict:
+    """Read the film's gates and write `<film_dir>/release-pack.json`. ValueError when the film is not in plan.json.
+    `manifest_path`: the series manifest (default `<root>/manifest.json`)."""
     root = Path(root)
     if not _is_int(film_no) or film_no < 1:
         raise ValueError("film must be a whole number from 1")
     scenes = _scenes(root, film_no)
     film_dir = root / "film" / f"film-{film_no:02d}"
-    claim_problems, plans = _claims_problems(root, film_dir, film_no, scenes)
+    claim_problems, plans, manifest = _claims_problems(root, film_dir, film_no, scenes, manifest_path)
     face_problems, flags = _faceless(root, film_no, plans)
     sens, sens_problems = _sensitivity(film_dir, sensitivity_path)
     clear_problems = _clearance(root, clearance_path)
@@ -247,6 +293,7 @@ def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_
             "sensitivity": sens,
             "clearance_ok": not clear_problems,
             "face_gate": {"thresholds_calibrated": calibrated},
+            "manifest": manifest,
             "notes": notes}
     film_dir.mkdir(parents=True, exist_ok=True)
     (film_dir / "release-pack.json").write_text(json.dumps(pack, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

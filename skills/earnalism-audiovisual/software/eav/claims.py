@@ -6,6 +6,8 @@ import re
 import unicodedata
 
 SCHEMA = "eav.claims/1"
+MANIFEST_SCHEMA = "eav.series-manifest/1"   # series-scaffold's manifest.json: the chapter texts a ledger may cite
+_SHA256 = re.compile(r"[0-9a-f]{64}")
 KINDS = ("date", "number", "quote", "label")
 HEDGES = ("reported", "reportedly", "claimed", "alleged", "according to", "estimated", "said to", "about", "nearly", "roughly")
 _GAP = " \u00a0\u202f\u2009"   # the spaces a grouped number is written with (space, no-break, narrow no-break, thin)
@@ -13,6 +15,14 @@ _GAP = " \u00a0\u202f\u2009"   # the spaces a grouped number is written with (sp
 # with dots or commas inside ("3,000", "1.5")
 _DIGITS = re.compile(rf"(?<![\d.,])\d{{1,3}}(?:[{_GAP}]\d{{3}}(?!\d))+(?:[.,]\d+)*|\d+(?:[.,]\d+)*")
 _QUOTED = re.compile(r'"([^"]+)"|\u201c([^\u201d]+)\u201d')
+# a date or ratio written with slashes ("26/11", "26/11/2008", "5,000/10,000", "1.26/11") is ONE literal, never its
+# numbers: each part is digits with commas or dots inside (a trailing full stop is not part of it)
+_DATE = re.compile(r"(?<![\d/.,])\d+(?:[.,]\d+)*(?:/\d+(?:[.,]\d+)*)+")
+_CHAPTER_FILE = re.compile(r"chapters/([0-9]+)\.txt")
+# a single-curly-quoted span: the opening mark not after a word character, the closing one not before one, so the
+# apostrophe of "don\u2019t" or "India\u2019s" never opens or closes a span (the span may contain such an apostrophe)
+_SINGLE = re.compile(r"(?<!\w)\u2018([^\u2018]+?)\u2019(?!\w)")
+_CAPS = re.compile(r"(?<!\w)[A-Z]{3,}(?!\w)")   # an ALL-CAPS label: 3+ ASCII capitals as a whole token (NATO, ISRO)
 _SENTENCE_END = re.compile(r"[.?!][\"\u201d\u2019')\]]*(?=\s|$)")
 _OPENERS = "\"\u201c\u2018'(["
 _CLOSERS = "\"\u201d\u2019')]\u00bb"
@@ -33,18 +43,37 @@ def norm(text: str) -> str:
     return re.sub(r"[ \t\r\n\f\v]+", " ", unicodedata.normalize("NFC", str(text))).strip()
 
 
+def _numbers(text: str) -> list:
+    """(start, number) of every number of the text that is not part of a slash date: a date is one literal."""
+    dates = [m.span() for m in _DATE.finditer(text)]
+    return [(m.start(), m.group(0)) for m in _DIGITS.finditer(text)
+            if not any(a <= m.start() < b for a, b in dates)]
+
+
 def onscreen_literals(subject: str) -> list:
-    """What a shot subject puts on screen as a fact: numbers of 3+ characters (digits with commas or dots inside; a number
-    grouped with spaces, no-break or thin spaces is one number) and double-quoted spans, in order of appearance."""
-    found = []
-    for m in _DIGITS.finditer(subject or ""):
-        if len(m.group(0)) >= 3:
-            found.append((m.start(), m.group(0)))
-    for m in _QUOTED.finditer(subject or ""):
+    """What a shot subject puts on screen as a fact, in order of appearance. The safe side: anything that may read as a
+    fact on screen is a literal and needs a claim.
+    - Every number, of any length (a 1- or 2-digit figure, a shot number or an ordinal's digits too): digits with commas
+      or dots inside ("3,000", "1.5", "26.11.08"), a number grouped with spaces, no-break or thin spaces ("5 000") is
+      one number. `\\d` matches any script's digits (Bengali digits are digits).
+    - A date or ratio written with slashes ("26/11", "26/11/2008", "5,000/10,000", "1.26/11") is ONE literal, not its
+      numbers; it is covered only by a claim text holding it as a whole token.
+    - A double-quoted span ("..." or \u201c...\u201d) and a single-curly-quoted span (\u2018...\u2019) whose opening mark
+      does not follow a word character, whose closing mark is not followed by one, and that holds a space or 2+ letters
+      (an apostrophe inside a word, as in don\u2019t or India\u2019s, never opens a span).
+    - An ALL-CAPS token of 3+ ASCII capitals (NATO, ISRO), a label; "I" and "TV" are not."""
+    subject = subject or ""
+    found = list(_numbers(subject)) + [(m.start(), m.group(0)) for m in _DATE.finditer(subject)]
+    for m in _QUOTED.finditer(subject):
         inner = (m.group(1) or m.group(2) or "").strip()
         if inner:
             found.append((m.start(), inner))
-    return [lit for _, lit in sorted(found)]
+    for m in _SINGLE.finditer(subject):
+        inner = m.group(1).strip()
+        if inner and (re.search(r"\s", inner) or sum(ch.isalpha() for ch in inner) >= 2):
+            found.append((m.start(), inner))
+    found += [(m.start(), m.group(0)) for m in _CAPS.finditer(subject)]
+    return [lit for _, lit in sorted(found, key=lambda x: x[0])]
 
 
 def _canon(num: str) -> str:
@@ -57,21 +86,23 @@ def _is_number(lit: str) -> bool:
 
 
 def _contains(hay: str, needle: str) -> bool:
-    """needle in hay as a whole token: a word character, or a digit with its separators, may not touch an edge
-    (1971 is not in 19710, 1,000 is not in 11,000 or 1,000,000, 998 is not in 1998)."""
+    """needle in hay as a whole token: a word character, or a digit with its separators (, . /), may not touch an edge
+    (1971 is not in 19710, 1,000 is not in 11,000 or 1,000,000, 998 is not in 1998, 26/11 is not in 26/11/2008).
+    Case-sensitive: NATO is not in "Nato"."""
     if not needle:
         return False
-    head = ("(?<!\\w)" if needle[:1].isalnum() else "") + ("(?<!\\d[.,])" if needle[:1].isdigit() else "")
-    tail = ("(?!\\w)" if needle[-1:].isalnum() else "") + ("(?![.,]\\d)" if needle[-1:].isdigit() else "")
+    head = ("(?<!\\w)" if needle[:1].isalnum() else "") + ("(?<!\\d[.,/])" if needle[:1].isdigit() else "")
+    tail = ("(?!\\w)" if needle[-1:].isalnum() else "") + ("(?![.,/]\\d)" if needle[-1:].isdigit() else "")
     return re.search(head + re.escape(needle) + tail, hay) is not None
 
 
 def _covers(claim_text: str, lit: str) -> bool:
-    """A claim's text covers an on-screen literal: a number by its digit string (so 5 000 is never 3,000), a quoted
-    fragment by being contained in the claim text."""
+    """A claim's text covers an on-screen literal: a number by its digit string (so 5 000 is never 3,000; a number inside
+    a slash date of the claim text does not count), a slash date, a quoted fragment or an ALL-CAPS label by being
+    contained in the claim text as a whole token (case-sensitive)."""
     text = norm(claim_text)
     if _is_number(lit):
-        return any(_canon(m.group(0)) == _canon(lit) for m in _DIGITS.finditer(text))
+        return any(_canon(num) == _canon(lit) for _, num in _numbers(text))
     return _contains(text, norm(lit))
 
 
@@ -227,6 +258,58 @@ def check(doc: dict, chapter_text: str, shot_plans: list) -> list:
                 lost += [h for h in _declared(c.get("hedge") if isinstance(c.get("hedge"), str) else None)
                          if not _on_screen(s.get("subject"), h) and h not in lost]
             out += [f'shot {sid}: on-screen {lit} drops the hedge "{h}"' for h in lost]
+    return out
+
+
+def manifest_problems(doc, manifest, film_no) -> list:
+    """The series manifest (`series-scaffold`'s manifest.json, schema eav.series-manifest/1) binds the ledger's source to
+    the manuscript: film N is chapter N, so the ledger's `source.sha256` must equal the manifest's sha256 of chapter
+    `film_no`'s text. One line per problem; empty means bound. A malformed manifest, a film with no (or more than one)
+    chapter row and a sha256 that is not 64 lowercase hex digits are problems. So is a hand-typed stub: an empty
+    `title` or `source_ref`, a `manuscript_sha256` that is not 64 lowercase hex digits (the scaffold library may record
+    null; such a manifest never binds), a row whose `n` is not a whole number, or a row whose `file` is not
+    `chapters/<digits>.txt` naming that n (any zero padding). Pure: reads nothing from disk (the release pack re-hashes
+    the chapter file itself)."""
+    if not isinstance(manifest, dict):
+        return ["manifest: the manifest is not a JSON object"]
+    out = []
+    if manifest.get("schema") != MANIFEST_SCHEMA:
+        out.append(f"manifest: schema must be {MANIFEST_SCHEMA}")
+    for key in ("title", "source_ref"):
+        if not isinstance(manifest.get(key), str) or not manifest[key].strip():
+            out.append(f"manifest: {key} must be a non-empty string (series-scaffold writes it)")
+    ms = manifest.get("manuscript_sha256")
+    if not isinstance(ms, str) or not _SHA256.fullmatch(ms):
+        out.append(f"manifest: manuscript_sha256 {ms!r} is not 64 lowercase hex digits; rerun series-scaffold from the "
+                   "CLI, which pins the manuscript file's bytes")
+    rows = manifest.get("chapters")
+    if not isinstance(rows, list):
+        return out + ["manifest: chapters must be a list of {n, file, sha256}"]
+    if not isinstance(film_no, int) or isinstance(film_no, bool):
+        return out + [f"manifest: film must be a whole number, got {film_no!r}"]
+    for i, r in enumerate(rows):
+        if not isinstance(r, dict) or not isinstance(r.get("sha256"), str) or not _SHA256.fullmatch(r["sha256"]):
+            out.append(f"manifest: chapter row #{i + 1} has no sha256 of 64 lowercase hex digits")
+        if not isinstance(r, dict):
+            continue
+        n = r.get("n")
+        if not isinstance(n, int) or isinstance(n, bool):
+            out.append(f"manifest: chapter row #{i + 1}: n {n!r} is not a whole number")
+            continue
+        f = _CHAPTER_FILE.fullmatch(r["file"]) if isinstance(r.get("file"), str) else None
+        if not f or int(f.group(1)) != n:
+            out.append(f"manifest: chapter row #{i + 1}: file {r.get('file')!r} is not chapters/NN.txt of chapter {n}")
+    mine = [r for r in rows if isinstance(r, dict) and isinstance(r.get("n"), int) and not isinstance(r.get("n"), bool)
+            and r["n"] == film_no]
+    if not mine:
+        return out + [f"manifest: no chapter {film_no} row, so film {film_no}'s source is not bound to the manuscript"]
+    if len(mine) > 1:
+        return out + [f"manifest: more than one chapter {film_no} row"]
+    src = doc.get("source") if isinstance(doc, dict) and isinstance(doc.get("source"), dict) else {}
+    want = mine[0].get("sha256")
+    if src.get("sha256") != want:
+        out.append(f"manifest: the ledger's source.sha256 {src.get('sha256')!r} is not chapter {film_no}'s text in the "
+                   f"manifest ({str(want)[:12]}...); point source.path at {mine[0].get('file')} and pin its sha256")
     return out
 
 

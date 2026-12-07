@@ -59,8 +59,9 @@ What it does not do:
 ## 2. Scaffold the book
 
 `series-scaffold` turns a book manuscript into the series folder the `series` adapter reads. It writes text only:
-`outline.md` and `episodes/NN.md`. It never writes `factcheck.json` (the reviewer supplies it) or a rights file (the
-owner signs the scripts off). It refuses to overwrite, so use a new `--out` folder.
+`outline.md`, `episodes/NN.md`, `chapters/NN.txt` and `manifest.json` (see "The manifest" below). It never writes
+`factcheck.json` (the reviewer supplies it) or a rights file (the owner signs the scripts off). It refuses to
+overwrite, so use a new `--out` folder.
 
     series-scaffold --manuscript FILE --heading-re RE --title T --language en --source-ref REF --out DIR
                     [--expect N] [--only N ...] [--story FILE.json]
@@ -91,13 +92,39 @@ owner signs the scripts off). It refuses to overwrite, so use a new `--out` fold
 - After scaffolding: the reviewer writes `factcheck.json` beside `outline.md`, the owner signs the scripts off, then
   `source ... --series` builds the export.
 
+### The manifest
+
+The scaffold also writes, for each chapter it scaffolds, `chapters/NN.txt` (NN padded like `episodes/NN.md`): exactly
+the chapter text the scripts were verified against, as UTF-8 bytes with no newline translation. Last of all it writes
+`manifest.json` (schema `eav.series-manifest/1`; written last, so an interrupted run leaves none):
+
+    {"schema": "eav.series-manifest/1", "title": T, "source_ref": REF,
+     "manuscript_sha256": "<sha256 of the manuscript file's bytes>",
+     "chapters": [{"n": 14, "file": "chapters/14.txt", "sha256": "<sha256 of that file's bytes>"}]}
+
+`--only` writes only the chosen chapters' texts and rows. Like the scripts, an existing `chapters/NN.txt` or
+`manifest.json` is never overwritten, and everything is checked before anything is written. Film N is chapter N (the
+title holds one film per chapter, `film-14` is chapter 14), and the manifest is what binds a film's claims ledger to
+that chapter: copy `manifest.json` and `chapters/` unchanged into the title root, point the ledger's `source.path` at
+`chapters/NN.txt` and pin its sha256 (the manifest row's). The binding is the sha256, not the path. The scaffold
+prints this copy step; with `--out DIR`, from wherever DIR is named:
+
+    cp -r DIR/manifest.json DIR/chapters <title root>/
+
+What is checked (a present manifest alone proves nothing; a hand-typed stub fails): `claims` and `series-pack` require
+the schema, a non-empty `title` and `source_ref`, a `manuscript_sha256` of 64 lowercase hex digits (the library
+function may record null when no manuscript bytes were given; such a manifest never binds), and every row with a whole
+number `n`, a 64-hex `sha256` and `file` equal to `chapters/<digits>.txt` naming that `n` (any zero padding). The
+release pack also re-hashes `<title root>/chapters/NN.txt` against the row and holds when the file is missing or
+changed, and records the manifest's path, its sha256 and its `manuscript_sha256` in `release-pack.json` (`manifest`).
+
 ## 3. Claims ledger
 
 Every date, number, quotation and map label a film puts on screen must trace to the book. The ledger lives at
 `film/film-NN/claims.json` (schema `eav.claims/1`):
 
     {"schema": "eav.claims/1", "film": 14,
-     "source": {"path": "source/chapter-14.txt", "sha256": "<sha256 of the chapter file's raw bytes>"},
+     "source": {"path": "chapters/14.txt", "sha256": "<sha256 of the chapter file's raw bytes>"},
      "people": ["<real people the book names>"],
      "claims": [{"id": "c1", "shot": "<scene_id>-<n>", "kind": "date|number|quote|label",
                  "text": "<exactly what is shown>", "cite": "<verbatim sentence(s) of the chapter>",
@@ -105,10 +132,17 @@ Every date, number, quotation and map label a film puts on screen must trace to 
 
 `source.path` is relative to the title root (or absolute). `film` is a whole number and `people` a list of names. Run
 
-    python3 -m eav.cli claims --root R --film N
+    python3 -m eav.cli claims --root R --film N [--manifest PATH]
 
 It prints one line per problem and exits 5 when there is any; a missing ledger, an unreadable chapter text or a film not
 in `plan.json` exits 2. It also prints the shot lint's `L12?` advice for `people`. It never edits a ledger or a plan.
+
+Manifest binding: with `--manifest PATH`, or `<root>/manifest.json` when that file exists, the ledger's
+`source.sha256` must equal the manifest's sha256 of chapter N (film N). A different text, a film with no chapter row or
+anything "The manifest" (section 2) lists as checked is a problem line (exit 5); a named manifest that is missing or
+unreadable is one too. With no manifest at all, `claims` prints "claims: no manifest.json; the
+release pack will hold until the source is bound" and its exit status is unchanged, but the release pack holds: it
+requires the manifest.
 
 Rules (all by comparison with the book's own words):
 
@@ -123,10 +157,28 @@ Rules (all by comparison with the book's own words):
   never drops the book's hedge.
 - The screen keeps the hedge: the shot's subject must carry each declared hedge as a word (a card reading "3,000
   KILLED" with hedge "reportedly" fails).
-- Every on-screen literal of a shot's subject needs a claim for that shot. A number of 3+ characters (digits with
-  commas or dots inside; a number grouped with spaces, no-break or thin spaces, such as "5 000", is one number) is
-  covered only by a claim whose text holds the same number (same digits, thousands separators ignored, so "5 000" is
-  never "3,000"). A double-quoted fragment is covered by any claim text that contains it.
+- Every on-screen literal of a shot's subject needs a claim for that shot. The literals err on the safe side
+  (anything that may read as a fact on screen):
+  - Every number of any length, 1 and 2 digits included ("26", "40"): digits with commas or dots inside ("3,000",
+    "1.5", "26.11.08"); a number grouped with spaces, no-break or thin spaces, such as "5 000", is one number. It is
+    covered only by a claim whose text holds the same number (same digits, thousands separators ignored, so "5 000" is
+    never "3,000"). Shot numbers and ordinals written in a subject ("shot 3", "the 2nd reel") are literals too, by
+    design: leave them out of the subject or cite them. Digits of other scripts are digits (a Bengali "১৯৭১" is a
+    literal and is covered only by the same digits).
+  - A date or ratio written with slashes ("26/11", "26/11/2008", "5,000/10,000", "1.26/11") is ONE literal, covered
+    only by a claim text holding it as a whole token ("26/11" is not covered by "26" or by "26/11/2008", and the
+    numbers 26 and 11 of a claim's "26/11" do not cover a lone "26").
+  - A double-quoted fragment ("..." or curly double quotes) is covered by any claim text that contains it. So is a
+    single-curly-quoted span (‘...’) whose opening mark does not follow a letter or digit, whose closing mark is not
+    followed by one, and which holds a space or 2+ letters: the apostrophe of "don’t" or "India’s" never opens a span
+    ("India’s 1998 test" has only the literal 1998).
+  - An ALL-CAPS token of 3+ ASCII capitals (NATO, ISRO, DRDO) is a label, covered by a claim text holding it as a
+    whole token, case-sensitive ("Nato" in the book does not cover NATO on screen). "I", "TV" and other 2-letter
+    tokens are not labels. An ALL-CAPS hedge word on screen ("REPORTEDLY") is a label too and the book's
+    "Reportedly" cannot cite it: write the hedge in the book's case.
+  - Production jargon in a shot subject counts too: a lens size ("35mm" gives 35), an aspect ratio ("16:9" gives 16
+    and 9), screenplay capitals (EXT, DAY, POV, INT) are on-screen literals under these rules. Rewrite the subject so
+    the jargon is not in it (camera notes belong in the plan's framing and camera fields), or cite it.
 - `kind` is one of date, number, quote, label; ids are unique; `shot` must be a shot of the film's approved shot
   plans. A missing, unreadable or unapproved shot plan is a problem line.
 
@@ -172,10 +224,21 @@ profile or a heavily stylised face can slip through), so the owner's pick and re
 
 ### Trap: where the release pack's face verdicts come from
 
-The release pack accepts only verdicts written by `facegate --expect-no-face --out qc/faces/<scene>`. A rerun of `qc`
-writes a verdict without `expect_no_face`, and the pack then holds that shot. After any `qc` rerun, run `facegate
---expect-no-face --out qc/faces/<scene>` again over the scene's picked stills. A picked still's file name must be
-`<scene>-<n>` (scene id and shot number): the pack finds each shot's still by that stem.
+The release pack reads `qc/faces/<scene>/<key>.face.json`, where `<key>` is the shot key `<scene>-<n>` for a still (a
+clip keeps its own take key), and accepts it only when it was judged with `expect_no_face` and records the sha256 of the
+current pick. `facegate` names each verdict after the file's stem and has no `--key` option, and a pick is a candidate
+file named `<key>--cN`, so gating the picks themselves writes `<key>--cN.face.json`, which the pack never reads. Gate
+the assembled stills instead: `film --shots` links every picked still into `film/film-NN/stills/` as `<scene>-<n>`
+(a hard link, else a copy, so its sha256 equals the pick's). From `software/`, like every command here:
+
+    python3 -m eav.cli facegate <title>/film/film-NN/stills/<scene>-<n>.png ... --out <title>/qc/faces/<scene> --expect-no-face
+
+(or the whole `<title>/film/film-NN/stills/` folder; verdicts of other scenes' stills then land in that folder too and are
+ignored). For a Wan shot, gate the picked chain's clips (`<title>/film_clips/<job>/clips/<k>.mp4`) into the same folder. Never
+rename a pick to `<scene>-<n>`: the pick record names `<key>--cN`, and a renamed pick stops every reader of the picks.
+Re-run `film --shots` first when a pick changed since the last assembly (the old link would be judged, and the pack
+then calls the verdict stale). A rerun of `qc` rewrites the same verdict files without `expect_no_face`, and the pack
+then holds those shots: after any `qc` rerun, run the `facegate --expect-no-face` line again.
 
 ## 5. Season release order (optional)
 
@@ -208,7 +271,7 @@ The pack holds unless all four pass:
 
 | Key | Passes when |
 | --- | --- |
-| `claims_ok` | the claims gate (section 3) finds no problem: ledger present, every shot plan approved and unchanged |
+| `claims_ok` | the claims gate (section 3) finds no problem: ledger present, every shot plan approved and unchanged, and the series manifest (`<title>/manifest.json`, required: a missing or unreadable one holds) binds the ledger's source to film N's chapter |
 | `faceless_ok` | every CURRENT picked medium (the picked still of a still shot, every clip of a Wan chain, as `film --shots` would assemble them now) has a `qc/faces/<scene>/<key>.face.json` judged with `expect_no_face`, passing, no review finding, `faces_found` 0, at least one frame sampled, AND recording the sha256 of that very file. A replaced still (its old verdict is "stale"), a pick with no verdict ("missing"), a chain with only some clips judged ("partly judged"), an unreadable image or verdict and a pick the reader cannot find all hold |
 | `sensitivity` | every item of `references/series-sensitivity.json` is `cleared`; the owner clears them in `film-NN/sensitivity.json` as `{"cleared": [ids], "by", "quote"}` (a missing or malformed file clears nothing) |
 | `clearance_ok` | the owner's clearance file (default `<title>/clearance.json`, an `eav.source-clearance/1` block) verifies against its evidence and the policy and covers every active region (IN, US, GB, SG, PH, TH); a missing or malformed file holds, with a reason starting "clearance" |

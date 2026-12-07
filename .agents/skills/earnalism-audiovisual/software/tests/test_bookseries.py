@@ -1,5 +1,6 @@
 """bookseries: a book manuscript to a series scaffold (outline + one verbatim, cited script per chapter). Synthetic
 manuscript under tmp_path; nothing here reads production or the network."""
+import hashlib
 import json
 
 import pytest
@@ -119,7 +120,8 @@ def test_only_writes_just_that_chapter(tmp_path):
 def test_scaffold_never_writes_factcheck_or_rights(tmp_path):
     _scaffold(tmp_path, story={1: ["a", "b"]})
     names = sorted(p.relative_to(tmp_path / "out").as_posix() for p in (tmp_path / "out").rglob("*") if p.is_file())
-    assert names == ["episodes/01.md", "episodes/02.md", "episodes/03.md", "outline.md"]
+    assert names == ["chapters/01.txt", "chapters/02.txt", "chapters/03.txt", "episodes/01.md", "episodes/02.md",
+                     "episodes/03.md", "manifest.json", "outline.md"]
     assert not any("factcheck" in n or "rights" in n or "signoff" in n for n in names)
 
 
@@ -293,3 +295,87 @@ def test_cli_verify_runs_the_strict_check_on_every_episode_and_writes_nothing(tm
 def test_cli_scaffold_still_needs_its_inputs_when_not_verifying(tmp_path, capsys):
     code, text = _run(capsys, "series-scaffold", *_book(tmp_path))
     assert code == 2 and "--out" in text
+
+
+# ------------------------------------------------------------------------------------------------ final fix: manifest
+def _sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def test_scaffold_writes_each_chapter_text_and_a_manifest_binding_them(tmp_path):
+    ms_sha = _sha(MANUSCRIPT.encode())
+    res = _scaffold(tmp_path, manuscript_sha256=ms_sha)
+    out = tmp_path / "out"
+    assert res["manifest"] == out / "manifest.json"
+    m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert m["schema"] == "eav.series-manifest/1" and m["title"] == "A Synthetic Book"
+    assert m["source_ref"] == "synthetic-book" and m["manuscript_sha256"] == ms_sha
+    assert [r["n"] for r in m["chapters"]] == [1, 2, 3]
+    for ch, row in zip(_chapters(), m["chapters"]):
+        assert row["file"] == f"chapters/{ch.n:02d}.txt"
+        raw = (out / row["file"]).read_bytes()
+        assert raw == ch.text.encode("utf-8")            # exactly the text the scaffold verified the script against
+        assert row["sha256"] == _sha(raw)
+
+
+def test_manifest_sha_is_what_the_claims_gate_hashes(tmp_path):
+    from eav import claims
+    _scaffold(tmp_path)
+    out = tmp_path / "out"
+    row = json.loads((out / "manifest.json").read_text(encoding="utf-8"))["chapters"][1]
+    text = (out / row["file"]).read_bytes().decode("utf-8")
+    doc = {"schema": "eav.claims/1", "film": 2, "people": [], "claims": [],
+           "source": {"path": row["file"], "sha256": row["sha256"]}}
+    assert claims.check(doc, text, []) == []
+
+
+def test_manifest_without_a_manuscript_sha_records_null(tmp_path):
+    _scaffold(tmp_path)
+    assert json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))["manuscript_sha256"] is None
+    with pytest.raises(ValueError, match="manuscript_sha256"):
+        _scaffold(tmp_path / "x", manuscript_sha256="not-a-sha")
+
+
+def test_only_writes_just_that_chapters_text_and_row(tmp_path):
+    _scaffold(tmp_path, only={2})
+    out = tmp_path / "out"
+    assert sorted(p.name for p in (out / "chapters").iterdir()) == ["02.txt"]
+    m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert [(r["n"], r["file"]) for r in m["chapters"]] == [(2, "chapters/02.txt")]
+
+
+@pytest.mark.parametrize("present", ["manifest.json", "chapters/02.txt"])
+def test_an_existing_manifest_or_chapter_text_is_never_overwritten(tmp_path, present):
+    out = tmp_path / "out"
+    (out / "chapters").mkdir(parents=True)
+    (out / present).write_text("theirs", encoding="utf-8")
+    with pytest.raises(ValueError, match="already exists"):
+        _scaffold(tmp_path)
+    assert (out / present).read_text(encoding="utf-8") == "theirs"
+    assert not (out / "outline.md").exists() and not (out / "episodes").exists()   # checked before anything is written
+
+
+def test_cli_scaffold_pins_the_manuscript_bytes_in_the_manifest(tmp_path, capsys):
+    ms = tmp_path / "book.md"
+    raw = MANUSCRIPT.replace("\n", "\r\n").encode("utf-8")
+    ms.write_bytes(raw)
+    out = tmp_path / "scaf"
+    code, text = _run(capsys, "series-scaffold", "--manuscript", str(ms), "--heading-re", HEADING, "--title", "T",
+                      "--language", "en", "--source-ref", "r", "--out", str(out), "--only", "3")
+    assert code == 0, text
+    m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert m["manuscript_sha256"] == _sha(raw) and [r["n"] for r in m["chapters"]] == [3]
+    assert (out / "chapters" / "03.txt").read_bytes() == b"Only one paragraph here."
+    assert "manifest" in text
+    assert f"cp -r {out / 'manifest.json'} {out / 'chapters'} <title root>/" in text   # the exact copy step
+    from eav import claims
+    doc = {"source": {"sha256": m["chapters"][0]["sha256"]}}
+    assert claims.manifest_problems(doc, m, 3) == []                                  # a real scaffold's manifest binds
+
+
+def test_a_library_scaffold_without_the_manuscript_sha_does_not_bind(tmp_path):
+    from eav import claims
+    _scaffold(tmp_path)
+    m = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))
+    out = claims.manifest_problems({"source": {"sha256": m["chapters"][0]["sha256"]}}, m, 1)
+    assert any("manuscript_sha256" in line for line in out), out

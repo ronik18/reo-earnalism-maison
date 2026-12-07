@@ -93,7 +93,7 @@ def test_malformed_documents_are_problem_lines_not_crashes():
 
 def test_onscreen_literals():
     s = 'a card "Hello there" dated 1971, 3,000 dead, 1.5 m, year 12, room 7'
-    assert claims.onscreen_literals(s) == ["Hello there", "1971", "3,000", "1.5"]
+    assert claims.onscreen_literals(s) == ["Hello there", "1971", "3,000", "1.5", "12", "7"]
     assert claims.onscreen_literals("no figures") == []
     assert "x y" in claims.onscreen_literals("sign “x y”")
 
@@ -167,7 +167,10 @@ def test_i3_the_screen_keeps_the_hedge():
     item = _num(hedge="reportedly")
     out = _one(ch, [item], "a card 3,000 KILLED")
     assert 'shot s1-1: on-screen 3,000 drops the hedge "reportedly"' in out
-    assert _one(ch, [item], "a card REPORTEDLY 3,000 killed") == []
+    assert _one(ch, [item], "a card 3,000 killed") == ['shot s1-1: on-screen 3,000 drops the hedge "reportedly"']
+    assert _one(ch, [item], "a card Reportedly 3,000 killed") == []
+    # an ALL-CAPS word is a label literal (final fix I3): the book's "Reportedly" cannot cite "REPORTEDLY"
+    assert "shot s1-1: on-screen REPORTEDLY has no claim" in _one(ch, [item], "a card REPORTEDLY 3,000 killed")
 
 
 def test_round2_an_abbreviation_or_initial_does_not_end_the_hedged_sentence():
@@ -323,3 +326,192 @@ def test_round4_genuine_ends_still_split_and_safe_merges_are_documented():
                "Reportedly there were tents, carts etc. Then 3,000 died."):
         out = _one(ch, [_num(cite=cite, hedge=None)], "a tally 3,000")
         assert 'claim c1: drops the book\'s hedge "reportedly"' in out, ch
+
+
+# ----------------------------------------------------------------------------- final fix: the manifest binds the source
+OTHER = "A different chapter: the treaty was signed in 1950."
+
+
+def _sha(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _manifest(rows):
+    return {"schema": "eav.series-manifest/1", "title": "T", "source_ref": "r", "manuscript_sha256": "ab" * 32,
+            "chapters": [{"n": n, "file": f"chapters/{n:02d}.txt", "sha256": sha} for n, sha in rows]}
+
+
+def test_manifest_binds_the_ledger_source_to_the_films_chapter():
+    assert claims.manifest_problems(_doc([]), _manifest([(1, _sha(CHAPTER)), (2, _sha(OTHER))]), 1) == []
+
+
+def test_a_ledger_bound_to_another_text_than_the_manifests_chapter_fails():
+    out = claims.manifest_problems(_doc([], chapter=OTHER), _manifest([(1, _sha(CHAPTER))]), 1)
+    assert len(out) == 1 and "chapter 1" in out[0] and "manifest" in out[0]
+
+
+def test_a_ledger_for_film_3_pointing_at_chapter_14s_text_fails():
+    m = _manifest([(3, _sha(CHAPTER)), (14, _sha(OTHER))])
+    assert claims.manifest_problems(_doc([], chapter=OTHER, film=14), m, 14) == []
+    out = claims.manifest_problems(_doc([], chapter=OTHER, film=3), m, 3)
+    assert len(out) == 1 and "chapter 3" in out[0]
+
+
+@pytest.mark.parametrize("manifest, film, needle", [
+    ({**_manifest([(1, _sha(CHAPTER))]), "schema": "eav.series-outline/1"}, 1, "schema"),
+    (_manifest([(2, _sha(CHAPTER))]), 1, "no chapter 1"),
+    (_manifest([(1, "XYZ")]), 1, "sha256"),
+    (_manifest([(1, _sha(CHAPTER).upper())]), 1, "sha256"),
+    (_manifest([(1, _sha(CHAPTER)), (1, _sha(CHAPTER))]), 1, "more than one"),
+    ({**_manifest([]), "chapters": "all"}, 1, "chapters"),
+    ([1], 1, "JSON object"),
+    (_manifest([(1, _sha(CHAPTER))]), True, "film"),
+])
+def test_a_malformed_manifest_is_a_problem(manifest, film, needle):
+    out = claims.manifest_problems(_doc([]), manifest, film)
+    assert out and any(needle in line for line in out), out
+
+
+def test_a_ledger_without_a_source_sha_fails_the_binding():
+    doc = _doc([])
+    doc["source"] = {"path": "source/ch.txt"}
+    assert claims.manifest_problems(doc, _manifest([(1, _sha(CHAPTER))]), 1)
+
+
+def _manifest_file(path, rows):
+    path.write_text(json.dumps(_manifest(rows)), encoding="utf-8")
+    return path
+
+
+def test_claims_cli_uses_the_default_manifest_at_the_title_root(tmp_path):
+    root, run = _cli_title(tmp_path)
+    _write(root, _doc([]))
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 0 and "no manifest.json" in out and "release pack will hold" in out, out
+    _manifest_file(root / "manifest.json", [(1, _sha(CHAPTER))])
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 0 and "no manifest.json" not in out, out
+    _manifest_file(root / "manifest.json", [(1, _sha(OTHER))])
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 5 and "manifest" in out and "chapter 1" in out, out
+
+
+def test_claims_cli_manifest_option(tmp_path):
+    root, run = _cli_title(tmp_path)
+    _write(root, _doc([]))
+    _manifest_file(root / "manifest.json", [(1, _sha(OTHER))])             # the default is ignored when one is named
+    good = _manifest_file(tmp_path / "elsewhere.json", [(1, _sha(CHAPTER))])
+    code, out = run("claims", "--root", root, "--film", 1, "--manifest", good)
+    assert code == 0, out
+    code, out = run("claims", "--root", root, "--film", 1, "--manifest", tmp_path / "absent.json")
+    assert code == 5 and "manifest" in out and "Traceback" not in out, out
+    (tmp_path / "torn.json").write_text("{torn", encoding="utf-8")
+    code, out = run("claims", "--root", root, "--film", 1, "--manifest", tmp_path / "torn.json")
+    assert code == 5 and "manifest" in out and "Traceback" not in out, out
+
+
+# ----------------------------------------------------------------------------- final fix I3: the safe side of literals
+def test_one_and_two_digit_figures_are_literals_too():
+    assert claims.onscreen_literals("26 dead, 40 wounded") == ["26", "40"]
+    assert claims.onscreen_literals("shot 3 of the 2nd reel") == ["3", "2"]      # shot numbers and ordinals too, by design
+    ch = "Then 26 died and 40 were hurt."
+    out = _one(ch, [_num(text="26", cite="Then 26 died and 40 were hurt.")], "a tally 26 dead, 40 hurt")
+    assert out == ["shot s1-1: on-screen 40 has no claim"]
+
+
+def test_a_slash_date_is_one_literal_covered_only_as_a_whole_token():
+    assert claims.onscreen_literals("the attacks of 26/11 began") == ["26/11"]
+    assert claims.onscreen_literals("dated 26/11/2008 and 1/2") == ["26/11/2008", "1/2"]
+    assert claims.onscreen_literals("a stamp 26.11.08") == ["26.11.08"]           # dotted: one number, as before
+    assert claims._covers("the 26/11 attacks", "26/11")
+    for text in ("26", "11", "26/11/2008", "126/11", "26/110", "26 11"):
+        assert not claims._covers(text, "26/11"), text
+    assert not claims._covers("the 26/11 attacks", "26")                         # a date is not its numbers
+    assert not claims._covers("the 26/11 attacks", "11")
+    ch = "The attacks of 26/11 shook the city."
+    item = _claim(kind="date", text="26/11", cite="The attacks of 26/11 shook the city.")
+    assert _one(ch, [item], "a card 26/11") == []
+    assert _one(ch, [{**item, "text": "26"}], "a card 26/11") != []
+
+
+def test_single_curly_quote_spans_are_quoted_literals_but_apostrophes_are_not():
+    assert claims.onscreen_literals("a sign ‘no entry’ at the gate") == ["no entry"]
+    assert claims.onscreen_literals("a banner ‘Quit’ on the wall") == ["Quit"]
+    assert claims.onscreen_literals("India’s 1998 test") == ["1998"]
+    assert claims.onscreen_literals("don’t, won’t and the people’s ‘a’") == []
+    assert claims.onscreen_literals("rock‘n’roll records") == []
+    assert claims.onscreen_literals("the ‘don’t go’ card") == ["don’t go"]
+    ch = "The banner read ‘no entry’ that day."
+    item = _claim(kind="quote", text="‘no entry’", cite="The banner read ‘no entry’ that day.")
+    assert _one(ch, [item], "a banner ‘no entry’") == []
+    assert _one(ch, [], "a banner ‘no entry’") == ["shot s1-1: on-screen no entry has no claim"]
+
+
+def test_all_caps_tokens_of_three_letters_are_label_literals_case_sensitive():
+    assert claims.onscreen_literals("a map labelled NATO and ISRO, DRDO-built") == ["NATO", "ISRO", "DRDO"]
+    assert claims.onscreen_literals("I watch TV at UN house") == []
+    assert claims.onscreen_literals("an ÉTAT sign and NATOs") == []               # whole ASCII tokens only
+    assert claims._covers("the NATO alliance", "NATO")
+    assert not claims._covers("the Nato alliance", "NATO") and not claims._covers("NATOs", "NATO")
+    ch = "The NATO alliance met. The Nato line held."
+    assert _one(ch, [_claim(kind="label", text="NATO", cite="The NATO alliance met.")], "a map labelled NATO") == []
+    out = _one(ch, [_claim(kind="label", text="Nato", cite="The Nato line held.")], "a map labelled NATO")
+    assert out == ["shot s1-1: on-screen NATO has no claim"]
+
+
+def test_literals_keep_the_order_of_appearance_across_kinds():
+    s = "ISRO on 26/11, ‘go home’ 7 times, \"stay\" 1,500"
+    assert claims.onscreen_literals(s) == ["ISRO", "26/11", "go home", "7", "stay", "1,500"]
+
+
+def test_other_script_digits_are_digits_as_before():
+    """`\\d` on str matches Unicode digits: Bengali digits make a literal, as they did before this change (recorded)."""
+    assert claims.onscreen_literals("year ১৯৭১ and ১২ men") == ["১৯৭১", "১২"]
+    assert claims._covers("in ১৯৭১", "১৯৭১") and not claims._covers("in 1971", "১৯৭১")
+
+
+# ----------------------------------------------------------------------------- final fix round 1: a stub manifest fails
+def _row(**over):
+    m = _manifest([(1, _sha(CHAPTER))])
+    m["chapters"][0].update(over)
+    return m
+
+
+@pytest.mark.parametrize("manifest, needle", [
+    ({**_manifest([(1, _sha(CHAPTER))]), "title": ""}, "title"),
+    ({k: v for k, v in _manifest([(1, _sha(CHAPTER))]).items() if k != "title"}, "title"),
+    ({**_manifest([(1, _sha(CHAPTER))]), "source_ref": "  "}, "source_ref"),
+    ({**_manifest([(1, _sha(CHAPTER))]), "manuscript_sha256": None}, "manuscript_sha256"),
+    ({**_manifest([(1, _sha(CHAPTER))]), "manuscript_sha256": "AB" * 32}, "manuscript_sha256"),
+    (_row(file="chapters/02.txt"), "chapters/NN.txt"),
+    (_row(file="source/ch.txt"), "chapters/NN.txt"),
+    (_row(file="chapters/01.md"), "chapters/NN.txt"),
+    (_row(file="../chapters/01.txt"), "chapters/NN.txt"),
+    (_row(file=None), "chapters/NN.txt"),
+    (_row(n=1.0), "whole number"),
+    (_row(n=True), "whole number"),
+])
+def test_a_hand_typed_stub_manifest_is_a_problem(manifest, needle):
+    out = claims.manifest_problems(_doc([]), manifest, 1)
+    assert out and any(needle in line for line in out), out
+
+
+def test_the_file_width_comes_from_the_rows_own_name():
+    for name in ("chapters/1.txt", "chapters/01.txt", "chapters/001.txt"):
+        assert claims.manifest_problems(_doc([]), _row(file=name), 1) == [], name
+
+
+def test_a_slash_ratio_of_grouped_numbers_is_one_coverable_literal():
+    assert claims.onscreen_literals("a tally 5,000/10,000 men") == ["5,000/10,000"]
+    assert claims.onscreen_literals("a stamp 1.26/11 here") == ["1.26/11"]
+    assert claims.onscreen_literals("the attacks of 26/11.") == ["26/11"]
+    ch = "Of them 5,000/10,000 returned. The file 1.26/11 was lost."
+    ratio = _claim(kind="number", text="5,000/10,000", cite="Of them 5,000/10,000 returned.")
+    stamp = _claim(kind="label", text="1.26/11", cite="The file 1.26/11 was lost.")
+    assert _one(ch, [ratio], "a tally 5,000/10,000") == []
+    assert _one(ch, [], "a tally 5,000/10,000") == ["shot s1-1: on-screen 5,000/10,000 has no claim"]
+    out = _one(ch, [{**ratio, "text": "5,000"}], "a tally 5,000/10,000")   # a part is neither the token nor its cover
+    assert "shot s1-1: on-screen 5,000/10,000 has no claim" in out and any("does not appear in its cite" in x for x in out)
+    assert _one(ch, [stamp], "a card 1.26/11") == []
+    assert _one(ch, [], "a card 1.26/11") == ["shot s1-1: on-screen 1.26/11 has no claim"]
+    assert not claims._covers("file 21.26/11", "1.26/11") and not claims._covers("5,000/10,0000", "5,000/10,000")
