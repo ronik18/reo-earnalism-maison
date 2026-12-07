@@ -1,0 +1,135 @@
+{
+  "scenes": [
+    "f01s014",
+    "f01s015",
+    "f01s021",
+    "f01s023",
+    "f01s026",
+    "f01s027"
+  ],
+  "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+  "min_vram_gib": 30,
+  "gpu_fallback": "none",
+  "items": [
+    {
+      "key": "f01s014-9-t2",
+      "shot": 9,
+      "image": "f01s014-9.png",
+      "continue_from": null,
+      "seed": 74010,
+      "width": 1280,
+      "height": 704,
+      "prompt": "The balance beam sways very slightly and settles, the coin pan low and the sheet pan high; he looks down at it without expression. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s014-9-t2-c1",
+      "shot": 9,
+      "image": null,
+      "continue_from": "f01s014-9-t2",
+      "seed": 74011,
+      "width": 1280,
+      "height": 704,
+      "prompt": "His right hand slowly lifts the folded sheet straight up out of the high pan and lowers it beside the stack; the scale keeps its size and shape. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s015-5-t2",
+      "shot": 5,
+      "image": "f01s015-5.png",
+      "continue_from": null,
+      "seed": 74020,
+      "width": 1280,
+      "height": 704,
+      "prompt": "Both men bow slowly from the waist toward the narrator and straighten; he gives a small pleased nod. Nothing new enters the frame. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s015-5-t2-c1",
+      "shot": 5,
+      "image": null,
+      "continue_from": "f01s015-5-t2",
+      "seed": 74021,
+      "width": 1280,
+      "height": 704,
+      "prompt": "The right-hand man holds the garland steady toward the narrator while the left keeps his palms joined; the narrator slowly lifts his chin. Nothing new enters the frame. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s021-3-t3",
+      "shot": 3,
+      "image": "f01s021-3.png",
+      "continue_from": null,
+      "seed": 74030,
+      "width": 1280,
+      "height": 704,
+      "prompt": "Kailas babu holds the blank sheet steady at chest height, his head dipping very slightly as he reads; the friend sits perfectly still. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s021-3-t3-c1",
+      "shot": 3,
+      "image": null,
+      "continue_from": "f01s021-3-t3",
+      "seed": 74031,
+      "width": 1280,
+      "height": 704,
+      "prompt": "Kailas babu slowly bows his head and shoulders lower while his left hand keeps hold of the sheet and his right hand rests; the sheet stays solid. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s023-10-t2",
+      "shot": 10,
+      "image": "f01s023-10.png",
+      "continue_from": null,
+      "seed": 74040,
+      "width": 1280,
+      "height": 704,
+      "prompt": "Kusum, tear-filled eyes fixed on the narrator, slowly lifts her chin and clenches her fists; she stays where she stands. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s023-10-t2-c1",
+      "shot": 10,
+      "image": null,
+      "continue_from": "f01s023-10-t2",
+      "seed": 74041,
+      "width": 1280,
+      "height": 704,
+      "prompt": "Kusum's shoulders shake slightly as she speaks, one arm slowly rising toward the narrator, who stays motionless in the doorway. Nothing new enters the frame. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s026-10-t2",
+      "shot": 10,
+      "image": "f01s026-10.png",
+      "continue_from": null,
+      "seed": 74050,
+      "width": 1280,
+      "height": 704,
+      "prompt": "Kailas babu slowly lifts his right hand in one gentle arc as he speaks, chin raised; Kusum tilts her head. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s026-10-t2-c1",
+      "shot": 10,
+      "image": null,
+      "continue_from": "f01s026-10-t2",
+      "seed": 74051,
+      "width": 1280,
+      "height": 704,
+      "prompt": "Kusum smiles, her shoulders lifting slightly and her hands resting together at her chest, while Kailas babu nods proudly. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s027-14-t3",
+      "shot": 14,
+      "image": "f01s027-14.png",
+      "continue_from": null,
+      "seed": 74060,
+      "width": 1280,
+      "height": 704,
+      "prompt": "Kailas babu, beaming, slowly lifts one arm to the side as if describing a scene while the narrator seated beside him listens with a gentle smile. Slow, gentle, steady motion. Static locked-off camera."
+    },
+    {
+      "key": "f01s027-14-t3-c1",
+      "shot": 14,
+      "image": null,
+      "continue_from": "f01s027-14-t3",
+      "seed": 74061,
+      "width": 1280,
+      "height": 704,
+      "prompt": "The narrator nods and smiles with one hand resting still while Kailas babu leans back laughing softly. Slow, gentle, steady motion. Static locked-off camera."
+    }
+  ]
+}
