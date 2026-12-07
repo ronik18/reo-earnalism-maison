@@ -1,0 +1,261 @@
+{
+  "scene_id": "f01s020",
+  "spine": "After 1962 the loss was felt as more than a military defeat: China's attack wounded Nehru's idea that free Asian nations could escape European power politics, and that felt betrayal outlived the battlefield as folklore.",
+  "seconds": 34.184,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 4.06,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a long table in a dim government records room, rows of plain buff files tied with faded red tape, an empty wooden chair pushed back, a brass desk light casting warm light, 1960s New Delhi, warm paper tones",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The emotional cost was not only institutional.",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 4.06,
+      "end": 9.864,
+      "framing": "close-up",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "sketch",
+      "wan_res": null,
+      "subject": "a realistic pencil portrait of Jawaharlal Nehru drawn on warm paper from a public-domain photograph",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Nehru had tied much of his public life to the belief that newly free Asian nations",
+        "sfx": [
+          "pencil on paper"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "sketch": {
+        "person": "JAWAHARLAL NEHRU",
+        "label": "JAWAHARLAL NEHRU|pencil illustration"
+      }
+    },
+    {
+      "n": 3,
+      "start": 9.864,
+      "end": 13.8,
+      "framing": "insert",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "an unlettered hand-inked map of Asia on warm paper, ink-blue coastlines and rivers, a ring of small brass weights resting along its western edge, warm side light, flat artwork seen from directly above",
+      "bible_refs": [],
+      "sound": {
+        "vo": "could avoid the brutal habits of European power politics.",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 13.8,
+      "end": 17.829,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a column of Indian soldiers in heavy greatcoats seen from far behind, walking down a snowbound Himalayan ridge at dawn, rifles slung, cold blue-grey light, 1962",
+      "bible_refs": [],
+      "sound": {
+        "vo": "China’s attack did not merely defeat Indian formations;",
+        "sfx": [
+          "mountain wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 17.829,
+      "end": 19.841,
+      "framing": "insert",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.03,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the same hand-inked map of Asia on warm paper, now torn in a long jagged line through the Himalaya, its torn edges curling, a brass weight lying on its side, flat artwork seen from directly above",
+      "bible_refs": [],
+      "sound": {
+        "vo": "it wounded an idea.",
+        "sfx": [
+          "paper tearing",
+          "mountain wind, fading"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 19.841,
+      "end": 25.651,
+      "framing": "wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "an abandoned sandbagged post on a high Himalayan ridge at dusk, snow streaming over the parapet, a frayed rope lifting in the wind, empty rocky slopes falling away, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "That wound explains the lasting bitterness of 1962 in Indian memory.",
+        "sfx": [
+          "mountain wind"
+        ],
+        "music": "silence"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720",
+      "plants": [
+        5
+      ]
+    },
+    {
+      "n": 7,
+      "start": 25.651,
+      "end": 28.492,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a staff-college sand table seen from above, a carved model of a mountain ridge with small plain wooden blocks for units, a wooden pointer laid across it, flat window daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Military defeat alone can be studied. Betrayal,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 28.492,
+      "end": 32.484,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "villagers seen from behind sitting in a circle around a lantern on a stone ledge at dusk in a Himalayan foothill village, an old storyteller seen from the back, warm lantern glow against a blue evening",
+      "bible_refs": [],
+      "sound": {
+        "vo": "once felt, becomes folklore.",
+        "sfx": [
+          "lantern flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 32.484,
+      "end": 34.184,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a brass hurricane lantern glowing on a stone ledge, its warm flame filling the frame centre, the blue evening beyond going dark",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [
+          "lantern flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 6,
+    "at": 24.9
+  },
+  "motifs": [
+    "the Atlas Table (warm paper, ink-blue lines, brass lamp), the film's spine, now carrying a hand-inked map of Asia that is then shown torn through the Himalaya",
+    "the 1962 ridge in cold blue-grey, now an abandoned sandbagged post with snow streaming over it (no soldier, no weapon in use)",
+    "Nehru as a pencil sketch drawn on screen (the film's only way to show him), here on his belief in a free Asia"
+  ],
+  "fidelity": "Checked against f01s020's text and the neighbouring scenes f01s019 (the nation's pulse changes after 1962, Krishna Menon resigns, defence spending rises) and f01s021 (a fair verdict cannot reduce Nehru to 1962): no frame claims more than the book says; the war is shown only as a distant column walking (shot 4) and an empty post (shot 6), no combat, no casualties, no Chinese soldiers; Nehru appears only as the pencil sketch (shot 2); the 'idea' is the hand-inked map of Asia (shot 3) that is torn in shot 5 ('it wounded an idea'); 'Military defeat alone can be studied' is a sand table, 'Betrayal ... becomes folklore' villagers round a storyteller seen from behind (no faces); no lettering or numerals anywhere (maps unlettered, files plain). Light: warm records room and map (1-3), cold blue-grey ridge (4-7), warm lantern dusk (8-tail) handing to f01s021's warm Atlas Table. Timing: rows split under breath_min 0.15 (grant_breath.py, the timing file's own measured breaths); split-row words are placed at an even rate, so pictures may sit up to about 1 s off their words. Peak at 24.9 s (73%) on 'in Indian memory' inside the hosted ridge shot, planted by the torn map (shot 5); the music drops to silence there and only the wind remains.",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.774-4.346 s, 9.782-9.946 s, 13.468-14.131 s, 19.503-20.18 s, 25.329-25.974 s, 29.423-29.738 s inside unpunctuated clauses, measured on voice/f01s020.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 32.184,
+  "compute": {
+    "stills": 8,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0,
+    "hosted_shots": 1,
+    "sketch_shots": 1
+  }
+}

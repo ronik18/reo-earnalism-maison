@@ -1,0 +1,352 @@
+{
+ "spine": "Nehru died on 27 May 1964; the mountains, Kashmir, Pakistan and China remained, and his institutions passed to men who inherited not the dream's first music but its unfinished accounts.",
+ "fidelity": "Checked against f01s025's text and the neighbours f01s024 (his last years) and f01s026 (the silence after the mourning, the question of Shastri): Nehru's death is a rose on a white cloth and a crowd seen from behind (no body, no bier, no face); the four 'remained' lines are four landscapes with no borders, troops or claims drawn (Kashmir is a lake with a shikara, Pakistan only a river's far bank, China the plateau beyond the ridges): no on-screen claim beyond the book's words; the institutions are Parliament under clouds; 'men who had not stood at midnight in 1947' is the empty midnight square (memory, dissolves); the inheritance is hands passing the ledger (no faces; the second pair is not identified as anyone). No lettering or numerals (the date is only spoken). Light: grey morning, cold landscapes, grey Parliament, night memory, warm lamp; the tail stays in the dark room with one lamp, which f01s026 opens into as night over Delhi. Timing: breath_min 0.12 by grant_breath.py: the measured breaths plus one -30 dB pause 23.262-23.389 s (0.127 s, inside 'The institutions Nehru had | built ...', the only pause that keeps the shot under 6 s with the largest floor); even-rate placement, up to about 1 s. Peak at 29.2 s (82%) on 'men who inherited', hosted, planted by Parliament and the midnight memory; music silence.",
+ "motifs": [
+  "the red rose (f01s024's vase), now laid on a folded white cloth",
+  "midnight 1947 (f01s024's hosted memory), now an empty square at midnight with the lights still strung",
+  "the open ledger (f01s022), now slid across the Atlas Table from one pair of hands to another: the unfinished accounts"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "a single red rose lying on a folded white cotton cloth, soft grey morning light, quiet stillness",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "silence"
+   }
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "subject": "a vast crowd dressed in white seen from far behind lining a broad New Delhi avenue, a slow procession far ahead in the haze, grey morning light, May 1964",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "hushed crowd"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    4
+   ],
+   "subject": "the great snow peaks of the Himalaya at a cold dawn, long ridges fading into blue haze, cold blue-grey light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "mountain wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "subject": "a still mountain lake in the Kashmir valley at dawn, a wooden shikara boat moored at the edge, mist on the water, snow peaks beyond",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "water lapping"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "subject": "a wide slow river crossing the flat Punjab plain, the far bank low on the horizon lined with poplars, pale morning light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "river flowing"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    11
+   ],
+   "subject": "the high brown Tibetan plateau seen beyond a line of snow ridges, vast and empty under a pale sky, cold blue-grey light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high plateau wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "the circular colonnade of Parliament House in New Delhi under heavy grey monsoon clouds, the long curve of pale columns, the lawn empty",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "an empty square before a colonnaded building at midnight, strings of small lights still hanging between the columns, the tricolour high on its staff against the night sky, memory of August 1947",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    15
+   ],
+   "subject": "two pairs of hands on a broad wooden desk under a brass desk light, an older hand in a white sleeve sliding an open plain ledger across the desk to a second pair of hands, warm paper, ink-blue lines, brass",
+   "framing": "close-up",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "paper sliding on wood"
+    ],
+    "music": "silence"
+   },
+   "plants": [
+    7,
+    8
+   ]
+  },
+  {
+   "beats": "tail",
+   "subject": "the open plain ledger under the brass desk light, the second pair of hands resting beside it, the desk otherwise empty, warm light in a dark room",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 9,
+  "at": 29.2
+ },
+ "timing": [
+  {
+   "end": 3.65,
+   "start": 0.85,
+   "text": "On 27 May 1964, Nehru died."
+  },
+  {
+   "start": 3.978,
+   "end": 4.821,
+   "text": "The country mourned",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 5.399,
+   "end": 8.149,
+   "text": "not simply a prime minister but a founding presence.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 8.527,
+   "end": 9.946,
+   "text": "In the north,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 11.169,
+   "start": 10.43,
+   "text": "the mountains remained."
+  },
+  {
+   "start": 11.401,
+   "end": 12.616,
+   "text": "In the west,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 13.837,
+   "start": 13.13,
+   "text": "Kashmir remained."
+  },
+  {
+   "start": 14.106,
+   "end": 15.161,
+   "text": "Across the rivers,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 16.738,
+   "start": 15.685,
+   "text": "Pakistan remained."
+  },
+  {
+   "start": 16.983,
+   "end": 18.123,
+   "text": "Beyond the",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 18.605,
+   "end": 19.738,
+   "text": "Himalaya,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 21.224,
+   "start": 20.273,
+   "text": "China remained."
+  },
+  {
+   "start": 21.806,
+   "end": 23.262,
+   "text": "The institutions Nehru had",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 23.389,
+   "end": 28.195,
+   "text": "built would now be tested by men who had not stood at midnight in 1947,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 31.446,
+   "start": 28.664,
+   "text": "men who inherited not the dream’s first music"
+  },
+  {
+   "start": 31.832,
+   "end": 33.426,
+   "text": "but its unfinished accounts.",
+   "split": "position",
+   "unit_key": null
+  }
+ ],
+ "length_s": 35.426,
+ "breath_min": {
+  "seconds": 0.12,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.65-3.978 s, 4.821-5.399 s, 8.149-8.527 s, 11.169-11.401 s, 13.837-14.106 s, 16.738-16.983 s, 18.123-18.605 s, 21.224-21.806 s, 23.262-23.389 s, 31.446-31.832 s inside unpunctuated clauses, measured on voice/f01s025.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ }
+}

@@ -1,0 +1,409 @@
+{
+ "spine": "Nehru's ledger, entry by entry: Kashmir, Hyderabad and Goa, Korea and Congo, Suez and Hungary, the Indus Waters and China, neither hagiography nor indictment.",
+ "fidelity": "Checked against f01s022's text and the neighbours f01s021 (the legacy) and f01s023 (the same temperament, failures and achievements): sensitivity rule followed, Kashmir, Hyderabad, Goa and 1962 get no on-screen claim beyond the book's words: Kashmir is a landscape with a distant camp (stabilisation) and an empty council table (the international process), Hyderabad and Goa are two brass weights on an unlettered map and a line drawn round the Union, the 'controversies over force, legitimacy, and aftermath' are archive files, never violence; Korea and Congo are UN-helmeted soldiers seen from behind; Suez and Hungary (1956) a radio and a plain newspaper; the tipped scale is 'moral ambition and strategic inconsistency'; the Indus is a river map and a barrage (peak); China is the empty ridge post with a new road (defeat and correction), no combat. No faces, no named person on screen, no lettering or numerals. Light: warm table (1, 9, 11, tail), daylight landscapes, one cold ridge (12), the tail returns to the warm ledger for f01s023's balance. Timing: rows split under breath_min 0.15 by grant_breath.py on the measured breaths plus one -30 dB pause 16.941-17.173 s (0.232 s, after 'he consolidated the Union'); split-row texts set by hand to the clause boundaries (words unchanged), even-rate placement, pictures may sit up to about 1 s off; shot 7 opens on 'and aftermath.' (the tail of the Hyderabad sentence) because no measured pause separates it from 'On Korea and Congo'. Peak at 39.0 s (80%) on 'durable risk reduction', hosted, planted by the Indus map; music silence under rushing water.",
+ "motifs": [
+  "the plain ledger on the Atlas Table (shut in f01s021's tail), now open with its two blank-ruled columns",
+  "the brass balance scale from f01s021, now tipped: one pan low with a heavy weight, one high with a single sheet",
+  "the 1962 ridge in cold blue-grey, now with a new mountain road climbing below the empty post (the correction)"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "a plain cloth-bound ledger lying open with two blank-ruled columns, a fountain pen across its pages on the Atlas Table, a broad wooden desk in the warm glow of a brass desk light, warm paper and ink-blue lines, brass, muted teal and ochre",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "subject": "the snow-capped Pir Panjal range above the Kashmir valley at dawn, a distant row of army tents in the valley floor, mist on the fields, cool clear light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "valley wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "an empty horseshoe-shaped council table in a large wood-panelled chamber, rows of blue upholstered chairs, a single plain folder resting at one seat, soft overhead light, 1950s",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "an unlettered hand-inked map of the Deccan and the western coast of India on warm paper, two small brass weights set on it, one inland and one on the coast, flat artwork seen from directly above",
+   "framing": "insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "the hand-inked map of India on warm paper, a fine ink-blue line drawn around the whole Union, a dip pen lifting from it, flat artwork seen from directly above",
+   "framing": "insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "tall archive shelves of plain bound files with many paper slips sticking out of them, dust drifting in a shaft of afternoon light, a library ladder",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "subject": "Indian soldiers in pale blue UN helmets seen from behind beside a propeller transport aircraft on a dusty airfield, 1950s, bright hard sunlight",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "propeller aircraft idling"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a 1950s valve radio glowing amber on a ministry desk at night beside a plain folded newspaper, dark room, single warm source",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "radio static"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "the brass balance scale tipped, its left pan low and heavy with a large brass weight, its right pan high holding a single sheet of paper, on the Atlas Table, a broad wooden desk in the warm glow of a brass desk light, warm paper and ink-blue lines, brass, muted teal and ochre",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "an unlettered hand-inked map of the Indus basin on warm paper, six rivers drawn in ink-blue fanning down from the mountains to one sea, flat artwork seen from directly above",
+   "framing": "insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "running water, faint"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "a broad river pouring through the open steel gates of a long barrage, white spray and foam, wide water calm downstream, morning light, Punjab plain",
+   "framing": "wide",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "rushing water"
+    ],
+    "music": "silence"
+   },
+   "plants": [
+    10
+   ]
+  },
+  {
+   "beats": [
+    13,
+    14
+   ],
+   "subject": "a snowbound Himalayan ridge in cold blue-grey light, an empty sandbagged post in the foreground, far below a new mountain road cut in zigzags with a line of army trucks climbing it",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "mountain wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the open plain ledger under the brass desk light, the fountain pen laid down across its pages, warm light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 11,
+  "at": 39.0
+ },
+ "timing": [
+  {
+   "end": 4.816,
+   "start": 0.85,
+   "text": "His ledger is therefore neither hagiography nor indictment."
+  },
+  {
+   "start": 5.267,
+   "end": 6.115,
+   "text": "On Kashmir,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 8.474,
+   "start": 6.366,
+   "text": "he achieved military stabilisation"
+  },
+  {
+   "start": 8.714,
+   "end": 12.98,
+   "text": "but accepted an international process that later governments would resist.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 13.432,
+   "end": 15.017,
+   "text": "On Hyderabad and Goa,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 15.408,
+   "end": 16.941,
+   "text": "he consolidated the Union",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 17.173,
+   "end": 21.921,
+   "text": "but left historical controversies over force, legitimacy,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 23.869,
+   "start": 22.412,
+   "text": "and aftermath. On Korea and Congo,"
+  },
+  {
+   "end": 27.651,
+   "start": 24.345,
+   "text": "India gained diplomatic stature through UN roles."
+  },
+  {
+   "end": 29.676,
+   "start": 28.216,
+   "text": "On Suez and Hungary,"
+  },
+  {
+   "end": 34.827,
+   "start": 30.223,
+   "text": "non-alignment revealed both moral ambition and strategic inconsistency."
+  },
+  {
+   "start": 35.412,
+   "end": 36.976,
+   "text": "On the Indus Waters Treaty,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 41.034,
+   "start": 37.506,
+   "text": "he accepted material compromise for durable risk reduction."
+  },
+  {
+   "start": 41.456,
+   "end": 42.152,
+   "text": "On China,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 46.813,
+   "start": 42.438,
+   "text": "his policy ended in battlefield defeat and a deep strategic correction."
+  }
+ ],
+ "length_s": 48.813,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 4.816-5.267 s, 8.474-8.714 s, 12.98-13.432 s, 15.017-15.408 s, 16.941-17.173 s, 34.827-35.412 s, 41.034-41.456 s inside unpunctuated clauses, measured on voice/f01s022.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ }
+}

@@ -1,0 +1,257 @@
+{
+  "scene_id": "f01s024",
+  "spine": "In his last years Nehru aged quickly: still in office, still heard and visited, but the man who had announced India's awakening to freedom now watched it wake to vulnerability.",
+  "seconds": 27.42,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 5.756,
+      "framing": "close-up",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "sketch",
+      "wan_res": null,
+      "subject": "a realistic pencil portrait of Jawaharlal Nehru in his last years drawn on warm paper from a public-domain photograph of the 1960s",
+      "bible_refs": [],
+      "sound": {
+        "vo": "In the final years of his life, Nehru seemed older than his age.",
+        "sfx": [
+          "pencil on paper"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "sketch": {
+        "person": "JAWAHARLAL NEHRU",
+        "label": "JAWAHARLAL NEHRU|pencil illustration"
+      }
+    },
+    {
+      "n": 2,
+      "start": 5.756,
+      "end": 9.053,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the prime minister's office in South Block, a large desk with an empty high-backed chair, warm late-afternoon sun slanting across plain files and a red rose in a small vase",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The China war had not removed him from office,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 9.053,
+      "end": 11.769,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the same office and empty chair, the sun gone, long cold blue shadows lying across the desk and the rose, grey window light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "but it had altered the light around him.",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 11.769,
+      "end": 14.271,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the Lok Sabha chamber seen from the high gallery, curved rows of green benches, a single microphone stand at the front bench, members far below seen from behind, soft daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The Parliament still heard his voice.",
+        "sfx": [
+          "hush of a chamber"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 14.271,
+      "end": 16.352,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a black 1950s limousine with small flags on its fenders drawn up at the pillared portico of a white colonnaded residence, a doorman seen from behind, afternoon light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Foreign visitors still called.",
+        "sfx": [
+          "car door closing"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 16.352,
+      "end": 18.245,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a wooden desk tray stacked high with plain buff files tied with red tape, a clerk's hand in a white sleeve adding one more, warm light from a desk light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Files still came.",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 18.245,
+      "end": 22.337,
+      "framing": "wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "a huge night crowd seen from behind before a lit colonnaded building, the Indian tricolour rising on a tall staff into the dark, strings of small lights, midnight August 1947",
+      "bible_refs": [],
+      "sound": {
+        "vo": "Yet the man who had spoken of India awakening to freedom",
+        "sfx": [
+          "distant crowd cheering"
+        ],
+        "music": "silence"
+      },
+      "layer": "memory",
+      "transition_in": "dissolve",
+      "hosted_res": "1280x720",
+      "plants": [
+        1
+      ]
+    },
+    {
+      "n": 8,
+      "start": 22.337,
+      "end": 25.72,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the domes of the Secretariat buildings on Raisina Hill at a cold grey dawn, thin mist, a lone sentry seen from far behind, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "had now seen the republic wake to vulnerability.",
+        "sfx": [
+          "morning wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 9,
+      "start": 25.72,
+      "end": 27.42,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the empty prime minister's chair in grey dawn light, the desk light dark, a single red rose in its vase",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 7,
+    "at": 20.5
+  },
+  "motifs": [
+    "Nehru's office: the empty prime minister's chair and desk, whose light changes from warm to cold inside one scene",
+    "midnight 1947 (the tryst), a memory: the tricolour rising over a night crowd seen from behind; it returns emptied in f01s025",
+    "Raisina Hill and Parliament (f01s021's colonnade), now the Lok Sabha chamber and the Secretariat domes at a cold dawn"
+  ],
+  "fidelity": "Checked against f01s024's text and the neighbours f01s023 (temperament) and f01s025 (his death, 27 May 1964): Nehru appears only as the pencil sketch from a 1960s public-domain photograph (shot 1); objects stand for him afterwards (his empty chair, the red rose he wore); 'altered the light around him' is literal: the same office from warm to cold (shots 2-3); Parliament, visitors and files are literal; the memory of 'India awakening to freedom' is midnight 1947 (a crowd from behind and the flag rising), bracketed by dissolves as the memory layer; 'wake to vulnerability' a cold grey dawn on Raisina Hill. No generated face, no lettering or numerals (flags without text, files plain). L2 advice: the memory insert flips layers twice in 4 s by design. Light: late-afternoon warm turning cold, night memory, grey dawn; the tail's grey dawn and the rose hand to f01s025's opening rose. Timing: breath_min 0.15 by grant_breath.py on the timing file's measured breaths; even-rate placement in split rows, up to about 1 s. Peak at 20.5 s (75%), hosted memory shot, planted by the sketch of the man (shot 1); music silence under the distant crowd.",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 5.451-6.061 s, 9.472-9.622 s, 11.427-12.111 s, 14.106-14.435 s, 16.14-16.563 s, 17.963-18.526 s, 18.741-18.911 s, 22.226-22.447 s inside unpunctuated clauses, measured on voice/f01s024.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 25.42,
+  "compute": {
+    "stills": 8,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0,
+    "hosted_shots": 1,
+    "sketch_shots": 1
+  }
+}

@@ -1,0 +1,322 @@
+{
+ "spine": "After the mourning, Delhi asks whether a smaller, quieter man, Lal Bahadur Shastri, can hold a nation that has learnt how cold the high ridges are; the chapter closes with the series sign-off and points to Chapter 2.",
+ "fidelity": "Checked against f01s026's text (the book's last paragraph, then the series sign-off block as recorded), the neighbour f01s025 (Nehru's death, the unfinished accounts) and docs/BHARAT_CH1_CLOSING_SEQUENCE.md: Shastri is never a generated figure: objects stand for him (a white cotton cap, worn sandals, a small chair) and he is never sketched (no rights-clear photograph: coordinator's roster of 7 Dec 2026); at the peak, on 'Next film: Lal Bahadur Shastri', the prime minister's empty chair from f01s024 waits at first light with his white cotton cap on the desk, and the hook is carried by the narration and its captions; 'move through Delhi' is a wind through a verandah (hosted, motion is the point); 'how cold the high ridges could be' is the empty ridge at nightfall, no soldier; the sign-off (shots 5-7, tail) is calm and uncluttered with open shadow on the right so YouTube end-screen elements can sit over it (no buttons baked in, no lettering, no numerals, no countdown); the crossroads is two inked roads; 'inherits the unfinished accounts' is a pair of hands (no face, unidentified) opening the ledger beside the cap. The end card (Earnalism logo video) is added by the film command after the tail and is not a shot here. Timing: breath_min 0.15 by grant_breath.py on the timing file's measured breaths; even-rate placement, up to about 1 s. Peak at 28.6 s (79%) on 'Lal Bahadur Shastri', planted by the cap and sandals (shot 3); the music falls silent on the empty chair.",
+ "motifs": [
+  "the Atlas Table gathered for the last time: map, scale, compass, ledger under the lamp, then the lamp turned low (the chapter's sign-off)",
+  "the open ledger of unfinished accounts (f01s022, f01s025), now opened by new hands beside a white cotton cap: inherited",
+  "the 1962 ridge, now at blue nightfall (the question's 'how cold the high ridges could be')",
+  "the prime minister's empty chair (f01s024), now at first light with the white cotton cap on the desk"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "a broad empty New Delhi avenue at dusk, scattered white flower petals on the road, the domes of Raisina Hill dark against a deep blue sky, stillness",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "a warm evening wind moving through the long white curtains of a colonnaded verandah in New Delhi, the curtains billowing slowly, papers lifting gently on a cane table, dusk light",
+   "framing": "medium shot",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "evening wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    3
+   ],
+   "subject": "a folded white cotton cap and a pair of worn leather sandals beside a plain small wooden chair on a stone floor, soft dusk light, modest and quiet",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "evening wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "the high Himalayan ridges at blue nightfall, snow cornices on the crest, a frost-rimed empty sandbag post far below, the first stars, cold blue-grey light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "mountain wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "the whole Atlas Table seen wide: the hand-inked map of India, the brass balance scale, the brass compass and the closed plain ledger in the warm glow of a brass desk light, warm paper, ink-blue lines, brass, muted teal and ochre, dark room",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "bansuri"
+   }
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "subject": "a brass desk light glowing on the left of a broad wooden desk, its warm light falling on a hand-inked map, the right of the frame calm deep shadow",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "bansuri"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "two hand-inked roads crossing on warm paper, ink-blue lines, a brass compass resting at the crossing, flat artwork seen from directly above",
+   "framing": "insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.03,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "bansuri"
+   }
+  },
+  {
+   "beats": [
+    9,
+    11
+   ],
+   "subject": "the prime minister's office in South Block at first light, the large desk and its empty high-backed chair, a folded white cotton cap now resting on the desk before it, pale gold light through tall windows",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "silence"
+   },
+   "plants": [
+    3
+   ]
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "a pair of hands in plain white cotton sleeves opening the plain ledger on a broad wooden desk, the folded white cotton cap beside it, warm desk light on the ruled pages",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "bansuri"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the brass desk light turned low over the Atlas Table, deep warm shadows, the unlettered map and plain ledger barely lit, calm and uncluttered",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.02,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "bansuri"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 8,
+  "at": 28.6
+ },
+ "timing": [
+  {
+   "end": 2.963,
+   "start": 0.85,
+   "text": "And in the silence after the mourning,"
+  },
+  {
+   "end": 5.874,
+   "start": 3.499,
+   "text": "another question began to move through Delhi:"
+  },
+  {
+   "start": 6.561,
+   "end": 7.592,
+   "text": "could a smaller,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 10.876,
+   "start": 8.128,
+   "text": "quieter man named Lal Bahadur Shastri hold"
+  },
+  {
+   "start": 11.234,
+   "end": 15.88,
+   "text": "together a nation that had just discovered how cold the high ridges could be?",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 20.126,
+   "start": 16.975,
+   "text": "That was chapter one of Bharat at the Crossroads."
+  },
+  {
+   "start": 20.536,
+   "end": 21.341,
+   "text": "If it held you,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 24.377,
+   "start": 21.834,
+   "text": "like this film and subscribe to Earnalism,"
+  },
+  {
+   "end": 26.812,
+   "start": 24.834,
+   "text": "so the next crossroad finds you."
+  },
+  {
+   "start": 27.396,
+   "end": 28.026,
+   "text": "Next film:",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 28.573,
+   "end": 29.881,
+   "text": "Lal Bahadur Shastri,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 31.044,
+   "start": 30.323,
+   "text": "the smaller,"
+  },
+  {
+   "end": 34.31,
+   "start": 31.216,
+   "text": "quieter man who inherits the unfinished accounts."
+  }
+ ],
+ "length_s": 36.31,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 5.874-6.561 s, 10.876-11.234 s, 20.126-20.536 s, 26.812-27.396 s, 28.026-28.573 s inside unpunctuated clauses, measured on voice/f01s026.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ }
+}
