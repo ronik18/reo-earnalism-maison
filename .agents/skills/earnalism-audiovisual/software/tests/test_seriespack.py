@@ -217,7 +217,17 @@ def test_a_clearance_without_an_input_hash_holds_once(title):
     c.pop("input_sha256")
     (root / "clearance.json").write_text(json.dumps(c), encoding="utf-8")
     pack = seriespack.build(root, 1)
-    assert pack["status"] == "held" and not any("script" in r for r in _clearance_reasons(pack)), pack["reasons"]
+    assert pack["status"] == "held" and len(_clearance_reasons(pack)) == 1, pack["reasons"]
+
+
+@pytest.mark.parametrize("bad", [12345, [1, 2], 0, True, {"x": 1}])
+def test_a_clearance_hash_of_the_wrong_type_holds(title, bad):
+    root, _, _ = title
+    c = json.loads((root / "clearance.json").read_text(encoding="utf-8"))
+    c["input_sha256"] = bad
+    (root / "clearance.json").write_text(json.dumps(c), encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["clearance_ok"] is False and _clearance_reasons(pack), pack["reasons"]
 
 
 def test_clearance_may_sit_in_a_clearance_key(title):

@@ -21,8 +21,9 @@ series commands build on [make](make.md) (`--series`), [style packs](style-packs
   screening result.
 - **Clearance file.** It must be the owner's (`<title>/clearance.json`, or `--clearance`); the pack stays held without
   one. Its `input_sha256` is the sha256 of the film's own script, the raw bytes of `<title>/episodes/NN.md` (NN as in the
-  manifest row's `chapters/NN.txt`), so the legal read covers what is actually said; any later edit to that script voids
-  the clearance until the owner re-clears. Sensitivity clearance (`film-NN/sensitivity.json`) is the owner's too.
+  manifest row's `chapters/NN.txt`), so the clearance covers the script as written; any later edit to that script voids
+  the clearance until the owner re-clears. The pack does not check that the film was built from that script (the shot
+  plans record their own `script_sha256`). Sensitivity clearance (`film-NN/sensitivity.json`) is the owner's too.
 - **Decisions.** Choosing the pack, signing off scripts, picking stills, approving, uploading and scheduling.
 
 ## 1. Documentary pack

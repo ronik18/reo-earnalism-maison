@@ -252,7 +252,7 @@ def _clearance(root: Path, clearance_path, film_no: int, manifest_path=None) -> 
     """(reasons, binding): why the legal clearance does not hold (empty: it does), and `{"script", "sha256"}`, the film's own
     script `<root>/episodes/NN.md` and the sha256 of its raw bytes (None when unreadable). The owner's clearance block is
     re-verified against its evidence, the policy and the exact input as they are now, must cover every active region, and
-    its `input_sha256` must be the sha256 of that script: the legal read covers what the film actually says."""
+    its `input_sha256` must be the sha256 of that script, so the clearance covers the script as written."""
     script = _script_name(root, film_no, manifest_path)
     try:
         have = sourcerights.sha256_file(root / script)
@@ -284,8 +284,8 @@ def _clearance(root: Path, clearance_path, film_no: int, manifest_path=None) -> 
     bound = block.get("input_sha256")
     if script_problem:
         reasons += extra
-    elif isinstance(bound, str) and bound and bound != have:   # an absent hash already holds in verify_clearance
-        reasons.append(f"the clearance is bound to input {bound[:12]}..., not this film's script {script} ({have[:12]}...); "
+    elif bound not in (None, "") and bound != have:   # an absent hash already holds in verify_clearance; any other value, whatever its type, must equal the script's sha256
+        reasons.append(f"the clearance is bound to input {str(bound)[:12]}..., not this film's script {script} ({have[:12]}...); "
                        "the owner must re-clear after any script edit")
     return [r if r.startswith("clearance") else f"clearance: {r}" for r in reasons], binding
 
