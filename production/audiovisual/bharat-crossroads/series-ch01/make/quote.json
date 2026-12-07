@@ -12,15 +12,15 @@
   "eleven": {
     "available": 394932.0,
     "basis": "untagged_chars",
-    "credits": 17018,
+    "credits": 17042,
     "fits": true,
     "floor": 15000,
     "monthly": 441650,
     "open": 0,
-    "reserve": 2553,
+    "reserve": 2557,
     "used_known": true,
     "used_this_month": 31718.0,
-    "with_reserve": 19571
+    "with_reserve": 19599
   },
   "films": [
     {
@@ -48,7 +48,7 @@
       "sha256": "d3563d8abe3d52b59a34c2a8bfe455a1065d2ab4861f2d7d2a9fde8e9e8334b6",
       "voices": [
         {
-          "credits": 17018,
+          "credits": 17042,
           "label": "narrator",
           "lang": "en",
           "voice_id": "XdbTvfQSkW1sgZYKdZdF"
@@ -82,22 +82,21 @@
   "langs": [
     {
       "ai_translation": false,
-      "credits": 17018,
+      "credits": 17042,
       "label": null,
       "lang": "en",
-      "reserve": 2553,
+      "reserve": 2557,
       "role": "source"
     }
   ],
   "missing": [
-    "the spoken en author",
     "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s008, f01s009, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s016, f01s017, f01s018, f01s019, f01s020, f01s021, f01s022, f01s023, f01s024, f01s025, f01s026; their GPU cost is not counted)"
   ],
   "modal": {
     "fits": true,
     "minimum_usd": 0.0,
     "month_cap": 42.5,
-    "month_spent": 34.449,
+    "month_spent": 32.3836,
     "own_spent": 0.0,
     "title_cap": 10.0,
     "title_spent": 0.0,
@@ -106,8 +105,8 @@
   },
   "month": "2026-12",
   "schema": "eav.make-quote/1",
-  "sha256": "a76e49c9c9831198b785a89126500e0d6efcc210437176e13a712d53e70e42be",
+  "sha256": "802b3adef443a37c528901fb87b735dd0e8e79dabd56f3bb3873e61f7ae3df3a",
   "source_sha256": "85bb8cf03f2c88d28f297819e53bc857c88fd07bf594eb37da378a4211cfca13",
   "title_slug": "bharat-crossroads-ch01",
-  "wall_hours": 0.45
+  "wall_hours": 0.46
 }

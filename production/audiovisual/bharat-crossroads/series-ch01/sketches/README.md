@@ -1,0 +1,5 @@
+A hand-sketched ink figure (nehru-figure.png) and its "being drawn" video (nehru-draw.mp4, 1280x720, 24 fps, 5.5 s, label JAWAHARLAL NEHRU), with an 8-frame contact sheet (nehru-contact.png).
+Figure: drawn by code in make_figure.py (Bezier strokes, hand wobble, varying width, hatching), costume and posture only; video: `python3 skills/earnalism-audiovisual/software/scripts/sketch_reveal.py nehru-figure.png nehru-draw.mp4 --seconds 5.5 --label "JAWAHARLAL NEHRU" --seed 7 --cx 0.38`.
+The reveal grows each stroke along its own path (breadth-first distance over the ink pixels), outline first, then details, with a pencil nib at the front; the drawing is held about 1.2 s, then the label fades in.
+The face is deliberately minimal (a profile hint, a brow, an ear, no eyes): no invented face, no likeness; the figure is recognised by costume and posture only.
+It is an illustration and must be labelled as such wherever it is used (never as a portrait or a photograph); local and free, no network or provider calls.
