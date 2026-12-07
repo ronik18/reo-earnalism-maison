@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 431.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 33.785,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8132,
+      18.316
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 18.094,
+        "length_s": 0.444
+      }
+    ],
+    "speech_end": 31.785,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s016-p01",
+      "plain": "Still, the pattern was becoming visible. Nehru trusted law, but not always enough to forgo force. He distrusted military blocs, but accepted Soviet diplomatic shielding. He believed in Asian fraternity, but faced war with China.",
+      "retimed": "film/film-01/voice/passages/f01s016-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "c426c608288a28755a94dd09b23ff0ce218fb4324a349846ab23796b4d69c099",
+      "script": "film/film-01/voice/passages/scripts/f01s016-p01.txt",
+      "script_sha256": "1fc7a1e6c6870c362ec423c7baa681fff2b2c5b0b61864ec6f02174558e40911",
+      "take": "film/film-01/voice/passages/takes/f01s016-p01.mp3",
+      "take_sha256": "61b5c549caea49bc42089d1ca2defcf453dd8594c623258caad15b91124a0816",
+      "voicecheck": "film/film-01/voice/passages/f01s016-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s016-p02",
+      "plain": "He wanted Kashmir’s future to be morally defensible, but the UN process hardened into stalemate. His career did not fail because it lacked principles. It suffered because principles had to cross terrain.",
+      "retimed": "film/film-01/voice/passages/f01s016-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "6f6792065f647b41382cc7726c303fb58cab8b0d534748c9eae271a4ac9287c3",
+      "script": "film/film-01/voice/passages/scripts/f01s016-p02.txt",
+      "script_sha256": "6ba8d1bbedeb8f2d17eb7b3eed5cfc2418e9c68650d8d482e16f79feb396de69",
+      "take": "film/film-01/voice/passages/takes/f01s016-p02.mp3",
+      "take_sha256": "e99259650db3955235896a8c285715c12be4406e46e994eda3e54bd1df487841",
+      "voicecheck": "film/film-01/voice/passages/f01s016-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s016",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "8747c9d6360e7151abca9b0e20ac6f2b277fab1dae29e5136f64f87e44cc5e2c"
+}

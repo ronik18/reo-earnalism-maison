@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 594.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 46.405,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.7867,
+      25.8302
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 25.59,
+        "length_s": 0.48
+      }
+    ],
+    "speech_end": 44.405,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s021-p01",
+      "plain": "Yet a fair verdict cannot reduce Nehru to 1962. His tenure created diplomatic habits that endured: suspicion of alliance entanglement, belief in strategic autonomy, preference for negotiated settlement where possible, willingness to use force for territorial consolidation where deemed necessary, and investment in international legitimacy.",
+      "retimed": "film/film-01/voice/passages/f01s021-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "d2c23a98f9d225a231251da9a6778b9a47fe4b56c6b604bccac87e471f12609d",
+      "script": "film/film-01/voice/passages/scripts/f01s021-p01.txt",
+      "script_sha256": "900e1c063eee4a73e86c059b9dc14cb4cd7506c5e95064179d959afccc664173",
+      "take": "film/film-01/voice/passages/takes/f01s021-p01.mp3",
+      "take_sha256": "3b793d30bfca669d1edf17b4362cce043f74cd5bd7f738893f0db54cee1161ce",
+      "voicecheck": "film/film-01/voice/passages/f01s021-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s021-p02",
+      "plain": "He left unresolved disputes, but he also left an India that had survived Partition, integrated most princely states, built parliamentary institutions, spoken beyond its material power, and begun to define itself as neither camp follower nor hermit state.",
+      "retimed": "film/film-01/voice/passages/f01s021-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "458ea34c9efaf18478e6d2c982af2ab7373a131e1dafe584e7221ee94bc2f7ba",
+      "script": "film/film-01/voice/passages/scripts/f01s021-p02.txt",
+      "script_sha256": "1393d289255f83e6414d6c9d0811013d2236c72d31dee343b5edf18b6db64d78",
+      "take": "film/film-01/voice/passages/takes/f01s021-p02.mp3",
+      "take_sha256": "ccd884cd0e44d1bb6ae45d87b1b61ce3eeabc4b14e043f0d002a15863db86536",
+      "voicecheck": "film/film-01/voice/passages/f01s021-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s021",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "5734e74e20d5af78cb072eda50aea3f8d917b8a0fa2bda5ebf349e686a05cfe9"
+}

@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 686.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 51.465,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.7864,
+      30.7262
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 30.502,
+        "length_s": 0.449
+      }
+    ],
+    "speech_end": 49.465,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s003-p01",
+      "plain": "The India Nehru inherited was not yet the India printed in school atlases. Partition had torn Punjab and Bengal open. Refugee columns moved across roads that only weeks earlier had been ordinary routes of commerce and family travel. The British Indian Army had been divided between two new dominions. Princely states still stood in varying degrees of uncertainty, ambition, fear, and defiance. Kashmir was undecided.",
+      "retimed": "film/film-01/voice/passages/f01s003-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "7c161112c75b5e97044748b0c132babefad25c6a08cfe4851d41a7303fe9fd67",
+      "script": "film/film-01/voice/passages/scripts/f01s003-p01.txt",
+      "script_sha256": "3ea06b7bb6205903299b421d4fa24c141e627494b76a6d27b0988679442ad504",
+      "take": "film/film-01/voice/passages/takes/f01s003-p01.mp3",
+      "take_sha256": "0318ccc5c4e5fc8b6d76938481e3ce8669dc240c0f1a152c380b34c099f5bef9",
+      "voicecheck": "film/film-01/voice/passages/f01s003-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s003-p02",
+      "plain": "Junagadh had chosen Pakistan despite geography and demography. Hyderabad imagined a sovereignty of its own in the middle of the Indian Union. Goa, Daman, and Diu remained under Portuguese rule. The republic had been proclaimed before the state had fully gathered itself.",
+      "retimed": "film/film-01/voice/passages/f01s003-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "ab9969cd7fc932316aab53270acfac5a7795501132c088379d65021f080641e2",
+      "script": "film/film-01/voice/passages/scripts/f01s003-p02.txt",
+      "script_sha256": "326924b87645d84b3f058cfdbe44ccbce51dd51012426c72e48765b8fe8cca48",
+      "take": "film/film-01/voice/passages/takes/f01s003-p02.mp3",
+      "take_sha256": "8f3f3158c142081610415cb11694925d3adc79e81840e74d5540ce193df0226b",
+      "voicecheck": "film/film-01/voice/passages/f01s003-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s003",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "de60a3a54e1d2997b803024e9a456b26f0c29f57747815e70f63f80840e453c9"
+}

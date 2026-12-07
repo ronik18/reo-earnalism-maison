@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 821.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 59.741,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8187,
+      30.0782
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 29.87,
+        "length_s": 0.416
+      }
+    ],
+    "speech_end": 57.741,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s005-p01",
+      "plain": "Yet architecture is tested not by drawings but by storms. The first storm came almost immediately in Kashmir. In India's account, in October 1947, tribal fighters and Pakistani-supported forces entered Jammu and Kashmir. In India's account, Maharaja Hari Singh, who had delayed choosing between India and Pakistan, signed the Instrument of Accession to India. Indian troops were flown into the Valley.",
+      "retimed": "film/film-01/voice/passages/f01s005-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "403ddfd2b419e53d910b2a8f8e67fabe661e5235e684e3e2b89d3ede8c64298f",
+      "script": "film/film-01/voice/passages/scripts/f01s005-p01.txt",
+      "script_sha256": "a02a3a08ae147762624bf4a1525aa886618de41b2cb7b5893cc1b26693e195e3",
+      "take": "film/film-01/voice/passages/takes/f01s005-p01.mp3",
+      "take_sha256": "cb465925a366433cd34692847d09dd9329d2cb14bb08909ef1577d6660fc0310",
+      "voicecheck": "film/film-01/voice/passages/f01s005-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s005-p02",
+      "plain": "A war began before either country had properly learned the habits of statehood. The Indian decision to take the matter to the United Nations placed Kashmir inside an international frame from which it never fully emerged. Security Council Resolution 47 of 1948 recommended the withdrawal of tribesmen and Pakistani nationals who had entered the state to fight, followed by steps toward demilitarisation and a plebiscite.",
+      "retimed": "film/film-01/voice/passages/f01s005-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "1baa86d8c087f8b4e91271f9aaa94e6e947fc4821e037ce133d3489d2560c904",
+      "script": "film/film-01/voice/passages/scripts/f01s005-p02.txt",
+      "script_sha256": "573b182f98b6f1d8a8f28c02616f0ee78a4d6b47e798ddbd0d462fb0412acd28",
+      "take": "film/film-01/voice/passages/takes/f01s005-p02.mp3",
+      "take_sha256": "d8b53c530753201f579c4b6ed8e533f80dbde782dc52288c748bc64cfb7d0d14",
+      "voicecheck": "film/film-01/voice/passages/f01s005-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s005",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "b212f610c746f9b2f506184c68cd194ceaf46048d8e13cd2a18c2e104f2ed148"
+}

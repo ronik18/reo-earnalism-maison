@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 649.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 49.323,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8266,
+      31.3987
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 31.158,
+        "length_s": 0.481
+      }
+    ],
+    "speech_end": 47.323,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s018-p01",
+      "plain": "Nehru’s public voice after the defeat carried strain beneath formality. In the Lok Sabha on 10 December 1962, he remarked with dry weariness that since the war began there was “no lack of experts on military strategy” in the country. It was a defensive sentence, but also a human one. The prime minister who had once embodied national confidence was now surrounded by advice, anger, grief, and hindsight.",
+      "retimed": "film/film-01/voice/passages/f01s018-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "aa49976104fb176d359303981f9a77ea065ebc92421e54baa370da4a838e9f3f",
+      "script": "film/film-01/voice/passages/scripts/f01s018-p01.txt",
+      "script_sha256": "046d113330ba33a7bb49baef7a9e5fa798bf7fbe3594a3bae2095a2a336199e9",
+      "take": "film/film-01/voice/passages/takes/f01s018-p01.mp3",
+      "take_sha256": "32095829f8ffed257b43181041ba24cafae01e09f3b7fb055d3b10f20fba5394",
+      "voicecheck": "film/film-01/voice/passages/f01s018-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s018-p02",
+      "plain": "In private and diplomatic communication, the shift was starker. In a letter to President John F. Kennedy during the crisis, Nehru stressed that assistance sought from the United States would be used “entirely for resistance against the Chinese.”",
+      "retimed": "film/film-01/voice/passages/f01s018-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "a533446499e0c7fbcc9b578e70b40161320dc542ab4d5946ce7b6d2ef3ede995",
+      "script": "film/film-01/voice/passages/scripts/f01s018-p02.txt",
+      "script_sha256": "8fc854ecb2386e1fac252b66483d47e3dd11e76677113988e02ef8279be73dc1",
+      "take": "film/film-01/voice/passages/takes/f01s018-p02.mp3",
+      "take_sha256": "d1128110c357da75b777fe536b01ceb0a3ae5e5251b154b382e5beb99c2fcf92",
+      "voicecheck": "film/film-01/voice/passages/f01s018-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s018",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "a98901181d31d45fd11f5f99df63d2e0f50b5c3faf8712de42b5b077ab384b03"
+}

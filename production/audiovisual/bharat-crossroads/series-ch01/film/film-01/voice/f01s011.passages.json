@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 560.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 43.151,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8267,
+      25.0783
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 24.822,
+        "length_s": 0.512
+      }
+    ],
+    "speech_end": 41.151,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s011-p01",
+      "plain": "This omission would grow teeth. When Tibet’s political position changed under Chinese control, India’s assumptions began to fray. The Dalai Lama’s flight to India in 1959 deepened Chinese suspicion and Indian unease. Border incidents at Longju and Kongka Pass revealed that the frontier was no longer a cartographic abstraction.",
+      "retimed": "film/film-01/voice/passages/f01s011-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "db702bb06fa888e529c9acda780cc52b636fef4422cc80e4db11941aae9c0038",
+      "script": "film/film-01/voice/passages/scripts/f01s011-p01.txt",
+      "script_sha256": "47506ba6321e399d979cbf24e71020bd3ce29d58a49ea6d2bd1870cd4b575a44",
+      "take": "film/film-01/voice/passages/takes/f01s011-p01.mp3",
+      "take_sha256": "fafec815a8e4b388c2108484f224d6639545a79492169bbb7a60a3059e9f1066",
+      "voicecheck": "film/film-01/voice/passages/f01s011-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s011-p02",
+      "plain": "In Delhi, the Forward Policy would eventually place small Indian posts in disputed areas. In the mountains, those posts were sometimes isolated, under-supplied, and vulnerable. A policy conceived as assertion could become exposure.",
+      "retimed": "film/film-01/voice/passages/f01s011-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "d29569fa24bd2973d7056cda85ad0b2fa30d77d953b7f4303512e8ae3236ffaa",
+      "script": "film/film-01/voice/passages/scripts/f01s011-p02.txt",
+      "script_sha256": "badd3cf52d577f56b4fee3d70989c1862884faf59d67a379b99e81a20204d3d8",
+      "take": "film/film-01/voice/passages/takes/f01s011-p02.mp3",
+      "take_sha256": "13449d2f07048ce14405fe8ccaa240e1b7d17a5d278e875303b6d811089a153b",
+      "voicecheck": "film/film-01/voice/passages/f01s011-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s011",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "89d2012c8f0fd521044bdaa1d4512b43d9350d31861beb6c6ae0efc65589d93b"
+}

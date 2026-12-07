@@ -1,0 +1,41 @@
+{
+  "cps": 14.0,
+  "credits": 418.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 35.426,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8169
+    ],
+    "passages": 1,
+    "seams": [],
+    "speech_end": 33.426,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s025-p01",
+      "plain": "On 27 May 1964, Nehru died. The country mourned not simply a prime minister but a founding presence. In the north, the mountains remained. In the west, Kashmir remained. Across the rivers, Pakistan remained. Beyond the Himalaya, China remained. The institutions Nehru had built would now be tested by men who had not stood at midnight in 1947, men who inherited not the dream’s first music but its unfinished accounts.",
+      "retimed": "film/film-01/voice/passages/f01s025-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "6529ae6f62a51a384ace70ade87983130e278c2c8bf813b0fc9a1b248de7778d",
+      "script": "film/film-01/voice/passages/scripts/f01s025-p01.txt",
+      "script_sha256": "03625de7ad90dac320da92f5463bd4c52f7ea7985e4b8d489f767b5a4b295695",
+      "take": "film/film-01/voice/passages/takes/f01s025-p01.mp3",
+      "take_sha256": "5951129cd1b4710ce172e38c0eae12d674f48ec161650f678b24ad9dd40636bd",
+      "voicecheck": "film/film-01/voice/passages/f01s025-p01.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s025",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "32bcfc7a31291ec295fe180bfc5c666a40f767bb0cc8e340112f47c26046134f"
+}

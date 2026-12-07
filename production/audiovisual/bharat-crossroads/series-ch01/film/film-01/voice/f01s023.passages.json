@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 677.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 47.634,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8182,
+      27.7631
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 27.56,
+        "length_s": 0.407
+      }
+    ],
+    "speech_end": 45.634,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s023-p01",
+      "plain": "The verdict of history remains divided because Nehru’s failures and achievements emerged from the same temperament. His faith in law gave India international standing; it also made him slow to recognise when law lacked enforcement. His anti-colonialism gave India moral authority; it also encouraged him to see some conflicts through the older lens of empire when new power realities had changed the field.",
+      "retimed": "film/film-01/voice/passages/f01s023-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "80b488b24a68902315a510c7cd07ead2c576c138a19f3ee9c68237a4a52b4e30",
+      "script": "film/film-01/voice/passages/scripts/f01s023-p01.txt",
+      "script_sha256": "9c30c94a9686f1deda479de4c8ccb2366f4bcc7fd5a83d7407b15f2b794ced14",
+      "take": "film/film-01/voice/passages/takes/f01s023-p01.mp3",
+      "take_sha256": "864b155958290762c6544237b58cf21966ad3b7a6090b8893de06b259875cde6",
+      "voicecheck": "film/film-01/voice/passages/f01s023-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s023-p02",
+      "plain": "His centralisation of foreign policy gave coherence; it also reduced the friction that sometimes prevents error. His suspicion of militarism protected a fragile democracy from barracks politics; it also contributed to a dangerous underestimation of military preparedness.",
+      "retimed": "film/film-01/voice/passages/f01s023-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "e3a014741513e07aa9aa2eb84587203d557ccdf0e58f5069905f34127caacab3",
+      "script": "film/film-01/voice/passages/scripts/f01s023-p02.txt",
+      "script_sha256": "270a1381adf98e0d468419fe0c27ff5d91381fc2b305afd732860012193dbd99",
+      "take": "film/film-01/voice/passages/takes/f01s023-p02.mp3",
+      "take_sha256": "ede637ca21f60ee98267831c4555959aed48033376c096b9897bd37613634d26",
+      "voicecheck": "film/film-01/voice/passages/f01s023-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s023",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "99e1a0d431443e2a791b91f65974b7d46ec752b77b66f69aa356dc6e83e6065c"
+}

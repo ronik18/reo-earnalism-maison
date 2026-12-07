@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 496.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 37.637,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8106,
+      21.9661
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 21.748,
+        "length_s": 0.436
+      }
+    ],
+    "speech_end": 35.637,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s009-p01",
+      "plain": "Abroad, Nehru sought room for India in a world that demanded alignment. The Korean War gave him one such opening. India did not join combat operations, but it played a prominent diplomatic role in prisoner-of-war repatriation, chaired the Neutral Nations Repatriation Commission, and supplied guard personnel.",
+      "retimed": "film/film-01/voice/passages/f01s009-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "2be8f031a3eab620a7aa9acac130ccb583948d59baacb8c81484d8023f8b981f",
+      "script": "film/film-01/voice/passages/scripts/f01s009-p01.txt",
+      "script_sha256": "c55ba3554fdd25198fa43e05d02031dd1ff9fd9819a3a965f5a0b11a6f18d17f",
+      "take": "film/film-01/voice/passages/takes/f01s009-p01.mp3",
+      "take_sha256": "bb784b815978c6631e79b1d3b634974a81a7dc797c039903c90abd572ae680f3",
+      "voicecheck": "film/film-01/voice/passages/f01s009-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s009-p02",
+      "plain": "This was the Nehruvian method at its best: present at the crisis, useful to both sides, not absorbed by either camp. India could not yet command the world, but it could mediate within it.",
+      "retimed": "film/film-01/voice/passages/f01s009-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "8dbfc6a6d36719893a513b994154a546d802e188c3fe66b69becf34163e26aa2",
+      "script": "film/film-01/voice/passages/scripts/f01s009-p02.txt",
+      "script_sha256": "2a9e36ac262d3864b87438afb66142beeb45b391630013d8154e061dc5ec32ca",
+      "take": "film/film-01/voice/passages/takes/f01s009-p02.mp3",
+      "take_sha256": "a8b0e579efa4f2f609232d4b9e25a088f58aced3d2e4d4faa0194bb7ee3c954f",
+      "voicecheck": "film/film-01/voice/passages/f01s009-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s009",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "332c50b8bff97ecc91385ff1884d54c52caa02e314b52d8c95628ae75902d725"
+}

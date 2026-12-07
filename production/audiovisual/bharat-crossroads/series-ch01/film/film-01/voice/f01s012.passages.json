@@ -1,0 +1,76 @@
+{
+  "cps": 14.0,
+  "credits": 779.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 56.2,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8253,
+      20.2316,
+      40.2249
+    ],
+    "passages": 3,
+    "seams": [
+      {
+        "at": 19.995,
+        "length_s": 0.474
+      },
+      {
+        "at": 39.974,
+        "length_s": 0.506
+      }
+    ],
+    "speech_end": 54.2,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s012-p01",
+      "plain": "Nehru’s China policy remains one of the most disputed legacies in Indian strategic history. Some historians and strategists argue that he underestimated Chinese intentions, allowed slogans of Asian solidarity to cloud military judgement, and neglected infrastructure and preparedness.",
+      "retimed": "film/film-01/voice/passages/f01s012-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "23dd56c0e650f901b39d944c1eca848e4421e5f3f7d22eaf5fc875676b14ed5c",
+      "script": "film/film-01/voice/passages/scripts/f01s012-p01.txt",
+      "script_sha256": "bc02eb50c05dcdb716dcfa75d48bd924c6e9e716923dfb3eed75dc5b4b8b4f7e",
+      "take": "film/film-01/voice/passages/takes/f01s012-p01.mp3",
+      "take_sha256": "84bca5835d15b6ccd0bf5cea92838ab7f3159cf360296e23fa375ae04e143d26",
+      "voicecheck": "film/film-01/voice/passages/f01s012-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s012-p02",
+      "plain": "Others contend that the crisis grew from incompatible maps, inherited imperial frontiers, Tibet’s transformation, Chinese consolidation, and a young state’s limited resources. The still-classified Henderson Brooks–Bhagat report has become a symbol of this unresolved reckoning.",
+      "retimed": "film/film-01/voice/passages/f01s012-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "b6e56894d80b3ed71717f623e3ad78f1dbbf367b015c7c50fa8742a475e2931c",
+      "script": "film/film-01/voice/passages/scripts/f01s012-p02.txt",
+      "script_sha256": "312dc635517ebe12aa676fec923e859f732b988921679c1f7060ac460c4013a2",
+      "take": "film/film-01/voice/passages/takes/f01s012-p02.mp3",
+      "take_sha256": "d8b240bb572a50910040cd3cf4688ea9c7d7ea4fcef1558b2b8012f4ec2d4fe3",
+      "voicecheck": "film/film-01/voice/passages/f01s012-p02.voicecheck.json"
+    },
+    {
+      "id": "f01s012-p03",
+      "plain": "Its public status remains contested: the Government of India has not officially released it, though a leaked version has circulated, and scholars have debated its implications for military and political responsibility.",
+      "retimed": "film/film-01/voice/passages/f01s012-p03.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "271017597d41da88eacee09490eb0e5be379665bd18fb389ab2fb51f9c99330a",
+      "script": "film/film-01/voice/passages/scripts/f01s012-p03.txt",
+      "script_sha256": "373579c52d4899a2b99ad10b39eac4ea5e2ba941b77101a890439b92fcb37c92",
+      "take": "film/film-01/voice/passages/takes/f01s012-p03.mp3",
+      "take_sha256": "b6b950ff71be89f0903d111fe49711aa7134a1490b93092c74b0e5666b51c8f3",
+      "voicecheck": "film/film-01/voice/passages/f01s012-p03.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s012",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "a3fb2853b14dfe924ffa9ef46560d4a9b4c9ac70fed6dbd04060784c27f5db6b"
+}

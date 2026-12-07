@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 542.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 41.617,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.7801,
+      24.3198
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 24.123,
+        "length_s": 0.394
+      }
+    ],
+    "speech_end": 39.617,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s008-p01",
+      "plain": "In these early years, Nehru’s political imagination was pulled between two imperatives that did not always sit comfortably together. He wished India to be a moral voice against colonialism and racial hierarchy. He also had to build a hard state capable of holding territory. Hyderabad required force. Kashmir required troops.",
+      "retimed": "film/film-01/voice/passages/f01s008-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "3b8b34d55a3132c445e5e618916d95536a0f99cbcf3bf8108100b1ba86134f3d",
+      "script": "film/film-01/voice/passages/scripts/f01s008-p01.txt",
+      "script_sha256": "3fe72c991a452fbbac88cd48e133ee876660b393ef4dff73c90b5fa1a3ad1d9d",
+      "take": "film/film-01/voice/passages/takes/f01s008-p01.mp3",
+      "take_sha256": "4e02b9d3be7fffe612e483dd86fcd38618d67d47744851c747bb38c5b729be0c",
+      "voicecheck": "film/film-01/voice/passages/f01s008-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s008-p02",
+      "plain": "Junagadh required pressure. Goa would later require a military operation. The prime minister of non-violence’s heir was learning that sovereignty, once achieved, had to be guarded by instruments Gandhi had distrusted.",
+      "retimed": "film/film-01/voice/passages/f01s008-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "a715d82882a0280f2308e18ee29ef58865ddf19314c09b1809137089c7022a88",
+      "script": "film/film-01/voice/passages/scripts/f01s008-p02.txt",
+      "script_sha256": "15509f3eaf03daad489680331438fdb3d4bb8196d8045f431d3ee73e20486b2b",
+      "take": "film/film-01/voice/passages/takes/f01s008-p02.mp3",
+      "take_sha256": "1fdcacc561b17969e31d454d9a8889b07b1a75db3f750c30fa3f50c6928fa5d5",
+      "voicecheck": "film/film-01/voice/passages/f01s008-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s008",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "1ee08369ea2ad6041b94ba729f6f7a01a74c432c6c41c54ad830e8c8fb5ee459"
+}

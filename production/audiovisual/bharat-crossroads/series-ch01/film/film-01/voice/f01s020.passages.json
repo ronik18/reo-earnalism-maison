@@ -1,0 +1,41 @@
+{
+  "cps": 14.0,
+  "credits": 409.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 34.184,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.7819
+    ],
+    "passages": 1,
+    "seams": [],
+    "speech_end": 32.184,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s020-p01",
+      "plain": "The emotional cost was not only institutional. Nehru had tied much of his public life to the belief that newly free Asian nations could avoid the brutal habits of European power politics. China’s attack did not merely defeat Indian formations; it wounded an idea. That wound explains the lasting bitterness of 1962 in Indian memory. Military defeat alone can be studied. Betrayal, once felt, becomes folklore.",
+      "retimed": "film/film-01/voice/passages/f01s020-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "5a26e38bee55e8d28e860ba9285274a0efbf94f5011fec2fc17ce9de2c099f82",
+      "script": "film/film-01/voice/passages/scripts/f01s020-p01.txt",
+      "script_sha256": "6533fb42a6e11f42cfea3986d6886541eab066e44f43b47ed0f2bcb824fb27f5",
+      "take": "film/film-01/voice/passages/takes/f01s020-p01.mp3",
+      "take_sha256": "ebaf73ae49a0d508276d32f7ef018304cf7a96fe57b7d004d136426b912b6ed0",
+      "voicecheck": "film/film-01/voice/passages/f01s020-p01.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s020",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "f5a7964dd79310e9597b2e779bda7700b27651de0a2a5b5b27b44dc406a9dd5c"
+}

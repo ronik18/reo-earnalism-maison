@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 585.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 46.248,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.821,
+      23.3377
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 23.123,
+        "length_s": 0.43
+      }
+    ],
+    "speech_end": 44.248,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s002-p01",
+      "plain": "Jawaharlal Nehru’s India was born not in calm but in rupture. At midnight on 14–15 August 1947, he stood before the Constituent Assembly and gave a wounded civilisation its most memorable sentence: “At the stroke of the midnight hour,” India would “awake to life and freedom.”",
+      "retimed": "film/film-01/voice/passages/f01s002-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "0ac026d592a4dfe9cead3b7a3bc96b71445b50c1ef77d5167bfb5e89a48ee915",
+      "script": "film/film-01/voice/passages/scripts/f01s002-p01.txt",
+      "script_sha256": "60798abf221aad6eba2a74cbcd3b91c03a6e34ef0d0ca81a5ff20dc1411a4b20",
+      "take": "film/film-01/voice/passages/takes/f01s002-p01.mp3",
+      "take_sha256": "6c2925f3d51ec906b1d1da5892110c609446530a2d6a987e53dd551cf68a35e8",
+      "voicecheck": "film/film-01/voice/passages/f01s002-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s002-p02",
+      "plain": "The phrase has often been remembered for its grandeur, but the qualification that preceded it mattered just as much: the pledge would be redeemed “not wholly or in full measure.” He knew, even in the ceremonial light of that night, that freedom had arrived with absences, amputations, and unfinished business.",
+      "retimed": "film/film-01/voice/passages/f01s002-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "562ead9377b0d393b5676617e6c829af8f61c38125a24d4c557affb4e4e85727",
+      "script": "film/film-01/voice/passages/scripts/f01s002-p02.txt",
+      "script_sha256": "ecadad74a01fae9c4140765a53f2f28af9c845eedfff64896b60bf0d1c04e617",
+      "take": "film/film-01/voice/passages/takes/f01s002-p02.mp3",
+      "take_sha256": "650e0a54ae8d58ae5453bc7cc3278ec023ddfb28dea5e6de698c5b14d172da9d",
+      "voicecheck": "film/film-01/voice/passages/f01s002-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s002",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "57cc065b04b17c4d578b5c04753b2edd8a6d8a2901f4d9da75f26cdf04c2a724"
+}

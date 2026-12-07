@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 467.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 36.266,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.8039,
+      19.5519
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 19.338,
+        "length_s": 0.427
+      }
+    ],
+    "speech_end": 34.266,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s004-p01",
+      "plain": "Nehru was not merely India’s first prime minister. For much of his tenure he also held the External Affairs portfolio, making foreign policy unusually concentrated in his own hands. His worldview became, to an unusual degree, the young republic’s diplomatic temperament.",
+      "retimed": "film/film-01/voice/passages/f01s004-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "2a75b24eae38c2cca20a829c66165be95f9fceb72cc13029827a1f1d8035bf05",
+      "script": "film/film-01/voice/passages/scripts/f01s004-p01.txt",
+      "script_sha256": "aabb6a9aeed9cb747c0ed8e985903f4203662ca1da6f3deffa110b6265e214b9",
+      "take": "film/film-01/voice/passages/takes/f01s004-p01.mp3",
+      "take_sha256": "b9d58c57930fac0d004dcec8fa0ff055f7acb6a34ad8c0f89b5b58b6526f4118",
+      "voicecheck": "film/film-01/voice/passages/f01s004-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s004-p02",
+      "plain": "Anti-colonialism, non-alignment, Commonwealth pragmatism, Asian solidarity, United Nations faith, and suspicion of military blocs were not ornaments to Nehru’s politics. They were its architecture.",
+      "retimed": "film/film-01/voice/passages/f01s004-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "a0b5d2b02bd90978485be7d7b1e3517f670d0cb2bde25f2698462f5227d94179",
+      "script": "film/film-01/voice/passages/scripts/f01s004-p02.txt",
+      "script_sha256": "f0a943010b622d0497c9b6bc3a9ac4e5ae28036e82f434dc0bd803952d2e8874",
+      "take": "film/film-01/voice/passages/takes/f01s004-p02.mp3",
+      "take_sha256": "c3e5aff688ac99e2f893b7c63703a961880c6540697c97c539f9b863ea7d1021",
+      "voicecheck": "film/film-01/voice/passages/f01s004-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s004",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "f240298abd781208a2b6846d6083a47d0a7059da381ff4671b2b76150298c7ce"
+}

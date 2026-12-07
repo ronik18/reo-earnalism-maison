@@ -1,0 +1,76 @@
+{
+  "cps": 14.0,
+  "credits": 960.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 70.592,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.85,
+      26.7804,
+      46.3431
+    ],
+    "passages": 3,
+    "seams": [
+      {
+        "at": 26.537,
+        "length_s": 0.487
+      },
+      {
+        "at": 45.988,
+        "length_s": 0.711
+      }
+    ],
+    "speech_end": 68.592,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s014-p01",
+      "plain": "With Pakistan, Nehru’s most durable settlement was not over land but water. On 19 September 1960, in Karachi, Nehru, Pakistani President Ayub Khan, and the World Bank’s representative signed the Indus Waters Treaty. The treaty allocated the eastern rivers to India and the western rivers primarily to Pakistan, subject to specified Indian uses.",
+      "retimed": "film/film-01/voice/passages/f01s014-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "2ab15b26d617e63b841b88de0ef8da1fcb1968c2295c9ba48bc7c19eeecb81e3",
+      "script": "film/film-01/voice/passages/scripts/f01s014-p01.txt",
+      "script_sha256": "a9642f12445a1098ad147b6ad0e7c8bcf0f54e882d4c4b297c4e078f85c42f12",
+      "take": "film/film-01/voice/passages/takes/f01s014-p01.mp3",
+      "take_sha256": "c145d5ae52fa0abee2a671b73f74ee49c25f4d0d1efe398218a8ec4c9263c60e",
+      "voicecheck": "film/film-01/voice/passages/f01s014-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s014-p02",
+      "plain": "The treaty was both practical and symbolic. It did not solve Kashmir. It did not produce trust between India and Pakistan. But it showed that even adversarial states could create a working mechanism around a shared necessity. Water forced a realism that territory had denied.",
+      "retimed": "film/film-01/voice/passages/f01s014-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "3ebce5f28f72ab8cb1d9b5d2cb834be8b23e091290321468ecb8d5e57837836b",
+      "script": "film/film-01/voice/passages/scripts/f01s014-p02.txt",
+      "script_sha256": "00de826002eaec8ccaf1792dcd89fb7ac357bfd6efd4361bcbaf75461ddb8105",
+      "take": "film/film-01/voice/passages/takes/f01s014-p02.mp3",
+      "take_sha256": "fb8d73d2e34f1411fb87f935fbfba0f29367ae9546edb742803c37b62cffe1d7",
+      "voicecheck": "film/film-01/voice/passages/f01s014-p02.voicecheck.json"
+    },
+    {
+      "id": "f01s014-p03",
+      "plain": "In later decades, the treaty would acquire an almost mythic reputation for surviving wars and crises, though its endurance would itself come under strain in the twenty-first century. The larger lesson was less sentimental: peace sometimes survives not because countries like each other, but because institutions make hostility administrable.",
+      "retimed": "film/film-01/voice/passages/f01s014-p03.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "9d02e537eaf0c54d214e9ab3636d799e9728a6f1328d53d783f8f85b35790a62",
+      "script": "film/film-01/voice/passages/scripts/f01s014-p03.txt",
+      "script_sha256": "5cb28843f2032a22df1d3340a714f76441b9b930b6908564a3e68c53050ce54e",
+      "take": "film/film-01/voice/passages/takes/f01s014-p03.mp3",
+      "take_sha256": "612cbad4a303ac901bdd26d749695873f69b40305387a446535b11ef8e87360d",
+      "voicecheck": "film/film-01/voice/passages/f01s014-p03.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s014",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "819d343966fc015743201b5bcbff5d7c132888a553535d346fadfd9ab11ebb7f"
+}

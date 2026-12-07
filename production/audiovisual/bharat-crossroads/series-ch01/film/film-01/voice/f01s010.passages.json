@@ -1,0 +1,59 @@
+{
+  "cps": 14.0,
+  "credits": 563.0,
+  "engine": "elevenlabs",
+  "join": {
+    "crossfade_ms": 40,
+    "duration": 44.73,
+    "lead_in_s": 0.85,
+    "offsets": [
+      0.7844,
+      26.4892
+    ],
+    "passages": 2,
+    "seams": [
+      {
+        "at": 26.253,
+        "length_s": 0.472
+      }
+    ],
+    "speech_end": 42.73,
+    "speech_start": 0.85,
+    "tail_s": 2.0
+  },
+  "model": "eleven_v4",
+  "passages": [
+    {
+      "id": "f01s010-p01",
+      "plain": "The harder test came from China. In 1954, India and China signed the Agreement on Trade and Intercourse with the Tibet Region of China. The preamble carried the five principles that came to be known as Panchsheel: respect for territorial integrity and sovereignty, non-aggression, non-interference, equality and mutual benefit, and peaceful coexistence.",
+      "retimed": "film/film-01/voice/passages/f01s010-p01.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "ffab9d1ed7973b3eb7f76bf5b2c6659283afbb676410c3854bfa18b601695659",
+      "script": "film/film-01/voice/passages/scripts/f01s010-p01.txt",
+      "script_sha256": "f9cba7e3436c04e87e58a9f79a8599cfca63dacab2be884eeba321ea2f6ca05b",
+      "take": "film/film-01/voice/passages/takes/f01s010-p01.mp3",
+      "take_sha256": "b1e868c8aa0104543778df587a20ac52589f181962cdd5992322243230dee7f4",
+      "voicecheck": "film/film-01/voice/passages/f01s010-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s010-p02",
+      "plain": "The language seemed made for Nehru’s mind: civilisational, legalistic, hopeful, anti-imperial. It was also incomplete. The agreement dealt with trade and intercourse with Tibet; it did not settle the boundary.",
+      "retimed": "film/film-01/voice/passages/f01s010-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "e78197d86cf4c85a671575340691d5467fbaefd7beee1549d0ebd8408cf20267",
+      "script": "film/film-01/voice/passages/scripts/f01s010-p02.txt",
+      "script_sha256": "c117a47c194d5d95dfbe0cb87dcb4b451db364986868b8238f3a0bc40a1b685a",
+      "take": "film/film-01/voice/passages/takes/f01s010-p02.mp3",
+      "take_sha256": "5864298cf5fbc750cef540af2d12cd0a02bf29197ee3a95db46396634e93f075",
+      "voicecheck": "film/film-01/voice/passages/f01s010-p02.voicecheck.json"
+    }
+  ],
+  "retime": "pauses matched to punctuation by position (retime.match_pauses)",
+  "scene": "f01s010",
+  "schema": "earnalism.audiovisual-passages.v1",
+  "target": "film-01",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
+  "voice_name": "Magellan - Deep Documentary Narrator",
+  "wav_sha256": "2d21cb159f404f2c0c09ec07eae3f32225e37f350a4dea51b5ea61d8e0bbbad5"
+}
