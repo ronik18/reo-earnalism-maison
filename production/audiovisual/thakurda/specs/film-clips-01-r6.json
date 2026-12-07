@@ -1,0 +1,30 @@
+{
+  "scenes": [
+    "f01s017"
+  ],
+  "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+  "min_vram_gib": 30,
+  "gpu_fallback": "none",
+  "items": [
+    {
+      "key": "f01s017-5-t2",
+      "shot": 5,
+      "image": "f01s017-5.png",
+      "continue_from": null,
+      "seed": 72722,
+      "width": 896,
+      "height": 512,
+      "prompt": "his eyes slide from the barred window to the lamp and the sparkle of mischief rises. Static locked-off camera, smooth natural motion."
+    },
+    {
+      "key": "f01s017-5-t2-c1",
+      "shot": 5,
+      "image": null,
+      "continue_from": "f01s017-5-t2",
+      "seed": 72723,
+      "width": 896,
+      "height": 512,
+      "prompt": "the corner of his mouth curls as the lightning-bright idea crosses his face. Static locked-off camera, smooth natural motion."
+    }
+  ]
+}
