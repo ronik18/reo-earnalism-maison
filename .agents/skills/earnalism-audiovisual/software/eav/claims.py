@@ -8,9 +8,13 @@ import unicodedata
 SCHEMA = "eav.claims/1"
 KINDS = ("date", "number", "quote", "label")
 HEDGES = ("reported", "reportedly", "claimed", "alleged", "according to", "estimated", "said to", "about", "nearly", "roughly")
-_DIGITS = re.compile(r"\d+(?:[.,]\d+)*")
-_QUOTED = re.compile(r'"([^"]+)"|“([^”]+)”')
-_SENTENCE_END = re.compile(r"[.;!?](?=\s|$)")
+_GAP = " \u00a0\u202f\u2009"   # the spaces a grouped number is written with (space, no-break, narrow no-break, thin)
+# a grouped number ("5 000", "12 345 678": the later groups exactly three digits) is ONE number; else a plain run of digits
+# with dots or commas inside ("3,000", "1.5")
+_DIGITS = re.compile(rf"(?<![\d.,])\d{{1,3}}(?:[{_GAP}]\d{{3}}(?!\d))+(?:[.,]\d+)*|\d+(?:[.,]\d+)*")
+_QUOTED = re.compile(r'"([^"]+)"|\u201c([^\u201d]+)\u201d')
+_SENTENCE_END = re.compile(r"[.;!?][\"\u201d\u2019')\]]*(?=\s|$)")
+_GROUPED = re.compile(rf"\d{{1,3}}(?:[{_GAP},]\d{{3}})+(?:\.\d+)?")
 
 
 def norm(text: str) -> str:
@@ -20,8 +24,8 @@ def norm(text: str) -> str:
 
 
 def onscreen_literals(subject: str) -> list:
-    """What a shot subject puts on screen as a fact: digit runs of 3+ characters (commas or dots inside) and double-quoted spans,
-    in order of appearance."""
+    """What a shot subject puts on screen as a fact: numbers of 3+ characters (digits with commas or dots inside; a number
+    grouped with spaces, no-break or thin spaces is one number) and double-quoted spans, in order of appearance."""
     found = []
     for m in _DIGITS.finditer(subject or ""):
         if len(m.group(0)) >= 3:
@@ -33,29 +37,64 @@ def onscreen_literals(subject: str) -> list:
     return [lit for _, lit in sorted(found)]
 
 
+def _canon(num: str) -> str:
+    """A number's digit string with its thousands separators (spaces, commas) removed; 1.5 and 1,5 stay as written."""
+    return re.sub(rf"[{_GAP},]", "", num) if _GROUPED.fullmatch(num) else num
+
+
+def _is_number(lit: str) -> bool:
+    return _DIGITS.fullmatch(lit) is not None
+
+
 def _contains(hay: str, needle: str) -> bool:
-    """needle in hay on word-ish edges (1971 is not in 19710)."""
-    pat = ("(?<!\\w)" if needle[:1].isalnum() else "") + re.escape(needle) + ("(?!\\w)" if needle[-1:].isalnum() else "")
-    return re.search(pat, hay) is not None
+    """needle in hay as a whole token: a word character, or a digit with its separators, may not touch an edge
+    (1971 is not in 19710, 1,000 is not in 11,000 or 1,000,000, 998 is not in 1998)."""
+    if not needle:
+        return False
+    head = ("(?<!\\w)" if needle[:1].isalnum() else "") + ("(?<!\\d[.,])" if needle[:1].isdigit() else "")
+    tail = ("(?!\\w)" if needle[-1:].isalnum() else "") + ("(?![.,]\\d)" if needle[-1:].isdigit() else "")
+    return re.search(head + re.escape(needle) + tail, hay) is not None
+
+
+def _covers(claim_text: str, lit: str) -> bool:
+    """A claim's text covers an on-screen literal: a number by its digit string (so 5 000 is never 3,000), a quoted
+    fragment by being contained in the claim text."""
+    text = norm(claim_text)
+    if _is_number(lit):
+        return any(_canon(m.group(0)) == _canon(lit) for m in _DIGITS.finditer(text))
+    return _contains(text, norm(lit))
 
 
 def _hedges_in(sentence: str) -> list:
     low = sentence.lower()
-    return [h for h in HEDGES if re.search(rf"(?<!\w){re.escape(h)}(?!\w)", low)]
+    return sorted((m.start(), h) for h in HEDGES for m in [re.search(rf"(?<!\w){re.escape(h)}(?!\w)", low)] if m)
 
 
-def _hedges_near(cite: str, text: str) -> list:
-    """The hedges the book wrote in the sentence(s) of the cite that carry `text`."""
-    out, start = [], 0
-    pieces = []
-    for m in _SENTENCE_END.finditer(cite):
-        pieces.append(cite[start:m.end()])
+def _book_hedges(chapter: str, cite: str) -> list:
+    """The hedges the BOOK wrote in every chapter sentence the cite touches (a trimmed cite cannot shed a hedge): the cite
+    is located in the (normalised) chapter and widened to whole sentences; every place it occurs counts."""
+    bounds, start = [], 0
+    for m in _SENTENCE_END.finditer(chapter):
+        bounds.append((start, m.end()))
         start = m.end()
-    pieces.append(cite[start:])
-    for piece in pieces:
-        if text and text in piece:
-            out += [h for h in _hedges_in(piece) if h not in out]
-    return out
+    bounds.append((start, len(chapter)))
+    found, pos = {}, chapter.find(cite)
+    while pos != -1:
+        end = pos + len(cite)
+        for lo, hi in bounds:
+            if lo < end and hi > pos:
+                for at, h in _hedges_in(chapter[lo:hi]):
+                    found.setdefault(h, (lo, at))
+        pos = chapter.find(cite, pos + 1)
+    return [h for h, _ in sorted(found.items(), key=lambda kv: kv[1])]
+
+
+def _declared(hedge) -> list:
+    return [h.strip().lower() for h in (hedge or "").split(",") if h.strip()]
+
+
+def _on_screen(subject: str, hedge: str) -> bool:
+    return re.search(rf"(?<!\w){re.escape(hedge)}(?!\w)", (subject or "").lower()) is not None
 
 
 def _shot_ids(shot_plans) -> dict:
@@ -69,6 +108,11 @@ def check(doc: dict, chapter_text: str, shot_plans: list) -> list:
         return ["claims: the ledger is not a JSON object"]
     if doc.get("schema") != SCHEMA:
         out.append(f"claims: schema must be {SCHEMA}")
+    if not isinstance(doc.get("film"), int) or isinstance(doc.get("film"), bool):
+        out.append("claims: film must be a whole number")
+    ppl = doc.get("people")
+    if not isinstance(ppl, list) or not all(isinstance(x, str) for x in ppl):
+        out.append("claims: people must be a list of names (strings)")
     src = doc.get("source")
     want = src.get("sha256") if isinstance(src, dict) else None
     have = hashlib.sha256(chapter_text.encode()).hexdigest()
@@ -106,7 +150,7 @@ def check(doc: dict, chapter_text: str, shot_plans: list) -> list:
                 out.append(f"{label}: shot {shot} is not a shot of the film's plans")
         hedge = c.get("hedge")
         if hedge is not None and not isinstance(hedge, str):
-            out.append(f"{label}: hedge must be a string or null")
+            out.append(f"{label}: hedge must be a string (hedges separated by commas) or null")
             hedge = None
         cite, text = c.get("cite"), c.get("text")
         if not (isinstance(cite, str) and cite.strip() and isinstance(text, str) and text.strip()):
@@ -115,22 +159,28 @@ def check(doc: dict, chapter_text: str, shot_plans: list) -> list:
         if cite_n not in chapter:
             out.append(f"{label}: cite not found in the chapter")
             continue
-        if text_n not in cite_n:
+        if not _contains(cite_n, text_n):
             out.append(f"{label}: text {text!r} does not appear in its cite")
             continue
-        book = _hedges_near(cite_n, text_n)
-        if hedge:
-            if hedge.strip().lower() not in HEDGES:
-                out.append(f'{label}: hedge "{hedge}" is not one of the known hedges')
-            elif hedge.strip().lower() not in book:
-                out.append(f'{label}: hedge "{hedge}" is not in the book\'s own words around the text')
-        elif book:
-            out.append(f'{label}: drops the book\'s hedge "{book[0]}"')
+        book, declared = _book_hedges(chapter, cite_n), _declared(hedge)
+        for h in declared:
+            if h not in HEDGES:
+                out.append(f'{label}: hedge "{h}" is not one of the known hedges')
+            elif h not in book:
+                out.append(f'{label}: hedge "{h}" is not in the book\'s own words in the sentence(s) of the cite')
+        out += [f'{label}: drops the book\'s hedge "{h}"' for h in book if h not in declared]
     for sid, s in sorted(shots.items()):
         mine = by_shot.get(sid, [])
         for lit in onscreen_literals(s.get("subject") or ""):
-            if not any(isinstance(c.get("text"), str) and _contains(norm(c["text"]), norm(lit)) for c in mine):
+            cover = [c for c in mine if isinstance(c.get("text"), str) and _covers(c["text"], lit)]
+            if not cover:
                 out.append(f"shot {sid}: on-screen {lit} has no claim")
+                continue
+            lost = []
+            for c in cover:
+                lost += [h for h in _declared(c.get("hedge") if isinstance(c.get("hedge"), str) else None)
+                         if not _on_screen(s.get("subject"), h) and h not in lost]
+            out += [f'shot {sid}: on-screen {lit} drops the hedge "{h}"' for h in lost]
     return out
 
 

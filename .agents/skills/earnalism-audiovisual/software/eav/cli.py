@@ -11416,7 +11416,7 @@ def cmd_claims(args):
     plans, problems = claims.load_plans(film_dir, scenes)
     if doc.get("film") != args.film:
         problems.append(f"claims: the ledger is for film {doc.get('film')!r}, not {args.film}")
-    problems += claims.check(doc, chapter.read_text(encoding="utf-8"), plans)
+    problems += claims.check(doc, chapter.read_bytes().decode("utf-8"), plans)   # bytes: a CRLF file hashes as it is on disk
     for line in claims.l12_advice(plans, doc.get("people") if isinstance(doc.get("people"), list) else []):
         print(line)
     for line in problems:

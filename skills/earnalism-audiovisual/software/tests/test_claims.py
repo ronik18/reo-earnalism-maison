@@ -41,7 +41,7 @@ def test_text_must_appear_in_its_cite():
 
 def test_missing_hedge_fails():
     item = _claim(kind="number", text="3,000", cite="Reportedly 3,000 were killed in the riots.", hedge=None)
-    plans = [_plan("a tally reading 3,000")]
+    plans = [_plan("a tally reading reportedly 3,000")]
     out = _check([item], plans)
     assert 'claim c1: drops the book\'s hedge "reportedly"' in out
     assert _check([{**item, "hedge": "reportedly"}], plans) == []
@@ -71,7 +71,7 @@ def test_curly_quote_and_nbsp_survive_norm():
 def test_clean_ledger_passes():
     items = [_claim(),
              _claim("c2", kind="number", text="3,000", cite="Reportedly 3,000 were killed in the riots.", hedge="reportedly")]
-    plans = [{"scene_id": "s1", "shots": [{"n": 1, "subject": "a ledger dated 1998"}, {"n": 2, "subject": "a tally 3,000"}]}]
+    plans = [{"scene_id": "s1", "shots": [{"n": 1, "subject": "a ledger dated 1998"}, {"n": 2, "subject": "a tally reportedly 3,000"}]}]
     items[1]["shot"] = "s1-2"
     assert claims.check(_doc(items), CHAPTER, plans) == []
 
@@ -101,6 +101,80 @@ def test_onscreen_literals():
 def test_hedges_are_the_fixed_list():
     assert claims.HEDGES == ("reported", "reportedly", "claimed", "alleged", "according to", "estimated",
                              "said to", "about", "nearly", "roughly")
+
+
+# ----------------------------------------------------------------------------- fix round 1: bypasses
+def _one(chapter, items, subject, n=1):
+    return claims.check(_doc(items, chapter), chapter, [_plan(subject, n=n)])
+
+
+def _num(text="3,000", cite="3,000 were killed in 1998.", hedge=None, **kw):
+    return _claim(kind="number", text=text, cite=cite, hedge=hedge, **kw)
+
+
+def test_c1_a_trimmed_cite_still_carries_the_chapter_sentences_hedge():
+    ch = "Reportedly 3,000 were killed in 1998."
+    out = _one(ch, [_num(hedge=None)], "a tally 3,000")
+    assert 'claim c1: drops the book\'s hedge "reportedly"' in out
+    assert _one(ch, [_num(hedge="reportedly")], "a tally reportedly 3,000") == []
+
+
+def test_i1_a_hedge_in_a_neighbouring_sentence_of_the_cite_counts():
+    ch = "Reportedly, the toll rose. 3,000 were killed."
+    item = _num(cite="Reportedly, the toll rose. 3,000 were killed.")
+    assert 'claim c1: drops the book\'s hedge "reportedly"' in _one(ch, [item], "a tally 3,000")
+    assert _one(ch, [{**item, "hedge": "reportedly"}], "a tally reportedly 3,000") == []
+
+
+def test_i2_every_hedge_of_the_sentence_must_be_declared():
+    ch = "Reportedly about 3,000 died."
+    item = _num(cite="Reportedly about 3,000 died.")
+    out = _one(ch, [{**item, "hedge": "about"}], "a tally reportedly about 3,000")
+    assert 'claim c1: drops the book\'s hedge "reportedly"' in out
+    assert _one(ch, [{**item, "hedge": "reportedly, about"}], "a tally reportedly about 3,000") == []
+    assert _one(ch, [{**item, "hedge": "reportedly, about"}], "a tally about 3,000") == [
+        'shot s1-1: on-screen 3,000 drops the hedge "reportedly"']
+
+
+def test_c2_text_must_be_a_whole_token_of_its_cite():
+    ch = "Of the 11,000 who came in 1998 some stayed."
+    out = _one(ch, [_num(text="1,000", cite="Of the 11,000 who came")], "a tally 1,000")
+    assert any(l.startswith("claim c1:") and "does not appear" in l for l in out)
+    out = _one(ch, [_claim(kind="number", text="998", cite="who came in 1998 some")], "a tally 998")
+    assert any(l.startswith("claim c1:") and "does not appear" in l for l in out)
+    ch2 = "They counted 1,000,000 men."
+    out = _one(ch2, [_num(text="1,000", cite="They counted 1,000,000 men.")], "a tally 1,000")
+    assert any(l.startswith("claim c1:") and "does not appear" in l for l in out)
+    assert _one(ch2, [_num(text="1,000,000", cite="They counted 1,000,000 men.")], "a tally 1,000,000") == []
+
+
+def test_c3_spaced_numbers_are_one_literal_and_need_their_own_claim():
+    assert claims.onscreen_literals("a tally 5 000 dead") == ["5 000"]
+    assert claims.onscreen_literals("a tally 5\u00a0000 and 12\u202f345\u2009678") == ["5\u00a0000", "12\u202f345\u2009678"]
+    assert claims.onscreen_literals("in 1971 300 people") == ["1971", "300"]
+    ch = "Reportedly 3,000 were killed; 5 000 fled."
+    item = _num(cite="Reportedly 3,000 were killed;", hedge="reportedly")
+    out = _one(ch, [item], "a tally reportedly 5 000 dead")
+    assert "shot s1-1: on-screen 5 000 has no claim" in out
+    out = _one(ch, [item], "a tally reportedly 5\u00a0000 dead")
+    assert "shot s1-1: on-screen 5\u00a0000 has no claim" in out
+    fled = _num(text="5 000", cite="5 000 fled.")
+    assert _one(ch, [fled], "a tally 5 000 fled") == []
+
+
+def test_i3_the_screen_keeps_the_hedge():
+    ch = "Reportedly 3,000 were killed in 1998."
+    item = _num(hedge="reportedly")
+    out = _one(ch, [item], "a card 3,000 KILLED")
+    assert 'shot s1-1: on-screen 3,000 drops the hedge "reportedly"' in out
+    assert _one(ch, [item], "a card REPORTEDLY 3,000 killed") == []
+
+
+def test_people_must_be_a_list_and_film_an_int():
+    doc = _doc([])
+    assert any("people" in l for l in claims.check({**doc, "people": "Ana"}, CHAPTER, []))
+    assert any("film" in l for l in claims.check({**doc, "film": "1"}, CHAPTER, []))
+    assert any("film" in l for l in claims.check({**doc, "film": True}, CHAPTER, []))
 
 
 # ----------------------------------------------------------------------------- CLI
@@ -156,3 +230,15 @@ def test_claims_cli_prints_l12_advice_for_people_without_failing(tmp_path):
     _write(root, doc)
     code, out = run("claims", "--root", root, "--film", 1)
     assert "L12?" in out
+
+
+def test_claims_cli_hashes_the_chapter_bytes_so_a_crlf_file_passes(tmp_path):
+    root, run = _cli_title(tmp_path)
+    raw = CHAPTER.replace(". ", ".\r\n").encode("utf-8")
+    assert b"\r\n" in raw
+    (root / "source" / "ch.txt").write_bytes(raw)
+    doc = _doc([])
+    doc["source"]["sha256"] = hashlib.sha256(raw).hexdigest()
+    _write(root, doc)
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 0, out
