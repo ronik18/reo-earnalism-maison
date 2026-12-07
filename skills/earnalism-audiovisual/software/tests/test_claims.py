@@ -93,7 +93,7 @@ def test_malformed_documents_are_problem_lines_not_crashes():
 
 def test_onscreen_literals():
     s = 'a card "Hello there" dated 1971, 3,000 dead, 1.5 m, year 12, room 7'
-    assert claims.onscreen_literals(s) == ["Hello there", "1971", "3,000", "1.5"]
+    assert claims.onscreen_literals(s) == ["Hello there", "1971", "3,000", "1.5", "12", "7"]
     assert claims.onscreen_literals("no figures") == []
     assert "x y" in claims.onscreen_literals("sign “x y”")
 
@@ -167,7 +167,10 @@ def test_i3_the_screen_keeps_the_hedge():
     item = _num(hedge="reportedly")
     out = _one(ch, [item], "a card 3,000 KILLED")
     assert 'shot s1-1: on-screen 3,000 drops the hedge "reportedly"' in out
-    assert _one(ch, [item], "a card REPORTEDLY 3,000 killed") == []
+    assert _one(ch, [item], "a card 3,000 killed") == ['shot s1-1: on-screen 3,000 drops the hedge "reportedly"']
+    assert _one(ch, [item], "a card Reportedly 3,000 killed") == []
+    # an ALL-CAPS word is a label literal (final fix I3): the book's "Reportedly" cannot cite "REPORTEDLY"
+    assert "shot s1-1: on-screen REPORTEDLY has no claim" in _one(ch, [item], "a card REPORTEDLY 3,000 killed")
 
 
 def test_round2_an_abbreviation_or_initial_does_not_end_the_hedged_sentence():
@@ -405,3 +408,63 @@ def test_claims_cli_manifest_option(tmp_path):
     (tmp_path / "torn.json").write_text("{torn", encoding="utf-8")
     code, out = run("claims", "--root", root, "--film", 1, "--manifest", tmp_path / "torn.json")
     assert code == 5 and "manifest" in out and "Traceback" not in out, out
+
+
+# ----------------------------------------------------------------------------- final fix I3: the safe side of literals
+def test_one_and_two_digit_figures_are_literals_too():
+    assert claims.onscreen_literals("26 dead, 40 wounded") == ["26", "40"]
+    assert claims.onscreen_literals("shot 3 of the 2nd reel") == ["3", "2"]      # shot numbers and ordinals too, by design
+    ch = "Then 26 died and 40 were hurt."
+    out = _one(ch, [_num(text="26", cite="Then 26 died and 40 were hurt.")], "a tally 26 dead, 40 hurt")
+    assert out == ["shot s1-1: on-screen 40 has no claim"]
+
+
+def test_a_slash_date_is_one_literal_covered_only_as_a_whole_token():
+    assert claims.onscreen_literals("the attacks of 26/11 began") == ["26/11"]
+    assert claims.onscreen_literals("dated 26/11/2008 and 1/2") == ["26/11/2008", "1/2"]
+    assert claims.onscreen_literals("a stamp 26.11.08") == ["26.11.08"]           # dotted: one number, as before
+    assert claims._covers("the 26/11 attacks", "26/11")
+    for text in ("26", "11", "26/11/2008", "126/11", "26/110", "26 11"):
+        assert not claims._covers(text, "26/11"), text
+    assert not claims._covers("the 26/11 attacks", "26")                         # a date is not its numbers
+    assert not claims._covers("the 26/11 attacks", "11")
+    ch = "The attacks of 26/11 shook the city."
+    item = _claim(kind="date", text="26/11", cite="The attacks of 26/11 shook the city.")
+    assert _one(ch, [item], "a card 26/11") == []
+    assert _one(ch, [{**item, "text": "26"}], "a card 26/11") != []
+
+
+def test_single_curly_quote_spans_are_quoted_literals_but_apostrophes_are_not():
+    assert claims.onscreen_literals("a sign ‘no entry’ at the gate") == ["no entry"]
+    assert claims.onscreen_literals("a banner ‘Quit’ on the wall") == ["Quit"]
+    assert claims.onscreen_literals("India’s 1998 test") == ["1998"]
+    assert claims.onscreen_literals("don’t, won’t and the people’s ‘a’") == []
+    assert claims.onscreen_literals("rock‘n’roll records") == []
+    assert claims.onscreen_literals("the ‘don’t go’ card") == ["don’t go"]
+    ch = "The banner read ‘no entry’ that day."
+    item = _claim(kind="quote", text="‘no entry’", cite="The banner read ‘no entry’ that day.")
+    assert _one(ch, [item], "a banner ‘no entry’") == []
+    assert _one(ch, [], "a banner ‘no entry’") == ["shot s1-1: on-screen no entry has no claim"]
+
+
+def test_all_caps_tokens_of_three_letters_are_label_literals_case_sensitive():
+    assert claims.onscreen_literals("a map labelled NATO and ISRO, DRDO-built") == ["NATO", "ISRO", "DRDO"]
+    assert claims.onscreen_literals("I watch TV at UN house") == []
+    assert claims.onscreen_literals("an ÉTAT sign and NATOs") == []               # whole ASCII tokens only
+    assert claims._covers("the NATO alliance", "NATO")
+    assert not claims._covers("the Nato alliance", "NATO") and not claims._covers("NATOs", "NATO")
+    ch = "The NATO alliance met. The Nato line held."
+    assert _one(ch, [_claim(kind="label", text="NATO", cite="The NATO alliance met.")], "a map labelled NATO") == []
+    out = _one(ch, [_claim(kind="label", text="Nato", cite="The Nato line held.")], "a map labelled NATO")
+    assert out == ["shot s1-1: on-screen NATO has no claim"]
+
+
+def test_literals_keep_the_order_of_appearance_across_kinds():
+    s = "ISRO on 26/11, ‘go home’ 7 times, \"stay\" 1,500"
+    assert claims.onscreen_literals(s) == ["ISRO", "26/11", "go home", "7", "stay", "1,500"]
+
+
+def test_other_script_digits_are_digits_as_before():
+    """`\\d` on str matches Unicode digits: Bengali digits make a literal, as they did before this change (recorded)."""
+    assert claims.onscreen_literals("year ১৯৭১ and ১২ men") == ["১৯৭১", "১২"]
+    assert claims._covers("in ১৯৭১", "১৯৭১") and not claims._covers("in 1971", "১৯৭১")

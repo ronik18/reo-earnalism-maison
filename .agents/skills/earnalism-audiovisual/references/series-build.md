@@ -147,10 +147,25 @@ Rules (all by comparison with the book's own words):
   never drops the book's hedge.
 - The screen keeps the hedge: the shot's subject must carry each declared hedge as a word (a card reading "3,000
   KILLED" with hedge "reportedly" fails).
-- Every on-screen literal of a shot's subject needs a claim for that shot. A number of 3+ characters (digits with
-  commas or dots inside; a number grouped with spaces, no-break or thin spaces, such as "5 000", is one number) is
-  covered only by a claim whose text holds the same number (same digits, thousands separators ignored, so "5 000" is
-  never "3,000"). A double-quoted fragment is covered by any claim text that contains it.
+- Every on-screen literal of a shot's subject needs a claim for that shot. The literals err on the safe side
+  (anything that may read as a fact on screen):
+  - Every number of any length, 1 and 2 digits included ("26", "40"): digits with commas or dots inside ("3,000",
+    "1.5", "26.11.08"); a number grouped with spaces, no-break or thin spaces, such as "5 000", is one number. It is
+    covered only by a claim whose text holds the same number (same digits, thousands separators ignored, so "5 000" is
+    never "3,000"). Shot numbers and ordinals written in a subject ("shot 3", "the 2nd reel") are literals too, by
+    design: leave them out of the subject or cite them. Digits of other scripts are digits (a Bengali "১৯৭১" is a
+    literal and is covered only by the same digits).
+  - A date written with slashes ("26/11", "26/11/2008") is ONE literal, covered only by a claim text holding it as a
+    whole token ("26/11" is not covered by "26" or by "26/11/2008", and the numbers 26 and 11 of a claim's "26/11" do
+    not cover a lone "26").
+  - A double-quoted fragment ("..." or curly double quotes) is covered by any claim text that contains it. So is a
+    single-curly-quoted span (‘...’) whose opening mark does not follow a letter or digit, whose closing mark is not
+    followed by one, and which holds a space or 2+ letters: the apostrophe of "don’t" or "India’s" never opens a span
+    ("India’s 1998 test" has only the literal 1998).
+  - An ALL-CAPS token of 3+ ASCII capitals (NATO, ISRO, DRDO) is a label, covered by a claim text holding it as a
+    whole token, case-sensitive ("Nato" in the book does not cover NATO on screen). "I", "TV" and other 2-letter
+    tokens are not labels. An ALL-CAPS hedge word on screen ("REPORTEDLY") is a label too and the book's
+    "Reportedly" cannot cite it: write the hedge in the book's case.
 - `kind` is one of date, number, quote, label; ids are unique; `shot` must be a shot of the film's approved shot
   plans. A missing, unreadable or unapproved shot plan is a problem line.
 

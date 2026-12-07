@@ -15,6 +15,12 @@ _GAP = " \u00a0\u202f\u2009"   # the spaces a grouped number is written with (sp
 # with dots or commas inside ("3,000", "1.5")
 _DIGITS = re.compile(rf"(?<![\d.,])\d{{1,3}}(?:[{_GAP}]\d{{3}}(?!\d))+(?:[.,]\d+)*|\d+(?:[.,]\d+)*")
 _QUOTED = re.compile(r'"([^"]+)"|\u201c([^\u201d]+)\u201d')
+# a date written with slashes ("26/11", "26/11/2008") is ONE literal, never its numbers
+_DATE = re.compile(r"(?<![\d/])\d+(?:/\d+)+")
+# a single-curly-quoted span: the opening mark not after a word character, the closing one not before one, so the
+# apostrophe of "don\u2019t" or "India\u2019s" never opens or closes a span (the span may contain such an apostrophe)
+_SINGLE = re.compile(r"(?<!\w)\u2018([^\u2018]+?)\u2019(?!\w)")
+_CAPS = re.compile(r"(?<!\w)[A-Z]{3,}(?!\w)")   # an ALL-CAPS label: 3+ ASCII capitals as a whole token (NATO, ISRO)
 _SENTENCE_END = re.compile(r"[.?!][\"\u201d\u2019')\]]*(?=\s|$)")
 _OPENERS = "\"\u201c\u2018'(["
 _CLOSERS = "\"\u201d\u2019')]\u00bb"
@@ -35,18 +41,36 @@ def norm(text: str) -> str:
     return re.sub(r"[ \t\r\n\f\v]+", " ", unicodedata.normalize("NFC", str(text))).strip()
 
 
+def _numbers(text: str) -> list:
+    """(start, number) of every number of the text that is not part of a slash date: a date is one literal."""
+    dates = [m.span() for m in _DATE.finditer(text)]
+    return [(m.start(), m.group(0)) for m in _DIGITS.finditer(text)
+            if not any(a <= m.start() < b for a, b in dates)]
+
+
 def onscreen_literals(subject: str) -> list:
-    """What a shot subject puts on screen as a fact: numbers of 3+ characters (digits with commas or dots inside; a number
-    grouped with spaces, no-break or thin spaces is one number) and double-quoted spans, in order of appearance."""
-    found = []
-    for m in _DIGITS.finditer(subject or ""):
-        if len(m.group(0)) >= 3:
-            found.append((m.start(), m.group(0)))
-    for m in _QUOTED.finditer(subject or ""):
+    """What a shot subject puts on screen as a fact, in order of appearance. The safe side: anything that may read as a
+    fact on screen is a literal and needs a claim.
+    - Every number, of any length (a 1- or 2-digit figure, a shot number or an ordinal's digits too): digits with commas
+      or dots inside ("3,000", "1.5", "26.11.08"), a number grouped with spaces, no-break or thin spaces ("5 000") is
+      one number. `\\d` matches any script's digits (Bengali digits are digits).
+    - A date written with slashes ("26/11", "26/11/2008") is ONE literal, not its numbers.
+    - A double-quoted span ("..." or \u201c...\u201d) and a single-curly-quoted span (\u2018...\u2019) whose opening mark
+      does not follow a word character, whose closing mark is not followed by one, and that holds a space or 2+ letters
+      (an apostrophe inside a word, as in don\u2019t or India\u2019s, never opens a span).
+    - An ALL-CAPS token of 3+ ASCII capitals (NATO, ISRO), a label; "I" and "TV" are not."""
+    subject = subject or ""
+    found = list(_numbers(subject)) + [(m.start(), m.group(0)) for m in _DATE.finditer(subject)]
+    for m in _QUOTED.finditer(subject):
         inner = (m.group(1) or m.group(2) or "").strip()
         if inner:
             found.append((m.start(), inner))
-    return [lit for _, lit in sorted(found)]
+    for m in _SINGLE.finditer(subject):
+        inner = m.group(1).strip()
+        if inner and (re.search(r"\s", inner) or sum(ch.isalpha() for ch in inner) >= 2):
+            found.append((m.start(), inner))
+    found += [(m.start(), m.group(0)) for m in _CAPS.finditer(subject)]
+    return [lit for _, lit in sorted(found, key=lambda x: x[0])]
 
 
 def _canon(num: str) -> str:
@@ -59,21 +83,23 @@ def _is_number(lit: str) -> bool:
 
 
 def _contains(hay: str, needle: str) -> bool:
-    """needle in hay as a whole token: a word character, or a digit with its separators, may not touch an edge
-    (1971 is not in 19710, 1,000 is not in 11,000 or 1,000,000, 998 is not in 1998)."""
+    """needle in hay as a whole token: a word character, or a digit with its separators (, . /), may not touch an edge
+    (1971 is not in 19710, 1,000 is not in 11,000 or 1,000,000, 998 is not in 1998, 26/11 is not in 26/11/2008).
+    Case-sensitive: NATO is not in "Nato"."""
     if not needle:
         return False
-    head = ("(?<!\\w)" if needle[:1].isalnum() else "") + ("(?<!\\d[.,])" if needle[:1].isdigit() else "")
-    tail = ("(?!\\w)" if needle[-1:].isalnum() else "") + ("(?![.,]\\d)" if needle[-1:].isdigit() else "")
+    head = ("(?<!\\w)" if needle[:1].isalnum() else "") + ("(?<!\\d[.,/])" if needle[:1].isdigit() else "")
+    tail = ("(?!\\w)" if needle[-1:].isalnum() else "") + ("(?![.,/]\\d)" if needle[-1:].isdigit() else "")
     return re.search(head + re.escape(needle) + tail, hay) is not None
 
 
 def _covers(claim_text: str, lit: str) -> bool:
-    """A claim's text covers an on-screen literal: a number by its digit string (so 5 000 is never 3,000), a quoted
-    fragment by being contained in the claim text."""
+    """A claim's text covers an on-screen literal: a number by its digit string (so 5 000 is never 3,000; a number inside
+    a slash date of the claim text does not count), a slash date, a quoted fragment or an ALL-CAPS label by being
+    contained in the claim text as a whole token (case-sensitive)."""
     text = norm(claim_text)
     if _is_number(lit):
-        return any(_canon(m.group(0)) == _canon(lit) for m in _DIGITS.finditer(text))
+        return any(_canon(num) == _canon(lit) for _, num in _numbers(text))
     return _contains(text, norm(lit))
 
 
