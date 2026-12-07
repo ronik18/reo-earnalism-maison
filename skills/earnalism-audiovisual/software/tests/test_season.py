@@ -96,3 +96,55 @@ def test_cli_smoke_with_outline(tmp_path):
     doc = json.loads((root / "make" / "season" / "season.json").read_text(encoding="utf-8"))
     assert [e["titles"]["en"] for e in doc["episodes"]] == ["The Moon", "The Shore"]
     assert sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()) == ["make/season/season.json"]
+
+
+def test_release_order_moves_dates_not_numbers():
+    doc = season.plan(inp(release_order=[2, 3, 1]))
+    eps = {e["n"]: e for e in doc["episodes"]}
+    assert [e["n"] for e in doc["episodes"]] == [1, 2, 3]
+    assert [e["next"] for e in doc["episodes"]] == [2, 3, None]
+    assert [p["episodes"] for p in doc["playlists"]] == [[1, 2, 3], [1, 2, 3]]   # the playlist stays chronological
+    assert eps[2]["releases"]["bn"]["date"] == "2026-12-12"   # the first slot date
+    assert eps[3]["releases"]["bn"]["date"] == "2026-12-19"
+    assert eps[1]["releases"]["bn"]["date"] == "2026-12-26"   # released last
+    assert eps[1]["releases"]["en"]["date"] == "2026-12-27"
+    assert [eps[n]["release_index"] for n in (1, 2, 3)] == [3, 1, 2]
+    assert eps[1]["releases"]["bn"]["shorts"] == ["2026-12-28", "2026-12-30"]   # Shorts follow their episode's own date
+    assert [s["ends_on"] for s in eps[1]["shorts"]] == ["open_loop", "next_episode"]   # check_short rules unchanged
+    assert doc["slots"]["bn"]["first"] == "2026-12-12"
+
+
+def test_pointer_unreleased_flag():
+    doc = season.plan(inp(release_order=[2, 3, 1]))
+    eps = {e["n"]: e for e in doc["episodes"]}
+    assert eps[1]["pointer_unreleased"] is False   # released last, its next (2) is already out
+    assert eps[3]["pointer_unreleased"] is False   # released second, no next episode
+    assert eps[2]["pointer_unreleased"] is True    # released first, its next (3) comes later
+    straight = season.plan(inp(release_order=[1, 2, 3]))
+    assert [e["pointer_unreleased"] for e in straight["episodes"]] == [True, True, False]
+
+
+@pytest.mark.parametrize("order, words", [([1, 2, 2], "repeat"), ([1, 3], "omit"), ([1, 2, 3, 9], "9"),
+                                          ([1, 2, 9], "9"), ([1, 2, True], "whole"), ("123", "list")])
+def test_release_order_must_be_a_permutation(order, words):
+    with pytest.raises(ValueError, match=words):
+        season.plan(inp(release_order=order))
+
+
+def test_without_release_order_output_is_unchanged():
+    doc = season.plan(inp())
+    assert [e["releases"]["bn"]["date"] for e in doc["episodes"]] == ["2026-12-12", "2026-12-19", "2026-12-26"]
+    assert all("release_index" not in e and "pointer_unreleased" not in e for e in doc["episodes"])
+    assert doc == season.plan(inp(release_order=None))
+    assert set(doc) == {"schema", "title", "languages", "playlists", "slots", "episodes", "note"}
+
+
+def test_cli_reads_release_order(tmp_path):
+    spec = tmp_path / "season.json"
+    spec.write_text(json.dumps(inp(release_order=[3, 1, 2])), encoding="utf-8")
+    root = tmp_path / "root"
+    code, out = run("season", "--root", root, "--input", spec)
+    assert code == 0, out
+    doc = json.loads((root / "make" / "season" / "season.json").read_text(encoding="utf-8"))
+    assert [e["release_index"] for e in doc["episodes"]] == [2, 3, 1]
+    assert doc["episodes"][2]["releases"]["bn"]["date"] == "2026-12-12"
