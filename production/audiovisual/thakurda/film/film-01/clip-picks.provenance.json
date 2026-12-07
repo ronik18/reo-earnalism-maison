@@ -1,140 +1,149 @@
 {
-  "f01s009/10": [
-    {
-      "at": "2026-12-07T17:03:08+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s009-10-c1"
-    }
-  ],
-  "f01s010/13": [
-    {
-      "at": "2026-12-07T17:03:09+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s010-13-c1"
-    }
-  ],
-  "f01s011/16": [
-    {
-      "at": "2026-12-07T17:03:12+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s011-16-t2-c1"
-    }
-  ],
-  "f01s012/11": [
-    {
-      "at": "2026-12-07T17:04:06+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s012-11-t8-c1"
-    }
-  ],
-  "f01s017/5": [
-    {
-      "at": "2026-12-07T17:03:15+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s017-5-t2-c1"
-    }
-  ],
-  "f01s017/8": [
-    {
-      "at": "2026-12-07T17:06:16+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s017-8-t2-c2"
-    }
-  ],
-  "f01s020/12": [
-    {
-      "at": "2026-12-07T17:06:16+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s020-12-c1"
-    }
-  ],
-  "f01s021/3": [
-    {
-      "at": "2026-12-07T17:52:06+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s021-3-t2-c1"
-    }
-  ],
-  "f01s022/11": [
-    {
-      "at": "2026-12-07T17:03:16+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s022-11-c1"
-    }
-  ],
-  "f01s023/10": [
-    {
-      "at": "2026-12-07T17:52:07+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s023-10-t2-c1"
-    }
-  ],
-  "f01s024/6": [
-    {
-      "at": "2026-12-07T17:06:16+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s024-6-c1"
-    }
-  ],
-  "f01s025/8": [
-    {
-      "at": "2026-12-07T17:06:16+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s025-8-c1"
-    }
-  ],
-  "f01s028/5": [
-    {
-      "at": "2026-12-07T17:03:17+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s028-5-c1"
-    }
-  ],
-  "f01s027/14": [
-    {
-      "at": "2026-12-07T17:52:35+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s027-14-t3-c1"
-    }
-  ],
-  "f01s015/5": [
-    {
-      "at": "2026-12-07T18:19:33+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s015-5-t2-c1"
-    }
-  ],
-  "f01s026/10": [
-    {
-      "at": "2026-12-07T18:19:33+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s026-10-c1"
-    }
-  ],
-  "f01s014/9": [
-    {
-      "at": "2026-12-07T18:27:54+00:00",
-      "decided_by": "root-autonomous",
-      "previous": null,
-      "value": "f01s014-9-c1",
-      "provisional": true,
-      "reason": "provisional pick for the first full local assembly and qc run only; 14/9 will be re-rolled or replaced"
-    }
-  ]
+ "f01s009/10": [
+  {
+   "at": "2026-12-07T17:03:08+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s009-10-c1"
+  }
+ ],
+ "f01s010/13": [
+  {
+   "at": "2026-12-07T17:03:09+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s010-13-c1"
+  }
+ ],
+ "f01s011/16": [
+  {
+   "at": "2026-12-07T17:03:12+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s011-16-t2-c1"
+  }
+ ],
+ "f01s012/11": [
+  {
+   "at": "2026-12-07T17:04:06+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s012-11-t8-c1"
+  }
+ ],
+ "f01s017/5": [
+  {
+   "at": "2026-12-07T17:03:15+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s017-5-t2-c1"
+  }
+ ],
+ "f01s017/8": [
+  {
+   "at": "2026-12-07T17:06:16+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s017-8-t2-c2"
+  }
+ ],
+ "f01s020/12": [
+  {
+   "at": "2026-12-07T17:06:16+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s020-12-c1"
+  }
+ ],
+ "f01s021/3": [
+  {
+   "at": "2026-12-07T17:52:06+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s021-3-t2-c1"
+  }
+ ],
+ "f01s022/11": [
+  {
+   "at": "2026-12-07T17:03:16+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s022-11-c1"
+  }
+ ],
+ "f01s023/10": [
+  {
+   "at": "2026-12-07T17:52:07+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s023-10-t2-c1"
+  }
+ ],
+ "f01s024/6": [
+  {
+   "at": "2026-12-07T17:06:16+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s024-6-c1"
+  }
+ ],
+ "f01s025/8": [
+  {
+   "at": "2026-12-07T17:06:16+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s025-8-c1"
+  }
+ ],
+ "f01s028/5": [
+  {
+   "at": "2026-12-07T17:03:17+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s028-5-c1"
+  }
+ ],
+ "f01s027/14": [
+  {
+   "at": "2026-12-07T17:52:35+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s027-14-t3-c1"
+  }
+ ],
+ "f01s015/5": [
+  {
+   "at": "2026-12-07T18:19:33+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s015-5-t2-c1"
+  }
+ ],
+ "f01s026/10": [
+  {
+   "at": "2026-12-07T18:19:33+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s026-10-c1"
+  }
+ ],
+ "f01s014/9": [
+  {
+   "at": "2026-12-07T18:27:54+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s014-9-c1",
+   "provisional": true,
+   "reason": "provisional pick for the first full local assembly and qc run only; 14/9 will be re-rolled or replaced"
+  }
+ ],
+ "f01s018/15": [
+  {
+   "at": "2026-12-07T19:35:28+00:00",
+   "decided_by": "root-autonomous",
+   "previous": null,
+   "value": "f01s018-15-c1",
+   "reason": "single take (take 1, two clips); motion gate pass on both clips; contact sheets read by root: face and round wire spectacles stable, smile and eyebrow develop as planned, one slight head tilt, no morph"
+  }
+ ]
 }

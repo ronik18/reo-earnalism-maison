@@ -16,7 +16,16 @@
       "appearance_formal": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, short neat white hair and a white moustache, an old-fashioned white silk jamajora coat to the knee, a white folded pagri turban",
       "formal_when": "only on the day of the fake Lieutenant-Governor's visit and its aftermath (scenes f01s020-f01s023; f01s024 where the text keeps him in the same dress) and in the f01s007 inventory of saved finery",
       "anchor": "anchor-kailas-1 (everyday), anchor-kailas-2 (formal jamajora and pagri)",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/thakurda/film/film-01/stills/f01s010-6.png",
+        "sha256": "512eb91b6598ede932fbd93d32f2ad920e5ef33d1ff5c860dca885b3828d000a",
+        "face_box": [
+          577,
+          142,
+          264,
+          331
+        ]
+      },
       "seed_family": "1100 series"
     },
     "kusum": {
@@ -24,14 +33,32 @@
       "description": "Kusummani, Kailas babu's granddaughter, unmarried, who mothers her grandfather; drawn as a grown young woman (film-recipe.md section 2: daughters are drawn as grown young women unless the text requires a child); the text calls her a বালিকা, so she is shown in dignified medium shots and close-ups only",
       "appearance": "Kusum, a slender 18-year-old Bengali young woman, a plain gentle oval face, large dark expressive eyes, long black hair in a single plait, a small black bindi, thin glass bangles, a plain faded blue cotton sari with a narrow white border, the end drawn over one shoulder",
       "anchor": "anchor-kusum-1 (calm), anchor-kusum-2 (tearful, standing)",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/thakurda/stills/stills-fafc74ea/anchor-kusum-1--c3.png",
+        "sha256": "7a62d5960553f773aa82a1dd2762b93b7b00134c855cd468edbc2bd6a4c1c7a7",
+        "face_box": [
+          596,
+          177,
+          174,
+          186
+        ]
+      },
       "seed_family": "2100 series"
     },
     "narrator": {
       "description": "the narrator, the rich self-made man's only son next door, an M.A., handsome and proud; in f01s027-f01s028 humbled",
       "appearance": "the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a cream shawl over one shoulder, polished black pumps",
       "anchor": "anchor-narrator-1",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/thakurda/stills/stills-8952ce07/anchor-narrator-1--c3.png",
+        "sha256": "5c754fa6cb44d3d8a42b2954f4f4198b5e2fc3c1d86660c9341c0ec828a91ad2",
+        "face_box": [
+          551,
+          91,
+          238,
+          323
+        ]
+      },
       "seed_family": "3100 series"
     },
     "ganesh": {
@@ -40,7 +67,16 @@
       "appearance_formal": "Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a clean white dhoti, a white cotton shirt and a white chadar",
       "formal_when": "on the day of the visit (f01s020-f01s022), dressed by his master in his own dhoti, chadar and shirt",
       "anchor": "anchor-ganesh-1",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/thakurda/stills/stills-fafc74ea/anchor-ganesh-1--c2.png",
+        "sha256": "2f31d9956b6a927610a8901e67ac89d4f55ade2804d6c7b0e9216b31408b2192",
+        "face_box": [
+          621,
+          121,
+          182,
+          201
+        ]
+      },
       "seed_family": "4100 series"
     },
     "deputy": {
@@ -48,14 +84,32 @@
       "description": "the pensioned deputy magistrate of the neighbourhood, who flatters the old man",
       "appearance": "the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, bald crown, small round steel-rimmed spectacles, a black alpaca chapkan coat buttoned over a white dhoti, a walking cane",
       "anchor": "anchor-deputy-1",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/thakurda/stills/stills-ed96d9b7-c3of4/f01s018-4--c1.png",
+        "sha256": "ba54d5a5ff68d12e8176c8b592d480a9beb45e1111440456843e93dbb6b3c3d2",
+        "face_box": [
+          523,
+          90,
+          297,
+          379
+        ]
+      },
       "seed_family": "5100 series"
     },
     "friend": {
       "description": "the narrator's friend, a Bengali dressed up as the Lieutenant-Governor; he keeps his tall hat on for fear of being caught",
       "appearance": "the disguised friend, a tall 26-year-old Bengali man, a long solemn face, a full black beard and moustache, a black silk top hat kept on, a black Victorian frock coat with a high white collar and a grey cravat, grey trousers, white gloves",
       "anchor": "anchor-friend-1",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/thakurda/stills/stills-fafc74ea/anchor-friend-1--c3.png",
+        "sha256": "bc96be577b1cd13d7be48583962d2332693b77f4cb5dd29d643fd271c4b29dcb",
+        "face_box": [
+          573,
+          157,
+          161,
+          181
+        ]
+      },
       "seed_family": "6100 series"
     },
     "chaprasi": {
