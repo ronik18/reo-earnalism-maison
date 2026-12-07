@@ -82,3 +82,68 @@ def test_cli_smoke(tmp_path):
     assert "Caution:" in out and "Decision: keep" in out
     rep = json.loads((tmp_path / "root" / "make" / "analytics" / "2026-W49.json").read_text())
     assert len(rep["videos"]) == 3
+
+
+def _studio(tmp_path, n):
+    p = tmp_path / "studio.csv"
+    p.write_text(csv_text([video(i) for i in range(1, n + 1)]), encoding="utf-8")
+    return p
+
+
+def _rows(root):
+    return [json.loads(line) for line in (root / "decisions.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def test_record_writes_report_and_one_row(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    code, out = run("analytics", "--root", root, "--csv", _studio(tmp_path, 12), "--week", "2026-W49", "--record")
+    assert code == 0, out
+    path = root / "analytics" / "2026-W49.json"
+    assert json.loads(path.read_text())["week"] == "2026-W49"
+    rows = _rows(root)
+    assert len(rows) == 1
+    r = rows[0]
+    assert r["kind"] == "other" and r["what"] == "analytics 2026-W49: keep" and r["evidence"] == str(path)
+    assert {"at", "authority"} <= set(r) and "scene" not in r and "reviewer" not in r
+
+
+def test_record_is_idempotent_per_week(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    # a damaged line and a blank line already in the log must not crash the read
+    (root / "decisions.jsonl").write_text('{"kind": "tooling", "what": "x"}\n{not json\n\n[1]\n', encoding="utf-8")
+    csv_path = _studio(tmp_path, 12)
+    for _ in range(2):
+        code, out = run("analytics", "--root", root, "--csv", csv_path, "--week", "2026-W49", "--record")
+        assert code == 0, out
+    lines = (root / "decisions.jsonl").read_text(encoding="utf-8").splitlines()
+    assert sum('"analytics 2026-W49:' in ln for ln in lines) == 1 and len(lines) == 5
+    assert "already recorded" in out
+    code, out = run("analytics", "--root", root, "--csv", csv_path, "--week", "2026-W50", "--record")
+    assert code == 0 and sum('"analytics 2026-W50:' in ln for ln in (root / "decisions.jsonl").read_text().splitlines()) == 1
+
+
+def test_without_record_writes_nothing(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    code, out = run("analytics", "--root", root, "--csv", _studio(tmp_path, 12), "--week", "2026-W49")
+    assert code == 0, out
+    assert not (root / "decisions.jsonl").exists() and not (root / "analytics").exists()
+
+
+def test_record_needs_a_week(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    code, out = run("analytics", "--root", root, "--csv", _studio(tmp_path, 12), "--record")
+    assert code != 0 and "--week" in out
+    assert not (root / "decisions.jsonl").exists() and not (root / "analytics").exists()
+
+
+def test_under_ten_videos_row_says_noise_caution(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    code, out = run("analytics", "--root", root, "--csv", _studio(tmp_path, 4), "--week", "2026-W49", "--record")
+    assert code == 0, out
+    what = _rows(root)[0]["what"]
+    assert what.startswith("analytics 2026-W49: keep") and "noise" in what and "4 video(s)" in what

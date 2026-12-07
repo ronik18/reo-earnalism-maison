@@ -11,10 +11,12 @@ is labelled noise) and ONE decision for the week, keep / repackage / stop a form
 for the owner; nothing is changed, posted or unpublished.
 """
 import csv
+import datetime
 import io
 import json
 import re
 import statistics
+import sys
 from pathlib import Path
 
 SCHEMA = "eav.analytics-report/1"
@@ -157,7 +159,46 @@ def _decide(videos, small, med_pct, med_ctr) -> dict:
     return {"action": "keep", "target": None, "reason": "no format stands out and no well-watched video is under-clicked"}
 
 
+def _recorded(log: Path, prefix: str) -> bool:
+    """Whether the title log already has this week's analytics row. A missing log, an unreadable one, a blank line, a
+    damaged line or a line that is not an object is skipped, never fatal."""
+    try:
+        lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return False
+    for line in lines:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(row, dict) and row.get("kind") == "other" and str(row.get("what", "")).startswith(prefix):
+            return True
+    return False
+
+
+def _record(root: Path, rep: dict, week: str) -> str:
+    """--record: the report to <root>/analytics/<week>.json and ONE decision row in <root>/decisions.jsonl (the row shape
+    of scripts/decide.py; its kind list has no analytics kind, so "other"). A week already in the log adds no second row."""
+    path = root / "analytics" / f"{week}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rep, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    log = root / "decisions.jsonl"
+    prefix = f"analytics {week}:"
+    if _recorded(log, prefix):
+        return f"Decision already recorded for {week} in {log}; report rewritten, no second row."
+    what = f"{prefix} {rep['decision']['action']}" + (f" ({rep['caution']})" if rep["caution"] else "")
+    row = {"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "kind": "other",
+           "what": what, "evidence": str(path), "authority": "standing delegation, owner, 5 Dec 2026"}
+    with open(log, "a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return f"Recorded in {log}: {what}."
+
+
 def cmd_analytics(args):
+    record = getattr(args, "record", False)
+    if record and not args.week:
+        print("--record needs --week (the row and the report file are named by it)", file=sys.stderr)
+        return 2
     raw = Path(args.csv).read_bytes()
     try:
         text = raw.decode("utf-8-sig")
@@ -165,9 +206,10 @@ def cmd_analytics(args):
         text = raw.decode("utf-16")
     sign = json.loads(Path(args.signups).read_text(encoding="utf-8")) if args.signups else None
     rep = report(text, sign, week=args.week)
-    out = Path(args.out) if args.out else Path(args.root) / "make" / "analytics" / f"{args.week or 'week'}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(rep, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    out = Path(args.out) if args.out else (None if record else Path(args.root) / "make" / "analytics" / f"{args.week or 'week'}.json")
+    if out:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(rep, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     print(f"{len(rep['videos'])} video(s); missing columns: {', '.join(rep['missing_columns']) or 'none'}.")
     if rep["caution"]:
         print(f"Caution: {rep['caution']}.")
@@ -175,6 +217,11 @@ def cmd_analytics(args):
         print(f"Vanity: {v['video']}: {v['why']}.")
     d = rep["decision"]
     print(f"Decision: {d['action']}" + (f" {d['target']}" if d["target"] else "") + f": {d['reason']}.")
-    print(f"Wrote {out}.")
+    if out:
+        print(f"Wrote {out}.")
+    if record:
+        print(_record(Path(args.root), rep, args.week))
+        print("Next: the owner reads the decision; nothing is changed or posted; lessons are still written by root")
+        return 0
     print("Next: the owner reads the decision; nothing is changed or posted")
     return 0

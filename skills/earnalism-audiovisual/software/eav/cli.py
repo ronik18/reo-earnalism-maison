@@ -12028,6 +12028,8 @@ def _parser():
     s.add_argument("--signups", help="JSON {video id or title: signups} from funnel_report")
     s.add_argument("--week", help="e.g. 2026-W49")
     s.add_argument("--out")
+    s.add_argument("--record", action="store_true",
+                   help="also write <root>/analytics/<week>.json and one decision row in <root>/decisions.jsonl (needs --week)")
     from . import critique   # the critique step (critique, critique-loop): its own command, never run by make
     critique.add_parsers(add)
     s = add("evolve", help="the bounded, resumable loop: orchestrate, critique, retro, accept one bounded policy change; stops "
