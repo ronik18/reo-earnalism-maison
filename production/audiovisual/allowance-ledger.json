@@ -3303,11 +3303,16 @@
     "job_id": "film-clips-1a97c491",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 2.653125,
+    "units": 0.0,
     "state": "reserved",
     "forecast_units": 2.653125,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
-    "root": "thakurda"
+    "root": "thakurda",
+    "reserved_units": 2.653125,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-07T09:56:14+00:00",
+    "modal_runs_issued": 1
   },
   {
     "modal_spend": "2026-11",
@@ -4248,6 +4253,14 @@
         "at": "2026-12-07T06:06:10+00:00",
         "status": "ok",
         "settled_at": "2026-12-07T08:16:49.594336+00:00"
+      },
+      {
+        "run_id": "film-clips-1a97c491#1",
+        "job_id": "film-clips-1a97c491",
+        "usd": 3.601877777777778,
+        "seconds": 0.0,
+        "at": "2026-12-07T09:56:14+00:00",
+        "status": "pending"
       }
     ]
   }
