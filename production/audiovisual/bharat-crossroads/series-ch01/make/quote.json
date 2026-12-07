@@ -43,13 +43,17 @@
     }
   ],
   "inputs": {
-    "cast": null,
+    "cast": {
+      "confirmed": false,
+      "sha256": "d3563d8abe3d52b59a34c2a8bfe455a1065d2ab4861f2d7d2a9fde8e9e8334b6",
+      "voices": []
+    },
     "score": null,
     "style_pack": {
-      "confirmed": false,
-      "id": null,
-      "sha256": null,
-      "version": null
+      "confirmed": true,
+      "id": "political-history-documentary",
+      "sha256": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a",
+      "version": "1"
     }
   },
   "langs": [
@@ -81,7 +85,7 @@
   },
   "month": "2026-12",
   "schema": "eav.make-quote/1",
-  "sha256": "8c2650542188804d0a03865fbd888ecc6dc7bda1d59a1f94a8d786462ddae798",
+  "sha256": "5a08a1e77f061415126fce1b8653b4325eb959c21f3d85f7c20c2cddf7d9a259",
   "source_sha256": "85bb8cf03f2c88d28f297819e53bc857c88fd07bf594eb37da378a4211cfca13",
   "title_slug": "bharat-crossroads-ch01",
   "wall_hours": 0.45

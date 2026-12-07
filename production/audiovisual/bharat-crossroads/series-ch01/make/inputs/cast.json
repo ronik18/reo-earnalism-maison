@@ -1,0 +1,39 @@
+{
+  "alternatives": [],
+  "bound": {
+    "cast": null,
+    "plan": "af08ccfe2a17b7259fa794c6d882921f2214f3f2e36c762a8b002050fbb7e9ae",
+    "roster": "8b10fbb26b1c590413d6600ca335572d4e5f04a68466ac767698cddc444eaf76",
+    "style_pack": "622333dcd5901e215e6543e02beb4320d475615a585ad057896384c83f674445"
+  },
+  "complete": true,
+  "decision": null,
+  "missing": [],
+  "proposed": {
+    "en": {
+      "label": null,
+      "narrator": {
+        "label": "narrator",
+        "rights": {
+          "basis": "ElevenLabs Voice Library professional voice, selected and approved by the owner; owner confirmed 3 Dec 2026",
+          "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (owner-confirmed 3 Dec 2026)",
+          "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (owner-confirmed 3 Dec 2026)",
+          "recorded_by": "ElevenLabs Voice Library workspace ed9b05e6324c457685490352e9a1ec90, voice Sakshi"
+        },
+        "voice_id": "XdbTvfQSkW1sgZYKdZdF",
+        "voice_name": "Sakshi – Warm Bedtime Storyteller",
+        "why": "the en narrator"
+      },
+      "reasons": [
+        "narrator-only: the roster has no en character voice"
+      ],
+      "speakers": {}
+    }
+  },
+  "reasons": [
+    "en: narrator-only: the roster has no en character voice"
+  ],
+  "schema": "eav.cast-proposal/1",
+  "status": "proposal",
+  "version": "1"
+}

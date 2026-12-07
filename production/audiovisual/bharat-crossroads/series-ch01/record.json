@@ -723,6 +723,83 @@
       },
       "result": "run_finished",
       "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:06:34.596064+00:00",
+      "detail": {
+        "by": "owner",
+        "chosen": "political-history-documentary",
+        "pack": "political-history-documentary",
+        "pack_sha256": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a",
+        "proposal_sha256": "edf476fc4adeff50a5bd63b5c17c5d027596e5d542fff8cd77b6df353797227c",
+        "quote": "I will go with your pick. Hope you will build it like the Chapter 14 Veo sample. For personalities(like J.L.Nehru etc.), use creative proven ideas like hand-sketched figures being drawn as a video component.",
+        "slot": "treatment",
+        "style_pack_sha256": "4483b4d75ac0c176d3405a693faf9a45d40ea2930d93a31eec85ac34e52f3f7e"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:06:34.864615+00:00",
+      "detail": {
+        "jid": "7b9b19eeedbd409ab6fdff76605bc09a",
+        "mode": "real",
+        "run_id": "bcda93caf778"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:06:34.903643+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "cast"
+        ],
+        "jid": "4f7ba47e7d9f481c93448193b6e787fb",
+        "run_id": "bcda93caf778",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:06:34.908136+00:00",
+      "detail": {
+        "bound": {
+          "cast": null,
+          "plan": "af08ccfe2a17b7259fa794c6d882921f2214f3f2e36c762a8b002050fbb7e9ae",
+          "roster": "8b10fbb26b1c590413d6600ca335572d4e5f04a68466ac767698cddc444eaf76",
+          "style_pack": "622333dcd5901e215e6543e02beb4320d475615a585ad057896384c83f674445"
+        },
+        "jid": "44d235ca416c494c8d8bd347a87f1664",
+        "sha256": "d3563d8abe3d52b59a34c2a8bfe455a1065d2ab4861f2d7d2a9fde8e9e8334b6",
+        "slot": "cast"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:06:34.909514+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "8cdd7dab0394467c99735267a0b351a3",
+        "run_id": "bcda93caf778",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T18:06:34.941073+00:00",
+      "detail": {
+        "jid": "a58b3d90de44458e88d083b9f6cef6aa",
+        "run_id": "bcda93caf778",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
     }
   ],
   "ledger": "../../allowance-ledger.json",
