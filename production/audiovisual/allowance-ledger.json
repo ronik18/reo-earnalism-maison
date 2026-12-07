@@ -4182,14 +4182,6 @@
         "status": "pending"
       },
       {
-        "run_id": "film-clips-44dd9b19#1",
-        "job_id": "film-clips-44dd9b19",
-        "usd": 2.688668055555556,
-        "seconds": 0.0,
-        "at": "2026-12-07T06:06:10+00:00",
-        "status": "pending"
-      },
-      {
         "run_id": "film-clips-541a58d9#1",
         "job_id": "film-clips-541a58d9",
         "usd": 3.0986888888888893,
@@ -4220,6 +4212,15 @@
         "seconds": 0.0,
         "at": "2026-12-07T08:12:53+00:00",
         "status": "pending"
+      },
+      {
+        "run_id": "film-clips-44dd9b19#1",
+        "job_id": "film-clips-44dd9b19",
+        "usd": 1.2104301834538638,
+        "seconds": 1628.925146002,
+        "at": "2026-12-07T06:06:10+00:00",
+        "status": "ok",
+        "settled_at": "2026-12-07T08:16:49.594336+00:00"
       }
     ]
   }
