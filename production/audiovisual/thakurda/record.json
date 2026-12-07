@@ -162251,6 +162251,28 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-07T17:52:06.376177+00:00",
+      "detail": {
+        "decided_by": "root-autonomous",
+        "entry": "f01s021/3",
+        "previous": null,
+        "winner": "f01s021-3-t2-c1"
+      },
+      "result": "clip_pick",
+      "stage": "choose"
+    },
+    {
+      "at": "2026-12-07T17:52:07.007890+00:00",
+      "detail": {
+        "decided_by": "root-autonomous",
+        "entry": "f01s023/10",
+        "previous": null,
+        "winner": "f01s023-10-t2-c1"
+      },
+      "result": "clip_pick",
+      "stage": "choose"
     }
   ],
   "ledger": "../allowance-ledger.json",
