@@ -3,24 +3,34 @@
     {
       "clause": 1,
       "error_s": null,
-      "expected_s": 11.15,
-      "kind": "comma",
-      "local_s_per_char": 0.0792,
+      "expected_s": 4.016,
+      "kind": "sentence",
+      "local_s_per_char": 0.0812,
       "passage": "f01s021-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 2,
-      "error_s": 0.717,
-      "expected_s": 12.777,
+      "error_s": null,
+      "expected_s": 11.384,
       "kind": "comma",
-      "local_s_per_char": 0.0741,
+      "local_s_per_char": 0.0812,
+      "passage": "f01s021-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 3,
+      "error_s": 0.789,
+      "expected_s": 12.705,
+      "kind": "comma",
+      "local_s_per_char": 0.0756,
       "passage": "f01s021-p01",
       "tol_s": 0.84
     },
     {
-      "clause": 3,
+      "clause": 4,
       "error_s": -0.243,
       "expected_s": 16.981,
       "kind": "comma",
@@ -29,7 +39,7 @@
       "tol_s": 0.842
     },
     {
-      "clause": 4,
+      "clause": 5,
       "error_s": -0.185,
       "expected_s": 22.064,
       "kind": "comma",
@@ -91,18 +101,14 @@
     {
       "end": 9.126,
       "start": 8.565
-    },
-    {
-      "end": 11.52,
-      "start": 11.233
     }
   ],
   "lead_in_s": 0.85,
   "length_s": 46.405,
   "merge_unpaused": true,
-  "merged_boundaries": 1,
+  "merged_boundaries": 2,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s021",

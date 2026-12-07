@@ -1,0 +1,352 @@
+{
+ "spine": "The boundary the 1954 agreement left open grew teeth: Tibet changed under Chinese control, the Dalai Lama fled to India in 1959, border incidents made the frontier real, and Delhi's Forward Policy put small, exposed posts in disputed areas.",
+ "fidelity": "Checked against the f01s011 text and the neighbours f01s010 (the agreement settled trade, not the boundary) and f01s012 (the disputed legacy, the Henderson Brooks-Bhagat report): Tibet's changed position is shown as a distant palace above a valley with a truck column, no flags, emblems or faces; the Dalai Lama appears only as the labelled pencil sketch (shot 4), his flight as a far-off mule train, nobody identifiable; Longju and Kongka Pass are shown only as a barren pass with boot prints (no clash, no casualties, no claim of who fired: the book says only \"border incidents\"); the Forward Policy is an unlettered map with small flag pins in an empty Delhi room; the posts are small, isolated, under-supplied and exposed exactly as the text says, with sentries far away and no fighting; no lettering or numerals. Palette: cold blue-grey ridge material throughout, the Delhi room the one warm interior. The hosted shot 9 (wind-driven snow over the tiny post) is the scene's key beat where motion is the point. TIMING: rows split by grant_breath.py by position; \"When\" closes shot 1, \"Border incidents\" closes shot 5, \"areas.\" opens shot 9: pictures may sit up to about 1 s off their words. breath_min 0.105 s (granted under root's standing delegation, see the note) for the cut at 13.672-13.778 s inside the \"Dalai Lama's flight\" sentence. cut_at keeps shots 8-10 within 6 s and the peak shot at 4.0 s. Peak at 32.6 s (76%), on the 0.19 s pause after \"In the mountains,\", music silence under the wind; planted by shot 8 (the flag pins on the Delhi map).",
+ "motifs": [
+  "the Atlas Table map (f01s008-f01s010): its unfinished frontier from f01s010 is now torn",
+  "the ink-blue thread between brass pins (f01s009), now fraying",
+  "the cold blue-grey ridgeline and wind (f01s010), now carrying a tiny exposed post",
+  "soldiers seen only from behind or far away (f01s008-f01s009), now sentries at the post"
+ ],
+ "breath_min": {
+  "seconds": 0.105,
+  "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 2.736-3.653 s, 9.821-10.478 s, 13.672-13.778 s, 17.012-17.567 s, 20.279-20.556 s, 31.072-31.631 s, 34.865-35.109 s inside unpunctuated clauses, measured on voice/f01s011.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ },
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "top-down close view of the hand-inked unlettered Himalayan map on the Atlas Table where the pencilled frontier breaks off, the bare paper there now split by a jagged tear, cold blue-grey light",
+   "framing": "top-down close",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "a white-and-ochre hilltop palace-fortress above a wide Tibetan valley seen from far away, a column of military trucks crawling along the valley road below it, thin cloud on the peaks, cold blue-grey light",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "macro close view of an ink-blue thread stretched between two brass pins on the map, its fibres fraying and unravelling at the middle, cold blue-grey light",
+   "framing": "macro insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "pencil illustration drawn line by line on warm cream paper from a public-domain photograph of the named person (a sketch shot drawn from the photograph itself), labelled on screen",
+   "framing": "medium close",
+   "motion": "sketch",
+   "sketch": {
+    "person": "DALAI LAMA",
+    "label": "DALAI LAMA|pencil illustration"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "pencil on paper"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "a small mule train with riders wrapped in heavy wool seen from far behind, descending a snowy pass at dusk toward lower forested valleys, cold blue-grey light with a last pale glow on the snow",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.12
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high mountain wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "a barren high-altitude pass of brown scree and thin snow under a hard pale sky, a line of fresh boot prints crossing it toward the far ridge, cold blue-grey light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high mountain wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "a plain unlettered survey map sheet pinned with stones on a flat boulder at a mountain pass, its corner lifting in the wind, the same jagged ridges of the map rising behind it, cold blue-grey light",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high mountain wind",
+     "paper flapping"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "a high-ceilinged ministry room in Delhi with tall shuttered windows letting in warm afternoon light, a large unlettered wall map of the northern mountains on an easel dotted with a line of small ochre flag pins along the high ground, an empty desk before it",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "cut_at": 25.13
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a tiny Indian army post on a bare snow ridge: a few stone breastworks, one canvas tent and a short flagpole, wind-driven snow streaming across it, vast cold mountains dwarfing it on every side, two sentries seen from behind and far away, cold blue-grey light",
+   "framing": "wide",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high mountain wind"
+    ],
+    "music": "drone"
+   },
+   "cut_at": 31.075,
+   "plants": [
+    8
+   ]
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a few wooden supply crates and a half-empty sack of rations on the snow beside a stone breastwork, a dented kerosene tin and a coil of rope, cold blue-grey light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high mountain wind"
+    ],
+    "music": "drone"
+   },
+   "cut_at": 35.1
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "the same small post seen from the ridge above as heavy cloud rolls down over it, the tent and stone breastworks small and exposed on the open crest, cold blue-grey light fading toward dusk",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.12
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high mountain wind"
+    ],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 9,
+  "at": 32.6
+ },
+ "length_s": 43.151,
+ "timing": [
+  {
+   "end": 2.736,
+   "start": 0.85,
+   "text": "This omission would grow teeth. When"
+  },
+  {
+   "start": 3.653,
+   "end": 7.247,
+   "text": "Tibet’s political position changed under Chinese control,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 9.821,
+   "start": 7.758,
+   "text": "India’s assumptions began to fray."
+  },
+  {
+   "start": 10.478,
+   "end": 13.672,
+   "text": "The Dalai Lama’s flight to India in 1959 deepened",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 13.778,
+   "end": 17.012,
+   "text": "Chinese suspicion and Indian unease. Border incidents",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 17.567,
+   "end": 20.279,
+   "text": "at Longju and Kongka Pass revealed that",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 20.556,
+   "end": 24.486,
+   "text": "the frontier was no longer a cartographic abstraction.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 31.072,
+   "start": 25.131,
+   "text": "In Delhi, the Forward Policy would eventually place small Indian posts in disputed"
+  },
+  {
+   "start": 31.631,
+   "end": 34.865,
+   "text": "areas. In the mountains, those posts were sometimes",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 35.109,
+   "end": 36.944,
+   "text": "isolated, under-supplied,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 41.151,
+   "start": 37.492,
+   "text": "and vulnerable. A policy conceived as assertion could become exposure."
+  }
+ ]
+}

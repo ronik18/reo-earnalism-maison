@@ -1,0 +1,726 @@
+{
+ "spine": "Goa posed the opposite problem: Portugal refused to leave, Operation Vijay ended its rule, a Soviet veto shielded India at the UN, and Nehru, the man of law and non-alignment, lived inside a contradiction that gave the country an emotional satisfaction.",
+ "fidelity": "Checked against the f01s015 text and the neighbours f01s014 (Indus treaty, institutions) and f01s016 (the pattern: law and force, Soviet shielding). Operation Vijay (hosted shot 6) is a truck column seen from far behind on a coastal road: no combat, no casualties, no claim beyond 'swift'; 'Portugal's rule collapsed' is an empty flagpole at the fort, no flag-lowering ceremony invented. The UN shots (8-11, 14, 16) show a chamber, plain draft sheets, empty chairs and one raised hand from behind: nobody identifiable; the Soviet delegation is a desk seen from behind. Only Nehru is drawn, as a sketch (shot 12, 'Here was Nehru in apparent contradiction'). 'Many Indians were' is a throng seen from behind; 'liberation' is marigold strings on a Bombay street at dusk, no celebration claim beyond satisfaction. No legible lettering: telegrams, draft sheets and pamphlets are blurred/illegible. Peak (shot 18, at 54.5 s = 72%) on 'Nehru's argument was that Goa was not an ordinary territorial dispute': a brush laying the warm wash over the cold coastal enclave on the hand-inked map, planted by shot 3's map; the real emotional turn ('the liberation of Goa...', 88-97%) lies outside the window. Opens on the sea after f01s014's office, ends (tail) on the Goan coast at dusk, handing to f01s016's atlas table. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+ "motifs": [
+  "the Atlas Table map (f01s014's river map), now the whole subcontinent in one warm wash with cold grey coastal specks, finished by a brush at the peak",
+  "the dossier objects (f01s014's treaty volumes), now a closed dispatch box, plain draft sheets and blurred telegrams",
+  "the UN chamber of the Kashmir scenes, now the chamber where India is shielded rather than appealing"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "the Goan coastline seen from the sea, red laterite cliffs, a line of coconut palms and a whitewashed church facade on a headland, hot pale sky, 1961",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "surf"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "the laterite ramparts and white lighthouse of an old Portuguese fort on a Goan headland, a flag on a tall pole above the walls, sea glare, hard morning light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "surf",
+     "flag flapping"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "a hand-inked map of the subcontinent on warm aged paper, the whole land in one warm ochre wash, three tiny coastal enclaves left in a cold foreign grey, ink-blue coastline, brass dividers at the edge, plain unlettered map",
+   "framing": "top-down wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true,
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a rusted bronze cannon on its carriage on laterite fort ramparts overgrown with grass, the sea beyond, faded paint on the old walls, warm hazy light",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "a closed diplomatic dispatch box of worn red leather with a brass lock clasp shut, alone on a bare dark wooden desk, cool grey window light",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.02,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "a column of 1961 olive-green army trucks seen from far behind moving fast along a red laterite coastal road between coconut palms at dawn, dust rising in golden light",
+   "framing": "wide",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "truck engines"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "the same fort's tall flagpole standing bare against a pale dawn sky above the laterite ramparts, halyard hanging loose, sea beyond",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "surf"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "the horseshoe council table of the 1961 United Nations chamber seen from the high public gallery, delegates as small dark-suited figures from behind, a vast plain pale mural wall, cool even light",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "room murmur"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a stack of plain mimeographed draft sheets with blurred illegible lines, held by a paper clip, beside a desk microphone on the council table",
+   "framing": "close-up insert",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "room murmur"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a small negotiating table with two empty chairs facing each other, a water carafe and two glasses, cool grey light from a tall window",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "room murmur"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "one raised hand in a dark suit sleeve at the curved council table seen from behind, the chamber blurred beyond, hard cool light",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.02,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "room murmur"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "a realistic graphite pencil portrait drawn on screen on warm aged paper from a public-domain photograph, labelled as a pencil illustration",
+   "framing": "portrait, head and shoulders",
+   "motion": "sketch",
+   "sketch": {
+    "person": "JAWAHARLAL NEHRU",
+    "label": "JAWAHARLAL NEHRU|pencil illustration"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "pencil on paper"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "a plain buff dossier tied with faded tape on a UN desk, a small hand-inked unlettered map of the Kashmir valley clipped to its cover, cool light",
+   "framing": "top-down close",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "a delegation's desk at the council table seen from behind, broad dark-suited shoulders, a desk microphone and a closed plain folder, cool chamber light",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "a large antique globe on a brass stand in a dim office, turned to the Indian Ocean, cold window light on its varnished surface",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    15,
+    15
+   ],
+   "subject": "a heavy wooden gavel resting on the curved council table beside a plain resolution sheet with blurred illegible type, hard cool light",
+   "framing": "close-up insert",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "a statesman's desk from above, a fountain pen, a closed plain dossier and a cup of tea, and at its edge a bundle of cheap pamphlets with blurred illegible print tied with string",
+   "framing": "top-down medium",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "a sable brush laying the last band of warm ochre wash over a small cold-grey coastal enclave on the hand-inked map of the subcontinent, a hand and cuff at the frame edge, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+   "framing": "top-down close",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "brush on paper"
+    ],
+    "music": "drone"
+   },
+   "plants": [
+    3
+   ]
+  },
+  {
+   "beats": [
+    18,
+    18
+   ],
+   "subject": "a weathered unlettered colonial boundary stone half sunk in red earth at the edge of a green paddy field, monsoon clouds, soft light",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    19,
+    19
+   ],
+   "subject": "plain telegram forms with blurred illegible type pinned to a cork board in a European foreign ministry office, cold grey window light",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    20,
+    20
+   ],
+   "subject": "the backs of a dense throng filling a Bombay street, white shirts and caps, seen from behind and far away, warm late light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "distant crowd"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    21,
+    21
+   ],
+   "subject": "strings of orange marigolds hung across a Bombay street at dusk, a stack of evening newspapers with blurred illegible headlines on a pavement stand, warm glowing light",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    22,
+    22
+   ],
+   "subject": "a closed leather-bound law volume with brass clasps lying on the atlas table beside the hand-inked map, warm dusk light",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the Goan coastline at dusk seen from the sea, wooden fishing boats drawn up on the sand below the palms, a calm amber sky",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "surf"
+    ],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 18,
+  "at": 54.5
+ },
+ "timing": [
+  {
+   "end": 2.68429,
+   "start": 0.85,
+   "text": "Goa posed the opposite problem."
+  },
+  {
+   "start": 3.25369,
+   "end": 4.83667,
+   "text": "Portugal refused to leave.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 5.57858,
+   "end": 9.50737,
+   "text": "India argued that European colonial possession on the subcontinent",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 9.58277,
+   "end": 12.1687,
+   "text": "had become an anachronism after independence.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 12.6926,
+   "end": 14.4678,
+   "text": "Diplomatic efforts failed.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 15.0049,
+   "end": 16.9088,
+   "text": "Operation Vijay was swift. Portugal’s",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 17.4188,
+   "end": 19.036,
+   "text": "rule collapsed. At the UN,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 23.694,
+   "start": 19.588,
+   "text": "a Western-backed draft resolution called for ceasefire,"
+  },
+  {
+   "end": 25.757,
+   "start": 24.199,
+   "text": "withdrawal of Indian forces,"
+  },
+  {
+   "end": 28.0445,
+   "start": 26.284,
+   "text": "and resumption of negotiations."
+  },
+  {
+   "start": 28.5358,
+   "end": 30.568,
+   "text": "The Soviet Union vetoed it.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 33.6297,
+   "start": 31.141,
+   "text": "Here was Nehru in apparent contradiction."
+  },
+  {
+   "start": 34.2223,
+   "end": 36.7446,
+   "text": "The man who invoked the UN over Kashmir",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 37.0517,
+   "end": 40.1783,
+   "text": "accepted Soviet protection at the UN over Goa. The",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 40.674,
+   "end": 42.9209,
+   "text": "leader of non-alignment used",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 43.0181,
+   "end": 46.5599,
+   "text": "great-power veto when it suited India’s anti-colonial claim.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 47.1222,
+   "end": 51.3507,
+   "text": "But statesmen often live inside contradictions that pamphleteers can",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 51.9707,
+   "end": 56.4419,
+   "text": "avoid. Nehru’s argument was that Goa was not an ordinary territorial",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 56.7442,
+   "end": 58.908,
+   "text": "dispute but unfinished decolonisation.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 64.8261,
+   "start": 59.88,
+   "text": "Western governments, especially those allied to Portugal, were not persuaded."
+  },
+  {
+   "start": 65.4153,
+   "end": 66.613,
+   "text": "Many Indians were. The",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 67.2274,
+   "end": 70.9998,
+   "text": "liberation of Goa gave the country an emotional satisfaction",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 71.2653,
+   "end": 74.131,
+   "text": "that legal caution alone could not have supplied.",
+   "split": "position",
+   "unit_key": null
+  }
+ ],
+ "length_s": 76.131,
+ "breath_min": {
+  "seconds": 0.07,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 2.68429-3.25369 s, 4.83667-5.57858 s, 9.50737-9.58277 s, 12.1687-12.6926 s, 14.4678-15.0049 s, 16.9088-17.4188 s, 28.0445-28.5358 s, 33.6297-34.2223 s, 36.7446-37.0517 s, 40.1783-40.674 s, 42.9209-43.0181 s, 46.5599-47.1222 s, 51.3507-51.9707 s, 56.4419-56.7442 s, 64.8261-65.4153 s, 66.613-67.2274 s, 70.9998-71.2653 s inside unpunctuated clauses, measured on voice/f01s015.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ }
+}

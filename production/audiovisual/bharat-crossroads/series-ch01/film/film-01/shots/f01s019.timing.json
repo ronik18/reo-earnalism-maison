@@ -2,152 +2,185 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": -0.232,
-      "expected_s": 5.806,
+      "error_s": -0.188,
+      "expected_s": 5.763,
       "kind": "comma",
-      "local_s_per_char": 0.0706,
+      "local_s_per_char": 0.0723,
       "passage": "f01s019-p01",
       "tol_s": 0.877
     },
     {
-      "clause": 1,
-      "error_s": 0.081,
-      "expected_s": 27.389,
-      "kind": "comma",
-      "local_s_per_char": 0.0774,
-      "passage": "f01s019-p02",
-      "tol_s": 0.858
+      "clause": 2,
+      "error_s": 0.225,
+      "expected_s": 9.127,
+      "kind": "sentence",
+      "local_s_per_char": 0.0714,
+      "passage": "f01s019-p01",
+      "tol_s": 0.6
     },
     {
-      "clause": 2,
+      "clause": 3,
+      "error_s": -0.17,
+      "expected_s": 12.389,
+      "kind": "sentence",
+      "local_s_per_char": 0.0698,
+      "passage": "f01s019-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
+      "error_s": 0.074,
+      "expected_s": 15.832,
+      "kind": "sentence",
+      "local_s_per_char": 0.0719,
+      "passage": "f01s019-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 1,
       "error_s": null,
-      "expected_s": 28.832,
-      "kind": "comma",
-      "local_s_per_char": 0.0768,
+      "expected_s": 26.756,
+      "kind": "sentence",
+      "local_s_per_char": 0.0794,
       "passage": "f01s019-p02",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
+      "clause": 2,
+      "error_s": -0.125,
+      "expected_s": 27.595,
+      "kind": "comma",
+      "local_s_per_char": 0.0824,
+      "passage": "f01s019-p02",
+      "tol_s": 0.858
+    },
+    {
       "clause": 3,
       "error_s": null,
-      "expected_s": 38.152,
+      "expected_s": 28.923,
       "kind": "comma",
-      "local_s_per_char": 0.0768,
+      "local_s_per_char": 0.0852,
       "passage": "f01s019-p02",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 4,
-      "error_s": null,
-      "expected_s": 38.69,
-      "kind": "comma",
-      "local_s_per_char": 0.0768,
+      "error_s": 0.332,
+      "expected_s": 31.571,
+      "kind": "sentence",
+      "local_s_per_char": 0.0779,
       "passage": "f01s019-p02",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.6
     },
     {
       "clause": 5,
       "error_s": null,
-      "expected_s": 39.151,
+      "expected_s": 38.202,
       "kind": "comma",
-      "local_s_per_char": 0.0768,
+      "local_s_per_char": 0.0746,
       "passage": "f01s019-p02",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 6,
-      "error_s": -0.548,
-      "expected_s": 40.391,
+      "error_s": null,
+      "expected_s": 38.724,
       "kind": "comma",
-      "local_s_per_char": 0.0806,
+      "local_s_per_char": 0.0746,
       "passage": "f01s019-p02",
-      "tol_s": 0.6
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 7,
       "error_s": null,
-      "expected_s": 40.884,
+      "expected_s": 39.172,
       "kind": "comma",
-      "local_s_per_char": 0.0908,
+      "local_s_per_char": 0.0746,
       "passage": "f01s019-p02",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 8,
-      "error_s": 0.543,
-      "expected_s": 45.118,
+      "error_s": -0.468,
+      "expected_s": 40.311,
       "kind": "comma",
-      "local_s_per_char": 0.0807,
+      "local_s_per_char": 0.0793,
+      "passage": "f01s019-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 9,
+      "error_s": null,
+      "expected_s": 40.893,
+      "kind": "comma",
+      "local_s_per_char": 0.092,
+      "passage": "f01s019-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 10,
+      "error_s": 0.044,
+      "expected_s": 43.516,
+      "kind": "sentence",
+      "local_s_per_char": 0.0908,
+      "passage": "f01s019-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 11,
+      "error_s": 0.238,
+      "expected_s": 45.423,
+      "kind": "comma",
+      "local_s_per_char": 0.0742,
       "passage": "f01s019-p02",
       "tol_s": 0.858
     },
     {
-      "clause": 9,
-      "error_s": 0.006,
-      "expected_s": 49.421,
+      "clause": 12,
+      "error_s": -0.127,
+      "expected_s": 49.555,
       "kind": "comma",
-      "local_s_per_char": 0.069,
+      "local_s_per_char": 0.0719,
       "passage": "f01s019-p02",
       "tol_s": 0.884
+    },
+    {
+      "clause": 1,
+      "error_s": 0.007,
+      "expected_s": 55.177,
+      "kind": "sentence",
+      "local_s_per_char": 0.0785,
+      "passage": "f01s019-p03",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": 0.13,
+      "expected_s": 57.199,
+      "kind": "sentence",
+      "local_s_per_char": 0.0717,
+      "passage": "f01s019-p03",
+      "tol_s": 0.6
     }
   ],
   "breaths": [
     {
-      "end": 5.575,
-      "start": 5.422
-    },
-    {
-      "end": 10.016,
-      "start": 9.352
-    },
-    {
-      "end": 12.666,
-      "start": 12.218
-    },
-    {
-      "end": 16.471,
-      "start": 15.906
-    },
-    {
       "end": 19.692,
       "start": 19.176
-    },
-    {
-      "end": 32.46,
-      "start": 31.903
-    },
-    {
-      "end": 36.234,
-      "start": 36.077
-    },
-    {
-      "end": 44.161,
-      "start": 43.559
-    },
-    {
-      "end": 50.769,
-      "start": 50.609
-    },
-    {
-      "end": 55.766,
-      "start": 55.184
-    },
-    {
-      "end": 57.871,
-      "start": 57.329
     }
   ],
   "lead_in_s": 0.85,
   "length_s": 67.623,
   "merge_unpaused": true,
-  "merged_boundaries": 5,
+  "merged_boundaries": 6,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s019",
@@ -163,9 +196,24 @@
       "text": "For a leader who had built India’s international identity around non-alignment,"
     },
     {
-      "end": 23.532,
+      "end": 9.352,
       "start": 6.129,
-      "text": "the appeal carried an unmistakable humiliation. It did not mean non-alignment had ended. It meant non-alignment had encountered emergency. The border had done what critics had failed to do: it had forced Nehru to measure aspiration against capacity."
+      "text": "the appeal carried an unmistakable humiliation."
+    },
+    {
+      "end": 12.218,
+      "start": 10.016,
+      "text": "It did not mean non-alignment had ended."
+    },
+    {
+      "end": 15.906,
+      "start": 12.666,
+      "text": "It meant non-alignment had encountered emergency."
+    },
+    {
+      "end": 23.532,
+      "start": 16.471,
+      "text": "The border had done what critics had failed to do: it had forced Nehru to measure aspiration against capacity."
     },
     {
       "end": 27.47,
@@ -173,14 +221,24 @@
       "text": "The nation’s pulse changed after 1962. The press,"
     },
     {
-      "end": 39.843,
+      "end": 31.903,
       "start": 27.986,
-      "text": "Parliament, and public conversation turned harsher. The earlier moral confidence of anti-colonial diplomacy gave way to questions about maps, rifles, roads, air power,"
+      "text": "Parliament, and public conversation turned harsher."
+    },
+    {
+      "end": 39.843,
+      "start": 32.46,
+      "text": "The earlier moral confidence of anti-colonial diplomacy gave way to questions about maps, rifles, roads, air power,"
+    },
+    {
+      "end": 43.559,
+      "start": 40.157,
+      "text": "command, and ministerial responsibility."
     },
     {
       "end": 45.661,
-      "start": 40.157,
-      "text": "command, and ministerial responsibility. V. K. Krishna Menon,"
+      "start": 44.161,
+      "text": "V. K. Krishna Menon,"
     },
     {
       "end": 49.427,
@@ -193,9 +251,19 @@
       "text": "resigned."
     },
     {
-      "end": 65.623,
+      "end": 55.184,
       "start": 51.33,
-      "text": "The armed forces entered a period of expansion and reform. Defence spending rose. A country that had imagined development and security as competing claims discovered that neglecting one could imperil the other."
+      "text": "The armed forces entered a period of expansion and reform."
+    },
+    {
+      "end": 57.329,
+      "start": 55.766,
+      "text": "Defence spending rose."
+    },
+    {
+      "end": 65.623,
+      "start": 57.871,
+      "text": "A country that had imagined development and security as competing claims discovered that neglecting one could imperil the other."
     }
   ],
   "voice_sha256": "547d7425c95621d0d9ab6829b03e2a163e5787c427eeddfe4fe8d3009abf7c28"

@@ -1,0 +1,337 @@
+{
+ "spine": "In October 1962 the India-China dispute became war; in India's account the collapse in NEFA was severe and Ladakh was under heavy pressure, and the war exposed failures that forced India to treat defence as no longer secondary.",
+ "fidelity": "Checked against the f01s017 text and the neighbours f01s016 ('principles had to cross terrain') and f01s018 (Lok Sabha, 10 December 1962). Sensitivity: no combat, no casualties, no Chinese soldiers shown; the attack is only the inked frontier map with pins at the two sectors (shot 3), as the book attributes it ('In India's account'). NEFA is a rain-clouded forest track with abandoned crates (no bodies); Ladakh a bare frozen plateau; 'heavy pressure' is the hosted shot of a pack-mule supply column climbing a snow track in a hard wind, seen from far behind (no faces, no combat; the empty snow-swept post is f01s020's). Failures in equipment are rifles and a sagging tent in snow, no claim beyond the list in the text. No person is named or drawn. Peak (shot 8, at 32.5 s = 74%) on 'mountain warfare preparation, and civil-military decision-making': an empty war-room table with scattered pins and a receiver off its hook, planted by shot 3's map pins. Cold blue-grey palette throughout; opens on wide ridges after f01s016's wind-blown crest; the tail is Parliament House at a cold winter dawn, handing to f01s018's Lok Sabha. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+ "motifs": [
+  "the cold blue-grey ridge (f01s016's peak), now wide layered ranges under first snow",
+  "the Atlas Table map, now the frontier map washed cold with red-headed pins at two sectors, then pins scattered on a war-room relief map",
+  "the dossier objects, now plain diplomatic notes under a paperweight beside a field telephone"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "layered Himalayan ridgelines receding into the distance under low cloud, first snow on the crests, cold blue-grey light, slate and frost-white palette, October 1962",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "a stack of plain diplomatic notes on onion-skin paper with blurred illegible typing pinned under a brass paperweight, beside an olive-drab field telephone, cold window light",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "the hand-inked frontier map on the atlas table now washed cold blue-grey, a cluster of red-headed pins at the far left and another at the far right of the mountain line, plain unlettered map, cold light",
+   "framing": "top-down wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true,
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a steep forested ridge of the eastern Himalaya under rain cloud, a narrow muddy mule track switchbacking up, abandoned wooden supply crates and a fallen tarpaulin beside it, cold grey light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "rain"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "the barren brown-grey plateau of Ladakh, a frozen lake under hard winter light, vast and empty, cold blue-grey light, slate and frost-white palette",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "a long column of pack mules with supply loads climbing a narrow snow track along a high ridge in a hard wind, seen from far behind, cold blue-grey dusk",
+   "framing": "wide",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "a row of old bolt-action rifles leaning against a dry-stone wall in snow, a thin canvas tent sagging under the snow beside them, cold blue-grey light, slate and frost-white palette",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.02,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "subject": "an empty war-room table with a relief map of mountains, red-headed pins scattered across it, chairs pushed back, a black telephone receiver lying off its hook, cold grey light from a high window",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "telephone dial tone"
+    ],
+    "music": "drone"
+   },
+   "plants": [
+    3
+   ]
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a pale winter dawn over the domes and long avenues of New Delhi seen from a height, thin cold mist, cold blue-grey light, slate and frost-white palette",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "a half-built concrete dam across a river on the plains, idle cranes against a cold winter sky, steel reinforcing rods standing from the unfinished wall",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the round colonnade of Parliament House in New Delhi at a cold grey December dawn, the long sandstone pillars in thin mist",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 8,
+  "at": 32.5
+ },
+ "timing": [
+  {
+   "end": 3.917,
+   "start": 0.85,
+   "text": "The terrain in 1962 was cruel. By October that year,"
+  },
+  {
+   "end": 9.395,
+   "start": 4.406,
+   "text": "the India-China dispute had moved beyond diplomatic notes. In India's account,"
+  },
+  {
+   "end": 15.214,
+   "start": 9.849,
+   "text": "Chinese forces attacked in both the western and eastern sectors. In the eastern theatre,"
+  },
+  {
+   "end": 18.9091,
+   "start": 15.749,
+   "text": "then known to India as NEFA, the collapse"
+  },
+  {
+   "start": 19.3405,
+   "end": 20.821,
+   "text": "was severe. In Ladakh,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 25.192,
+   "start": 21.29,
+   "text": "Indian positions also came under heavy pressure."
+  },
+  {
+   "end": 30.218,
+   "start": 25.707,
+   "text": "The war exposed failures in intelligence, logistics, equipment,"
+  },
+  {
+   "end": 32.355,
+   "start": 30.584,
+   "text": "mountain warfare preparation,"
+  },
+  {
+   "end": 34.4707,
+   "start": 32.527,
+   "text": "and civil-military decision-making."
+  },
+  {
+   "start": 35.1327,
+   "end": 36.7353,
+   "text": "After 1962, India could no",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 36.944,
+   "end": 41.839,
+   "text": "longer treat defence planning as secondary to developmental aspiration.",
+   "split": "position",
+   "unit_key": null
+  }
+ ],
+ "length_s": 43.839,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 18.9091-19.3405 s, 34.4707-35.1327 s, 36.7353-36.944 s inside unpunctuated clauses, measured on voice/f01s017.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ }
+}

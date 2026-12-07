@@ -3,55 +3,113 @@
     {
       "clause": 1,
       "error_s": null,
-      "expected_s": 1.847,
+      "expected_s": 1.774,
       "kind": "comma",
-      "local_s_per_char": 0.0831,
+      "local_s_per_char": 0.077,
       "passage": "f01s025-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 2,
-      "error_s": 0.469,
-      "expected_s": 9.477,
+      "error_s": null,
+      "expected_s": 2.545,
+      "kind": "sentence",
+      "local_s_per_char": 0.077,
+      "passage": "f01s025-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 3,
+      "error_s": -0.505,
+      "expected_s": 8.654,
+      "kind": "sentence",
+      "local_s_per_char": 0.0831,
+      "passage": "f01s025-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
+      "error_s": 0.475,
+      "expected_s": 9.471,
       "kind": "comma",
-      "local_s_per_char": 0.0781,
+      "local_s_per_char": 0.0858,
       "passage": "f01s025-p01",
       "tol_s": 0.842
     },
     {
-      "clause": 3,
-      "error_s": 0.125,
-      "expected_s": 12.491,
-      "kind": "comma",
-      "local_s_per_char": 0.059,
+      "clause": 5,
+      "error_s": null,
+      "expected_s": 11.911,
+      "kind": "sentence",
+      "local_s_per_char": 0.0705,
       "passage": "f01s025-p01",
-      "tol_s": 0.847
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
-      "clause": 4,
-      "error_s": -0.668,
-      "expected_s": 15.829,
+      "clause": 6,
+      "error_s": 0.111,
+      "expected_s": 12.505,
       "kind": "comma",
-      "local_s_per_char": 0.0759,
+      "local_s_per_char": 0.0669,
+      "passage": "f01s025-p01",
+      "tol_s": 0.857
+    },
+    {
+      "clause": 7,
+      "error_s": null,
+      "expected_s": 14.146,
+      "kind": "sentence",
+      "local_s_per_char": 0.0635,
+      "passage": "f01s025-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 8,
+      "error_s": -0.644,
+      "expected_s": 15.806,
+      "kind": "comma",
+      "local_s_per_char": 0.0836,
       "passage": "f01s025-p01",
       "tol_s": 0.862
     },
     {
-      "clause": 5,
-      "error_s": 0.432,
-      "expected_s": 19.306,
+      "clause": 9,
+      "error_s": null,
+      "expected_s": 17.419,
+      "kind": "sentence",
+      "local_s_per_char": 0.102,
+      "passage": "f01s025-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 10,
+      "error_s": 0.34,
+      "expected_s": 19.398,
       "kind": "comma",
-      "local_s_per_char": 0.0827,
+      "local_s_per_char": 0.0923,
       "passage": "f01s025-p01",
       "tol_s": 0.867
     },
     {
-      "clause": 6,
-      "error_s": 0.28,
-      "expected_s": 27.914,
+      "clause": 11,
+      "error_s": -0.141,
+      "expected_s": 21.366,
+      "kind": "sentence",
+      "local_s_per_char": 0.0781,
+      "passage": "f01s025-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 12,
+      "error_s": 0.324,
+      "expected_s": 27.871,
       "kind": "comma",
-      "local_s_per_char": 0.0751,
+      "local_s_per_char": 0.0758,
       "passage": "f01s025-p01",
       "tol_s": 0.835
     }
@@ -66,28 +124,8 @@
       "start": 4.821
     },
     {
-      "end": 8.527,
-      "start": 8.149
-    },
-    {
-      "end": 11.401,
-      "start": 11.169
-    },
-    {
-      "end": 14.106,
-      "start": 13.837
-    },
-    {
-      "end": 16.983,
-      "start": 16.738
-    },
-    {
       "end": 18.605,
       "start": 18.123
-    },
-    {
-      "end": 21.806,
-      "start": 21.224
     },
     {
       "end": 31.832,
@@ -97,9 +135,9 @@
   "lead_in_s": 0.85,
   "length_s": 35.426,
   "merge_unpaused": true,
-  "merged_boundaries": 1,
+  "merged_boundaries": 5,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s025",
@@ -110,9 +148,14 @@
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 9.946,
+      "end": 8.149,
       "start": 0.85,
-      "text": "On 27 May 1964, Nehru died. The country mourned not simply a prime minister but a founding presence. In the north,"
+      "text": "On 27 May 1964, Nehru died. The country mourned not simply a prime minister but a founding presence."
+    },
+    {
+      "end": 9.946,
+      "start": 8.527,
+      "text": "In the north,"
     },
     {
       "end": 12.616,
@@ -130,9 +173,14 @@
       "text": "Pakistan remained. Beyond the Himalaya,"
     },
     {
-      "end": 28.195,
+      "end": 21.224,
       "start": 20.273,
-      "text": "China remained. The institutions Nehru had built would now be tested by men who had not stood at midnight in 1947,"
+      "text": "China remained."
+    },
+    {
+      "end": 28.195,
+      "start": 21.806,
+      "text": "The institutions Nehru had built would now be tested by men who had not stood at midnight in 1947,"
     },
     {
       "end": 33.426,

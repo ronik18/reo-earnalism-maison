@@ -1,0 +1,326 @@
+{
+ "spine": "Nehru learns that the moral voice he wanted for India must share the table with a hard state that holds territory by force, troops and pressure, guarded by instruments Gandhi had distrusted.",
+ "fidelity": "Checked against the f01s008 text and the neighbouring f01s007 (Junagadh, Hyderabad, Operation Polo, aftermath with scars) and f01s009 (abroad, Korea): Nehru appears only as the labelled pencil sketch (shot 1); no generated face anywhere (delegates and soldiers from behind or far away, the Delhi rooms empty); Hyderabad, Kashmir, Junagadh and Goa are each shown only as the book words them: a pin in the map for force, a 1947 Dakota airlift and soldiers seen from behind for troops, a paperweight on blank telegram forms for pressure, a coastal fort with a distant ship for the later military operation (no combat, no casualties, no claim beyond the text); Gandhi is never drawn (his spinning wheel stands for him, shot 9); no lettering or numerals in any still. TIMING: the rows were split by grant_breath.py by position at measured pauses, so several sentence-final words sit one row late (shot 3 opens on \"together.\", shot 4 on \"racial hierarchy.\", shot 6 on \"force.\", shot 8 on \"would later...\"): the pictures may sit up to about 1 s off their words. Peak at 34.85 s (84%), on the 0.13 s pause at \"sovereignty, | once achieved\", music silence; planted by shot 2 (the pen against the army belt).",
+ "motifs": [
+  "the Atlas Table: the hand-inked unlettered map of the subcontinent on warm paper (the series spine), now marked with brass pins for force and pressure",
+  "Gandhi's spinning wheel (a Gandhi object, never his face), now with stacked rifles beyond the door",
+  "soldiers seen only from behind or far away (Kashmir, Hyderabad scenes), now boarding the 1947 airlift"
+ ],
+ "breath_min": {
+  "seconds": 0.133,
+  "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 4.726-4.859 s, 9.174-9.913 s, 14.462-15.212 s, 19.171-19.741 s, 21.625-22.049 s, 26.281-26.878 s, 29.906-30.581 s inside unpunctuated clauses, measured on voice/f01s008.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ },
+ "shots": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "subject": "pencil illustration drawn line by line on warm cream paper from a public-domain photograph of the named person (a sketch shot drawn from the photograph itself), labelled on screen",
+   "framing": "medium close",
+   "motion": "sketch",
+   "sketch": {
+    "person": "JAWAHARLAL NEHRU",
+    "label": "JAWAHARLAL NEHRU|pencil illustration"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "pencil on paper"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "the Atlas Table seen from above: a large hand-inked unlettered map of the subcontinent on warm cream paper, on its left edge an ink-blue fountain pen on a stack of plain unlettered conference papers, on its right edge a khaki webbing army belt with a brass buckle and an empty leather holster, soft morning light, warm paper, ink-blue lines, brass, muted teal and ochre",
+   "framing": "top-down insert",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a 1950s assembly hall seen from the back rows: rows of delegates seen from behind in dark suits, far away a lone speaker at a wooden rostrum with two microphones, tall windows with pale daylight, teal walls and ochre wood panelling",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "hall ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "a cantonment depot at early morning seen from a low rise: long rows of khaki army trucks and canvas tents on a dusty plain, a tall flagpole, haze over the low hills, ochre dust and teal shadows",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.12
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "top-down close view of the hand-inked unlettered map on warm cream paper: the Deccan plateau shaded in ochre wash, ink-blue rivers, a single round-headed brass pin pressed into its centre",
+   "framing": "insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "a twin-engine Dakota transport aircraft standing on a grass airfield in a mountain valley in 1947, a file of soldiers in greatcoats with slung rifles walking toward it seen from behind, snow on the far peaks, cold clear morning",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "aircraft engines idling"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "a heavy round brass paperweight pressing down a stack of plain unlettered telegram forms on the Atlas Table, the edge of a hand-inked coastline beneath, warm morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a whitewashed sea fort wall above palm trees on a calm Arabian Sea coast, a small grey naval vessel far out on the horizon, hot hazy afternoon light, ochre laterite stone",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "sea surf"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a wooden spinning wheel resting on a mat in a bare whitewashed room, through the open doorway beyond it a sunlit courtyard where rifles stand stacked in a neat pyramid, warm afternoon light falling across the floor",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "plants": [
+    2
+   ]
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "a row of field guns under canvas covers lined up on a wide parade ground at dusk, long shadows, the sky fading to cold blue over low hills",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.12
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "evening wind"
+    ],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 9,
+  "at": 34.85
+ },
+ "length_s": 41.617,
+ "timing": [
+  {
+   "end": 2.235,
+   "start": 0.85,
+   "text": "In these early years,"
+  },
+  {
+   "end": 4.726,
+   "start": 2.628,
+   "text": "Nehru’s political imagination"
+  },
+  {
+   "start": 4.859,
+   "end": 9.174,
+   "text": "was pulled between two imperatives that did not always sit comfortably",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 9.913,
+   "end": 14.462,
+   "text": "together. He wished India to be a moral voice against colonialism and",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 15.212,
+   "end": 19.171,
+   "text": "racial hierarchy. He also had to build a hard state capable of",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 19.741,
+   "end": 21.625,
+   "text": "holding territory. Hyderabad required",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 22.049,
+   "end": 23.846,
+   "text": "force. Kashmir required troops.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 26.281,
+   "start": 24.348,
+   "text": "Junagadh required pressure. Goa"
+  },
+  {
+   "start": 26.878,
+   "end": 29.906,
+   "text": "would later require a military operation. The prime",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 30.581,
+   "end": 35.898,
+   "text": "minister of non-violence’s heir was learning that sovereignty, once achieved,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 39.617,
+   "start": 36.308,
+   "text": "had to be guarded by instruments Gandhi had distrusted."
+  }
+ ]
+}

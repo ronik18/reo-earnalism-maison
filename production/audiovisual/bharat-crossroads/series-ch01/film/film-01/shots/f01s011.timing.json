@@ -2,85 +2,112 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": -0.475,
-      "expected_s": 7.722,
+      "error_s": 0.212,
+      "expected_s": 2.755,
+      "kind": "sentence",
+      "local_s_per_char": 0.0705,
+      "passage": "f01s011-p01",
+      "tol_s": 0.941
+    },
+    {
+      "clause": 2,
+      "error_s": -0.132,
+      "expected_s": 7.379,
       "kind": "comma",
-      "local_s_per_char": 0.0764,
+      "local_s_per_char": 0.0691,
       "passage": "f01s011-p01",
       "tol_s": 0.856
     },
     {
+      "clause": 3,
+      "error_s": -0.175,
+      "expected_s": 10.068,
+      "kind": "sentence",
+      "local_s_per_char": 0.0797,
+      "passage": "f01s011-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
+      "error_s": null,
+      "expected_s": 16.285,
+      "kind": "sentence",
+      "local_s_per_char": 0.0807,
+      "passage": "f01s011-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
       "clause": 1,
       "error_s": null,
-      "expected_s": 25.773,
+      "expected_s": 25.759,
       "kind": "comma",
-      "local_s_per_char": 0.0803,
+      "local_s_per_char": 0.0785,
       "passage": "f01s011-p02",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 2,
-      "error_s": null,
-      "expected_s": 32.967,
-      "kind": "comma",
-      "local_s_per_char": 0.0803,
+      "error_s": 0.328,
+      "expected_s": 30.772,
+      "kind": "sentence",
+      "local_s_per_char": 0.0742,
       "passage": "f01s011-p02",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.6
     },
     {
       "clause": 3,
       "error_s": null,
-      "expected_s": 35.739,
+      "expected_s": 32.678,
       "kind": "comma",
-      "local_s_per_char": 0.0803,
+      "local_s_per_char": 0.0699,
       "passage": "f01s011-p02",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 4,
-      "error_s": 0.859,
-      "expected_s": 36.084,
+      "error_s": null,
+      "expected_s": 34.916,
       "kind": "comma",
-      "local_s_per_char": 0.0741,
+      "local_s_per_char": 0.0699,
       "passage": "f01s011-p02",
-      "tol_s": 0.874
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 5,
+      "error_s": null,
+      "expected_s": 35.965,
+      "kind": "comma",
+      "local_s_per_char": 0.0699,
+      "passage": "f01s011-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 6,
+      "error_s": -0.23,
+      "expected_s": 37.174,
+      "kind": "sentence",
+      "local_s_per_char": 0.073,
+      "passage": "f01s011-p02",
+      "tol_s": 0.6
     }
   ],
   "breaths": [
     {
-      "end": 3.649,
-      "start": 2.967
-    },
-    {
-      "end": 10.474,
-      "start": 9.894
-    },
-    {
       "end": 17.56,
       "start": 17.025
-    },
-    {
-      "end": 20.554,
-      "start": 20.394
-    },
-    {
-      "end": 31.63,
-      "start": 31.1
-    },
-    {
-      "end": 35.109,
-      "start": 34.907
     }
   ],
   "lead_in_s": 0.85,
   "length_s": 43.151,
   "merge_unpaused": true,
-  "merged_boundaries": 3,
+  "merged_boundaries": 5,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s011",
@@ -91,24 +118,39 @@
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 7.247,
+      "end": 2.967,
       "start": 0.85,
-      "text": "This omission would grow teeth. When Tibet’s political position changed under Chinese control,"
+      "text": "This omission would grow teeth."
+    },
+    {
+      "end": 7.247,
+      "start": 3.649,
+      "text": "When Tibet’s political position changed under Chinese control,"
+    },
+    {
+      "end": 9.894,
+      "start": 7.758,
+      "text": "India’s assumptions began to fray."
     },
     {
       "end": 24.486,
-      "start": 7.758,
-      "text": "India’s assumptions began to fray. The Dalai Lama’s flight to India in 1959 deepened Chinese suspicion and Indian unease. Border incidents at Longju and Kongka Pass revealed that the frontier was no longer a cartographic abstraction."
+      "start": 10.474,
+      "text": "The Dalai Lama’s flight to India in 1959 deepened Chinese suspicion and Indian unease. Border incidents at Longju and Kongka Pass revealed that the frontier was no longer a cartographic abstraction."
+    },
+    {
+      "end": 31.1,
+      "start": 25.131,
+      "text": "In Delhi, the Forward Policy would eventually place small Indian posts in disputed areas."
     },
     {
       "end": 36.944,
-      "start": 25.131,
-      "text": "In Delhi, the Forward Policy would eventually place small Indian posts in disputed areas. In the mountains, those posts were sometimes isolated, under-supplied,"
+      "start": 31.63,
+      "text": "In the mountains, those posts were sometimes isolated, under-supplied, and vulnerable."
     },
     {
       "end": 41.151,
       "start": 37.492,
-      "text": "and vulnerable. A policy conceived as assertion could become exposure."
+      "text": "A policy conceived as assertion could become exposure."
     }
   ],
   "voice_sha256": "89d2012c8f0fd521044bdaa1d4512b43d9350d31861beb6c6ae0efc65589d93b"

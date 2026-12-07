@@ -3,100 +3,127 @@
     {
       "clause": 1,
       "error_s": null,
-      "expected_s": 1.507,
+      "expected_s": 1.643,
       "kind": "comma",
-      "local_s_per_char": 0.073,
+      "local_s_per_char": 0.0881,
       "passage": "f01s006-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 2,
-      "error_s": -0.131,
-      "expected_s": 11.077,
+      "error_s": 0.559,
+      "expected_s": 3.55,
+      "kind": "sentence",
+      "local_s_per_char": 0.073,
+      "passage": "f01s006-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": null,
+      "expected_s": 10.208,
+      "kind": "sentence",
+      "local_s_per_char": 0.067,
+      "passage": "f01s006-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 4,
+      "error_s": -0.411,
+      "expected_s": 11.357,
       "kind": "comma",
-      "local_s_per_char": 0.074,
+      "local_s_per_char": 0.0714,
       "passage": "f01s006-p01",
       "tol_s": 0.83
     },
     {
       "clause": 1,
-      "error_s": 0.008,
-      "expected_s": 21.699,
+      "error_s": -0.012,
+      "expected_s": 21.719,
       "kind": "comma",
-      "local_s_per_char": 0.0744,
+      "local_s_per_char": 0.0759,
       "passage": "f01s006-p02",
       "tol_s": 0.796
     },
     {
       "clause": 2,
-      "error_s": 0.307,
-      "expected_s": 35.38,
-      "kind": "comma",
-      "local_s_per_char": 0.0725,
-      "passage": "f01s006-p02",
-      "tol_s": 0.866
-    },
-    {
-      "clause": 3,
-      "error_s": -0.135,
-      "expected_s": 38.221,
-      "kind": "comma",
-      "local_s_per_char": 0.0668,
-      "passage": "f01s006-p02",
-      "tol_s": 0.859
-    },
-    {
-      "clause": 4,
-      "error_s": 0.056,
-      "expected_s": 39.084,
-      "kind": "comma",
-      "local_s_per_char": 0.08,
+      "error_s": 0.178,
+      "expected_s": 29.828,
+      "kind": "sentence",
+      "local_s_per_char": 0.0743,
       "passage": "f01s006-p02",
       "tol_s": 0.6
     },
     {
-      "clause": 1,
-      "error_s": -0.005,
-      "expected_s": 50.435,
+      "clause": 3,
+      "error_s": -0.092,
+      "expected_s": 32.835,
+      "kind": "sentence",
+      "local_s_per_char": 0.0715,
+      "passage": "f01s006-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
+      "error_s": 0.189,
+      "expected_s": 35.498,
       "kind": "comma",
-      "local_s_per_char": 0.0724,
+      "local_s_per_char": 0.0686,
+      "passage": "f01s006-p02",
+      "tol_s": 0.866
+    },
+    {
+      "clause": 5,
+      "error_s": -0.302,
+      "expected_s": 38.388,
+      "kind": "comma",
+      "local_s_per_char": 0.0723,
+      "passage": "f01s006-p02",
+      "tol_s": 0.859
+    },
+    {
+      "clause": 6,
+      "error_s": null,
+      "expected_s": 39.151,
+      "kind": "comma",
+      "local_s_per_char": 0.0912,
+      "passage": "f01s006-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 1,
+      "error_s": -0.319,
+      "expected_s": 47.546,
+      "kind": "sentence",
+      "local_s_per_char": 0.0736,
+      "passage": "f01s006-p03",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": 0.097,
+      "expected_s": 50.332,
+      "kind": "comma",
+      "local_s_per_char": 0.0809,
       "passage": "f01s006-p03",
       "tol_s": 0.835
     }
   ],
   "breaths": [
     {
-      "end": 4.645,
-      "start": 4.109
-    },
-    {
       "end": 15.792,
       "start": 15.219
-    },
-    {
-      "end": 30.618,
-      "start": 30.006
-    },
-    {
-      "end": 33.235,
-      "start": 32.744
-    },
-    {
-      "end": 47.904,
-      "start": 47.227
-    },
-    {
-      "end": 49.842,
-      "start": 49.691
     }
   ],
   "lead_in_s": 0.85,
   "length_s": 53.774,
   "merge_unpaused": true,
-  "merged_boundaries": 1,
+  "merged_boundaries": 3,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s006",
@@ -107,9 +134,14 @@
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 10.946,
+      "end": 4.109,
       "start": 0.85,
-      "text": "For Nehru, the UN was not simply a courtroom. It was a stage on which a newly independent nation could insist that power must answer to principle. For critics,"
+      "text": "For Nehru, the UN was not simply a courtroom."
+    },
+    {
+      "end": 10.946,
+      "start": 4.645,
+      "text": "It was a stage on which a newly independent nation could insist that power must answer to principle. For critics,"
     },
     {
       "end": 20.171,
@@ -122,9 +154,19 @@
       "text": "For defenders,"
     },
     {
-      "end": 35.687,
+      "end": 30.006,
       "start": 22.099,
-      "text": "it reflected both the facts of a dangerous war and Nehru’s desire to prevent the dispute from consuming the fragile new state. The result contained both readings. As India and Pakistan each describe it,"
+      "text": "it reflected both the facts of a dangerous war and Nehru’s desire to prevent the dispute from consuming the fragile new state."
+    },
+    {
+      "end": 32.744,
+      "start": 30.618,
+      "text": "The result contained both readings."
+    },
+    {
+      "end": 35.687,
+      "start": 33.235,
+      "text": "As India and Pakistan each describe it,"
     },
     {
       "end": 38.087,
@@ -132,19 +174,19 @@
       "text": "India retained the Kashmir Valley,"
     },
     {
-      "end": 39.14,
+      "end": 40.063,
       "start": 38.604,
-      "text": "Jammu,"
+      "text": "Jammu, and Ladakh."
     },
     {
-      "end": 40.063,
-      "start": 39.319,
-      "text": "and Ladakh."
+      "end": 47.227,
+      "start": 40.558,
+      "text": "Pakistan retained territory that would later be called Pakistan-administered Kashmir and Gilgit-Baltistan."
     },
     {
       "end": 50.43,
-      "start": 40.558,
-      "text": "Pakistan retained territory that would later be called Pakistan-administered Kashmir and Gilgit-Baltistan. The ceasefire line froze not peace,"
+      "start": 47.904,
+      "text": "The ceasefire line froze not peace,"
     },
     {
       "end": 51.774,

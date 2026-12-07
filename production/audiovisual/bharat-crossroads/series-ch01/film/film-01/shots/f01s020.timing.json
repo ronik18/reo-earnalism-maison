@@ -2,64 +2,84 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": -0.075,
-      "expected_s": 17.681,
+      "error_s": -0.164,
+      "expected_s": 3.939,
+      "kind": "sentence",
+      "local_s_per_char": 0.0772,
+      "passage": "f01s020-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": 0.157,
+      "expected_s": 13.311,
+      "kind": "sentence",
+      "local_s_per_char": 0.0773,
+      "passage": "f01s020-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": -0.2,
+      "expected_s": 17.806,
       "kind": "comma",
-      "local_s_per_char": 0.076,
+      "local_s_per_char": 0.0782,
       "passage": "f01s020-p01",
       "tol_s": 0.823
     },
     {
-      "clause": 2,
-      "error_s": -0.679,
-      "expected_s": 28.871,
-      "kind": "comma",
-      "local_s_per_char": 0.0826,
+      "clause": 4,
+      "error_s": 0.024,
+      "expected_s": 19.479,
+      "kind": "sentence",
+      "local_s_per_char": 0.0892,
       "passage": "f01s020-p01",
-      "tol_s": 0.9
+      "tol_s": 0.6
     },
     {
-      "clause": 3,
-      "error_s": 0.538,
-      "expected_s": 29.991,
+      "clause": 5,
+      "error_s": 0.401,
+      "expected_s": 24.928,
+      "kind": "sentence",
+      "local_s_per_char": 0.0819,
+      "passage": "f01s020-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 6,
+      "error_s": -0.005,
+      "expected_s": 28.198,
+      "kind": "sentence",
+      "local_s_per_char": 0.0695,
+      "passage": "f01s020-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 7,
+      "error_s": -0.08,
+      "expected_s": 29.504,
       "kind": "comma",
-      "local_s_per_char": 0.0982,
+      "local_s_per_char": 0.079,
+      "passage": "f01s020-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 8,
+      "error_s": 0.135,
+      "expected_s": 30.395,
+      "kind": "comma",
+      "local_s_per_char": 0.073,
       "passage": "f01s020-p01",
       "tol_s": 0.911
     }
   ],
-  "breaths": [
-    {
-      "end": 4.346,
-      "start": 3.774
-    },
-    {
-      "end": 9.946,
-      "start": 9.782
-    },
-    {
-      "end": 14.131,
-      "start": 13.468
-    },
-    {
-      "end": 20.18,
-      "start": 19.503
-    },
-    {
-      "end": 25.974,
-      "start": 25.329
-    },
-    {
-      "end": 29.738,
-      "start": 29.423
-    }
-  ],
+  "breaths": [],
   "lead_in_s": 0.85,
   "length_s": 34.184,
   "merge_unpaused": true,
   "merged_boundaries": 0,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s020",
@@ -70,18 +90,43 @@
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 17.606,
+      "end": 3.774,
       "start": 0.85,
-      "text": "The emotional cost was not only institutional. Nehru had tied much of his public life to the belief that newly free Asian nations could avoid the brutal habits of European power politics. China’s attack did not merely defeat Indian formations;"
+      "text": "The emotional cost was not only institutional."
+    },
+    {
+      "end": 13.468,
+      "start": 4.346,
+      "text": "Nehru had tied much of his public life to the belief that newly free Asian nations could avoid the brutal habits of European power politics."
+    },
+    {
+      "end": 17.606,
+      "start": 14.131,
+      "text": "China’s attack did not merely defeat Indian formations;"
+    },
+    {
+      "end": 19.503,
+      "start": 18.052,
+      "text": "it wounded an idea."
+    },
+    {
+      "end": 25.329,
+      "start": 20.18,
+      "text": "That wound explains the lasting bitterness of 1962 in Indian memory."
     },
     {
       "end": 28.192,
-      "start": 18.052,
-      "text": "it wounded an idea. That wound explains the lasting bitterness of 1962 in Indian memory. Military defeat alone can be studied. Betrayal,"
+      "start": 25.974,
+      "text": "Military defeat alone can be studied."
+    },
+    {
+      "end": 29.423,
+      "start": 28.792,
+      "text": "Betrayal,"
     },
     {
       "end": 30.53,
-      "start": 28.792,
+      "start": 29.738,
       "text": "once felt,"
     },
     {

@@ -1,0 +1,405 @@
+{
+ "spine": "Nehru's China policy is still disputed: one side blames his judgement, the other incompatible maps, inherited frontiers and scarce resources, and the unreleased Henderson Brooks-Bhagat report stands for the unresolved reckoning.",
+ "fidelity": "Checked against the f01s012 text and the neighbours f01s011 (Forward Policy posts isolated and exposed) and f01s013 (the tragedy of 1962, the Suez and Hungary contrast): both sides of the dispute are shown as evidence and objects only (dossiers, a reconnaissance photograph, overlapping maps, a track ending at rock, a roadhead), never as a verdict; \"slogans of Asian solidarity\" is shown as garlands and bunting in mist, with no slogan or lettering; the report is a plain sealed binding with no title, the Government's non-release a padlocked door, the leaked version only as loose blank carbon sheets (attributed wording, no claim of content, no name, no stamp); scholars as an empty seminar table; no faces, no named person is drawn (Nehru is named but not sketched here); no lettering or numerals. Palette: cold blue-grey for the mountains and the archive, grey daylight indoors. TIMING: rows split by grant_breath.py by position (\"most | disputed\", \"The | still-classified\", \"the | Government\" straddle cuts): pictures may sit up to about 1 s off their words. breath_min 0.09 s for the cuts at 3.727-3.817 s and 48.722-49.167 s (see the note); cut_at keeps shots 9-12 within 6 s. Peak at 46.31 s (82%), in the measured pause between \"has not officially released it,\" and \"though a leaked version has circulated\", music silence; planted by shot 9 (the red-taped box at the end of the archive). The tail hands f01s013 a cold dusk ridge.",
+ "motifs": [
+  "the Atlas Table map (f01s008-f01s011), now torn and buried under dossiers",
+  "the colonial boundary cairn (f01s010), now above a valley road with a truck column",
+  "the cold blue-grey ridge and wind (f01s010-f01s011), now with a track that ends at rock"
+ ],
+ "breath_min": {
+  "seconds": 0.09,
+  "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 3.727-3.817 s, 6.577-7.181 s, 33.05-33.673 s, 42.469-43.112 s, 48.722-49.167 s inside unpunctuated clauses, measured on voice/f01s012.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ },
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "the Atlas Table seen wide in grey daylight: the torn hand-inked Himalayan map half covered by plain unlettered dossier folders laid across it, some ochre and some teal, a brass divider compass on top",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.12
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "a long 1960s library reading room with rows of empty wooden reading tables, tall windows of grey daylight, high shelves of plain cloth-bound volumes, muted teal and ochre",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "a plain unlettered dossier folder lying open on a desk, a brass-rimmed magnifying glass resting on a black-and-white aerial reconnaissance photograph of a bare mountain valley, cold blue-grey light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "strings of marigold garlands and plain paper bunting hung across an empty ceremonial avenue in Delhi, a thick morning mist rolling in and blurring the far end of the avenue",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "a rough unpaved mule track that ends abruptly at a sheer rock wall on a high ridge, a rusting road roller abandoned at the end of the track, cold blue-grey light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.12
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "gravel settling"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "top-down view of two hand-inked unlettered maps of the same mountain range laid overlapping on the Atlas Table, one frontier line in ink-blue and one in ochre running apart along the crest, cold blue-grey light",
+   "framing": "top-down insert",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "subject": "the weathered colonial boundary cairn of stacked grey stones on a snowy ridge, far below it in the valley a long column of trucks on a new road, cold blue-grey light",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high mountain wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a muddy roadhead at the foot of enormous mountains in rain-grey light, one army truck and a few laden mules standing by a small stack of supply crates, the track beyond climbing into cloud",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high mountain wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a long archive corridor of grey steel shelves lined with identical plain buff box files, at its far end one box tied in red tape under a single shaft of cold light",
+   "framing": "deep wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "cut_at": 33.67
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "a closed grey steel archive door with a heavy brass padlock and a hasp, cold light from a high window",
+   "framing": "medium close",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "cut_at": 39.645
+  },
+  {
+   "beats": [
+    11,
+    12
+   ],
+   "subject": "on a bare grey table a thick plain report bound in buff cloth, tied with red tape and sealed with red wax, beside it a few loose unlettered carbon-copy sheets fanned out across the table edge, cold blue-grey light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "cut_at": 43.11,
+   "plants": [
+    9
+   ]
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "a seminar room table strewn with open plain unlettered folders, a pair of reading spectacles, two teacups and pencils, rows of empty chairs, late-afternoon grey light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.12
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "cut_at": 48.73
+  },
+  {
+   "beats": "tail",
+   "subject": "a Himalayan ridge at cold dusk with heavy cloud settling over the crest, cold blue-grey light",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "high mountain wind"
+    ],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 11,
+  "at": 46.31
+ },
+ "length_s": 56.2,
+ "timing": [
+  {
+   "end": 3.727,
+   "start": 0.85,
+   "text": "Nehru’s China policy remains one of the most"
+  },
+  {
+   "start": 3.817,
+   "end": 6.577,
+   "text": "disputed legacies in Indian strategic history.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 7.181,
+   "end": 12.14,
+   "text": "Some historians and strategists argue that he underestimated Chinese intentions,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 16.555,
+   "start": 12.614,
+   "text": "allowed slogans of Asian solidarity to cloud military judgement,"
+  },
+  {
+   "end": 19.678,
+   "start": 17.038,
+   "text": "and neglected infrastructure and preparedness."
+  },
+  {
+   "end": 24.107,
+   "start": 20.284,
+   "text": "Others contend that the crisis grew from incompatible maps,"
+  },
+  {
+   "end": 26.494,
+   "start": 24.613,
+   "text": "inherited imperial frontiers,"
+  },
+  {
+   "end": 28.328,
+   "start": 26.971,
+   "text": "Tibet’s transformation,"
+  },
+  {
+   "end": 33.05,
+   "start": 28.822,
+   "text": "Chinese consolidation, and a young state’s limited resources. The"
+  },
+  {
+   "start": 33.673,
+   "end": 39.641,
+   "text": "still-classified Henderson Brooks–Bhagat report has become a symbol of this unresolved reckoning.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 42.469,
+   "start": 40.307,
+   "text": "Its public status remains contested: the"
+  },
+  {
+   "start": 43.112,
+   "end": 46.231,
+   "text": "Government of India has not officially released it,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 48.722,
+   "start": 46.387,
+   "text": "though a leaked version has circulated,"
+  },
+  {
+   "start": 49.167,
+   "end": 54.2,
+   "text": "and scholars have debated its implications for military and political responsibility.",
+   "split": "position",
+   "unit_key": null
+  }
+ ]
+}

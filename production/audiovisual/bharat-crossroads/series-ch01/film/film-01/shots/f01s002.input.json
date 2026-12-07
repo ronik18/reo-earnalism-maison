@@ -1,0 +1,377 @@
+{
+ "spine": "India is born at midnight in rupture: Nehru's 'tryst' sentence promised freedom, but its own qualification, 'not wholly or in full measure', admitted the absences, amputations and unfinished business that came with it.",
+ "fidelity": "Checked against f01s002's text, f01s001's end (lamplit Atlas Table) and f01s003's opening (school atlases, daylight). Midnight light throughout shots 2-9 (14-15 August 1947): Parliament House colonnade, the Constituent Assembly chamber with members only from behind, a microphone and lectern, the Nehru pencil sketch on the quoted sentence (17.3-23.1 s), the tricolour over a crowd from behind (hosted: the flag lifting is the motion), oil lamps for 'the ceremonial light of that night'. The speech page is blank-faced (no legible text). The peak (shot 8, a half-lit chamber at 34.77 s, between 'full measure.' and 'He knew,') draws 'not wholly or in full measure' and is planted by the lectern and page (shots 4, 7). Absences and amputations are the torn map (no violence shown); 'unfinished business' an unfinished ink border. Tail: grey daylight through a window, the light f01s003 opens in. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 10.403-10.810 and 12.909-13.020; the split text 'he stood before | the Constituent Assembly' was moved one word from the even-rate guess; pictures may sit up to about 1 s off.",
+ "motifs": [
+  "the Atlas Table from f01s001, now holding a map torn in two (the torn map, introduced)",
+  "the ink line from f01s001, now an unfinished border with the pen resting at its open end",
+  "the Parliament House colonnade from f01s001 shot 2, now at midnight with the crowd below"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "subject": "A hand-inked map of the subcontinent on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, torn roughly in two across its middle, the two pieces lying a finger's width apart on a wooden table under warm lamplight",
+   "framing": "top-down",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "The circular colonnade of Parliament House, New Delhi, at midnight in August 1947, pale columns lit gold by electric floodlight, a dense crowd gathered far below seen from behind, deep blue night sky",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "distant crowd murmur"
+    ],
+    "music": "midnight theme"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "Inside the Constituent Assembly chamber at midnight in 1947, curved rows of green leather benches under a high dome, members seen from behind in white caps and pale coats, warm chandelier light",
+   "framing": "wide from behind",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.02,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "midnight theme"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "A 1940s ribbon microphone on a polished wooden lectern in a lamplit chamber, a single blank sheet of paper beside it, the dark curve of the galleries behind",
+   "framing": "medium close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "midnight theme"
+   }
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "subject": "Realistic graphite pencil portrait of Jawaharlal Nehru drawn stroke by stroke on aged cream paper from a public-domain photograph, labelled on screen as a pencil illustration",
+   "framing": "head-and-shoulders portrait",
+   "motion": "sketch",
+   "sketch": {
+    "person": "JAWAHARLAL NEHRU",
+    "label": "JAWAHARLAL NEHRU|pencil illustration"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "pencil on paper"
+    ],
+    "music": "midnight theme"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "A large Indian tricolour flag lifting and unfurling in a night breeze on a tall pole above a dense crowd seen from behind, strings of electric bulbs glowing along a sandstone balustrade, deep blue sky, August 1947",
+   "framing": "wide low angle",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "flag cloth in wind",
+     "distant crowd murmur"
+    ],
+    "music": "midnight theme"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "Close on a blank-faced typed sheet lying on a wooden lectern beside a ribbon microphone, its lines only soft unlettered grey bars, one bar underlined in ink-blue, warm lamplight",
+   "framing": "close-up insert",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": -0.02,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "midnight theme"
+   }
+  },
+  {
+   "beats": [
+    9,
+    10
+   ],
+   "subject": "The great domed assembly chamber at midnight, only half of its curved benches lit by chandeliers and the other half falling into deep shadow, a single empty lectern at the centre",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.15
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "midnight theme, silence at the peak"
+   },
+   "plants": [
+    4,
+    7
+   ]
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "Rows of small oil lamps with bright flames along a sandstone balustrade at night, warm gold points of flame against a deep blue sky",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "oil lamp flames flickering"
+    ],
+    "music": "midnight theme"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "The two torn halves of the hand-inked map on the atlas table, a strip of bare dark wood showing between them, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
+   "framing": "top-down",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.03,
+    "ease": "both",
+    "flat": true,
+    "zoom0": 1.15
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    14
+   ],
+   "subject": "A half-finished hand-inked map on warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, an ink-blue border drawn only part of the way along a river, a steel dip pen resting at the line's open end beside an ink bottle, warm electric light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "Early grey daylight falling through a tall window across the wooden atlas table and its unfinished map, the green-shaded reading light still on",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 8,
+  "at": 34.765
+ },
+ "timing": [
+  {
+   "end": 4.463,
+   "start": 0.85,
+   "text": "Jawaharlal Nehru’s India was born not in calm"
+  },
+  {
+   "start": 4.681,
+   "end": 5.542,
+   "text": "but in rupture.",
+   "split": "position"
+  },
+  {
+   "start": 6.218,
+   "end": 10.403,
+   "text": "At midnight on 14–15 August 1947, he stood before",
+   "split": "position"
+  },
+  {
+   "start": 10.81,
+   "end": 12.909,
+   "text": "the Constituent Assembly and gave",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 13.02,
+   "end": 16.956,
+   "text": "a wounded civilisation its most memorable sentence:",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 17.562,
+   "end": 19.612,
+   "text": "“At the stroke of the midnight hour,”",
+   "split": "position"
+  },
+  {
+   "end": 22.828,
+   "start": 20.042,
+   "text": "India would “awake to life and freedom.”"
+  },
+  {
+   "end": 26.244,
+   "start": 23.4,
+   "text": "The phrase has often been remembered for its grandeur,"
+  },
+  {
+   "end": 30.128,
+   "start": 26.739,
+   "text": "but the qualification that preceded it mattered just as much:"
+  },
+  {
+   "start": 30.703,
+   "end": 34.538,
+   "text": "the pledge would be redeemed “not wholly or in full measure.”",
+   "split": "position"
+  },
+  {
+   "start": 34.986,
+   "end": 35.588,
+   "text": "He knew,",
+   "split": "position"
+  },
+  {
+   "end": 38.181,
+   "start": 35.828,
+   "text": "even in the ceremonial light of that night,"
+  },
+  {
+   "end": 41.108,
+   "start": 38.756,
+   "text": "that freedom had arrived with absences,"
+  },
+  {
+   "end": 42.257,
+   "start": 41.276,
+   "text": "amputations,"
+  },
+  {
+   "end": 44.248,
+   "start": 42.798,
+   "text": "and unfinished business."
+  }
+ ],
+ "length_s": 46.248,
+ "breath_min": {
+  "seconds": 0.11,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 10.403-10.81 s, 12.909-13.02 s inside unpunctuated clauses, measured on voice/f01s002.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ }
+}

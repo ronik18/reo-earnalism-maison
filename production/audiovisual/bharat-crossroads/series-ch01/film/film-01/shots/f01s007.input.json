@@ -1,0 +1,456 @@
+{
+ "spine": "While Kashmir burned, Delhi settled Junagadh and took Hyderabad in Operation Polo: the state asserted itself, but the communal violence after it remains contested and painful, so the nation was not consolidated without scars.",
+ "fidelity": "Checked against f01s007's text, f01s006's end (smoke over Kashmir at dusk) and f01s008's text (Nehru pulled between moral voice and hard state; 'Hyderabad required force'). 'Kashmir burned' is a scorched map corner, not a burning place. Junagadh is its domed mausoleums, no claim beyond the narration; Hyderabad's ruler appears only as the NIZAM OF HYDERABAD pencil sketch (shot 4, on 'ruled by the Nizam'); 'what it called a police action, Operation Polo' is a distant armoured column on a road (hosted; no firing, no casualties). Sensitivity: the communal violence (peak shot 10, 39.7 s, planted by the column, shot 7) is a deserted lane with shut doors and an old scorched wall, then left sandals and a lamp beside a closed register for 'demanding care rather than rhetorical certainty': no bodies, no numbers, no attribution of blame, nothing beyond the book's words. The mended map closes the torn-map motif honestly: whole, seams showing ('not without scars'). No lettering, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 11.923-12.092 and 40.195-40.324 (breath_min 0.12); pictures may sit up to about 1 s off.",
+ "motifs": [
+  "the torn map from f01s002-f01s003, now whole and mended with visible seams",
+  "the Deccan region washed teal at f01s003's peak, now washed over in ochre",
+  "the file from f01s001 and f01s004, now the tidy official story beside a shadow",
+  "the oil lamp of f01s002 and f01s006, now burning beside a closed register"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "A hand-inked map of Kashmir at the top edge of the atlas table, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, its corner scorched brown and curling, warm electric light",
+   "framing": "top-down",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "Brass dividers standing open on a hand-inked map of western and southern India, one point near the north and the other reaching toward two ochre-washed states, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
+   "framing": "top-down",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "White domed mausoleums with tall minarets in Junagadh under a hot hazy sky, the Girnar hills blue behind them, 1947",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.15
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    5
+   ],
+   "subject": "Realistic graphite pencil portrait of Nizam Of Hyderabad drawn stroke by stroke on aged cream paper from a public-domain photograph, labelled on screen as a pencil illustration",
+   "framing": "head-and-shoulders portrait",
+   "motion": "sketch",
+   "sketch": {
+    "person": "NIZAM OF HYDERABAD",
+    "label": "NIZAM OF HYDERABAD|pencil illustration"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "pencil on paper"
+    ],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "A Hyderabad palace courtyard in the 1940s, long arcaded facades around a still reflecting pool, deserted, hot afternoon light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "An officer's map board propped on the bonnet of a 1948 army jeep at dawn, a hand-drawn ink-blue route on it, a steel helmet resting beside it, red Deccan earth",
+   "framing": "medium close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "tense drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    9
+   ],
+   "subject": "A column of 1948 armoured cars and army trucks moving along a straight Deccan road between granite boulder hills, dust rising in morning light, seen from far away",
+   "framing": "extreme wide",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "engines and tyres on a dirt road"
+    ],
+    "music": "tense drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "On the atlas table, the Deccan region of the map now washed over in the same ochre as the land around it, the brass paperweight set aside, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
+   "framing": "top-down",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true,
+    "zoom0": 1.15
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "A tidy stack of official files tied with red tape on a clean desk in bright light, the far edge of the desk falling into deep shadow",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "A deserted village lane in the Deccan at dusk, doors shut along whitewashed walls, one wall darkened by old scorch marks, a thin haze in the air",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "lament, silence at the peak"
+   },
+   "plants": [
+    7
+   ]
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "A pair of small worn leather sandals left on the step of a shuttered house, dust, low grey light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": 0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "lament"
+   }
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "A single small oil lamp burning beside a closed plain cloth-bound register on a bare wooden table, deep shadow around",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "oil lamp flame"
+    ],
+    "music": "lament"
+   }
+  },
+  {
+   "beats": [
+    15,
+    15
+   ],
+   "subject": "The hand-inked map on the atlas table now whole, a plain brass seal pressed into red wax beside it, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
+   "framing": "top-down",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true,
+    "zoom0": 1.15
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "Close on the joined map: its old tears mended with thin strips of linen that still show as pale seams across the paper, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
+   "framing": "close-up top-down",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "The mended map on the atlas table as morning light from the window joins the warm electric light",
+   "framing": "top-down",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "low drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 10,
+  "at": 39.7
+ },
+ "timing": [
+  {
+   "end": 2.525,
+   "start": 0.85,
+   "text": "Even as Kashmir burned,"
+  },
+  {
+   "end": 5.887,
+   "start": 3.032,
+   "text": "New Delhi moved on Junagadh and Hyderabad."
+  },
+  {
+   "start": 6.566,
+   "end": 11.923,
+   "text": "Junagadh’s accession to Pakistan was rejected by India on grounds of geography and popular will.",
+   "split": "position"
+  },
+  {
+   "start": 12.092,
+   "end": 12.803,
+   "text": "Hyderabad,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 13.959,
+   "start": 13.247,
+   "text": "ruled by the"
+  },
+  {
+   "start": 14.132,
+   "end": 17.542,
+   "text": "Nizam and surrounded by Indian territory,",
+   "split": "position"
+  },
+  {
+   "end": 20.218,
+   "start": 18.033,
+   "text": "attempted to remain outside the Union."
+  },
+  {
+   "start": 20.903,
+   "end": 22.829,
+   "text": "In September 1948,",
+   "split": "position"
+  },
+  {
+   "end": 25.623,
+   "start": 23.059,
+   "text": "India launched what it called a police action,"
+  },
+  {
+   "end": 27.335,
+   "start": 26.141,
+   "text": "Operation Polo,"
+  },
+  {
+   "end": 30.478,
+   "start": 27.78,
+   "text": "and incorporated Hyderabad into the Union."
+  },
+  {
+   "end": 35.641,
+   "start": 31.091,
+   "text": "The official story of consolidation sat alongside darker aftermaths:"
+  },
+  {
+   "start": 36.161,
+   "end": 40.195,
+   "text": "communal violence after the operation remains one of the most contested",
+   "split": "position"
+  },
+  {
+   "start": 40.324,
+   "end": 42.255,
+   "text": "and painful subjects of the period,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 48.188,
+   "start": 42.763,
+   "text": "with casualty estimates varying sharply and demanding care rather than rhetorical certainty."
+  },
+  {
+   "start": 48.823,
+   "end": 50.844,
+   "text": "The state had asserted itself.",
+   "split": "position"
+  },
+  {
+   "start": 51.356,
+   "end": 54.053,
+   "text": "The nation had not done so without scars.",
+   "split": "position"
+  }
+ ],
+ "length_s": 56.053,
+ "breath_min": {
+  "seconds": 0.12,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 11.923-12.092 s, 40.195-40.324 s inside unpunctuated clauses, measured on voice/f01s007.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ }
+}

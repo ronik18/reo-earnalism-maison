@@ -2,35 +2,62 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": null,
-      "expected_s": 8.546,
-      "kind": "comma",
-      "local_s_per_char": 0.0781,
+      "error_s": -0.299,
+      "expected_s": 5.917,
+      "kind": "sentence",
+      "local_s_per_char": 0.0831,
       "passage": "f01s018-p01",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.6
     },
     {
       "clause": 2,
       "error_s": null,
-      "expected_s": 19.405,
+      "expected_s": 8.769,
       "kind": "comma",
-      "local_s_per_char": 0.0781,
+      "local_s_per_char": 0.0854,
       "passage": "f01s018-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 3,
-      "error_s": -0.039,
-      "expected_s": 27.467,
+      "error_s": 0.066,
+      "expected_s": 17.557,
+      "kind": "sentence",
+      "local_s_per_char": 0.0849,
+      "passage": "f01s018-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
+      "error_s": null,
+      "expected_s": 20.263,
       "kind": "comma",
-      "local_s_per_char": 0.0782,
+      "local_s_per_char": 0.0833,
+      "passage": "f01s018-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 5,
+      "error_s": 0.41,
+      "expected_s": 21.268,
+      "kind": "sentence",
+      "local_s_per_char": 0.0732,
+      "passage": "f01s018-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 6,
+      "error_s": -0.094,
+      "expected_s": 27.521,
+      "kind": "comma",
+      "local_s_per_char": 0.0691,
       "passage": "f01s018-p01",
       "tol_s": 0.84
     },
     {
-      "clause": 4,
+      "clause": 7,
       "error_s": 0.0,
       "expected_s": 28.416,
       "kind": "comma",
@@ -39,7 +66,7 @@
       "tol_s": 0.888
     },
     {
-      "clause": 5,
+      "clause": 8,
       "error_s": 0.085,
       "expected_s": 29.416,
       "kind": "comma",
@@ -49,51 +76,36 @@
     },
     {
       "clause": 1,
-      "error_s": -0.004,
-      "expected_s": 33.892,
+      "error_s": -0.118,
+      "expected_s": 34.006,
       "kind": "comma",
-      "local_s_per_char": 0.0675,
+      "local_s_per_char": 0.0706,
       "passage": "f01s018-p02",
       "tol_s": 0.857
     },
     {
       "clause": 2,
-      "error_s": -0.101,
-      "expected_s": 39.786,
+      "error_s": 0.177,
+      "expected_s": 35.686,
+      "kind": "sentence",
+      "local_s_per_char": 0.0675,
+      "passage": "f01s018-p02",
+      "tol_s": 0.946
+    },
+    {
+      "clause": 3,
+      "error_s": -0.201,
+      "expected_s": 39.886,
       "kind": "comma",
-      "local_s_per_char": 0.069,
+      "local_s_per_char": 0.068,
       "passage": "f01s018-p02",
       "tol_s": 0.85
     }
   ],
   "breaths": [
     {
-      "end": 6.208,
-      "start": 5.617
-    },
-    {
       "end": 10.019,
       "start": 9.701
-    },
-    {
-      "end": 16.938,
-      "start": 16.722
-    },
-    {
-      "end": 18.265,
-      "start": 17.622
-    },
-    {
-      "end": 20.166,
-      "start": 20.002
-    },
-    {
-      "end": 22.198,
-      "start": 21.678
-    },
-    {
-      "end": 36.553,
-      "start": 35.862
     }
   ],
   "lead_in_s": 0.85,
@@ -101,7 +113,7 @@
   "merge_unpaused": true,
   "merged_boundaries": 2,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s018",
@@ -112,9 +124,24 @@
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 27.427,
+      "end": 5.617,
       "start": 0.85,
-      "text": "Nehru’s public voice after the defeat carried strain beneath formality. In the Lok Sabha on 10 December 1962, he remarked with dry weariness that since the war began there was “no lack of experts on military strategy” in the country. It was a defensive sentence, but also a human one. The prime minister who had once embodied national confidence was now surrounded by advice,"
+      "text": "Nehru’s public voice after the defeat carried strain beneath formality."
+    },
+    {
+      "end": 17.622,
+      "start": 6.208,
+      "text": "In the Lok Sabha on 10 December 1962, he remarked with dry weariness that since the war began there was “no lack of experts on military strategy” in the country."
+    },
+    {
+      "end": 21.678,
+      "start": 18.265,
+      "text": "It was a defensive sentence, but also a human one."
+    },
+    {
+      "end": 27.427,
+      "start": 22.198,
+      "text": "The prime minister who had once embodied national confidence was now surrounded by advice,"
     },
     {
       "end": 28.416,
@@ -137,9 +164,14 @@
       "text": "In private and diplomatic communication,"
     },
     {
-      "end": 39.685,
+      "end": 35.862,
       "start": 34.402,
-      "text": "the shift was starker. In a letter to President John F. Kennedy during the crisis,"
+      "text": "the shift was starker."
+    },
+    {
+      "end": 39.685,
+      "start": 36.553,
+      "text": "In a letter to President John F. Kennedy during the crisis,"
     },
     {
       "end": 47.323,

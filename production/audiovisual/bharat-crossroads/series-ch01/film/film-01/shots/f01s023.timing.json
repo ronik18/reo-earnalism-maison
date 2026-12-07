@@ -2,61 +2,75 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": -0.206,
-      "expected_s": 11.721,
+      "error_s": -0.113,
+      "expected_s": 7.803,
+      "kind": "sentence",
+      "local_s_per_char": 0.0702,
+      "passage": "f01s023-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": -0.038,
+      "expected_s": 11.552,
       "kind": "comma",
-      "local_s_per_char": 0.0717,
+      "local_s_per_char": 0.0737,
       "passage": "f01s023-p01",
       "tol_s": 0.803
     },
     {
-      "clause": 2,
-      "error_s": 0.245,
-      "expected_s": 19.439,
+      "clause": 3,
+      "error_s": 0.03,
+      "expected_s": 15.834,
+      "kind": "sentence",
+      "local_s_per_char": 0.0738,
+      "passage": "f01s023-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
+      "error_s": 0.128,
+      "expected_s": 19.555,
       "kind": "comma",
-      "local_s_per_char": 0.0713,
+      "local_s_per_char": 0.0701,
       "passage": "f01s023-p01",
       "tol_s": 0.813
     },
     {
       "clause": 1,
-      "error_s": 0.114,
-      "expected_s": 31.003,
+      "error_s": 0.137,
+      "expected_s": 30.98,
       "kind": "comma",
-      "local_s_per_char": 0.0693,
+      "local_s_per_char": 0.0688,
       "passage": "f01s023-p02",
       "tol_s": 0.844
     },
     {
       "clause": 2,
-      "error_s": -0.075,
-      "expected_s": 40.603,
+      "error_s": -0.115,
+      "expected_s": 35.09,
+      "kind": "sentence",
+      "local_s_per_char": 0.0683,
+      "passage": "f01s023-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": -0.004,
+      "expected_s": 40.532,
       "kind": "comma",
-      "local_s_per_char": 0.0689,
+      "local_s_per_char": 0.07,
       "passage": "f01s023-p02",
       "tol_s": 0.806
     }
   ],
-  "breaths": [
-    {
-      "end": 8.311,
-      "start": 7.69
-    },
-    {
-      "end": 16.539,
-      "start": 15.864
-    },
-    {
-      "end": 35.562,
-      "start": 34.976
-    }
-  ],
+  "breaths": [],
   "lead_in_s": 0.85,
   "length_s": 47.634,
   "merge_unpaused": true,
   "merged_boundaries": 0,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s023",
@@ -67,14 +81,24 @@
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 11.515,
+      "end": 7.69,
       "start": 0.85,
-      "text": "The verdict of history remains divided because Nehru’s failures and achievements emerged from the same temperament. His faith in law gave India international standing;"
+      "text": "The verdict of history remains divided because Nehru’s failures and achievements emerged from the same temperament."
+    },
+    {
+      "end": 11.515,
+      "start": 8.311,
+      "text": "His faith in law gave India international standing;"
+    },
+    {
+      "end": 15.864,
+      "start": 11.922,
+      "text": "it also made him slow to recognise when law lacked enforcement."
     },
     {
       "end": 19.684,
-      "start": 11.922,
-      "text": "it also made him slow to recognise when law lacked enforcement. His anti-colonialism gave India moral authority;"
+      "start": 16.539,
+      "text": "His anti-colonialism gave India moral authority;"
     },
     {
       "end": 27.276,
@@ -87,9 +111,14 @@
       "text": "His centralisation of foreign policy gave coherence;"
     },
     {
-      "end": 40.528,
+      "end": 34.976,
       "start": 31.605,
-      "text": "it also reduced the friction that sometimes prevents error. His suspicion of militarism protected a fragile democracy from barracks politics;"
+      "text": "it also reduced the friction that sometimes prevents error."
+    },
+    {
+      "end": 40.528,
+      "start": 35.562,
+      "text": "His suspicion of militarism protected a fragile democracy from barracks politics;"
     },
     {
       "end": 45.634,

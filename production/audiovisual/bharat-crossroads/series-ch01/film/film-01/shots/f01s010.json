@@ -1,0 +1,328 @@
+{
+  "scene_id": "f01s010",
+  "spine": "The 1954 India-China agreement on trade with the Tibet Region carried Panchsheel's five principles, language made for Nehru's mind, but it dealt with trade and did not settle the boundary.",
+  "seconds": 44.73,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 3.079,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the great Himalayan ridgeline at first light seen from far to the south, snow peaks above cloud-filled valleys, cold blue-grey light with a thin line of warm sun on the crests",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The harder test came from China. In 1954,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 3.079,
+      "end": 4.821,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two plain treaty folders bound in silk ribbon, one teal and one ochre, lying side by side on a polished dark table with a capped ink-blue fountain pen between them, cold blue-grey light from a tall window",
+      "bible_refs": [],
+      "sound": {
+        "vo": "India and China signed",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 4.821,
+      "end": 10.709,
+      "framing": "wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "hosted",
+      "wan_res": null,
+      "subject": "a yak caravan laden with wool bales and salt sacks crossing a high snowy Himalayan pass, traders in heavy wool robes walking beside the yaks seen from behind and far away, strings of prayer flags snapping in the wind over a stone cairn, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "the Agreement on Trade and Intercourse with the Tibet Region of China. The preamble",
+        "sfx": [
+          "high mountain wind",
+          "yak bells"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
+    },
+    {
+      "n": 4,
+      "start": 10.709,
+      "end": 15.419,
+      "framing": "top-down insert",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "five polished brass discs laid in a neat row on a plain cream parchment sheet with a red wax seal and ribbon, on the Atlas Table, cold blue-grey light from the window, muted teal and ochre",
+      "bible_refs": [],
+      "sound": {
+        "vo": "carried the five principles that came to be known as Panchsheel:",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 15.419,
+      "end": 18.77,
+      "framing": "top-down wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "top-down view of a hand-inked unlettered map of the Himalayan arc on warm paper, the mountains shaded in grey wash, the western frontier drawn as one firm ink-blue line, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "respect for territorial integrity and sovereignty,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 18.77,
+      "end": 21.729,
+      "framing": "medium",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.12
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a soldier's steel helmet resting upside down on a folded grey blanket beside an unlit iron stove in a quiet stone frontier hut, a rifle leaning in its rack, cold blue-grey light from a small window",
+      "bible_refs": [],
+      "sound": {
+        "vo": "non-aggression, non-interference,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 21.729,
+      "end": 26.244,
+      "framing": "medium close",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two plain white porcelain teacups of equal size on a low lacquered table, thin steam rising from both, two empty carved chairs facing each other across it, cold blue-grey light through paper screens",
+      "bible_refs": [],
+      "sound": {
+        "vo": "equality and mutual benefit, and peaceful coexistence.",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 26.244,
+      "end": 30.758,
+      "framing": "medium close",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "sketch",
+      "wan_res": null,
+      "subject": "pencil illustration drawn line by line on warm cream paper from a public-domain photograph of the named person (a sketch shot drawn from the photograph itself), labelled on screen",
+      "bible_refs": [],
+      "sound": {
+        "vo": "The language seemed made for Nehru’s mind: civilisational,",
+        "sfx": [
+          "pencil on paper"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "sketch": {
+        "person": "JAWAHARLAL NEHRU",
+        "label": "JAWAHARLAL NEHRU|pencil illustration"
+      }
+    },
+    {
+      "n": 9,
+      "start": 30.758,
+      "end": 33.048,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a stack of plain cloth-bound law volumes and a brass inkwell on a writing desk beside a tall window, early sunlight on the snow-blue sill",
+      "bible_refs": [],
+      "sound": {
+        "vo": "legalistic, hopeful,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 33.048,
+      "end": 34.553,
+      "framing": "medium wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a weathered colonial boundary cairn of stacked grey stones on a bare snowy ridge, prayer-flag tatters on a wooden pole, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "anti-imperial. It",
+        "sfx": [
+          "high mountain wind"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 34.553,
+      "end": 40.489,
+      "framing": "top-down close",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "top-down view of the hand-inked unlettered Himalayan map on the Atlas Table: an ink-blue trade route drawn cleanly through a mountain pass, while the frontier line along the crest is only pencilled and breaks off into bare paper, an open brass divider compass resting beside the gap, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "was also incomplete. The agreement dealt with trade and intercourse with Tibet;",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        5
+      ]
+    },
+    {
+      "n": 12,
+      "start": 40.489,
+      "end": 44.73,
+      "framing": "extreme wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.12
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a high bare ridgeline at dusk, a long snow plume blowing off the crest into a darkening sky, the crest bare and smooth from end to end, cold blue-grey light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "it did not settle the boundary.",
+        "sfx": [
+          "snow plume hiss"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 11,
+    "at": 36.8
+  },
+  "motifs": [
+    "the Atlas Table map (f01s008-f01s009), now the Himalayan arc with a frontier left unfinished",
+    "brass objects on the table (f01s008 pins, f01s009 balance), now five discs for five principles",
+    "the northern mountain arc in shadow that closed f01s009, now the cold blue-grey ridgeline"
+  ],
+  "fidelity": "Checked against the f01s010 text and the neighbours f01s009 (Nehru as mediator abroad, ending on the mountain arc in shadow) and f01s011 (the omission grows teeth, Tibet under Chinese control, the Dalai Lama's flight, border incidents): the agreement is shown only as plain ribboned folders and a pen (no signatures, no lettering, no flags with emblems, no named delegates or invented faces); the five principles as five plain brass discs; non-aggression and non-interference as a resting helmet in a quiet hut (no conflict shown yet, nothing beyond the text); peaceful coexistence as two equal teacups and empty chairs; Nehru appears only as the labelled pencil sketch (shot 8); the peak map shows the trade route drawn and the frontier left unfinished, which is exactly \"dealt with trade ... did not settle the boundary\" and claims no line of its own; the cold blue-grey ridge palette begins here and continues into f01s011; no lettering or numerals. The hosted shot 3 (a yak caravan crossing a pass) is the beat where motion is the point: trade and intercourse with Tibet. TIMING: rows split by grant_breath.py by position (all at standard 0.15 s pauses at -38 dB, breath_min 0.15, no lowering): \"The preamble\" opens shot 4's words one row early in shot 3, \"Nehru's / mind:\" and \"It / was also incomplete\" straddle cuts; pictures may sit up to about 1 s off their words. Peak at 36.8 s (82%), in the measured pause after \"It was also incomplete.\", music silence; planted by shot 5 (the same map with its firm western line).",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 4.692-4.95 s, 10.459-10.959 s, 15.101-15.736 s, 28.929-29.579 s, 34.262-34.843 s, 36.547-37.048 s inside unpunctuated clauses, measured on voice/f01s010.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 42.73,
+  "compute": {
+    "stills": 11,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0,
+    "hosted_shots": 1,
+    "sketch_shots": 1
+  }
+}

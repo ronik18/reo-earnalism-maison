@@ -2,111 +2,133 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.011,
-      "expected_s": 6.103,
-      "kind": "comma",
-      "local_s_per_char": 0.0775,
+      "error_s": 0.122,
+      "expected_s": 4.693,
+      "kind": "sentence",
+      "local_s_per_char": 0.0739,
       "passage": "f01s022-p01",
       "tol_s": 0.6
     },
     {
       "clause": 2,
       "error_s": null,
-      "expected_s": 16.271,
+      "expected_s": 5.995,
       "kind": "comma",
-      "local_s_per_char": 0.0774,
+      "local_s_per_char": 0.0728,
       "passage": "f01s022-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 3,
-      "error_s": null,
-      "expected_s": 21.069,
+      "error_s": -0.235,
+      "expected_s": 13.215,
+      "kind": "sentence",
+      "local_s_per_char": 0.075,
+      "passage": "f01s022-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
+      "error_s": 0.184,
+      "expected_s": 14.833,
       "kind": "comma",
-      "local_s_per_char": 0.0774,
+      "local_s_per_char": 0.0779,
+      "passage": "f01s022-p01",
+      "tol_s": 0.796
+    },
+    {
+      "clause": 5,
+      "error_s": null,
+      "expected_s": 20.103,
+      "kind": "comma",
+      "local_s_per_char": 0.0757,
       "passage": "f01s022-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
-      "clause": 4,
-      "error_s": 0.681,
-      "expected_s": 21.239,
+      "clause": 6,
+      "error_s": null,
+      "expected_s": 20.936,
       "kind": "comma",
-      "local_s_per_char": 0.0737,
+      "local_s_per_char": 0.0757,
       "passage": "f01s022-p01",
-      "tol_s": 0.846
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
-      "clause": 5,
-      "error_s": -0.461,
-      "expected_s": 24.33,
+      "clause": 7,
+      "error_s": -0.207,
+      "expected_s": 22.128,
+      "kind": "sentence",
+      "local_s_per_char": 0.0781,
+      "passage": "f01s022-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 8,
+      "error_s": 0.166,
+      "expected_s": 23.703,
       "kind": "comma",
-      "local_s_per_char": 0.0662,
+      "local_s_per_char": 0.0807,
       "passage": "f01s022-p01",
       "tol_s": 0.838
     },
     {
       "clause": 1,
-      "error_s": 0.213,
-      "expected_s": 29.463,
+      "error_s": 0.187,
+      "expected_s": 29.489,
       "kind": "comma",
-      "local_s_per_char": 0.0733,
+      "local_s_per_char": 0.0749,
       "passage": "f01s022-p02",
       "tol_s": 0.874
     },
     {
       "clause": 2,
-      "error_s": 0.018,
-      "expected_s": 36.959,
+      "error_s": 0.067,
+      "expected_s": 34.761,
+      "kind": "sentence",
+      "local_s_per_char": 0.0709,
+      "passage": "f01s022-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": 0.002,
+      "expected_s": 36.974,
       "kind": "comma",
-      "local_s_per_char": 0.0707,
+      "local_s_per_char": 0.0679,
       "passage": "f01s022-p02",
       "tol_s": 0.865
     },
     {
-      "clause": 3,
-      "error_s": -0.04,
-      "expected_s": 42.192,
-      "kind": "comma",
-      "local_s_per_char": 0.0711,
+      "clause": 4,
+      "error_s": -0.29,
+      "expected_s": 41.324,
+      "kind": "sentence",
+      "local_s_per_char": 0.0734,
       "passage": "f01s022-p02",
       "tol_s": 0.6
+    },
+    {
+      "clause": 5,
+      "error_s": null,
+      "expected_s": 42.077,
+      "kind": "comma",
+      "local_s_per_char": 0.0776,
+      "passage": "f01s022-p02",
+      "tol_s": 0.6,
+      "unpaused": true
     }
   ],
-  "breaths": [
-    {
-      "end": 5.267,
-      "start": 4.816
-    },
-    {
-      "end": 8.714,
-      "start": 8.474
-    },
-    {
-      "end": 13.432,
-      "start": 12.98
-    },
-    {
-      "end": 15.408,
-      "start": 15.017
-    },
-    {
-      "end": 35.412,
-      "start": 34.827
-    },
-    {
-      "end": 41.456,
-      "start": 41.034
-    }
-  ],
+  "breaths": [],
   "lead_in_s": 0.85,
   "length_s": 48.813,
   "merge_unpaused": true,
-  "merged_boundaries": 2,
+  "merged_boundaries": 4,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s022",
@@ -117,19 +139,29 @@
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 6.115,
+      "end": 4.816,
       "start": 0.85,
-      "text": "His ledger is therefore neither hagiography nor indictment. On Kashmir,"
+      "text": "His ledger is therefore neither hagiography nor indictment."
+    },
+    {
+      "end": 12.98,
+      "start": 5.267,
+      "text": "On Kashmir, he achieved military stabilisation but accepted an international process that later governments would resist."
+    },
+    {
+      "end": 15.017,
+      "start": 13.432,
+      "text": "On Hyderabad and Goa,"
     },
     {
       "end": 21.921,
-      "start": 6.366,
-      "text": "he achieved military stabilisation but accepted an international process that later governments would resist. On Hyderabad and Goa, he consolidated the Union but left historical controversies over force, legitimacy,"
+      "start": 15.408,
+      "text": "he consolidated the Union but left historical controversies over force, legitimacy, and aftermath."
     },
     {
       "end": 23.869,
       "start": 22.412,
-      "text": "and aftermath. On Korea and Congo,"
+      "text": "On Korea and Congo,"
     },
     {
       "end": 27.651,
@@ -142,19 +174,24 @@
       "text": "On Suez and Hungary,"
     },
     {
-      "end": 36.976,
+      "end": 34.827,
       "start": 30.223,
-      "text": "non-alignment revealed both moral ambition and strategic inconsistency. On the Indus Waters Treaty,"
+      "text": "non-alignment revealed both moral ambition and strategic inconsistency."
     },
     {
-      "end": 42.152,
+      "end": 36.976,
+      "start": 35.412,
+      "text": "On the Indus Waters Treaty,"
+    },
+    {
+      "end": 41.034,
       "start": 37.506,
-      "text": "he accepted material compromise for durable risk reduction. On China,"
+      "text": "he accepted material compromise for durable risk reduction."
     },
     {
       "end": 46.813,
-      "start": 42.438,
-      "text": "his policy ended in battlefield defeat and a deep strategic correction."
+      "start": 41.456,
+      "text": "On China, his policy ended in battlefield defeat and a deep strategic correction."
     }
   ],
   "voice_sha256": "ceeaae7081e69a679ecfc2a768812182d6ecf0e47503f288e5e5611558e99f88"

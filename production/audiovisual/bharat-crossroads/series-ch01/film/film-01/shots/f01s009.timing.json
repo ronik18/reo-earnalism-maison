@@ -2,34 +2,52 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.128,
-      "expected_s": 1.364,
+      "error_s": 0.087,
+      "expected_s": 1.404,
       "kind": "comma",
-      "local_s_per_char": 0.0733,
+      "local_s_per_char": 0.0791,
       "passage": "f01s009-p01",
       "tol_s": 0.818
     },
     {
       "clause": 2,
+      "error_s": 0.196,
+      "expected_s": 5.837,
+      "kind": "sentence",
+      "local_s_per_char": 0.0738,
+      "passage": "f01s009-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": -0.091,
+      "expected_s": 8.976,
+      "kind": "sentence",
+      "local_s_per_char": 0.0707,
+      "passage": "f01s009-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
       "error_s": null,
-      "expected_s": 11.734,
+      "expected_s": 11.799,
       "kind": "comma",
-      "local_s_per_char": 0.0726,
+      "local_s_per_char": 0.0716,
       "passage": "f01s009-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
-      "clause": 3,
-      "error_s": 0.66,
-      "expected_s": 15.796,
+      "clause": 5,
+      "error_s": 0.526,
+      "expected_s": 15.93,
       "kind": "comma",
-      "local_s_per_char": 0.0691,
+      "local_s_per_char": 0.0662,
       "passage": "f01s009-p01",
       "tol_s": 0.829
     },
     {
-      "clause": 4,
+      "clause": 6,
       "error_s": -0.065,
       "expected_s": 19.564,
       "kind": "comma",
@@ -48,39 +66,36 @@
     },
     {
       "clause": 2,
-      "error_s": 0.121,
-      "expected_s": 28.175,
+      "error_s": 0.054,
+      "expected_s": 28.242,
       "kind": "comma",
-      "local_s_per_char": 0.0716,
+      "local_s_per_char": 0.0753,
       "passage": "f01s009-p02",
       "tol_s": 0.83
     },
     {
       "clause": 3,
-      "error_s": -0.097,
-      "expected_s": 33.354,
+      "error_s": 0.087,
+      "expected_s": 30.423,
+      "kind": "sentence",
+      "local_s_per_char": 0.0695,
+      "passage": "f01s009-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
+      "error_s": -0.117,
+      "expected_s": 33.375,
       "kind": "comma",
-      "local_s_per_char": 0.0712,
+      "local_s_per_char": 0.0704,
       "passage": "f01s009-p02",
       "tol_s": 0.816
     }
   ],
   "breaths": [
     {
-      "end": 6.572,
-      "start": 6.033
-    },
-    {
-      "end": 9.507,
-      "start": 8.885
-    },
-    {
       "end": 25.146,
       "start": 24.673
-    },
-    {
-      "end": 31.122,
-      "start": 30.51
     }
   ],
   "lead_in_s": 0.85,
@@ -88,7 +103,7 @@
   "merge_unpaused": true,
   "merged_boundaries": 1,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s009",
@@ -104,9 +119,19 @@
       "text": "Abroad,"
     },
     {
-      "end": 16.455,
+      "end": 6.033,
       "start": 1.927,
-      "text": "Nehru sought room for India in a world that demanded alignment. The Korean War gave him one such opening. India did not join combat operations, but it played a prominent diplomatic role in prisoner-of-war repatriation,"
+      "text": "Nehru sought room for India in a world that demanded alignment."
+    },
+    {
+      "end": 8.885,
+      "start": 6.572,
+      "text": "The Korean War gave him one such opening."
+    },
+    {
+      "end": 16.455,
+      "start": 9.507,
+      "text": "India did not join combat operations, but it played a prominent diplomatic role in prisoner-of-war repatriation,"
     },
     {
       "end": 19.498,
@@ -129,9 +154,14 @@
       "text": "useful to both sides,"
     },
     {
-      "end": 33.258,
+      "end": 30.51,
       "start": 28.756,
-      "text": "not absorbed by either camp. India could not yet command the world,"
+      "text": "not absorbed by either camp."
+    },
+    {
+      "end": 33.258,
+      "start": 31.122,
+      "text": "India could not yet command the world,"
     },
     {
       "end": 35.637,

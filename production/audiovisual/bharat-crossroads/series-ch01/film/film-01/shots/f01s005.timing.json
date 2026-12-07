@@ -2,37 +2,38 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": -0.168,
-      "expected_s": 9.281,
-      "kind": "comma",
-      "local_s_per_char": 0.0706,
+      "error_s": 0.466,
+      "expected_s": 4.86,
+      "kind": "sentence",
+      "local_s_per_char": 0.0835,
       "passage": "f01s005-p01",
-      "tol_s": 0.808
+      "tol_s": 0.6
     },
     {
       "clause": 2,
-      "error_s": 0.015,
-      "expected_s": 10.669,
-      "kind": "comma",
-      "local_s_per_char": 0.0815,
+      "error_s": 0.051,
+      "expected_s": 9.062,
+      "kind": "sentence",
+      "local_s_per_char": 0.0718,
       "passage": "f01s005-p01",
       "tol_s": 0.6
     },
     {
       "clause": 3,
-      "error_s": 0.255,
-      "expected_s": 17.522,
+      "error_s": null,
+      "expected_s": 10.67,
       "kind": "comma",
-      "local_s_per_char": 0.0782,
+      "local_s_per_char": 0.0713,
       "passage": "f01s005-p01",
-      "tol_s": 0.789
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 4,
       "error_s": null,
-      "expected_s": 19.529,
+      "expected_s": 11.668,
       "kind": "comma",
-      "local_s_per_char": 0.0763,
+      "local_s_per_char": 0.0713,
       "passage": "f01s005-p01",
       "tol_s": 0.6,
       "unpaused": true
@@ -40,63 +41,91 @@
     {
       "clause": 5,
       "error_s": null,
-      "expected_s": 23.21,
-      "kind": "comma",
-      "local_s_per_char": 0.0763,
+      "expected_s": 16.635,
+      "kind": "sentence",
+      "local_s_per_char": 0.0713,
       "passage": "f01s005-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
-      "clause": 1,
-      "error_s": 0.173,
-      "expected_s": 53.376,
+      "clause": 6,
+      "error_s": -0.738,
+      "expected_s": 18.514,
       "kind": "comma",
-      "local_s_per_char": 0.0728,
+      "local_s_per_char": 0.078,
+      "passage": "f01s005-p01",
+      "tol_s": 0.789
+    },
+    {
+      "clause": 7,
+      "error_s": null,
+      "expected_s": 19.69,
+      "kind": "comma",
+      "local_s_per_char": 0.0853,
+      "passage": "f01s005-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 8,
+      "error_s": null,
+      "expected_s": 23.528,
+      "kind": "comma",
+      "local_s_per_char": 0.0853,
+      "passage": "f01s005-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 9,
+      "error_s": 0.538,
+      "expected_s": 26.231,
+      "kind": "sentence",
+      "local_s_per_char": 0.08,
+      "passage": "f01s005-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 1,
+      "error_s": -0.115,
+      "expected_s": 34.798,
+      "kind": "sentence",
+      "local_s_per_char": 0.0694,
+      "passage": "f01s005-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": -0.545,
+      "expected_s": 44.104,
+      "kind": "sentence",
+      "local_s_per_char": 0.075,
+      "passage": "f01s005-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": 0.366,
+      "expected_s": 53.183,
+      "kind": "comma",
+      "local_s_per_char": 0.0765,
       "passage": "f01s005-p02",
       "tol_s": 0.889
     }
   ],
   "breaths": [
     {
-      "end": 4.267,
-      "start": 4.032
-    },
-    {
-      "end": 5.902,
-      "start": 5.326
-    },
-    {
       "end": 13.147,
       "start": 12.817
-    },
-    {
-      "end": 21.119,
-      "start": 20.871
-    },
-    {
-      "end": 24.289,
-      "start": 24.039
-    },
-    {
-      "end": 27.322,
-      "start": 26.769
-    },
-    {
-      "end": 35.254,
-      "start": 34.684
-    },
-    {
-      "end": 44.154,
-      "start": 43.56
     }
   ],
   "lead_in_s": 0.85,
   "length_s": 59.741,
   "merge_unpaused": true,
-  "merged_boundaries": 2,
+  "merged_boundaries": 5,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s005",
@@ -107,29 +136,44 @@
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 9.112,
+      "end": 5.326,
       "start": 0.85,
-      "text": "Yet architecture is tested not by drawings but by storms. The first storm came almost immediately in Kashmir. In India's account,"
+      "text": "Yet architecture is tested not by drawings but by storms."
     },
     {
-      "end": 10.684,
-      "start": 9.528,
-      "text": "in October 1947,"
+      "end": 9.112,
+      "start": 5.902,
+      "text": "The first storm came almost immediately in Kashmir."
     },
     {
       "end": 17.776,
-      "start": 10.86,
-      "text": "tribal fighters and Pakistani-supported forces entered Jammu and Kashmir. In India's account,"
+      "start": 9.528,
+      "text": "In India's account, in October 1947, tribal fighters and Pakistani-supported forces entered Jammu and Kashmir. In India's account,"
+    },
+    {
+      "end": 26.769,
+      "start": 18.155,
+      "text": "Maharaja Hari Singh, who had delayed choosing between India and Pakistan, signed the Instrument of Accession to India."
     },
     {
       "end": 29.582,
-      "start": 18.155,
-      "text": "Maharaja Hari Singh, who had delayed choosing between India and Pakistan, signed the Instrument of Accession to India. Indian troops were flown into the Valley."
+      "start": 27.322,
+      "text": "Indian troops were flown into the Valley."
+    },
+    {
+      "end": 34.684,
+      "start": 30.148,
+      "text": "A war began before either country had properly learned the habits of statehood."
+    },
+    {
+      "end": 43.56,
+      "start": 35.254,
+      "text": "The Indian decision to take the matter to the United Nations placed Kashmir inside an international frame from which it never fully emerged."
     },
     {
       "end": 53.549,
-      "start": 30.148,
-      "text": "A war began before either country had properly learned the habits of statehood. The Indian decision to take the matter to the United Nations placed Kashmir inside an international frame from which it never fully emerged. Security Council Resolution 47 of 1948 recommended the withdrawal of tribesmen and Pakistani nationals who had entered the state to fight,"
+      "start": 44.154,
+      "text": "Security Council Resolution 47 of 1948 recommended the withdrawal of tribesmen and Pakistani nationals who had entered the state to fight,"
     },
     {
       "end": 57.741,

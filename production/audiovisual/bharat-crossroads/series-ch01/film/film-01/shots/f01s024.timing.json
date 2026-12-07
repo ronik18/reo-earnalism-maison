@@ -2,63 +2,75 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": -0.105,
-      "expected_s": 2.712,
+      "error_s": -0.154,
+      "expected_s": 2.761,
       "kind": "comma",
-      "local_s_per_char": 0.0745,
+      "local_s_per_char": 0.0764,
       "passage": "f01s024-p01",
       "tol_s": 0.913
     },
     {
       "clause": 2,
-      "error_s": 0.301,
-      "expected_s": 8.49,
+      "error_s": 0.162,
+      "expected_s": 5.289,
+      "kind": "sentence",
+      "local_s_per_char": 0.0761,
+      "passage": "f01s024-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": 0.139,
+      "expected_s": 8.652,
       "kind": "comma",
-      "local_s_per_char": 0.0715,
+      "local_s_per_char": 0.0682,
       "passage": "f01s024-p01",
       "tol_s": 0.862
+    },
+    {
+      "clause": 4,
+      "error_s": 0.027,
+      "expected_s": 11.4,
+      "kind": "sentence",
+      "local_s_per_char": 0.0632,
+      "passage": "f01s024-p01",
+      "tol_s": 0.942
+    },
+    {
+      "clause": 5,
+      "error_s": -0.012,
+      "expected_s": 14.118,
+      "kind": "sentence",
+      "local_s_per_char": 0.0627,
+      "passage": "f01s024-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 6,
+      "error_s": -0.291,
+      "expected_s": 16.431,
+      "kind": "sentence",
+      "local_s_per_char": 0.0739,
+      "passage": "f01s024-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 7,
+      "error_s": 0.18,
+      "expected_s": 17.783,
+      "kind": "sentence",
+      "local_s_per_char": 0.0813,
+      "passage": "f01s024-p01",
+      "tol_s": 0.6
     }
   ],
-  "breaths": [
-    {
-      "end": 6.061,
-      "start": 5.451
-    },
-    {
-      "end": 9.622,
-      "start": 9.472
-    },
-    {
-      "end": 12.111,
-      "start": 11.427
-    },
-    {
-      "end": 14.435,
-      "start": 14.106
-    },
-    {
-      "end": 16.563,
-      "start": 16.14
-    },
-    {
-      "end": 18.526,
-      "start": 17.963
-    },
-    {
-      "end": 18.911,
-      "start": 18.741
-    },
-    {
-      "end": 22.447,
-      "start": 22.226
-    }
-  ],
+  "breaths": [],
   "lead_in_s": 0.85,
   "length_s": 27.42,
   "merge_unpaused": true,
   "merged_boundaries": 0,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s024",
@@ -74,14 +86,39 @@
       "text": "In the final years of his life,"
     },
     {
-      "end": 8.791,
+      "end": 5.451,
       "start": 3.234,
-      "text": "Nehru seemed older than his age. The China war had not removed him from office,"
+      "text": "Nehru seemed older than his age."
+    },
+    {
+      "end": 8.791,
+      "start": 6.061,
+      "text": "The China war had not removed him from office,"
+    },
+    {
+      "end": 11.427,
+      "start": 9.315,
+      "text": "but it had altered the light around him."
+    },
+    {
+      "end": 14.106,
+      "start": 12.111,
+      "text": "The Parliament still heard his voice."
+    },
+    {
+      "end": 16.14,
+      "start": 14.435,
+      "text": "Foreign visitors still called."
+    },
+    {
+      "end": 17.963,
+      "start": 16.563,
+      "text": "Files still came."
     },
     {
       "end": 25.42,
-      "start": 9.315,
-      "text": "but it had altered the light around him. The Parliament still heard his voice. Foreign visitors still called. Files still came. Yet the man who had spoken of India awakening to freedom had now seen the republic wake to vulnerability."
+      "start": 18.526,
+      "text": "Yet the man who had spoken of India awakening to freedom had now seen the republic wake to vulnerability."
     }
   ],
   "voice_sha256": "e70574efc9768de01e30885dbf487c92fb8314102718b210e348cd9bede63603"

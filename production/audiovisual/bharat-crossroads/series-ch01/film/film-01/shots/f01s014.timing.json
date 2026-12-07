@@ -2,58 +2,115 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.265,
-      "expected_s": 1.576,
+      "error_s": null,
+      "expected_s": 1.995,
       "kind": "comma",
-      "local_s_per_char": 0.0558,
+      "local_s_per_char": 0.0881,
       "passage": "f01s014-p01",
-      "tol_s": 0.558
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 2,
-      "error_s": -0.165,
-      "expected_s": 5.694,
-      "kind": "comma",
-      "local_s_per_char": 0.0544,
+      "error_s": -0.153,
+      "expected_s": 6.551,
+      "kind": "sentence",
+      "local_s_per_char": 0.0905,
       "passage": "f01s014-p01",
-      "tol_s": 0.544
+      "tol_s": 0.6
     },
     {
       "clause": 3,
-      "error_s": -0.321,
-      "expected_s": 6.718,
+      "error_s": null,
+      "expected_s": 8.594,
       "kind": "comma",
-      "local_s_per_char": 0.1029,
+      "local_s_per_char": 0.095,
       "passage": "f01s014-p01",
-      "tol_s": 0.844
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 4,
       "error_s": null,
-      "expected_s": 7.56,
+      "expected_s": 9.544,
       "kind": "comma",
-      "local_s_per_char": 0.1126,
+      "local_s_per_char": 0.095,
       "passage": "f01s014-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 5,
-      "error_s": 0.795,
-      "expected_s": 10.233,
+      "error_s": 0.5,
+      "expected_s": 9.614,
       "kind": "comma",
-      "local_s_per_char": 0.0885,
+      "local_s_per_char": 0.0803,
       "passage": "f01s014-p01",
-      "tol_s": 0.837
+      "tol_s": 0.814
     },
     {
       "clause": 6,
-      "error_s": -0.0,
-      "expected_s": 23.336,
+      "error_s": null,
+      "expected_s": 13.022,
       "kind": "comma",
-      "local_s_per_char": 0.0827,
+      "local_s_per_char": 0.0743,
+      "passage": "f01s014-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 7,
+      "error_s": 0.192,
+      "expected_s": 17.067,
+      "kind": "sentence",
+      "local_s_per_char": 0.072,
+      "passage": "f01s014-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 8,
+      "error_s": -0.278,
+      "expected_s": 23.614,
+      "kind": "comma",
+      "local_s_per_char": 0.0731,
       "passage": "f01s014-p01",
       "tol_s": 0.84
+    },
+    {
+      "clause": 1,
+      "error_s": 0.056,
+      "expected_s": 29.616,
+      "kind": "sentence",
+      "local_s_per_char": 0.0746,
+      "passage": "f01s014-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 2,
+      "error_s": 0.069,
+      "expected_s": 31.62,
+      "kind": "sentence",
+      "local_s_per_char": 0.0686,
+      "passage": "f01s014-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": -0.012,
+      "expected_s": 35.128,
+      "kind": "sentence",
+      "local_s_per_char": 0.0674,
+      "passage": "f01s014-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
+      "error_s": -0.445,
+      "expected_s": 41.937,
+      "kind": "sentence",
+      "local_s_per_char": 0.0726,
+      "passage": "f01s014-p02",
+      "tol_s": 0.6
     },
     {
       "clause": 1,
@@ -67,51 +124,36 @@
     },
     {
       "clause": 2,
-      "error_s": 0.786,
-      "expected_s": 52.24,
+      "error_s": 0.695,
+      "expected_s": 52.331,
       "kind": "comma",
-      "local_s_per_char": 0.0683,
+      "local_s_per_char": 0.0694,
       "passage": "f01s014-p03",
       "tol_s": 0.836
     },
     {
       "clause": 3,
-      "error_s": -0.172,
-      "expected_s": 64.993,
+      "error_s": -0.279,
+      "expected_s": 57.87,
+      "kind": "sentence",
+      "local_s_per_char": 0.0633,
+      "passage": "f01s014-p03",
+      "tol_s": 0.942
+    },
+    {
+      "clause": 4,
+      "error_s": -0.046,
+      "expected_s": 64.867,
       "kind": "comma",
-      "local_s_per_char": 0.0644,
+      "local_s_per_char": 0.067,
       "passage": "f01s014-p03",
       "tol_s": 0.82
     }
   ],
   "breaths": [
     {
-      "end": 10.542,
-      "start": 10.114
-    },
-    {
-      "end": 17.765,
-      "start": 17.259
-    },
-    {
-      "end": 30.179,
-      "start": 29.673
-    },
-    {
-      "end": 32.164,
-      "start": 31.69
-    },
-    {
-      "end": 35.62,
-      "start": 35.116
-    },
-    {
-      "end": 42.057,
-      "start": 41.492
-    },
-    {
-      "end": 58.275,
-      "start": 57.591
+      "end": 11.501,
+      "start": 11.028
     },
     {
       "end": 61.132,
@@ -121,9 +163,9 @@
   "lead_in_s": 0.85,
   "length_s": 70.592,
   "merge_unpaused": true,
-  "merged_boundaries": 2,
+  "merged_boundaries": 5,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s014",
@@ -134,29 +176,24 @@
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 1.841,
-      "start": 0.85,
-      "text": "With Pakistan,"
-    },
-    {
-      "end": 5.53,
-      "start": 1.998,
-      "text": "Nehru’s most durable settlement was not over land but water. On 19 September 1960,"
-    },
-    {
       "end": 6.398,
-      "start": 5.689,
-      "text": "in Karachi,"
+      "start": 0.85,
+      "text": "With Pakistan, Nehru’s most durable settlement was not over land but water."
     },
     {
-      "end": 11.028,
+      "end": 10.114,
       "start": 6.885,
-      "text": "Nehru, Pakistani President Ayub Khan,"
+      "text": "On 19 September 1960, in Karachi, Nehru,"
+    },
+    {
+      "end": 17.259,
+      "start": 10.542,
+      "text": "Pakistani President Ayub Khan, and the World Bank’s representative signed the Indus Waters Treaty."
     },
     {
       "end": 23.336,
-      "start": 11.501,
-      "text": "and the World Bank’s representative signed the Indus Waters Treaty. The treaty allocated the eastern rivers to India and the western rivers primarily to Pakistan,"
+      "start": 17.765,
+      "text": "The treaty allocated the eastern rivers to India and the western rivers primarily to Pakistan,"
     },
     {
       "end": 26.213,
@@ -164,9 +201,29 @@
       "text": "subject to specified Indian uses."
     },
     {
-      "end": 45.552,
+      "end": 29.673,
       "start": 26.855,
-      "text": "The treaty was both practical and symbolic. It did not solve Kashmir. It did not produce trust between India and Pakistan. But it showed that even adversarial states could create a working mechanism around a shared necessity. Water forced a realism that territory had denied."
+      "text": "The treaty was both practical and symbolic."
+    },
+    {
+      "end": 31.69,
+      "start": 30.179,
+      "text": "It did not solve Kashmir."
+    },
+    {
+      "end": 35.116,
+      "start": 32.164,
+      "text": "It did not produce trust between India and Pakistan."
+    },
+    {
+      "end": 41.492,
+      "start": 35.62,
+      "text": "But it showed that even adversarial states could create a working mechanism around a shared necessity."
+    },
+    {
+      "end": 45.552,
+      "start": 42.057,
+      "text": "Water forced a realism that territory had denied."
     },
     {
       "end": 53.026,
@@ -174,9 +231,14 @@
       "text": "In later decades, the treaty would acquire an almost mythic reputation for surviving wars and crises,"
     },
     {
-      "end": 64.821,
+      "end": 57.591,
       "start": 53.499,
-      "text": "though its endurance would itself come under strain in the twenty-first century. The larger lesson was less sentimental: peace sometimes survives not because countries like each other,"
+      "text": "though its endurance would itself come under strain in the twenty-first century."
+    },
+    {
+      "end": 64.821,
+      "start": 58.275,
+      "text": "The larger lesson was less sentimental: peace sometimes survives not because countries like each other,"
     },
     {
       "end": 68.592,

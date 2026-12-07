@@ -1,0 +1,546 @@
+{
+ "spine": "The appeal humiliated a leader who had built India's identity on non-alignment; the border forced aspiration to be measured against capacity, the national mood turned harsh, Krishna Menon resigned, and the armed forces expanded.",
+ "fidelity": "Checked against the f01s019 text and the neighbours f01s018 (the Kennedy letter) and f01s020 (the emotional cost, a wounded idea). Krishna Menon is NOT drawn (no cleared portrait): his beats are an empty chair at a ministry table (shot 12) and a cleared desk (shot 13), no face; Nehru is not drawn. 'Emergency' is an air-raid siren on a rooftop, no claim beyond the word; the press is a rotary press with illegible newsprint; 'maps, rifles, roads, air power' is one planning table of objects. The memory shot (9, the earlier confidence of anti-colonial diplomacy) is a 1950s conference hall of delegates seen from behind, bracketed by dissolves. The hosted peak (shot 14, at 52.0 s = 77%) on 'The armed forces entered a period of expansion and reform': a truck convoy climbing a new switchback mountain road, planted by shot 10's road survey drawing. No legible lettering anywhere. Opens on the opened letter after f01s018's tail; the tail is a warm records room at blue dusk with the green-shaded reading light, matching f01s020's first light (its note: a warm records room). Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+ "motifs": [
+  "the Atlas Table world map of f01s016 (two blocs), now with a brass compass at India's centre",
+  "the letter of f01s018, now opened, its seal broken",
+  "the brass dividers of f01s014, now stepping from the plains to the mountains",
+  "the cold blue-grey ridge, now crossed by a new road and a convoy"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "the hand-inked world map on the atlas table, the subcontinent in warm ochre between two great cold-grey blocs, a brass compass resting at its centre, plain unlettered map, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+   "framing": "top-down wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "the cream letter opened on the writing desk, its red wax seal broken in two, blurred illegible lines, cold window light",
+   "framing": "top-down close",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "the Indian tricolour lifting in a steady wind on a tall pole above a sandstone government building against a pale winter sky",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "flag flapping"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a grey air-raid siren on a flat Delhi rooftop against a cold winter sky",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "siren"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "the ink border line on the frontier map running over finely drawn blue-grey ridges, a steel pen nib resting at its end, cold light on warm paper",
+   "framing": "top-down close",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "brass dividers stepping across the hand-inked map from the green plains up to the mountain ridges, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+   "framing": "top-down close",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "the inked rollers of a 1962 newspaper rotary press, fresh newsprint streaming through with blurred illegible type, harsh work lights",
+   "framing": "close",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.02,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "printing press"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "the round sandstone colonnade of Parliament House with plain unlettered walls in hard winter light, small figures on the steps seen from far behind",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a 1950s conference hall of Asian and African delegates seen from behind, long tables, a row of plain unlettered flags beneath a high ceiling, warm sepia light",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a planning table of objects: the frontier map, a bolt-action rifle, a plain unlettered road survey drawing of switchbacks and a small model aircraft, cold light",
+   "framing": "top-down medium",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "a long ministry conference table with empty chairs and one plain buff file at its head, cold grey light",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    12
+   ],
+   "subject": "an empty high-backed leather chair pushed back from a minister's desk in South Block, a closed plain file squared on the blotter, cold afternoon light",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "the same minister's desk cleared bare, the chair turned to the wall, a single shaft of cold light",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "a convoy of olive-green army trucks climbing a newly cut switchback road up a bare mountain slope, dust rising, cold blue-grey morning light",
+   "framing": "wide",
+   "motion": "hosted",
+   "hosted_res": "1280x720",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "truck engines"
+    ],
+    "music": "drone"
+   },
+   "plants": [
+    10
+   ]
+  },
+  {
+   "beats": [
+    15,
+    15
+   ],
+   "subject": "a row of silver 1960s jet fighters on a new airfield apron in front of a curved hangar, cold clear light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "jet engines distant"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "a hydroelectric dam under construction on a mountain river, olive army trucks crossing its unfinished crest, cranes against a pale sky",
+   "framing": "extreme wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "truck engines"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "a half-built mountain road ending at a sheer cold ridge, survey pegs in the snow, dusk",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "wind"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "a quiet records room at dusk, shelves of plain buff files tied in red tape, a green-shaded electric reading light glowing warm on an empty desk, blue dusk in the window",
+   "framing": "medium wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 14,
+  "at": 52.0
+ },
+ "timing": [
+  {
+   "end": 5.575,
+   "start": 0.85,
+   "text": "For a leader who had built India’s international identity around non-alignment,"
+  },
+  {
+   "end": 9.21933,
+   "start": 6.129,
+   "text": "the appeal carried an unmistakable humiliation. It"
+  },
+  {
+   "start": 10.0164,
+   "end": 12.1659,
+   "text": "did not mean non-alignment had ended.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 12.6678,
+   "end": 15.8159,
+   "text": "It meant non-alignment had encountered emergency. The",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 16.487,
+   "end": 19.1508,
+   "text": "border had done what critics had failed to do:",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 19.7119,
+   "end": 23.532,
+   "text": "it had forced Nehru to measure aspiration against capacity.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 27.47,
+   "start": 24.215,
+   "text": "The nation’s pulse changed after 1962. The press,"
+  },
+  {
+   "end": 31.8514,
+   "start": 27.986,
+   "text": "Parliament, and public conversation turned harsher. The"
+  },
+  {
+   "start": 32.4618,
+   "end": 35.9104,
+   "text": "earlier moral confidence of anti-colonial diplomacy gave",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 36.2468,
+   "end": 39.843,
+   "text": "way to questions about maps, rifles, roads, air power,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 43.5411,
+   "start": 40.157,
+   "text": "command, and ministerial responsibility."
+  },
+  {
+   "start": 44.1627,
+   "end": 45.661,
+   "text": "V. K. Krishna Menon,",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 49.427,
+   "start": 46.176,
+   "text": "Nehru’s controversial defence minister and close ally,"
+  },
+  {
+   "end": 50.769,
+   "start": 49.994,
+   "text": "resigned."
+  },
+  {
+   "end": 55.1781,
+   "start": 51.33,
+   "text": "The armed forces entered a period of expansion and reform."
+  },
+  {
+   "start": 55.7687,
+   "end": 57.2939,
+   "text": "Defence spending rose. A",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 57.883,
+   "end": 62.1447,
+   "text": "country that had imagined development and security as competing claims",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 62.4977,
+   "end": 65.623,
+   "text": "discovered that neglecting one could imperil the other.",
+   "split": "position",
+   "unit_key": null
+  }
+ ],
+ "length_s": 67.623,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 9.21933-10.0164 s, 12.1659-12.6678 s, 15.8159-16.487 s, 19.1508-19.7119 s, 31.8514-32.4618 s, 35.9104-36.2468 s, 43.5411-44.1627 s, 55.1781-55.7687 s, 57.2939-57.883 s, 62.1447-62.4977 s inside unpunctuated clauses, measured on voice/f01s019.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ }
+}

@@ -2,6 +2,16 @@
   "boundaries": [
     {
       "clause": 1,
+      "error_s": null,
+      "expected_s": 2.633,
+      "kind": "sentence",
+      "local_s_per_char": 0.0713,
+      "passage": "f01s017-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 2,
       "error_s": -0.083,
       "expected_s": 3.999,
       "kind": "comma",
@@ -10,41 +20,70 @@
       "tol_s": 0.845
     },
     {
-      "clause": 2,
-      "error_s": 0.104,
-      "expected_s": 9.291,
-      "kind": "comma",
-      "local_s_per_char": 0.0729,
-      "passage": "f01s017-p01",
-      "tol_s": 0.827
-    },
-    {
       "clause": 3,
-      "error_s": -0.573,
-      "expected_s": 15.787,
-      "kind": "comma",
-      "local_s_per_char": 0.0792,
-      "passage": "f01s017-p01",
-      "tol_s": 0.867
-    },
-    {
-      "clause": 4,
       "error_s": null,
-      "expected_s": 17.819,
-      "kind": "comma",
-      "local_s_per_char": 0.09,
+      "expected_s": 8.204,
+      "kind": "sentence",
+      "local_s_per_char": 0.0745,
       "passage": "f01s017-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
-      "clause": 5,
-      "error_s": 0.161,
-      "expected_s": 20.66,
+      "clause": 4,
+      "error_s": -0.697,
+      "expected_s": 10.092,
       "kind": "comma",
-      "local_s_per_char": 0.0869,
+      "local_s_per_char": 0.0849,
       "passage": "f01s017-p01",
-      "tol_s": 0.834
+      "tol_s": 0.827
+    },
+    {
+      "clause": 5,
+      "error_s": 0.509,
+      "expected_s": 14.706,
+      "kind": "sentence",
+      "local_s_per_char": 0.0883,
+      "passage": "f01s017-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 6,
+      "error_s": null,
+      "expected_s": 17.279,
+      "kind": "comma",
+      "local_s_per_char": 0.0765,
+      "passage": "f01s017-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 7,
+      "error_s": 0.084,
+      "expected_s": 18.953,
+      "kind": "comma",
+      "local_s_per_char": 0.0745,
+      "passage": "f01s017-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 8,
+      "error_s": -0.089,
+      "expected_s": 20.911,
+      "kind": "sentence",
+      "local_s_per_char": 0.0748,
+      "passage": "f01s017-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 9,
+      "error_s": null,
+      "expected_s": 21.978,
+      "kind": "comma",
+      "local_s_per_char": 0.0765,
+      "passage": "f01s017-p01",
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 1,
@@ -68,57 +107,50 @@
     },
     {
       "clause": 3,
-      "error_s": 0.273,
-      "expected_s": 29.946,
+      "error_s": 0.421,
+      "expected_s": 29.798,
       "kind": "comma",
-      "local_s_per_char": 0.0757,
+      "local_s_per_char": 0.073,
       "passage": "f01s017-p02",
       "tol_s": 0.783
     },
     {
       "clause": 4,
-      "error_s": -0.184,
-      "expected_s": 32.539,
+      "error_s": null,
+      "expected_s": 32.367,
       "kind": "comma",
-      "local_s_per_char": 0.0724,
+      "local_s_per_char": 0.066,
+      "passage": "f01s017-p02",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 5,
+      "error_s": -0.452,
+      "expected_s": 34.999,
+      "kind": "sentence",
+      "local_s_per_char": 0.0736,
       "passage": "f01s017-p02",
       "tol_s": 0.6
     },
     {
-      "clause": 5,
+      "clause": 6,
       "error_s": null,
-      "expected_s": 36.294,
+      "expected_s": 35.922,
       "kind": "comma",
-      "local_s_per_char": 0.0739,
+      "local_s_per_char": 0.0789,
       "passage": "f01s017-p02",
       "tol_s": 0.6,
       "unpaused": true
     }
   ],
-  "breaths": [
-    {
-      "end": 19.34,
-      "start": 19.037
-    },
-    {
-      "end": 22.253,
-      "start": 22.099
-    },
-    {
-      "end": 25.191,
-      "start": 24.933
-    },
-    {
-      "end": 35.133,
-      "start": 34.546
-    }
-  ],
+  "breaths": [],
   "lead_in_s": 0.85,
   "length_s": 43.839,
   "merge_unpaused": true,
-  "merged_boundaries": 4,
+  "merged_boundaries": 8,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s017",
@@ -141,17 +173,22 @@
     {
       "end": 15.214,
       "start": 9.849,
-      "text": "Chinese forces attacked in both the western and eastern sectors. In the eastern theatre,"
+      "text": "Chinese forces attacked in both the western and eastern sectors."
+    },
+    {
+      "end": 19.037,
+      "start": 15.749,
+      "text": "In the eastern theatre, then known to India as NEFA,"
     },
     {
       "end": 20.821,
-      "start": 15.749,
-      "text": "then known to India as NEFA, the collapse was severe. In Ladakh,"
+      "start": 19.34,
+      "text": "the collapse was severe."
     },
     {
       "end": 25.192,
       "start": 21.29,
-      "text": "Indian positions also came under heavy pressure."
+      "text": "In Ladakh, Indian positions also came under heavy pressure."
     },
     {
       "end": 30.218,
@@ -159,14 +196,14 @@
       "text": "The war exposed failures in intelligence, logistics, equipment,"
     },
     {
-      "end": 32.355,
+      "end": 34.546,
       "start": 30.584,
-      "text": "mountain warfare preparation,"
+      "text": "mountain warfare preparation, and civil-military decision-making."
     },
     {
       "end": 41.839,
-      "start": 32.527,
-      "text": "and civil-military decision-making. After 1962, India could no longer treat defence planning as secondary to developmental aspiration."
+      "start": 35.133,
+      "text": "After 1962, India could no longer treat defence planning as secondary to developmental aspiration."
     }
   ],
   "voice_sha256": "c825000c286c5d4e3912b99310781cf467f210dbbe44b4d1fe3d73dc952b6b7f"

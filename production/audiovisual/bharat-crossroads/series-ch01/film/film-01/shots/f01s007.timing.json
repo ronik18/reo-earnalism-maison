@@ -2,51 +2,80 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.21,
-      "expected_s": 2.315,
+      "error_s": 0.057,
+      "expected_s": 2.467,
       "kind": "comma",
-      "local_s_per_char": 0.0732,
+      "local_s_per_char": 0.0809,
       "passage": "f01s007-p01",
       "tol_s": 0.854
     },
     {
       "clause": 2,
-      "error_s": -0.608,
-      "expected_s": 13.411,
-      "kind": "comma",
-      "local_s_per_char": 0.0764,
-      "passage": "f01s007-p01",
-      "tol_s": 0.822
-    },
-    {
-      "clause": 3,
-      "error_s": 0.135,
-      "expected_s": 17.406,
-      "kind": "comma",
-      "local_s_per_char": 0.0867,
-      "passage": "f01s007-p01",
-      "tol_s": 0.845
-    },
-    {
-      "clause": 4,
-      "error_s": 0.395,
-      "expected_s": 22.434,
-      "kind": "comma",
-      "local_s_per_char": 0.0758,
+      "error_s": 0.057,
+      "expected_s": 5.83,
+      "kind": "sentence",
+      "local_s_per_char": 0.0777,
       "passage": "f01s007-p01",
       "tol_s": 0.6
     },
     {
-      "clause": 5,
-      "error_s": -0.202,
-      "expected_s": 25.824,
+      "clause": 3,
+      "error_s": 0.01,
+      "expected_s": 12.793,
+      "kind": "sentence",
+      "local_s_per_char": 0.0769,
+      "passage": "f01s007-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 4,
+      "error_s": null,
+      "expected_s": 14.013,
       "kind": "comma",
-      "local_s_per_char": 0.0709,
+      "local_s_per_char": 0.0767,
+      "passage": "f01s007-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 5,
+      "error_s": 0.218,
+      "expected_s": 17.324,
+      "kind": "comma",
+      "local_s_per_char": 0.0728,
+      "passage": "f01s007-p01",
+      "tol_s": 0.845
+    },
+    {
+      "clause": 6,
+      "error_s": -0.404,
+      "expected_s": 20.621,
+      "kind": "sentence",
+      "local_s_per_char": 0.0785,
+      "passage": "f01s007-p01",
+      "tol_s": 0.943
+    },
+    {
+      "clause": 7,
+      "error_s": null,
+      "expected_s": 22.276,
+      "kind": "comma",
+      "local_s_per_char": 0.0858,
+      "passage": "f01s007-p01",
+      "tol_s": 0.6,
+      "unpaused": true
+    },
+    {
+      "clause": 8,
+      "error_s": 0.006,
+      "expected_s": 25.616,
+      "kind": "comma",
+      "local_s_per_char": 0.0857,
       "passage": "f01s007-p01",
       "tol_s": 0.859
     },
     {
-      "clause": 6,
+      "clause": 9,
       "error_s": 0.126,
       "expected_s": 27.209,
       "kind": "comma",
@@ -56,46 +85,44 @@
     },
     {
       "clause": 1,
-      "error_s": -0.105,
-      "expected_s": 42.36,
+      "error_s": 0.185,
+      "expected_s": 42.07,
       "kind": "comma",
-      "local_s_per_char": 0.0712,
+      "local_s_per_char": 0.0693,
       "passage": "f01s007-p02",
       "tol_s": 0.854
+    },
+    {
+      "clause": 2,
+      "error_s": -0.211,
+      "expected_s": 48.399,
+      "kind": "sentence",
+      "local_s_per_char": 0.0696,
+      "passage": "f01s007-p02",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": -0.023,
+      "expected_s": 50.867,
+      "kind": "sentence",
+      "local_s_per_char": 0.0786,
+      "passage": "f01s007-p02",
+      "tol_s": 0.6
     }
   ],
   "breaths": [
     {
-      "end": 6.566,
-      "start": 5.887
-    },
-    {
-      "end": 14.132,
-      "start": 13.959
-    },
-    {
-      "end": 20.903,
-      "start": 20.218
-    },
-    {
       "end": 36.161,
       "start": 35.641
-    },
-    {
-      "end": 48.823,
-      "start": 48.188
-    },
-    {
-      "end": 51.356,
-      "start": 50.844
     }
   ],
   "lead_in_s": 0.85,
   "length_s": 56.053,
   "merge_unpaused": true,
-  "merged_boundaries": 0,
+  "merged_boundaries": 2,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.15,
+  "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s007",
@@ -111,24 +138,29 @@
       "text": "Even as Kashmir burned,"
     },
     {
-      "end": 12.803,
+      "end": 5.887,
       "start": 3.032,
-      "text": "New Delhi moved on Junagadh and Hyderabad. Junagadh’s accession to Pakistan was rejected by India on grounds of geography and popular will. Hyderabad,"
+      "text": "New Delhi moved on Junagadh and Hyderabad."
+    },
+    {
+      "end": 12.803,
+      "start": 6.566,
+      "text": "Junagadh’s accession to Pakistan was rejected by India on grounds of geography and popular will."
     },
     {
       "end": 17.542,
       "start": 13.247,
-      "text": "ruled by the Nizam and surrounded by Indian territory,"
+      "text": "Hyderabad, ruled by the Nizam and surrounded by Indian territory,"
     },
     {
-      "end": 22.829,
+      "end": 20.218,
       "start": 18.033,
-      "text": "attempted to remain outside the Union. In September 1948,"
+      "text": "attempted to remain outside the Union."
     },
     {
       "end": 25.623,
-      "start": 23.059,
-      "text": "India launched what it called a police action,"
+      "start": 20.903,
+      "text": "In September 1948, India launched what it called a police action,"
     },
     {
       "end": 27.335,
@@ -146,9 +178,19 @@
       "text": "The official story of consolidation sat alongside darker aftermaths: communal violence after the operation remains one of the most contested and painful subjects of the period,"
     },
     {
-      "end": 54.053,
+      "end": 48.188,
       "start": 42.763,
-      "text": "with casualty estimates varying sharply and demanding care rather than rhetorical certainty. The state had asserted itself. The nation had not done so without scars."
+      "text": "with casualty estimates varying sharply and demanding care rather than rhetorical certainty."
+    },
+    {
+      "end": 50.844,
+      "start": 48.823,
+      "text": "The state had asserted itself."
+    },
+    {
+      "end": 54.053,
+      "start": 51.356,
+      "text": "The nation had not done so without scars."
     }
   ],
   "voice_sha256": "7db3f978ea94b918c3033a8de2b3ae2e4b3fb2558f0eeda760a452a3eb19714f"
