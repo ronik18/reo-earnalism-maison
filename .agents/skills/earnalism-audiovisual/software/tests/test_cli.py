@@ -2740,18 +2740,22 @@ class ImportPassagesCliTests(unittest.TestCase):
                    *(voice or self.VOICE4), "--credits", 420, "--cps", 5, *extra)
 
     @staticmethod
-    def passing(take, expected_s, prof, prev_tail=None):
+    def passing(take, expected_s, prof, prev_tail=None, *a, **kw):
         return {"pass": True, "failures": [], "metrics": {"duration_s": expected_s}}
 
     def test_import_take_accepts_v4_per_passage_takes(self):
         seen = []
 
-        def check(take, expected_s, prof, prev_tail=None):
+        def check(take, expected_s, prof, prev_tail=None, *a, engine="parler"):
             seen.append((take.name, prev_tail.name if prev_tail else None))
+            engines.append(engine)
             return self.passing(take, expected_s, prof, prev_tail)
+        engines = []
         with mock.patch.object(cli.voicecheck, "check", side_effect=check):
             code, out = self.import_passages()
         self.assertEqual(code, 0, out)
+        # ElevenLabs passages are judged by the ElevenLabs-aware limits (owner ruling 2 Dec 2026), not Parler's
+        self.assertEqual(set(engines), {"elevenlabs"})
         voice = self.root / "film" / "film-01" / "voice"
         from tests._media import samples
         for key in self.PASSAGES:
@@ -2820,7 +2824,7 @@ class ImportPassagesCliTests(unittest.TestCase):
     def test_accept_joins_a_failing_passage_and_a_third_failed_take_is_held_for_the_owner(self):
         """I4: a recorded per-passage override joins it (in the manifest, never a pass); after 3 different failed
         takes of one passage the tool stops asking for regeneration and holds it for the owner."""
-        def check(take, expected_s, prof, prev_tail=None):
+        def check(take, expected_s, prof, prev_tail=None, *a, engine="parler"):
             bad = take.stem == "f01s001-p02"
             return {"pass": not bad, "failures": ["jumps"] if bad else [], "metrics": {}}
         outs = []
@@ -2922,7 +2926,7 @@ class ImportPassagesCliTests(unittest.TestCase):
         self.assertEqual((gen[0]["model"], gen[0]["credits"]), (f"elevenlabs/{self.V4}", 420))
 
     def test_failed_passage_blocks_only_its_own_scene_and_credits_are_recorded_every_run(self):
-        def check(take, expected_s, prof, prev_tail=None):
+        def check(take, expected_s, prof, prev_tail=None, *a, engine="parler"):
             bad = take.stem == "f01s001-p02"
             return {"pass": not bad, "failures": ["pitch_spread"] if bad else [], "metrics": {}}
         with mock.patch.object(cli.voicecheck, "check", side_effect=check):
@@ -2987,12 +2991,15 @@ class ImportPassagesCliTests(unittest.TestCase):
 
     def test_duration_is_checked_by_the_real_gate_against_the_runs_own_pace(self):
         """Unmocked voicecheck: passages at one pace meet their expected duration; an out-of-pace take misses."""
-        self.write_passage("f01s001-p02", self.PASSAGES["f01s001"][1], pace=0.07)  # 2.8x slower than the run
+        self.write_passage("f01s001-p02", self.PASSAGES["f01s001"][1], pace=0.5)  # a runaway: far over 2x the run's pace + 4 s
         code, out = self.import_passages()
-        self.assertNotEqual(code, 0)  # the synthetic tones fail other gates (pitch); only `duration` is asked
+        self.assertNotEqual(code, 0)   # the ElevenLabs limits still block a runaway or a truncation
         work = self.root / "film" / "film-01" / "voice" / "passages"
-        codes = {n: json.loads((work / f"{n}.voicecheck.json").read_text())["failures"]
-                 for n in ("f01s001-p01", "f01s001-p02", "f01s002-p01")}
+        # ElevenLabs passages use the ElevenLabs-aware limits (owner ruling 2 Dec 2026): only a runaway or a
+        # truncation is a duration block there; a merely slow take is not (the Parler route blocks on 12 %)
+        res = {n: json.loads((work / f"{n}.voicecheck.json").read_text())
+               for n in ("f01s001-p01", "f01s001-p02", "f01s002-p01")}
+        codes = {n: [f["code"] for f in r.get("flags", [])] + r["failures"] for n, r in res.items()}
         self.assertNotIn("duration", codes["f01s001-p01"])
         self.assertNotIn("duration", codes["f01s002-p01"])
         self.assertIn("duration", codes["f01s001-p02"])

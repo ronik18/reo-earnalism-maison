@@ -4885,8 +4885,11 @@ def _import_passages(args, rec, plan, lang, credits):
     held = []
     for (sc, pid, dst, _, _), exp in zip(retimed, expected):
         prev = prev if last_key == sc["key"] else None
-        res = _words_note(voicecheck.check(dst, exp, prof, prev, *words[pid]) if pid in words
-                          else voicecheck.check(dst, exp, prof, prev), tdata)
+        # the ElevenLabs-aware limits (owner ruling 2 Dec 2026) apply to ElevenLabs passages as they do to its manifest route;
+        # Parler's strict limits would fail a v4 passage for a 4 LU swing it makes between passages
+        eng = "elevenlabs" if args.engine == "elevenlabs" else "parler"
+        res = _words_note(voicecheck.check(dst, exp, prof, prev, *words[pid], engine=eng) if pid in words
+                          else voicecheck.check(dst, exp, prof, prev, engine=eng), tdata)
         unchecked = unchecked or bool(res.get("not_run"))
         if not measured and "duration" in res["failures"]:  # only a guessed rate: a warning, not a failure
             res["failures"] = [f for f in res["failures"] if f != "duration"]
