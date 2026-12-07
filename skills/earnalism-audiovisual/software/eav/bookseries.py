@@ -9,8 +9,9 @@ heading is data (a regex with named groups `n` and `title`), so no title lives i
 
 Each chapter becomes one episode with the same number and one outline source `{"n": chapter n, "ref":
 "<source_ref>#chapter-<n>"}`. Every block of the chapter is copied verbatim and ends with that source's marker `[n]`;
-the owner's story lines go in as `<!-- story -->` blocks (no claim, no citation): the first after the first paragraph
-(the promise), the last at the end (the pointer), the ones between spread over the section breaks."""
+the owner's story lines go in as `<!-- story -->` blocks (no claim, no citation): the first at the very start
+(the introduction: what the chapter covers), before the chapter-name lines (the chapter's own heading blocks), the last at
+the end (the pointer), the ones between spread over the section breaks."""
 import hashlib
 import json
 import re
@@ -219,13 +220,15 @@ def chapter_stats(ch: Chapter) -> tuple[int, int]:
 
 # ------------------------------------------------------------------------------------------------ the scaffold
 def _slots(items: list[dict], first: int) -> list[int]:
-    """Where a re-hook may go (insert before items[i]): the section breaks after the promise, else any gap between blocks."""
+    """Where a re-hook may go (insert before items[i]): the section breaks after the first paragraph, else any gap between blocks."""
     heads = [i for i, b in enumerate(items) if b["kind"] == "heading" and i >= first + 2]
     return heads or list(range(first + 2, len(items)))
 
 
 def _episode(ch: Chapter, lines: list[str]) -> str:
-    """The script text of one chapter: its blocks verbatim, each ending with `[n]`, the story lines placed around them."""
+    """The script text of one chapter: its blocks verbatim, each ending with `[n]`, the story lines placed around them. The
+    first story line is the introduction (what the chapter covers) and comes first, before the chapter's own heading blocks
+    (the chapter-name lines); the last is the pointer at the end; the others are re-hooks inside the chapter."""
     if _MARKER.search(ch.text):
         raise ValueError(f"chapter {ch.n} has text shaped like a citation marker ({_MARKER.search(ch.text).group(0).strip()}); "
                          "the series would read it as a source, so rewrite that spot in the book or scaffold by hand")
@@ -245,13 +248,11 @@ def _episode(ch: Chapter, lines: list[str]) -> str:
                          "give fewer story lines")
     at = {slots[int((j + 0.5) * len(slots) / len(rehooks))]: ln for j, ln in enumerate(rehooks)} if rehooks else {}
     mark = f" [{ch.n}]"
-    out = []
+    out = [f"<!-- story -->\n{promise[0]}"] if promise else []      # the introduction opens the script, before the chapter-name lines
     for i, b in enumerate(items):
         if i in at:
             out.append(f"<!-- story -->\n{at[i]}")
         out.append("\n".join(b["lines"][:-1] + [b["lines"][-1] + mark]))
-        if i == first and promise:
-            out.append(f"<!-- story -->\n{promise[0]}")
     if pointer:
         out.append(f"<!-- story -->\n{pointer[0]}")
     return "\n\n".join(out) + "\n"

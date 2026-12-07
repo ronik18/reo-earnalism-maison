@@ -81,9 +81,15 @@ overwrite, so use a new `--out` folder.
 - Chapter N becomes episode N with source `{"n": N, "ref": "REF#chapter-N"}`. Every block of the chapter is copied
   verbatim and ends with `[N]`. A sub-heading becomes a cited heading block. Chapter text shaped like `[digits]` is
   refused.
-- `--story` is JSON `{"<chapter>": ["promise", "re-hook", ..., "pointer"]}`. The first line goes after the first
-  paragraph, the last at the end, the others before the section headings; each becomes a `<!-- story -->` block (no
-  claim, no citation).
+- `--story` is JSON `{"<chapter>": ["introduction", "re-hook", ..., "pointer"]}`. The first line is the introduction
+  and opens the script, before everything else; the last goes at the end, the others before the section headings; each
+  becomes a `<!-- story -->` block (no claim, no citation). With no story lines the episode has no introduction.
+- An episode therefore reads: the introduction (what the chapter covers; it makes no claim and states no fact the
+  chapter does not state), then the chapter-name lines (the chapter's own heading blocks, such as "Chapter One" and the
+  title, verbatim and cited), then the chapter, with the re-hooks and the pointer around it. A chapter with no heading
+  blocks still starts with the introduction.
+- For the treatment: scene 1 of each film should be the chapter-name scene, the introduction plus the "Chapter N" and
+  title lines. This is a recommendation for the treatment author; the scaffold does not enforce it.
 - Drift check: `bookseries.verbatim_problems(script_text, chapter_text)` requires each spoken script block to equal a
   chapter block under `claims.norm` (NFC and whitespace runs only; curly quotes, dashes and no-break spaces are not
   folded). Story blocks are skipped. With `strict=True` it also reports every chapter paragraph missing from the

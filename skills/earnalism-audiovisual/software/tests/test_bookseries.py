@@ -91,12 +91,55 @@ def test_story_lines_become_story_blocks(tmp_path):
     _scaffold(tmp_path, story=story)
     s2 = (tmp_path / "out" / "episodes" / "02.md").read_text(encoding="utf-8")
     blocks = s2.split("\n\n")
-    assert blocks[1] == "<!-- story -->\nWhat follows is a promise."            # after the first paragraph
+    assert blocks[0] == "<!-- story -->\nWhat follows is a promise."            # the introduction is block 0
+    assert blocks[1] == f"She said, “it was never that simple,” and left{NBSP}early. [2]"   # then the chapter
     assert blocks[-1].strip() == "<!-- story -->\nAnd the pointer onward."
     assert "<!-- story -->\nHere is a re-hook.\n\n## A second section [2]" in s2   # between sections
     built = series.build_series(tmp_path / "out" / "outline.md", slug="x-test", language="en", rights_path=None)
     assert built["gate"]["on"] == "reviewer"
     assert bookseries.verbatim_problems(s2, _chapters()[1].text) == []
+
+
+def _episode_of(tmp_path, story, chapter=None):
+    ch = chapter or bookseries.Chapter(14, "The Road", "## Chapter Fourteen\n\n## The Road\n\n"
+                                                      "The harbour opened at dawn.\n\nBy noon the fleet was gone.\n\nThe quay fell quiet.")
+    bookseries.scaffold([ch], tmp_path / "out", title="T", language="en", source_ref="r", story={14: story} if story else None)
+    return ch, (tmp_path / "out" / "episodes" / "14.md").read_text(encoding="utf-8")
+
+
+def test_the_introduction_is_block_zero_then_the_chapter_name_lines_verbatim(tmp_path):
+    ch, s = _episode_of(tmp_path, ["This chapter follows the harbour.", "A re-hook.", "Next: the sea."])
+    blocks = s.split("\n\n")
+    assert blocks[0] == "<!-- story -->\nThis chapter follows the harbour."      # fails if it lands after a paragraph
+    assert blocks[1] == "## Chapter Fourteen [14]" and blocks[2] == "## The Road [14]"
+    assert blocks[3] == "The harbour opened at dawn. [14]"
+    assert blocks[-1].strip() == "<!-- story -->\nNext: the sea."
+    assert s.count("This chapter follows the harbour.") == 1                  # not repeated after the first paragraph
+    assert bookseries.verbatim_problems(s, ch.text) == []
+    assert bookseries.verbatim_problems(s, ch.text, strict=True) == []
+    series.parse_script(s, {14: "r#chapter-14"})                              # a leading story block is accepted
+
+
+def test_an_introduction_only_episode_has_no_pointer(tmp_path):
+    ch, s = _episode_of(tmp_path, ["This chapter follows the harbour."])
+    blocks = s.split("\n\n")
+    assert blocks[0] == "<!-- story -->\nThis chapter follows the harbour."
+    assert blocks[1] == "## Chapter Fourteen [14]"
+    assert s.count("<!-- story -->") == 1 and not s.rstrip().endswith("harbour.")
+    assert bookseries.verbatim_problems(s, ch.text, strict=True) == []
+
+
+def test_a_chapter_without_heading_blocks_still_starts_with_the_introduction(tmp_path):
+    ch = bookseries.Chapter(14, "The Road", "The harbour opened at dawn.\n\nBy noon the fleet was gone.")
+    _, s = _episode_of(tmp_path, ["Intro.", "Pointer."], ch)
+    assert s.split("\n\n")[0] == "<!-- story -->\nIntro."
+    assert s.split("\n\n")[1] == "The harbour opened at dawn. [14]"
+
+
+def test_no_story_lines_scaffold_without_an_introduction(tmp_path):
+    ch, s = _episode_of(tmp_path, None)
+    assert "<!-- story -->" not in s and s.startswith("## Chapter Fourteen [14]")
+    assert bookseries.verbatim_problems(s, ch.text, strict=True) == []
 
 
 def test_story_for_an_unknown_chapter_or_too_many_rehooks_is_refused(tmp_path):
