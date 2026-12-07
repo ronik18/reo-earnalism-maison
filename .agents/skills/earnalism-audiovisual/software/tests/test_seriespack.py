@@ -308,6 +308,42 @@ def test_the_real_pick_reader_is_the_one_used(title, monkeypatch):
     assert any(skey in r and "stale" in r for r in seriespack.build(root, 1)["reasons"])
 
 
+def test_facegate_over_the_assembled_stills_folder_writes_the_verdicts_the_pack_reads(title, monkeypatch, tmp_path):
+    """series-build.md's face-verdict instruction: a pick is a `<key>--cN` file, and `film --shots` links it into
+    film/film-NN/stills as `<scene>-<n>` (os.link, else a copy: the same bytes). `facegate --expect-no-face --out
+    qc/faces/<scene>` over that folder writes `<scene>-<n>.face.json` with the pick's sha256, which the pack accepts; the
+    gate run over the pick itself writes `<key>--cN.face.json`, which the pack never reads."""
+    import os
+    import cv2
+    import numpy as np
+    root, run, plan = title
+    monkeypatch.setattr(cli, "_scene_face_media", REAL_SCENE_FACE_MEDIA)
+    picks, stills = root / "stills" / "job-1", root / "film" / "film-01" / "stills"
+    picks.mkdir(parents=True)
+    stills.mkdir()
+    img = np.full((360, 640, 3), (90, 120, 150), np.uint8)
+    keys = [_keys(s)[0] for s in plan["shots"] if s["motion"] != "wan"]
+    for key in keys:
+        (root / "qc" / "faces" / "f01s014" / f"{key}.face.json").unlink()
+        pick = picks / f"{key}--c2.png"
+        cv2.imwrite(str(pick), img)
+        try:
+            os.link(pick, stills / f"{key}.png")
+        except OSError:
+            (stills / f"{key}.png").write_bytes(pick.read_bytes())
+    code, out = run("facegate", stills, "--out", root / "qc" / "faces" / "f01s014", "--expect-no-face")
+    assert code == 0, out
+    for key in keys:
+        doc = json.loads((root / "qc" / "faces" / "f01s014" / f"{key}.face.json").read_text(encoding="utf-8"))
+        assert doc["sha256"] == hashlib.sha256((picks / f"{key}--c2.png").read_bytes()).hexdigest()
+        assert seriespack._verdict_problem(doc) is None
+    reasons = seriespack.build(root, 1)["reasons"]
+    assert not any(k in r for k in keys for r in reasons), reasons
+    # the trap: gating the pick itself names the verdict after the candidate file, not the shot key
+    assert run("facegate", picks / f"{keys[0]}--c2.png", "--out", tmp_path / "trap", "--expect-no-face")[0] == 0
+    assert [p.name for p in (tmp_path / "trap").glob("*.face.json")] == [f"{keys[0]}--c2.face.json"]
+
+
 def test_uncalibrated_face_gate_is_a_visible_note_not_a_certificate(title):
     root, _, _ = title
     pack = seriespack.build(root, 1)

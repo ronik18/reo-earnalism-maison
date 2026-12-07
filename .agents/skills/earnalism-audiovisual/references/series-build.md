@@ -172,10 +172,21 @@ profile or a heavily stylised face can slip through), so the owner's pick and re
 
 ### Trap: where the release pack's face verdicts come from
 
-The release pack accepts only verdicts written by `facegate --expect-no-face --out qc/faces/<scene>`. A rerun of `qc`
-writes a verdict without `expect_no_face`, and the pack then holds that shot. After any `qc` rerun, run `facegate
---expect-no-face --out qc/faces/<scene>` again over the scene's picked stills. A picked still's file name must be
-`<scene>-<n>` (scene id and shot number): the pack finds each shot's still by that stem.
+The release pack reads `qc/faces/<scene>/<key>.face.json`, where `<key>` is the shot key `<scene>-<n>` for a still (a
+clip keeps its own take key), and accepts it only when it was judged with `expect_no_face` and records the sha256 of the
+current pick. `facegate` names each verdict after the file's stem and has no `--key` option, and a pick is a candidate
+file named `<key>--cN`, so gating the picks themselves writes `<key>--cN.face.json`, which the pack never reads. Gate
+the assembled stills instead: `film --shots` links every picked still into `film/film-NN/stills/` as `<scene>-<n>`
+(a hard link, else a copy, so its sha256 equals the pick's). From the title root:
+
+    python3 -m eav.cli facegate film/film-NN/stills/<scene>-<n>.png ... --out qc/faces/<scene> --expect-no-face
+
+(or the whole `film/film-NN/stills/` folder; verdicts of other scenes' stills then land in that folder too and are
+ignored). For a Wan shot, gate the picked chain's clips (`film_clips/<job>/clips/<k>.mp4`) into the same folder. Never
+rename a pick to `<scene>-<n>`: the pick record names `<key>--cN`, and a renamed pick stops every reader of the picks.
+Re-run `film --shots` first when a pick changed since the last assembly (the old link would be judged, and the pack
+then calls the verdict stale). A rerun of `qc` rewrites the same verdict files without `expect_no_face`, and the pack
+then holds those shots: after any `qc` rerun, run the `facegate --expect-no-face` line again.
 
 ## 5. Season release order (optional)
 
