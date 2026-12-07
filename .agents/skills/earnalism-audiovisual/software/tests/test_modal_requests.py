@@ -1359,6 +1359,130 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("the result is on modal-results/job-1-run-777", proc.stdout)
         self.assertIn("failed", git("show", "modal-results/job-1-run-777:req.json", cwd=d / "origin.git"))
 
+    @unittest.skipUnless(__import__("importlib").util.find_spec("yaml"), "PyYAML not installed")
+    def test_three_requests_at_once_with_every_git_write_through_the_publish_script(self):
+        """Owner, 7 Dec 2026: up to three requests run at once. Pinned: one workflow run at a time
+        (the workflow concurrency group), at most three matrix legs, a failed leg never cancels the
+        others (fail-fast false: a cancelled leg could lose a result after Modal was contacted), no
+        job-level concurrency group (GitHub keeps one pending job per group and cancels the older
+        pending one, which would drop queued requests), every push from the publish script (fetch,
+        rebase or per-job replay, never forced), and the branch guard unchanged."""
+        import yaml
+        wf = yaml.safe_load(self.text)
+        self.assertEqual(wf["concurrency"], {"group": "modal-jobs", "cancel-in-progress": False})
+        job = wf["jobs"]["run"]
+        self.assertEqual(job["strategy"], {"max-parallel": 3, "fail-fast": False,
+                                           "matrix": {"job_id": "${{ fromJSON(needs.list.outputs.requests) }}"}})
+        self.assertNotIn("concurrency", job)
+        self.assertNotIn("concurrency", wf["jobs"]["list"])
+        self.assertEqual(job["needs"], "list")
+        self.assertEqual(wf["jobs"]["list"]["if"], f"github.ref == 'refs/heads/{modal_requests.BRANCH}'")
+        self.assertEqual(sorted(wf["jobs"]), ["list", "run"])
+        self.assertEqual(job["timeout-minutes"], 300)   # ABANDON_AFTER_S still waits past it
+        self.assertEqual(modal_requests.ABANDON_AFTER_S, (300 + 30) * 60)
+        steps = job["steps"]
+        pushers = [s["name"] for s in steps if "git" in s.get("run", "") and "push" in s.get("run", "")
+                   or "modal-publish.sh" in s.get("run", "")]
+        self.assertEqual(pushers, ["Mark the request running (only the push token)",
+                                   "Refuse the request if Modal was never contacted (only the push token)",
+                                   "Push the result back (only the push token)"])
+        for s in steps:
+            if s.get("name") in pushers:
+                self.assertIn("bash .github/scripts/modal-publish.sh", s["run"])
+                self.assertNotIn("git push", s["run"])
+        # mark running is pushed before the probe and the Modal step, in the same leg
+        names = [s.get("name") for s in steps]
+        self.assertLess(names.index("Mark the request running (only the push token)"),
+                        names.index("Probe R2 before the paid run"))
+        self.assertLess(names.index("Probe R2 before the paid run"), names.index("Run on Modal"))
+        script = (REPO / ".github" / "scripts" / "modal-publish.sh").read_text(encoding="utf-8")
+        pushes = re.findall(r"gitauth push [^\n]*", script)
+        self.assertEqual(len(pushes), 2)
+        for line in pushes:
+            self.assertNotRegex(line, r"--force|-f\b|\+HEAD|\+\$|--mirror|--delete")
+
+    @unittest.skipUnless(shutil.which("git"), "git not installed")
+    def test_three_parallel_legs_publish_without_losing_each_others_ledger_rows(self):
+        """Three legs check out the same branch head, each finishes (or refuses) only its own
+        request, and all three run the real publish script at the same time against a local bare
+        repository (nothing leaves the machine). Every push lands on the branch (never forced, no
+        fallback branch) and the branch ledger holds every leg's own change: no lost update."""
+        script = REPO / ".github" / "scripts" / "modal-publish.sh"
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        d = Path(tmp.name)
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="t",
+                   GIT_COMMITTER_EMAIL="t@example.invalid", GIT_CONFIG_GLOBAL=os.devnull,
+                   GIT_CONFIG_NOSYSTEM="1", BRANCH="b", MODAL_PUBLISH_BACKOFF_S="0",
+                   GITHUB_RUN_ID="778", PYTHONDONTWRITEBYTECODE="1")
+        env.pop("GH_TOKEN", None)
+
+        def git(*args, cwd=None):
+            return subprocess.run(["git", *args], cwd=cwd, env=env, check=True, capture_output=True,
+                                  text=True).stdout.strip()
+
+        jobs = ["film-clips-aaaa0001", "film-clips-aaaa0002", "film-clips-aaaa0003"]
+        av = "production/audiovisual"
+        git("init", "-q", "--bare", "-b", "b", str(d / "origin.git"))
+        git("clone", "-q", str(d / "origin.git"), str(d / "seed"))
+        seed = d / "seed"
+        git("checkout", "-q", "-b", "b", cwd=seed)
+        sw = seed / "skills" / "earnalism-audiovisual" / "software"
+        sw.mkdir(parents=True)
+        (sw / "eav").symlink_to(Path(modal_requests.__file__).resolve().parent)  # the replay's eav
+        (seed / av / "t").mkdir(parents=True)
+        (seed / av / "t" / "record.json").write_text('{"ledger": "../allowance-ledger.json"}\n')
+        ledger = [{"job_id": j, "state": "modal", "units": 0.0} for j in jobs]
+        ledger.append({"modal_spend": "2026-12", "rows": [
+            {"run_id": f"{j}#1", "job_id": j, "usd": 5.0, "seconds": 0.0, "at": "t", "status": "pending"}
+            for j in jobs]})
+        budget.Ledger(seed / av / "allowance-ledger.json")._write(ledger)
+        for j in jobs:
+            modal_requests.write_request(seed / av / "modal-requests" / f"{j}.json", {
+                "schema": modal_requests.SCHEMA, "job_id": j, "status": "running",
+                "title_root": f"{av}/t", "pending_run_id": f"{j}#1"})
+        git("add", ".", cwd=seed)
+        git("commit", "-q", "-m", "seed", cwd=seed)
+        git("push", "-q", "origin", "b", cwd=seed)
+
+        procs = []
+        for i, j in enumerate(jobs):  # every leg cloned from the same head before any push
+            ws = d / f"leg{i}"
+            git("clone", "-q", "-b", "b", str(d / "origin.git"), str(ws))
+            (d / f"tmp{i}").mkdir()
+            led = budget.Ledger(ws / av / "allowance-ledger.json")
+            req = ws / av / "modal-requests" / f"{j}.json"
+            data = modal_requests.read_request(req)
+            if i == 2:  # this leg was refused before Modal was contacted: its row is released
+                led.release_pending_modal(f"{j}#1")
+                data.update(status="refused")
+            else:
+                led.finish_modal_spend(f"{j}#1", 1.0 + i, 60.0 * (i + 1), "ok")
+                data.update(status="done", modal_contacted_at="t")
+            modal_requests.write_request(req, data)
+        for i, j in enumerate(jobs):
+            ws = d / f"leg{i}"
+            procs.append(subprocess.Popen(
+                ["bash", str(script), f"modal-jobs: {j}", j, str(ws / av / "t"),
+                 str(ws / av / "allowance-ledger.json"), f"{av}/modal-requests/{j}.json"],
+                cwd=ws, env=dict(env, GITHUB_WORKSPACE=str(ws), RUNNER_TEMP=str(d / f"tmp{i}")),
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
+        for p in procs:
+            out, _ = p.communicate(timeout=180)
+            self.assertEqual(p.returncode, 0, out)
+        self.assertEqual(git("ls-remote", "--heads", str(d / "origin.git"), "modal-results/*", cwd=seed), "")
+        git("pull", "-q", "origin", "b", cwd=seed)
+        final = budget.Ledger(seed / av / "allowance-ledger.json")
+        rows = {r["run_id"]: (r["status"], r["usd"]) for r in final.modal_rows()}
+        self.assertEqual(rows, {f"{jobs[0]}#1": ("ok", 1.0), f"{jobs[1]}#1": ("ok", 2.0)})
+        entry = next(e for e in final._load() if e["job_id"] == jobs[2])
+        self.assertEqual(entry["released_runs"], {f"{jobs[2]}#1": "2026-12"})
+        self.assertEqual([modal_requests.read_request(seed / av / "modal-requests" / f"{j}.json")["status"]
+                          for j in jobs], ["done", "done", "refused"])
+        log = git("log", "--format=%s", "b", cwd=seed).splitlines()
+        self.assertEqual(sorted(log[:3]), sorted(f"modal-jobs: {j}" for j in jobs))  # nothing overwritten
+
     def test_hf_token_only_in_the_run_on_modal_step(self):
         self.assertEqual(self.text.count("secrets.HF_TOKEN"), 1)
         start = self.text.index("      - name: Run on Modal\n")
@@ -1388,7 +1512,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(wf["concurrency"], {"group": "modal-jobs", "cancel-in-progress": False})
         job = wf["jobs"]["run"]
         self.assertEqual((job["runs-on"], job["timeout-minutes"]), ("ubuntu-latest", 300))
-        self.assertEqual(job["strategy"]["max-parallel"], 1)
+        self.assertEqual(job["strategy"]["max-parallel"], 3)  # owner, 7 Dec 2026 (was 1)
         self.assertNotIn("secrets.", json.dumps(wf["jobs"]["list"]))
         self.assertNotIn("secrets.", json.dumps(job.get("env", {})))
         steps = job["steps"]

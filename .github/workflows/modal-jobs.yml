@@ -2,7 +2,8 @@
 # on the GPU their build manifest prefers, at most 3 hours each) on a GitHub-hosted runner, which can
 # reach Modal; the Claude session cannot. A request is written by `eav modal-request` (it checks the
 # Modal dollar caps and records the worst-case pending row on the ledger first) and pushed by root.
-# Per request (one matrix job each, one at a time, each with its own 300-minute timeout): check the
+# Per request (one matrix job each, at most three at once (owner, 7 Dec 2026; it was one), each with
+# its own 300-minute timeout): check the
 # request file, mark it running, probe R2, run on Modal (caps re-checked for the current UTC month;
 # `modal_contacted_at` is written into the request immediately before Modal is contacted), upload
 # the outputs to the private R2 bucket, push the result back. Any failure before Modal was contacted
@@ -25,7 +26,7 @@
 # A month's spend is the owner's latest bill (`eav modal-reconcile`) + every estimate settled after it
 # + every open forecast; estimates (wall seconds x the GPU rate x 1.25) are reconciled per run with
 # `eav modal-settle`. Run once: only `requested` requests are listed, one workflow run at a time across
-# all branches (the concurrency group), one request at a time, and only from the branch below; a
+# all branches (the concurrency group), at most three requests at a time, and only from the branch below; a
 # `running` request is never listed again (a lost result is abandoned with `eav modal-request
 # --abandon` only after the job timeout, its pending row still counted). The hard backstop is the
 # Modal workspace spend limit, which the owner sets
@@ -88,7 +89,13 @@ jobs:
       contents: write  # push the request result and ledger back
     timeout-minutes: 300  # per matrix job, i.e. per request
     strategy:
-      max-parallel: 1
+      # Owner, 7 Dec 2026: up to three requests run at once (it was 1). Each leg checks out the branch
+      # head when it starts and pushes only through modal-publish.sh (fetch, rebase or this job's own
+      # replay, never forced), so parallel legs never overwrite each other's request or ledger rows;
+      # the run-time cap re-check still counts the other open requests' pending worst-case rows. No
+      # job-level concurrency group: GitHub keeps one pending job per group and cancels the older one.
+      # fail-fast false: one leg's failure never cancels another leg (which may have contacted Modal).
+      max-parallel: 3
       fail-fast: false
       matrix:
         job_id: ${{ fromJSON(needs.list.outputs.requests) }}

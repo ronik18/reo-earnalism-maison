@@ -335,12 +335,13 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertEqual(self.req()["pending_run_id"], f"{self.job_id}#2")
         self.assertAlmostEqual(self.ledger.modal_spent(self.MONTH), worst[0][1])
 
-    def test_the_workflow_runs_one_request_at_a_time_from_one_branch(self):
+    def test_the_workflow_runs_one_workflow_and_at_most_three_requests_from_one_branch(self):
+        # owner, 7 Dec 2026: up to three requests run at once (it was one); one workflow run at a time
         text = WORKFLOW.read_text(encoding="utf-8")
         import yaml
         wf = yaml.safe_load(text)
         self.assertEqual(wf["concurrency"], {"group": "modal-jobs", "cancel-in-progress": False})
-        self.assertEqual(wf["jobs"]["run"]["strategy"]["max-parallel"], 1)
+        self.assertEqual(wf["jobs"]["run"]["strategy"]["max-parallel"], 3)
         branch = f"github.ref == 'refs/heads/{modal_requests.BRANCH}'"
         self.assertIn(branch, wf["jobs"]["list"]["if"])     # a run started from another branch does nothing
         self.assertIn('d.get("status") != "requested"', text)  # only requested ones are listed
