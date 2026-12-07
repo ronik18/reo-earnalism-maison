@@ -1,0 +1,12 @@
+{
+  "schema": "eav.series-sensitivity/1",
+  "items": [
+    {"id": "contested-figures", "text": "Every contested figure on screen keeps the book's graded wording (its own hedge and its own range); no number is firmed up, rounded or picked from a rival source."},
+    {"id": "private-conversations", "text": "No private conversation is dramatised: nothing is put in a person's mouth that the book does not itself quote from a record."},
+    {"id": "living-leaders", "text": "No partisan framing of a living leader: the film names no side to favour and draws no verdict the book does not draw."},
+    {"id": "grave-subjects", "text": "Kashmir, 1984, the Emergency and communal violence are told in the book's wording only: no added detail, label, image caption or figure."},
+    {"id": "reconstructions-labelled", "text": "Every reconstruction is labelled as a reconstruction on screen, wherever it appears."},
+    {"id": "synthetic-media-disclosure", "text": "The platform's synthetic-media disclosure is the owner's step at upload; this pack never sets it."},
+    {"id": "regional-law-read", "text": "The defamation and speech-law read for the active regions (IN, US, GB, SG, PH, TH) is the owner's clearance; nothing here stands in for it."}
+  ]
+}
