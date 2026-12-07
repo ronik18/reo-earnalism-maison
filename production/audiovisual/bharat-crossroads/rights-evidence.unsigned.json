@@ -1,0 +1,36 @@
+{
+  "schema": "eav.source-rights/1",
+  "DRAFT_PENDING_OWNER_APPROVAL": "This file is an unsigned template. The owner fills, signs and renames it; nothing here is a clearance.",
+  "basis": "owned_original",
+  "by": "",
+  "quote": "",
+  "at": "",
+  "input_sha256": "<the owner decides what the clearance binds to: the book edition or this chapter; see the open clearance-binding question>",
+  "regions": {
+    "IN": {
+      "status": "owned"
+    },
+    "US": {
+      "status": "owned"
+    },
+    "GB": {
+      "status": "owned"
+    },
+    "SG": {
+      "status": "owned"
+    },
+    "PH": {
+      "status": "owned"
+    },
+    "TH": {
+      "status": "owned"
+    }
+  },
+  "evidence": [
+    {
+      "path": "<owner's evidence file beside this one>",
+      "sha256": "<sha256>"
+    }
+  ],
+  "owner_approval": ""
+}
