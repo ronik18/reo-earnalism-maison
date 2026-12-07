@@ -1,6 +1,6 @@
 # eav hosted-clip route (design note for owner approval)
 
-Date: 7 December 2026. Status: PROPOSAL. It changes nothing. It is not an amendment to the approved baseline; each item marked "needs your decision" is a deviation that only you can approve. Skill: `skills/earnalism-audiovisual` (mirrored in `.agents/skills/earnalism-audiovisual`). File and line references are to the repository at the time of writing.
+Date: 7 December 2026. Status: APPROVED 2026-12-07. The owner wrote in chat on 7 Dec 2026: "Approve the hosted-clip design note and proceed." (the one place the sentence is quoted; code and decisions rows cite only that the route was approved in chat on that date). The decisions and the terms record below are as approved; the terms are still open. Skill: `skills/earnalism-audiovisual` (mirrored in `.agents/skills/earnalism-audiovisual`). File and line references are to the repository at the time of writing.
 
 ## Why
 

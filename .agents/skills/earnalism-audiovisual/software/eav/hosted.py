@@ -12,7 +12,8 @@ hosted.json`, schema eav.hosted-clips/1). This module verifies the spec's clips 
           film.CLIP_SCALE_W and crops only that overscan; the receipt records source size, scale factor and crop.
   length  one clip covers its shot alone plus shotplan.CHAIN_MARGIN frames at the film rate (24 fps), by the clip's
           measured fps; never frozen, looped or slowed.
-  caps    900 credits per film and 3,600 per month are hard refusals, counted from a credit ledger kept beside the
+  caps    900 credits per film and 3,600 per month (the UTC month of the import, from the clock here, never from the
+          spec) are hard refusals, counted from a credit ledger kept beside the
           allowance ledger (<ledger>.hosted-credits.json). The dollar cap needs the owner's usd_per_credit
           (references/hosted-policy.json); without it that check is reported as unchecked.
   drift   the clip's first and last frame against its start still (the owner's picked still of that shot).
@@ -21,10 +22,11 @@ import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 import tempfile
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from . import film, shotplan
 from .adopt import Refused
@@ -41,15 +43,23 @@ PROVIDER = "vidIQ"
 # model -> (resolution label, source size). Owner approval, 7 Dec 2026: these three and no other hosted model.
 MODELS = {"minimax-h3": ("768p", "1344x768"), "veo-3.1-lite": ("720p", "1280x720"), "veo-3.1-fast": ("720p", "1280x720")}
 FILM_CREDIT_CAP = 900      # vidIQ credits per film (owner, 6-7 Dec 2026): a hard refusal
-MONTH_CREDIT_CAP = 3600    # vidIQ credits per calendar month (UTC month of retrieved_at), all titles: a hard refusal
+MONTH_CREDIT_CAP = 3600    # vidIQ credits per calendar month (UTC month of the import clock), all titles: a hard refusal
 TITLE_USD_CAP = 10.0       # US$ per title: checked only with the owner's usd_per_credit
 MIN_FPS, MAX_FPS = 23.5, 60.5   # below the film rate a clip would repeat frames; above, frames are dropped, never interpolated
 # Drift against the start still: first-cut, UNCALIBRATED (recorded in every receipt). The first frame of an image-to-video
 # clip should be the still; the last frame may move, so it is held to a loose colour distance only.
 FIRST_FRAME_MAD_MAX = 0.10      # mean |difference| of 64x36 greyscale, 0..1
 LAST_FRAME_HIST_MAX = 0.45      # mean per-channel Bhattacharyya distance of 16-bin histograms, 0..1
+DECISION_KIND = "hosted"   # listed in scripts/decide.py
+APPROVAL = "route approved by the owner in chat 7 Dec 2026 (design note hosted-clip route)"
+_MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 ENTRY_FIELDS = ("shot", "provider", "model", "resolution", "prompt", "start_still_sha256", "job_id", "credits", "file",
                 "sha256", "retrieved_at")
+
+
+def _now() -> datetime:
+    """The import clock (UTC); tests replace it."""
+    return datetime.now(timezone.utc)
 
 
 def _load_json(path, schema, what):
@@ -77,6 +87,8 @@ def terms_problems(model: str, path=None) -> list:
            if not isinstance(row.get(k), str) or not row[k].strip()]
     if not out and _date(row["read_on"]) is None:
         out.append("read_on is not a date (YYYY-MM-DD)")
+    elif not out and _date(row["read_on"]).replace(tzinfo=timezone.utc) > _now():
+        out.append("read_on is in the future")
     if row.get("commercial_use") is None:
         out.append("commercial_use is not recorded")
     elif row.get("commercial_use") is not True:
@@ -114,13 +126,32 @@ def retrieved_utc(text) -> datetime:
     except ValueError:
         raise Refused(f"retrieved_at {text!r} is not an ISO time") from None
     when = when if when.tzinfo else when.replace(tzinfo=timezone.utc)
-    if when > datetime.now(timezone.utc):
+    if when > _now():
         raise Refused(f"retrieved_at {text!r} is in the future")
-    return when.astimezone(timezone.utc)
+    return when.astimezone(timezone.utc)   # an audit value only: the month bucket is the import clock's
 
 
-def month_of(text) -> str:
-    return retrieved_utc(text).strftime("%Y-%m")
+def current_month() -> str:
+    """The UTC month of this import: the bucket every credit is counted in (never the spec's retrieved_at)."""
+    return _now().strftime("%Y-%m")
+
+
+def inside(base, rel) -> Path:
+    """`rel` as a real file path inside `base`: relative, no `..`, no symlink on the way, resolved inside `base`."""
+    why = "the clip file must be a relative path inside the spec's own folder (no absolute path, `..` or symlink)"
+    pure = PurePosixPath(str(rel).replace("\\", "/"))
+    if pure.is_absolute() or ".." in pure.parts or not pure.parts:
+        raise Refused(f"{rel!r}: {why}")
+    base = Path(base).resolve()
+    cur = base
+    for part in pure.parts:
+        cur = cur / part
+        if cur.is_symlink():
+            raise Refused(f"{rel!r}: {why}")
+    real = cur.resolve()
+    if base not in real.parents:
+        raise Refused(f"{rel!r}: {why}")
+    return real
 
 
 def geometry(width: int, height: int) -> dict:
@@ -172,7 +203,7 @@ def vet_entry(entry, base: Path, n: int, shot: dict, need_frames: int, terms_pat
         if len(entry[k]) != 64 or any(c not in "0123456789abcdef" for c in entry[k]):
             raise Refused(f"shot {n}: {k} must be a lowercase hex sha256")
     retrieved_utc(entry["retrieved_at"])
-    path = (Path(base) / entry["file"]).resolve()
+    path = inside(base, entry["file"])
     if not path.is_file():
         raise Refused(f"shot {n}: clip file {path} does not exist")
     got = sha256_file(path)
@@ -218,25 +249,48 @@ class Credits:
             return []
         try:
             doc = json.loads(self.path.read_text(encoding="utf-8"))
-            if doc.get("schema") != LEDGER_SCHEMA or not isinstance(doc.get("rows"), list):
-                raise ValueError("wrong shape")
+            if not isinstance(doc, dict) or doc.get("schema") != LEDGER_SCHEMA or not isinstance(doc.get("rows"), list):
+                raise ValueError(f"not an {LEDGER_SCHEMA} document with a rows list")
+            for i, r in enumerate(doc["rows"], 1):
+                bad = self._row_problem(r)
+                if bad:
+                    raise ValueError(f"row {i}: {bad}")
             return doc["rows"]
-        except (OSError, ValueError, AttributeError) as e:
-            raise Refused(f"the hosted credit ledger {self.path} cannot be read ({e}); no clip is imported without it") from None
+        except (OSError, ValueError) as e:
+            raise Refused(f"the hosted credit ledger {self.path} cannot be read ({e}); a missing or unreadable ledger is "
+                          "never counted as empty, so no clip is imported until it is repaired") from None
+
+    @staticmethod
+    def _row_problem(r):
+        if not isinstance(r, dict):
+            return "not an object"
+        for k in ("job_id", "title", "film"):
+            if not isinstance(r.get(k), str) or not r[k].strip():
+                return f"{k} is not a non-empty string"
+        if isinstance(r.get("credits"), bool) or not isinstance(r.get("credits"), int) or r["credits"] <= 0:
+            return "credits is not a whole number above 0"
+        if not isinstance(r.get("month"), str) or not _MONTH.match(r["month"]):
+            return "month is not YYYY-MM"
+        return None
+
+    @staticmethod
+    def _same(old, new) -> bool:
+        """`old` on the ledger is the very row `new` would add (a retry after a crash), so it is counted once."""
+        return all(old.get(k) == new.get(k) for k in ("title", "film", "scene", "shot", "key", "clip_sha256", "credits",
+                                                      "model"))
 
     def check(self, new: list, title: str, film_target: str, rate=None) -> dict:
         """Refuse when `new` ([{"job_id", "credits", "month"}]) would push the film past FILM_CREDIT_CAP, a month past
-        MONTH_CREDIT_CAP, reuse a vidIQ job already counted, or (with the owner's rate) the title past TITLE_USD_CAP.
-        Returns the totals after the import."""
+        MONTH_CREDIT_CAP, reuse a vidIQ job already counted for another clip, or (with the owner's rate) the title past
+        TITLE_USD_CAP. A row already on the ledger for the same job and the same clip (the leftover of a crashed import) is
+        counted once, not refused and not added again. Returns the totals after the import; `fresh()` says what to append."""
         rows = self.rows()
-        seen = {r["job_id"] for r in rows}
-        for r in new:
-            if r["job_id"] in seen:
-                raise Refused(f"vidIQ job {r['job_id']} is already on the hosted credit ledger (its credits are counted once)")
-            seen.add(r["job_id"])
+        fresh = self.fresh(new, rows)
+        counted = [r for r in new if r not in fresh]   # already on the ledger, equal to what `new` says
         film_now = sum(r["credits"] for r in rows if r["title"] == title and r["film"] == film_target)
         title_now = sum(r["credits"] for r in rows if r["title"] == title)
-        add = sum(r["credits"] for r in new)
+        add = sum(r["credits"] for r in fresh)
+        new = fresh
         if film_now + add > FILM_CREDIT_CAP:
             raise Refused(f"{film_target} would hold {film_now + add} hosted credits ({film_now} on the ledger + {add}), over "
                           f"the {FILM_CREDIT_CAP} per film; nothing is imported")
@@ -254,11 +308,27 @@ class Credits:
                 raise Refused(f"{title} would hold {title_now + add} hosted credits = US${total:g} at US${rate:g} a credit, "
                               f"over the US${TITLE_USD_CAP:g} per title; nothing is imported")
             usd = {"checked": True, "usd_per_credit": rate, "title_usd_after": total, "cap_usd": TITLE_USD_CAP}
+        months = sorted({r["month"] for r in fresh} | {r["month"] for r in counted})
         return {"film_credits_after": film_now + add, "film_cap": FILM_CREDIT_CAP,
                 "month_credits_after": {m: sum(r["credits"] for r in rows if r["month"] == m)
-                                        + sum(r["credits"] for r in new if r["month"] == m)
-                                        for m in sorted({r["month"] for r in new})},
+                                        + sum(r["credits"] for r in fresh if r["month"] == m) for m in months},
                 "month_cap": MONTH_CREDIT_CAP, "usd": usd}
+
+    def fresh(self, new: list, rows: list = None) -> list:
+        """The rows of `new` not yet on the ledger. Refuses a vidIQ job already counted for a different clip, or twice
+        in `new`."""
+        rows = self.rows() if rows is None else rows
+        by_id = {r["job_id"]: r for r in rows}
+        out, ids = [], set()
+        for r in new:
+            old = by_id.get(r["job_id"])
+            if r["job_id"] in ids or (old is not None and not self._same(old, r)):
+                raise Refused(f"vidIQ job {r['job_id']} is already on the hosted credit ledger for a different clip (its "
+                              "credits are counted once)")
+            ids.add(r["job_id"])
+            if old is None:
+                out.append(r)
+        return out
 
     def remove(self, job_ids) -> None:
         """Take back rows whose import failed after they were counted."""
@@ -266,7 +336,9 @@ class Credits:
         self._write([r for r in self.rows() if r["job_id"] not in gone])
 
     def append(self, new: list) -> None:
-        self._write(self.rows() + list(new))
+        """Add the rows not yet on the ledger (a leftover row of the same clip is kept as it is, never doubled)."""
+        rows = self.rows()
+        self._write(rows + self.fresh(new, rows))
 
     def _write(self, rows: list) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -325,15 +397,16 @@ def drift(clip, still, work: Path = None) -> dict:
                            "calibrated": False}}
 
 
-def decision_row(sid, film_target, keys, credits, evidence, totals) -> dict:
-    """The decisions.jsonl row of one import, in the row shape of scripts/decide.py."""
-    return {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "kind": "hosted", "scene": sid,
+def decision_row(sid, film_target, keys, credits, evidence, totals, facts=None) -> dict:
+    """The decisions.jsonl row of one import, in the row shape of scripts/decide.py: facts only (what was imported, from
+    which job and terms, against which caps) and the authority string of the route approval, never a quoted sentence."""
+    return {"at": _now().isoformat(timespec="seconds"), "kind": DECISION_KIND, "scene": sid,
             "what": f"Imported {len(keys)} hosted clip(s) ({', '.join(keys)}) for {film_target}: {credits} vidIQ credits, "
                     f"film total {totals['film_credits_after']}/{totals['film_cap']}, month "
                     f"{json.dumps(totals['month_credits_after'])}/{totals['month_cap']}; dollar check: "
                     + ("US$" + str(totals['usd']['title_usd_after']) if totals["usd"]["checked"] else "unchecked"),
-            "evidence": evidence,
-            "authority": {"owner_quote": "Approve the hosted-clip design note and proceed. (7 Dec 2026)"}}
+            "evidence": evidence if not facts else f"{evidence}; {json.dumps(facts, sort_keys=True, ensure_ascii=False)}",
+            "authority": APPROVAL}
 
 
 def log_decision(title_root, row: dict) -> None:

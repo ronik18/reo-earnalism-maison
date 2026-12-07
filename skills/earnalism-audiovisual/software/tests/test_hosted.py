@@ -2,9 +2,11 @@
 Synthetic ffmpeg clips only: no network, no provider call."""
 import hashlib
 import json
+import os
 import re
 import subprocess
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -14,6 +16,8 @@ from tests import test_adopt, test_cli
 
 run = test_cli.run
 MODEL = "minimax-h3"
+NOW = datetime(2026, 12, 7, 6, 0, tzinfo=timezone.utc)       # the injected import clock (hosted._now)
+APPROVAL = "route approved by the owner in chat 7 Dec 2026 (design note hosted-clip route)"
 
 
 def sha(path) -> str:
@@ -97,10 +101,11 @@ class HostedTests(unittest.TestCase):
         self.spec.write_text(json.dumps({"schema": hosted.SPEC_SCHEMA, "scene": self.sid,
                                          "clips": list(entries) or [self.entry()], **top}), encoding="utf-8")
 
-    def go(self, terms=True, **extra):
-        """import-hosted with the tmp terms filled in (terms=True), the shipped (null) ones (False) or a given path."""
+    def go(self, terms=True, now=NOW, **extra):
+        """import-hosted with the tmp terms filled in (terms=True), the shipped (null) ones (False) or a given path,
+        at the injected clock `now` (the month bucket and the "not in the future" check read it)."""
         path = self.terms if terms is True else (hosted.TERMS_PATH if terms is False else terms)
-        with mock.patch.object(hosted, "TERMS_PATH", Path(path)):
+        with mock.patch.object(hosted, "TERMS_PATH", Path(path)), mock.patch.object(hosted, "_now", lambda: now):
             return run("import-hosted", "--root", self.root, "--spec", self.spec)
 
     def seed(self, rows):
@@ -190,6 +195,10 @@ class HostedTests(unittest.TestCase):
         self.assertEqual((len(dec), dec[0]["kind"], dec[0]["scene"]), (1, "hosted", self.sid))
         self.assertIn("20 vidIQ credits", dec[0]["what"])
         self.assertIn("unchecked", dec[0]["what"])
+        self.assertEqual(dec[0]["authority"], APPROVAL)                       # I3: facts only, no manufactured quote
+        self.assertNotIn("owner_quote", json.dumps(dec[0]))
+        for fact in ("job_test-0001", MODEL, "TEST-terms-v1", "test owner", "2026-12-07", self.sid + "-1h", sha(self.clip)):
+            self.assertIn(fact, json.dumps(dec[0]), fact)
         # the film reads it through the ordinary clip path
         items = cli._film_clip_items(rec, "film-01")
         self.assertEqual(film.pick_wan_clips([c["item"] for c in items.values()], self.sid, 1), [key])
@@ -310,8 +319,22 @@ class HostedTests(unittest.TestCase):
         self.assertIn("2026-12 would hold 3610 hosted credits across all titles", out)
         self.assertIn("over the 3600 per month", out)
         self.assertNotIn("job_test-0001", self.credits.read_text())
-        self.write_spec(self.entry(retrieved_at="2026-11-30T23:00:00Z"))        # the cap is per UTC month of retrieval
-        self.assertEqual(self.go()[0], 0)
+
+    def test_month_bucket_is_the_import_clock_never_the_spec(self):
+        """I1: 3,600 already this month: a backdated retrieved_at (an audit value only) does not escape the cap."""
+        self.seed([self.row(900, f"job_a{i}", title=f"other-{i}") for i in range(4)])
+        for stamp in ("2020-01-01T00:00:00Z", "2026-11-30T23:00:00Z", "2026-12-07T05:00:00Z"):
+            self.write_spec(self.entry(retrieved_at=stamp))
+            code, out = self.go()
+            self.assertEqual(code, 2, (stamp, out))
+            self.assertIn("2026-12 would hold 3620 hosted credits", out)
+        self.write_spec(self.entry(retrieved_at="2999-01-01T00:00:00Z"))      # the audit value is still not the future
+        code, out = self.go()
+        self.assertEqual(code, 2, out)
+        self.assertIn("in the future", out)
+        self.write_spec(self.entry(retrieved_at="2020-01-01T00:00:00Z"))      # the next month starts a new bucket
+        self.assertEqual(self.go(now=datetime(2027, 1, 2, tzinfo=timezone.utc))[0], 0)
+        self.assertEqual(json.loads(self.credits.read_text())["rows"][-1]["month"], "2027-01")
 
     def test_a_vidiq_job_is_counted_once(self):
         self.seed([self.row(20, "job_test-0001")])
@@ -338,10 +361,6 @@ class HostedTests(unittest.TestCase):
 
     # ------------------------------------------------------------------ the plan's approval
     def test_hosted_motion_must_be_in_the_approved_plan(self):
-        self.write_spec(self.entry(shot=2))                                     # shot 2 is a glide
-        code, out = self.go()
-        self.assertEqual(code, 2, out)
-        self.assertIn("not a hosted shot of the approved plan", out)
         self.write_spec()
         f = shotplan.paths(self.root / "film" / "film-01", self.sid)["plan"]
         sp = json.loads(f.read_text())
@@ -360,6 +379,16 @@ class HostedTests(unittest.TestCase):
         code, out = self.go()
         self.assertEqual(code, 2, out)
         self.assertTrue("hosted" in out and "approval" in out, out)
+        self.untouched()
+
+    def test_a_clip_for_a_shot_that_is_not_hosted_in_the_approved_plan_is_refused_for_that_reason(self):
+        self.write_spec(self.entry(shot=2))                                     # shot 2 is a glide in the approved plan
+        code, out = self.go()
+        self.assertEqual(code, 2, out)
+        self.assertIn("not a hosted shot of the approved plan", out)
+        self.assertNotIn("hosted_res", out)                                     # not a downstream size refusal
+        self.write_spec(self.entry(shot=7))
+        self.assertIn("not a hosted shot of the approved plan", self.go()[1])
         self.untouched()
 
     def test_the_start_still_must_be_the_pickd_still(self):
@@ -422,6 +451,130 @@ class HostedTests(unittest.TestCase):
         self.assertEqual(code, 2, out)
         self.assertIn("failed the face gate", out)
         self.assertIn(f"faces:{self.sid}-1h", out)
+        self.untouched()
+
+
+    # ------------------------------------------------------------------ fix round
+    def stored(self):
+        rec = Record.load(self.root)
+        job = next(j for j in cli._jobs(rec) if j["adopted"] and j["kind"] == "film_clips")
+        return rec, self.root / "film_clips" / job["job_id"] / "clips" / f"{self.sid}-1h.mp4"
+
+    def assets(self, rec):
+        shot = next(s for s in shotplan.require_approved(self.root / "film" / "film-01", self.sid)["shots"] if s["n"] == 1)
+        return cli._shot_assets(rec, "film-01", self.sid, shot, cli._film_clip_items(rec, "film-01"), {}, self.d / "stills")
+
+    def test_the_stored_clip_is_a_copy_and_film_rehashes_it_against_the_adoption(self):
+        """I2: no hard link to the spec's file; an edit of either file after import cannot reach a film unnoticed."""
+        self.write_spec()
+        self.assertEqual(self.go()[0], 0)
+        rec, copy = self.stored()
+        self.assertNotEqual(os.stat(copy).st_ino, os.stat(self.clip).st_ino)
+        self.assertEqual(os.stat(copy).st_nlink, 1)
+        original = self.clip.read_bytes()
+        with open(self.clip, "r+b") as f:                                        # edit the original in place
+            f.seek(2000)
+            f.write(b"\0" * 64)
+        self.assertEqual(sha(copy), hashlib.sha256(original).hexdigest())        # the stored clip is unchanged
+        self.assertEqual(self.assets(rec), {"clips": [copy]})
+        with open(copy, "r+b") as f:                                             # edit the stored copy in place
+            f.seek(2000)
+            f.write(b"\0" * 64)
+        with self.assertRaises(cli.Stop) as e:
+            self.assets(Record.load(self.root))
+        self.assertIn("differs from the sha256 recorded", str(e.exception))
+        self.assertIn("hosted", str(e.exception))
+
+    def test_decision_row_states_facts_and_decide_py_knows_the_kind(self):
+        """I3: no quote is written by code; the quote lives once, in the design note; decide.py lists kind hosted."""
+        root = Path(hosted.__file__).resolve().parents[4]
+        self.assertNotIn("Approve the hosted-clip", Path(hosted.__file__).read_text(encoding="utf-8"))
+        note = (root / "docs/superpowers/specs/2026-12-07-eav-hosted-clip-route-design.md").read_text(encoding="utf-8")
+        self.assertIn("Status: APPROVED 2026-12-07", note)
+        self.assertEqual(note.count("Approve the hosted-clip design note and proceed."), 1)
+        decide = (Path(hosted.__file__).resolve().parents[1] / "scripts" / "decide.py").read_text(encoding="utf-8")
+        kinds = re.search(r"KIND: ([a-z_|\- ]+)\n", decide).group(1).split(" | ")
+        self.assertIn(hosted.DECISION_KIND, kinds)
+        self.assertEqual(hosted.DECISION_KIND, "hosted")
+
+    def test_spec_file_must_be_a_relative_path_inside_the_specs_folder_and_not_a_symlink(self):
+        (self.d / "sub").mkdir()
+        os.symlink(self.clip, self.d / "sub" / "link.mp4")
+        os.symlink(self.d / "clips", self.d / "linkdir")
+        for bad in (str(self.clip), "../" + self.d.name + "/clips/s1.mp4", "clips/../../x.mp4", "sub/link.mp4",
+                    "linkdir/s1.mp4"):
+            self.write_spec(self.entry(file=bad))
+            code, out = self.go()
+            self.assertEqual(code, 2, (bad, out))
+            self.assertIn("inside the spec's own folder", out)
+        self.untouched()
+
+    def test_gates_run_on_a_hash_verified_copy_not_the_source_path(self):
+        from eav import facegate
+        seen = []
+        orig = facegate.gate
+
+        def spy(path, out_dir=None, **kw):
+            seen.append(Path(path).resolve())
+            self.assertEqual(sha(path), sha(self.clip))
+            return orig(path, out_dir, **kw)
+        self.write_spec()
+        with mock.patch.object(facegate, "gate", spy):
+            self.assertEqual(self.go()[0], 0)
+        self.assertEqual(len(seen), 1)
+        self.assertNotEqual(seen[0], self.clip.resolve())
+        self.assertFalse(list(self.root.glob(".hosted-stage-*")))                # the stage is cleaned up
+
+    def test_malformed_or_unreadable_credit_ledger_refuses_never_reads_as_empty(self):
+        self.write_spec()
+        good = self.row(5, "job_x")
+        for bad in ({**good, "credits": "5"}, {**good, "credits": -5}, {**good, "credits": True},
+                    {**good, "month": "December"}, {**good, "job_id": 7}, "not a row"):
+            self.credits.write_text(json.dumps({"schema": hosted.LEDGER_SCHEMA, "rows": [bad]}))
+            code, out = self.go()
+            self.assertEqual(code, 2, (bad, out))
+            self.assertIn("hosted credit ledger", out)
+        for text in ("{not json", "[]", json.dumps({"schema": "x", "rows": []})):
+            self.credits.write_text(text)
+            code, out = self.go()
+            self.assertEqual(code, 2, (text, out))
+            self.assertIn("hosted credit ledger", out)
+        self.assertFalse([j for j in cli._jobs(Record.load(self.root)) if j["adopted"] and j["kind"] == "film_clips"])
+
+    def test_a_crash_between_the_ledger_row_and_the_adoption_cannot_block_the_retry(self):
+        self.write_spec()
+        with mock.patch.object(cli, "_adopt_write", side_effect=OSError("disk gone")), \
+                mock.patch.object(hosted.Credits, "remove", side_effect=OSError("also gone")):
+            code, out = self.go()
+        self.assertEqual(code, 2, out)
+        self.assertIn("STOP: OSError: disk gone", out)                           # the original error is not masked
+        self.assertIn("could not be taken back", out)                            # ... and the failed clean-up is said
+        self.assertEqual(len(json.loads(self.credits.read_text())["rows"]), 1)   # the row was left behind
+        code, out = self.go()                                                    # the retry is idempotent on the same sha
+        self.assertEqual(code, 0, out)
+        rows = json.loads(self.credits.read_text())["rows"]
+        self.assertEqual([(r["job_id"], r["credits"]) for r in rows], [("job_test-0001", 20)])   # counted once
+        self.assertIn("film 20/900", out)
+        # the same vidIQ job with another file is still refused
+        other = self.d / "clips" / "other.mp4"
+        lavfi(other, seconds=8.5)
+        self.write_spec(self.entry(file="clips/other.mp4", sha256=sha(other), key=f"{self.sid}-1y"))
+        self.assertIn("already on the hosted credit ledger", self.go()[1])
+
+    def test_terms_read_on_may_not_be_in_the_future(self):
+        doc = json.loads(self.terms.read_text())
+        doc["models"][MODEL]["read_on"] = "2999-01-01"
+        fut = self.d / "future.json"
+        fut.write_text(json.dumps(doc))
+        why = hosted.terms_problems(MODEL, fut)
+        self.assertTrue([w for w in why if "future" in w], why)
+        self.write_spec()
+        code, out = self.go(terms=fut)
+        self.assertEqual(code, 2, out)
+        self.assertIn("future", out)
+        doc["models"][MODEL]["read_by"] = " \t "
+        fut.write_text(json.dumps(doc))
+        self.assertIn("read_by is not recorded", " ".join(hosted.terms_problems(MODEL, fut)))
         self.untouched()
 
 

@@ -6645,6 +6645,14 @@ def _shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps=No
         absent = [f for f in files if not f.is_file()]
         if absent:
             raise Stop(f"scene {sid} shot {n}: clip {absent[0]} is missing", f"{PROG} status --root {rec.root}")
+        for k, f in zip(keys, files):   # a hosted clip is re-hashed against its adoption, as it is placed (never a hard link)
+            if clip_items[k]["item"].get("hosted"):
+                jid = clip_items[k]["job_id"]
+                want = (_json(rec.root / "jobs" / jid / "adoption.json").get("files") or {}).get(f"clips/{k}.mp4")
+                if want is None or sha256_file(f) != want:
+                    raise Stop(f"scene {sid} shot {n}: the hosted clip {f} differs from the sha256 recorded at import "
+                               f"(jobs/{jid}/adoption.json); it is not rendered", f"Restore it from the clip the spec names "
+                               f"or import the hosted clip again ({PROG} import-hosted --root {rec.root} --spec <hosted.json>)")
         found = _motion_verdicts(rec, files, sid, n)
         if review is not None:
             review.update(found)
@@ -10900,9 +10908,9 @@ def _adopt_music(spec, load):
     return binding, files, items
 
 
-def _adopt_write(rec, t, sid, jid, kind, doc, files, gate_overrides, picks=None):
-    """Place one adopted job's files (hard links, else copies, each re-verified), its adoption.json and its record
-    rows, all or nothing. Clips without a recorded motion verdict are gated now; a clear fail stops."""
+def _adopt_write(rec, t, sid, jid, kind, doc, files, gate_overrides, picks=None, copy=False):
+    """Place one adopted job's files (hard links, else copies, each re-verified; always copies with `copy`, as a hosted
+    clip is placed), its adoption.json and its record rows, all or nothing. Clips without a recorded motion verdict are gated now; a clear fail stops."""
     dest = rec.root / ADOPT_DIRS[kind] / jid
     jobs_dir = rec.root / "jobs" / jid
     if dest.exists() or jobs_dir.exists():
@@ -10914,6 +10922,8 @@ def _adopt_write(rec, t, sid, jid, kind, doc, files, gate_overrides, picks=None)
             out = stage / rel
             out.parent.mkdir(parents=True, exist_ok=True)
             try:
+                if copy:
+                    raise OSError("copy requested")
                 os.link(src, out)
             except OSError:
                 shutil.copy2(src, out)
@@ -11136,9 +11146,11 @@ def cmd_import_hosted(args):
     ledger = _ledger(rec, args)
     credits = hosted.Credits(ledger)
     title = rec.data["title_slug"]
+    stage = Path(tempfile.mkdtemp(dir=rec.root, prefix=".hosted-stage-"))   # hash-verified copies the gates look at
     try:
         with ledger.locked():
             rate = hosted.usd_per_credit()
+            month, at = hosted.current_month(), hosted._now().isoformat(timespec="seconds")   # the import clock, not the spec's
             picks = _scene_picks(rec, t, sid)
             clips, items, files, rows, receipts, seen = {}, [], [], [], {}, set()
             for entry in spec["clips"]:
@@ -11159,7 +11171,11 @@ def cmd_import_hosted(args):
                 if pick["sha256"] != entry["start_still_sha256"]:
                     raise adopt.Refused(f"shot {n}: start_still_sha256 {entry['start_still_sha256'][:12]}... is not the picked "
                                         f"still {sid}-{n} ({pick['sha256'][:12]}...)")
-                gates = _hosted_gates(rec, key, v["path"], shots[n], entry, pick["path"], overrides)
+                staged = stage / f"{n}-{v['path'].name}"   # the gates see these bytes, which are the ones the spec's sha256 names
+                shutil.copy2(v["path"], staged)
+                if sha256_file(staged) != v["sha256"]:
+                    raise adopt.Refused(f"shot {n}: {v['path'].name} changed while it was being read; nothing is imported")
+                gates = _hosted_gates(rec, key, staged, shots[n], entry, pick["path"], overrides)
                 r = v["receipt"]
                 r["gates"] = gates
                 r["key"] = key
@@ -11175,8 +11191,7 @@ def cmd_import_hosted(args):
                               "height": int(r["source"]["size"].split("x")[1]), "hosted": True, "model": r["model"],
                               "source_job": r["vidiq_job_id"], "fps": r["source"]["fps"]})
                 files.append((v["path"], f"clips/{key}.mp4", v["sha256"], key, None))
-                rows.append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                             "month": hosted.month_of(entry["retrieved_at"]), "title": title, "film": t, "scene": sid,
+                rows.append({"at": at, "month": month, "title": title, "film": t, "scene": sid,
                              "shot": n, "key": key, "job_id": r["vidiq_job_id"], "credits": r["credits"],
                              "model": r["model"], "clip_sha256": v["sha256"]})
             binding = {"clips": clips, "depth": {}, "hosted": receipts}
@@ -11191,23 +11206,34 @@ def cmd_import_hosted(args):
                    "plan_sha256": plan_sha, "binding": binding, "job": {"scene": sid, "items": items}, "spent_cu": 0,
                    "hosted": {"credits": sum(r_["credits"] for r_ in rows), "caps": totals},
                    "spec": {"path": _relpath(spec_path, rec.root), "sha256": sha256_file(spec_path)}}
+            new_ids = [r_["job_id"] for r_ in credits.fresh(rows)]   # a leftover row of this very clip is not added twice
             credits.append(rows)   # counted first: a failed write below takes them back, so the cap never under-counts
             try:
-                gates = _adopt_write(rec, t, sid, jid, "film_clips", doc, files, overrides, None)
+                gates = _adopt_write(rec, t, sid, jid, "film_clips", doc, files, overrides, None, copy=True)
             except BaseException:
-                credits.remove([r_["job_id"] for r_ in rows])
+                try:
+                    credits.remove(new_ids)
+                except Exception as e2:   # never mask the error that stopped the import; the retry counts the row once
+                    print(f"WARNING: the credit rows of the failed import could not be taken back ({e2}); a retry of the "
+                          "same clips counts them once", file=sys.stderr)
                 raise
             try:
+                facts = {"clips": [{"key": r_["key"], "vidiq_job_id": r_["vidiq_job_id"], "model": r_["model"],
+                                    "clip_sha256": r_["sha256"], "credits": r_["credits"],
+                                    "terms_version": r_["terms"]["terms_version"], "read_by": r_["terms"]["read_by"],
+                                    "read_on": r_["terms"]["read_on"]} for r_ in receipts.values()]}
                 hosted.log_decision(rec.root, hosted.decision_row(
                     sid, t, [r_["key"] for r_ in rows], sum(r_["credits"] for r_ in rows),
-                    f"film_clips/{jid}/ (adoption jobs/{jid}/adoption.json); credit ledger {credits.path.name}", totals))
+                    f"film_clips/{jid}/ (adoption jobs/{jid}/adoption.json); credit ledger {credits.path.name}", totals, facts))
             except OSError as e:
                 print(f"WARNING: the decisions.jsonl row could not be written ({e}); write it with scripts/decide.py")
     except adopt.Refused as e:
         raise Stop(f"not imported: {e}. Nothing more was written", "Fix hosted.json (or the clip it names) and rerun; "
                    "a hosted clip is never imported past its terms, caps or gates")
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
     for r in receipts.values():
-        g, geo = r["geometry"], r["geometry"]
+        geo = r["geometry"]
         print(f"Imported hosted clip {r['key']} ({r['model']} {r['resolution']}, vidIQ job {r['vidiq_job_id']}, "
               f"{r['credits']} credits): {r['source']['size']} at {r['source']['fps']:g} fps, covers "
               f"{r['film_frames_covered']} film frames (needs {r['needs_frames']}); scaled x{geo['scale_factor']:g}, centre "
