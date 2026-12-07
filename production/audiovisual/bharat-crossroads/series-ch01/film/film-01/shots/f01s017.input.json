@@ -1,9 +1,9 @@
 {
  "spine": "In October 1962 the India-China dispute became war; in India's account the collapse in NEFA was severe and Ladakh was under heavy pressure, and the war exposed failures that forced India to treat defence as no longer secondary.",
- "fidelity": "Checked against the f01s017 text and the neighbours f01s016 ('principles had to cross terrain') and f01s018 (Lok Sabha, 10 December 1962). Sensitivity: no combat, no casualties, no Chinese soldiers shown; the attack is only the inked frontier map with pins at the two sectors (shot 3), as the book attributes it ('In India's account'). NEFA is a rain-clouded forest track with abandoned crates (no bodies); Ladakh a bare frozen plateau; 'heavy pressure' is the hosted shot of a pack-mule supply column climbing a snow track in a hard wind, seen from far behind (no faces, no combat; the empty snow-swept post is f01s020's). Failures in equipment are rifles and a sagging tent in snow, no claim beyond the list in the text. No person is named or drawn. Peak (shot 8, at 32.5 s = 74%) on 'mountain warfare preparation, and civil-military decision-making': an empty war-room table with scattered pins and a receiver off its hook, planted by shot 3's map pins. Cold blue-grey palette throughout; opens on wide ridges after f01s016's wind-blown crest; the tail is Parliament House at a cold winter dawn, handing to f01s018's Lok Sabha. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+ "fidelity": "Checked against the f01s017 text and the neighbours f01s016 ('principles had to cross terrain') and f01s018 (Lok Sabha, 10 December 1962). Sensitivity: no combat, no casualties, no Chinese soldiers shown; the attack is only a hand-inked map fragment of mountain ranges (ridges and rivers fading into blank paper, no frontier or border line drawn) with red-headed brass pin clusters about a fifth of the width in from the left and right edges for the two sectors (shot 3), as the book attributes it ('In India's account'). NEFA is a rain-clouded forest track with abandoned crates (no bodies); Ladakh a bare frozen plateau; 'heavy pressure' is the hosted shot of a pack-mule supply column climbing a snow track in a hard wind, seen from far behind (no faces, no combat; the empty snow-swept post is f01s020's). Failures in equipment are rifles and a sagging tent in snow, no claim beyond the list in the text. No person is named or drawn. Peak (shot 8, at 32.5 s = 74%) on 'mountain warfare preparation, and civil-military decision-making': an empty war-room table with scattered pins and a receiver off its hook, planted by shot 3's map pins (same red-headed brass pins). Cold blue-grey palette throughout; opens on wide ridges after f01s016's wind-blown crest; the tail is Parliament House at a cold winter dawn, handing to f01s018's Lok Sabha. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words. The dam in shot 10 is a concrete wall rising with rods and tower cranes at its crest: construction under way, no claim that it is stalled or idle.",
  "motifs": [
   "the cold blue-grey ridge (f01s016's peak), now wide layered ranges under first snow",
-  "the Atlas Table map, now the frontier map washed cold with red-headed pins at two sectors, then pins scattered on a war-room relief map",
+  "the Atlas Table map, now the map fragment washed cold with red-headed brass pins at two sectors, then pins scattered on a war-room relief map",
   "the dossier objects, now plain diplomatic notes under a paperweight beside a field telephone"
  ],
  "shots": [
@@ -12,7 +12,7 @@
     0,
     0
    ],
-   "subject": "layered Himalayan ridgelines receding into the distance under low cloud, first snow on the crests, cold blue-grey light, slate and frost-white palette, October 1962",
+   "subject": "layered Himalayan ridgelines receding into the distance under low cloud, first snow on the crests, cold blue-grey light, slate and frost-white palette",
    "framing": "extreme wide",
    "motion": "glide",
    "camera": {
@@ -28,7 +28,7 @@
     "sfx": [
      "wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -50,7 +50,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -58,7 +58,7 @@
     2,
     2
    ],
-   "subject": "the hand-inked frontier map on the atlas table now washed cold blue-grey, a cluster of red-headed pins at the far left and another at the far right of the mountain line, plain unlettered map, cold light",
+   "subject": "a hand-inked map fragment of high mountain ranges on the atlas table washed cold blue-grey, ridges and hachures and river lines fading into blank paper at its edges, red-headed brass pin clusters about a fifth of the width in from the left and right edges, unlettered, cold light",
    "framing": "top-down wide",
    "motion": "glide",
    "camera": {
@@ -74,7 +74,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -82,7 +82,7 @@
     3,
     3
    ],
-   "subject": "a steep forested ridge of the eastern Himalaya under rain cloud, a narrow muddy mule track switchbacking up, abandoned wooden supply crates and a fallen tarpaulin beside it, cold grey light",
+   "subject": "a steep forested ridge of the eastern Himalaya under rain cloud, a narrow muddy mule track switchbacking up, abandoned wooden supply crates and a fallen tarpaulin beside it, rain streaking across the slope, cold grey light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -98,7 +98,7 @@
     "sfx": [
      "rain"
     ],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -122,7 +122,7 @@
     "sfx": [
      "wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -141,7 +141,7 @@
     "sfx": [
      "high wind"
     ],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -149,7 +149,7 @@
     6,
     6
    ],
-   "subject": "a row of old bolt-action rifles leaning against a dry-stone wall in snow, a thin canvas tent sagging under the snow beside them, cold blue-grey light, slate and frost-white palette",
+   "subject": "a row of bolt-action rifles leaning against a dry-stone wall in snow, a thin canvas tent sagging under the snow beside them, cold blue-grey light, slate and frost-white palette",
    "framing": "medium",
    "motion": "glide",
    "camera": {
@@ -165,7 +165,7 @@
     "sfx": [
      "wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -173,7 +173,7 @@
     7,
     8
    ],
-   "subject": "an empty war-room table with a relief map of mountains, red-headed pins scattered across it, chairs pushed back, a black telephone receiver lying off its hook, cold grey light from a high window",
+   "subject": "an empty war-room table with a relief map of mountains, red-headed brass pins scattered across it, chairs pushed back, a black telephone receiver lying off its hook, cold grey light from a high window",
    "framing": "medium wide",
    "motion": "glide",
    "camera": {
@@ -190,7 +190,7 @@
     "sfx": [
      "telephone dial tone"
     ],
-    "music": "drone"
+    "music": "tense drone, silence at the peak"
    },
    "plants": [
     3
@@ -215,7 +215,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -223,7 +223,7 @@
     10,
     10
    ],
-   "subject": "a half-built concrete dam across a river on the plains, idle cranes against a cold winter sky, steel reinforcing rods standing from the unfinished wall",
+   "subject": "a concrete dam wall rising across a plains river, steel reinforcing rods standing from its crest, tower cranes at the crest, the concrete wall filling most of the frame",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -239,7 +239,7 @@
     "sfx": [
      "wind"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -258,7 +258,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   }
  ],

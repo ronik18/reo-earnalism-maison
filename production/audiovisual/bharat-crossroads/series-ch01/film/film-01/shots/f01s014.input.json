@@ -1,6 +1,6 @@
 {
  "spine": "Nehru's most durable settlement with Pakistan was over water: the Indus Waters Treaty divided the rivers, solved neither Kashmir nor trust, yet showed that institutions can make hostility administrable.",
- "fidelity": "Checked against the f01s014 text and the neighbours f01s013 (Suez/Hungary, the charge of selective caution) and f01s015 (Goa). Only the people the text names appear, as a sketch: Ayub Khan (shot 3, on 'Nehru, Pakistani President Ayub Khan', kept to 4.6 s because the only cleared portrait is from 1972); 'in Karachi' is the harbour (shot 2); Nehru is not drawn here (his sketch is in f01s015). The signing (shots 4-5) shows a state room and a pen on a plain sheet in Karachi, no faces, no legible text; the river map shows eastern rivers in ink-blue (India) and western in teal (Pakistan) as the text allocates them, no lettering; 'subject to specified Indian uses' is a canal headworks, not a dam on a western river. Kashmir (shot 10) is only a ridgeline, no claim beyond the words; 'did not produce trust' is an empty frontier barrier, no soldiers. The hosted barrage (13) and the low-water barrage at the peak (16, 'endurance would itself come under strain') add no claim beyond the book's own sentence (no date, no event shown). Peak at 55.4 s (78%) on 'come under strain', planted by the surging barrage of shot 13. Last shot (filing cabinets in warm light) hands off to f01s015's opening on the sea off the Goan coast. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+ "fidelity": "Checked against the f01s014 text and the neighbours f01s013 (Suez/Hungary, the charge of selective caution) and f01s015 (Goa). Only the people the text names appear, as a sketch: Ayub Khan (shot 3, on 'Nehru, Pakistani President Ayub Khan', kept to 4.6 s because the only cleared portrait is from 1972); 'in Karachi' is the harbour (shot 2); Nehru is not drawn here (his sketch is in f01s015). The signing (shots 4-5) shows a state room and a pen on a plain sheet in Karachi, no faces, no legible text (shot 5 is a nib and barrel on paper with a sleeve cuff at the frame edge, no seal); the river map shows the three right-hand (eastern) rivers in ink-blue (India) and the three left-hand (western) in teal (Pakistan) as the text allocates them, no lettering; 'subject to specified Indian uses' is a canal headworks, not a dam on a western river. Kashmir (shot 10) is only a ridgeline, no claim beyond the words; 'did not produce trust' is an empty frontier barrier, no soldiers. The hosted barrage (13) and the barrage at the peak (16, 'endurance would itself come under strain') with water running low and slow and one hairline crack in a pier, no drought claim add no claim beyond the book's own sentence (no date, no event shown). Peak at 56.1 s (79.5%) on 'strain', planted by the surging barrage of shot 13. Last shot (filing cabinets in warm light) hands off to f01s015's opening on the sea off the Goan coast. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
  "motifs": [
   "the Atlas Table: a hand-inked unlettered map on warm paper with brass dividers (the series spine), now drawn as a river system",
   "the dossier: plain buff files and cloth-bound volumes as objects, now the treaty volumes and the commission's filing cabinets",
@@ -12,7 +12,7 @@
     0,
     1
    ],
-   "subject": "a hand-inked map of a great river system on warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight, six ink-blue rivers fanning down from mountains to one estuary, a pair of brass dividers resting across the plain unlettered paper on a wooden atlas table",
+   "subject": "a hand-inked map of a great river system on warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight, six rivers fanning down from mountains to one estuary, the three right-hand rivers washed deep ink-blue, the three left-hand rivers pale teal, a pair of brass dividers resting across the plain unlettered paper on a wooden atlas table",
    "framing": "top-down close",
    "motion": "glide",
    "camera": {
@@ -26,10 +26,8 @@
    "transition_in": "match",
    "bible_refs": [],
    "sound": {
-    "sfx": [
-     "paper rustle"
-    ],
-    "music": "drone"
+    "sfx": [],
+    "music": "low drone"
    }
   },
   {
@@ -37,7 +35,7 @@
     2,
     2
    ],
-   "subject": "the harbour of Karachi in 1960 seen from the water, wooden dhows at anchor before a row of sandstone colonial buildings, hazy warm light",
+   "subject": "the harbour of Karachi of the early nineteen-sixties seen from the water, wooden dhows at anchor before a row of sandstone colonial buildings, hazy warm light",
    "framing": "extreme wide",
    "motion": "glide",
    "camera": {
@@ -53,7 +51,7 @@
     "sfx": [
      "harbour water"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -75,7 +73,7 @@
     "sfx": [
      "pencil on paper"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -83,7 +81,7 @@
     4,
     4
    ],
-   "subject": "a long polished mahogany table in a high-ceilinged 1960 state room in Karachi, three high-backed chairs, three plain leather folders laid open with blank cream sheets, afternoon light through tall shuttered windows, warm ochre walls",
+   "subject": "a long polished mahogany table in a high-ceilinged state room of the early nineteen-sixties in Karachi, three high-backed chairs, three plain leather folders laid open with blank cream sheets, afternoon light through tall shuttered windows, warm ochre walls",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -97,7 +95,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -105,7 +103,7 @@
     5,
     5
    ],
-   "subject": "the gold nib of a fountain pen pressing onto a plain cream sheet of heavy treaty paper, a dark-suited cuff and hand, a red wax seal and ribbon beside it, warm afternoon light",
+   "subject": "the gold nib and barrel of a fountain pen resting on cream treaty paper, a dark sleeve cuff at the frame edge, warm afternoon light",
    "framing": "close-up insert",
    "motion": "glide",
    "camera": {
@@ -121,7 +119,7 @@
     "sfx": [
      "pen nib on paper"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -129,7 +127,7 @@
     6,
     6
    ],
-   "subject": "close view of the hand-inked river map, the three eastern rivers washed in deep ink-blue, the points of brass dividers resting on them, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+   "subject": "close view of the hand-inked river map, the three right-hand rivers washed deep ink-blue, the three left-hand rivers pale teal, the points of brass dividers resting on the blue rivers, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
    "framing": "top-down close",
    "motion": "glide",
    "camera": {
@@ -144,7 +142,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -152,7 +150,7 @@
     7,
     7
    ],
-   "subject": "a wide braided river winding through barren brown mountains under a hazy sky seen from high above, teal water, ochre gravel banks, 1960 landscape",
+   "subject": "a wide braided river winding through barren brown mountains under a hazy sky seen from high above, teal water, ochre gravel banks",
    "framing": "aerial wide",
    "motion": "glide",
    "camera": {
@@ -167,7 +165,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -191,7 +189,7 @@
     "sfx": [
      "water lapping"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -213,7 +211,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -237,7 +235,7 @@
     "sfx": [
      "wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -260,7 +258,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -268,7 +266,7 @@
     12,
     12
    ],
-   "subject": "a draughtsman's table with an engineering drawing of a row of sluice gates in ink-blue linework on cream paper, brass compass and celluloid set squares lying on it, plain unlettered drawing, warm lamp-free daylight",
+   "subject": "a draughtsman's table with an engineering drawing of a row of sluice gates in ink-blue linework on cream paper, brass compass and celluloid set squares lying on it, plain unlettered drawing, warm window daylight",
    "framing": "top-down medium",
    "motion": "glide",
    "camera": {
@@ -283,7 +281,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -302,7 +300,7 @@
     "sfx": [
      "rushing water"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -310,7 +308,7 @@
     15,
     15
    ],
-   "subject": "a scatter of yellowed newsprint clippings with blurred illegible columns around a cloth-bound treaty volume on the atlas table, the ribbon faded, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+   "subject": "a scatter of yellowed newsprint clippings with soft-focus illegible columns around a brass paperweight on the atlas table, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
    "framing": "top-down medium",
    "motion": "glide",
    "camera": {
@@ -327,7 +325,7 @@
     "sfx": [
      "paper rustle"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -349,7 +347,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -357,7 +355,7 @@
     17,
     17
    ],
-   "subject": "the same stone barrage in a dry season, a thin silver channel of water left between wide cracked mud flats below the raised iron gates, hard white midday light",
+   "subject": "a broad stone barrage across a wide plains river, a long row of raised iron sluice gates, water running low and slow below them, a single hairline crack up one pale stone pier, hard white midday light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -374,7 +372,7 @@
     "sfx": [
      "wind"
     ],
-    "music": "drone"
+    "music": "cold drone, silence at the peak"
    },
    "plants": [
     13
@@ -400,7 +398,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -422,7 +420,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -443,16 +441,14 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [
-     "drawer sliding"
-    ],
-    "music": "drone"
+    "sfx": [],
+    "music": "low drone"
    }
   }
  ],
  "peak": {
   "shot": 16,
-  "at": 55.4
+  "at": 56.1
  },
  "timing": [
   {

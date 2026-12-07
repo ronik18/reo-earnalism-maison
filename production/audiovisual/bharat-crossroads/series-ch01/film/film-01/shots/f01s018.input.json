@@ -1,8 +1,8 @@
 {
  "spine": "After the defeat Nehru's public voice carried strain: in the Lok Sabha a weary, human sentence; in private, a starker shift, a letter to President Kennedy seeking assistance for resistance against the Chinese.",
- "fidelity": "Checked against the f01s018 text and the neighbours f01s017 (the war and its failures) and f01s019 (the appeal's humiliation, Krishna Menon's resignation). The Lok Sabha (shots 2-3) is the chamber seen from the press gallery with members as small figures from behind and a front-bench microphone; the quoted words stay in the captions only. 'anger, grief, and hindsight' are three objects (blank placards over a throng from behind; a folded greatcoat and helmet with a marigold garland, no body; the pins pulled from the relief map). Only John F. Kennedy is drawn, as a sketch (shot 11), on 'In a letter to President John F. Kennedy'; Nehru is not drawn (objects: a radio, his desk). The letter is a plain envelope and folded sheet with no legible text; 'resistance against the Chinese' is a rifle and greatcoat at a stone sentry wall on a ridge, no combat, nothing about assistance arriving. Peak (shot 11, the Kennedy sketch, at 37.0 s = 75%) planted by shot 10's sealed envelope; music silence under the drawing. Opens after f01s017's tail at Parliament House; the tail (a study window at dusk with the empty chair) hands to f01s019's opened letter. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+ "fidelity": "Checked against the f01s018 text and the neighbours f01s017 (the war and its failures) and f01s019 (the appeal's humiliation, Krishna Menon's resignation). The Lok Sabha (shots 2-3) is the chamber seen from the press gallery with members as small figures from behind and a front-bench microphone; the quoted words stay in the captions only. 'anger, grief, and hindsight' are three objects (plain placard boards raised over a throng from behind, their backs to camera, no event or slogan shown; a folded greatcoat and helmet with a marigold garland, no body; the pins pulled from the relief map). Only John F. Kennedy is drawn, as a sketch (shot 11), on 'In a letter to President John F. Kennedy'; Nehru is not drawn (objects: a radio, his desk). The letter is a closed plain airmail envelope and a folded sheet seen from its blank outer fold, with no legible text; the radio has a round amber glass dial with one thin pointer and an unmarked dial plate (no numerals), and newspapers and telegram forms are shown only as folded or blank backs; 'resistance against the Chinese' is a rifle and greatcoat at a stone sentry wall on a ridge, no combat, nothing about assistance arriving. Peak (shot 11, the Kennedy sketch, at 38.1 s = 77%, where Kennedy is named) planted by shot 10's closed airmail envelope; music silence under the drawing. Opens after f01s017's tail at Parliament House; the tail (a study window at dusk with the empty chair) hands to f01s019's opened letter. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
  "motifs": [
-  "the dossier objects, now a desk buried in plain files, a sealed envelope and a letter under a paperweight",
+  "the dossier objects, now a desk buried in plain files, a closed airmail envelope and a letter under a paperweight",
   "the war-room relief map of f01s017, now with its pins pulled out in a small heap (hindsight)",
   "the cold blue-grey ridge, now with a rifle and greatcoat at a sentry wall"
  ],
@@ -12,7 +12,7 @@
     0,
     0
    ],
-   "subject": "a 1962 valve radio set on a wooden sideboard, its tuning dial glowing amber, in a cold grey Delhi room with heavy curtains",
+   "subject": "a wooden valve radio with a round amber-glowing glass dial, one thin pointer, an unmarked dial plate, on a wooden sideboard in a cold grey Delhi room with heavy curtains",
    "framing": "medium close",
    "motion": "glide",
    "camera": {
@@ -28,7 +28,7 @@
     "sfx": [
      "radio hiss"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -36,7 +36,7 @@
     1,
     1
    ],
-   "subject": "the circular Lok Sabha chamber of 1962 seen from the high gallery, plain unlettered walls, tiers of green leather benches, members as small white-clad figures from behind, cold winter daylight",
+   "subject": "the circular Lok Sabha chamber of the early nineteen-sixties seen from the high gallery, plain unlettered walls, tiers of green leather benches, members as small white-clad figures from behind, cold winter daylight",
    "framing": "extreme wide",
    "motion": "glide",
    "camera": {
@@ -52,7 +52,7 @@
     "sfx": [
      "room murmur"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -75,9 +75,9 @@
    "bible_refs": [],
    "sound": {
     "sfx": [
-     "room murmur"
+     "quiet room tone"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -85,7 +85,7 @@
     3,
     3
    ],
-   "subject": "a pavement news stand in Delhi with stacked evening newspapers, blurred illegible headlines, cold grey afternoon",
+   "subject": "a pavement news stand in Delhi with stacked evening newspapers folded with their backs to the camera, cold grey afternoon",
    "framing": "medium",
    "motion": "glide",
    "camera": {
@@ -99,7 +99,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -121,7 +121,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "lament"
    }
   },
   {
@@ -129,7 +129,7 @@
     7,
     7
    ],
-   "subject": "a large office desk in South Block buried in stacks of plain buff files and telegram forms with blurred illegible type, one empty chair, cold grey window light",
+   "subject": "a large office desk in South Block buried in stacks of plain buff files and telegram forms seen only as blank backs and folded edges, one empty chair, cold grey window light",
    "framing": "medium wide",
    "motion": "glide",
    "camera": {
@@ -143,7 +143,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -151,7 +151,7 @@
     8,
     8
    ],
-   "subject": "blank plain placards raised above a dense throng seen from behind outside a sandstone gate in Delhi, cold light",
+   "subject": "plain wooden placard boards raised above a dense throng, seen from behind, backs of the boards to camera, outside a sandstone gate in Delhi, cold light",
    "framing": "medium wide",
    "motion": "glide",
    "camera": {
@@ -167,7 +167,7 @@
     "sfx": [
      "distant crowd"
     ],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -189,7 +189,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "lament"
    }
   },
   {
@@ -213,7 +213,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -221,7 +221,7 @@
     11,
     11
    ],
-   "subject": "a plain airmail envelope with a red wax seal on a writing desk beside a fountain pen, cold evening light",
+   "subject": "a closed plain airmail envelope with a striped edge border on a writing desk beside a fountain pen, cold evening light",
    "framing": "close-up insert",
    "motion": "glide",
    "camera": {
@@ -234,10 +234,8 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [
-     "paper rustle"
-    ],
-    "music": "drone"
+    "sfx": [],
+    "music": "tense drone"
    }
   },
   {
@@ -259,7 +257,7 @@
     "sfx": [
      "pencil on paper"
     ],
-    "music": "drone"
+    "music": "cold drone, silence at the peak"
    },
    "plants": [
     10
@@ -270,7 +268,7 @@
     14,
     14
    ],
-   "subject": "a folded letter of plain cream paper with blurred illegible lines under a brass paperweight on the desk, cold window light",
+   "subject": "a folded letter of plain cream paper seen from its blank outer fold, under a brass paperweight on the desk, cold window light",
    "framing": "top-down close",
    "motion": "glide",
    "camera": {
@@ -285,7 +283,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -309,7 +307,7 @@
     "sfx": [
      "wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -329,13 +327,13 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "lament"
    }
   }
  ],
  "peak": {
   "shot": 11,
-  "at": 37.0
+  "at": 38.1
  },
  "timing": [
   {

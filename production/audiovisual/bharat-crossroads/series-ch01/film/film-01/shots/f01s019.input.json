@@ -1,10 +1,10 @@
 {
  "spine": "The appeal humiliated a leader who had built India's identity on non-alignment; the border forced aspiration to be measured against capacity, the national mood turned harsh, Krishna Menon resigned, and the armed forces expanded.",
- "fidelity": "Checked against the f01s019 text and the neighbours f01s018 (the Kennedy letter) and f01s020 (the emotional cost, a wounded idea). Krishna Menon is NOT drawn (no cleared portrait): his beats are an empty chair at a ministry table (shot 12) and a cleared desk (shot 13), no face; Nehru is not drawn. 'Emergency' is an air-raid siren on a rooftop, no claim beyond the word; the press is a rotary press with illegible newsprint; 'maps, rifles, roads, air power' is one planning table of objects. The memory shot (9, the earlier confidence of anti-colonial diplomacy) is a 1950s conference hall of delegates seen from behind, bracketed by dissolves. The hosted peak (shot 14, at 52.0 s = 77%) on 'The armed forces entered a period of expansion and reform': a truck convoy climbing a new switchback mountain road, planted by shot 10's road survey drawing. No legible lettering anywhere. Opens on the opened letter after f01s018's tail; the tail is a warm records room at blue dusk with the green-shaded reading light, matching f01s020's first light (its note: a warm records room). Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+ "fidelity": "Checked against the f01s019 text and the neighbours f01s018 (the Kennedy letter) and f01s020 (the emotional cost, a wounded idea). Krishna Menon is NOT drawn (no cleared portrait): his beats are a row of closed red-leather dispatch boxes on a corridor bench (shot 11), an empty chair drawn up squarely to a minister's desk with a file squared on the blotter (shot 12) and the same words with the file gone, the blotter bare and the chair pushed back (shot 13), no face; Nehru is not drawn. 'Emergency' is an air-raid siren on a rooftop, no claim beyond the word; the press is a rotary press with blank rolls of newsprint; 'maps, rifles, roads, air power' is one planning table of objects (a map fragment of ridges and hachures, never a frontier line); the 'border' (shot 5) is a single dotted ink line over blue-grey ridges ending at a pen nib, the rest of the ridge unmarked, picking no side of any frontier. The memory shot (9, the earlier confidence of anti-colonial diplomacy) is a mid-century conference hall of delegates seen from behind, bracketed by dissolves. The hosted peak (shot 14, at 52.0 s = 77%) on 'The armed forces entered a period of expansion and reform': a truck convoy climbing a new switchback mountain road, planted by shot 10's road survey drawing. No legible lettering anywhere. Opens on the slit-open airmail envelope and folded letter after f01s018's tail; the tail is a warm records room at blue dusk with the green-shaded reading light, matching f01s020's first light (its note: a warm records room). Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
  "motifs": [
-  "the Atlas Table world map of f01s016 (two blocs), now with a brass compass at India's centre",
-  "the letter of f01s018, now opened, its seal broken",
-  "the brass dividers of f01s014, now stepping from the plains to the mountains",
+  "the Atlas Table world map of f01s016 (two blocs, now teal and ochre as in f01s013 and f01s016), now with a brass compass at India's centre",
+  "the closed airmail envelope of f01s018, now slit open beside the folded letter",
+  "the brass dividers of f01s014, now lying across a ruler's edge beside brass weights (capacity measured against aspiration)",
   "the cold blue-grey ridge, now crossed by a new road and a convoy"
  ],
  "shots": [
@@ -13,7 +13,7 @@
     0,
     0
    ],
-   "subject": "the hand-inked world map on the atlas table, the subcontinent in warm ochre between two great cold-grey blocs, a brass compass resting at its centre, plain unlettered map, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+   "subject": "the hand-inked world map on the atlas table, two great blocs, one washed in muted teal and one in ochre, the subcontinent left in plain warm paper between them, a brass compass resting at its centre, unlettered, warm aged paper, ink-blue linework, brass, soft north daylight",
    "framing": "top-down wide",
    "motion": "glide",
    "camera": {
@@ -28,7 +28,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -36,7 +36,7 @@
     1,
     1
    ],
-   "subject": "the cream letter opened on the writing desk, its red wax seal broken in two, blurred illegible lines, cold window light",
+   "subject": "a slit-open plain airmail envelope with a striped edge border lying beside a folded cream letter seen from its blank outer fold on the writing desk, cold window light",
    "framing": "top-down close",
    "motion": "glide",
    "camera": {
@@ -51,7 +51,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -76,7 +76,7 @@
     "sfx": [
      "flag flapping"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -100,7 +100,7 @@
     "sfx": [
      "siren"
     ],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -108,7 +108,7 @@
     4,
     4
    ],
-   "subject": "the ink border line on the frontier map running over finely drawn blue-grey ridges, a steel pen nib resting at its end, cold light on warm paper",
+   "subject": "a single dotted ink line crossing finely drawn blue-grey ridges and ending where a steel pen nib rests, the rest of the ridge unmarked, cold light on warm paper",
    "framing": "top-down close",
    "motion": "glide",
    "camera": {
@@ -123,7 +123,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -131,7 +131,7 @@
     5,
     5
    ],
-   "subject": "brass dividers stepping across the hand-inked map from the green plains up to the mountain ridges, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
+   "subject": "brass dividers lying across a wooden ruler's edge beside a small stack of brass weights, side view, warm light",
    "framing": "top-down close",
    "motion": "glide",
    "camera": {
@@ -146,7 +146,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -154,7 +154,7 @@
     6,
     6
    ],
-   "subject": "the inked rollers of a 1962 newspaper rotary press, fresh newsprint streaming through with blurred illegible type, harsh work lights",
+   "subject": "the inked rollers of a newspaper rotary press, blank rolls of newsprint racing through the rollers, harsh work lights",
    "framing": "close",
    "motion": "glide",
    "camera": {
@@ -170,7 +170,7 @@
     "sfx": [
      "printing press"
     ],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -193,7 +193,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -201,7 +201,7 @@
     8,
     8
    ],
-   "subject": "a 1950s conference hall of Asian and African delegates seen from behind, long tables, a row of plain unlettered flags beneath a high ceiling, warm sepia light",
+   "subject": "a mid-century conference hall of Asian and African delegates seen from behind, long tables, a row of plain unlettered flags beneath a high ceiling, soft hall light",
    "framing": "extreme wide",
    "motion": "glide",
    "camera": {
@@ -215,7 +215,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "lament"
    }
   },
   {
@@ -223,7 +223,7 @@
     9,
     9
    ],
-   "subject": "a planning table of objects: the frontier map, a bolt-action rifle, a plain unlettered road survey drawing of switchbacks and a small model aircraft, cold light",
+   "subject": "a planning table of objects: a hand-inked map fragment of mountain ranges with ridges and hachures fading into blank paper, a bolt-action rifle, a plain unlettered road survey drawing of switchbacks and a small model aircraft, cold light",
    "framing": "top-down medium",
    "motion": "glide",
    "camera": {
@@ -237,7 +237,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -245,7 +245,7 @@
     10,
     10
    ],
-   "subject": "a long ministry conference table with empty chairs and one plain buff file at its head, cold grey light",
+   "subject": "a row of closed red-leather dispatch boxes along a long corridor bench, cold grey light",
    "framing": "medium wide",
    "motion": "glide",
    "camera": {
@@ -259,7 +259,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -267,7 +267,7 @@
     11,
     12
    ],
-   "subject": "an empty high-backed leather chair pushed back from a minister's desk in South Block, a closed plain file squared on the blotter, cold afternoon light",
+   "subject": "an empty high-backed leather chair drawn up squarely to a minister's desk in South Block, a closed plain file squared on the blotter, cold afternoon light",
    "framing": "medium",
    "motion": "glide",
    "camera": {
@@ -281,7 +281,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -289,7 +289,7 @@
     13,
     13
    ],
-   "subject": "the same minister's desk cleared bare, the chair turned to the wall, a single shaft of cold light",
+   "subject": "an empty high-backed leather chair pushed back from a minister's desk in South Block, the blotter bare, a single shaft of cold light",
    "framing": "medium",
    "motion": "glide",
    "camera": {
@@ -304,7 +304,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "lament"
    }
   },
   {
@@ -323,7 +323,7 @@
     "sfx": [
      "truck engines"
     ],
-    "music": "drone"
+    "music": "low drone, silence at the peak"
    },
    "plants": [
     10
@@ -334,7 +334,7 @@
     15,
     15
    ],
-   "subject": "a row of silver 1960s jet fighters on a new airfield apron in front of a curved hangar, cold clear light",
+   "subject": "a row of silver jet fighters of the early nineteen-sixties on a new airfield apron in front of a curved hangar, cold clear light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -348,9 +348,9 @@
    "bible_refs": [],
    "sound": {
     "sfx": [
-     "jet engines distant"
+     "light wind across the apron"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -358,7 +358,7 @@
     16,
     16
    ],
-   "subject": "a hydroelectric dam under construction on a mountain river, olive army trucks crossing its unfinished crest, cranes against a pale sky",
+   "subject": "a hydroelectric dam under construction on a mountain river, cranes and scaffolding beside a row of parked olive jeeps, pale sky",
    "framing": "extreme wide",
    "motion": "glide",
    "camera": {
@@ -372,9 +372,10 @@
    "bible_refs": [],
    "sound": {
     "sfx": [
-     "truck engines"
+     "wind",
+     "crane clank"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -398,7 +399,7 @@
     "sfx": [
      "wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -418,7 +419,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "lament"
    }
   }
  ],
