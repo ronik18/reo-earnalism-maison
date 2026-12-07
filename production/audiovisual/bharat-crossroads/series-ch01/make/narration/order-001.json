@@ -1,0 +1,333 @@
+{
+  "edition_id": "x-series-bharat-crossroads-ch01",
+  "kind": "first",
+  "label": null,
+  "lang": "en",
+  "max_credits": 19599,
+  "n": 1,
+  "pauses": {
+    "comma": 0.35,
+    "paragraph": 1.5,
+    "sentence": 0.7
+  },
+  "quote_sha256": "91d2fcfc729337fc4e197b9c415e97f626f454fdc918f307880e2a5598a6e028",
+  "redo_of": null,
+  "role": "source",
+  "room": {
+    "allowance": 19599,
+    "ledger_available": 394932.0,
+    "open": 0,
+    "settled": 0
+  },
+  "schema": "eav.narration-order/1",
+  "takes": [
+    {
+      "chars_untagged": 284,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s001-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 287,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s001-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 361,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s001-t03",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 586,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s002-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 393,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s003-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 293,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s003-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 468,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s004-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 482,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s005-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 339,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s005-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 428,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s006-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 286,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s006-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 393,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s007-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 342,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s007-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 543,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s008-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 497,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s009-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 564,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s010-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 561,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s011-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 460,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s012-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 320,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s012-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 326,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s013-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 446,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s013-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 344,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s014-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 617,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s014-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 408,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s015-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 611,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s015-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 432,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s016-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 564,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s017-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 284,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s018-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 365,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s018-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 329,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s019-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 555,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s019-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 409,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s020-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 595,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s021-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 302,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s022-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 332,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s022-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 406,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s023-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 271,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s023-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 345,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s024-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 418,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s025-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 460,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s026-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 24,
+      "reason": "first",
+      "round": 1,
+      "take_id": "frame-title",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 6,
+      "reason": "first",
+      "round": 1,
+      "take_id": "frame-author",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 254,
+      "reason": "first",
+      "round": 1,
+      "take_id": "frame-closing",
+      "voice": "narrator"
+    }
+  ],
+  "takes_plan": {
+    "job_draft": "narration-elevenlabs-d409d9a0",
+    "path": "make/narration/takes-film-01/takes-plan.json",
+    "sha256": "c4a1c8fba83463911e5bd8f69aaa44d408bd5f0460cc551c5cd4e17acdac7788"
+  },
+  "target": "film-01",
+  "title_slug": "bharat-crossroads-ch01"
+}

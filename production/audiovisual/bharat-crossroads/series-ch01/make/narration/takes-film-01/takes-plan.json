@@ -1,0 +1,1353 @@
+{
+  "cast_sha256": null,
+  "cast_voices_sha256": null,
+  "cps": 14.0,
+  "edition_id": "x-series-bharat-crossroads-ch01",
+  "frames": [
+    {
+      "chars": 24,
+      "frame": "title",
+      "take_id": "frame-title",
+      "text": "Bharat at the Crossroads",
+      "voice": "narrator"
+    },
+    {
+      "chars": 6,
+      "frame": "author",
+      "take_id": "frame-author",
+      "text": "Subhas",
+      "voice": "narrator"
+    },
+    {
+      "chars": 254,
+      "frame": "closing",
+      "take_id": "frame-closing",
+      "text": "That was chapter one of Bharat at the Crossroads. If it held you, like this film and subscribe to Earnalism by Reo Enterprise, so the next crossroad finds you. Next film: Lal Bahadur Shastri, the smaller, quieter man who inherits the unfinished accounts.",
+      "voice": "narrator"
+    }
+  ],
+  "job_draft": "narration-elevenlabs-d409d9a0",
+  "language": "en",
+  "max_s": 45.0,
+  "min_s": 20.0,
+  "model": "eleven_v3",
+  "roster_sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+  "schema": "eav.takes-plan/1",
+  "source_revision": "r-e2151b35ea6dac9a",
+  "source_sha256": "19bb5cd2babc7829b06c01034c0c48a30fa62b00eab32d591f77673db0b46f04",
+  "takes": [
+    {
+      "chars": 284,
+      "est_s": 20.3,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s001",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s001-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s001-t01",
+      "text": "Jawaharlal Nehru: The Republic and the Ridge, 1947–1964\n\nThis is chapter one of Bharat at the Crossroads: Jawaharlal Nehru, from the midnight of 1947 to the cold ridges of 1962. How did a leader who trusted law and non-alignment meet a border that would not honour a map?\n\nChapter One",
+      "voice": "narrator"
+    },
+    {
+      "chars": 287,
+      "est_s": 20.5,
+      "join_before": "\n\n",
+      "role": "narrator",
+      "scene": "f01s001",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s001-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s001-t02",
+      "text": "Jawaharlal Nehru: The Republic and the Ridge, 1947–1964\n\nAt three in the morning, on a Himalayan ridge where breath turned white before it left the mouth, an Indian soldier waited for a dawn he could not yet see. His rifle was cold against his palm. The wireless set coughed with static.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 361,
+      "est_s": 25.8,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s001",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s001-009"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-010"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-011"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s001-t03",
+      "text": "Somewhere beyond the dark outline of the mountains, Chinese troops were moving with a discipline and preparation his own side had not imagined fully enough. In Delhi, files had passed from desk to desk, speeches had invoked peace, maps had carried lines that the terrain refused to honour. Here, on the frozen edge of the republic, those lines had become flesh.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 586,
+      "est_s": 41.9,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s002",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s002-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s002-t01",
+      "text": "Jawaharlal Nehru’s India was born not in calm but in rupture. At midnight on 14–15 August 1947, he stood before the Constituent Assembly and gave a wounded civilisation its most memorable sentence: “At the stroke of the midnight hour,” India would “awake to life and freedom.” The phrase has often been remembered for its grandeur, but the qualification that preceded it mattered just as much: the pledge would be redeemed “not wholly or in full measure.” He knew, even in the ceremonial light of that night, that freedom had arrived with absences, amputations, and unfinished business.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 393,
+      "est_s": 28.1,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s003",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s003-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s003-t01",
+      "text": "The India Nehru inherited was not yet the India printed in school atlases. Partition had torn Punjab and Bengal open. Refugee columns moved across roads that only weeks earlier had been ordinary routes of commerce and family travel. The British Indian Army had been divided between two new dominions. Princely states still stood in varying degrees of uncertainty, ambition, fear, and defiance.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 293,
+      "est_s": 20.9,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s003",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s003-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-008"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-009"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-010"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s003-t02",
+      "text": "Kashmir was undecided. Junagadh had chosen Pakistan despite geography and demography. Hyderabad imagined a sovereignty of its own in the middle of the Indian Union. Goa, Daman, and Diu remained under Portuguese rule. The republic had been proclaimed before the state had fully gathered itself.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 468,
+      "est_s": 33.4,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s004",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s004-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s004-t01",
+      "text": "Nehru was not merely India’s first prime minister. For much of his tenure he also held the External Affairs portfolio, making foreign policy unusually concentrated in his own hands. His worldview became, to an unusual degree, the young republic’s diplomatic temperament. Anti-colonialism, non-alignment, Commonwealth pragmatism, Asian solidarity, United Nations faith, and suspicion of military blocs were not ornaments to Nehru’s politics. They were its architecture.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 482,
+      "est_s": 34.4,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s005",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s005-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s005-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s005-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s005-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s005-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s005-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s005-t01",
+      "text": "Yet architecture is tested not by drawings but by storms.\n\nThe first storm came almost immediately in Kashmir. In India's account, in October 1947, tribal fighters and Pakistani-supported forces entered Jammu and Kashmir. In India's account, Maharaja Hari Singh, who had delayed choosing between India and Pakistan, signed the Instrument of Accession to India. Indian troops were flown into the Valley. A war began before either country had properly learned the habits of statehood.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 339,
+      "est_s": 24.2,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s005",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s005-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s005-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s005-t02",
+      "text": "The Indian decision to take the matter to the United Nations placed Kashmir inside an international frame from which it never fully emerged. Security Council Resolution 47 of 1948 recommended the withdrawal of tribesmen and Pakistani nationals who had entered the state to fight, followed by steps toward demilitarisation and a plebiscite.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 428,
+      "est_s": 30.6,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s006",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s006-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s006-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s006-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s006-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s006-t01",
+      "text": "For Nehru, the UN was not simply a courtroom. It was a stage on which a newly independent nation could insist that power must answer to principle. For critics, the reference to the UN became a strategic error: India had surrendered diplomatic initiative after gaining military traction. For defenders, it reflected both the facts of a dangerous war and Nehru’s desire to prevent the dispute from consuming the fragile new state.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 286,
+      "est_s": 20.4,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s006",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s006-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s006-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s006-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s006-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s006-t02",
+      "text": "The result contained both readings. As India and Pakistan each describe it, India retained the Kashmir Valley, Jammu, and Ladakh. Pakistan retained territory that would later be called Pakistan-administered Kashmir and Gilgit-Baltistan. The ceasefire line froze not peace, but argument.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 393,
+      "est_s": 28.1,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s007",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s007-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s007-t01",
+      "text": "Even as Kashmir burned, New Delhi moved on Junagadh and Hyderabad. Junagadh’s accession to Pakistan was rejected by India on grounds of geography and popular will. Hyderabad, ruled by the Nizam and surrounded by Indian territory, attempted to remain outside the Union. In September 1948, India launched what it called a police action, Operation Polo, and incorporated Hyderabad into the Union.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 342,
+      "est_s": 24.4,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s007",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s007-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s007-t02",
+      "text": "The official story of consolidation sat alongside darker aftermaths: communal violence after the operation remains one of the most contested and painful subjects of the period, with casualty estimates varying sharply and demanding care rather than rhetorical certainty. The state had asserted itself. The nation had not done so without scars.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 543,
+      "est_s": 38.8,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s008",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s008-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s008-t01",
+      "text": "In these early years, Nehru’s political imagination was pulled between two imperatives that did not always sit comfortably together. He wished India to be a moral voice against colonialism and racial hierarchy. He also had to build a hard state capable of holding territory. Hyderabad required force. Kashmir required troops. Junagadh required pressure. Goa would later require a military operation. The prime minister of non-violence’s heir was learning that sovereignty, once achieved, had to be guarded by instruments Gandhi had distrusted.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 497,
+      "est_s": 35.5,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s009",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s009-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s009-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s009-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s009-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s009-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s009-t01",
+      "text": "Abroad, Nehru sought room for India in a world that demanded alignment. The Korean War gave him one such opening. India did not join combat operations, but it played a prominent diplomatic role in prisoner-of-war repatriation, chaired the Neutral Nations Repatriation Commission, and supplied guard personnel. This was the Nehruvian method at its best: present at the crisis, useful to both sides, not absorbed by either camp. India could not yet command the world, but it could mediate within it.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 564,
+      "est_s": 40.3,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s010",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s010-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s010-t01",
+      "text": "The harder test came from China.\n\nIn 1954, India and China signed the Agreement on Trade and Intercourse with the Tibet Region of China. The preamble carried the five principles that came to be known as Panchsheel: respect for territorial integrity and sovereignty, non-aggression, non-interference, equality and mutual benefit, and peaceful coexistence. The language seemed made for Nehru’s mind: civilisational, legalistic, hopeful, anti-imperial. It was also incomplete. The agreement dealt with trade and intercourse with Tibet; it did not settle the boundary.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 561,
+      "est_s": 40.1,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s011",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s011-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s011-t01",
+      "text": "This omission would grow teeth.\n\nWhen Tibet’s political position changed under Chinese control, India’s assumptions began to fray. The Dalai Lama’s flight to India in 1959 deepened Chinese suspicion and Indian unease. Border incidents at Longju and Kongka Pass revealed that the frontier was no longer a cartographic abstraction. In Delhi, the Forward Policy would eventually place small Indian posts in disputed areas. In the mountains, those posts were sometimes isolated, under-supplied, and vulnerable. A policy conceived as assertion could become exposure.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 460,
+      "est_s": 32.9,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s012",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s012-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s012-t01",
+      "text": "Nehru’s China policy remains one of the most disputed legacies in Indian strategic history. Some historians and strategists argue that he underestimated Chinese intentions, allowed slogans of Asian solidarity to cloud military judgement, and neglected infrastructure and preparedness. Others contend that the crisis grew from incompatible maps, inherited imperial frontiers, Tibet’s transformation, Chinese consolidation, and a young state’s limited resources.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 320,
+      "est_s": 22.9,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s012",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s012-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s012-t02",
+      "text": "The still-classified Henderson Brooks–Bhagat report has become a symbol of this unresolved reckoning. Its public status remains contested: the Government of India has not officially released it, though a leaked version has circulated, and scholars have debated its implications for military and political responsibility.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 326,
+      "est_s": 23.3,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s013",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s013-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s013-t01",
+      "text": "The tragedy of 1962 was that many of these arguments became clear only after men had died.\n\nBefore that humiliation, Nehru’s foreign policy had known moments of undeniable stature. During the Suez Crisis of 1956, India opposed the Anglo-French-Israeli intervention in Egypt, aligning its rhetoric with anti-colonial principle.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 446,
+      "est_s": 31.9,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s013",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s013-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s013-t02",
+      "text": "Yet the same year, India’s response to Soviet intervention in Hungary was more guarded, creating the charge that non-alignment was not always equidistance but sometimes selective caution. Nehru’s defenders saw the pressures of geography, military weakness, and Cold War dependence. His critics saw moral asymmetry. The charge would follow India’s foreign policy for decades: could a postcolonial state speak universally while calculating locally?",
+      "voice": "narrator"
+    },
+    {
+      "chars": 344,
+      "est_s": 24.6,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s014",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s014-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s014-t01",
+      "text": "With Pakistan, Nehru’s most durable settlement was not over land but water. On 19 September 1960, in Karachi, Nehru, Pakistani President Ayub Khan, and the World Bank’s representative signed the Indus Waters Treaty. The treaty allocated the eastern rivers to India and the western rivers primarily to Pakistan, subject to specified Indian uses.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 617,
+      "est_s": 44.1,
+      "join_before": "\n\n",
+      "role": "narrator",
+      "scene": "f01s014",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s014-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-008"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-009"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-010"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s014-t02",
+      "text": "The treaty was both practical and symbolic. It did not solve Kashmir. It did not produce trust between India and Pakistan. But it showed that even adversarial states could create a working mechanism around a shared necessity. Water forced a realism that territory had denied. In later decades, the treaty would acquire an almost mythic reputation for surviving wars and crises, though its endurance would itself come under strain in the twenty-first century. The larger lesson was less sentimental: peace sometimes survives not because countries like each other, but because institutions make hostility administrable.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 408,
+      "est_s": 29.1,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s015",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s015-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s015-t01",
+      "text": "Goa posed the opposite problem. Portugal refused to leave. India argued that European colonial possession on the subcontinent had become an anachronism after independence. Diplomatic efforts failed. Operation Vijay was swift. Portugal’s rule collapsed. At the UN, a Western-backed draft resolution called for ceasefire, withdrawal of Indian forces, and resumption of negotiations. The Soviet Union vetoed it.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 611,
+      "est_s": 43.6,
+      "join_before": "\n\n",
+      "role": "narrator",
+      "scene": "f01s015",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s015-009"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-010"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-011"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-012"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-013"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-014"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-015"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-016"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s015-t02",
+      "text": "Here was Nehru in apparent contradiction. The man who invoked the UN over Kashmir accepted Soviet protection at the UN over Goa. The leader of non-alignment used great-power veto when it suited India’s anti-colonial claim. But statesmen often live inside contradictions that pamphleteers can avoid. Nehru’s argument was that Goa was not an ordinary territorial dispute but unfinished decolonisation. Western governments, especially those allied to Portugal, were not persuaded. Many Indians were. The liberation of Goa gave the country an emotional satisfaction that legal caution alone could not have supplied.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 432,
+      "est_s": 30.9,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s016",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s016-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s016-t01",
+      "text": "Still, the pattern was becoming visible. Nehru trusted law, but not always enough to forgo force. He distrusted military blocs, but accepted Soviet diplomatic shielding. He believed in Asian fraternity, but faced war with China. He wanted Kashmir’s future to be morally defensible, but the UN process hardened into stalemate. His career did not fail because it lacked principles. It suffered because principles had to cross terrain.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 564,
+      "est_s": 40.3,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s017",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s017-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s017-t01",
+      "text": "The terrain in 1962 was cruel.\n\nBy October that year, the India-China dispute had moved beyond diplomatic notes. In India's account, Chinese forces attacked in both the western and eastern sectors. In the eastern theatre, then known to India as NEFA, the collapse was severe. In Ladakh, Indian positions also came under heavy pressure. The war exposed failures in intelligence, logistics, equipment, mountain warfare preparation, and civil-military decision-making. After 1962, India could no longer treat defence planning as secondary to developmental aspiration.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 284,
+      "est_s": 20.3,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s018",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s018-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s018-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s018-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s018-t01",
+      "text": "Nehru’s public voice after the defeat carried strain beneath formality. In the Lok Sabha on 10 December 1962, he remarked with dry weariness that since the war began there was “no lack of experts on military strategy” in the country. It was a defensive sentence, but also a human one.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 365,
+      "est_s": 26.1,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s018",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s018-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s018-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s018-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s018-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s018-t02",
+      "text": "The prime minister who had once embodied national confidence was now surrounded by advice, anger, grief, and hindsight. In private and diplomatic communication, the shift was starker. In a letter to President John F. Kennedy during the crisis, Nehru stressed that assistance sought from the United States would be used “entirely for resistance against the Chinese.”",
+      "voice": "narrator"
+    },
+    {
+      "chars": 329,
+      "est_s": 23.5,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s019",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s019-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s019-t01",
+      "text": "For a leader who had built India’s international identity around non-alignment, the appeal carried an unmistakable humiliation. It did not mean non-alignment had ended. It meant non-alignment had encountered emergency. The border had done what critics had failed to do: it had forced Nehru to measure aspiration against capacity.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 555,
+      "est_s": 39.6,
+      "join_before": "\n\n",
+      "role": "narrator",
+      "scene": "f01s019",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s019-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-008"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-009"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-010"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-011"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-012"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-013"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s019-t02",
+      "text": "The nation’s pulse changed after 1962. The press, Parliament, and public conversation turned harsher. The earlier moral confidence of anti-colonial diplomacy gave way to questions about maps, rifles, roads, air power, command, and ministerial responsibility. V. K. Krishna Menon, Nehru’s controversial defence minister and close ally, resigned. The armed forces entered a period of expansion and reform. Defence spending rose. A country that had imagined development and security as competing claims discovered that neglecting one could imperil the other.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 409,
+      "est_s": 29.2,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s020",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s020-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s020-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s020-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s020-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s020-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s020-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s020-t01",
+      "text": "The emotional cost was not only institutional. Nehru had tied much of his public life to the belief that newly free Asian nations could avoid the brutal habits of European power politics. China’s attack did not merely defeat Indian formations; it wounded an idea. That wound explains the lasting bitterness of 1962 in Indian memory. Military defeat alone can be studied. Betrayal, once felt, becomes folklore.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 595,
+      "est_s": 42.5,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s021",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s021-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s021-t01",
+      "text": "Yet a fair verdict cannot reduce Nehru to 1962. His tenure created diplomatic habits that endured: suspicion of alliance entanglement, belief in strategic autonomy, preference for negotiated settlement where possible, willingness to use force for territorial consolidation where deemed necessary, and investment in international legitimacy. He left unresolved disputes, but he also left an India that had survived Partition, integrated most princely states, built parliamentary institutions, spoken beyond its material power, and begun to define itself as neither camp follower nor hermit state.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 302,
+      "est_s": 21.6,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s022",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s022-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s022-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s022-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s022-t01",
+      "text": "His ledger is therefore neither hagiography nor indictment. On Kashmir, he achieved military stabilisation but accepted an international process that later governments would resist. On Hyderabad and Goa, he consolidated the Union but left historical controversies over force, legitimacy, and aftermath.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 332,
+      "est_s": 23.7,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s022",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s022-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s022-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s022-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s022-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s022-t02",
+      "text": "On Korea and Congo, India gained diplomatic stature through UN roles. On Suez and Hungary, non-alignment revealed both moral ambition and strategic inconsistency. On the Indus Waters Treaty, he accepted material compromise for durable risk reduction. On China, his policy ended in battlefield defeat and a deep strategic correction.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 406,
+      "est_s": 29.0,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s023",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s023-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s023-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s023-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s023-t01",
+      "text": "The verdict of history remains divided because Nehru’s failures and achievements emerged from the same temperament. His faith in law gave India international standing; it also made him slow to recognise when law lacked enforcement. His anti-colonialism gave India moral authority; it also encouraged him to see some conflicts through the older lens of empire when new power realities had changed the field.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 271,
+      "est_s": 19.4,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s023",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s023-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s023-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s023-t02",
+      "text": "His centralisation of foreign policy gave coherence; it also reduced the friction that sometimes prevents error. His suspicion of militarism protected a fragile democracy from barracks politics; it also contributed to a dangerous underestimation of military preparedness.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 345,
+      "est_s": 24.6,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s024",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s024-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s024-t01",
+      "text": "In the final years of his life, Nehru seemed older than his age. The China war had not removed him from office, but it had altered the light around him. The Parliament still heard his voice. Foreign visitors still called. Files still came. Yet the man who had spoken of India awakening to freedom had now seen the republic wake to vulnerability.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 418,
+      "est_s": 29.9,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s025",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s025-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s025-t01",
+      "text": "On 27 May 1964, Nehru died. The country mourned not simply a prime minister but a founding presence. In the north, the mountains remained. In the west, Kashmir remained. Across the rivers, Pakistan remained. Beyond the Himalaya, China remained. The institutions Nehru had built would now be tested by men who had not stood at midnight in 1947, men who inherited not the dream’s first music but its unfinished accounts.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 460,
+      "est_s": 32.9,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s026",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s026-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s026-t01",
+      "text": "And in the silence after the mourning, another question began to move through Delhi: could a smaller, quieter man named Lal Bahadur Shastri hold together a nation that had just discovered how cold the high ridges could be?\n\nThat was chapter one of Bharat at the Crossroads. If it held you, like this film and subscribe to Earnalism, so the next crossroad finds you. Next film: Lal Bahadur Shastri, the smaller, quieter man who inherits the unfinished accounts.",
+      "voice": "narrator"
+    }
+  ],
+  "target": "film-01",
+  "title_slug": "bharat-crossroads-ch01",
+  "voices": {
+    "narrator": {
+      "settings": {},
+      "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+      "voice_name": "Magellan - Deep Documentary Narrator"
+    }
+  }
+}
