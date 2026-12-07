@@ -1,0 +1,93 @@
+{
+ "schema": "earnalism.elevenlabs-audition/1",
+ "date": "2026-12-07",
+ "model": "eleven_v4",
+ "flow_id": "WoBH8E3EZGywkhPlQwmE",
+ "credits_total": 5535,
+ "account_characters_used_before": 33476,
+ "account_character_limit": 441650,
+ "note": "Owner-requested English documentary narrator audition (7 Dec 2026: 'Provide me the zip with all selected voice samples'). One take per voice (generations_count 1). Same text for all: the cold-open paragraph of film 14. No clip is for publication. The ElevenLabs credit ledger was not used (no takes plan exists for an audition); counts against this month's allowance.",
+ "clips": [
+  {
+   "file": "Magellan-Deep-Documentary-Narrator.mp3",
+   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+   "voice_name": "Magellan - Deep Documentary Narrator",
+   "generation_id": "PZQoS6o1lb5LRFhSdlzD",
+   "duration_s": 44.64,
+   "bytes": 732297,
+   "sha256": "5ed7cf723f2f15241a21bd2c232451a1f4d820e72a8916657d5a1279e5be058c"
+  },
+  {
+   "file": "Michael-Deep-Documentary-Narrator.mp3",
+   "voice_id": "ZuYe1w4DF55rHtH80pN1",
+   "voice_name": "Michael - Deep, Documentary Narrator",
+   "generation_id": "63rcXMVjEFOZtVAr2Bul",
+   "duration_s": 43.28,
+   "bytes": 710563,
+   "sha256": "7be4dfec7cc3cb54887be350e1e3732c1bc9ea86cfbf70872af9aea75e752b88"
+  },
+  {
+   "file": "Adrian-Cinematic-History-Storyteller.mp3",
+   "voice_id": "eQ3CIG9xw3bKocVQVkg2",
+   "voice_name": "Adrian - Cinematic History Storyteller",
+   "generation_id": "28B82nbB6UMOVsmk8uCY",
+   "duration_s": 42.32,
+   "bytes": 695516,
+   "sha256": "35f135ca9903409e461c4d369a02a28c30decddaee21affe7e21f1b913007c69"
+  },
+  {
+   "file": "Magnus-Deep-British-Narrator.mp3",
+   "voice_id": "EhNmn5gmtSM4VHNQgBt4",
+   "voice_name": "Magnus - Deep British Narrator",
+   "generation_id": "JTdE1Qcqm3tWUjoWb1eO",
+   "duration_s": 45.6,
+   "bytes": 747761,
+   "sha256": "e85bbbfe483f393bf467fc56bf8911139aa013310e301f05bdd95ba15357beb2"
+  },
+  {
+   "file": "Kabeer-Indian-Docu-s-Suspense.mp3",
+   "voice_id": "CgAFr3tqGBVDpNCRhQZ3",
+   "voice_name": "Kabeer - Indian Docu's & Suspense",
+   "generation_id": "S1ESuxsTihtGRmeaDX87",
+   "duration_s": 42.8,
+   "bytes": 703040,
+   "sha256": "12c27d59a797b0b1ffafa2179248676e705553bfbc2c617082a56c7fde19f812"
+  },
+  {
+   "file": "Kabir-Warm-Baritone-Narrator.mp3",
+   "voice_id": "RFCzmMZyMwlVywrn2RLO",
+   "voice_name": "Kabir - Warm Baritone Narrator",
+   "generation_id": "u7xjqt3IQX2gJpbUf2ZL",
+   "duration_s": 42.56,
+   "bytes": 699278,
+   "sha256": "0e3f1add0f8059bdb91a0a5b1c496c461e08b91d498faf5d153161560ee264ce"
+  },
+  {
+   "file": "Lokesh-Deep-Husky-Narrator.mp3",
+   "voice_id": "QcoyYxMZfX69P4DjVwLG",
+   "voice_name": "Lokesh - Deep, Husky Narrator",
+   "generation_id": "RNBc6dK6d6FIer5nBjFS",
+   "duration_s": 43.52,
+   "bytes": 714324,
+   "sha256": "41c389df0508e54fc2041489f6abb6af40802152b5770f4a37f705db929a4969"
+  },
+  {
+   "file": "Tom-T-Deep-Calm-Explainer-Grounded.mp3",
+   "voice_id": "z9ufmAxoBpIqk9CP5CTR",
+   "voice_name": "Tom T - Deep, Calm Explainer, Grounded",
+   "generation_id": "hO1uf9gyfPKQZXqFKr6q",
+   "duration_s": 42.96,
+   "bytes": 705547,
+   "sha256": "3e02a4cab3179bb238ba792b81f83f19fdf89334c21adf6c732c702add82f22f"
+  },
+  {
+   "file": "Mat-Deep-Tone.mp3",
+   "voice_id": "pX0Ocua80UVkykZYq5ci",
+   "voice_name": "Mat - Deep Tone",
+   "generation_id": "XwEstcwtVbBfZlMCUm7Q",
+   "duration_s": 44.48,
+   "bytes": 729789,
+   "sha256": "a010519c42d99237f9f1dea2fd2322542f0fc6f289f08cdc0e55d1ca45c4354c"
+  }
+ ]
+}
