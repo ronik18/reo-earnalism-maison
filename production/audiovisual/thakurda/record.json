@@ -160590,6 +160590,72 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-07T17:03:08.456764+00:00",
+      "detail": {
+        "decided_by": "root-autonomous",
+        "entry": "f01s009/10",
+        "previous": null,
+        "winner": "f01s009-10-c1"
+      },
+      "result": "clip_pick",
+      "stage": "choose"
+    },
+    {
+      "at": "2026-12-07T17:03:09.832453+00:00",
+      "detail": {
+        "decided_by": "root-autonomous",
+        "entry": "f01s010/13",
+        "previous": null,
+        "winner": "f01s010-13-c1"
+      },
+      "result": "clip_pick",
+      "stage": "choose"
+    },
+    {
+      "at": "2026-12-07T17:03:14.566470+00:00",
+      "detail": {
+        "decided_by": "root-autonomous",
+        "entry": "f01s011/16",
+        "previous": null,
+        "winner": "f01s011-16-t2-c1"
+      },
+      "result": "clip_pick",
+      "stage": "choose"
+    },
+    {
+      "at": "2026-12-07T17:03:15.605719+00:00",
+      "detail": {
+        "decided_by": "root-autonomous",
+        "entry": "f01s017/5",
+        "previous": null,
+        "winner": "f01s017-5-t2-c1"
+      },
+      "result": "clip_pick",
+      "stage": "choose"
+    },
+    {
+      "at": "2026-12-07T17:03:16.518531+00:00",
+      "detail": {
+        "decided_by": "root-autonomous",
+        "entry": "f01s022/11",
+        "previous": null,
+        "winner": "f01s022-11-c1"
+      },
+      "result": "clip_pick",
+      "stage": "choose"
+    },
+    {
+      "at": "2026-12-07T17:03:17.768774+00:00",
+      "detail": {
+        "decided_by": "root-autonomous",
+        "entry": "f01s028/5",
+        "previous": null,
+        "winner": "f01s028-5-c1"
+      },
+      "result": "clip_pick",
+      "stage": "choose"
     }
   ],
   "ledger": "../allowance-ledger.json",
