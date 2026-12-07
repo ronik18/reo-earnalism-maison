@@ -246,7 +246,7 @@ def r1_min(cands: list, length: float, wan_limit: int = shotplan.WAN_LIMIT_DEFAU
                     break
                 if d <= shotplan.GAP_S + 1e-9:
                     motion, extra, w2 = "glide", 0, w
-                elif w < wan_limit:
+                elif w < wan_limit:   # this R1-minimum planner only ever forces Wan, never `hosted` (a per-shot owner-approved choice)
                     motion, extra, w2 = "wan", _wan_clips(c[j], c[j2]), w + 1
                 else:
                     continue

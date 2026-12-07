@@ -100,6 +100,7 @@ def approved_plans(rec, film_no: int):
 
 
 def _plans_estimate(rec, film_no, plans, rates, cfg, takes):
+    # hosted shots (references/hosted-clips.md) are not Wan: they add no CU or Modal US$ here, their credits are capped on import
     return filmestimate.estimate(plans, rates, cli.stills_candidates(rec.root, cfg), cli.FILM_ESTIMATE_WAN_RES,
                                  takes, film=film_no, slug=rec.data["title_slug"], worst=True)
 

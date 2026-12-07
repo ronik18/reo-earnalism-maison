@@ -1432,7 +1432,7 @@ def check_film_plan(spec: dict, plan: dict, covered=()) -> None:
     wan shot has at least one item here or in another active film_clips job of the scene (`covered`: their shot
     numbers; several takes of a shot are allowed). Raises ValueError otherwise."""
     from . import shotplan
-    wan = {s["n"]: s for s in plan["shots"] if s["motion"] == "wan"}
+    wan = {s["n"]: s for s in plan["shots"] if s["motion"] == "wan"}   # never a `hosted` shot: its clip is imported, not generated
     need = shotplan.render_frames(plan["shots"])
     taken = set()
     items = _film_items(spec)

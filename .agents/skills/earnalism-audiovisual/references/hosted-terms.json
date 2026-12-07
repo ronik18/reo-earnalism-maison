@@ -1,0 +1,12 @@
+{
+  "schema": "eav.hosted-terms/1",
+  "note": "One entry per allowed hosted model. Nothing hosted is imported until the owner has read the model's terms and filled terms_version (the version or date label of the terms as read), read_on (YYYY-MM-DD), read_by (who read them) and commercial_use (true only if the terms allow commercial use of the outputs for Maison films; false refuses the model). eav states no provider terms and never fills these fields. Owner approval of the route: 7 Dec 2026; terms still open.",
+  "models": {
+    "minimax-h3": {"provider": "vidIQ", "resolution": "768p", "source_size": "1344x768",
+                   "terms_version": null, "read_on": null, "read_by": null, "commercial_use": null},
+    "veo-3.1-lite": {"provider": "vidIQ", "resolution": "720p", "source_size": "1280x720",
+                     "terms_version": null, "read_on": null, "read_by": null, "commercial_use": null},
+    "veo-3.1-fast": {"provider": "vidIQ", "resolution": "720p", "source_size": "1280x720",
+                     "terms_version": null, "read_on": null, "read_by": null, "commercial_use": null}
+  }
+}

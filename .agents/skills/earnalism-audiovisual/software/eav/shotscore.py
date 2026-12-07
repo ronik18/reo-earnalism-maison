@@ -713,7 +713,7 @@ def gather(rec, film) -> dict:
         stills, why = stills_of_scene(rec, t, sid)
         takes = {}
         for s in sp.get("shots") or []:
-            if s.get("motion") == "wan":
+            if s.get("motion") in ("wan", "hosted"):   # shotplan.CLIP_MOTIONS: a hosted clip is a film_clips take too
                 if clip_items is None:
                     clip_items = cli._film_clip_items(rec, t)
                 takes[s["n"]] = takes_of_shot(rec, t, sid, s["n"], clip_items)

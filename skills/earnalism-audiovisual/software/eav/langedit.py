@@ -150,6 +150,10 @@ def parent_media(parent_rec, film_no: int, sid: str) -> dict:
     for s in sp["shots"]:
         n, key = s["n"], f"{sid}-{s['n']}"
         m = {"motion": s["motion"], "still": None, "clip": None, "depth": None}
+        if s["motion"] == "hosted":   # a hosted clip is imported by hash per language (terms, credit caps, gates), never copied
+            raise MissingMedia(f"shot {n} of scene {sid} is a hosted shot: hosted clips are not carried to a derived "
+                               "language in v1; plan the derived language's shot as glide or static, or import its own "
+                               "hosted clip with import-hosted (references/hosted-clips.md)")
         if s["motion"] == "wan":
             try:
                 chain = film.pick_wan_clips([c["item"] for c in items.values()], sid, n)

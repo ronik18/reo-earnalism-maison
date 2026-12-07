@@ -25,6 +25,8 @@ WAN_TAKES = 2          # a Wan shot's first pass: two full chains (the recipe's 
 MAX_TAKES = 3
 
 
+# A hosted shot (shotplan motion "hosted", references/hosted-clips.md) is priced here as a still shot only: its clip costs
+# vidIQ credits (hosted.py caps them per film and month), never Colab/Modal CU, so it adds no Wan clip and no chain.
 def _shots(plan: dict, wan_res: str) -> list:
     """[(start, end, motion, clips, wan_res)] of a shot plan (shotplan.plan) or an R1-minimum plan (scenevoice.r1_min)."""
     shots = plan.get("shots") or []

@@ -48,7 +48,8 @@ def timeline(shot_plans) -> list:
     out, t0 = [], 0.0
     for sp in shot_plans:
         for s in sp.get("shots") or []:
-            asset = s.get("asset") or (f"wan:{_norm(s.get('subject')).casefold()}" if s.get("motion") == "wan" else None)
+            asset = s.get("asset") or (f"{s['motion']}:{_norm(s.get('subject')).casefold()}"
+                                       if s.get("motion") in ("wan", "hosted") else None)   # a clip shot (shotplan.CLIP_MOTIONS)
             out.append({"scene": sp["scene_id"], "n": s["n"], "start": round(t0 + s["start"], 3),
                         "end": round(t0 + s["end"], 3), "motion": s.get("motion"), "asset": asset})
         t0 += float(sp["seconds"])
@@ -184,7 +185,7 @@ PARALLAX_MIN_SHARE = 0.6   # house target (reference benchmark SoRVrgoNmwM moves
 
 def parallax_share(shot_plans) -> dict:
     """How much of the picture moves in depth. Over the film's still shots (motion glide or static; Wan clips move on
-    their own): `layered` are glides with a depth map (camera.flat not set), `flat` are single-layer glides (faces,
+    their own, hosted clips likewise: neither counts here): `layered` are glides with a depth map (camera.flat not set), `flat` are single-layer glides (faces,
     close-ups) and `static` do not move. `share` is layered / still shots; `ok` when it reaches PARALLAX_MIN_SHARE."""
     layered = flat = static = 0
     for sp in shot_plans:

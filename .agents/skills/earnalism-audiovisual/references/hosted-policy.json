@@ -1,0 +1,5 @@
+{
+  "schema": "eav.hosted-policy/1",
+  "note": "usd_per_credit is the owner's vidIQ credit-to-dollar rate counted against the US$10 per-title cap. The owner has not given one (7 Dec 2026), so it is null and the import reports the dollar check as unchecked. The credit caps (900 per film, 3,600 per month) are hard refusals in code, not settings here.",
+  "usd_per_credit": null
+}

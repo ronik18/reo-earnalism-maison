@@ -478,6 +478,7 @@ DISSOLVE_S = 0.8                # a "dissolve" transition_in; "cut" and "match" 
 TITLE_S, CREDITS_S = 4.0, 5.0
 FRAME = (1920, 1080)
 GLIDE_KEYS = ("zoom", "pan_x", "pan_y", "ease", "near_gain", "zoom0", "flat", "sweep", "drain")
+CLIP_SCALE_W = 2016             # a clip is scaled to this width, then centre-cropped to FRAME (the overscan _encode_wan trims)
 NEAR_GAIN = 1.2                 # glide.render's default near-layer parallax gain
 ENCODE_PRESET = "medium"        # libx264 preset of the finished film (tests lower it for speed)
 # The finished film keeps every small residual: with the default deadzones x264 drops the 1-2 level per-frame change
@@ -574,7 +575,7 @@ def _encode_wan(clips, n: int, out: Path, fps: int):
     for k, c in enumerate(clips):
         args += ["-i", str(c)]
         trim = "trim=start_frame=1," if k else ""
-        chain.append(f"[{k}:v]{trim}setpts=PTS-STARTPTS,scale=2016:-2:flags=lanczos,crop={W}:{H},"
+        chain.append(f"[{k}:v]{trim}setpts=PTS-STARTPTS,scale={CLIP_SCALE_W}:-2:flags=lanczos,crop={W}:{H},"
                      f"fps={fps},setsar=1,format=yuv420p[c{k}]")
     chain.append("".join(f"[c{k}]" for k in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[cat]")
     chain.append(f"[cat]trim=end_frame={n},setpts=PTS-STARTPTS[v]")
@@ -585,6 +586,26 @@ def _encode_wan(clips, n: int, out: Path, fps: int):
                  "-preset", ENCODE_PRESET, "-crf", "15", "-pix_fmt", "yuv420p", "-r", str(fps), str(out)])
 
 
+def probe_clip(path) -> dict:
+    """{width, height, frames, fps (measured by ffprobe, never assumed), seconds} of a clip. `frames` counts packets, as
+    _probe_video does; `fps` is the stream's average frame rate (hosted clips are not always 24 fps)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height,avg_frame_rate,nb_read_packets", "-of", "json", str(path)],
+                       check=True, capture_output=True, text=True)
+    st = json.loads(r.stdout)["streams"][0]
+    num, _, den = str(st["avg_frame_rate"]).partition("/")
+    fps = float(num) / float(den or 1) if float(den or 1) else 0.0
+    frames = int(st["nb_read_packets"])
+    return {"width": int(st["width"]), "height": int(st["height"]), "frames": frames, "fps": fps,
+            "seconds": round(frames / fps, 6) if fps else 0.0}
+
+
+def frames_at_film_rate(frames: int, fps: float, film_fps: int = SHOT_FPS) -> int:
+    """How many film frames a clip of `frames` at `fps` plays after the `fps` filter of _encode_wan (a faster clip drops
+    frames, a slower one repeats them: never interpolated, never slowed): floor, so coverage is never over-counted."""
+    return int(math.floor(frames * film_fps / fps + 1e-6)) if fps else 0
+
+
 def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) -> Path:
     """One shot as a 1920x1080 clip of `shot["seconds"]` (whole frames), cached by sha256 of the shot's JSON,
     the hashes of its input files and CODE_VERSION: a hit never renders.
@@ -593,7 +614,7 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
             "seconds", the render length (the shot's span plus its dissolve halves, see edit_lengths); a glide
             may also carry camera zoom0/near_gain/pan_y/flat/sweep/drain (or a "glide" dict of the same).
     assets  glide: {"image", "depth"} (depth omitted with flat); static: {"image"}; wan: {"clips": [paths]},
-            a take and its continuations in order."""
+            a take and its continuations in order; hosted: {"clips": [one path]} (encoded as a wan clip)."""
     motion = shot.get("motion")
     seconds = shot.get("seconds")
     if not isinstance(seconds, (int, float)) or seconds <= 0:
@@ -611,6 +632,17 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
     elif motion == "static":
         if not assets.get("image"):
             raise ValueError(f"static shot {shot.get('n')} needs its still (assets['image'])")
+    elif motion == "hosted":
+        # a hosted clip covers its shot alone (one clip, no chain), at the film rate after its measured fps: never frozen,
+        # looped or slowed (references/hosted-clips.md)
+        if not assets.get("clips") or len(assets["clips"]) != 1:
+            raise ValueError(f"hosted shot {shot.get('n')} needs exactly one imported hosted clip; never replaced by a still")
+        p = probe_clip(assets["clips"][0])
+        have = frames_at_film_rate(p["frames"], p["fps"])
+        if have < n:
+            raise ValueError(f"hosted shot {shot.get('n')} renders {n} frames but its clip plays only {have} at "
+                             f"{SHOT_FPS} fps ({p['frames']} frames at {p['fps']:g} fps): a hosted clip never freezes, loops "
+                             "or slows; re-plan the shot shorter or import a longer clip")
     elif motion == "wan":
         if not assets.get("clips"):
             raise ValueError(f"wan shot {shot.get('n')} has no imported clip; never replaced by a still")
@@ -620,7 +652,7 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
                              f"clip(s)) plays only {have}: add a continuation item (continue_from) to the shot's "
                              "film_clips chain, or re-plan the shot shorter; a take never freezes on its last frame")
     else:
-        raise ValueError(f"shot {shot.get('n')} motion must be wan, glide or static, not {motion!r}")
+        raise ValueError(f"shot {shot.get('n')} motion must be wan, glide, static or hosted, not {motion!r}")
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
     out = cache_dir / f"{_shot_key(shot, assets, fps)}.mp4"

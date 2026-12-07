@@ -339,6 +339,7 @@ def _shot_limit(motion) -> float:
     """Longest a shot may run (shotplan R1/R2): a Wan shot up to SHOT_HARD_S, any other (glide, static) only
     GAP_S (R1: never more than 6 s with no new shot or Wan beat; R2's 8 s needs a Wan beat, so it never
     loosens that)."""
+    # a hosted shot is held to the ordinary limit like a glide: R1 refuses a hosted shot over GAP_S (one clip covers it alone)
     return _shotplan.SHOT_HARD_S if motion == "wan" else min(_shotplan.GAP_S, _shotplan.SHOT_MAX_S)
 
 

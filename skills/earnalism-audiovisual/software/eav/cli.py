@@ -209,10 +209,12 @@
                            {"timing": [{"start","end","text"}, ...]  measured clauses, re-timed narration seconds
                             (optional: else <scene>.timing.json of scene-timing, its length_s included),
                             "spine", "fidelity" (R7 note), "motifs": [...], "peak": {"shot": n, "at": s},
-                            "shots": [{"beats": [first, last], "subject", "framing", "motion": wan|glide|static,
+                            "shots": [{"beats": [first, last], "subject", "framing", "motion": wan|glide|static|hosted,
                               "layer": present|memory|imagined, "transition_in": cut|dissolve|match,
                               "bible_refs": [character keys], "camera": {"move","zoom","pan_x","ease"} (glide),
                               "wan_res": "1280x704"|"896x512" (wan), "actions": [one per 6 s] (a wan shot over 6 s),
+                              "hosted_res": "1344x768"|"1280x720" (hosted: a vidIQ clip imported by import-hosted, never
+                              a Wan shot; owner-approved 7 Dec 2026, references/hosted-clips.md),
                               "sound": {"sfx": [...], "music"},
                               "plants": [earlier shot n] (the peak shot),
                               "cut_at": seconds (optional: the cut before this shot, inside the measured pause that
@@ -247,6 +249,12 @@
                          own COMPLETE outputs manifest and inputs.zip); hand-copied files need a reason and are
                          traced; takes keep their motion verdict (gated now if none); a depth map binds only to the
                          still it was made from; picks, licences and provenance are recorded)
+  python3 -m eav.cli import-hosted --root <dir> --spec <hosted.json>
+                         (owner-approved hosted route, 7 Dec 2026, references/hosted-clips.md: a clip per `hosted` shot of one
+                         scene's APPROVED plan, made on vidIQ (MiniMax H3 768p, Veo 3.1 Lite/Fast 720p) from the picked still;
+                         re-hashed, refused unless the owner recorded the model's terms (references/hosted-terms.json),
+                         900 credits per film and 3,600 per month are hard caps, same motion and face gates and a drift
+                         check against the start still; 0 CU, no provider call)
   python3 -m eav.cli hold --root <dir> --film N --keys k1,k2,... [--clear]
                          (shots with no approved still: the film shows the scene's nearest approved still;
                          a picked edit of a held key releases that key)
@@ -340,7 +348,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
-from . import adopt, calibrate, cliptouch, compose, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, touchup, voicecheck
+from . import adopt, calibrate, cliptouch, compose, cue, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
                narration_join, preview, quality, shotscore, social)
 from .record import Record, sha256_file
@@ -2396,7 +2404,7 @@ def _colab_action(rec, job) -> str:
 # Scene states (cli.scene_state; eav orchestrate acts on them). Up to the mix: PRE_MIX_STATES, whose texts are
 # _scene_next's; after it: film --shots --scene, qc, the owner's review (`review`), accepted.
 PRE_MIX_STATES = ("voice", "timing", "paper_edit", "plan_review", "stills_build", "stills_run", "stills_pick",
-                  "clips_build", "clips_run", "music_build", "music_run", "cue")
+                  "clips_build", "clips_run", "hosted_import", "music_build", "music_run", "cue")
 POST_MIX_STATES = ("scene_film", "qc", "qc_fix", "scene_ready", "owner_review", "owner_changes", "accepted")
 
 
@@ -2548,6 +2556,13 @@ def scene_state(rec, root, i, sid) -> tuple:
                 + " and ".join(what) + f", then {PROG} job film_clips {r} --film {i} --rates <rates.json> --spec "
                 "clips.json (depth stills are filled in from the picks; split per 70-minute session; takes and depth "
                 f"maps that already exist: {PROG} adopt {r} --spec adopt.json, 0 CU)")
+    no_hosted = [s for s in sp["shots"] if s["motion"] == "hosted"
+                 and not any(c["item"].get("shot") == s["n"] and k.startswith(sid + "-") for k, c in items.items())]
+    if no_hosted:   # owner-approved hosted route (references/hosted-clips.md): root makes the clips; eav only imports them
+        return "hosted_import", (f"Make the hosted clip(s) of shot(s) {', '.join(str(s['n']) for s in no_hosted)} of scene "
+                f"{sid} on vidIQ from the picked stills (the model and size each shot's hosted_res allows), write hosted.json "
+                f"(schema {hosted.SPEC_SCHEMA}; references/hosted-clips.md), then {PROG} import-hosted {r} --spec hosted.json "
+                "(refused until the owner has recorded the model's terms; 0 CU)")
     if not (film_dir / "audio" / f"{sid}.mix.wav").is_file():
         music = [j for j in _jobs(rec) if j["kind"] == "music" and j["target"] == t and sid in _job_scenes(j)
                  and j["imported"] and not _ended(j)]
@@ -3389,7 +3404,8 @@ def _scene_picks(rec, t, sid) -> dict:
 
 
 def _still_shots(sp) -> list:
-    return [s for s in sp["shots"] if s["motion"] in ("glide", "static")]
+    """The shots that need a picked still: glide and static (the picture) and hosted (the start still of its clip)."""
+    return [s for s in sp["shots"] if s["motion"] in ("glide", "static", "hosted")]
 
 
 def _depth_shots(sp) -> list:
@@ -6337,7 +6353,7 @@ def _scene_face_media(rec, t, sid) -> tuple:
                 "sha256": sha256_file(path), "expect_face": _expects_face(shot)}
     for shot in sp.get("shots") or []:
         n = shot.get("n")
-        if shot.get("motion") == "wan":
+        if shot.get("motion") in shotplan.CLIP_MOTIONS:   # wan and hosted clips are judged alike
             if clip_items is None:
                 clip_items = _film_clip_items(rec, t)
             try:
@@ -6349,7 +6365,7 @@ def _scene_face_media(rec, t, sid) -> tuple:
                 f = rec.root / "film_clips" / clip_items[k]["job_id"] / "clips" / f"{k}.mp4"
                 (found.append(entry(n, "clip", k, f, shot)) if f.is_file()
                  else missing.append(f"shot {n}: clip {f} is missing"))
-        elif shot.get("motion") in ("glide", "static"):
+        elif shot.get("motion") in ("glide", "static"):   # a hosted shot's picked still is only its start still
             stem = f"{sid}-{n}"
             if stem in picked:
                 found.append(entry(n, "still", stem, picked[stem]["path"], shot))
@@ -6619,7 +6635,7 @@ def _shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps=No
     """Inputs of one shot: its imported Wan clip(s), or its picked still (C2: the scene's picks only, linked into
     stills_dir as <scene>-<n>) and, for a layered glide, the depth map made of exactly that still (C1)."""
     n = shot["n"]
-    if shot["motion"] == "wan":
+    if shot["motion"] in shotplan.CLIP_MOTIONS:
         try:
             keys = film.pick_wan_clips([c["item"] for c in clip_items.values()], sid, n, picks)
         except ValueError as e:
@@ -6876,7 +6892,7 @@ def _film_shots(args, rec, plan, t, scs):
             shot_spans.append({"scene_id": sid, "n": shot["n"], "motion": shot["motion"],
                                "start": round(film.TITLE_S + at + shot["start"], 3),
                                "end": round(film.TITLE_S + at + shot["end"], 3),
-                               **({"key": f"{sid}-{shot['n']}"} if shot["motion"] != "wan" else {})})
+                               **({"key": f"{sid}-{shot['n']}"} if shot["motion"] not in shotplan.CLIP_MOTIONS else {})})
             assets.append(_shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps, review))
             face_media += _shot_face_media(rec, t, sid, shot, assets[-1], scene_picks)
         mixes.append(scene_mix)
@@ -10666,7 +10682,9 @@ def _adopt_stills(rec, spec, base, sid, shots, load, everything, advisories):
         n = int(key.rpartition("-")[2]) if key.startswith(sid + "-") and key.rpartition("-")[2].isdigit() else None
         if n not in shots:
             raise adopt.Refused(f"still key {key!r} is not <scene>-<n> of a shot of scene {sid}")
-        if shots[n]["motion"] not in ("glide", "static"):
+        if shots[n]["motion"] == "hosted":   # its start still binds like any picked still; its clip only by import-hosted
+            pass
+        elif shots[n]["motion"] not in ("glide", "static"):
             raise adopt.Refused(f"shot {n} of scene {sid} is {shots[n]['motion']}: adopt its takes under \"clips\"")
         if not isinstance(entry, dict) or not entry.get("file"):
             raise adopt.Refused(f"{key}: an entry needs \"file\" (and \"job\", or a hand-copied file's \"reason\")")
@@ -10741,6 +10759,9 @@ def _adopt_clips(rec, spec, base, sid, sp, shots, load):
     need = shotplan.render_frames(sp["shots"])
     for n_s, entry in sorted((spec.get("clips") or {}).items(), key=lambda kv: int(kv[0])):
         n = int(n_s)
+        if n in shots and shots[n]["motion"] == "hosted":
+            raise adopt.Refused(f"clips entry {n_s}: shot {n} of scene {sid} is a hosted shot: its clip is imported only "
+                                f"by `{PROG} import-hosted` (hashes, terms, credit caps and gates; references/hosted-clips.md)")
         if n not in shots or shots[n]["motion"] != "wan":
             raise adopt.Refused(f"clips entry {n_s}: shot {n} of scene {sid} is not a wan shot of the approved plan")
         takes = entry.get("takes") if isinstance(entry, dict) else None
@@ -11047,6 +11068,160 @@ def cmd_adopt(args):
     if unbound:
         print(f"Note: glide still(s) {', '.join(unbound)} have no depth map yet; film --shots refuses them until a "
               "matching depth map is adopted or a depth-only film_clips job makes one.")
+    return 0
+
+
+def _hosted_gates(rec, key, path, shot, entry, still, overrides) -> dict:
+    """The face gate and the drift check of one hosted clip, as the film's own gates run them: a failure holds the clip
+    unless its reason is recorded in picks/gate-overrides.json ("faces:<key>" or "drift:<key>"). Identity runs in
+    `film --shots` on every clip, hosted ones included."""
+    expect_no_face, expect_face = bool(entry.get("expect_no_face")), _expects_face(shot)
+    if expect_no_face and expect_face:
+        raise adopt.Refused(f"{key}: expect_no_face contradicts the approved plan, which names a character or frames a "
+                            "person in this shot")
+    if not facegate.available():
+        raise adopt.Refused(f"{key}: OpenCV is not importable, so the face gate cannot run and nothing passed "
+                            "(pip install -r software/requirements-touchup.txt)")
+    gdir = rec.root / "hosted-gates" / key
+    res = facegate.gate(path, gdir, key=key, expect_face=expect_face and not expect_no_face, expect_no_face=expect_no_face)
+    out = {"face": {k: res.get(k) for k in ("pass", "needs_review", "notes", "expect_face", "expect_no_face",
+                                            "faces_found")}}
+    if not res["pass"]:
+        why = overrides.get(f"faces:{key}")
+        if not why:
+            raise adopt.Refused(f"{key} failed the face gate ({'; '.join(map(str, res['notes']))}); look at {gdir / (key + '.faces.png')} "
+                                f"and record why it stands in picks/gate-overrides.json ({{\"faces:{key}\": \"<reason>\"}}) "
+                                "or make another clip")
+        out["face"]["override"] = why
+    d = hosted.drift(path, still)
+    out["drift"] = d
+    if not d["pass"]:
+        why = overrides.get(f"drift:{key}")
+        if not why:
+            raise adopt.Refused(f"{key} drifted from its start still ({'; '.join(d['notes'])}); record why it stands in "
+                                f"picks/gate-overrides.json ({{\"drift:{key}\": \"<reason>\"}}) or make another clip")
+        d["override"] = why
+    return out
+
+
+def cmd_import_hosted(args):
+    """Owner-approved hosted route (7 Dec 2026): import vidIQ clips for the `hosted` shots of one scene's approved plan, by
+    hash, with the model's recorded terms, the credit caps and the same gates as a Wan take; 0 CU, no provider call."""
+    rec = _record(args.root)
+    spec_path = Path(args.spec)
+    spec = _json(spec_path)
+    base = spec_path.resolve().parent
+    if not isinstance(spec, dict) or spec.get("schema") != hosted.SPEC_SCHEMA or not isinstance(spec.get("scene"), str) \
+            or not isinstance(spec.get("clips"), list) or not spec["clips"]:
+        raise Stop(f"hosted.json needs schema {hosted.SPEC_SCHEMA}, \"scene\" and a non-empty \"clips\" list",
+                   "Fix hosted.json (references/hosted-clips.md) and rerun")
+    sid = spec["scene"]
+    args.scene = sid
+    plan = _plan(rec)
+    i = next((k for k, f in enumerate(plan["plan"]["films"], 1) if any(sc["scene_id"] == sid for sc in f["scenes"])), None)
+    if i is None:
+        raise Stop(f"scene {sid} is not in the plan", f"{PROG} status --root {rec.root}")
+    t = _film_target(i)
+    film_dir = rec.root / "film" / t
+    try:
+        sp = shotplan.require_approved(film_dir, sid)
+    except shotplan.NotApproved as e:
+        raise Stop(f"not imported: {e}", f"{PROG} plan-shots --root {rec.root} --film {i} --scene {sid} (approve it)")
+    shots, need = {s["n"]: s for s in sp["shots"]}, shotplan.render_frames(sp["shots"])
+    plan_sha = sha256_file(shotplan.paths(film_dir, sid)["plan"])
+    overrides = {}
+    gpath = rec.root / "picks" / "gate-overrides.json"
+    if gpath.is_file():
+        overrides = {k: v for k, v in _json(gpath).items() if isinstance(v, str) and v.strip()}
+    ledger = _ledger(rec, args)
+    credits = hosted.Credits(ledger)
+    title = rec.data["title_slug"]
+    try:
+        with ledger.locked():
+            rate = hosted.usd_per_credit()
+            picks = _scene_picks(rec, t, sid)
+            clips, items, files, rows, receipts, seen = {}, [], [], [], {}, set()
+            for entry in spec["clips"]:
+                n = entry.get("shot") if isinstance(entry, dict) else None
+                if isinstance(n, bool) or not isinstance(n, int) or n not in shots or shots[n]["motion"] != "hosted":
+                    raise adopt.Refused(f"clips entry shot {n!r}: not a hosted shot of the approved plan of scene {sid} "
+                                        "(`hosted` is set in the planner input and approved only by plan-shots --approve)")
+                if n in seen:
+                    raise adopt.Refused(f"shot {n} appears twice in hosted.json; import one clip per shot")
+                seen.add(n)
+                v = hosted.vet_entry(entry, base, n, shots[n], need[n])
+                key = entry.get("key") or f"{sid}-{n}h"
+                if not isinstance(key, str) or not key.startswith(sid + "-") or "/" in key or "\\" in key:
+                    raise adopt.Refused(f"shot {n}: key {key!r} must be <scene>-... with no path separator")
+                pick = picks.get(f"{sid}-{n}")
+                if pick is None:
+                    raise adopt.Refused(f"shot {n}: no picked start still {sid}-{n}; a hosted clip is made from the owner's picked still")
+                if pick["sha256"] != entry["start_still_sha256"]:
+                    raise adopt.Refused(f"shot {n}: start_still_sha256 {entry['start_still_sha256'][:12]}... is not the picked "
+                                        f"still {sid}-{n} ({pick['sha256'][:12]}...)")
+                gates = _hosted_gates(rec, key, v["path"], shots[n], entry, pick["path"], overrides)
+                r = v["receipt"]
+                r["gates"] = gates
+                r["key"] = key
+                receipts[str(n)] = r
+                lic = {"model": f"{hosted.PROVIDER}/{r['model']}", "licence": "hosted-terms", "terms": r["terms"]}
+                clips[str(n)] = {"source": {"origin": "hosted", "provider": hosted.PROVIDER, "model": r["model"],
+                                            "job_id": r["vidiq_job_id"], "kind": "hosted_clips",
+                                            "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"},
+                                 "takes": [{"key": key, "file": f"{key}.mp4", "sha256": v["sha256"],
+                                            "frames": r["source"]["frames"], "motion_gate": "gated on adoption"}],
+                                 "frames": r["film_frames_covered"], "needs_frames": r["needs_frames"], "licence": lic}
+                items.append({"key": key, "shot": n, "continue_from": None, "width": int(r["source"]["size"].split("x")[0]),
+                              "height": int(r["source"]["size"].split("x")[1]), "hosted": True, "model": r["model"],
+                              "source_job": r["vidiq_job_id"], "fps": r["source"]["fps"]})
+                files.append((v["path"], f"clips/{key}.mp4", v["sha256"], key, None))
+                rows.append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                             "month": hosted.month_of(entry["retrieved_at"]), "title": title, "film": t, "scene": sid,
+                             "shot": n, "key": key, "job_id": r["vidiq_job_id"], "credits": r["credits"],
+                             "model": r["model"], "clip_sha256": v["sha256"]})
+            binding = {"clips": clips, "depth": {}, "hosted": receipts}
+            jid = adopt.binding_id(sid, "hosted", {"binding": binding, "plan_sha256": plan_sha, "target": t})
+            if jid in {j["job_id"] for j in _jobs(rec)}:
+                print(f"Already imported for scene {sid}: {jid}; nothing changed (0 CU, no credits counted again).")
+                return 0
+            totals = credits.check(rows, title, t, rate)
+            for r_ in rows:
+                r_["adoption_job"] = jid
+            doc = {"schema": adopt.SCHEMA, "job_id": jid, "kind": "film_clips", "target": t, "scene": sid,
+                   "plan_sha256": plan_sha, "binding": binding, "job": {"scene": sid, "items": items}, "spent_cu": 0,
+                   "hosted": {"credits": sum(r_["credits"] for r_ in rows), "caps": totals},
+                   "spec": {"path": _relpath(spec_path, rec.root), "sha256": sha256_file(spec_path)}}
+            credits.append(rows)   # counted first: a failed write below takes them back, so the cap never under-counts
+            try:
+                gates = _adopt_write(rec, t, sid, jid, "film_clips", doc, files, overrides, None)
+            except BaseException:
+                credits.remove([r_["job_id"] for r_ in rows])
+                raise
+            try:
+                hosted.log_decision(rec.root, hosted.decision_row(
+                    sid, t, [r_["key"] for r_ in rows], sum(r_["credits"] for r_ in rows),
+                    f"film_clips/{jid}/ (adoption jobs/{jid}/adoption.json); credit ledger {credits.path.name}", totals))
+            except OSError as e:
+                print(f"WARNING: the decisions.jsonl row could not be written ({e}); write it with scripts/decide.py")
+    except adopt.Refused as e:
+        raise Stop(f"not imported: {e}. Nothing more was written", "Fix hosted.json (or the clip it names) and rerun; "
+                   "a hosted clip is never imported past its terms, caps or gates")
+    for r in receipts.values():
+        g, geo = r["geometry"], r["geometry"]
+        print(f"Imported hosted clip {r['key']} ({r['model']} {r['resolution']}, vidIQ job {r['vidiq_job_id']}, "
+              f"{r['credits']} credits): {r['source']['size']} at {r['source']['fps']:g} fps, covers "
+              f"{r['film_frames_covered']} film frames (needs {r['needs_frames']}); scaled x{geo['scale_factor']:g}, centre "
+              f"crop {geo['crop_px_each_side']['x']}px/{geo['crop_px_each_side']['y']}px each side; terms "
+              f"{r['terms']['terms_version']} read {r['terms']['read_on']} by {r['terms']['read_by']}; drift first "
+              f"{r['gates']['drift']['first_mad']}, last {r['gates']['drift']['last_hist']}")
+    for key, g in gates:
+        if g.get("needs_review") or g.get("pass") is False:
+            print(f"MOTION REVIEW {key}: {'; '.join(map(str, g.get('notes') or [])) or 'needs review'}; look at its contact "
+                  "sheet before the owner sees the cut.")
+    print(f"Credits: film {totals['film_credits_after']}/{totals['film_cap']}; month "
+          f"{json.dumps(totals['month_credits_after'])}/{totals['month_cap']}; dollar check "
+          + (f"US${totals['usd']['title_usd_after']:g} of US${totals['usd']['cap_usd']:g}" if totals["usd"]["checked"]
+             else totals["usd"]["reason"]) + ".")
     return 0
 
 
@@ -11557,7 +11732,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "modal-fetch": cmd_modal_fetch, "r2-probe": cmd_r2_probe, "modal-replay": cmd_modal_replay,
             "film": cmd_film, "reel": cmd_reel, "qc": cmd_qc, "status": cmd_status,
             "bundle-audio": cmd_bundle_audio,
-            "bundle-film": cmd_bundle_film, "adopt": cmd_adopt, "preview": cmd_preview, "social": cmd_social,
+            "bundle-film": cmd_bundle_film, "adopt": cmd_adopt, "import-hosted": cmd_import_hosted, "preview": cmd_preview, "social": cmd_social,
             "score": cmd_score, "film-score": cmd_film_score, "review": cmd_review,
             "orchestrate": cmd_orchestrate,
             "packaging": lambda a: _growth("packaging", "cmd_packaging", a),
@@ -11816,6 +11991,11 @@ def _parser():
                    "the reason is recorded in the pick and its event)")
     s.add_argument("--override-fail", action="append", metavar="KEY=reason",
                    help="pick a candidate whose gate is a certain fail (repeatable; the reason is recorded)")
+    s = add("import-hosted", help="import vidIQ hosted clips (MiniMax H3 768p, Veo 3.1 Lite/Fast 720p) for the hosted shots of "
+                                  "one scene's approved plan, by hash, with recorded terms, credit caps and the Wan gates; 0 CU")
+    s.add_argument("--spec", required=True, help=f"hosted.json {{\"schema\": \"{hosted.SPEC_SCHEMA}\", \"scene\", \"clips\": "
+                    "[{shot, provider, model, resolution, prompt, start_still_sha256, job_id, credits, file, sha256, "
+                    "retrieved_at}]}")
     s = add("adopt", help="bind already-imported media (stills, Wan takes, depth maps, music) to one scene's approved "
                           "shots, verified by sha256, with recorded picks, licences and provenance; 0 CU")
     s.add_argument("--spec", required=True, help='adopt.json {"scene", "sources", "stills", "clips", "depth", "music"}')
@@ -12251,7 +12431,7 @@ def main(argv=None) -> int:
     return 0
 
 
-SCENE_ROUTE = ("status", "film", "adopt", "import-take", "scene-timing", "plan-shots", "cue", "review")   # G6: --scene scopes Next:
+SCENE_ROUTE = ("status", "film", "adopt", "import-hosted", "import-take", "scene-timing", "plan-shots", "cue", "review")   # G6: --scene scopes Next:
 
 
 def _route_scene(args):
