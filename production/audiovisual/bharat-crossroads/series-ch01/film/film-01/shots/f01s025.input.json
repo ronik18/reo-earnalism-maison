@@ -1,10 +1,10 @@
 {
  "spine": "Nehru died on 27 May 1964; the mountains, Kashmir, Pakistan and China remained, and his institutions passed to men who inherited not the dream's first music but its unfinished accounts.",
- "fidelity": "Checked against f01s025's text and the neighbours f01s024 (his last years) and f01s026 (the silence after the mourning, the question of Shastri): Nehru's death is a rose on a white cloth and a crowd seen from behind (no body, no bier, no face); the four 'remained' lines are four landscapes with no borders, troops or claims drawn (Kashmir is a lake with a shikara, Pakistan only a river's far bank, China the plateau beyond the ridges): no on-screen claim beyond the book's words; the institutions are Parliament under clouds; 'men who had not stood at midnight in 1947' is the empty midnight square (memory, dissolves); the inheritance is hands passing the ledger (no faces; the second pair is not identified as anyone). No lettering or numerals (the date is only spoken). Light: grey morning, cold landscapes, grey Parliament, night memory, warm lamp; the tail stays in the dark room with one lamp, which f01s026 opens into as night over Delhi. Timing: breath_min 0.12 by grant_breath.py: the measured breaths plus one -30 dB pause 23.262-23.389 s (0.127 s, inside 'The institutions Nehru had | built ...', the only pause that keeps the shot under 6 s with the largest floor); even-rate placement, up to about 1 s. Peak at 29.2 s (82%) on 'men who inherited', hosted, planted by Parliament and the midnight memory; music silence.",
+ "fidelity": "Checked against f01s025's text and the neighbours f01s024 (his last years) and f01s026 (the silence after the mourning, the question of Shastri): Nehru's death is a rose on a white cloth and a crowd seen from behind (no body, no bier, no face); the four 'remained' lines are four landscapes with no borders, troops or claims drawn (Kashmir is a lake with a shikara, Pakistan only a river's far bank, China a brown high-altitude plain beyond the ridges, snowless, a still salt lake (distinct from the cold blue-grey ridges of shot 3)): no on-screen claim beyond the book's words; the institutions are Parliament under clouds; 'men who had not stood at midnight in 1947' is the empty midnight square (memory, dissolves); the inheritance is one forearm in a white cotton sleeve pushing a blank-ruled ledger toward a second pair of hands resting still (no faces; the second pair is not identified as anyone). No lettering or numerals (the date is only spoken). Light: grey morning, cold landscapes, grey Parliament, night memory, warm lamp; the tail stays in the dark room with one lamp, which f01s026 opens into as night over Delhi. Timing: breath_min 0.12 by grant_breath.py: the measured breaths plus one -30 dB pause 23.262-23.389 s (0.127 s, inside 'The institutions Nehru had | built ...', the only pause that keeps the shot under 6 s with the largest floor); even-rate placement, up to about 1 s. Peak at 29.2 s (82%) on 'men who inherited', hosted, planted by Parliament and the midnight memory; music silence.",
  "motifs": [
   "the red rose (f01s024's vase), now laid on a folded white cloth",
   "midnight 1947 (f01s024's hosted memory), now an empty square at midnight with the lights still strung",
-  "the open ledger (f01s022), now slid across the Atlas Table from one pair of hands to another: the unfinished accounts"
+  "the open ledger (f01s022), now pushed across the Atlas Table by one forearm to hands resting still: the unfinished accounts"
  ],
  "shots": [
   {
@@ -26,7 +26,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "silence"
+    "music": "low drone"
    }
   },
   {
@@ -34,7 +34,7 @@
     1,
     2
    ],
-   "subject": "a vast crowd dressed in white seen from far behind lining a broad New Delhi avenue, a slow procession far ahead in the haze, grey morning light, May 1964",
+   "subject": "a vast crowd dressed in white seen from far behind lining a broad New Delhi avenue, a slow procession far ahead in the haze, grey morning light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -50,7 +50,7 @@
     "sfx": [
      "hushed crowd"
     ],
-    "music": "drone"
+    "music": "lament"
    }
   },
   {
@@ -75,7 +75,7 @@
     "sfx": [
      "mountain wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -99,7 +99,7 @@
     "sfx": [
      "water lapping"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -123,7 +123,7 @@
     "sfx": [
      "river flowing"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -131,15 +131,14 @@
     9,
     11
    ],
-   "subject": "the high brown Tibetan plateau seen beyond a line of snow ridges, vast and empty under a pale sky, cold blue-grey light",
+   "subject": "a vast brown high-altitude plain of bare dry ground under a pale sky, a still salt lake, far low ridges",
    "framing": "wide",
    "motion": "glide",
    "camera": {
-    "move": "pull_out",
-    "zoom": -0.05,
+    "move": "push_in",
+    "zoom": 0.04,
     "pan_x": 0.0,
-    "ease": "both",
-    "zoom0": 1.17
+    "ease": "both"
    },
    "layer": "present",
    "transition_in": "cut",
@@ -148,7 +147,7 @@
     "sfx": [
      "high plateau wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -170,7 +169,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -178,7 +177,7 @@
     13,
     13
    ],
-   "subject": "an empty square before a colonnaded building at midnight, strings of small lights still hanging between the columns, the tricolour high on its staff against the night sky, memory of August 1947",
+   "subject": "an empty square before a colonnaded building at midnight, strings of small lights still hanging between the columns, the tricolour high on its staff against the night sky, a memory of an old night",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -192,7 +191,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -200,7 +199,7 @@
     14,
     15
    ],
-   "subject": "two pairs of hands on a broad wooden desk under a brass desk light, an older hand in a white sleeve sliding an open plain ledger across the desk to a second pair of hands, warm paper, ink-blue lines, brass",
+   "subject": "one forearm in a white cotton sleeve pushing an open blank-ruled plain ledger across a wooden desk under a brass desk light toward a second pair of hands resting flat and still at the desk edge",
    "framing": "close-up",
    "motion": "hosted",
    "hosted_res": "1280x720",
@@ -211,7 +210,7 @@
     "sfx": [
      "paper sliding on wood"
     ],
-    "music": "silence"
+    "music": "lament, silence at the peak"
    },
    "plants": [
     7,
@@ -234,7 +233,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   }
  ],

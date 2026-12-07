@@ -21,7 +21,7 @@
       "sound": {
         "vo": "His ledger is therefore neither hagiography nor indictment.",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -46,7 +46,7 @@
         "sfx": [
           "valley wind"
         ],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -65,12 +65,12 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "an empty horseshoe-shaped council table in a large wood-panelled chamber, rows of blue upholstered chairs, a single plain folder resting at one seat, soft overhead light, 1950s",
+      "subject": "an empty horseshoe-shaped council table in a large wood-panelled chamber, rows of blue upholstered chairs, a single plain folder resting at one seat, soft overhead light, mid-century",
       "bible_refs": [],
       "sound": {
         "vo": "but accepted an international process that later governments would resist.",
         "sfx": [],
-        "music": "drone"
+        "music": "tense drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -89,12 +89,12 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "an unlettered hand-inked map of the Deccan and the western coast of India on warm paper, two small brass weights set on it, one inland and one on the coast, flat artwork seen from directly above",
+      "subject": "a hand-inked map fragment of the Deccan plateau and a coast wash on warm paper, ridge hachures and river lines fading into blank paper, two small brass weights set on it, one inland and one near the coast, flat artwork seen from directly above",
       "bible_refs": [],
       "sound": {
         "vo": "On Hyderabad and Goa,",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -105,20 +105,20 @@
       "end": 17.057,
       "framing": "insert",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": -0.04,
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
         "ease": "both",
         "flat": true
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the hand-inked map of India on warm paper, a fine ink-blue line drawn around the whole Union, a dip pen lifting from it, flat artwork seen from directly above",
+      "subject": "a close crop of warm paper where small ochre and teal patches are joined by one fine ink-blue line, a dip pen lifting from the line, flat artwork seen from directly above",
       "bible_refs": [],
       "sound": {
         "vo": "he consolidated the Union",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -142,7 +142,7 @@
       "sound": {
         "vo": "but left historical controversies over force, legitimacy,",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -160,14 +160,14 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Indian soldiers in pale blue UN helmets seen from behind beside a propeller transport aircraft on a dusty airfield, 1950s, bright hard sunlight",
+      "subject": "Indian soldiers in pale blue helmets seen from behind beside a propeller transport aircraft on a dusty hot airfield, bright hard sunlight, one palm at the edge of the field",
       "bible_refs": [],
       "sound": {
         "vo": "and aftermath. On Korea and Congo, India gained diplomatic stature through UN roles.",
         "sfx": [
           "propeller aircraft idling"
         ],
-        "music": "drone"
+        "music": "tense drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -185,14 +185,14 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a 1950s valve radio glowing amber on a ministry desk at night beside a plain folded newspaper, dark room, single warm source",
+      "subject": "a valve radio with a blank amber dial glowing on a ministry desk at night beside a plain folded paper seen from its blank back, dark room, single warm source",
       "bible_refs": [],
       "sound": {
         "vo": "On Suez and Hungary,",
         "sfx": [
           "radio static"
         ],
-        "music": "drone"
+        "music": "lament"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -215,7 +215,7 @@
       "sound": {
         "vo": "non-alignment revealed both moral ambition and strategic inconsistency.",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -241,7 +241,7 @@
         "sfx": [
           "running water, faint"
         ],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -259,14 +259,14 @@
       },
       "motion": "hosted",
       "wan_res": null,
-      "subject": "a broad river pouring through the open steel gates of a long barrage, white spray and foam, wide water calm downstream, morning light, Punjab plain",
+      "subject": "a broad river pouring through the open steel gates of a long barrage, plain unmarked piers, white spray and foam, wide water calm downstream, morning light, Punjab plain",
       "bible_refs": [],
       "sound": {
         "vo": "he accepted material compromise for durable risk reduction.",
         "sfx": [
           "rushing water"
         ],
-        "music": "silence"
+        "music": "low drone, silence at the peak"
       },
       "layer": "present",
       "transition_in": "cut",
@@ -295,7 +295,7 @@
         "sfx": [
           "mountain wind"
         ],
-        "music": "drone"
+        "music": "cold drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -318,7 +318,7 @@
       "sound": {
         "vo": "",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -333,7 +333,7 @@
     "the brass balance scale from f01s021, now tipped: one pan low with a heavy weight, one high with a single sheet",
     "the 1962 ridge in cold blue-grey, now with a new mountain road climbing below the empty post (the correction)"
   ],
-  "fidelity": "Checked against f01s022's text and the neighbours f01s021 (the legacy) and f01s023 (the same temperament, failures and achievements): sensitivity rule followed, Kashmir, Hyderabad, Goa and 1962 get no on-screen claim beyond the book's words: Kashmir is a landscape with a distant camp (stabilisation) and an empty council table (the international process), Hyderabad and Goa are two brass weights on an unlettered map and a line drawn round the Union, the 'controversies over force, legitimacy, and aftermath' are archive files, never violence; Korea and Congo are UN-helmeted soldiers seen from behind; Suez and Hungary (1956) a radio and a plain newspaper; the tipped scale is 'moral ambition and strategic inconsistency'; the Indus is a river map and a barrage (peak); China is the empty ridge post with a new road (defeat and correction), no combat. No faces, no named person on screen, no lettering or numerals. Light: warm table (1, 9, 11, tail), daylight landscapes, one cold ridge (12), the tail returns to the warm ledger for f01s023's balance. Timing: rows split under breath_min 0.15 by grant_breath.py on the measured breaths plus one -30 dB pause 16.941-17.173 s (0.232 s, after 'he consolidated the Union'); split-row texts set by hand to the clause boundaries (words unchanged), even-rate placement, pictures may sit up to about 1 s off; shot 7 opens on 'and aftermath.' (the tail of the Hyderabad sentence) because no measured pause separates it from 'On Korea and Congo'. Peak at 39.0 s (80%) on 'durable risk reduction', hosted, planted by the Indus map; music silence under rushing water.",
+  "fidelity": "Checked against f01s022's text and the neighbours f01s021 (the legacy) and f01s023 (the same temperament, failures and achievements): sensitivity rule followed, Kashmir, Hyderabad, Goa and 1962 get no on-screen claim beyond the book's words: Kashmir is a landscape with a distant camp (stabilisation) and an empty council table (the international process), Hyderabad and Goa are two brass weights on a hand-inked Deccan-and-coast map fragment, and small patches joined by one ink line on a paper crop (no outline of India, no frontier), the 'controversies over force, legitimacy, and aftermath' are archive files, never violence; Korea and Congo are Indian soldiers in pale blue helmets seen from behind at a hot airfield (no theatre named); Suez and Hungary a radio with a blank dial and a plain folded paper seen from its blank back; the tipped scale is 'moral ambition and strategic inconsistency'; the Indus is a river map and a barrage (peak); China is the empty ridge post with a new road (defeat and correction), no combat. No faces, no named person on screen, no lettering or numerals. Light: warm table (1, 9, 11, tail), daylight landscapes, one cold ridge (12), the tail returns to the warm ledger for f01s023's balance. Timing: rows split under breath_min 0.15 by grant_breath.py on the measured breaths plus one -30 dB pause 16.941-17.173 s (0.232 s, after 'he consolidated the Union'); split-row texts set by hand to the clause boundaries (words unchanged), even-rate placement, pictures may sit up to about 1 s off; shot 7 opens on 'and aftermath.' (the tail of the Hyderabad sentence) because no measured pause separates it from 'On Korea and Congo'. Peak at 39.0 s (80%) on 'material compromise' (the barrage gates open as the sentence turns on 'durable risk reduction' two words later), hosted, planted by the Indus map; music silence under rushing water.",
   "breath_min": {
     "seconds": 0.15,
     "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 4.816-5.267 s, 8.474-8.714 s, 12.98-13.432 s, 15.017-15.408 s, 16.941-17.173 s, 34.827-35.412 s, 41.034-41.456 s inside unpunctuated clauses, measured on voice/f01s022.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."

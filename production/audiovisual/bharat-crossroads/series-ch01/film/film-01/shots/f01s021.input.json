@@ -1,9 +1,9 @@
 {
  "spine": "A fair verdict weighs Nehru's lasting diplomatic habits and the India he left: survived, integrated, parliamentary, heard beyond its power, and its own camp.",
- "fidelity": "Checked against f01s021's text and the neighbours f01s020 (the wound of 1962) and f01s022 (his ledger, item by item): each listed habit and legacy gets a literal, non-partisan picture (conference room, threads of alliances with one pin apart, a lone compass, a negotiating table, a distant army column for 'force ... where deemed necessary' with no combat, an assembly hall for international legitimacy, unfinished border lines for unresolved disputes, a train at dawn for having survived Partition (no violence shown), the princely patchwork joined, Parliament's colonnade); no generated faces, no named person on screen; no lettering or numerals (maps, papers and ledger plain). Light: warm Atlas Table opens and closes the scene (meets f01s020's lantern and f01s022's ledger), daylight documentary inserts between. Timing: rows split under breath_min 0.15 (grant_breath.py, the timing file's measured breaths), even-rate word placement in split rows (up to about 1 s). Peak at 36.0 s (78%) on 'built parliamentary institutions', hosted, planted by the train (survival) and the joined map; music silence, pigeons' wings mark it.",
+ "fidelity": "Checked against f01s021's text and the neighbours f01s020 (the wound of 1962) and f01s022 (his ledger, item by item): each listed habit and legacy gets a literal, non-partisan picture (conference room, threads of alliances with one pin apart, a lone compass, top-down stacks of plain papers on a bare table (shot 5), a distant column of trucks and soldiers on a dusty open plain for 'force ... where deemed necessary' (no place named, no combat), an assembly hall for international legitimacy, a close crop of map paper with a dry pen and an ink blot for unresolved disputes (no border or frontier line drawn anywhere), a train at dawn for having survived Partition (no violence shown), the princely patchwork as ochre and teal washes joined by thin lines on a paper crop (no outline of India), Parliament's colonnade); no generated faces, no named person on screen; no lettering or numerals (maps, papers and ledger plain). Light: warm Atlas Table opens and closes the scene (meets f01s020's lantern and f01s022's ledger), daylight documentary inserts between. Timing: rows split under breath_min 0.15 (grant_breath.py, the timing file's measured breaths), even-rate word placement in split rows (up to about 1 s). Peak at 37.4 s (81%) as the colonnade pigeons lift on 'spoken beyond its material power' (start of the clause; was 36.0 s on 'built parliamentary institutions'), hosted, planted by the train (survival) and the joined map; music silence, pigeons' wings mark it.",
  "motifs": [
   "the Atlas Table, now holding a brass balance scale with level pans (a fair verdict), the scale that tips in f01s022",
-  "the hand-inked map of India, now a patchwork of princely territories joined into one inked outline (changed from the torn map of Asia in f01s020)",
+  "a hand-inked map fragment (ridges, rivers, coast washes fading into blank paper; never a frontier line) that returns at the Atlas Table, and a paper-crop patchwork of princely territories joined by thin lines (a CHANGED picture each time, changed from the torn fragment in f01s020)",
   "the brass compass (strategic autonomy) introduced here, standing on India at the end"
  ],
  "shots": [
@@ -12,7 +12,7 @@
     0,
     0
    ],
-   "subject": "a brass balance scale with two empty pans hanging level, standing on a hand-inked map of India on the Atlas Table, a broad wooden desk in the warm glow of a brass desk light, warm paper and ink-blue lines, brass, muted teal and ochre",
+   "subject": "a brass balance scale with two empty pans hanging level, standing on a hand-inked map fragment on the Atlas Table, a broad wooden desk under a brass desk light, ink-blue ridge hachures and coast washes fading into blank paper, brass, muted teal and ochre",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -26,7 +26,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -34,7 +34,7 @@
     1,
     1
    ],
-   "subject": "a long polished conference table in a high-ceilinged New Delhi ministry room, rows of empty leather chairs and plain blotters, tall shuttered windows letting in morning light, 1950s",
+   "subject": "a long polished conference table in a high-ceilinged New Delhi ministry room, rows of empty leather chairs and plain blotters, tall shuttered windows letting in morning light, mid-century",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -49,7 +49,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -72,7 +72,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -94,7 +94,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -102,8 +102,8 @@
     4,
     4
    ],
-   "subject": "a long negotiating table with two neat stacks of plain unlettered papers facing each other, two capped fountain pens laid parallel, empty chairs on both sides, soft afternoon light",
-   "framing": "medium shot",
+   "subject": "top-down close view of two neat stacks of plain unlettered papers facing each other across a bare wooden table, two capped fountain pens laid parallel, soft afternoon light",
+   "framing": "insert",
    "motion": "glide",
    "camera": {
     "move": "drift",
@@ -116,7 +116,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -124,7 +124,7 @@
     5,
     5
    ],
-   "subject": "a column of Indian Army trucks and soldiers seen from far behind on a dusty road across a dry Deccan plain, late 1940s, ochre dust and haze",
+   "subject": "a column of Army trucks and soldiers seen from far behind on a dusty road across a dry open plain, ochre dust and haze",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -140,7 +140,7 @@
     "sfx": [
      "distant truck engines"
     ],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -148,7 +148,7 @@
     6,
     6
    ],
-   "subject": "a vast assembly hall seen from the back rows, curved tiers of delegates' desks, distant seated delegates far below, tall walls of gold and teal, 1950s",
+   "subject": "a vast assembly hall seen from the back rows, curved tiers of delegates' desks, distant seated delegates far below, tall walls of gold and teal, mid-century",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -165,7 +165,7 @@
     "sfx": [
      "murmur of a large hall"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -173,7 +173,7 @@
     7,
     7
    ],
-   "subject": "the hand-inked map of India on warm paper, a few ink lines along the northern and western borders left unfinished and broken, a dry dip pen resting beside them, flat artwork seen from directly above",
+   "subject": "a close crop of hand-inked map paper, soft ridge hachures and river lines fading into blank paper, a dry dip pen resting across the blank part, one small ink blot beside it, flat artwork seen from directly above",
    "framing": "insert",
    "motion": "glide",
    "camera": {
@@ -188,7 +188,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -207,7 +207,7 @@
     "sfx": [
      "steam train"
     ],
-    "music": "drone"
+    "music": "bansuri"
    }
   },
   {
@@ -215,7 +215,7 @@
     9,
     9
    ],
-   "subject": "the hand-inked map of India on warm paper as a patchwork of many small ochre and teal territories, thin ink-blue lines joining them into one outline, flat artwork seen from directly above",
+   "subject": "a close crop of warm paper washed in a patchwork of many small ochre and teal patches, thin ink-blue lines joining them, the edges fading into blank paper, flat artwork seen from directly above",
    "framing": "insert",
    "motion": "glide",
    "camera": {
@@ -230,7 +230,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -249,7 +249,7 @@
     "sfx": [
      "pigeons' wings"
     ],
-    "music": "silence"
+    "music": "low drone, silence at the peak"
    },
    "plants": [
     9,
@@ -261,7 +261,7 @@
     12,
     12
    ],
-   "subject": "the hand-inked map of India alone at the centre of the desk, two large folded plain maps pushed to opposite edges, a brass compass standing on India on the Atlas Table, a broad wooden desk in the warm glow of a brass desk light, warm paper and ink-blue lines, brass, muted teal and ochre",
+   "subject": "a hand-inked map fragment alone at the centre of the desk, ridge hachures and river lines fading into blank paper, two large folded plain maps pushed to opposite edges, a brass compass standing at its centre, a broad wooden desk under a brass desk light, brass, muted teal and ochre",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -276,7 +276,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -295,13 +295,13 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   }
  ],
  "peak": {
   "shot": 11,
-  "at": 36.0
+  "at": 37.4
  },
  "timing": [
   {

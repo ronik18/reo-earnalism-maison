@@ -1,10 +1,10 @@
 {
  "spine": "Nehru's achievements and failures came from one temperament: law, anti-colonialism, centralisation and suspicion of militarism each gave India something and each cost it something.",
- "fidelity": "Checked against f01s023's text and the neighbours f01s022 (the ledger) and f01s024 (the final years): each 'gave ... ; it also ...' pair is a pair of pictures: law = an international court, law lacking enforcement = a lone boundary post on a bare plateau; anti-colonialism = a 1950s Asian-African style conference seen from behind (no named conference claimed), the older lens of empire = a Victorian lens on a colonial survey map, new power realities = new roads and airstrips inked over it; centralisation = one desk holding every file, less friction = an empty corridor to one lit door; democracy protected = a village ballot box (peak), underestimated preparedness = canvas shoes and old rifles in a snow hut (a well-documented 1962 image, no claim beyond the words). Nehru only as a pencil sketch (shot 2). No generated faces, no lettering or numerals. Light: warm table and interiors, cold plateau and hut; the tail's low gold sun on frost hands to f01s024's late-afternoon light. Timing: breath_min 0.15 by grant_breath.py on the measured breaths plus two -30 dB pauses, 3.302-3.537 s (0.235 s, before 'because') and 24.392-24.741 s (0.349 s, before 'when new power realities'); even-rate placement, up to about 1 s. Peak at 37.6 s (79%) on 'a fragile democracy', planted by the boundary post (law without force); music silence.",
+ "fidelity": "Checked against f01s023's text and the neighbours f01s022 (the ledger) and f01s024 (the final years): each 'gave ... ; it also ...' pair is a pair of pictures: law = an international court, law lacking enforcement = a lone boundary post on a bare plateau; anti-colonialism = a row of delegates' desks with small plain cloth flags, every seat empty (no named conference claimed), the older lens of empire = a Victorian lens on a colonial survey map, new power realities = a changed hand-inked fragment with new roads and airstrips over an old sepia one (no frontier line); centralisation = one desk holding every file, less friction = an empty corridor to one lit door; democracy protected = a village ballot box (peak), underestimated preparedness = a plain rack of bolt-action rifles and bare wall pegs in a snow hut (no claim about equipment, clothing or shortages: the book attributes none, so the picture shows only a cold, plain hut). Nehru only as a pencil sketch (shot 2). No generated faces, no lettering or numerals. Light: warm table and interiors, cold plateau and hut; the tail's low gold sun on frost hands to f01s024's late-afternoon light. Timing: breath_min 0.15 by grant_breath.py on the measured breaths plus two -30 dB pauses, 3.302-3.537 s (0.235 s, before 'because') and 24.392-24.741 s (0.349 s, before 'when new power realities'); even-rate placement, up to about 1 s. Peak at 37.6 s (79%) on 'a fragile democracy', planted by the boundary post (law without force, shot 4) and the lit open door (shot 9), whose light motivates the polling-room door; music silence.",
  "motifs": [
-  "the brass balance scale (level in f01s021, tipped in f01s022), now with its pans swinging gently as the verdict stays divided",
+  "the brass balance scale (level in f01s021, tipped in f01s022), now with its pans hanging almost level (a blank-faced coin against a dark stone) as the verdict stays divided",
   "Nehru as a pencil sketch (f01s020), now on 'the same temperament'",
-  "the 1962 ridge, now a lone boundary marker on a bare plateau (law without enforcement) and canvas shoes in a snow hut (preparedness)"
+  "the 1962 ridge, now a lone boundary marker on a bare plateau (law without enforcement) and a plain rifle rack in a snow hut (preparedness, no equipment claim)"
  ],
  "shots": [
   {
@@ -12,7 +12,7 @@
     0,
     0
    ],
-   "subject": "the brass balance scale with its two pans hanging almost level, one holding a dark stone and the other a bright brass coin on the Atlas Table, a broad wooden desk in the warm glow of a brass desk light, warm paper and ink-blue lines, brass, muted teal and ochre",
+   "subject": "the brass balance scale with its two pans hanging almost level, one holding a dark stone and the other a blank-faced bright brass coin on the Atlas Table, a broad wooden desk in the warm glow of a brass desk light, warm paper and ink-blue lines, brass, muted teal and ochre",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -26,7 +26,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -48,7 +48,7 @@
     "sfx": [
      "pencil on paper"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -71,7 +71,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -95,7 +95,7 @@
     "sfx": [
      "high plateau wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -103,7 +103,7 @@
     4,
     4
    ],
-   "subject": "a 1950s conference hall seen from the back rows, delegates seen from behind in many styles of dress, a row of plain coloured flags on stands at the front, warm light",
+   "subject": "a long row of delegates' desks seen from a low side angle, each with a small plain cloth flag on a brass stand and a microphone, sunlit curtains behind, every seat empty",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -119,7 +119,7 @@
     "sfx": [
      "murmur of a large hall"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -141,7 +141,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -149,7 +149,7 @@
     6,
     6
    ],
-   "subject": "a fresh hand-inked map in ink-blue laid over a faded sepia survey map, new roads and airstrips drawn across the old hills, flat artwork seen from directly above",
+   "subject": "a fresh hand-inked map fragment in ink-blue laid over a faded sepia survey map fragment, new roads and airstrips drawn across the old hills, edges fading into blank paper, flat artwork seen from directly above",
    "framing": "insert",
    "motion": "glide",
    "camera": {
@@ -164,7 +164,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -187,7 +187,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -209,7 +209,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "tense drone"
    }
   },
   {
@@ -217,7 +217,7 @@
     9,
     9
    ],
-   "subject": "a plain steel ballot box on a wooden table in a whitewashed village schoolroom, 1950s, a queue of villagers seen from behind at the open door, warm morning light",
+   "subject": "a plain steel ballot box on a wooden table in a whitewashed village schoolroom, mid-century, a queue of villagers seen from behind at the open door, warm morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -233,10 +233,11 @@
     "sfx": [
      "quiet footsteps"
     ],
-    "music": "silence"
+    "music": "bansuri, silence at the peak"
    },
    "plants": [
-    4
+    4,
+    9
    ]
   },
   {
@@ -244,7 +245,7 @@
     10,
     10
    ],
-   "subject": "a row of thin canvas shoes and cotton uniforms laid out beside old bolt-action rifles on a plank floor in a snowbound hut, frost on the window, cold blue-grey light",
+   "subject": "a plain wooden rack of bolt-action rifles beside a row of bare wall pegs on a plank wall inside a snowbound hut, frost on the window, cold blue-grey light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -261,7 +262,7 @@
     "sfx": [
      "wind against a hut"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -282,7 +283,7 @@
     "sfx": [
      "wind against a hut"
     ],
-    "music": "drone"
+    "music": "lament"
    }
   }
  ],

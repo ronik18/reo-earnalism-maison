@@ -17,12 +17,12 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a long table in a dim government records room, rows of plain buff files tied with faded red tape, an empty wooden chair pushed back, a brass desk light casting warm light, 1960s New Delhi, warm paper tones",
+      "subject": "rows of empty wooden desks under a high ceiling in a government ministry hall, plain buff files stacked at each, tall windows, flat grey daylight",
       "bible_refs": [],
       "sound": {
         "vo": "The emotional cost was not only institutional.",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -47,7 +47,7 @@
         "sfx": [
           "pencil on paper"
         ],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut",
@@ -70,12 +70,12 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "an unlettered hand-inked map of Asia on warm paper, ink-blue coastlines and rivers, a ring of small brass weights resting along its western edge, warm side light, flat artwork seen from directly above",
+      "subject": "a hand-inked fragment of a map of Asia on warm paper, ink-blue ridges in hachures, river lines and soft coast washes fading into blank paper at every edge, a ring of small brass weights resting along one edge, warm side light, flat artwork seen from directly above",
       "bible_refs": [],
       "sound": {
         "vo": "could avoid the brutal habits of European power politics.",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -93,14 +93,14 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a column of Indian soldiers in heavy greatcoats seen from far behind, walking down a snowbound Himalayan ridge at dawn, rifles slung, cold blue-grey light, 1962",
+      "subject": "a column of Indian soldiers in heavy greatcoats seen from far behind, walking down a snowbound Himalayan ridge at dawn, rifles slung, cold blue-grey light",
       "bible_refs": [],
       "sound": {
         "vo": "China’s attack did not merely defeat Indian formations;",
         "sfx": [
           "mountain wind"
         ],
-        "music": "drone"
+        "music": "cold drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -119,7 +119,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the same hand-inked map of Asia on warm paper, now torn in a long jagged line through the Himalaya, its torn edges curling, a brass weight lying on its side, flat artwork seen from directly above",
+      "subject": "a hand-inked torn fragment of a map of Asia on warm paper, ink-blue ridge hachures and river lines fading into blank paper, torn along a long jagged line, the torn edges curling, one brass weight lying on its side, flat artwork seen from directly above",
       "bible_refs": [],
       "sound": {
         "vo": "it wounded an idea.",
@@ -127,7 +127,7 @@
           "paper tearing",
           "mountain wind, fading"
         ],
-        "music": "drone"
+        "music": "cold drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -152,7 +152,7 @@
         "sfx": [
           "mountain wind"
         ],
-        "music": "silence"
+        "music": "cold drone, silence at the peak"
       },
       "layer": "present",
       "transition_in": "cut",
@@ -179,7 +179,7 @@
       "sound": {
         "vo": "Military defeat alone can be studied. Betrayal,",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -204,7 +204,7 @@
         "sfx": [
           "lantern flame"
         ],
-        "music": "drone"
+        "music": "lament"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -229,7 +229,7 @@
         "sfx": [
           "lantern flame"
         ],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -240,11 +240,11 @@
     "at": 24.9
   },
   "motifs": [
-    "the Atlas Table (warm paper, ink-blue lines, brass lamp), the film's spine, now carrying a hand-inked map of Asia that is then shown torn through the Himalaya",
+    "the Atlas Table (warm paper, ink-blue lines, brass lamp), the film's spine, now carrying a hand-inked map fragment of Asia (ridges, rivers, no frontier line) and then a changed, torn fragment",
     "the 1962 ridge in cold blue-grey, now an abandoned sandbagged post with snow streaming over it (no soldier, no weapon in use)",
     "Nehru as a pencil sketch drawn on screen (the film's only way to show him), here on his belief in a free Asia"
   ],
-  "fidelity": "Checked against f01s020's text and the neighbouring scenes f01s019 (the nation's pulse changes after 1962, Krishna Menon resigns, defence spending rises) and f01s021 (a fair verdict cannot reduce Nehru to 1962): no frame claims more than the book says; the war is shown only as a distant column walking (shot 4) and an empty post (shot 6), no combat, no casualties, no Chinese soldiers; Nehru appears only as the pencil sketch (shot 2); the 'idea' is the hand-inked map of Asia (shot 3) that is torn in shot 5 ('it wounded an idea'); 'Military defeat alone can be studied' is a sand table, 'Betrayal ... becomes folklore' villagers round a storyteller seen from behind (no faces); no lettering or numerals anywhere (maps unlettered, files plain). Light: warm records room and map (1-3), cold blue-grey ridge (4-7), warm lantern dusk (8-tail) handing to f01s021's warm Atlas Table. Timing: rows split under breath_min 0.15 (grant_breath.py, the timing file's own measured breaths); split-row words are placed at an even rate, so pictures may sit up to about 1 s off their words. Peak at 24.9 s (73%) on 'in Indian memory' inside the hosted ridge shot, planted by the torn map (shot 5); the music drops to silence there and only the wind remains.",
+  "fidelity": "Checked against f01s020's text and the neighbouring scenes f01s019 (the nation's pulse changes after 1962, Krishna Menon resigns, defence spending rises) and f01s021 (a fair verdict cannot reduce Nehru to 1962): no frame claims more than the book says; the war is shown only as a distant column walking (shot 4) and an empty post (shot 6), no combat, no casualties, no Chinese soldiers; Nehru appears only as the pencil sketch (shot 2); the 'idea' is a hand-inked map fragment of Asia (shot 3: ridges, rivers, coast washes, no frontier line) and a CHANGED, torn fragment in shot 5 ('it wounded an idea'), never claimed to be the same sheet; 'Military defeat alone can be studied' is a sand table, 'Betrayal ... becomes folklore' villagers round a storyteller seen from behind (no faces); no lettering or numerals anywhere (maps unlettered, files plain). Light: flat grey ministry hall (1) and warm map (3) (shot 2 is the sketch), cold blue-grey ridge (4-7), warm lantern dusk (8-tail) handing to f01s021's warm Atlas Table. Timing: rows split under breath_min 0.15 (grant_breath.py, the timing file's own measured breaths); split-row words are placed at an even rate, so pictures may sit up to about 1 s off their words. Peak at 24.9 s (73%) on 'in Indian memory' inside the hosted ridge shot, planted by the torn map (shot 5); the music drops to silence there and only the wind remains (music mood words per shot: low drone, cold drone on the ridge, lament for the village).",
   "breath_min": {
     "seconds": 0.15,
     "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.774-4.346 s, 9.782-9.946 s, 13.468-14.131 s, 19.503-20.18 s, 25.329-25.974 s, 29.423-29.738 s inside unpunctuated clauses, measured on voice/f01s020.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."

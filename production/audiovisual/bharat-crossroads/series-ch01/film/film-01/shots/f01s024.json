@@ -16,14 +16,14 @@
       },
       "motion": "sketch",
       "wan_res": null,
-      "subject": "a realistic pencil portrait of Jawaharlal Nehru in his last years drawn on warm paper from a public-domain photograph of the 1960s",
+      "subject": "a realistic pencil portrait of Jawaharlal Nehru in his last years drawn on warm paper from a public-domain photograph of his later years",
       "bible_refs": [],
       "sound": {
         "vo": "In the final years of his life, Nehru seemed older than his age.",
         "sfx": [
           "pencil on paper"
         ],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut",
@@ -45,12 +45,12 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the prime minister's office in South Block, a large desk with an empty high-backed chair, warm late-afternoon sun slanting across plain files and a red rose in a small vase",
+      "subject": "a large desk in the prime minister's office in South Block with an open plain file and an uncapped fountain pen on the blotter, the high-backed chair drawn out at an angle, a red rose in a small vase, warm late-afternoon sun slanting across",
       "bible_refs": [],
       "sound": {
         "vo": "The China war had not removed him from office,",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -65,16 +65,17 @@
         "zoom": -0.05,
         "pan_x": 0.0,
         "ease": "both",
-        "zoom0": 1.17
+        "zoom0": 1.17,
+        "drain": true
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the same office and empty chair, the sun gone, long cold blue shadows lying across the desk and the rose, grey window light",
+      "subject": "a large desk in the prime minister's office in South Block with an open plain file and an uncapped fountain pen on the blotter, the high-backed chair drawn out at an angle, a red rose in a small vase, the sun gone, long cold blue shadows lying across the desk and the rose, grey window light",
       "bible_refs": [],
       "sound": {
         "vo": "but it had altered the light around him.",
         "sfx": [],
-        "music": "drone"
+        "music": "cold drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -99,7 +100,7 @@
         "sfx": [
           "hush of a chamber"
         ],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -117,14 +118,14 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a black 1950s limousine with small flags on its fenders drawn up at the pillared portico of a white colonnaded residence, a doorman seen from behind, afternoon light",
+      "subject": "a black limousine of the early nineteen-sixties with small flags on its fenders drawn up at the pillared portico of a white colonnaded residence, a doorman seen from behind, afternoon light",
       "bible_refs": [],
       "sound": {
         "vo": "Foreign visitors still called.",
         "sfx": [
           "car door closing"
         ],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -142,12 +143,12 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a wooden desk tray stacked high with plain buff files tied with red tape, a clerk's hand in a white sleeve adding one more, warm light from a desk light",
+      "subject": "a wooden desk tray stacked high with plain buff files tied with red tape, a hand in a white sleeve resting flat on the stack, warm light from a desk light",
       "bible_refs": [],
       "sound": {
         "vo": "Files still came.",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -165,14 +166,14 @@
       },
       "motion": "hosted",
       "wan_res": null,
-      "subject": "a huge night crowd seen from behind before a lit colonnaded building, the Indian tricolour rising on a tall staff into the dark, strings of small lights, midnight August 1947",
+      "subject": "a large night crowd far from the camera, backs to us, before a floodlit sandstone colonnade, tricolours held aloft on poles, strings of small lights, tricolour pennants stirring in the wind",
       "bible_refs": [],
       "sound": {
         "vo": "Yet the man who had spoken of India awakening to freedom",
         "sfx": [
           "distant crowd cheering"
         ],
-        "music": "silence"
+        "music": "bansuri, silence at the peak"
       },
       "layer": "memory",
       "transition_in": "dissolve",
@@ -202,7 +203,7 @@
         "sfx": [
           "morning wind"
         ],
-        "music": "drone"
+        "music": "cold drone"
       },
       "layer": "present",
       "transition_in": "dissolve"
@@ -225,7 +226,7 @@
       "sound": {
         "vo": "",
         "sfx": [],
-        "music": "drone"
+        "music": "lament"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -236,11 +237,11 @@
     "at": 20.5
   },
   "motifs": [
-    "Nehru's office: the empty prime minister's chair and desk, whose light changes from warm to cold inside one scene",
-    "midnight 1947 (the tryst), a memory: the tricolour rising over a night crowd seen from behind; it returns emptied in f01s025",
+    "Nehru's office: the desk with an open file, uncapped pen, the chair drawn out and a red rose (a different object from the cap of f01s026 and the objects for other figures), whose light changes from warm to cold inside one scene",
+    "the night of independence, a memory: a night crowd far off with tricolours held aloft; it returns emptied in f01s025",
     "Raisina Hill and Parliament (f01s021's colonnade), now the Lok Sabha chamber and the Secretariat domes at a cold dawn"
   ],
-  "fidelity": "Checked against f01s024's text and the neighbours f01s023 (temperament) and f01s025 (his death, 27 May 1964): Nehru appears only as the pencil sketch from a 1960s public-domain photograph (shot 1); objects stand for him afterwards (his empty chair, the red rose he wore); 'altered the light around him' is literal: the same office from warm to cold (shots 2-3); Parliament, visitors and files are literal; the memory of 'India awakening to freedom' is midnight 1947 (a crowd from behind and the flag rising), bracketed by dissolves as the memory layer; 'wake to vulnerability' a cold grey dawn on Raisina Hill. No generated face, no lettering or numerals (flags without text, files plain). L2 advice: the memory insert flips layers twice in 4 s by design. Light: late-afternoon warm turning cold, night memory, grey dawn; the tail's grey dawn and the rose hand to f01s025's opening rose. Timing: breath_min 0.15 by grant_breath.py on the timing file's measured breaths; even-rate placement in split rows, up to about 1 s. Peak at 20.5 s (75%), hosted memory shot, planted by the sketch of the man (shot 1); music silence under the distant crowd.",
+  "fidelity": "Checked against f01s024's text and the neighbours f01s023 (temperament) and f01s025 (his death, 27 May 1964): Nehru appears only as the pencil sketch from a 1960s public-domain photograph (shot 1); objects stand for him afterwards (his desk with the chair drawn out, an open file and uncapped pen, the red rose he wore; no empty-chair vacancy claim in shot 2, so 'had not removed him from office' is not contradicted); 'altered the light around him' is literal: the office's light from warm to cold (shots 2-3, shot 3 restating shot 2's words with only the light changed; draw it from shot 2's prompt and seed at the still step); Parliament, visitors and files are literal; the memory of 'India awakening to freedom' is a night crowd far off, backs to us, tricolours held aloft before a floodlit colonnade (no claim of a flag-raising or an hour), bracketed by dissolves as the memory layer; 'wake to vulnerability' a cold grey dawn on Raisina Hill. No generated face, no lettering or numerals (flags without text, files plain). L2 advice: the memory insert flips layers twice in 4 s by design. Light: late-afternoon warm turning cold, night memory, grey dawn; the tail's grey dawn and the rose hand to f01s025's opening rose. Timing: breath_min 0.15 by grant_breath.py on the timing file's measured breaths; even-rate placement in split rows, up to about 1 s. Peak at 20.5 s (75%), hosted memory shot, planted by the sketch of the man (shot 1); music silence under the distant crowd.",
   "breath_min": {
     "seconds": 0.15,
     "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 5.451-6.061 s, 9.472-9.622 s, 11.427-12.111 s, 14.106-14.435 s, 16.14-16.563 s, 17.963-18.526 s, 18.741-18.911 s, 22.226-22.447 s inside unpunctuated clauses, measured on voice/f01s024.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
