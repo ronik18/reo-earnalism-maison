@@ -1,0 +1,179 @@
+{
+  "applied": {
+    "recorded": false,
+    "why": "needs_owner: nothing to record"
+  },
+  "candidates": [
+    {
+      "eligible": true,
+      "key": "f01s015-5-c1",
+      "label": "A",
+      "level": "review",
+      "score": 2.3,
+      "why": "f01s015-5: motion gate needs review: difference spike at frame 6 looks like motion, not an outlier: 7.9x the median; difference spike at frame 13 looks like motion, not an outlier: 6.8x the median; difference spike at frame 15 looks like motion, not an outlier: 6.6x the median; difference spike at frame 18 looks like motion, not an outlier: 7.7x the median; difference spike at frame 64 looks like motion, not an outlier: 6.7x the median; difference spike at frame 67 looks like motion, not an outlier: 4.1x the median; difference spike at frame 107 looks like motion, not an outlier: 6.2x the median; difference spike at frame 109 looks like motion, not an outlier: 4.9x the median; difference spike at frame 111 looks like motion, not an outlier: 4.6x the median; difference spike at frame 114 looks like motion, not an outlier: 5.2x the median; difference spike at frame 118 looks like motion, not an outlier: 4.7x the median"
+    },
+    {
+      "eligible": true,
+      "key": "f01s015-5-t2-c1",
+      "label": "B",
+      "level": "review",
+      "score": 2.575,
+      "why": "f01s015-5-t2: motion gate needs review: difference spike at frame 120 looks like motion, not an outlier: 6.7x the median"
+    }
+  ],
+  "decided_at": "2026-12-07T18:19:18+00:00",
+  "kind": "clip",
+  "margin": 0.275,
+  "policy": {
+    "evidence_below": 3,
+    "margin": 0.4,
+    "min_dimension": 2,
+    "min_reviewers": 2
+  },
+  "policy_version": 1,
+  "reasons": [
+    "the lead over the runner-up is 0.275, under the margin 0.4",
+    "devil's advocate chitra (winner A): A would win only if the narrator's face were not required on screen (a back-turned worship framing accepted as a deliberate over-the-shoulder choice) and the frame 1 to 2 pop were trimmed by the cut, so that its garland and joined-palms action outweighs B's identity drift and static worshippers"
+  ],
+  "request_sha256": "f96bd8c4c7ad432313219c8d16ca0cf8a9cb14898c8f35f9a7380e35c7a9f513",
+  "reviewers": [
+    {
+      "reviewer": "ada",
+      "role": "critic",
+      "runner_up_wins_if": "A would win only if the back-of-head view were accepted as a deliberate over-the-shoulder framing and its garland action were judged the stronger carrier of the worship line",
+      "winner_key": "f01s015-5-t2-c1",
+      "winner_label": "B"
+    },
+    {
+      "reviewer": "bela",
+      "role": "critic",
+      "runner_up_wins_if": "A would win only if the back-of-head framing were accepted as an intended over-the-shoulder shot and B's face drift were judged worse",
+      "winner_key": "f01s015-5-t2-c1",
+      "winner_label": "B"
+    },
+    {
+      "reviewer": "chitra",
+      "role": "devils_advocate",
+      "runner_up_wins_if": "A would win only if the narrator's face were not required on screen (a back-turned worship framing accepted as a deliberate over-the-shoulder choice) and the frame 1 to 2 pop were trimmed by the cut, so that its garland and joined-palms action outweighs B's identity drift and static worshippers",
+      "winner_key": "f01s015-5-c1",
+      "winner_label": "A"
+    }
+  ],
+  "reviews": [
+    {
+      "evidence": {
+        "f01s015-5-c1": {
+          "anatomy": "segment 1 frame 1 shows the narrator's face, frame 2 onward only the back of his head; the head flips in one step and the hair is a dark blob; he never shows a face again",
+          "identity": "narrator is facing away for all but one frame, contradicting 'the narrator facing us'; his face cannot be matched to the neighbours at all",
+          "motion": "face-to-back-of-head pop between frames 1 and 2 of segment 1; the suppliant's garland handling is jittery in segment 1 bottom row",
+          "story": "worship is partly shown (garland, joined palms) but the narrator's pleased face, the point of the line, is hidden; no dais or sweets tray readable"
+        },
+        "f01s015-5-t2-c1": {
+          "identity": "skin tone and face shape drift darker and sharper from segment 1 to segment 2 (segment 2 top row), looking like a different, older young man than the neighbours' narrator",
+          "motion": "expression and head angle jump between frames in segment 2 (head tilts, eyes closed, mouth shapes change abruptly); suppliants are frozen statues behind him",
+          "story": "narrator preens facing us, but the two gentlemen are static behind him, not left and right foreground; no garland offered, no tray of sweets; worship is not performed"
+        }
+      },
+      "reviewer": "ada",
+      "role": "critic",
+      "scores": {
+        "f01s015-5-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 2
+        },
+        "f01s015-5-t2-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 2
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s015-5-c1": {
+          "composition": "narrator's back and head fill the lower centre of the whole clip and hide the focal subject; the two gentlemen are small and centred behind him, not left/right foreground",
+          "identity": "strip 1 frame 1 shows the narrator's face, frame 2 onward is the back of his head: he turns his back to camera, and the hair shape changes between frames",
+          "motion": "hard pop at strip 1 frame 1 to 2 (face to back of head); a fan-like orange object appears and vanishes in segment 2 beside the narrator's shoulder",
+          "story": "the shot needs the narrator facing us, seated on the dais and receiving worship; here his face is never seen, so the complacent pleasure is lost"
+        },
+        "f01s015-5-t2-c1": {
+          "anatomy": "segment 2 hands clasped at chest change shape frame to frame, fingers blur together; face distorts on the late laughing frames",
+          "identity": "skin tone darkens and the jaw and face shift from the first frames to segment 2; white cuffs appear that the start frame lacks",
+          "motion": "expression morphs abruptly from a calm look to a wide laugh around the last frames of segment 1, with a face jump at the join into segment 2"
+        }
+      },
+      "reviewer": "bela",
+      "role": "critic",
+      "scores": {
+        "f01s015-5-c1": {
+          "anatomy": 3,
+          "composition": 2,
+          "identity": 1,
+          "motion": 2,
+          "period": 3,
+          "story": 1
+        },
+        "f01s015-5-t2-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 3
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s015-5-c1": {
+          "anatomy": "segment 1 frame 1 shows a front face with large eyes; frame 2 has the same head turned to full back-of-head (a pop). In segment 2 the narrator's arm sweeps out and an orange marigold shape hovers over his shoulder, hard to read as a garland",
+          "composition": "narrator's dark back and head fill the lower-left foreground from frame 2 on; the face is never shown, the brief wants him facing us on the dais, and the two gentlemen stand in the background instead of the foreground flanks",
+          "identity": "frame 1 face (wide-eyed, pale) does not match the later back-of-head; the narrator is never identifiable against neighbouring close-ups",
+          "motion": "the pop from frontal face to back of head in the first two frames; the rest is a slow, stable drift",
+          "story": "the worship beat is carried by the white-clad man with joined palms and a garland, but the narrator receives it with his back to us, so the lazy complacency is lost"
+        },
+        "f01s015-5-t2-c1": {
+          "identity": "skin tone darkens and the face sharpens from segment 1 into segment 2, the hairstyle changes from soft fringe to swept quiff, and cuffs appear; it reads as a different, more cunning young man than the neighbouring shots",
+          "motion": "segment 2 face morphs between expressions (squint, open mouth, wink) and the hands appear joined from nowhere at row 1 col 4; the join is clean but the face keeps morphing",
+          "story": "the narrator stays standing with a smirk and hands clasped; the two worshippers never move, no garland is offered and there is no dais or sweets tray, so the worship is not shown"
+        }
+      },
+      "reviewer": "chitra",
+      "role": "devils_advocate",
+      "scores": {
+        "f01s015-5-c1": {
+          "anatomy": 2,
+          "composition": 2,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 3
+        },
+        "f01s015-5-t2-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 2
+        }
+      }
+    }
+  ],
+  "schema": "eav.choose-report/1",
+  "scope": "film-01-f01s015-5",
+  "scores": {
+    "f01s015-5-c1": 2.3,
+    "f01s015-5-t2-c1": 2.575
+  },
+  "status": "needs_owner",
+  "winner": null,
+  "winner_label": null
+}

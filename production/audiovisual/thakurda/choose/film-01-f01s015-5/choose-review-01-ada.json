@@ -1,0 +1,26 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "f96bd8c4c7ad432313219c8d16ca0cf8a9cb14898c8f35f9a7380e35c7a9f513",
+  "scope": "film-01-f01s015-5",
+  "reviewer": "ada",
+  "role": "critic",
+  "winner": "B",
+  "scores": {
+    "A": {"composition": 3, "anatomy": 2, "period": 3, "identity": 2, "motion": 2, "story": 2},
+    "B": {"composition": 3, "anatomy": 3, "period": 3, "identity": 2, "motion": 2, "story": 2}
+  },
+  "evidence": {
+    "A": {
+      "anatomy": "segment 1 frame 1 shows the narrator's face, frame 2 onward only the back of his head; the head flips in one step and the hair is a dark blob; he never shows a face again",
+      "identity": "narrator is facing away for all but one frame, contradicting 'the narrator facing us'; his face cannot be matched to the neighbours at all",
+      "motion": "face-to-back-of-head pop between frames 1 and 2 of segment 1; the suppliant's garland handling is jittery in segment 1 bottom row",
+      "story": "worship is partly shown (garland, joined palms) but the narrator's pleased face, the point of the line, is hidden; no dais or sweets tray readable"
+    },
+    "B": {
+      "identity": "skin tone and face shape drift darker and sharper from segment 1 to segment 2 (segment 2 top row), looking like a different, older young man than the neighbours' narrator",
+      "motion": "expression and head angle jump between frames in segment 2 (head tilts, eyes closed, mouth shapes change abruptly); suppliants are frozen statues behind him",
+      "story": "narrator preens facing us, but the two gentlemen are static behind him, not left and right foreground; no garland offered, no tray of sweets; worship is not performed"
+    }
+  },
+  "runner_up_wins_if": "A would win only if the back-of-head view were accepted as a deliberate over-the-shoulder framing and its garland action were judged the stronger carrier of the worship line"
+}

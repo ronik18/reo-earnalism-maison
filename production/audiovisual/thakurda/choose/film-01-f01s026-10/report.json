@@ -1,0 +1,165 @@
+{
+  "applied": {
+    "recorded": false,
+    "why": "needs_owner: nothing to record"
+  },
+  "candidates": [
+    {
+      "eligible": true,
+      "key": "f01s026-10-c1",
+      "label": "A",
+      "level": "review",
+      "score": 2.9,
+      "why": "f01s026-10: motion gate needs review: borderline isolated jump at frame 10: 3.3 = 4.1x the median, under the clear-fail level (6x and 3)"
+    },
+    {
+      "eligible": true,
+      "key": "f01s026-10-t2-c1",
+      "label": "B",
+      "level": "review",
+      "score": 2.575,
+      "why": "f01s026-10-t2: motion gate needs review: borderline isolated jump at frame 34: 1.8 = 4.2x the median, under the clear-fail level (6x and 3)"
+    }
+  ],
+  "decided_at": "2026-12-07T18:19:18+00:00",
+  "kind": "clip",
+  "margin": 0.325,
+  "policy": {
+    "evidence_below": 3,
+    "margin": 0.4,
+    "min_dimension": 2,
+    "min_reviewers": 2
+  },
+  "policy_version": 1,
+  "reasons": [
+    "the lead over the runner-up is 0.325, under the margin 0.4",
+    "devil's advocate chitra (winner B): B would win only if A's multi-hand blur (Kailas's gesturing hands in segment 1 frames 3-6 and segment 2 row 1) and Kusum's turn away from camera read as anatomy melt at film size, and B's kurta lightening were a sheet-colour artefact rather than real drift"
+  ],
+  "request_sha256": "103a8f22ee3d817b7da1a0777fd109c73717ff67b6622b4f0f6b1bb3a63177fc",
+  "reviewers": [
+    {
+      "reviewer": "ada",
+      "role": "critic",
+      "runner_up_wins_if": "B would win only if A's clapping hand blur read as a visible duplicate-hand defect at film size and B's colour shift were a sheet artifact",
+      "winner_key": "f01s026-10-c1",
+      "winner_label": "A"
+    },
+    {
+      "reviewer": "bela",
+      "role": "critic",
+      "runner_up_wins_if": "B would win only if A's Kusum turning away from Kailas were judged to break the shot's seated, face-turned-up composition more than B's popping raised arm",
+      "winner_key": "f01s026-10-c1",
+      "winner_label": "A"
+    },
+    {
+      "reviewer": "chitra",
+      "role": "devils_advocate",
+      "runner_up_wins_if": "B would win only if A's multi-hand blur (Kailas's gesturing hands in segment 1 frames 3-6 and segment 2 row 1) and Kusum's turn away from camera read as anatomy melt at film size, and B's kurta lightening were a sheet-colour artefact rather than real drift",
+      "winner_key": "f01s026-10-t2-c1",
+      "winner_label": "B"
+    }
+  ],
+  "reviews": [
+    {
+      "evidence": {
+        "f01s026-10-c1": {
+          "anatomy": "segment 2 bottom rows: clapping hands of both figures blur into overlapping shapes; Kailas's raised arm is slightly elongated in segment 1 row 2"
+        },
+        "f01s026-10-t2-c1": {
+          "anatomy": "segment 2 top row, frames 5-6: Kusum's arms and hands fold into muddled shapes at her chest; Kailas's hands at his chest are ambiguous",
+          "identity": "segment 2 frames are paler and lower-contrast than segment 1; Kailas's tunic and Kusum's face change look; her sari drape shifts",
+          "motion": "Kailas's arm snaps up between frames 3 and 4 of segment 1; visible tone/contrast step at the start of segment 2; both then hunch with fussy hand movements"
+        }
+      },
+      "reviewer": "ada",
+      "role": "critic",
+      "scores": {
+        "f01s026-10-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 3,
+          "story": 4
+        },
+        "f01s026-10-t2-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 3
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s026-10-c1": {
+          "anatomy": "segment 2: Kailas's and Kusum's clapping hands blur into each other and the fingers are mushy; Kusum's head turns away from him toward the right edge"
+        },
+        "f01s026-10-t2-c1": {
+          "anatomy": "segment 1: Kailas's raised arm ends in a shapeless fist at the top left; segment 2: both people's hands at the chest are mushy blobs",
+          "motion": "segment 1 row 2: the raised arm is gone between frames 3 and 4, so it pops out instead of gliding down; Kusum stays nearly frozen for the whole segment 1"
+        }
+      },
+      "reviewer": "bela",
+      "role": "critic",
+      "scores": {
+        "f01s026-10-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 4,
+          "story": 3
+        },
+        "f01s026-10-t2-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 3,
+          "motion": 2,
+          "period": 3,
+          "story": 3
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s026-10-t2-c1": {
+          "identity": "from segment 2 Kailas's kurta turns paler and greyer and his face softens compared with segment 1, so he looks like a different costume and tone against the anchor; Kusum's sari lightens at the same point",
+          "motion": "segment 1 frame 3 to 4: his arm shoots from lap to above his head in one step, then holds the raised pose across several frames (near freeze); segment 2 hand-to-chest gestures blur",
+          "story": "calm, hand-on-chest beaming; Kusum places her hands to her chest too but does not show cheering enthusiasm and Kailas does not look like he is inventing praise with energy"
+        }
+      },
+      "reviewer": "chitra",
+      "role": "devils_advocate",
+      "scores": {
+        "f01s026-10-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 3,
+          "story": 4
+        },
+        "f01s026-10-t2-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 3
+        }
+      }
+    }
+  ],
+  "schema": "eav.choose-report/1",
+  "scope": "film-01-f01s026-10",
+  "scores": {
+    "f01s026-10-c1": 2.9,
+    "f01s026-10-t2-c1": 2.575
+  },
+  "status": "needs_owner",
+  "winner": null,
+  "winner_label": null
+}
