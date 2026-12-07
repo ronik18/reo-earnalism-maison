@@ -1039,3 +1039,103 @@ def test_a_shot_may_cut_off_the_pause_middle_but_only_inside_the_pause():
         s["shots"][1]["cut_at"] = bad
         with pytest.raises(ValueError, match="cut_at"):
             shotplan.plan(s, FIX["timing"], FIX["bible"])
+
+
+# ----------------------------------------------------------------------------- hosted motion (owner, 7 Dec 2026)
+def _hosted_scene(res="1344x768", shot_idx=0):
+    sc = _scene()
+    s = sc["shots"][shot_idx]
+    s["motion"], s["hosted_res"] = "hosted", res
+    s.pop("camera", None)
+    s.pop("wan_res", None)
+    return sc
+
+
+def test_hosted_is_a_plan_motion_with_its_own_resolution_and_never_a_wan_shot():
+    assert "hosted" in shotplan.MOTIONS and shotplan.WAN_RES == ("1280x704", "896x512")
+    assert shotplan.HOSTED_RES == ("1344x768", "1280x720")
+    base = shotplan.plan(_scene(), FIX["timing"], FIX["bible"])
+    sp = shotplan.plan(_hosted_scene(), FIX["timing"], FIX["bible"])
+    assert sp["shots"][0]["motion"] == "hosted" and sp["shots"][0]["hosted_res"] == "1344x768"
+    assert shotplan.hosted_shots(sp) == [1] and shotplan.wan_shots(sp) == shotplan.wan_shots(base)
+    assert sp["compute"]["wan_clips"] == base["compute"]["wan_clips"] and sp["compute"]["cu"] == base["compute"]["cu"]
+    assert sp["compute"]["hosted_shots"] == 1 and "hosted_shots" not in base["compute"]
+    assert "hosted_res" not in base["shots"][0]                      # existing plans keep their exact shape
+    assert shotplan.wan_clips_needed(sp) == shotplan.wan_clips_needed(base)
+
+
+@pytest.mark.parametrize("res", [None, "1920x1080", "1280x704", "1024x768"])
+def test_a_hosted_shot_needs_a_hosted_res_of_an_allowed_aspect(res):
+    sc = _hosted_scene()
+    sc["shots"][0]["hosted_res"] = res
+    with pytest.raises(ValueError, match="hosted_res"):
+        shotplan.plan(sc, FIX["timing"], FIX["bible"])
+
+
+def test_hosted_res_and_wan_res_belong_to_their_own_motion():
+    sc = _scene()
+    sc["shots"][0]["hosted_res"] = "1344x768"                       # a glide with a hosted_res
+    with pytest.raises(ValueError, match="hosted_res must be absent"):
+        shotplan.plan(sc, FIX["timing"], FIX["bible"])
+    sc = _hosted_scene()
+    sc["shots"][0]["wan_res"] = "1280x704"                          # a hosted shot with a wan_res
+    with pytest.raises(ValueError, match="wan_res must be absent"):
+        shotplan.plan(sc, FIX["timing"], FIX["bible"])
+
+
+def test_hosted_shot_obeys_the_ordinary_non_wan_limits_and_is_not_counted_by_r12():
+    sp = shotplan.plan(_hosted_scene(), FIX["timing"], FIX["bible"])
+    assert shotplan.long_stretches(sp) == shotplan.long_stretches(shotplan.plan(_scene(), FIX["timing"], FIX["bible"]))
+    assert not [c for c, _ in shotplan.check(sp, wan_limit=2) if c == "R12"]
+    sp["shots"][0]["end"] = sp["shots"][0]["start"] + 7.0           # a hosted shot is held to R1 like a glide
+    assert "R1" in [c for c, _ in shotplan.check(sp)]
+
+
+def _hosted_film(tmp_path):
+    film = tmp_path / "film-01"
+    inp = shotplan.paths(film, "f01s014")["input"]
+    inp.parent.mkdir(parents=True)
+    inp.write_text(json.dumps({**_hosted_scene(), "timing": FIX["timing"]}), encoding="utf-8")
+    sp = shotplan.plan(_hosted_scene(), FIX["timing"], FIX["bible"])
+    shotplan.write(film, shotplan.approve(sp, "claude", "reviewer", input_sha256=shotplan.input_sha256(inp)))
+    return film
+
+
+def test_hosted_is_approved_only_through_the_plan_approval(tmp_path):
+    film = _hosted_film(tmp_path)
+    sp = shotplan.require_approved(film, "f01s014")
+    assert sp["approved"]["hosted_shots"] == [1]
+    f = shotplan.paths(film, "f01s014")["plan"]
+    # a stored plan with a glide edited into a hosted shot, after approval, is refused
+    film2, _ = _approved_film(tmp_path / "plain")
+    g = shotplan.paths(film2, "f01s014")["plan"]
+    plain = json.loads(g.read_text(encoding="utf-8"))
+    plain["shots"][1]["motion"], plain["shots"][1]["hosted_res"] = "hosted", "1280x720"
+    plain["shots"][1].pop("camera", None)
+    g.write_text(json.dumps(plain), encoding="utf-8")
+    with pytest.raises(shotplan.NotApproved, match="hosted"):
+        shotplan.require_approved(film2, "f01s014")
+    # and so is a hosted shot of an approval that records no plan hash / no hosted list
+    approved = json.loads(f.read_text(encoding="utf-8"))
+    approved["approved"].pop("hosted_shots")
+    f.write_text(json.dumps(approved), encoding="utf-8")
+    with pytest.raises(shotplan.NotApproved, match="hosted"):
+        shotplan.require_approved(film, "f01s014")
+
+
+def test_unapproved_hosted_plan_is_refused_for_any_job(tmp_path):
+    film = tmp_path / "film-01"
+    shotplan.write(film, shotplan.plan(_hosted_scene(), FIX["timing"], FIX["bible"]))
+    with pytest.raises(shotplan.NotApproved, match="not approved"):
+        shotplan.require_approved(film, "f01s014")
+
+
+def test_hosted_shot_is_not_a_wan_clip_job_item(tmp_path):
+    """colab_jobs builds Colab/Modal film_clips jobs for wan shots only: an item naming a hosted shot is refused and a
+    hosted shot never needs an item (hosted clips are imported by `import-hosted`, never generated by a job)."""
+    sp = shotplan.plan(_hosted_scene(), FIX["timing"], FIX["bible"])
+    items = [{"key": "f01s014-1", "shot": 1, "image": "a.png", "seed": 1, "prompt": "x", "width": 1280, "height": 704}]
+    with pytest.raises(ValueError, match="not a motion"):
+        colab_jobs.check_film_plan({"items": items}, sp)
+    with pytest.raises(ValueError, match=r"wan shots: 3, 9"):       # the wan shots it lists never include hosted shot 1
+        colab_jobs.check_film_plan({"items": items}, sp)
