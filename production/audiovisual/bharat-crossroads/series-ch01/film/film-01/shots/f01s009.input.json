@@ -1,8 +1,8 @@
 {
  "spine": "Abroad, Nehru made room for India between the blocs: in Korea India stayed out of combat but chaired the repatriation commission and supplied guards, the Nehruvian method of mediating within a world it could not command.",
- "fidelity": "Checked against the f01s009 text and the neighbours f01s008 (the hard state at home, the instruments Gandhi distrusted) and f01s010 (China, Tibet, Panchsheel): no combat is shown for Korea (an observer tent with binoculars, a distant column, the repatriation bridge, the empty commission table, guards from behind at a compound gate), matching \"did not join combat operations\"; the guards and prisoners are seen only from behind or far away, no faces, no nationality badges or flags with lettering; the commission table pennants are plain coloured; Nehru is named but not drawn here (sketched in f01s008 and f01s010); no lettering or numerals in any still. The hosted shot 5 (prisoners crossing the bridge) is the beat whose point is motion: repatriation as a slow walk home. TIMING: rows split by grant_breath.py by position; \"but\" closes shot 4 (\"India did not join combat operations, but\") and shot 5 opens on \"it played\", and shot 2 runs to \"The\" of shot 3: pictures may sit up to about 1 s off their words. Peak at 28.53 s (76%), in the measured pause between \"useful to both sides,\" and \"not absorbed by either camp\", music silence and the soft settle of the level balance; planted by shot 2 (the two blocs with the bare band between). The last shot hands f01s010 the northern mountain arc in cool shadow.",
+ "fidelity": "Checked against the f01s009 text and the neighbours f01s008 (the hard state at home, the instruments Gandhi distrusted) and f01s010 (China, Tibet, Panchsheel): no combat is shown for Korea (a camp-tent interior with a blanket, mug and unlit lantern, a distant column, the repatriation bridge, the empty commission table, guards from behind at a compound gate), matching \"did not join combat operations\"; the guards and prisoners are seen only from behind or far away, no faces, no nationality badges or flags with lettering; the commission table carries plain blank folders and five plain brass inkstands, no pennants or flags; Nehru is named but not drawn here (sketched in f01s008 and f01s010); no lettering or numerals in any still. The hosted shot 5 (prisoners crossing the bridge) is the beat whose point is motion: repatriation as a slow walk home. TIMING: rows split by grant_breath.py by position; \"but\" closes shot 4 (\"India did not join combat operations, but\") and shot 5 opens on \"it played\", and shot 2 runs to \"The\" of shot 3: pictures may sit up to about 1 s off their words. Peak at 28.53 s (76%), in the measured pause between \"useful to both sides,\" and \"not absorbed by either camp\", music silence and the still level balance (no sound effect); planted by shot 2 (the two washed landmasses with a wide strip of bare paper between) and shot 9 (the truce huts). The last shot hands f01s010 the northern mountain arc in cool shadow.",
  "motifs": [
-  "the Atlas Table map (f01s008), now a world map of two washed blocs with bare paper between",
+  "the Atlas Table map (f01s008), now a coastline-only world map of two washed landmass groups with a wide strip of bare paper between",
   "brass pins on the map (f01s008 force and pressure), now joined by an ink-blue mediating thread",
   "soldiers seen only from behind (f01s008 airlift), now guards at a compound gate in Korean snow"
  ],
@@ -30,7 +30,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -38,7 +38,7 @@
     1,
     1
    ],
-   "subject": "top-down view of a hand-inked unlettered world map on warm cream paper, two great blocs of continents washed in teal and in ochre, a narrow band of bare paper running between them through Asia, warm paper, ink-blue lines, brass, muted teal and ochre",
+   "subject": "top-down view of a hand-inked world map in coastlines only on warm cream paper, the left landmasses washed teal, the right ochre, a wide strip of bare cream paper between the two washes, warm paper, ink-blue lines, brass, muted teal and ochre",
    "framing": "top-down insert",
    "motion": "glide",
    "camera": {
@@ -53,7 +53,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -61,7 +61,7 @@
     2,
     2
    ],
-   "subject": "bare snow-covered hills of Korea in the winter of 1951 under a low grey sky, a long column of soldiers in padded winter coats far away on a ridge road seen from behind, cold blue-grey light",
+   "subject": "bare snow-covered hills of Korea in winter under a low grey sky, a long column of soldiers in padded winter coats far away on a ridge road seen from behind, cold blue-grey light",
    "framing": "extreme wide",
    "motion": "glide",
    "camera": {
@@ -78,7 +78,7 @@
     "sfx": [
      "winter wind"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -86,7 +86,7 @@
     3,
     3
    ],
-   "subject": "inside a canvas army tent in snow light: a pair of field binoculars and a folded khaki greatcoat resting on a plain wooden camp table, a steel helmet hung on the tent pole, the tent flap open on a snowfield",
+   "subject": "inside a canvas tent in snow light: a folded blanket, an enamel mug and an unlit hurricane lantern on a plain wooden camp table, the tent flap open on a snowfield",
    "framing": "medium",
    "motion": "glide",
    "camera": {
@@ -102,7 +102,7 @@
     "sfx": [
      "winter wind"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -122,7 +122,7 @@
      "winter wind",
      "footsteps on snow"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -130,7 +130,7 @@
     5,
     5
    ],
-   "subject": "a long conference table covered in green baize inside a wooden hut, rows of empty wooden chairs on both sides, plain unlettered folders squared at each place, small plain coloured table pennants on short brass stands, pale winter window light",
+   "subject": "a long conference table covered in green baize inside a wooden hut, rows of empty wooden chairs on both sides, plain blank folders squared at each place, five small plain brass inkstands, one at each place, pale winter window light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -146,7 +146,7 @@
     "sfx": [
      "winter wind"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -170,7 +170,7 @@
     "sfx": [
      "winter wind"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -178,7 +178,7 @@
     7,
     7
    ],
-   "subject": "the painted globe on the Atlas Table again, now in warm afternoon light, a single ink-blue thread stretched over it between two brass pins on two continents",
+   "subject": "the painted terrestrial globe in its brass meridian ring on the Atlas Table in warm afternoon light, a single ink-blue thread stretched over it between two brass pins on two continents",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -192,7 +192,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -217,7 +217,7 @@
     "sfx": [
      "jeep engine ticking"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -238,13 +238,12 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [
-     "balance beam settling"
-    ],
-    "music": "drone"
+    "sfx": [],
+    "music": "low drone, silence at the peak"
    },
    "plants": [
-    2
+    2,
+    9
    ]
   },
   {
@@ -268,7 +267,7 @@
     "sfx": [
      "hall ambience"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -292,7 +291,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   }
  ],

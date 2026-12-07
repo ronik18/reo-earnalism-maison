@@ -1,8 +1,8 @@
 {
  "spine": "The 1954 India-China agreement on trade with the Tibet Region carried Panchsheel's five principles, language made for Nehru's mind, but it dealt with trade and did not settle the boundary.",
- "fidelity": "Checked against the f01s010 text and the neighbours f01s009 (Nehru as mediator abroad, ending on the mountain arc in shadow) and f01s011 (the omission grows teeth, Tibet under Chinese control, the Dalai Lama's flight, border incidents): the agreement is shown only as plain ribboned folders and a pen (no signatures, no lettering, no flags with emblems, no named delegates or invented faces); the five principles as five plain brass discs; non-aggression and non-interference as a resting helmet in a quiet hut (no conflict shown yet, nothing beyond the text); peaceful coexistence as two equal teacups and empty chairs; Nehru appears only as the labelled pencil sketch (shot 8); the peak map shows the trade route drawn and the frontier left unfinished, which is exactly \"dealt with trade ... did not settle the boundary\" and claims no line of its own; the cold blue-grey ridge palette begins here and continues into f01s011; no lettering or numerals. The hosted shot 3 (a yak caravan crossing a pass) is the beat where motion is the point: trade and intercourse with Tibet. TIMING: rows split by grant_breath.py by position (all at standard 0.15 s pauses at -38 dB, breath_min 0.15, no lowering): \"The preamble\" opens shot 4's words one row early in shot 3, \"Nehru's / mind:\" and \"It / was also incomplete\" straddle cuts; pictures may sit up to about 1 s off their words. Peak at 36.8 s (82%), in the measured pause after \"It was also incomplete.\", music silence; planted by shot 5 (the same map with its firm western line).",
+ "fidelity": "Checked against the f01s010 text and the neighbours f01s009 (Nehru as mediator abroad, ending on the mountain arc in shadow) and f01s011 (the omission grows teeth, Tibet under Chinese control, the Dalai Lama's flight, border incidents): the agreement is shown only as plain ribboned folders and a pen (no signatures, no lettering, no flags with emblems, no named delegates or invented faces); the five principles as five plain brass discs; non-aggression and non-interference as a resting helmet in a quiet hut (no conflict shown yet, nothing beyond the text); peaceful coexistence as two equal teacups and empty chairs; Nehru appears only as the labelled pencil sketch (shot 8); the peak map shows the trade route drawn and, along the crest, only pencil hachures that thin out into bare paper with no frontier line, which is exactly \"dealt with trade ... did not settle the boundary\" and claims no line of its own (shot 5 shows only grey-wash mountains, one river and two divider points, no frontier at all); the cold blue-grey ridge palette begins here and continues into f01s011; no lettering or numerals. The hosted shot 3 (a yak caravan crossing a pass) is the beat where motion is the point: trade and intercourse with Tibet. TIMING: rows split by grant_breath.py by position (all at standard 0.15 s pauses at -38 dB, breath_min 0.15, no lowering): \"The preamble\" opens shot 4's words one row early in shot 3, \"Nehru's / mind:\" and \"It / was also incomplete\" straddle cuts; pictures may sit up to about 1 s off their words. Peak at 36.8 s (82%), in the measured pause after \"It was also incomplete.\", music silence; planted by shot 5 (the Himalayan map with two brass divider points) and shot 10 (the boundary cairn).",
  "motifs": [
-  "the Atlas Table map (f01s008-f01s009), now the Himalayan arc with a frontier left unfinished",
+  "the Atlas Table map (f01s008-f01s009), now the Himalayan arc in grey wash with the frontier left unfinished (no line drawn)",
   "brass objects on the table (f01s008 pins, f01s009 balance), now five discs for five principles",
   "the northern mountain arc in shadow that closed f01s009, now the cold blue-grey ridgeline"
  ],
@@ -30,7 +30,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -52,7 +52,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -60,7 +60,7 @@
     2,
     2
    ],
-   "subject": "a yak caravan laden with wool bales and salt sacks crossing a high snowy Himalayan pass, traders in heavy wool robes walking beside the yaks seen from behind and far away, strings of prayer flags snapping in the wind over a stone cairn, cold blue-grey light",
+   "subject": "a yak caravan laden with wool bales and salt sacks crossing a high snowy Himalayan pass, traders in heavy wool robes walking beside the yaks seen from behind and far away, strings of prayer flags snapping in the wind above the pass, cold blue-grey light",
    "framing": "wide",
    "motion": "hosted",
    "hosted_res": "1280x720",
@@ -72,7 +72,7 @@
      "high mountain wind",
      "yak bells"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -95,7 +95,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -103,7 +103,7 @@
     4,
     4
    ],
-   "subject": "top-down view of a hand-inked unlettered map of the Himalayan arc on warm paper, the mountains shaded in grey wash, the western frontier drawn as one firm ink-blue line, cold blue-grey light",
+   "subject": "top-down view of a hand-inked unlettered map of the Himalayan arc on warm paper, mountains shaded in grey wash, one ink-blue river running down from the range, two brass divider points on bare paper at the foot of the arc, no frontier line, cold blue-grey light",
    "framing": "top-down wide",
    "motion": "glide",
    "camera": {
@@ -118,7 +118,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -141,7 +141,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -163,7 +163,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -185,7 +185,7 @@
     "sfx": [
      "pencil on paper"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -193,7 +193,7 @@
     11,
     12
    ],
-   "subject": "a stack of plain cloth-bound law volumes and a brass inkwell on a writing desk beside a tall window, early sunlight on the snow-blue sill",
+   "subject": "a stack of plain cloth-bound law volumes with blank spines and a brass inkwell on a writing desk beside a tall window, early sunlight on the snow-blue sill",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -207,7 +207,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -231,7 +231,7 @@
     "sfx": [
      "high mountain wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -239,7 +239,7 @@
     14,
     15
    ],
-   "subject": "top-down view of the hand-inked unlettered Himalayan map on the Atlas Table: an ink-blue trade route drawn cleanly through a mountain pass, while the frontier line along the crest is only pencilled and breaks off into bare paper, an open brass divider compass resting beside the gap, cold blue-grey light",
+   "subject": "top-down view of a hand-inked unlettered Himalayan map on the Atlas Table: an ink-blue trade route drawn cleanly through a mountain pass, while along the crest only faint pencil hachures that thin out and break off into bare paper, an open brass divider compass resting beside the gap, cold blue-grey light",
    "framing": "top-down close",
    "motion": "glide",
    "camera": {
@@ -254,10 +254,11 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone, silence at the peak"
    },
    "plants": [
-    5
+    5,
+    10
    ]
   },
   {
@@ -282,7 +283,7 @@
     "sfx": [
      "snow plume hiss"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   }
  ],

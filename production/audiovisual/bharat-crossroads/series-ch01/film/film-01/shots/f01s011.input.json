@@ -1,8 +1,8 @@
 {
  "spine": "The boundary the 1954 agreement left open grew teeth: Tibet changed under Chinese control, the Dalai Lama fled to India in 1959, border incidents made the frontier real, and Delhi's Forward Policy put small, exposed posts in disputed areas.",
- "fidelity": "Checked against the f01s011 text and the neighbours f01s010 (the agreement settled trade, not the boundary) and f01s012 (the disputed legacy, the Henderson Brooks-Bhagat report): Tibet's changed position is shown as a distant palace above a valley with a truck column, no flags, emblems or faces; the Dalai Lama appears only as the labelled pencil sketch (shot 4), his flight as a far-off mule train, nobody identifiable; Longju and Kongka Pass are shown only as a barren pass with boot prints (no clash, no casualties, no claim of who fired: the book says only \"border incidents\"); the Forward Policy is an unlettered map with small flag pins in an empty Delhi room; the posts are small, isolated, under-supplied and exposed exactly as the text says, with sentries far away and no fighting; no lettering or numerals. Palette: cold blue-grey ridge material throughout, the Delhi room the one warm interior. The hosted shot 9 (wind-driven snow over the tiny post) is the scene's key beat where motion is the point. TIMING: rows split by grant_breath.py by position; \"When\" closes shot 1, \"Border incidents\" closes shot 5, \"areas.\" opens shot 9: pictures may sit up to about 1 s off their words. breath_min 0.105 s (granted under root's standing delegation, see the note) for the cut at 13.672-13.778 s inside the \"Dalai Lama's flight\" sentence. cut_at keeps shots 8-10 within 6 s and the peak shot at 4.0 s. Peak at 32.6 s (76%), on the 0.19 s pause after \"In the mountains,\", music silence under the wind; planted by shot 8 (the flag pins on the Delhi map).",
+ "fidelity": "Checked against the f01s011 text and the neighbours f01s010 (the agreement settled trade, not the boundary) and f01s012 (the disputed legacy, the Henderson Brooks-Bhagat report): Tibet's changed position is shown as a distant palace above a valley with a line of dark trucks far below on the road (no more than \"under Chinese control\"), no flags, emblems or faces; the Dalai Lama appears only as the labelled pencil sketch (shot 4), his flight as a far-off mule train, nobody identifiable; Longju and Kongka Pass are shown only as a barren pass with a single line of boot prints (no clash, no casualties, no claim of who fired: the book says only \"border incidents\"); the Forward Policy is an unlettered wall map of ridges and washes, no frontier lines, with small flag pins in an empty Delhi room; the posts are small, isolated, under-supplied and exposed exactly as the text says, with sentries far away and no fighting; no lettering or numerals. Palette: cold blue-grey ridge material throughout, the Delhi room the one warm interior. The hosted shot 9 (wind-driven snow over the tiny post) is the scene's key beat where motion is the point. TIMING: rows split by grant_breath.py by position; \"When\" closes shot 1, \"Border incidents\" closes shot 5, \"areas.\" opens shot 9: pictures may sit up to about 1 s off their words. breath_min 0.105 s (granted under root's standing delegation, see the note) for the cut at 13.672-13.778 s inside the \"Dalai Lama's flight\" sentence. cut_at keeps shots 8-10 within 6 s and the peak shot at 4.0 s. Peak at 32.6 s (76%), on the 0.19 s pause after \"In the mountains,\", music silence under the wind; planted by shot 8 (the flag pins on the Delhi map).",
  "motifs": [
-  "the Atlas Table map (f01s008-f01s010): its unfinished frontier from f01s010 is now torn",
+  "the Atlas Table map (f01s008-f01s010): its unfinished crest (pencil hachures into bare paper, no frontier line) from f01s010 is now torn",
   "the ink-blue thread between brass pins (f01s009), now fraying",
   "the cold blue-grey ridgeline and wind (f01s010), now carrying a tiny exposed post",
   "soldiers seen only from behind or far away (f01s008-f01s009), now sentries at the post"
@@ -17,7 +17,7 @@
     0,
     0
    ],
-   "subject": "top-down close view of the hand-inked unlettered Himalayan map on the Atlas Table where the pencilled frontier breaks off, the bare paper there now split by a jagged tear, cold blue-grey light",
+   "subject": "top-down close view of the hand-inked unlettered Himalayan map on the Atlas Table where faint pencil hachures break off into bare paper, the bare paper there now split by a jagged tear, cold blue-grey light",
    "framing": "top-down close",
    "motion": "glide",
    "camera": {
@@ -32,7 +32,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -40,7 +40,7 @@
     1,
     1
    ],
-   "subject": "a white-and-ochre hilltop palace-fortress above a wide Tibetan valley seen from far away, a column of military trucks crawling along the valley road below it, thin cloud on the peaks, cold blue-grey light",
+   "subject": "a white-and-ochre hilltop palace-fortress above a wide Tibetan valley seen from far away, a line of dark trucks on the valley road far below, thin cloud on the peaks, cold blue-grey light",
    "framing": "extreme wide",
    "motion": "glide",
    "camera": {
@@ -53,8 +53,10 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
-    "music": "drone"
+    "sfx": [
+     "distant truck engines"
+    ],
+    "music": "cold drone"
    }
   },
   {
@@ -77,7 +79,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -99,7 +101,7 @@
     "sfx": [
      "pencil on paper"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -124,7 +126,7 @@
     "sfx": [
      "high mountain wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -132,7 +134,7 @@
     5,
     5
    ],
-   "subject": "a barren high-altitude pass of brown scree and thin snow under a hard pale sky, a line of fresh boot prints crossing it toward the far ridge, cold blue-grey light",
+   "subject": "a barren high-altitude pass of brown scree and thin snow under a hard pale sky, a single line of boot prints along the scree, cold blue-grey light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -148,7 +150,7 @@
     "sfx": [
      "high mountain wind"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -156,7 +158,7 @@
     6,
     6
    ],
-   "subject": "a plain unlettered survey map sheet pinned with stones on a flat boulder at a mountain pass, its corner lifting in the wind, the same jagged ridges of the map rising behind it, cold blue-grey light",
+   "subject": "a plain unlettered survey map sheet pinned flat with four grey stones on a flat boulder at a mountain pass, its corner lifting in the wind, jagged snow ridges rising behind it, cold blue-grey light",
    "framing": "medium",
    "motion": "glide",
    "camera": {
@@ -173,7 +175,7 @@
      "high mountain wind",
      "paper flapping"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -181,7 +183,7 @@
     7,
     7
    ],
-   "subject": "a high-ceilinged ministry room in Delhi with tall shuttered windows letting in warm afternoon light, a large unlettered wall map of the northern mountains on an easel dotted with a line of small ochre flag pins along the high ground, an empty desk before it",
+   "subject": "a high-ceilinged ministry room in Delhi with tall shuttered windows letting in warm afternoon light, a large unlettered wall map of the northern mountains on an easel, drawn only as ridges and washes, dotted with a line of small ochre flag pins along the high ground, an empty desk before it",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -195,7 +197,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "tense drone"
    },
    "cut_at": 25.13
   },
@@ -215,7 +217,7 @@
     "sfx": [
      "high mountain wind"
     ],
-    "music": "drone"
+    "music": "tense drone, silence at the peak"
    },
    "cut_at": 31.075,
    "plants": [
@@ -227,7 +229,7 @@
     9,
     9
    ],
-   "subject": "a few wooden supply crates and a half-empty sack of rations on the snow beside a stone breastwork, a dented kerosene tin and a coil of rope, cold blue-grey light",
+   "subject": "a few unmarked bare-plank supply crates and a half-empty sack of rations on the snow beside a stone breastwork, a dented kerosene tin and a coil of rope, cold blue-grey light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -243,7 +245,7 @@
     "sfx": [
      "high mountain wind"
     ],
-    "music": "drone"
+    "music": "tense drone"
    },
    "cut_at": 35.1
   },
@@ -252,7 +254,7 @@
     10,
     10
    ],
-   "subject": "the same small post seen from the ridge above as heavy cloud rolls down over it, the tent and stone breastworks small and exposed on the open crest, cold blue-grey light fading toward dusk",
+   "subject": "a small post of stone breastworks and one canvas tent seen from the ridge above as grey cloud rolls down over it, small and exposed on the open crest, cold blue-grey light under heavy grey cloud",
    "framing": "extreme wide",
    "motion": "glide",
    "camera": {
@@ -269,7 +271,7 @@
     "sfx": [
      "high mountain wind"
     ],
-    "music": "drone"
+    "music": "tense drone"
    }
   }
  ],

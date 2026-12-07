@@ -23,7 +23,7 @@
         "sfx": [
           "pencil on paper"
         ],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut",
@@ -46,12 +46,12 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the Atlas Table seen from above: a large hand-inked unlettered map of the subcontinent on warm cream paper, on its left edge an ink-blue fountain pen on a stack of plain unlettered conference papers, on its right edge a khaki webbing army belt with a brass buckle and an empty leather holster, soft morning light, warm paper, ink-blue lines, brass, muted teal and ochre",
+      "subject": "the Atlas Table seen from above: a large hand-inked map of the subcontinent drawn only as coastlines, rivers and colour washes on warm cream paper, no frontier lines, on its left edge an ink-blue fountain pen on a stack of plain blank conference papers, on its right edge a khaki webbing army belt with a brass buckle and a closed leather holster flap, soft morning light, warm paper, ink-blue lines, brass, muted teal and ochre",
       "bible_refs": [],
       "sound": {
         "vo": "was pulled between two imperatives that did not always sit comfortably",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -69,14 +69,14 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a 1950s assembly hall seen from the back rows: rows of delegates seen from behind in dark suits, far away a lone speaker at a wooden rostrum with two microphones, tall windows with pale daylight, teal walls and ochre wood panelling",
+      "subject": "a mid-century assembly hall seen from the back rows: rows of delegates seen from behind in dark suits, far away a lone speaker at a wooden rostrum with two microphones, tall windows with pale daylight, teal walls and ochre wood panelling",
       "bible_refs": [],
       "sound": {
         "vo": "together. He wished India to be a moral voice against colonialism and",
         "sfx": [
           "hall ambience"
         ],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -100,7 +100,7 @@
       "sound": {
         "vo": "racial hierarchy. He also had to build a hard state capable of",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -119,12 +119,12 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "top-down close view of the hand-inked unlettered map on warm cream paper: the Deccan plateau shaded in ochre wash, ink-blue rivers, a single round-headed brass pin pressed into its centre",
+      "subject": "top-down close view of a hand-inked map on warm cream paper: the Deccan plateau as an ochre wash with ink-blue rivers, no outlines of states, a single round-headed brass pin pressed into its centre",
       "bible_refs": [],
       "sound": {
         "vo": "holding territory. Hyderabad required",
         "sfx": [],
-        "music": "drone"
+        "music": "low drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -142,14 +142,14 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a twin-engine Dakota transport aircraft standing on a grass airfield in a mountain valley in 1947, a file of soldiers in greatcoats with slung rifles walking toward it seen from behind, snow on the far peaks, cold clear morning",
+      "subject": "a twin-engine Dakota transport aircraft standing on a grass airfield in a mountain valley, a file of soldiers in greatcoats with slung rifles walking away from the aircraft across the grass toward the far hills, seen from behind, snow on the far peaks, cold clear morning",
       "bible_refs": [],
       "sound": {
         "vo": "force. Kashmir required troops.",
         "sfx": [
           "aircraft engines idling"
         ],
-        "music": "drone"
+        "music": "tense drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -160,19 +160,19 @@
       "end": 26.579,
       "framing": "close-up",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.05,
-        "pan_x": 0.0,
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.06,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a heavy round brass paperweight pressing down a stack of plain unlettered telegram forms on the Atlas Table, the edge of a hand-inked coastline beneath, warm morning light",
+      "subject": "a heavy round brass paperweight pressing down a stack of plain pale-yellow blank paper slips on the Atlas Table, the edge of a hand-inked coastline beneath, warm morning light",
       "bible_refs": [],
       "sound": {
         "vo": "Junagadh required pressure. Goa",
         "sfx": [],
-        "music": "drone"
+        "music": "tense drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -197,7 +197,7 @@
         "sfx": [
           "sea surf"
         ],
-        "music": "drone"
+        "music": "tense drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -220,12 +220,13 @@
       "sound": {
         "vo": "minister of non-violence’s heir was learning that sovereignty, once achieved,",
         "sfx": [],
-        "music": "drone"
+        "music": "tense drone, silence at the peak"
       },
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        2
+        2,
+        8
       ]
     },
     {
@@ -249,7 +250,7 @@
         "sfx": [
           "evening wind"
         ],
-        "music": "drone"
+        "music": "tense drone"
       },
       "layer": "present",
       "transition_in": "cut"
@@ -260,11 +261,11 @@
     "at": 34.85
   },
   "motifs": [
-    "the Atlas Table: the hand-inked unlettered map of the subcontinent on warm paper (the series spine), now marked with brass pins for force and pressure",
+    "the Atlas Table: the hand-inked map of the subcontinent on warm paper, drawn as coastlines, rivers and washes only (the series spine), now marked with brass pins for force and pressure",
     "Gandhi's spinning wheel (a Gandhi object, never his face), now with stacked rifles beyond the door",
-    "soldiers seen only from behind or far away (Kashmir, Hyderabad scenes), now boarding the 1947 airlift"
+    "soldiers seen only from behind or far away (Kashmir, Hyderabad scenes), now a file walking away from a Dakota on a grass airfield"
   ],
-  "fidelity": "Checked against the f01s008 text and the neighbouring f01s007 (Junagadh, Hyderabad, Operation Polo, aftermath with scars) and f01s009 (abroad, Korea): Nehru appears only as the labelled pencil sketch (shot 1); no generated face anywhere (delegates and soldiers from behind or far away, the Delhi rooms empty); Hyderabad, Kashmir, Junagadh and Goa are each shown only as the book words them: a pin in the map for force, a 1947 Dakota airlift and soldiers seen from behind for troops, a paperweight on blank telegram forms for pressure, a coastal fort with a distant ship for the later military operation (no combat, no casualties, no claim beyond the text); Gandhi is never drawn (his spinning wheel stands for him, shot 9); no lettering or numerals in any still. TIMING: the rows were split by grant_breath.py by position at measured pauses, so several sentence-final words sit one row late (shot 3 opens on \"together.\", shot 4 on \"racial hierarchy.\", shot 6 on \"force.\", shot 8 on \"would later...\"): the pictures may sit up to about 1 s off their words. Peak at 34.85 s (84%), on the 0.13 s pause at \"sovereignty, | once achieved\", music silence; planted by shot 2 (the pen against the army belt).",
+  "fidelity": "Checked against the f01s008 text and the neighbouring f01s007 (Junagadh, Hyderabad, Operation Polo, aftermath with scars) and f01s009 (abroad, Korea): Nehru appears only as the labelled pencil sketch (shot 1); no generated face anywhere (delegates and soldiers from behind or far away, the Delhi rooms empty); Hyderabad, Kashmir, Junagadh and Goa are each shown only as the book words them: a pin in a coastline-and-wash map (no frontier lines, no state outlines) for force, a Dakota on a grass airfield with soldiers seen from behind walking away from it for troops landed, a paperweight on a stack of blank pale-yellow paper slips for pressure, a coastal fort with a distant ship for the later military operation (no combat, no casualties, no claim beyond the text); Gandhi is never drawn (his spinning wheel stands for him, shot 9); no lettering or numerals in any still. TIMING: the rows were split by grant_breath.py by position at measured pauses, so several sentence-final words sit one row late (shot 3 opens on \"together.\", shot 4 on \"racial hierarchy.\", shot 6 on \"force.\", shot 8 on \"would later...\"): the pictures may sit up to about 1 s off their words. Peak at 34.85 s (84%), on the 0.13 s pause at \"sovereignty, | once achieved\", music silence; planted by shot 2 (the pen against the army belt) and shot 8 (the coastal fort, the instruments of the later operation).",
   "breath_min": {
     "seconds": 0.133,
     "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 4.726-4.859 s, 9.174-9.913 s, 14.462-15.212 s, 19.171-19.741 s, 21.625-22.049 s, 26.281-26.878 s, 29.906-30.581 s inside unpunctuated clauses, measured on voice/f01s008.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."

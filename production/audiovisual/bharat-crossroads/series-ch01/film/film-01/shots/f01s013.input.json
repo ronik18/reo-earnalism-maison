@@ -1,10 +1,10 @@
 {
  "spine": "1962 made the arguments clear only after men had died; before it Nehru's foreign policy had moments of stature, as at Suez, yet its guarded answer on Hungary left the charge of selective caution that still asks whether a postcolonial state can speak universally while calculating locally.",
- "fidelity": "Checked against the f01s013 text and the neighbours f01s012 (the disputed China legacy, the Henderson Brooks-Bhagat report) and f01s014 (the Indus Waters Treaty with Pakistan): 1962 is shown only as pins on the map and helmets resting on a ridge wall in falling snow (a memorial, no bodies, no combat, no figures for the dead, no claim beyond \"men had died\"); Nehru appears only as the labelled pencil sketch (shot 3, \"moments of undeniable stature\"); Suez is the canal and aircraft with distant smoke over the harbour (no fighting shown, no flags or national markings asked for); Hungary is an empty boulevard with a tank far away in silhouette (no people, no violence); the charge and its defence are objects on the Atlas Table (a balance whose heavy pan rests low, so it is drawn as content rather than as a tilt; the two blocs pressing on bare India); no living leader, no faces, no lettering or numerals. Palette: the cold blue-grey ridge opens the scene, the warm ochre of Suez for its one moment of stature, cold again for Hungary and the charge, warm desk light at the end. The hosted shot 5 (aircraft low over the canal) is the beat where motion is the point. TIMING: rows split by grant_breath.py by position (\"Before | that humiliation\", \"India opposed | the Anglo-French-Israeli\", \"aligning | its rhetoric\", \"The | charge\" straddle cuts): pictures may sit up to about 1 s off their words. breath_min 0.137 s for the cuts at 5.642-5.780 s and 21.605-21.970 s (see the note); cut_at keeps shots 3 and 11 within 6 s. Peak at 42.68 s (73%), on the 0.12 s pause inside \"military weakness, and Cold War dependence\", music silence; planted by shot 9 (the balance with its heavy pan). The tail hands f01s014 the Indus rivers on the map.",
+ "fidelity": "Checked against the f01s013 text and the neighbours f01s012 (the disputed China legacy, the Henderson Brooks-Bhagat report) and f01s014 (the Indus Waters Treaty with Pakistan): 1962 is shown only as pins on the map and helmets resting on a ridge wall in falling snow (a memorial, no bodies, no combat, no figures for the dead, no claim beyond \"men had died\"); Nehru appears only as the labelled pencil sketch (shot 3, \"moments of undeniable stature\"); Suez is the canal and aircraft with distant smoke over the harbour (no fighting shown, no flags or national markings asked for); the globe shows Africa and Europe with one pin on the north-African coast; Hungary is an empty boulevard with a tank far away in silhouette (no people, no violence); the charge and its defence are objects on the Atlas Table (a balance with its beam steeply tilted and one heavy pan resting low; two brass pins on a coastline map, one pressed deep and one lying loose; the two washed landmass groups held down by weights with a strip of bare paper between); no living leader, no faces, no lettering or numerals. Palette: the cold blue-grey ridge opens the scene, the warm ochre of Suez for its one moment of stature, cold again for Hungary and the charge, warm desk light at the end. The hosted shot 5 (aircraft low over the canal) is the beat where motion is the point. TIMING: rows split by grant_breath.py by position (\"Before | that humiliation\", \"India opposed | the Anglo-French-Israeli\", \"aligning | its rhetoric\", \"The | charge\" straddle cuts): pictures may sit up to about 1 s off their words. breath_min 0.137 s for the cuts at 5.642-5.780 s and 21.605-21.970 s (see the note); cut_at keeps shots 3 and 11 within 6 s. Peak at 42.68 s (73%), on the 0.12 s pause inside \"military weakness, and Cold War dependence\", music silence; planted by shots 9 and 10 (the tilted balance, the loose pin). The tail hands f01s014 the Indus rivers on the map.",
  "motifs": [
   "the Atlas Table map (f01s008-f01s012), now pinned along the crest for 1962 and then redrawn as the Indus rivers",
-  "the brass balance (f01s009, level), now with its heavy pan resting low",
-  "the painted globe and the ink-blue thread (f01s009), now turned from Suez to Hungary and lying loose",
+  "the brass balance (f01s009, level), now with its beam tilted and a heavy pan resting low",
+  "the painted globe and the brass pins (f01s009), now one pin on the north-African coast and a loose pin beside central Europe",
   "the 1950s assembly hall (f01s008), now seen from the side gallery"
  ],
  "breath_min": {
@@ -17,7 +17,7 @@
     0,
     0
    ],
-   "subject": "top-down view of the hand-inked unlettered Himalayan map on the Atlas Table, a row of small black-headed pins now pressed along the high crest where the frontier was left unfinished, cold blue-grey light",
+   "subject": "top-down view of the hand-inked unlettered Himalayan map on the Atlas Table, a row of small black-headed pins now pressed along the high crest where its pencil hachures break off into bare paper, cold blue-grey light",
    "framing": "top-down wide",
    "motion": "glide",
    "camera": {
@@ -32,7 +32,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "lament"
    }
   },
   {
@@ -40,7 +40,7 @@
     1,
     1
    ],
-   "subject": "a row of soldiers' steel helmets resting on a low stone wall along a high snowy ridge, soft snow falling, a quiet memorial at dawn, cold blue-grey light",
+   "subject": "a row of steel helmets set side by side on a low stone wall along a snowy ridge, soft snow falling, first light",
    "framing": "medium wide",
    "motion": "glide",
    "camera": {
@@ -56,7 +56,7 @@
     "sfx": [
      "high mountain wind"
     ],
-    "music": "drone"
+    "music": "lament"
    }
   },
   {
@@ -78,7 +78,7 @@
     "sfx": [
      "pencil on paper"
     ],
-    "music": "drone"
+    "music": "low drone"
    },
    "cut_at": 8.22
   },
@@ -101,8 +101,10 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
-    "music": "drone"
+    "sfx": [
+     "distant ship horn"
+    ],
+    "music": "low drone"
    },
    "cut_at": 13.91
   },
@@ -111,7 +113,7 @@
     4,
     4
    ],
-   "subject": "military transport aircraft flying low in formation over the Suez Canal and the harbour of Port Said in 1956, distant grey smoke rising from the harbour edge, warm hazy ochre light",
+   "subject": "military transport aircraft flying low in formation over the Suez Canal and the harbour of Port Said, distant grey smoke rising from the harbour edge, no parachutes, warm hazy ochre light",
    "framing": "wide",
    "motion": "hosted",
    "hosted_res": "1280x720",
@@ -122,7 +124,7 @@
     "sfx": [
      "aircraft engines overhead"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -130,7 +132,7 @@
     5,
     5
    ],
-   "subject": "a 1950s assembly hall seen from the side gallery: a lone speaker at a distant wooden rostrum seen from behind, rows of delegates from behind in shadow, warm afternoon light from tall windows, teal and ochre",
+   "subject": "a mid-century assembly hall seen from the side gallery: a lone speaker at a distant wooden rostrum seen from behind, rows of delegates from behind in shadow, warm afternoon light from tall windows, teal and ochre",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -146,7 +148,7 @@
     "sfx": [
      "hall ambience"
     ],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -154,7 +156,7 @@
     6,
     6
    ],
-   "subject": "the painted globe in its brass meridian on the Atlas Table, turned from the Nile and the Red Sea toward central Europe, cold winter light from a window",
+   "subject": "the painted globe in its brass meridian ring on the Atlas Table with Africa and Europe facing the viewer, a single brass pin on the north-African coast, central Europe bare, cold winter light from a window",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -168,7 +170,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -176,7 +178,7 @@
     7,
     7
    ],
-   "subject": "a wide cobbled boulevard in a central European city in November 1956 under cold grey haze, the dark outline of a tank far down the street, tram rails and bare trees, the boulevard empty",
+   "subject": "a wide cobbled boulevard in a central European city in late autumn under cold grey haze, the dark outline of a tank far down the street, tram rails and bare trees, the boulevard empty",
    "framing": "extreme wide",
    "motion": "glide",
    "camera": {
@@ -192,7 +194,7 @@
     "sfx": [
      "distant tank engine"
     ],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -200,7 +202,7 @@
     8,
     8
    ],
-   "subject": "the brass balance scale on the Atlas Table, its left pan heaped low with brass weights and resting on the table, its right pan raised high and empty, cold blue-grey light from the window",
+   "subject": "the brass balance scale on the Atlas Table with its beam tilted steeply, its left pan heaped with brass weights and resting on the table, its right pan raised high and empty, cold blue-grey light from the window",
    "framing": "medium close",
    "motion": "glide",
    "camera": {
@@ -215,7 +217,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -223,7 +225,7 @@
     9,
     9
    ],
-   "subject": "a capped ink-blue fountain pen lying beside a plain blank sheet on the Atlas Table, the desk otherwise bare, cold blue-grey light",
+   "subject": "two brass pins on a hand-inked coastline map: one pressed deep into a south-eastern coast, the other lying loose on its side beside central Europe, cold blue-grey light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -237,7 +239,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone"
    }
   },
   {
@@ -245,7 +247,7 @@
     10,
     10
    ],
-   "subject": "top-down view of a hand-inked unlettered map of Asia and Europe on the Atlas Table, the two great blocs washed in teal and ochre each held down by a heavy brass weight, India pale bare paper between them, the northern mountains shaded cold blue-grey light",
+   "subject": "top-down view of a hand-inked map in coastlines only on the Atlas Table, the landmasses on the left washed teal and those on the right washed ochre, a wide strip of bare cream paper between the two washes, each wash held down by a heavy brass weight, a cold blue-grey shading along the far northern edge of the strip",
    "framing": "top-down wide",
    "motion": "glide",
    "camera": {
@@ -260,11 +262,12 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "cold drone, silence at the peak"
    },
    "cut_at": 38.49,
    "plants": [
-    9
+    9,
+    10
    ]
   },
   {
@@ -286,7 +289,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    },
    "cut_at": 44.38
   },
@@ -295,7 +298,7 @@
     12,
     12
    ],
-   "subject": "a long archive shelf of plain buff unlettered box files receding into darkness, dust on the nearer boxes, a single shaft of pale light",
+   "subject": "a long corridor of a Delhi ministry, a worn red runner carpet receding past rows of tall closed doors, a ceiling fan turning, thin dust in the light",
    "framing": "deep wide",
    "motion": "glide",
    "camera": {
@@ -308,8 +311,10 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
-    "music": "drone"
+    "sfx": [
+     "ceiling fan hum"
+    ],
+    "music": "low drone"
    }
   },
   {
@@ -332,7 +337,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   },
   {
@@ -352,7 +357,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [],
-    "music": "drone"
+    "music": "low drone"
    }
   }
  ],
