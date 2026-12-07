@@ -1,10 +1,9 @@
 # Series build: a book manuscript as a series of chapter films
 
-This page is the reference for building a series from a book manuscript, one film per chapter: the terms, the style
-pack the series uses and, as later tasks add them, the commands and gates that carry a chapter from paper to a release
-pack held for the owner. Everything here is advisory-or-hold: nothing on this page approves, schedules, uploads, pays
-or calls a service. The series commands build on [make](make.md) (`--series`), [style packs](style-packs.md) and
-[sources](sources.md); the owner's decisions stay the owner's.
+This page is the reference for building a series from a book manuscript, one film per chapter. It follows the work in
+order: style pack, scaffold, claims ledger, faceless gate and lint, release order, release pack, weekly feedback.
+Everything here is advisory-or-hold: nothing on this page approves, schedules, uploads, pays or calls a service. The
+series commands build on [make](make.md) (`--series`), [style packs](style-packs.md) and [sources](sources.md).
 
 ## Terms
 
@@ -13,7 +12,18 @@ or calls a service. The series commands build on [make](make.md) (`--series`), [
   12-minute chapter film simply has 3-4 parts).
 - **Title** = one eav title record for the whole book (data, not code: no title or slug literal lives in the skill).
 
-## Documentary pack
+## Needs the owner
+
+- **Face-gate calibration.** After any edit to `facegate.py`, record the calibration again where the labelled evidence
+  lives (a sparse checkout lacks it). From `software/`:
+  `python3 -m eav.cli calibrate --gate face --labels ../references/calibration/scene14-labels.json --base <repo root> --record`
+  (it records only when there is no false negative). Until then the release pack notes that a faceless pass is a
+  screening result.
+- **Clearance file.** It must be the owner's (`<title>/clearance.json`, or `--clearance`); the pack stays held without
+  one. Sensitivity clearance (`film-NN/sensitivity.json`) is the owner's too.
+- **Decisions.** Choosing the pack, signing off scripts, picking stills, approving, uploading and scheduling.
+
+## 1. Documentary pack
 
 `references/style-packs/political-history-documentary.json` (schema `eav.style-pack/1`, label "Political history
 documentary") is the pack for a series about politics and public events. It is a data file in the same layout as
@@ -24,23 +34,210 @@ What it allows:
 - **Pictures without people.** The prefix asks for archival maps with animated routes, period papers and documents,
   objects (a rifle, a wireless set, a briefcase), architecture and landscapes, hands and the backs of heads at a
   distance, silhouettes, instruments and timelines, in muted ochre, ink-blue and newsprint grey, in wide frames. No word
-  of the `visual` block names a face, a portrait, an expression or a likeness (a test holds this); the hard gate that
-  checks the pictures is `facegate --expect-no-face`.
+  of the `visual` block names a face, a portrait, an expression or a likeness (a test holds this).
 - **Pacing.** `shot_seconds_hint` is `[5.0, 6.0]` with `cut` and `dissolve` transitions, longer pauses than `history`
-  and a slower score (every mood's tempo sits below `history`'s). The hint is advice for `plan-shots`; R1 still allows
-  no more than 6 s of narration per shot or Wan beat, which is why the upper bound is 6 and not the 8 s a still may hold
-  with a Wan beat.
+  and a slower score (every mood's tempo sits below `history`'s). The hint is advice for `plan-shots`. The upper bound
+  is 6 s because rule R1 holds a shot that is not a Wan beat to 6 s.
 - **Classification.** `classifier.source_kinds` is `["series"]` only and its cues are political (prime minister,
   parliament, cabinet, viceroy, partition and the like), so a Maison export or a plain text source is never proposed
   this pack and `history` keeps its own sources.
 
 What it does not do:
 
+- **The prefix only steers the look.** `HOUSE_STYLE` (`colab_jobs.py`) appends "expressive faces" to every stills
+  prompt, so a pack cannot keep faces out of a picture. The real gates are `facegate --expect-no-face` (section 4) and
+  the shot-plan lint L12 (section 4); both exist.
 - **Reconstructions are labelled on screen.** Where a picture stages something that was not photographed or filmed (a
   meeting, a speech, a scene reconstructed from a written account), the film shows the label "Reconstruction" on that
-  shot. A pack carries look, voices and score only, so the label is the script's and the shot plan's job, not the
-  pack's, and the reviewer's plan approval checks it.
+  shot. The label is the script's and the shot plan's job, not the pack's (a pack carries look, voices and score
+  only), and the reviewer's plan approval checks it.
 - **No price.** The pack carries no priced key (`candidates`, `wan_res`, `cap`, `usd` and the rest); pricing comes from
   the quote only.
 - **No choice.** The classifier only proposes. The owner chooses the pack with `make-confirm --choose
   political-history-documentary`; nothing that depends on the pack runs or is priced before that.
+
+## 2. Scaffold the book
+
+`series-scaffold` turns a book manuscript into the series folder the `series` adapter reads. It writes text only:
+`outline.md` and `episodes/NN.md`. It never writes `factcheck.json` (the reviewer supplies it) or a rights file (the
+owner signs the scripts off). It refuses to overwrite, so use a new `--out` folder.
+
+    series-scaffold --manuscript FILE --heading-re RE --title T --language en --source-ref REF --out DIR
+                    [--expect N] [--only N ...] [--story FILE.json]
+
+(`--book` is an alias of `--manuscript`.)
+
+- `--heading-re` is the chapter heading line as a regex with named groups `n` and `title`, for example
+  `^CHAPTER (?P<n>[0-9]+): (?P<title>.+)$`. Chapter numbers must strictly increase; text before the first heading is
+  front matter, not a chapter. The regex is compiled ASCII-only (`\d` means `[0-9]`): write `[0-9]` and anchor it
+  (`^...$`). A body line such as `2. a list item` still matches a regex like `^(?P<n>[0-9]+)\. (?P<title>.+)$`.
+- The run first prints one line per chapter: `chapter N  <title, first 60 chars>  P paragraphs  C chars`. Read this
+  table before trusting a split: a body line that looks like a heading truncates the chapter before it.
+  `--expect N` stops the run (exit 2, nothing written) unless the split gives exactly N chapters; always pass it.
+- Chapter N becomes episode N with source `{"n": N, "ref": "REF#chapter-N"}`. Every block of the chapter is copied
+  verbatim and ends with `[N]`. A sub-heading becomes a cited heading block. Chapter text shaped like `[digits]` is
+  refused.
+- `--story` is JSON `{"<chapter>": ["promise", "re-hook", ..., "pointer"]}`. The first line goes after the first
+  paragraph, the last at the end, the others before the section headings; each becomes a `<!-- story -->` block (no
+  claim, no citation).
+- Drift check: `bookseries.verbatim_problems(script_text, chapter_text)` requires each spoken script block to equal a
+  chapter block under `claims.norm` (NFC and whitespace runs only; curly quotes, dashes and no-break spaces are not
+  folded). Story blocks are skipped. With `strict=True` it also reports every chapter paragraph missing from the
+  script (a cited paragraph rewritten as a story block counts, so the book's hedge sentence cannot vanish quietly),
+  spoken blocks out of chapter order, and a chapter paragraph used twice.
+- Verify mode: `series-scaffold --manuscript FILE --heading-re RE --verify DIR/episodes` writes nothing and runs the
+  strict check on every `NN.md` against chapter NN. It prints one line per problem, led by the file name, and exits 2
+  (0 when clean). Run it after any hand edit of a script and before the reviewer starts.
+- After scaffolding: the reviewer writes `factcheck.json` beside `outline.md`, the owner signs the scripts off, then
+  `source ... --series` builds the export.
+
+## 3. Claims ledger
+
+Every date, number, quotation and map label a film puts on screen must trace to the book. The ledger lives at
+`film/film-NN/claims.json` (schema `eav.claims/1`):
+
+    {"schema": "eav.claims/1", "film": 14,
+     "source": {"path": "source/chapter-14.txt", "sha256": "<sha256 of the chapter file's raw bytes>"},
+     "people": ["<real people the book names>"],
+     "claims": [{"id": "c1", "shot": "<scene_id>-<n>", "kind": "date|number|quote|label",
+                 "text": "<exactly what is shown>", "cite": "<verbatim sentence(s) of the chapter>",
+                 "hedge": null}]}
+
+`source.path` is relative to the title root (or absolute). `film` is a whole number and `people` a list of names. Run
+
+    python3 -m eav.cli claims --root R --film N
+
+It prints one line per problem and exits 5 when there is any; a missing ledger, an unreadable chapter text or a film not
+in `plan.json` exits 2. It also prints the shot lint's `L12?` advice for `people`. It never edits a ledger or a plan.
+
+Rules (all by comparison with the book's own words):
+
+- The cite must occur verbatim in the chapter text. Only runs of ASCII whitespace are collapsed; curly quotes, dashes
+  and no-break spaces are never folded (a straight-quote cite against curly-quote text fails). The sha256 is of the
+  file's bytes (a CRLF file hashes as on disk).
+- `text` must be a whole token of its cite ("1,000" is not in "11,000" or "1,000,000"; "998" is not in "1998").
+- Hedge rule: the book's hedges (reported, reportedly, claimed, alleged, according to, estimated, said to, about,
+  nearly, roughly) are read from the WHOLE chapter sentence(s) the cite touches, never from the cite alone, so a
+  trimmed cite cannot drop one. Every such hedge must be declared in `hedge` (several: comma-separated, e.g.
+  `"reportedly, about"`); a hedge the book does not use is refused. The skill never adds a fact the book lacks and
+  never drops the book's hedge.
+- The screen keeps the hedge: the shot's subject must carry each declared hedge as a word (a card reading "3,000
+  KILLED" with hedge "reportedly" fails).
+- Every on-screen literal of a shot's subject needs a claim for that shot. A number of 3+ characters (digits with
+  commas or dots inside; a number grouped with spaces, no-break or thin spaces, such as "5 000", is one number) is
+  covered only by a claim whose text holds the same number (same digits, thousands separators ignored, so "5 000" is
+  never "3,000"). A double-quoted fragment is covered by any claim text that contains it.
+- `kind` is one of date, number, quote, label; ids are unique; `shot` must be a shot of the film's approved shot
+  plans. A missing, unreadable or unapproved shot plan is a problem line.
+
+Known strictness (by design):
+
+- "about" in the cite's sentence is a mandatory hedge: declare it in `hedge`, and it must then appear on screen.
+  "est." does not satisfy "estimated" (hedges are matched as whole words).
+- Lakh grouping must be written the same way in the claim text and on screen ("1,50,000" is not "150,000"; a spaced
+  "5 000" equals "5,000", but Indian grouping equals neither).
+- Sentence detection deliberately over-merges. A sentence (the hedge scope) ends at `.` `?` `!` only when the end of
+  the text, a capital letter or an opening quote follows AND the word before it is a lowercase word of 3+ letters (not
+  an abbreviation such as retd, etc, approx, dept, govt), a number, or a closing quote or bracket. A capitalised or
+  ALL-CAPS word (Mr., Goa., NDRF.), a dotted or hyphenated token (M.P., Lt.-Gen.), a short word and any ellipsis never
+  end one, so a hedge in a neighbouring clause may be demanded. Paraphrase the cite, declare the hedge, or add a blank
+  line (it always ends a sentence). A lowercase abbreviation outside the list can still end one early.
+
+## 4. Faceless gate and L12 lint
+
+### Faceless gate (exists)
+
+    python3 -m eav.cli facegate <still|folder> ... [--out <dir>] [--fresh] --expect-no-face
+
+This is for documentary stills that must show no person (maps, documents, objects, the back of a head). The existing
+face gate runs unchanged. A file in which it judges a face (an eye white on skin with an iris or pupil) FAILS with "a
+face was found where none is allowed". An image that cannot be read FAILS ("could not be judged"); it never passes as
+faceless. Each `<key>.face.json` records `expect_no_face` and `faces_found` (the number of sampled frames with a face
+judged). A pass proves only that this classical eye-on-skin detector FOUND no face, not that none exists (a mask, a
+profile or a heavily stylised face can slip through), so the owner's pick and review of the sheet stay the gate.
+`--expect-no-face` cannot be combined with `--expect-face` (exit 2). A cached `face.json` is reused only when its
+`expect_no_face` value matches the request.
+
+### Shot-plan lint L12 (exists)
+
+`shotlint.lint(sp, names=())` adds the advice code `L12?` when a shot subject asks for a face or names a real person.
+
+- Face words (whole words): face, faces, portrait, likeness, lookalike, smiling, frowning, grimacing, expression, eyes,
+  "close-up of a man", "close-up of a woman".
+- Names: any whole name token of 4+ letters (case-insensitive) of a real person in `names`; `claims` passes the
+  ledger's `people`.
+- L12 is advice, never a refusal. Silhouettes, maps and "the back of a head" do not trigger it. It is broad on
+  purpose ("eyes of a needle", "the north face of a hill" and a name that is also a word, such as "Will", flag too):
+  read each flag and decide.
+
+### Trap: where the release pack's face verdicts come from
+
+The release pack accepts only verdicts written by `facegate --expect-no-face --out qc/faces/<scene>`. A rerun of `qc`
+writes a verdict without `expect_no_face`, and the pack then holds that shot. After any `qc` rerun, run `facegate
+--expect-no-face --out qc/faces/<scene>` again over the scene's picked stills. A picked still's file name must be
+`<scene>-<n>` (scene id and shot number): the pack finds each shot's still by that stem.
+
+## 5. Season release order (optional)
+
+`eav season` normally releases episode `n` in weekly slot `n`. The season input may carry an optional
+`"release_order": [n, ...]`, a permutation of `1..N` in release sequence (`[2, 3, 1]` releases episode 2 first). The
+order is a hypothesis the owner and analytics revise; the planner only validates it.
+
+- Episode `n`'s release date is the first slot date plus (its position in `release_order` minus 1) weeks; its two
+  Shorts follow that date. `n`, `next` (always `n + 1`), the Shorts' `ends_on` rules and `check_short` are unchanged,
+  and each language's playlist `episodes` list stays chronological.
+- With `release_order`, every episode also carries `release_index` (its 1-based release position) and
+  `pointer_unreleased` (true when its `next` episode goes out later). When it is true, change the Short's pointer or
+  the order before posting.
+- A repeat, an omission, an invented number, a non-list or a non-integer raises a ValueError naming the problem.
+  Without the key the output has no `release_index` or `pointer_unreleased`.
+
+## 6. Release pack and hold
+
+    python3 -m eav.cli series-pack --root <title> --film N [--clearance F] [--sensitivity F]
+
+reads one film and writes `film/film-NN/release-pack.json` (`eav.release-pack/1`). Its `status` is exactly `held` or
+`ready_for_owner_review`; it never says approved, published or scheduled, spends nothing, calls no provider and edits
+none of the owner's files.
+
+Exit codes: 0 only when the status is `ready_for_owner_review`; 5 when `held` (the reasons are printed and stored in
+the pack, the same convention as `claims`, so an exit-code gate never reads a hold as success); 2 when there is no
+`record.json`, the film is not in `plan.json` or `references/series-sensitivity.json` is malformed.
+
+The pack holds unless all four pass:
+
+| Key | Passes when |
+| --- | --- |
+| `claims_ok` | the claims gate (section 3) finds no problem: ledger present, every shot plan approved and unchanged |
+| `faceless_ok` | every CURRENT picked medium (the picked still of a still shot, every clip of a Wan chain, as `film --shots` would assemble them now) has a `qc/faces/<scene>/<key>.face.json` judged with `expect_no_face`, passing, no review finding, `faces_found` 0, at least one frame sampled, AND recording the sha256 of that very file. A replaced still (its old verdict is "stale"), a pick with no verdict ("missing"), a chain with only some clips judged ("partly judged"), an unreadable image or verdict and a pick the reader cannot find all hold |
+| `sensitivity` | every item of `references/series-sensitivity.json` is `cleared`; the owner clears them in `film-NN/sensitivity.json` as `{"cleared": [ids], "by", "quote"}` (a missing or malformed file clears nothing) |
+| `clearance_ok` | the owner's clearance file (default `<title>/clearance.json`, an `eav.source-clearance/1` block) verifies against its evidence and the policy and covers every active region (IN, US, GB, SG, PH, TH); a missing or malformed file holds, with a reason starting "clearance" |
+
+The sensitivity items: contested figures keep the book's graded wording; no private conversation is dramatised; no
+partisan framing of a living leader; Kashmir, 1984, the Emergency and communal violence use the book's wording only;
+reconstructions are labelled on screen; the platform's synthetic-media disclosure is the owner's step at upload; the
+defamation and speech-law read for the six active regions is the owner's clearance.
+
+`face_gate.thresholds_calibrated` and `notes` carry the face gate's own flag. While the thresholds are uncalibrated, a
+faceless pass is a screening result, not certification, and the pack says so (a note, not a hold). The pack trusts a
+verdict's recorded sha256 and does not re-run the gate, so after a gate change rerun `facegate --expect-no-face`.
+`ready_for_owner_review` means only that the owner may now review; approval, upload, publishing and scheduling stay
+with the owner.
+
+## 7. Weekly feedback loop
+
+1. The owner exports the YouTube Studio CSV (content table) and drops it where root can read it. Signups, if wanted,
+   come from Maison's `funnel_report` as a JSON map.
+2. Root runs
+
+       python3 -m eav.cli analytics --root <title root> --csv <export.csv> --week <YYYY-Www> [--signups <map.json>] --record
+
+   - `--record` needs `--week`. It writes the report to `<root>/analytics/<week>.json` and appends ONE row to
+     `<root>/decisions.jsonl` (`kind: "other"`, `what: "analytics <week>: keep|repackage|stop"`, `evidence:` the report
+     path). Under 10 videos the row's `what` carries the noise caution.
+   - Without `--record` the decision log is untouched and `<root>/analytics/` is not created (the report goes to
+     `make/analytics/<week>.json` or `--out`).
+   - Re-running the same week appends no second row (the report file is rewritten); a damaged log line is skipped.
+3. The decision is advice for the owner; nothing is changed, posted or unpublished.
+4. Root writes lessons from a week's outcome (`references/lessons.md`, with an `outcome` row in the log). `evolve` is
+   not fed by analytics.
