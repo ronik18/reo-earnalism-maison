@@ -42,14 +42,14 @@
     "style_pack": {
       "path": "make/inputs/style-pack.json",
       "schema": "eav.style-pack-choice/1",
-      "sha256": "7490a5f5e28f48454648462ca7c77e928c9e18780f617978c6083ccc3ca92da0",
+      "sha256": "4483b4d75ac0c176d3405a693faf9a45d40ea2930d93a31eec85ac34e52f3f7e",
       "status": "proposed",
       "version": "1"
     },
     "treatment": {
       "path": "make/inputs/treatment.json",
       "schema": "eav.treatment/1",
-      "sha256": "a24a8e6c549216ea79fbf1dd17628d0f4d4a8b550a87ecca503632f20e8870c5",
+      "sha256": "edf476fc4adeff50a5bd63b5c17c5d027596e5d542fff8cd77b6df353797227c",
       "status": "proposed",
       "version": "1"
     }
@@ -68,16 +68,16 @@
     "complete": false,
     "decided_sha256": null,
     "path": "make/quote.json",
-    "sha256": "26eb7a845da46df15c29559a2631f07d35a8baf1112910a4a7da9cce48309809"
+    "sha256": "8c2650542188804d0a03865fbd888ecc6dc7bda1d59a1f94a8d786462ddae798"
   },
-  "run_id": "d2045060a663",
+  "run_id": "ac008c5a02dd",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
       "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/series-rights-signoff.json",
       "id": "series",
       "input_path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/outline.md",
-      "input_sha256": "b37d12d7bc3d72fe004cab4aa06da4dc9728d90e0210ad9f3c6dfd9241aa3de2",
+      "input_sha256": "e2151b35ea6dac9a9f2fd430f2cd787da635f632aea78ea76b28745c5848169c",
       "version": "1"
     },
     "kind": "series",
@@ -87,7 +87,7 @@
       "basis": "owned_original",
       "public_domain_evidence": false
     },
-    "sha256": "85b8f0ecceb243748d10eb317c6a6a80e6684b11b792ada3adcb2e7df859e17d"
+    "sha256": "85bb8cf03f2c88d28f297819e53bc857c88fd07bf594eb37da378a4211cfca13"
   },
   "stage": "quote",
   "stages": {
@@ -122,9 +122,9 @@
       "status": "pending"
     },
     "quote": {
-      "at": "2026-12-07T17:22:45.666660+00:00",
-      "attempts": 1,
-      "run_id": "d2045060a663",
+      "at": "2026-12-07T17:58:25.901611+00:00",
+      "attempts": 2,
+      "run_id": "ac008c5a02dd",
       "status": "waiting"
     },
     "source": {
@@ -147,11 +147,11 @@
     }
   },
   "title_slug": "bharat-crossroads-ch01",
-  "updated_at": "2026-12-07T17:22:45.698872+00:00",
+  "updated_at": "2026-12-07T17:58:25.924305+00:00",
   "waiting": {
     "gate": null,
     "input": "treatment",
-    "next": "The owner confirms the treatment and its style pack in one step: make proposes no style pack (none cleared the margin), so the owner chooses one; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --slot treatment+style_pack, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --slot treatment+style_pack --record --sha 9fbacc17cf76d04d3039efe5819b1a93acc0176112107e6a9a43f0426ee8be99 --by <owner> --quote \"<the owner's words>\" --choose <classic-literature|fable|history|interview-prep|political-history-documentary|science-explainer>",
+    "next": "The owner confirms the treatment and its style pack in one step: make proposes no style pack (none cleared the margin), so the owner chooses one; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --slot treatment+style_pack, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --slot treatment+style_pack --record --sha 3bf337e4368f6c4cbee851799cd8397570675e9efb5596099ba463fe8638596a --by <owner> --quote \"<the owner's words>\" --choose <classic-literature|fable|history|interview-prep|political-history-documentary|science-explainer>",
     "on": "owner",
     "stage": "quote"
   }

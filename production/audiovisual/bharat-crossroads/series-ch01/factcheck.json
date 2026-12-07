@@ -1,10 +1,10 @@
 {
   "schema": "eav.series-factcheck/1",
-  "scripts_sha256": "b37d12d7bc3d72fe004cab4aa06da4dc9728d90e0210ad9f3c6dfd9241aa3de2",
+  "scripts_sha256": "e2151b35ea6dac9a9f2fd430f2cd787da635f632aea78ea76b28745c5848169c",
   "by": "Claude Sonnet 5.5 subagent, independent AI reviewer for the story lines, plus a programmatic verbatim check of every cited paragraph (owner-directed autonomous review, 7 Dec 2026)",
   "role": "reviewer",
   "at": "2026-12-07",
-  "method": "Every cited paragraph was compared with series-ch01/chapters/01.txt (sha256 in manifest.json) programmatically after stripping the [1] marker; the two story lines were checked by an independent reviewer that did not write them against the chapter 1 and chapter 2 texts (series-ch01/story-review.md); the strict series-scaffold --verify is clean. 'supported' means the script says what the cited chapter says; no network or primary source was opened. Not a legal, defamation or sensitivity review.",
+  "method": "Every cited paragraph was compared with series-ch01/chapters/01.txt (sha256 in manifest.json) programmatically after stripping the [1] marker; the two story lines were checked by an independent reviewer that did not write them against the chapter 1 and chapter 2 texts (series-ch01/story-review.md); the strict series-scaffold --verify is clean. 'supported' means the script says what the cited chapter says; no network or primary source was opened. Not a legal, defamation or sensitivity review. Updated 7 Dec 2026 after the owner approved four edits (\"1 yes, 2 yes\"): three attribution clauses (\"In India's account,\" before the Kashmir 1947 accession sentences and before \"Chinese forces attacked\"; \"As India and Pakistan each describe it,\" before \"India retained\") and a new closing teaser. Programmatic check: every cited paragraph equals a chapter paragraph once those clauses are removed. The clauses only attribute the existing claim; 'supported' on those paragraphs means the chapter's claim stands as attributed, not that the attribution was independently sourced.",
   "claims": [
     {
       "anchor_index": 2,
@@ -234,5 +234,8 @@
       "ok": true,
       "note": "Closing: the next film's title and 'the bruise of 1962 had not healed' and 'the testing ground ... salt, heat, mirage' restate chapter 2; no date, count or schedule promise; 'Earnalism' is the channel name, not a claim. Independent review: PASS WITH NOTES; root then replaced 'its first test' with the chapter's 'the testing ground'."
     }
+  ],
+  "owner_approved_edits": [
+    "episodes/01.md: 'In India's account,' added twice in the Kashmir 1947 paragraph and once before 'Chinese forces attacked'; 'As India and Pakistan each describe it,' before 'India retained'; closing teaser replaced by 'Next film: Lal Bahadur Shastri, the smaller, quieter man who inherits the unfinished accounts.'"
   ]
 }

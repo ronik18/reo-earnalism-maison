@@ -12,15 +12,15 @@
   "eleven": {
     "available": 394932.0,
     "basis": "untagged_chars",
-    "credits": 16768,
+    "credits": 16782,
     "fits": true,
     "floor": 15000,
     "monthly": 441650,
     "open": 0,
-    "reserve": 2516,
+    "reserve": 2518,
     "used_known": true,
     "used_this_month": 31718.0,
-    "with_reserve": 19284
+    "with_reserve": 19300
   },
   "films": [
     {
@@ -55,10 +55,10 @@
   "langs": [
     {
       "ai_translation": false,
-      "credits": 16768,
+      "credits": 16782,
       "label": null,
       "lang": "en",
-      "reserve": 2516,
+      "reserve": 2518,
       "role": "source"
     }
   ],
@@ -72,7 +72,7 @@
     "fits": true,
     "minimum_usd": 0.0,
     "month_cap": 42.5,
-    "month_spent": 33.0417,
+    "month_spent": 34.449,
     "own_spent": 0.0,
     "title_cap": 10.0,
     "title_spent": 0.0,
@@ -81,8 +81,8 @@
   },
   "month": "2026-12",
   "schema": "eav.make-quote/1",
-  "sha256": "26eb7a845da46df15c29559a2631f07d35a8baf1112910a4a7da9cce48309809",
-  "source_sha256": "85b8f0ecceb243748d10eb317c6a6a80e6684b11b792ada3adcb2e7df859e17d",
+  "sha256": "8c2650542188804d0a03865fbd888ecc6dc7bda1d59a1f94a8d786462ddae798",
+  "source_sha256": "85bb8cf03f2c88d28f297819e53bc857c88fd07bf594eb37da378a4211cfca13",
   "title_slug": "bharat-crossroads-ch01",
   "wall_hours": 0.45
 }
