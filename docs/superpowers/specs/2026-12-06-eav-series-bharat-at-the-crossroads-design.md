@@ -146,8 +146,9 @@ and 260-line rules and must not spend or publish.
 
 1. US$10 cap: **"Per film."** Each chapter film has its own US$10 Modal cap; the series total is the sum.
 2. Hosted-model routing and the monthly vidIQ credit budget: **"Nothing decided yet. Go with the need. Suggest me the
-   numbers."** Still open for approval; root proposes figures (see the session reply of 6 Dec 2026) and spends nothing
-   until approved.
+   numbers."** Root proposed 900 vidIQ credits per film and 3,600 per month; **the owner approved both figures
+   (7 Dec 2026).** They are caps, not targets: tiered routing (6.8) stays required, and hosted clips are for hero beats
+   only. Any figure past either cap, or a new provider or plan, goes back to the owner.
 3. Narration: **"cost as per the need"; "a voice perfectly suited for a documentary film."** Voice not yet chosen; the
    shipped English roster has one narrator (a gentle bedtime storyteller), so a documentary voice must be auditioned.
 4. Languages: **"english only."** The Bengali and Hindi follow-ups are dropped from this series for now.
