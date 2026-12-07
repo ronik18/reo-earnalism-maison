@@ -130,3 +130,16 @@ advice (L1-L11) and print when `plan-shots` runs.
   appends the same row itself) and is a new `choose-policy.json` version, mirrored under `.agents/` in the same commit.
 - A pattern seen in two or more picks is a lesson candidate from `retro`; it becomes a line here, or a `shotlint` advice code with a test when
   a program can measure it.
+
+## Modal A100 clip re-rolls: s12/11 (Thakurda, 7 Dec 2026)
+
+- One A100 leg (2 SD clips, 896x512) settled at US$0.83-0.89 from Modal rows; the worst case reserved is US$3.60, so the cap check
+  refuses a re-roll when title headroom is under that reserve, and one leg settling frees about US$2.7 again. Plan re-rolls one or two at a time.
+- Takes 1-4 of s12/11 (boulder tips, bounces, "dust and pebbles streaming") each failed motion or face on some clip; take 4 failed
+  the motion gate for periodic near-duplicate frames (spacing 4). Takes 5-8 (new prompt: slow, heavy, steady roll, "thin veil of dust", no bounce) had
+  0 motion fails over 8 clips. Lesson: for a falling or rolling object give one slow action per clip and no debris verbs; fast chaotic
+  motion is what Wan stutters on. The prompt changed the result, the seed alone did not.
+- Same-prompt re-rolls differ little by gate numbers (borderline jumps 4-6.6x the median, 0-6 near-duplicate runs); once the prompt is right,
+  look at the contact sheets before spending another take. Gates stay reports; picks are the owner's.
+- Build the next take's spec by copying the last one and changing key, seed (+2 per take) and continue_from; `job film_clips` prints a
+  different id in its "Next" hint than the job directory it builds: use the directory name for `modal-request`.
