@@ -3,8 +3,8 @@
 Status: **paper brief, nothing built, nothing spent, nothing published.** It records the owner's instruction of
 7 December 2026 ("The chapter 1 of Bharat must end with an appeal to like + subscribe in a professional web-series
 manner with a hook for Chapter 2. Choose the background score intelligently like instrumental Indian patriotic song
-etc.") and the judgement calls root made from it. Chapter 1 has **not been scaffolded yet**: the existing
-`production/audiovisual/bharat-crossroads` folder holds the Chapter 14 pilot only.
+etc.") and the judgement calls root made from it. Chapter 1 was scaffolded on 7 December 2026 into
+`production/audiovisual/bharat-crossroads/series-ch01/` (text only); the title root still holds the Chapter 14 pilot only.
 
 Tags: **verified** = read in this repository today; **belief** = my knowledge, check before relying on it.
 
@@ -42,7 +42,7 @@ is made by the scene cut, not by a second block):
 
 > That was chapter one of Bharat at the Crossroads. If it held you, like this film and subscribe to Earnalism, so the
 > next crossroad finds you. Next film: Lal Bahadur Shastri, the small man and the long border. Pakistan believed the
-> bruise of 1962 had not healed, and its first test was a place of salt, heat and mirage.
+> bruise of 1962 had not healed, and the testing ground was a place of salt, heat and mirage.
 
 Checks it must pass, and why:
 
