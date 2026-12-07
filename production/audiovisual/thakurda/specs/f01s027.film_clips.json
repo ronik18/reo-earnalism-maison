@@ -1,6 +1,6 @@
 {
  "scene": "f01s027",
- "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
  "items": [
   {
    "key": "f01s027-14",
@@ -18,26 +18,6 @@
    "image": null,
    "continue_from": "f01s027-14",
    "seed": 73757,
-   "width": 1280,
-   "height": 704,
-   "prompt": "the narrator nods, smiles and lifts one open hand as if adding a detail to the tale, and Kailas babu throws back his head laughing and nods eagerly. Static locked-off camera, smooth natural motion."
-  },
-  {
-   "key": "f01s027-14-t2",
-   "shot": 14,
-   "image": "f01s027-14.png",
-   "continue_from": null,
-   "seed": 73758,
-   "width": 1280,
-   "height": 704,
-   "prompt": "Kailas babu, beaming, sweeps one arm wide as if describing a grand scene while the narrator seated beside him listens with a gentle smile. Static locked-off camera, smooth natural motion."
-  },
-  {
-   "key": "f01s027-14-t2-c1",
-   "shot": 14,
-   "image": null,
-   "continue_from": "f01s027-14-t2",
-   "seed": 73759,
    "width": 1280,
    "height": 704,
    "prompt": "the narrator nods, smiles and lifts one open hand as if adding a detail to the tale, and Kailas babu throws back his head laughing and nods eagerly. Static locked-off camera, smooth natural motion."

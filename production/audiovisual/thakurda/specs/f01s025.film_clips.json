@@ -1,6 +1,6 @@
 {
  "scene": "f01s025",
- "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
  "items": [
   {
    "key": "f01s025-8",
@@ -18,26 +18,6 @@
    "image": null,
    "continue_from": "f01s025-8",
    "seed": 73533,
-   "width": 1280,
-   "height": 704,
-   "prompt": "she lifts her eyes to the lamp beside her and the flame sways. Static locked-off camera, smooth natural motion."
-  },
-  {
-   "key": "f01s025-8-t2",
-   "shot": 8,
-   "image": "f01s025-8.png",
-   "continue_from": null,
-   "seed": 73534,
-   "width": 1280,
-   "height": 704,
-   "prompt": "she smooths the folded white chadar flat with one palm. Static locked-off camera, smooth natural motion."
-  },
-  {
-   "key": "f01s025-8-t2-c1",
-   "shot": 8,
-   "image": null,
-   "continue_from": "f01s025-8-t2",
-   "seed": 73535,
    "width": 1280,
    "height": 704,
    "prompt": "she lifts her eyes to the lamp beside her and the flame sways. Static locked-off camera, smooth natural motion."
