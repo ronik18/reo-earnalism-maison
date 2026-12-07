@@ -44,18 +44,24 @@
       "status": "confirmed",
       "version": "1"
     },
-    "score_arc": null,
+    "score_arc": {
+      "path": "make/inputs/score-arc.json",
+      "schema": "eav.score-arc/1",
+      "sha256": "272d411409c03727ab38cef2f844b090f106e1550ea942cb985861049c221a5a",
+      "status": "confirmed",
+      "version": "1"
+    },
     "style_pack": {
       "path": "make/inputs/style-pack.json",
       "schema": "eav.style-pack-choice/1",
-      "sha256": "15022bcc9fb009cf4e207a64fc84a51d8916ae20f79a98d7a9ac47013ea345e3",
+      "sha256": "06665d552f47ae0fcb73b4050bf543072449e93f329445c152caa1fa5caff949",
       "status": "confirmed",
       "version": "1"
     },
     "treatment": {
       "path": "make/inputs/treatment.json",
       "schema": "eav.treatment/1",
-      "sha256": "8264ab2510e4e38218bc7c6b1028b0f0c4a13e27a6c33257286a53706dde1de1",
+      "sha256": "53d3472cac68c32bae3fdecc4b5e6ba9d6ad900de57c227cf5e78beec26906e7",
       "status": "confirmed",
       "version": "1"
     }
@@ -70,13 +76,13 @@
   ],
   "mode": "real",
   "quote": {
-    "basis": "provisional",
+    "basis": "measured",
     "complete": false,
     "decided_sha256": null,
     "path": "make/quote.json",
-    "sha256": "59b29fb4adf6314c16f00373cb5766314c55d95d9175af096a5561c22760d83c"
+    "sha256": "3fa25620e6403799924adab3076ec8e78d2a12c6f8c07dc3abdb6cf1bc41ae12"
   },
-  "run_id": "33a47f36739a",
+  "run_id": "73a128980de1",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": null,
@@ -121,9 +127,9 @@
       "status": "pending"
     },
     "quote": {
-      "at": "2026-12-04T12:22:02.149757+00:00",
-      "attempts": 2,
-      "run_id": "33a47f36739a",
+      "at": "2026-12-07T18:41:38.595432+00:00",
+      "attempts": 4,
+      "run_id": "73a128980de1",
       "status": "waiting"
     },
     "source": {
@@ -146,11 +152,11 @@
     }
   },
   "title_slug": "thakurda",
-  "updated_at": "2026-12-04T12:22:02.315978+00:00",
+  "updated_at": "2026-12-07T18:41:39.083606+00:00",
   "waiting": {
     "gate": null,
-    "input": "cast",
-    "next": "The owner confirms the cast: make proposes the existing specs/cast-voices.json unchanged; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root ../../../production/audiovisual/thakurda --slot cast, then owner runs: python3 -m eav.cli make-confirm --root ../../../production/audiovisual/thakurda --slot cast --record --sha c2dc98b77df5e65773cbfeb5dcfae9e07470221d5c76bcae75668772ac6724e3 --by <owner> --quote \"<the owner's words>\"",
+    "input": "score_arc",
+    "next": "The owner confirms the score arc: make proposes the vcsl route, motif seed 743548109, 28 scene(s), 0 already scored; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --slot score_arc, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --slot score_arc --record --sha 272d411409c03727ab38cef2f844b090f106e1550ea942cb985861049c221a5a --by <owner> --quote \"<the owner's words>\"",
     "on": "owner",
     "stage": "quote"
   }

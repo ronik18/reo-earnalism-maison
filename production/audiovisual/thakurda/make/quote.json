@@ -3,9 +3,9 @@
     "cu": 0.0,
     "fits": true,
     "month_cap": 100.0,
-    "month_used": 0.0,
-    "title_cap": 60.0,
-    "title_used": 0.0
+    "month_used": 44.659,
+    "title_cap": 130.0,
+    "title_used": 44.659
   },
   "complete": false,
   "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
@@ -24,14 +24,60 @@
   },
   "films": [
     {
-      "basis": "provisional",
-      "cps": 10.6,
-      "cps_source": "voices-elevenlabs.json bn narrator cps",
-      "estimate_sha256": "7d60e648aff0288e4ed4d1ee5e726c502227646825c927f7ec6adfecfc1c660e",
-      "figure_cu": 0.0,
-      "figure_usd": 0.0,
+      "basis": "measured",
+      "estimate_sha256": "12dc7bb1ad555265a32c700a6efcc91ec2a6cd7eefbc375fec343d388821c632",
+      "figure_cu": 36.532,
+      "figure_usd": 25.9848,
       "film": 1,
       "priced": false,
+      "split": {
+        "colab_cu": 0.0,
+        "colab_jobs": 0,
+        "modal_jobs": 9,
+        "modal_usd": 25.6183,
+        "reserve_on_modal_usd": 5.197
+      },
+      "worst_usd": 30.8153
+    }
+  ],
+  "inputs": {
+    "cast": {
+      "confirmed": true,
+      "sha256": "c2dc98b77df5e65773cbfeb5dcfae9e07470221d5c76bcae75668772ac6724e3",
+      "voices": [
+        {
+          "credits": 119,
+          "label": "female-1",
+          "lang": "bn",
+          "voice_id": "bAflOx3qWJ0dSskWpOUH"
+        },
+        {
+          "credits": 636,
+          "label": "male-1",
+          "lang": "bn",
+          "voice_id": "2jEx4hVYePE2ZcBrZfqj"
+        },
+        {
+          "credits": 420,
+          "label": "male-2",
+          "lang": "bn",
+          "voice_id": "713Bv3p3NNV0DJn7YgBo"
+        },
+        {
+          "credits": 16782,
+          "label": "narrator",
+          "lang": "bn",
+          "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+        }
+      ]
+    },
+    "score": {
+      "basis": "not confirmed: nothing priced",
+      "confirmed": false,
+      "cu": 0.0,
+      "jobs": 0,
+      "route": "vcsl",
+      "sha256": "272d411409c03727ab38cef2f844b090f106e1550ea942cb985861049c221a5a",
       "split": {
         "colab_cu": 0.0,
         "colab_jobs": 0,
@@ -39,16 +85,9 @@
         "modal_usd": 0.0,
         "reserve_on_modal_usd": 0.0
       },
-      "worst_usd": 0.0
-    }
-  ],
-  "inputs": {
-    "cast": {
-      "confirmed": false,
-      "sha256": "c2dc98b77df5e65773cbfeb5dcfae9e07470221d5c76bcae75668772ac6724e3",
-      "voices": []
+      "usd": 0,
+      "worst_usd": 0
     },
-    "score": null,
     "style_pack": {
       "confirmed": true,
       "id": "classic-literature",
@@ -69,24 +108,23 @@
   "missing": [
     "the spoken bn author",
     "the spoken bn closing",
-    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s008, f01s009, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s016, f01s017, f01s018, f01s019, f01s020, f01s021, f01s022, f01s023, f01s024, f01s025, f01s026, f01s027, f01s028; their GPU cost is not counted)",
-    "cast not confirmed: ElevenLabs credits for the cast are not priced"
+    "film figure: not priced (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s004, f01s005, f01s014, f01s017, f01s018, f01s020, f01s021, f01s022, f01s024, f01s025, f01s026, f01s027, f01s028; their GPU cost is not counted)"
   ],
   "modal": {
     "fits": true,
-    "minimum_usd": 0.0,
+    "minimum_usd": 25.9848,
     "month_cap": 42.5,
-    "month_spent": 0.1754,
-    "own_spent": 0.1754,
-    "title_cap": 6.0,
-    "title_spent": 0.8362,
+    "month_spent": 32.3836,
+    "own_spent": 32.3836,
+    "title_cap": 35.2,
+    "title_spent": 33.0444,
     "usd": 0.0,
-    "worst_usd": 0.0
+    "worst_usd": 30.8153
   },
   "month": "2026-12",
   "schema": "eav.make-quote/1",
-  "sha256": "59b29fb4adf6314c16f00373cb5766314c55d95d9175af096a5561c22760d83c",
+  "sha256": "3fa25620e6403799924adab3076ec8e78d2a12c6f8c07dc3abdb6cf1bc41ae12",
   "source_sha256": "16b9e37bb6c12aa4825b3acbdb48ca3c174d42cb851a503e56bfea61e40b44ac",
   "title_slug": "thakurda",
-  "wall_hours": 0.47
+  "wall_hours": 9.6
 }

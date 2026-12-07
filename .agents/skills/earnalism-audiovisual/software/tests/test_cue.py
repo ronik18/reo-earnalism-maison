@@ -667,3 +667,32 @@ def test_cue_never_writes_voice(tmp_path):
     assert code == 0, out
     assert sha256_file(voice) == want and voice.stat().st_mtime_ns == stat
     assert _mixjson(audio)["voice_sha256"] == want and _mixjson(audio)["steer"]["stem_gain_db"] == {"solo": -2.0}
+
+
+def test_peaky_narration_masters_by_one_gain_after_a_peak_limit(tmp_path):
+    """Thakurda 7 Dec 2026: narration at -18 LUFS with true peaks near -0.5 dBTP cannot reach -16 LUFS by one linear gain, so
+    eight scenes were refused ("not a single linear gain"). A brief peak limiter first takes the overshoot off; the scene
+    then masters, keeps the 16-18 dB margin and stays under the true-peak ceiling."""
+    stems = _stems(tmp_path / "stems")
+    t = _t(TOTAL)
+    gate = ((t % 3.0) < 1.8).astype(float)
+    v = 0.12 * np.sin(2 * np.pi * 220 * t) * gate
+    for b in (0.4, 3.4, 6.4, 9.4):                         # four short, near full-scale consonant peaks
+        i = int(b * SR)
+        v[i:i + 24] = 0.93 * np.sin(np.linspace(0, np.pi, 24))
+    voice = tmp_path / "peaky.wav"
+    _wav(voice, v)
+    out = tmp_path / "scene.wav"
+    r = cue.scene_mix(voice, [0.0, 2.5, 5.0, 6.0], 7.0, {"drone": stems / "drone.wav", "solo": stems / "pluck.wav",
+                      "phrase": stems / "chord.wav"}, [], [], out, TOTAL)
+    assert r["peak_limited_db"] > 0.0, r
+    assert 16.0 <= r["voice_over_music_db"] <= 18.0, r
+    assert abs(r["lufs"] + 16) <= 1.0 and r["true_peak"] <= cue.TRUE_PEAK_MAX, r
+
+
+def test_limiter_does_nothing_when_one_gain_already_fits(tmp_path):
+    p = tmp_path / "pre.wav"
+    _wav(p, 0.1 * np.sin(2 * np.pi * 220 * _t(6.0)))
+    before = p.read_bytes()
+    assert cue._limit_peaks_for_one_gain(p, -16.0) == 0.0
+    assert p.read_bytes() == before

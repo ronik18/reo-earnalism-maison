@@ -1,0 +1,118 @@
+{
+ "f01s019-drone-743548109.wav": {
+  "author": "Earnalism",
+  "basis": {
+   "composer": "eav-compose-vcsl/1",
+   "rule": "owned-composition",
+   "samples": [
+    {
+     "file": "piano-Asharp2.wav",
+     "licence": "CC0-1.0",
+     "sha256": "6653569508248cff83cffb5ab5448a37ada4e007036d947eaaf6c562c719db8b"
+    },
+    {
+     "file": "piano-E2.wav",
+     "licence": "CC0-1.0",
+     "sha256": "9fca1df9661fc3ea3cc32b5e5e605672a7d63bea56d5f04ca33e1d2eebf34b89"
+    },
+    {
+     "file": "piano-E3.wav",
+     "licence": "CC0-1.0",
+     "sha256": "3986177d766ad67acaeb8d0d53114c4380dea65bc1632938dc597006e5123771"
+    }
+   ],
+   "seed": 743548109,
+   "source": {
+    "collection": "Versilian Community Sample Library",
+    "licence": "CC0-1.0",
+    "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+   }
+  },
+  "licence": "Earnalism original composition",
+  "title": "f01s019-drone-743548109.wav"
+ },
+ "f01s019-phrase-743548111.wav": {
+  "author": "Earnalism",
+  "basis": {
+   "composer": "eav-compose-vcsl/1",
+   "rule": "owned-composition",
+   "samples": [
+    {
+     "file": "harp-D4.wav",
+     "licence": "CC0-1.0",
+     "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+    },
+    {
+     "file": "piano-E2.wav",
+     "licence": "CC0-1.0",
+     "sha256": "9fca1df9661fc3ea3cc32b5e5e605672a7d63bea56d5f04ca33e1d2eebf34b89"
+    },
+    {
+     "file": "piano-E3.wav",
+     "licence": "CC0-1.0",
+     "sha256": "3986177d766ad67acaeb8d0d53114c4380dea65bc1632938dc597006e5123771"
+    },
+    {
+     "file": "piano-Fsharp2.wav",
+     "licence": "CC0-1.0",
+     "sha256": "b2f0d5b6e58a9e05879cf2da90240cd3aa4e8c565e488d77ed5718d430cb59b6"
+    }
+   ],
+   "seed": 743548109,
+   "source": {
+    "collection": "Versilian Community Sample Library",
+    "licence": "CC0-1.0",
+    "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+   }
+  },
+  "licence": "Earnalism original composition",
+  "title": "f01s019-phrase-743548111.wav"
+ },
+ "f01s019-solo-743548110.wav": {
+  "author": "Earnalism",
+  "basis": {
+   "composer": "eav-compose-vcsl/1",
+   "rule": "owned-composition",
+   "samples": [
+    {
+     "file": "harp-C5.wav",
+     "licence": "CC0-1.0",
+     "sha256": "7c8b862f6fd3f1442ed87537af976d84bda8c05a5b4900e8907d570b5202a517"
+    },
+    {
+     "file": "harp-F4.wav",
+     "licence": "CC0-1.0",
+     "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
+    },
+    {
+     "file": "piano-D4.wav",
+     "licence": "CC0-1.0",
+     "sha256": "1cff98cc70bbc9fdfc284cd30cc55450ed68a0cd6fc383b254f6c471fac1914e"
+    },
+    {
+     "file": "piano-E3.wav",
+     "licence": "CC0-1.0",
+     "sha256": "3986177d766ad67acaeb8d0d53114c4380dea65bc1632938dc597006e5123771"
+    },
+    {
+     "file": "piano-E4.wav",
+     "licence": "CC0-1.0",
+     "sha256": "2bbea3d9e280e7b87605eaa01853b9e81c8ce21eae1db61cfb6fa33b94ca449f"
+    },
+    {
+     "file": "piano-Gsharp3.wav",
+     "licence": "CC0-1.0",
+     "sha256": "a812c31c7f474ee603a7a3eb83e6e285ee87878344ce9a372bd00730281852c5"
+    }
+   ],
+   "seed": 743548109,
+   "source": {
+    "collection": "Versilian Community Sample Library",
+    "licence": "CC0-1.0",
+    "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+   }
+  },
+  "licence": "Earnalism original composition",
+  "title": "f01s019-solo-743548110.wav"
+ }
+}

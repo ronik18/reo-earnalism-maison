@@ -126,5 +126,15 @@
       "previous": null,
       "value": "f01s026-10-c1"
     }
+  ],
+  "f01s014/9": [
+    {
+      "at": "2026-12-07T18:27:54+00:00",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s014-9-c1",
+      "provisional": true,
+      "reason": "provisional pick for the first full local assembly and qc run only; 14/9 will be re-rolled or replaced"
+    }
   ]
 }

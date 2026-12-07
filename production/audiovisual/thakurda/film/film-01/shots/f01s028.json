@@ -35,7 +35,8 @@
         "move": "drift",
         "zoom": 0.03,
         "pan_x": 0.05,
-        "ease": "both"
+        "ease": "both",
+        "flat": true
       },
       "motion": "glide",
       "wan_res": null,
@@ -431,10 +432,10 @@
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-05T09:25:43+00:00",
-    "reviewer": "independent review agent a6fbd62070237ddcf (read-only; fixes applied)",
-    "plan_sha256": "f7b1427782231fcd50d68252633aa8ab9ffb8b4cbf714b10101db07b6fbfde3f",
-    "input_sha256": "db8dfe369b89e42be2add37e18b1410b31f9308620a1629efad15779d77cec5e",
+    "at": "2026-12-07T18:57:58+00:00",
+    "reviewer": "independent review agent aef7128f0b85e50c8 (read-only; one-flag edit, only shot 2 camera.flat changed)",
+    "plan_sha256": "1d7b0340713eba6b3717215458c374caf6351d9e83bcade3b49f07444ad22cbf",
+    "input_sha256": "781a5be139bc7c009295d9d1b35b2ab501deea8852c19e913621718013ef6c22",
     "wan_shots": [
       5
     ]

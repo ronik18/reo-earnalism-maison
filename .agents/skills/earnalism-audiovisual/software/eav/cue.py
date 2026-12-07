@@ -299,6 +299,28 @@ def splice_keep(new_bed: np.ndarray, kept: list, xfade: int = KEEP_XFADE) -> np.
 NARRATION_CHANGED = "narration changed: earlier KEEP spans are void; review the new mix"
 
 
+
+def _limit_peaks_for_one_gain(pre: Path, target_lufs: float, margin_db: float = 1.0) -> float:
+    """A scene whose narration peaks sit near full scale at a loudness under the target (true peak -0.5 dBTP at -18 LUFS)
+    cannot be raised to the target by one linear gain without passing the true-peak ceiling, so ffmpeg's loudnorm falls back
+    to dynamic mode and the cue refused the scene ("not a single linear gain"). Here a brief peak limiter takes only the
+    overshoot off `pre`, in place, so the master that follows is one linear gain. Returns the dB the loudest peak was
+    reduced by (0.0 when nothing was needed). Speech RMS and the music margin are measured before this and move by well
+    under 0.1 dB, because only the few samples over the ceiling are touched."""
+    m = mix.measure(pre)
+    gain = target_lufs - m["lufs"]
+    ceiling = mix.TRUE_PEAK_LIMIT - margin_db - gain          # dBFS the peaks may reach before the master's gain
+    over = m["true_peak"] - ceiling
+    if over <= 0:
+        return 0.0
+    lim = max(0.0625, min(1.0, 10 ** (ceiling / 20)))
+    tmp = pre.with_name("pre-limited.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pre), "-af",
+                    f"alimiter=limit={lim:.5f}:attack=5:release=60:level=disabled", "-c:a", "pcm_f32le", str(tmp)],
+                   check=True)
+    tmp.replace(pre)
+    return over
+
 def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: list, foley: list,
               out: Path, total: float, steer: "Steer | None" = None, carry_s: float = 0.0) -> dict:
     """Mix one scene. `stems` maps drone/solo/phrase to audio files; `steer` (score feedback, default none) offsets
@@ -363,7 +385,9 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
         pre, tmp_out, tmp_bed = Path(td) / "pre.wav", Path(td) / ("out" + out.suffix), Path(td) / "bed.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", str(pre)],
                        input=mixed.astype(np.float32).tobytes(), check=True)
+        limited_db = _limit_peaks_for_one_gain(pre, -16.0)   # a peaky narration cannot reach -16 LUFS by gain alone
         res = mix._loudnorm_gated(pre, tmp_out, -16.0)
+        res["peak_limited_db"] = round(limited_db, 2)
         # the master must be one gain on the bus (linear loudnorm), which keeps the margin; verify on the written file
         a, w = read(pre).ravel(), read(tmp_out).ravel()
         m = min(len(a), len(w))
@@ -389,6 +413,7 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
         shutil.move(str(tmp_bed), str(bed_out))
         shutil.move(str(tmp_out), str(out))
     return {"voice_over_music_db": round(float(vm), 1), "lufs": res["lufs"], "true_peak": res["true_peak"],
+            "peak_limited_db": res.get("peak_limited_db", 0.0),
             "music_bus_peak_rms_db": round(float(peak_rms_db), 1), "bed": str(bed_out), "bed_sha256": bed_sha,
             "voice_sha256": voice_sha, **({"tail": tail_out.name} if tail_out else {})}
 

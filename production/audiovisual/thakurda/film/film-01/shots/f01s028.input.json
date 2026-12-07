@@ -42,7 +42,8 @@
     "move": "drift",
     "zoom": 0.03,
     "pan_x": 0.05,
-    "ease": "both"
+    "ease": "both",
+    "flat": true
    },
    "layer": "present",
    "transition_in": "cut",
