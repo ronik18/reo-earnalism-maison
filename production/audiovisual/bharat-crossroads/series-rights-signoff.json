@@ -1,0 +1,35 @@
+{
+  "schema": "eav.source-rights/1",
+  "basis": "owned_original",
+  "by": "owner",
+  "quote": "the reviewer's factcheck.json and your rights sign-off. => Approved.",
+  "at": "2026-12-07T05:25:00+00:00",
+  "input_sha256": "cf99d828c803044634b398fd47f90eb44900dd5fe5b3ae126174f4d96b9eb4d3",
+  "regions": {
+    "IN": {
+      "status": "owned"
+    },
+    "US": {
+      "status": "owned"
+    },
+    "GB": {
+      "status": "owned"
+    },
+    "SG": {
+      "status": "owned"
+    },
+    "PH": {
+      "status": "owned"
+    },
+    "TH": {
+      "status": "owned"
+    }
+  },
+  "evidence": [
+    {
+      "path": "rights-evidence/owner-approval-20261207.txt",
+      "sha256": "415a82dc99327e737f3a4f506fb015091ef5f44643d4105ddb1dc7118482f5f2"
+    }
+  ],
+  "owner_approval": "the reviewer's factcheck.json and your rights sign-off. => Approved."
+}

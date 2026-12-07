@@ -1,0 +1,58 @@
+{
+  "alternatives": [
+    "history",
+    "political-history-documentary",
+    "science-explainer",
+    "classic-literature",
+    "fable",
+    "interview-prep"
+  ],
+  "bound": {
+    "packs": {
+      "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+      "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+      "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+      "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+      "political-history-documentary": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a",
+      "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+    },
+    "source": "8b588836a15167c4a5189184e02e19f098701b3a23325e7a6011fb56b1e2ce08"
+  },
+  "decision": null,
+  "features": {
+    "citations": 31,
+    "cue_hits": {
+      "classic-literature": 2,
+      "fable": 1,
+      "history": 10,
+      "interview-prep": 0,
+      "political-history-documentary": 7,
+      "science-explainer": 1
+    },
+    "dialogue_share": 0.0058,
+    "question_share": 0.0345,
+    "year_mentions": 31
+  },
+  "proposed": {
+    "audience": "adult",
+    "genre": null,
+    "pack": null,
+    "period": "1172-2004",
+    "scores": {
+      "classic-literature": 0.2591,
+      "fable": 0.2271,
+      "history": 1.0,
+      "interview-prep": 0.064,
+      "political-history-documentary": 1.0,
+      "science-explainer": 0.6794
+    },
+    "setting": "unstated",
+    "tone": "unstated"
+  },
+  "reasons": [
+    "no clear pack; the owner chooses (top 'history' 1.0 leads by 0.0, under MIN_MARGIN 0.1)"
+  ],
+  "schema": "eav.treatment/1",
+  "status": "proposal",
+  "version": "1"
+}

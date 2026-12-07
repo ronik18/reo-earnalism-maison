@@ -1,0 +1,158 @@
+{
+  "edition_id": "x-series-bharat-crossroads",
+  "gates": {
+    "G1": {
+      "evidence": {
+        "at": "2026-12-07T05:22:24.148709+00:00",
+        "result": "source_adapted",
+        "stage": "make"
+      },
+      "standing": false,
+      "status": "passed"
+    },
+    "G2": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G3": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G4": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G5": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G6": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    }
+  },
+  "inputs": {
+    "cast": null,
+    "score_arc": null,
+    "style_pack": {
+      "path": "make/inputs/style-pack.json",
+      "schema": "eav.style-pack-choice/1",
+      "sha256": "3b62f2bff81cd627f546475e8f8a644ab912a7c1f7bc95a99c7e2b3eaef28806",
+      "status": "proposed",
+      "version": "1"
+    },
+    "treatment": {
+      "path": "make/inputs/treatment.json",
+      "schema": "eav.treatment/1",
+      "sha256": "20bf9252e4f6f64b22ec0d7c5c41a52bd5a9e7f496684eeb3f12fd416a2d73db",
+      "status": "proposed",
+      "version": "1"
+    }
+  },
+  "langs": [
+    {
+      "ai_translation": false,
+      "label": null,
+      "lang": "en",
+      "role": "source"
+    }
+  ],
+  "mode": "real",
+  "quote": {
+    "basis": "provisional",
+    "complete": false,
+    "decided_sha256": null,
+    "path": "make/quote.json",
+    "sha256": "d8ce0bca11dbf77504159a5f746b79d050dc5d22f22435eb143d23763ade958e"
+  },
+  "run_id": "4c260057fc35",
+  "schema": "eav.make-state/1",
+  "source": {
+    "adapter": {
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-rights-signoff.json",
+      "id": "series",
+      "input_path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series/outline.md",
+      "input_sha256": "cf99d828c803044634b398fd47f90eb44900dd5fe5b3ae126174f4d96b9eb4d3",
+      "version": "1"
+    },
+    "kind": "series",
+    "language": "en",
+    "path": "source.json",
+    "rights": {
+      "basis": "owned_original",
+      "public_domain_evidence": false
+    },
+    "sha256": "8b588836a15167c4a5189184e02e19f098701b3a23325e7a6011fb56b1e2ce08"
+  },
+  "stage": "quote",
+  "stages": {
+    "film": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "init": {
+      "at": "2026-12-07T05:22:24.149577+00:00",
+      "attempts": 1,
+      "run_id": "4c260057fc35",
+      "status": "done"
+    },
+    "narration": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "plan": {
+      "at": "2026-12-07T05:22:24.390250+00:00",
+      "attempts": 1,
+      "run_id": "4c260057fc35",
+      "status": "done"
+    },
+    "publish": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "quote": {
+      "at": "2026-12-07T05:22:24.450054+00:00",
+      "attempts": 1,
+      "run_id": "4c260057fc35",
+      "status": "waiting"
+    },
+    "source": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "done"
+    },
+    "voice_listen": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "watch": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    }
+  },
+  "title_slug": "bharat-crossroads",
+  "updated_at": "2026-12-07T05:22:24.470662+00:00",
+  "waiting": {
+    "gate": null,
+    "input": "treatment",
+    "next": "The owner confirms the treatment and its style pack in one step: make proposes no style pack (none cleared the margin), so the owner chooses one; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads --slot treatment+style_pack, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads --slot treatment+style_pack --record --sha 1a4149dfc99e76317249a6eedd319afcd0e577c3ca041c48cc81f0ca12ac72c4 --by <owner> --quote \"<the owner's words>\" --choose <classic-literature|fable|history|interview-prep|political-history-documentary|science-explainer>",
+    "on": "owner",
+    "stage": "quote"
+  }
+}
