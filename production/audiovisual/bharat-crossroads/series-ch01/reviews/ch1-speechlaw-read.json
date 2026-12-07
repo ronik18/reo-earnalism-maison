@@ -1,0 +1,99 @@
+{
+  "reviewer": "law-read-kabir",
+  "disclaimer": "screening read, not legal advice",
+  "flags": [
+    {
+      "passage": "In October 1947, tribal fighters and Pakistani-supported forces entered Jammu and Kashmir. Maharaja Hari Singh ... signed the Instrument of Accession to India. Indian troops were flown into the Valley.",
+      "regions": ["IN", "SG", "TH", "US", "GB", "PH"],
+      "reason": "Contested Kashmir history stated as settled fact in the film's voice, in the Indian narrative's wording (Pakistan's role, validity of accession). The book states it the same way, so no hedge is lost, but it is a territorial-claim framing. Strongest sensitivity is IN (and Pakistan-adjacent audiences); low elsewhere.",
+      "severity": "medium",
+      "mitigation": "One-word attribution: 'In India's account, tribal fighters and Pakistani-supported forces entered...' and 'signed what India holds to be a valid Instrument of Accession' or 'signed the Instrument of Accession, which India cites as the legal basis of its claim'."
+    },
+    {
+      "passage": "India retained the Kashmir Valley, Jammu, and Ladakh. Pakistan retained territory that would later be called Pakistan-administered Kashmir and Gilgit-Baltistan. The ceasefire line froze not peace, but argument.",
+      "regions": ["IN", "SG", "TH", "US", "GB", "PH"],
+      "reason": "Territorial control language is asymmetric: Pakistan's side gets the neutral 'administered' label, India's side gets 'retained' (ownership-implying). Reads as a claim in the film's voice. Also a map-depiction trigger: any map or animated border shown with these lines must follow the official-boundary expectations of the Indian audience and not look like endorsing one side's claim. No mention of Aksai Chin or Arunachal ownership in the text, which is good.",
+      "severity": "medium",
+      "mitigation": "Make it symmetric: 'India came to administer the Kashmir Valley, Jammu and Ladakh; Pakistan administered the territory later called Pakistan-administered Kashmir and Gilgit-Baltistan.' For visuals, avoid hard-line border maps of J&K/Ladakh/Arunachal; use period atlas crops or blurred relief with a 'boundaries indicative, not authoritative' on-screen note."
+    },
+    {
+      "passage": "Chinese forces attacked in both the western and eastern sectors. In the eastern theatre, then known to India as NEFA, the collapse was severe. In Ladakh, Indian positions also came under heavy pressure.",
+      "regions": ["IN", "SG", "TH", "US", "GB", "PH"],
+      "reason": "Who attacked whom in 1962 is the contested core of the India-China boundary dispute; China's position is that its action was defensive. Stated as fact in the film's voice with no attribution, unlike the book's own careful 'disputed areas' and 'incompatible maps' hedges elsewhere. The 'Ladakh' and 'NEFA' sectors are also area names that touch claimed territory.",
+      "severity": "medium",
+      "mitigation": "Attribute once: 'India describes the October 1962 operations as Chinese attacks in both sectors; Beijing called its action a counterattack.' Or the lowest edit: 'Chinese forces advanced in both the western and eastern sectors.' Keep the book's 'disputed areas' wording and avoid map frames showing a single claimed line."
+    },
+    {
+      "passage": "At three in the morning, on a Himalayan ridge ... an Indian soldier waited ... Chinese troops were moving with a discipline and preparation his own side had not imagined fully enough.",
+      "regions": ["IN", "SG", "TH", "US", "GB", "PH"],
+      "reason": "Invented, dramatised scene (an unnamed soldier, a specific hour, interior detail) stated as fact in a documentary film. Not defamatory, but it risks being read as a factual claim about a real engagement and about Chinese troop conduct, and mixed with synthetic 'archival' imagery it can mislead.",
+      "severity": "low",
+      "mitigation": "Frame as reconstruction: open with 'Picture a Himalayan ridge at three in the morning...' or an on-screen 'dramatised reconstruction' tag. No other edit needed."
+    },
+    {
+      "passage": "Junagadh had chosen Pakistan despite geography and demography.",
+      "regions": ["IN", "SG"],
+      "reason": "'Demography' here is a coded communal reference (Hindu-majority population under a Muslim ruler) stated as the film's own judgement. The later sentence ('rejected by India on grounds of geography and popular will') is properly attributed; this one is not. Low risk of enmity-promotion style complaints in IN and SG (racial and religious harmony sensitivity), but it is the film's voice endorsing India's argument.",
+      "severity": "low",
+      "mitigation": "'Junagadh's ruler chose Pakistan, a choice India rejected on grounds of geography and popular will.' (merges with the attributed sentence and drops the unattributed 'demography')."
+    },
+    {
+      "passage": "communal violence after the operation remains one of the most contested and painful subjects of the period, with casualty estimates varying sharply and demanding care rather than rhetorical certainty.",
+      "regions": ["IN", "SG"],
+      "reason": "Communal violence in Hyderabad, 1948. The book's hedge is preserved in the film and no communities, numbers or perpetrators are named, which is the safe form. Residual risk is only imagery (any depiction of violence or of a named community) and the nearby lines 'Hyderabad required force. Kashmir required troops. Junagadh required pressure.' which read as the film's endorsement of force.",
+      "severity": "low",
+      "mitigation": "Keep the sentence verbatim. Do not add casualty numbers or community names; use neutral imagery (documents, maps, streets, no bodies). Optionally 'India's government held that Hyderabad required force' for the three 'required' lines."
+    },
+    {
+      "passage": "The still-classified Henderson Brooks-Bhagat report ... the Government of India has not officially released it, though a leaked version has circulated.",
+      "regions": ["IN"],
+      "reason": "Accurately hedged by the book, but 'still-classified' is time-sensitive and it points to a leaked official document, which can draw official-secrets-type sensitivity in India. The film only reports the status; it does not quote or show the report.",
+      "severity": "low",
+      "mitigation": "Replace 'still-classified' with 'long-classified' or add 'as of this film's making'; do not show pages of the leaked document on screen."
+    },
+    {
+      "passage": "the pledge would be redeemed \"not wholly or in full measure.\"",
+      "regions": ["IN", "GB", "US", "SG", "PH", "TH"],
+      "reason": "Truncated quotation. The full sentence in the speech continues 'but very substantially'; ending the quote at 'full measure' tilts the meaning toward lack. Subject is long dead, so no defamation issue, but it is a misquotation-by-omission risk that critics could cite.",
+      "severity": "low",
+      "mitigation": "Add the continuation: 'not wholly or in full measure, but very substantially', and let the next sentence still make the point about absences."
+    },
+    {
+      "passage": "he remarked ... \"no lack of experts on military strategy\" (Lok Sabha, 10 December 1962) and a letter to President John F. Kennedy ... \"entirely for resistance against the Chinese.\"",
+      "regions": ["IN", "US", "GB"],
+      "reason": "Two direct quotations with a date and a diplomatic letter. Not risky in themselves (public record, dead speaker and recipient), but 'private and diplomatic communication' implies private correspondence quoted. Exact words and dates should be verified against the Lok Sabha debates and the published US diplomatic record before release.",
+      "severity": "low",
+      "mitigation": "Verify wording and date; change 'In private and diplomatic communication' to 'In diplomatic correspondence' and name the letter's date if the source gives it."
+    },
+    {
+      "passage": "The man who invoked the UN over Kashmir accepted Soviet protection at the UN over Goa. The leader of non-alignment used great-power veto when it suited India's anti-colonial claim. ... The liberation of Goa gave the country an emotional satisfaction ...",
+      "regions": ["IN", "GB", "US", "SG", "PH", "TH"],
+      "reason": "Two issues. (1) 'Liberation of Goa' is India's framing of what Portugal and several Western governments called an invasion; stated in the film's voice. (2) 'used great-power veto' wrongly implies India or Nehru used a veto, when the Soviet Union did (the previous paragraph says so). It is a factual slip that could be used to attack the film, and it is a pointed accusation of opportunism against a dead statesman.",
+      "severity": "low",
+      "mitigation": "'... benefited from a Soviet veto at the UN when it suited India's anti-colonial claim.' and 'India called it the liberation of Goa; Portugal and its allies called it an invasion.' (the book's later sentence on Western non-persuasion already gives the counterview)."
+    },
+    {
+      "passage": "Pakistan believed the bruise of 1962 had not healed, and the testing ground was a place of salt, heat and mirage.",
+      "regions": ["IN", "SG", "TH", "US", "GB", "PH"],
+      "reason": "Outro teaser, not in the chapter text. It attributes a belief and an intent (testing India after 1962) to a state, as fact in the film's voice, and previews a 1965 border episode. No hedge and no source in this chapter.",
+      "severity": "low",
+      "mitigation": "'Many historians argue Pakistan read 1962 as a sign of weakness, and the testing ground was ...' or cut the attributed motive and keep only 'the next crisis came in a place of salt, heat and mirage.'"
+    },
+    {
+      "passage": "The Dalai Lama's flight to India in 1959 deepened Chinese suspicion and Indian unease.",
+      "regions": ["IN", "TH", "SG", "US", "GB", "PH"],
+      "reason": "Only living named person in the narration (verify his status at release). The statement is neutral and historical and carries little defamation risk, but it sits on Tibet-sensitive ground. 'When Tibet's political position changed under Chinese control' is a soft euphemism that avoids a status claim, which is appropriate.",
+      "severity": "low",
+      "mitigation": "Keep as is. Do not show his image through generated or archival-style faces; use signage, documents or landscape. No claim about Tibet's legal status should be added."
+    },
+    {
+      "passage": "His suspicion of militarism ... also contributed to a dangerous underestimation of military preparedness. / On China, his policy ended in battlefield defeat and a deep strategic correction.",
+      "regions": ["IN"],
+      "reason": "Strong evaluative claims about Nehru's responsibility, stated in the film's voice at the close, where the earlier paragraph correctly attributed the same argument to 'some historians and strategists'. Subject is dead, so defamation risk is negligible; political-sensitivity and fair-comment balance only. The book's 'neither hagiography nor indictment' framing helps.",
+      "severity": "low",
+      "mitigation": "Prefix 'Critics argue it also contributed ...' or 'by most assessments'; otherwise leave."
+    }
+  ],
+  "overall": "needs_edits",
+  "notes": "Screening summary. No living persons are named other than the Dalai Lama (neutral mention), so personal-defamation risk is minimal; every named person is a historical public figure (Nehru, Hari Singh, Ayub Khan, Kennedy, V. K. Krishna Menon, Gandhi, Shastri). The monarchy is not mentioned (Thai lese-majeste not engaged). The highest-sensitivity items are territorial: Kashmir 1947 (accession, Pakistani role), 'India retained/Pakistan administered', and 'Chinese forces attacked' in 1962, each stated in the film's voice without attribution. Three medium flags are fixable with one-clause attributions; none needs a cut. The book already hedges well on Hyderabad violence, the China-policy debate, Henderson Brooks, the UN reading of Kashmir and the Goa argument; the film keeps those hedges and they should not be trimmed in later edits. Platform content: no graphic violence, no slurs, no hateful content, no named communities as targets; the war and communal-violence passages are brief, non-detailed and educational, so the text raises no graphic or hateful-content issue. Visual cautions outside the text: avoid depicting bodies or massacre imagery for Hyderabad and 1962; any map of J&K, Ladakh or Arunachal needs a deliberate boundary-depiction decision (IN viewers; use indicative-boundary note); synthetic 'archival-style' imagery of real events should be labelled as reconstruction and checked against the platform's altered or synthetic content disclosure rules. Also verify time-sensitive claims at release: the Indus Waters Treaty 'under strain' line and the Henderson Brooks status. Minor factual wobble to check against the book's own sources: 'In the west, Kashmir remained' (Kashmir lies to the north-west). Screening read, not legal advice; a local counsel check for India is advisable only if the territorial lines are kept unattributed."
+}

@@ -1,0 +1,59 @@
+{
+  "reviewer": "sensitivity-meera",
+  "method": "Programmatic paragraph comparison: after dropping the ' [1]' markers, all 36 body paragraphs of episodes/01.md are verbatim identical to chapters/01.txt. The only additions are the two story-01.json lines (intro and closing). No file was missing.",
+  "items": {
+    "contested-figures": {
+      "verdict": "pass",
+      "evidence": [
+        "Operation Polo: \"communal violence after the operation remains one of the most contested and painful subjects of the period, with casualty estimates varying sharply and demanding care rather than rhetorical certainty.\"",
+        "Henderson Brooks: \"the Government of India has not officially released it, though a leaked version has circulated, and scholars have debated its implications for military and political responsibility.\"",
+        "Dates: \"14-15 August 1947\", \"October 1947\", \"Resolution 47 of 1948\", \"September 1948\", \"1954\", \"1959\", \"19 September 1960\", \"10 December 1962\", \"27 May 1964\", \"By October that year\" - each identical in chapters/01.txt."
+      ],
+      "note": "No casualty, troop or territory figure appears; the only contested count is left as the book's unnumbered hedge. Nothing is rounded, firmed up or taken from a rival source. The Henderson Brooks sentence is a present-tense status claim; the film should be re-checked for staleness if released long after the book. Intro and closing add no numbers except 1947 and 1962, both in the book."
+    },
+    "private-conversations": {
+      "verdict": "pass",
+      "evidence": [
+        "\"At the stroke of the midnight hour,\" India would \"awake to life and freedom.\" (Constituent Assembly, public speech)",
+        "\"not wholly or in full measure.\"",
+        "In the Lok Sabha on 10 December 1962, he remarked with dry weariness that since the war began there was \"no lack of experts on military strategy\" in the country.",
+        "In a letter to President John F. Kennedy during the crisis, Nehru stressed that assistance sought from the United States would be used \"entirely for resistance against the Chinese.\""
+      ],
+      "note": "Every quotation is a public speech, parliamentary remark or written diplomatic letter that the book itself quotes. No dialogue is invented. Interpretive lines such as \"He knew, even in the ceremonial light of that night, that freedom had arrived with absences, amputations, and unfinished business\" and \"Nehru's argument was that Goa was not an ordinary territorial dispute but unfinished decolonisation\" are the book's own characterisation and are not put in quotation marks. The book gives no archive citation for the Lok Sabha or Kennedy lines; the factcheck record should cover that."
+    },
+    "living-leaders": {
+      "verdict": "pass",
+      "evidence": [
+        "His ledger is therefore neither hagiography nor indictment.",
+        "The verdict of history remains divided because Nehru's failures and achievements emerged from the same temperament.",
+        "none found: no living leader is named; the only references to later or present governments are \"accepted an international process that later governments would resist\" and \"the Government of India has not officially released it\"."
+      ],
+      "note": "Every person named (Nehru, Hari Singh, Ayub Khan, Kennedy, Menon, Shastri, the Dalai Lama in 1959 as an event) is historical or is treated only as a historical event. The Dalai Lama appears only via \"The Dalai Lama's flight to India in 1959\", which is neutral. The verdict on Nehru is balanced and the book's own. The closing line \"Pakistan believed the bruise of 1962 had not healed\" is not partisan toward a leader, but see unsupported_sentences."
+    },
+    "grave-subjects": {
+      "verdict": "pass",
+      "evidence": [
+        "The first storm came almost immediately in Kashmir. In October 1947, tribal fighters and Pakistani-supported forces entered Jammu and Kashmir.",
+        "The ceasefire line froze not peace, but argument.",
+        "communal violence after the operation remains one of the most contested and painful subjects of the period, with casualty estimates varying sharply and demanding care rather than rhetorical certainty.",
+        "Chinese forces attacked in both the western and eastern sectors. In the eastern theatre, then known to India as NEFA, the collapse was severe."
+      ],
+      "note": "Kashmir, Hyderabad aftermath and the 1962 war are told in the book's exact words, with its balanced critic/defender framing. 1984 and the Emergency do not appear. Limits of this check: it covers narration only. Image captions, on-screen text and visuals for these passages must add no place name, count, label or event detail beyond the book (especially the Hyderabad violence and the 1962 fighting). The closing teaser (\"a place of salt, heat and mirage\") hints at a later India-Pakistan conflict that the book does not cover; it names no event or figure, so it adds nothing grave, but see unsupported_sentences."
+    },
+    "reconstructions-labelled": {
+      "verdict": "not_applicable",
+      "evidence": [
+        "none found: the narration has no reconstruction wording (no 'imagine', 'recreated', 'dramatised', or invented speaker)."
+      ],
+      "note": "A faceless documentary with no reconstructions: this item applies only if a reconstruction is added at the visuals stage. Conditional label list: (a) the opening paragraph (\"At three in the morning, on a Himalayan ridge ... an Indian soldier waited ... His rifle was cold against his palm. The wireless set coughed with static.\") is an unattributed, composite scene from the book, not a recorded event. Any image or footage of a soldier, ridge or wireless in that passage must be labelled as an illustration or reconstruction on screen, not shown as archival. (b) Any synthetic or lookalike rendering of Nehru, Kennedy or others, or voice imitation, for the quoted lines must be labelled. If narrator voice and abstract maps/archival with captions only are used, nothing needs labelling."
+    }
+  },
+  "unsupported_sentences": [
+    "Closing (pipeline addition): \"Pakistan believed the bruise of 1962 had not healed, and the testing ground was a place of salt, heat and mirage.\" Not in chapters/01.txt. It attributes a belief or intent to a state and previews a later event the chapter never covers. Judged as added framing: it is the one line that could read as a factual claim about Pakistan's motives. Recommend softening to something the book supports (for example a question about the next prime minister, which the chapter's last sentence already poses) or having the owner knowingly accept it as chapter two's own claim.",
+    "Closing (pipeline addition): \"Next film: Lal Bahadur Shastri, the small man and the long border.\" Shastri is in the book only as \"a smaller, quieter man\" and the chapter has no 'long border' phrase; minor framing, acceptable as a teaser.",
+    "Intro (pipeline addition): \"How did a leader who trusted law and non-alignment meet a border that would not honour a map?\" Supported in substance by \"Nehru trusted law\" and \"maps had carried lines that the terrain refused to honour\"; framing only, no new fact.",
+    "Body (episodes/01.md): none. Every body sentence is word-for-word from chapters/01.txt."
+  ],
+  "overall": "clear_with_notes",
+  "notes": "Items 1-4 pass and item 5 does not apply to the text. The body adds nothing to the book. Condition for clear: the owner reviews the closing line about Pakistan's belief (not book-supported), and visuals, captions and on-screen text for Kashmir, Hyderabad and 1962 are checked against the book's wording, with the soldier-on-the-ridge opening labelled as illustration if shown. Items 6 and 7 (synthetic-media disclosure, regional law read) were not reviewed here and remain the owner's. This review is not a rights or legal clearance."
+}

@@ -1,0 +1,293 @@
+{
+  "artifacts": [
+    {
+      "bytes": 31385,
+      "kind": "source",
+      "meta": {
+        "revision_id": "r-b37d12d7bc3d72fe"
+      },
+      "path": "source.json",
+      "sha256": "85b8f0ecceb243748d10eb317c6a6a80e6684b11b792ada3adcb2e7df859e17d"
+    },
+    {
+      "bytes": 49390,
+      "kind": "plan",
+      "meta": {
+        "films": 1,
+        "series": false
+      },
+      "path": "plan.json",
+      "sha256": "cab085e4835808f71a896d96ab6cccbdee4c53aa29c3e4df0329dcb3414a9030"
+    }
+  ],
+  "created_at": "2026-12-07T17:20:10.250639+00:00",
+  "events": [
+    {
+      "at": "2026-12-07T17:20:10.252471+00:00",
+      "detail": {
+        "audio_rights_on_maison": false,
+        "slug": "bharat-crossroads-ch01",
+        "source_kind": "series"
+      },
+      "result": "ok",
+      "stage": "init"
+    },
+    {
+      "at": "2026-12-07T17:20:10.303908+00:00",
+      "detail": {
+        "jid": "078166f1c5af4b87a057d447b7fd7c34",
+        "mode": "real",
+        "replayed": true,
+        "run_id": "56ed9d165310"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:20:10.304824+00:00",
+      "detail": {
+        "jid": "594d75171e764cceae1e42814ce4fd9e",
+        "replayed": true
+      },
+      "result": "p3_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:20:10.305584+00:00",
+      "detail": {
+        "jid": "5cf0c6733d574fab914e750fe69089f0",
+        "replayed": true
+      },
+      "result": "p4_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:20:10.306101+00:00",
+      "detail": {
+        "jid": "b86a8566c3af4590b639d89eadf28041",
+        "replayed": true
+      },
+      "result": "p5_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:20:10.306580+00:00",
+      "detail": {
+        "jid": "5c402d5af0df43e291330b4c2c6330b6",
+        "replayed": true
+      },
+      "result": "p6_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:20:10.307077+00:00",
+      "detail": {
+        "adapter": "series",
+        "evidence_sha256": "2bef0c1b9dff56ff9659fe34162fbe60dc471424b2b89f5bb8c7ee0cbf79ce9c",
+        "input_sha256": "b37d12d7bc3d72fe004cab4aa06da4dc9728d90e0210ad9f3c6dfd9241aa3de2",
+        "jid": "a68e6986ff3e4cad931c2c4c193b5efe",
+        "replayed": true,
+        "src_sha256": "85b8f0ecceb243748d10eb317c6a6a80e6684b11b792ada3adcb2e7df859e17d"
+      },
+      "result": "source_adapted",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:20:10.308312+00:00",
+      "detail": {
+        "argv": [
+          "init",
+          "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/make/src.json",
+          "--root",
+          "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01",
+          "--slug",
+          "bharat-crossroads-ch01"
+        ],
+        "jid": "369ef93ef0a34aa89e2d666f3a370b81",
+        "replayed": true,
+        "run_id": "56ed9d165310",
+        "stage": "init"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:20:10.308906+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "8c5d58d6b31a4e29a5977b1ccc4351b2",
+        "run_id": "56ed9d165310",
+        "stage": "init"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:20:10.310574+00:00",
+      "detail": {
+        "argv": [
+          "plan",
+          "--root",
+          "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01"
+        ],
+        "jid": "b089c3f854c64c9b9236188563dc4297",
+        "run_id": "56ed9d165310",
+        "stage": "plan"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:20:10.562335+00:00",
+      "detail": {
+        "films": 1,
+        "flags": [],
+        "voice": "en_tisha::story"
+      },
+      "result": "ok",
+      "stage": "plan"
+    },
+    {
+      "at": "2026-12-07T17:20:10.594580+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "8fb38d52c8394ab8b3c4e2fdf1becd92",
+        "run_id": "56ed9d165310",
+        "stage": "plan"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:20:10.618381+00:00",
+      "detail": {
+        "jid": "ae4a70eac8624db5bffc4ed5f9e52ebd",
+        "run_id": "56ed9d165310",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:22:45.596088+00:00",
+      "detail": {
+        "jid": "1ff3371bb19144f5875d3f4ec13bfe17",
+        "mode": "real",
+        "run_id": "d2045060a663"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:22:45.645727+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "treatment"
+        ],
+        "jid": "89be1281d2b34331a97a0b7307dc56e7",
+        "run_id": "d2045060a663",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:22:45.662068+00:00",
+      "detail": {
+        "bound": {
+          "packs": {
+            "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+            "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+            "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+            "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+            "political-history-documentary": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a",
+            "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+          },
+          "source": "85b8f0ecceb243748d10eb317c6a6a80e6684b11b792ada3adcb2e7df859e17d"
+        },
+        "jid": "9266d1adb5be49d0833c22a1fdc4feff",
+        "sha256": "a24a8e6c549216ea79fbf1dd17628d0f4d4a8b550a87ecca503632f20e8870c5",
+        "slot": "treatment"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:22:45.665500+00:00",
+      "detail": {
+        "bound": {
+          "treatment": "a24a8e6c549216ea79fbf1dd17628d0f4d4a8b550a87ecca503632f20e8870c5"
+        },
+        "jid": "dcb0f810eef844dfae854196b0a6b617",
+        "sha256": "7490a5f5e28f48454648462ca7c77e928c9e18780f617978c6083ccc3ca92da0",
+        "slot": "style_pack"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:22:45.666660+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "e0ca134942084024bed6287cd173fdd0",
+        "run_id": "d2045060a663",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T17:22:45.710199+00:00",
+      "detail": {
+        "jid": "c78d6fc6ad5e4f18a651f410b3d8ee94",
+        "run_id": "d2045060a663",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    }
+  ],
+  "ledger": "../../allowance-ledger.json",
+  "schema": "earnalism.audiovisual_record.v1",
+  "source": {
+    "adapter": {
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/series-rights-signoff.json",
+      "id": "series",
+      "input_path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/outline.md",
+      "input_sha256": "b37d12d7bc3d72fe004cab4aa06da4dc9728d90e0210ad9f3c6dfd9241aa3de2",
+      "version": "1"
+    },
+    "clearance": {
+      "at": "2026-12-07T16:58:30+00:00",
+      "basis": "owned_original",
+      "by": "owner",
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/series-rights-signoff.json",
+      "evidence_sha256": "2bef0c1b9dff56ff9659fe34162fbe60dc471424b2b89f5bb8c7ee0cbf79ce9c",
+      "ignored_regions": [],
+      "input_sha256": "b37d12d7bc3d72fe004cab4aa06da4dc9728d90e0210ad9f3c6dfd9241aa3de2",
+      "policy_sha256": "009c26e276a01a4572e367babbc98b748dcda2c692733403f9c3c9eaeb2d583b",
+      "regions": [
+        "IN",
+        "US",
+        "GB",
+        "SG",
+        "PH",
+        "TH"
+      ],
+      "schema": "eav.source-clearance/1"
+    },
+    "content_sha256": "b8c22f0cc07c2049552f7704dbd9fbbff78997ae1d7d0da408453fe4d1a67ef8",
+    "edition_id": "x-series-bharat-crossroads-ch01",
+    "export_sha256": "85b8f0ecceb243748d10eb317c6a6a80e6684b11b792ada3adcb2e7df859e17d",
+    "language": "en",
+    "public_domain_evidence": false,
+    "revision_id": "r-b37d12d7bc3d72fe",
+    "rights": {},
+    "state": "adapted"
+  },
+  "title_caps": "../../title-caps.json",
+  "title_slug": "bharat-crossroads-ch01"
+}
