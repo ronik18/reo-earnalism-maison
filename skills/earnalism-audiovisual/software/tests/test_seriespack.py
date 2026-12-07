@@ -235,7 +235,7 @@ def test_a_missing_production_record_holds(title):
     assert pack["script_binding"]["recorded"] is None
 
 
-@pytest.mark.parametrize("body", ["{torn", "[]", '"x"', "{}", '{"source": []}', '{"source": {"adapter": "series"}}'])
+@pytest.mark.parametrize("body", ["{torn", "null", "[]", '"x"', "{}", '{"source": []}', '{"source": {"adapter": "series"}}'])
 def test_a_record_with_no_adapter_hash_holds(title, body):
     root, _, _ = title
     (root / "record.json").write_text(body, encoding="utf-8")
@@ -799,3 +799,64 @@ def test_a_wrong_schema_or_unreadable_reference_list_is_refused(title, tmp_path,
     monkeypatch.setattr(seriespack, "SENSITIVITY", tmp_path / "absent.json")
     with pytest.raises(ValueError, match="sensitivity"):
         seriespack.build(root, 1)
+
+
+def _rebuilt_from(root, outline_text):
+    """A film built from another outline: the record's hash is that outline's scripts_sha256, as `make --series` would store."""
+    (root / "outline.md").write_text(outline_text, encoding="utf-8")
+    _set_recorded(root, series.scripts_sha256(root / "outline.md"))
+
+
+def test_an_outline_that_does_not_list_the_films_own_script_holds(title):
+    root, _, _ = title
+    (root / "episodes" / "other.md").write_bytes(b"Some other script.\n")
+    _rebuilt_from(root, OUTLINE.replace("episodes/01.md", "episodes/other.md"))   # hash matches; episodes/01.md is unlisted
+    pack = seriespack.build(root, 1)
+    why = _script_reasons(pack)
+    assert pack["status"] == "held" and pack["script_ok"] is False and len(why) == 1, pack["reasons"]
+    assert "episodes/other.md" in why[0] and "episodes/01.md" in why[0]
+    assert pack["script_binding"]["recorded"] == pack["script_binding"]["now"]     # the hashes agree; the entry does not
+
+
+def test_an_outline_without_an_episode_numbered_n_holds(title):
+    root, _, _ = title
+    (root / "episodes" / "02.md").write_bytes(b"Two.\n")
+    _rebuilt_from(root, OUTLINE.replace('"n": 1, "title"', '"n": 2, "title"').replace("episodes/01.md", "episodes/02.md"))
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["script_ok"] is False and len(_script_reasons(pack)) == 1, pack["reasons"]
+
+
+def test_the_outline_entry_is_found_by_n_not_by_position(title):
+    root, _, _ = title
+    (root / "episodes" / "02.md").write_bytes(b"Two.\n")
+    outline = OUTLINE.replace('"episodes": [', '"episodes": [{"n": 2, "title": "Two", "script": "episodes/02.md"},')
+    _rebuilt_from(root, outline)                      # film 1 is the second list entry: still its own script
+    pack = seriespack.build(root, 1)
+    assert pack["script_ok"] is True and pack["status"] == "ready_for_owner_review", pack["reasons"]
+
+
+def test_a_json_null_record_holds(title):
+    root, _, _ = title
+    (root / "record.json").write_text("null", encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["script_ok"] is False and len(_script_reasons(pack)) == 1, pack["reasons"]
+
+
+def test_a_deeply_nested_record_or_outline_holds_without_raising(title):
+    root, _, _ = title
+    (root / "record.json").write_text("[" * 200000, encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["script_ok"] is False and any("RecursionError" in r for r in _script_reasons(pack))
+    (root / "record.json").write_text(json.dumps({"source": {"adapter": {"input_sha256": "0" * 64}}}), encoding="utf-8")
+    (root / "outline.md").write_text("---\n" + "[" * 200000 + "\n---\n", encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["script_ok"] is False and any("RecursionError" in r for r in _script_reasons(pack))
+
+
+def test_a_script_path_with_a_lone_surrogate_holds_and_the_pack_is_written(title):
+    root, _, _ = title
+    (root / "outline.md").write_text(OUTLINE.replace("episodes/01.md", "episodes/\\ud800"), encoding="utf-8")
+    pack = seriespack.build(root, 1)           # raises UnicodeEncodeError if a reason echoes the path
+    assert pack["status"] == "held" and pack["script_ok"] is False and _script_reasons(pack)
+    saved = json.loads((root / "film" / "film-01" / "release-pack.json").read_bytes().decode("utf-8"))
+    assert saved["script_ok"] is False

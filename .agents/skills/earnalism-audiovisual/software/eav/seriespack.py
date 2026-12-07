@@ -297,23 +297,27 @@ def _clearance(root: Path, clearance_path, film_no: int, manifest_path=None) -> 
 _HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
-def _script_binding(root: Path) -> tuple:
+def _script_binding(root: Path, film_no: int, manifest_path=None) -> tuple:
     """(reasons, binding): why the film's production record was not built from the scripts now on disk (empty: it was), and
     `{"recorded", "now"}`. `recorded` is `source.adapter.input_sha256` of `<root>/record.json`, as `make --series` stored it
     (None unless it is a 64-hex string); `now` is `series.scripts_sha256(<root>/outline.md)`, the outline and every episode
-    script it names as they are now (None when it cannot be computed). A missing or malformed record, a missing hash,
-    a hash that is not 64 lowercase hex digits of a string, a missing or unreadable outline and a hash that differs each
-    hold. The clearance binds the script's bytes; this binds the film that was made to them."""
+    script it names as they are now (None when it cannot be computed). A missing or malformed record (a JSON null included),
+    a missing hash, a hash that is not 64 lowercase hex digits of a string, a missing or unreadable outline and a hash that
+    differs each hold. So does an outline that does not list the film's own script: exactly one outline episode must have
+    `n == film_no` and its `script` must be the file the clearance binds (`episodes/NN.md`, see `_script_name`). The clearance
+    binds the script's bytes; this binds the film that was made to them. No reason echoes text from an outline (a path
+    may hold any character), so the pack always writes as UTF-8, and no hostile input raises."""
     from . import series   # lazily: series imports cli, which imports this module lazily
     root = Path(root)
     reasons, recorded, now = [], None, None
+    record_ok = True
     try:
         data = json.loads((root / "record.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError) as e:
-        data = None
+    except (OSError, ValueError, RecursionError) as e:
+        record_ok = False
         reasons.append(f"script: no usable production record at {root / 'record.json'} ({type(e).__name__}); the film is not "
                        "bound to its scripts (make --series records adapter.input_sha256 there)")
-    if data is not None:
+    if record_ok:
         src = data.get("source") if isinstance(data, dict) else None
         ad = src.get("adapter") if isinstance(src, dict) else None
         value = ad.get("input_sha256") if isinstance(ad, dict) else None
@@ -323,11 +327,21 @@ def _script_binding(root: Path) -> tuple:
             reasons.append("script: the production record has no source.adapter.input_sha256 that is 64 lowercase hex "
                            f"digits (found {type(value).__name__}); the film was not built from scripts by `make --series`")
     outline = root / "outline.md"
+    want = _script_name(root, film_no, manifest_path)
     try:
         now = series.scripts_sha256(outline)
-    except (ValueError, OSError, KeyError) as e:
-        reasons.append(f"script: the scripts cannot be hashed from {outline} ({type(e).__name__}: {e}); copy outline.md and "
+        mine = [ep for ep in series.parse_outline(outline)["episodes"] if ep["n"] == film_no]
+    except (ValueError, OSError, KeyError, RecursionError) as e:
+        now = None
+        reasons.append(f"script: the scripts cannot be hashed from {outline} ({type(e).__name__}); copy outline.md and "
                        "episodes/ from the scaffold into the title root")
+    else:
+        if len(mine) != 1:
+            reasons.append(f"script: the outline lists {len(mine)} episodes numbered {film_no}, not exactly 1; it must list "
+                           f"the film's own script {want}")
+        elif Path(mine[0]["script"]).as_posix() != want:
+            reasons.append(f"script: the outline's episode {film_no} is {ascii(Path(mine[0]['script']).as_posix())}, not the "
+                           f"film's script {want} that the clearance binds; the film was not built from that script")
     if recorded is not None and now is not None and recorded != now:
         reasons.append(f"script: the production record was built from scripts {recorded[:12]}..., the scripts on disk are now "
                        f"{now[:12]}...; the film must be rebuilt from, and re-signed against, the edited scripts, and the "
@@ -357,7 +371,7 @@ def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_
     face_problems, flags = _faceless(root, film_no, plans)
     sens, sens_problems = _sensitivity(film_dir, sensitivity_path)
     clear_problems, binding = _clearance(root, clearance_path, film_no, manifest_path)
-    script_problems, script_bind = _script_binding(root)
+    script_problems, script_bind = _script_binding(root, film_no, manifest_path)
     calibrated = bool(flags) and all(flags)
     notes = []
     if not calibrated:
