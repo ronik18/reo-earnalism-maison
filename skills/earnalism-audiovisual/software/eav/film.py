@@ -920,7 +920,9 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
 
     args, graph = [], []
     for k, c in enumerate(shot_clips):
-        args += ["-i", str(c)]
+        # one decoder thread per input: a film is hundreds of inputs open at once, and the default frame
+        # threading gave every decoder ~4 extra frames (a 411-shot film was OOM-killed at 13.7 GB)
+        args += ["-threads", "1", "-i", str(c)]
         graph.append(f"[{k}:v]settb=AVTB,fps={fps},format=yuv420p,setsar=1,trim=end_frame={F[k]},"
                      f"setpts=PTS-STARTPTS[v{k}]")
     cur, length = "v0", F[0]
