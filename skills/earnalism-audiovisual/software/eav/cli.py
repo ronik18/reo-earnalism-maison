@@ -11444,6 +11444,34 @@ def cmd_lang_root(args):
     return langtext.build_child(args.root, args.lang)
 
 
+def cmd_series_scaffold(args):
+    """A book manuscript to a series scaffold (eav/bookseries.py): outline.md and one verbatim, cited episodes/NN.md per
+    chapter. Writes text only; the reviewer's factcheck.json and the owner's sign-off are never written here."""
+    from . import bookseries   # imported here only, like cmd_claims
+    ms = Path(args.manuscript)
+    try:
+        text = ms.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        raise Stop(f"manuscript {ms} is unreadable: {e}", "Give a UTF-8 text or Markdown file") from e
+    story = None
+    if args.story:
+        try:
+            raw = json.loads(Path(args.story).read_text(encoding="utf-8"))
+            story = {int(k): v for k, v in raw.items()}
+        except (OSError, UnicodeDecodeError, ValueError, AttributeError) as e:
+            raise Stop(f"story file {args.story} must be JSON like {{\"1\": [\"line\", ...]}}: {e}",
+                       "Fix the story file and rerun") from e
+        if not all(isinstance(v, list) for v in story.values()):
+            raise Stop(f"story file {args.story}: every chapter maps to a list of lines", "Fix the story file and rerun")
+    res = bookseries.scaffold(bookseries.split_chapters(text, args.heading_re), args.out, title=args.title,
+                              language=args.language, source_ref=args.source_ref, story=story,
+                              only=set(args.only) if args.only else None)
+    print(f"series scaffold written: {res['outline']}")
+    print("episodes: " + ", ".join(str(n) for n in res["episodes"]))
+    print(f"Next: read the scripts, then the reviewer writes factcheck.json beside {Path(res['outline']).name} and the owner signs "
+          f"the scripts off ({PROG} source ... --series)")
+
+
 SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
              "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve")   # these print their own single Next: line (main adds none)
 
@@ -11476,7 +11504,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "analytics": lambda a: _growth("analytics", "cmd_analytics", a),
             "critique": lambda a: _growth("critique", "cmd_critique", a),
             "critique-loop": lambda a: _growth("critique", "cmd_critique", a),
-            "choose": cmd_choose, "retro": cmd_retro, "evolve": cmd_evolve, "claims": cmd_claims}
+            "choose": cmd_choose, "retro": cmd_retro, "evolve": cmd_evolve, "claims": cmd_claims, "series-scaffold": cmd_series_scaffold}
 
 
 def _growth(module, name, args):
@@ -12090,6 +12118,16 @@ def _parser():
                            "plans has a verbatim, hedged cite in the pinned chapter text (film-NN/claims.json); exit 5 on a problem; "
                            "prints the shot lint's L12? advice for the ledger's people")
     s.add_argument("--film", type=int, required=True)
+    s = sub.add_parser("series-scaffold", help="a book manuscript to a series scaffold: outline.md and one verbatim, cited "
+                                               "episodes/NN.md per chapter (writes text only; never a fact-check or a sign-off)")
+    s.add_argument("--manuscript", required=True, help="the book text (UTF-8)")
+    s.add_argument("--heading-re", required=True, help="the chapter heading line, a regex with named groups (?P<n>..) and (?P<title>..)")
+    s.add_argument("--title", required=True, help="the series title")
+    s.add_argument("--language", required=True, help="the manuscript's language code (never inferred)")
+    s.add_argument("--source-ref", required=True, help="the citation reference; chapter N is cited as REF#chapter-N")
+    s.add_argument("--out", required=True, help="a new folder for outline.md and episodes/ (nothing is overwritten)")
+    s.add_argument("--only", type=int, nargs="+", action="extend", metavar="N", help="scaffold just these chapters")
+    s.add_argument("--story", help="JSON {\"<chapter>\": [\"promise\", \"re-hook\", ..., \"pointer\"]}: the owner's story lines")
     s = add("choose", help="the pick judge: a blind request for root's reviewers, then --apply records the winner "
                            "(a stills job's candidates, or a Wan shot's takes)")
     s.add_argument("--job", help="an imported stills, retouch, touchup or edit job: one request per still key")
