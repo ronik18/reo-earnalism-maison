@@ -365,6 +365,20 @@ class ShotFilmTests(unittest.TestCase):
         self.assertEqual(probe(out, "v:0", "r_frame_rate"), "24/1")
         self.assertAlmostEqual(float(probe(out, "a:0", "duration")), 59 / 24, delta=0.06)
 
+    def test_assemble_shots_staged_join_matches_the_unstaged_frames(self):
+        clips = self._clips(5)
+        audio = self.d / "a.wav"
+        m.sine_wav(audio, 5.0)
+        lens, trans = [1.0] * 5, [0.5, 0.0, 0.25, 0.0]
+        plain = film.assemble_shots(clips, lens, trans, audio, self.d / "plain.mp4")
+        old, film.STAGE_INPUTS = film.STAGE_INPUTS, 2     # segments of 2, 2 and 1 clips
+        try:
+            staged = film.assemble_shots(clips, lens, trans, audio, self.d / "staged.mp4")
+        finally:
+            film.STAGE_INPUTS = old
+        self.assertEqual(staged["frames"], plain["frames"])
+        self.assertEqual(frame_count(self.d / "staged.mp4"), frame_count(self.d / "plain.mp4"))
+
     def test_assemble_shots_refuses_inconsistent_inputs(self):
         clips, audio = self._clips(), self.d / "a.wav"
         m.sine_wav(audio, 3.0)

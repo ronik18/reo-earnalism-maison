@@ -869,6 +869,50 @@ def _burn_track(vtt: Path, size: tuple, fonts_dir: Path, work: Path, top_spans=(
     return lst
 
 
+STAGE_INPUTS = 100   # a join of more shot clips than this is staged: ffmpeg holds ~30-50 MB per open input (a
+                     # 411-shot film was OOM-killed at 13.7 GB), so it joins in segments and then joins the segments
+
+
+def _join_segment(clips: list, F: list, O: list, fps: int, out: Path) -> None:
+    """One xfade chain over `clips` (F frames each, O[i] frames of overlap after clip i), kept near-lossless: it
+    feeds the film's single final encode."""
+    args, graph = [], []
+    for k, c in enumerate(clips):
+        args += ["-threads", "1", "-i", str(c)]
+        graph.append(f"[{k}:v]settb=AVTB,fps={fps},format=yuv420p,setsar=1,trim=end_frame={F[k]},"
+                     f"setpts=PTS-STARTPTS[v{k}]")
+    cur, length = "v0", F[0]
+    for k in range(len(clips) - 1):
+        graph.append(f"[{cur}][v{k + 1}]xfade=transition=fade:duration={O[k] / fps:.6f}"
+                     f":offset={(length - O[k]) / fps:.6f}[x{k}]")
+        cur, length = f"x{k}", length + F[k + 1] - O[k]
+    graph.append(f"[{cur}]null[o]")
+    with tempfile.TemporaryDirectory() as td:
+        script = Path(td) / "graph.txt"
+        script.write_text(";".join(graph))
+        _ffmpeg([*args, "-filter_complex_script", str(script), "-map", "[o]", "-c:v", "libx264", "-preset",
+                 "veryfast", "-crf", "8", "-pix_fmt", "yuv420p", "-r", str(fps), "-frames:v", str(length),
+                 str(out)])
+
+
+def _stage_segments(shot_clips: list, F: list, O: list, fps: int, work: Path):
+    """Join the clips in segments of at most STAGE_INPUTS and return (segments, F, O) for the final join: a
+    segment's length is its clips' frames less its inner overlaps, and the overlaps between segments are the
+    transitions at the cuts. The chain is a left fold either way (every clip keeps room for both of its
+    overlaps), so the picture has the same frames as the unstaged join."""
+    n, segs, F2, O2 = len(shot_clips), [], [], []
+    for i, a in enumerate(range(0, n, STAGE_INPUTS)):
+        b = min(a + STAGE_INPUTS, n)
+        out = work / f"segment-{i:03d}.mkv"
+        _join_segment(shot_clips[a:b], F[a:b], O[a:b - 1], fps, out)
+        segs.append(out)
+        F2.append(sum(F[a:b]) - sum(O[a:b - 1]))
+        if b < n:
+            O2.append(O[b - 1])
+    return segs, F2, O2
+
+
+
 def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path, out: Path,
                    fps: int = SHOT_FPS, *, logo: Path = None, end_card: Path = None, title_card: Path = None,
                    credits_card: Path = None, title_s: float = TITLE_S, credits_s: float = CREDITS_S,
@@ -914,6 +958,9 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
     if burn and not captions_vtt:
         raise ValueError("burn needs captions_vtt")
     work = Path(tempfile.mkdtemp())
+    if n > STAGE_INPUTS:
+        shot_clips, F, O = _stage_segments(shot_clips, F, O, fps, work)
+        n = len(shot_clips)
     if burn:
         cap_list = _burn_track(Path(captions_vtt), (W, H), Path(fonts_dir) if fonts_dir else _default_fonts_dir(),
                                work / "captions", caption_top or ())
