@@ -186,6 +186,81 @@ class CalibrateTests(SyntheticLabels, unittest.TestCase):
         self.assertIn("NOT AVAILABLE", buf.getvalue())
 
 
+class CarryOverTests(SyntheticLabels, unittest.TestCase):
+    """The labelled files are gone but the gate's detection is shown unchanged on other media: the record carries its
+    calibration over to the new code only on a measured, fully identical comparison, and says so."""
+
+    MEASURED = {"pairs": 6, "identical": 6, "media": ["a.mp4", "b.png"], "modes": ["default", "expect_face"]}
+
+    def setUp(self):
+        super().setUp()
+        self.doc = calibrate.record("face", self.labels(self.face_labels()), None, self.d)
+        self.real = calibrate.code_sha256
+        self.addCleanup(setattr, calibrate, "code_sha256", self.real)
+        calibrate.code_sha256 = lambda gate: "b" * 64   # facegate.py was edited after the record
+
+    def status(self):
+        return calibrate.status("face", facegate.THRESHOLDS)
+
+    def test_edited_code_is_uncalibrated_until_carried_over(self):
+        self.assertFalse(self.status()["thresholds_calibrated"])
+        entry = calibrate.carry_over("face", self.MEASURED, "old vs new on 6 pairs")
+        self.assertEqual((entry["from_code_sha256"], entry["to_code_sha256"]), (self.doc["code_sha256"], "b" * 64))
+        st = self.status()
+        self.assertTrue(st["thresholds_calibrated"])
+        self.assertEqual((st["calibrated_on"], st["calibration_basis"]), (self.doc["calibrated_on"], "carried_over"))
+        self.assertEqual(json.loads(calibrate.record_path("face").read_text())["code_sha256"], self.doc["code_sha256"])
+
+    def test_a_measurement_must_name_the_code_it_compared(self):
+        with self.assertRaises(calibrate.CalibrationRefused):
+            calibrate.carry_over("face", {**self.MEASURED, "old_code_sha256": "9" * 64}, "reason")
+        with self.assertRaises(calibrate.CalibrationRefused):
+            calibrate.carry_over("face", {**self.MEASURED, "new_code_sha256": "9" * 64}, "reason")
+        calibrate.carry_over("face", {**self.MEASURED, "old_code_sha256": self.doc["code_sha256"],
+                                      "new_code_sha256": "b" * 64}, "reason")
+        self.assertTrue(self.status()["thresholds_calibrated"])
+
+    def test_a_direct_calibration_has_no_carry_over_basis(self):
+        calibrate.code_sha256 = self.real
+        self.assertNotIn("calibration_basis", self.status())
+
+    def test_only_a_fully_identical_measured_comparison_is_accepted(self):
+        for bad in ({"pairs": 6, "identical": 5}, {"pairs": 0, "identical": 0}, {"identical": 6}, {}):
+            with self.assertRaises(calibrate.CalibrationRefused, msg=bad):
+                calibrate.carry_over("face", bad, "reason")
+        with self.assertRaises(calibrate.CalibrationRefused):
+            calibrate.carry_over("face", self.MEASURED, "  ")
+        self.assertFalse(self.status()["thresholds_calibrated"])
+
+    def test_nothing_to_carry_when_the_code_is_the_one_on_record(self):
+        calibrate.code_sha256 = self.real
+        with self.assertRaises(calibrate.CalibrationRefused):
+            calibrate.carry_over("face", self.MEASURED, "reason")
+
+    def test_a_later_edit_breaks_the_chain_and_a_second_carry_extends_it(self):
+        calibrate.carry_over("face", self.MEASURED, "first")
+        calibrate.code_sha256 = lambda gate: "c" * 64   # edited again
+        self.assertFalse(self.status()["thresholds_calibrated"])
+        calibrate.carry_over("face", self.MEASURED, "second")
+        self.assertTrue(self.status()["thresholds_calibrated"])
+        chain = json.loads(calibrate.record_path("face").read_text())["carried_over"]
+        self.assertEqual([(c["from_code_sha256"][0], c["to_code_sha256"][0]) for c in chain][1:], [("b", "c")])
+
+    def test_a_tampered_chain_or_other_thresholds_are_not_calibrated(self):
+        calibrate.carry_over("face", self.MEASURED, "reason")
+        path = calibrate.record_path("face")
+        doc = json.loads(path.read_text())
+        for edit in (lambda d: d["carried_over"][0].update(from_code_sha256="e" * 64),
+                     lambda d: d["carried_over"][0]["measured"].update(identical=5),
+                     lambda d: d["carried_over"][0].update(to_code_sha256="d" * 64)):
+            bad = json.loads(json.dumps(doc))
+            edit(bad)
+            path.write_text(json.dumps(bad), encoding="utf-8")
+            self.assertFalse(self.status()["thresholds_calibrated"])
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        self.assertFalse(calibrate.status("face", {**facegate.THRESHOLDS, "step": 99})["thresholds_calibrated"])
+
+
 class IdentityCalibrateTests(SyntheticLabels, unittest.TestCase):
     """The identity gate calibrates on sets: each item is one shot of one character in one scene configuration,
     judged against the anchor and the set's other members (a fake backend; no weights, no network)."""

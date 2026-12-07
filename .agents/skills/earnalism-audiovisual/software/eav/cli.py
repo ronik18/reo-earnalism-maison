@@ -304,6 +304,7 @@
                          tries a small grid of clear-fail thresholds and keeps the fewest false alarms among those that
                          miss no known-bad item; --record writes references/calibration/<gate>-thresholds.json for the
                          gate's current thresholds only when they miss nothing, with calibrated_on = the labels' sha256)
+  python3 -m eav.cli calibrate --gate face --carry-over <measured.json>   (labelled files gone: measured old-vs-new carry-over)
   python3 -m eav.cli status --root <dir> [--scene ID]   (--scene: that one scene's route, not the film's first scene)
   python3 -m eav.cli bundle-audio --root <dir> --out <bundle dir> [--profile audiobook|film]
                          [--frame-dir <dir of title.wav, author.wav, closing.wav>]
@@ -9345,6 +9346,20 @@ def cmd_motiongate(args):
 
 def cmd_calibrate(args):
     """Evaluate (and with --propose search, with --record record) a gate's thresholds on labelled evidence."""
+    if args.carry_over:
+        try:
+            measured = json.loads(Path(args.carry_over).read_text(encoding="utf-8"))
+            link = calibrate.carry_over(args.gate, measured, measured.get("basis") or "")
+        except (OSError, ValueError, AttributeError) as e:
+            raise Stop(f"calibration refused: unreadable measurement {args.carry_over}: {e}",
+                       "Make it with scripts/gate_equivalence.py", code=5)
+        except calibrate.CalibrationRefused as e:
+            raise Stop(f"calibration refused: {e}", "Nothing was recorded", code=5)
+        print(f"Carried {args.gate} calibration over {link['from_code_sha256'][:12]} -> {link['to_code_sha256'][:12]} on "
+              f"{link['measured']['pairs']} identical comparison(s) in {calibrate.record_path(args.gate)}.")
+        return 0
+    if not args.labels:
+        raise Stop("calibrate needs --labels (or --carry-over MEASURED)", "Pass the labels file", code=2)
     try:
         labels, sha = calibrate.load_labels(args.labels)
         base = Path(args.base) if args.base else Path.cwd()
@@ -12095,8 +12110,11 @@ def _parser():
     s = sub.add_parser("calibrate", help="evaluate, propose or record a gate's thresholds on labelled evidence "
                        "(standalone: no record; media untouched)")
     s.add_argument("--gate", required=True, choices=calibrate.GATES)
-    s.add_argument("--labels", required=True, help="references/calibration/scene14-labels.json or another labels file")
+    s.add_argument("--labels", help="references/calibration/scene14-labels.json or another labels file (not with --carry-over)")
     s.add_argument("--base", help="folder the labels' paths are relative to (default: the current folder)")
+    s.add_argument("--carry-over", metavar="MEASURED", help="the labelled files are gone: carry the recorded calibration over to "
+                   "the gate's current code on a measurement file made by scripts/gate_equivalence.py (every compared verdict "
+                   "identical); appends one link to the record's carried_over chain")
     s.add_argument("--propose", action="store_true", help="search the clear-fail threshold grid")
     s.add_argument("--record", action="store_true", help="record the current thresholds as calibrated (fn == 0 only)")
     s = sub.add_parser("fetch-models", help="download the identity gate's pinned YuNet and SFace weights over HTTPS, "

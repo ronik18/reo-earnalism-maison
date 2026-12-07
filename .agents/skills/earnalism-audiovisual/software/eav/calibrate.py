@@ -29,6 +29,7 @@ predicted review is counted in `reviews` (listed in "reviewed"), not as a false 
 of a measure that is off against the anchor only. Its record also needs fp == 0, and it pins the weights it ran with
 (`models`, the sha256 values models-identity.txt pins); `status` turns false when they change.
 """
+import datetime
 import hashlib
 import itertools
 import json
@@ -331,8 +332,11 @@ def status(gate: str, thresholds: dict, path=None) -> dict:
         return no
     if doc.get("thresholds") != json.loads(json.dumps(thresholds)):
         return no
+    carried = False
     if doc.get("code_sha256") != code_sha256(gate):
-        return no
+        if not _carried_to(doc, code_sha256(gate)):   # only a measured, unbroken carry-over reaches the current code
+            return no
+        carried = True
     if gate == "identity" and doc.get("models") != _pinned_models():   # the weights it was calibrated with
         return no
     labels = Path(doc.get("labels") or "")
@@ -342,4 +346,62 @@ def status(gate: str, thresholds: dict, path=None) -> dict:
             return no
     except OSError:
         return no
-    return {"thresholds_calibrated": True, "calibrated_on": doc["calibrated_on"]}
+    return {"thresholds_calibrated": True, "calibrated_on": doc["calibrated_on"],
+            **({"calibration_basis": "carried_over"} if carried else {})}
+
+
+def _link_ok(link) -> bool:
+    m = link.get("measured") if isinstance(link, dict) else None
+    return (isinstance(m, dict) and isinstance(m.get("pairs"), int) and m["pairs"] > 0
+            and m.get("identical") == m["pairs"]
+            and isinstance(link.get("from_code_sha256"), str) and isinstance(link.get("to_code_sha256"), str))
+
+
+def _carried_to(doc, code: str) -> bool:
+    """Whether the record's `carried_over` chain runs unbroken from the code it pins to `code`, every link measured as
+    identical on every compared pair."""
+    chain = doc.get("carried_over")
+    if not isinstance(chain, list) or not chain:
+        return False
+    at = doc.get("code_sha256")
+    for link in chain:
+        if not _link_ok(link) or link["from_code_sha256"] != at:
+            return False
+        at = link["to_code_sha256"]
+    return at == code
+
+
+def carry_over(gate: str, measured: dict, basis: str, path=None) -> dict:
+    """Carry a recorded calibration over to the gate's current code when the labelled evidence is no longer to hand.
+    `measured` is the result of running the old and the current gate on the same media: {"pairs", "identical", ...},
+    accepted only when every compared verdict was identical (pairs > 0). Appends one link to the record's
+    `carried_over` chain (old code, new code, when, `basis` text, the measurement) and touches nothing else: the
+    labelled result, `calibrated_on` and the pinned `code_sha256` stay what they were measured as. Returns the link."""
+    path = Path(path) if path else record_path(gate)
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raise CalibrationRefused(f"{path}: no readable calibration record to carry over")
+    if not isinstance(doc, dict) or doc.get("gate") != gate or (doc.get("result") or {}).get("fn") != 0:
+        raise CalibrationRefused("the record is not a calibration of this gate with fn == 0")
+    if not _link_ok({"from_code_sha256": "x", "to_code_sha256": "y", "measured": measured}):
+        raise CalibrationRefused("a carry-over needs a measurement: pairs > 0 and every compared verdict identical")
+    if not isinstance(basis, str) or not basis.strip():
+        raise CalibrationRefused("a carry-over needs a basis text: what was compared, on which media")
+    chain = list(doc.get("carried_over") or [])
+    if chain and not _carried_to(doc, chain[-1].get("to_code_sha256")):
+        raise CalibrationRefused("the existing carry-over chain is broken; re-record the calibration on labelled evidence")
+    frm = chain[-1]["to_code_sha256"] if chain else doc.get("code_sha256")
+    to = code_sha256(gate)
+    if not frm or frm == to:
+        raise CalibrationRefused("nothing to carry over: the gate's code is the one the record already names")
+    for key, want in (("old_code_sha256", frm), ("new_code_sha256", to)):   # a measurement names the code it compared
+        if measured.get(key) not in (None, want):
+            raise CalibrationRefused(f"the measurement's {key} {str(measured[key])[:12]} is not {want[:12]}: it compared "
+                                     "other code than the record's and the gate's current source")
+    link = {"from_code_sha256": frm, "to_code_sha256": to,
+            "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            "basis": basis.strip(), "measured": json.loads(json.dumps(measured))}
+    doc["carried_over"] = chain + [link]
+    path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return link

@@ -567,7 +567,12 @@ The record also pins the gate's code: `code_sha256` is the sha256 of `facegate.p
 `identitygate.py`. A gate
 reports `thresholds_calibrated: true` and `calibrated_on: <labels sha256>` only while its thresholds equal that
 record, the labels file is unchanged and the gate's source still has that sha256; any change to the gate's code
-needs `calibrate --record` again. Result on 28 Nov: face tp 4, fp 0, tn 3, fn 0; motion tp 2, fp 1
+needs `calibrate --record` again. When the labelled files are no longer anywhere (the owner's local tree lost them, 7 Dec 2026), a
+gate edit that does not touch detection is carried over instead: `scripts/gate_equivalence.py --old-commit <sha the record pins> --out M.json MEDIA...`
+runs the old and the current face gate on real clips and stills in both modes and `calibrate --gate face --carry-over M.json` appends
+one link to the record's `carried_over` chain, only when every compared verdict is identical (`pairs` > 0; the old and new code shas
+must be the record's and the gate's). The verdicts then say `calibration_basis: carried_over`; the labelled result, `calibrated_on` and
+`code_sha256` stay what was measured, and any later edit breaks the chain until it is carried again or re-recorded. Result on 28 Nov: face tp 4, fp 0, tn 3, fn 0; motion tp 2, fp 1
 (12a's performed motion goes to review), tn 3, fn 0; the grids kept the current values (motion `spike_rel` 7 would
 miss take 3). Identity (29 Nov, YuNet and SFace at their pinned sha256; anchor `film-01/stills/f01s013-3.png`, the
 mother's face box `[909, 87, 172, 210]`): set A (shot 7 still, shot 10 take 13s, the owner-rejected shot 11
