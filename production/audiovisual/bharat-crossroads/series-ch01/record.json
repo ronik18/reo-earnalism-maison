@@ -949,6 +949,27 @@
       },
       "result": "run_finished",
       "stage": "make"
+    },
+    {
+      "at": "2026-12-07T19:38:30.571785+00:00",
+      "detail": {
+        "jid": "2d0cb25885784104a51466d8e748f47e",
+        "mode": "real",
+        "run_id": "cef769e491a6"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-07T19:38:30.629862+00:00",
+      "detail": {
+        "jid": "563cde8ae4604483afb818f216e8769e",
+        "run_id": "cef769e491a6",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
     }
   ],
   "ledger": "../../allowance-ledger.json",

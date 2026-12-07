@@ -80,9 +80,9 @@
     "complete": false,
     "decided_sha256": null,
     "path": "make/quote.json",
-    "sha256": "802b3adef443a37c528901fb87b735dd0e8e79dabd56f3bb3873e61f7ae3df3a"
+    "sha256": "4832a59643b59b22dedb9cb5cc433d62fdb36cdeaee015a0bc685c79a3196eb1"
   },
-  "run_id": "67fe2f3bfd45",
+  "run_id": "cef769e491a6",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
@@ -159,10 +159,10 @@
     }
   },
   "title_slug": "bharat-crossroads-ch01",
-  "updated_at": "2026-12-07T18:17:10.139189+00:00",
+  "updated_at": "2026-12-07T19:38:30.616417+00:00",
   "waiting": {
     "gate": "G2",
-    "next": "The owner reads the whole-run quote (python3 -m eav.cli make-quote --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01) and decides; owner runs: python3 -m eav.cli make-quote --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --record --sha 802b3adef443a37c528901fb87b735dd0e8e79dabd56f3bb3873e61f7ae3df3a --by <owner> --quote \"<the owner's words>\"",
+    "next": "The owner reads the whole-run quote (python3 -m eav.cli make-quote --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01) and decides; owner runs: python3 -m eav.cli make-quote --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --record --sha 4832a59643b59b22dedb9cb5cc433d62fdb36cdeaee015a0bc685c79a3196eb1 --by <owner> --quote \"<the owner's words>\"",
     "on": "owner",
     "stage": "quote"
   }
