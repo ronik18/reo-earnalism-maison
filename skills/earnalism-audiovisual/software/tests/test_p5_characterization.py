@@ -27,7 +27,7 @@ from tests.test_reel import _script
 
 HERE = Path(__file__).resolve().parent
 FROZEN = HERE / "fixtures" / "p5" / "frozen.json"
-FROZEN_SHA256 = "ef93ba2f86a79b5f4cf28571d0823cbbcf07080d1e9c5a89eb5986848a878fa0"   # the sha256 of fixtures/p5/frozen.json as committed (test_frozen_file_is_unchanged)
+FROZEN_SHA256 = "9defa163e73fb62988be62f75eb3fe2397254c14fcc1b020beee25dfaf2c55b1"   # the sha256 of fixtures/p5/frozen.json as committed (test_frozen_file_is_unchanged)
 SLUGS = sorted(GOLDENS)
 GIANT, BNEN = "the-selfish-giant", "thakurda-bnen"
 EXPORTS = ("the-selfish-giant", "thakurda", "thakurda-bnen")   # their quote sha256 does not depend on the temp dir
@@ -317,7 +317,8 @@ def test_film_captions_frozen():
 def test_pack_shas_frozen():
     got = pack_shas()
     assert got == frozen()["pack_shas"]
-    assert sorted(got) == ["classic-literature", "fable", "history", "interview-prep", "science-explainer"]
+    assert sorted(got) == ["classic-literature", "fable", "history", "interview-prep",
+                         "political-history-documentary", "science-explainer"]
     assert all(re.fullmatch(r"[0-9a-f]{64}", v) for v in got.values())
 
 

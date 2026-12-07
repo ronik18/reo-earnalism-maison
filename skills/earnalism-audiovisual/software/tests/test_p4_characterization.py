@@ -24,7 +24,7 @@ from tests.test_make_golden import CASES, GOLDENS_TOOLCHAIN, KINDS, load_golden,
 HERE = Path(__file__).resolve().parent
 FROZEN = HERE / "fixtures" / "p4" / "frozen.json"
 SCORED = HERE / "fixtures" / "p4" / "scored"
-FROZEN_SHA256 = "56845cf0f8a2ed0b4345f03d1dda5f59c69353b0642891b92397646f1bd6f069"   # the sha256 of fixtures/p4/frozen.json as committed (test_frozen_file_is_unchanged)
+FROZEN_SHA256 = "43b52036a47a7c2e59fe2289b27c4dbf1738941b7b3dda397a6ae3303f0d8d30"   # the sha256 of fixtures/p4/frozen.json as committed (test_frozen_file_is_unchanged)
 SLUGS = sorted(CASES)
 EXPORTS = ("the-selfish-giant", "thakurda")   # their quote sha256 does not depend on the temp dir (an adapter source's does)
 GIANT = "the-selfish-giant"

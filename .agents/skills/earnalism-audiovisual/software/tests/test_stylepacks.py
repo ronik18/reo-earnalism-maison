@@ -1,6 +1,7 @@
 import ast
 import io
 import json
+import re
 import shutil
 import tokenize
 from pathlib import Path
@@ -32,8 +33,9 @@ def _errs(d, pack="fable"):
     return stylepacks.validate(json.loads((d / f"{pack}.json").read_text("utf-8")), pack)
 
 
-def test_five_first_packs_load():
-    assert stylepacks.ids() == ("classic-literature", "fable", "history", "interview-prep", "science-explainer")
+def test_shipped_packs_load():
+    assert stylepacks.ids() == ("classic-literature", "fable", "history", "interview-prep",
+                                "political-history-documentary", "science-explainer")
     for i in stylepacks.ids():
         assert stylepacks.validate(stylepacks.load(i), i) == []
     assert set(stylepacks.load_all()) == set(stylepacks.ids())
@@ -162,3 +164,30 @@ def test_pace_advice_is_soft():
     notes = stylepacks.pace_advice(sp, pack)
     assert len(notes) == 2 and all(n.startswith("P?") for n in notes)
     assert stylepacks.pace_advice({}, pack) == []
+
+
+DOC = "political-history-documentary"
+FACE_WORDS = re.compile(r"\b(face|faces|portrait|portraits|smiling|expression|expressions|eyes|likeness)\b", re.I)
+
+
+def test_documentary_pack_is_valid():
+    assert stylepacks.validate(stylepacks.load(DOC), DOC) == []
+
+
+def test_documentary_pack_asks_for_no_faces():
+    vis = stylepacks.load(DOC)["visual"]
+    for s in stylepacks._strs(vis):
+        assert not FACE_WORDS.search(s) and "face" not in s.lower() and "likeness" not in s.lower(), s
+    framing = vis["anchors"]["framing"]
+    assert "maps" in framing and "documents" in framing
+
+
+def test_documentary_pack_shape_follows_history_layout():
+    doc, hist = stylepacks.load(DOC), stylepacks.load("history")
+    assert list(doc) == list(hist)
+    assert doc["classifier"]["source_kinds"] == ["series"]
+    assert doc["pacing"]["shot_seconds_hint"] == [5.0, 6.0] and doc["pacing"]["transitions"] == ["cut", "dissolve"]
+    assert doc["score"]["route"] == hist["score"]["route"]
+    for mood, e in doc["score"]["palette"].items():
+        assert e["tempo_bpm"] < hist["score"]["palette"][mood]["tempo_bpm"], mood
+    assert "extends" not in doc
