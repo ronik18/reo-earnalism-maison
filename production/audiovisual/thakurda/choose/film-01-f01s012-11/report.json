@@ -1,0 +1,355 @@
+{
+  "applied": {
+    "recorded": true,
+    "why": "recorded in clip-picks.json as a root-autonomous pick"
+  },
+  "candidates": [
+    {
+      "eligible": true,
+      "key": "f01s012-11-c1",
+      "label": "B",
+      "level": "review",
+      "score": 1.925,
+      "why": "f01s012-11: motion gate needs review: difference spike at frame 77 looks like motion, not an outlier: 6.3x the median; difference spike at frame 81 looks like motion, not an outlier: 6.1x the median; difference spike at frame 85 looks like motion, not an outlier: 6.1x the median; difference spike at frame 104 looks like motion, not an outlier: 4.7x the median; difference spike at frame 106 looks like motion, not an outlier: 4.4x the median"
+    },
+    {
+      "eligible": false,
+      "key": "f01s012-11-t2-c1",
+      "label": null,
+      "level": "fail",
+      "score": null,
+      "why": "f01s012-11-t2: motion gate failed: periodic near-duplicate frames: 8 runs, spacing 3-4 frames (stutter); borderline isolated jump at frame 48: 16.9 = 4.9x the median, under the clear-fail level (6x and 3); difference spike at frame 76 looks like motion, not an outlier: 4.3x the median; difference spike at frame 80 looks like motion, not an outlier: 4.3x the median; difference spike at frame 83 looks like motion, not an outlier: 5.0x the median; difference spike at frame 86 looks like motion, not an outlier: 5.7x the median; difference spike at frame 90 looks like motion, not an outlier: 4.1x the median"
+    },
+    {
+      "eligible": false,
+      "key": "f01s012-11-t3-c1",
+      "label": null,
+      "level": "fail",
+      "score": null,
+      "why": "f01s012-11-t3: motion gate failed: 3 near-duplicate runs without a regular spacing; isolated jump at frame 22: 18.7 = 6.1x the median (back 15.00 vs fwd 18.71); difference spike at frame 45 looks like motion, not an outlier: 6.7x the median; difference spike at frame 49 looks like motion, not an outlier: 7.0x the median"
+    },
+    {
+      "eligible": false,
+      "key": "f01s012-11-t4-c1",
+      "label": null,
+      "level": "fail",
+      "score": null,
+      "why": "f01s012-11-t4: motion gate failed: periodic near-duplicate frames: 9 runs, spacing 4-4 frames (stutter)"
+    },
+    {
+      "eligible": true,
+      "key": "f01s012-11-t5-c1",
+      "label": "A",
+      "level": "review",
+      "score": 1.8,
+      "why": "f01s012-11-t5: motion gate needs review: 3 near-duplicate runs without a regular spacing; borderline isolated jump at frame 108: 4.6 = 4.2x the median, under the clear-fail level (6x and 3)"
+    },
+    {
+      "eligible": true,
+      "key": "f01s012-11-t6-c1",
+      "label": "C",
+      "level": "review",
+      "score": 2.5,
+      "why": "f01s012-11-t6: motion gate needs review: difference spike at frame 95 looks like motion, not an outlier: 5.8x the median"
+    },
+    {
+      "eligible": true,
+      "key": "f01s012-11-t7-c1",
+      "label": "E",
+      "level": "review",
+      "score": 1.625,
+      "why": "f01s012-11-t7: motion gate needs review: 6 near-duplicate runs without a regular spacing"
+    },
+    {
+      "eligible": true,
+      "key": "f01s012-11-t8-c1",
+      "label": "D",
+      "level": "review",
+      "score": 3.2,
+      "why": "f01s012-11-t8: motion gate needs review: borderline isolated jump at frame 70: 2.1 = 4.2x the median, under the clear-fail level (6x and 3)"
+    }
+  ],
+  "decided_at": "2026-12-07T17:04:06+00:00",
+  "kind": "clip",
+  "margin": 0.7,
+  "policy": {
+    "evidence_below": 3,
+    "margin": 0.4,
+    "min_dimension": 2,
+    "min_reviewers": 2
+  },
+  "policy_version": 1,
+  "reasons": [
+    "devil's advocate advocate-ira (winner C): C would win only if D's tip-and-slide ending is judged a break from the shot (the boulder lands and slides near the ledge, instead of staying poised with the slope in view), and C's swap of the boulder for a new rock is counted as a clean cut to a fallen stone that is covered by the narration beat rather than a morph."
+  ],
+  "request_sha256": "67bd038b6b7f5b84c21e6f86cdcb143b455f031ecd7ef1b9e83f596b55869b21",
+  "reviewers": [
+    {
+      "reviewer": "critic-nila",
+      "role": "critic",
+      "runner_up_wins_if": "C would win only if its second-segment boulder were accepted as the same stone tumbling toward camera rather than a duplicate rock.",
+      "winner_key": "f01s012-11-t8-c1",
+      "winner_label": "D"
+    },
+    {
+      "reviewer": "critic-arun",
+      "role": "critic",
+      "runner_up_wins_if": "C would win only if its boulder swap were a hidden cut that the film's own cut at this shot covers, and the tree left behind were acceptable",
+      "winner_key": "f01s012-11-t8-c1",
+      "winner_label": "D"
+    },
+    {
+      "reviewer": "advocate-ira",
+      "role": "devils_advocate",
+      "runner_up_wins_if": "C would win only if D's tip-and-slide ending is judged a break from the shot (the boulder lands and slides near the ledge, instead of staying poised with the slope in view), and C's swap of the boulder for a new rock is counted as a clean cut to a fallen stone that is covered by the narration beat rather than a morph.",
+      "winner_key": "f01s012-11-t6-c1",
+      "winner_label": "C"
+    }
+  ],
+  "reviews": [
+    {
+      "evidence": {
+        "f01s012-11-c1": {
+          "anatomy": "segment 1 row 2: boulder vanishes after one frame; segment 2 frame 2 shows two small stacked rocks that appear from nowhere",
+          "composition": "segment 2 end: the black boulder grows to fill the lower frame with a dust/debris cloud, hiding the slope and the drop",
+          "identity": "boulder is tiny and distant after the fall, then reappears at the ledge and swells to many times its size; the tree is lost",
+          "motion": "segment 1 to 2 join frames hold a tiny speck, then the rock pops back at the cliff and scales up; the fall is not continuous",
+          "story": "the boulder falls but then returns and rises back to the ledge, so the fall is not completed"
+        },
+        "f01s012-11-t5-c1": {
+          "anatomy": "segment 1 row 2: a second pitted boulder materialises under the balanced one; segment 2 end: boulder melts into a flat pale slab (dolmen-like), a fused morph",
+          "composition": "segment 1 rows 2-3: a huge boulder fills the top of frame and crowds out the hillside, losing the balanced-on-the-lip reading",
+          "identity": "boulder changes shape and colour (dark rock to pale grey slab) across the take, and the tree on top vanishes",
+          "motion": "segment 1 to 2: abrupt jump from small stacked boulders to a giant swooping boulder; slab pops in at segment 2 row 2",
+          "story": "the picture shows boulders multiplying and a slab forming, not a poised boulder being pushed over to complete its fall"
+        },
+        "f01s012-11-t6-c1": {
+          "anatomy": "segment 1 row 2: the original boulder disappears between frames 3 and 4; a second boulder then enters from the lower right and grows, a duplicate object",
+          "identity": "the tree stays standing while the boulder vanishes, then a new boulder with a tree on top fills the frame in segment 2, so the object is not continuous",
+          "motion": "the boulder disappears in one frame, and the lower-right rock scales up with no tumble or glide",
+          "story": "the topple is skipped; the rock reappears large in the foreground, so it does not read as the poised stone being pushed over"
+        },
+        "f01s012-11-t7-c1": {
+          "anatomy": "segment 2: the boulder face has rows of window-like slots and later a structure on top, a morph into architecture",
+          "composition": "segment 1 row 2 to segment 2: boulder scales up to fill the entire frame, with no hillside or lip visible",
+          "identity": "the boulder turns into a giant slotted rock face and the tree is gone",
+          "motion": "scale pop from small boulder to a frame-filling mass in segment 1 row 2; the rest is a near-static hold with a drift",
+          "period": "window-like slots and a built structure on the rock in segment 2 rows 1-2 read as a modern or architectural object",
+          "story": "a looming wall of rock with openings, not a boulder tipping off the lip of the slope"
+        }
+      },
+      "reviewer": "critic-nila",
+      "role": "critic",
+      "scores": {
+        "f01s012-11-c1": {
+          "anatomy": 2,
+          "composition": 2,
+          "identity": 2,
+          "motion": 1,
+          "period": 3,
+          "story": 2
+        },
+        "f01s012-11-t5-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 1,
+          "period": 3,
+          "story": 1
+        },
+        "f01s012-11-t6-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 2,
+          "motion": 2,
+          "period": 3,
+          "story": 2
+        },
+        "f01s012-11-t7-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 1,
+          "motion": 2,
+          "period": 2,
+          "story": 1
+        },
+        "f01s012-11-t8-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 4,
+          "story": 3
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s012-11-c1": {
+          "anatomy": "boulder shatters into fragments, then a small fragment reassembles into a boulder; the root and tree vanish from segment 1 row 2",
+          "composition": "segment 1 row 2: boulder is gone and tiny debris floats in empty sky, no focal point",
+          "identity": "the root-bearing boulder is lost; the boulder in segment 2 is a different, smooth black object with no root",
+          "motion": "fragments fly upward into the sky then pop back; the join shows a tiny speck, not continuous motion",
+          "story": "the boulder explodes and flies up instead of toppling down the slope"
+        },
+        "f01s012-11-t5-c1": {
+          "anatomy": "segment 1 row 2: a second boulder with pitted dot-holes face appears under the first; the boulder later morphs into a flat pale slab in segment 2 row 2",
+          "composition": "segment 1 end and join: a huge second boulder fills the top of frame, hierarchy collapses; final frames show a flat slab",
+          "identity": "the grey boulder with root becomes a different pale layered slab by the end",
+          "motion": "boulder pops from small to frame-filling between segment 1 last frame and segment 2; shape morphs in the last row",
+          "story": "the boulder is not pushed off a slope and falling; it duplicates and flattens, so the temptation to topple it is not carried"
+        },
+        "f01s012-11-t6-c1": {
+          "anatomy": "segment 1 row 2, frame 4: the boulder vanishes between frames and a new boulder appears low at the bottom; root and tree stay standing alone",
+          "identity": "the tree is left standing and a different boulder rolls in; the root bond to the boulder is not kept",
+          "motion": "hard pop between the boulder on the lip and the new boulder below; the boulder then swells to fill the frame"
+        },
+        "f01s012-11-t7-c1": {
+          "anatomy": "the boulder face carries slot or window-like openings, upper right, and the last frames show crenellated structure on top",
+          "composition": "from segment 1 row 2 the boulder swells to cover most of the frame and stays there; the slope below is never seen",
+          "identity": "the boulder turns into a different, giant pitted block; the root and tree are gone",
+          "motion": "a camera lunge then a near-static frame; the last row slides and reshapes the block",
+          "period": "slot-shaped openings and a tower-like top read as built architecture, a stray element on a natural boulder",
+          "story": "the boulder never visibly tips or falls and the slope is not in view"
+        },
+        "f01s012-11-t8-c1": {
+          "anatomy": "boulder faceting shifts slightly across segment 2, but no melting, duplication or fusion",
+          "motion": "clean join, glide from the lip into a tumble with dust; the boulder re-sits at ledge height in segment 2 row 1 but reads as one object"
+        }
+      },
+      "reviewer": "critic-arun",
+      "role": "critic",
+      "scores": {
+        "f01s012-11-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 1,
+          "period": 3,
+          "story": 1
+        },
+        "f01s012-11-t5-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 1,
+          "period": 3,
+          "story": 2
+        },
+        "f01s012-11-t6-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 2,
+          "motion": 1,
+          "period": 4,
+          "story": 3
+        },
+        "f01s012-11-t7-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 2,
+          "period": 2,
+          "story": 2
+        },
+        "f01s012-11-t8-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 4,
+          "story": 3
+        }
+      }
+    },
+    {
+      "evidence": {
+        "f01s012-11-c1": {
+          "anatomy": "segment 1 row 2: boulder with its tree lifts upward and breaks into small fragments; segment 2 it reappears as one huge boulder, a different object",
+          "composition": "mid segment 1 the boulder is a tiny speck high in the sky; end of segment 2 a giant black mass with debris fills the lower frame",
+          "identity": "boulder shrinks to a pebble then reappears huge; the sapling vanishes",
+          "motion": "stone launches upward against gravity; scale jumps at the join and between segments; debris pops in",
+          "story": "a stone thrown up and an explosion of rubble, not a poised stone toppling; the opposite of the beat"
+        },
+        "f01s012-11-t5-c1": {
+          "anatomy": "segment 1 rows 1-2: a second boulder appears under the first and grows; segment 2 the boulder splits into a stacked slab and ends as a pale flat stone, a duplicated and melting object",
+          "composition": "segment 2 the slab fills the top of frame and ends as a flat pale slab low in frame; focal point lost",
+          "identity": "boulder changes from dark rounded to a huge dark slab and then a pale grey slab; colour and shape do not hold",
+          "motion": "jump between segment 1 end (huge block entering from top) and segment 2; boulder shape morphs frame to frame; join strip shows a different scale",
+          "story": "it reads as stacking and settling, not a poised stone about to fall; the ending flat slab has no link to the narration"
+        },
+        "f01s012-11-t6-c1": {
+          "anatomy": "segment 1 row 2: the boulder vanishes and the sapling stays standing on the ledge, then a small separate rock appears lower right; this is a different object, not the same boulder falling",
+          "identity": "the original boulder is gone and the sapling stays where it sat; the later rock grows into a huge slab that covers the tree base, so scale and object change",
+          "motion": "the boulder swaps out between two frames (segment 1 row 2, frames 4-5), not a glide; the rock then grows in frame toward the camera without parallax",
+          "story": "the fall is cut and replaced; there is no poised-then-tipping beat and the ending is a huge slab that blocks the view of the slope"
+        },
+        "f01s012-11-t7-c1": {
+          "anatomy": "oblong slots like windows on the right face of the boulder, segment 2 all frames; a small battlement shape appears on top in the last frames of segment 2",
+          "composition": "from segment 1 row 2 the boulder swells to fill most of the frame, the slope and cliff edge are lost",
+          "identity": "boulder changes from small dark rounded rock to huge slotted block with a parapet",
+          "motion": "after the rapid enlargement the motion in segment 2 is a slow drift, with a texture swap in the last frames",
+          "period": "window-like slots and a parapet on a plain boulder read as a built structure, a stray object that is not in the shot",
+          "story": "reads as a looming fortress wall, not a boulder poised on the lip of a slope with the slope falling away"
+        },
+        "f01s012-11-t8-c1": {}
+      },
+      "reviewer": "advocate-ira",
+      "role": "devils_advocate",
+      "scores": {
+        "f01s012-11-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 1,
+          "period": 3,
+          "story": 1
+        },
+        "f01s012-11-t5-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 1,
+          "period": 3,
+          "story": 2
+        },
+        "f01s012-11-t6-c1": {
+          "anatomy": 2,
+          "composition": 3,
+          "identity": 2,
+          "motion": 2,
+          "period": 4,
+          "story": 2
+        },
+        "f01s012-11-t7-c1": {
+          "anatomy": 1,
+          "composition": 2,
+          "identity": 2,
+          "motion": 2,
+          "period": 2,
+          "story": 2
+        },
+        "f01s012-11-t8-c1": {
+          "anatomy": 3,
+          "composition": 3,
+          "identity": 3,
+          "motion": 3,
+          "period": 4,
+          "story": 3
+        }
+      }
+    }
+  ],
+  "schema": "eav.choose-report/1",
+  "scope": "film-01-f01s012-11",
+  "scores": {
+    "f01s012-11-c1": 1.925,
+    "f01s012-11-t5-c1": 1.8,
+    "f01s012-11-t6-c1": 2.5,
+    "f01s012-11-t7-c1": 1.625,
+    "f01s012-11-t8-c1": 3.2
+  },
+  "status": "pick",
+  "winner": "f01s012-11-t8-c1",
+  "winner_label": "D"
+}

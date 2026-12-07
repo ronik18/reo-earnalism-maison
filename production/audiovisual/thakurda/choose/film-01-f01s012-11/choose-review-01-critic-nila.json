@@ -1,0 +1,46 @@
+{
+  "schema": "eav.choose-review/1",
+  "request_sha256": "67bd038b6b7f5b84c21e6f86cdcb143b455f031ecd7ef1b9e83f596b55869b21",
+  "scope": "film-01-f01s012-11",
+  "reviewer": "critic-nila",
+  "role": "critic",
+  "winner": "D",
+  "scores": {
+    "A": {"composition": 2, "anatomy": 1, "period": 3, "identity": 2, "motion": 1, "story": 1},
+    "B": {"composition": 2, "anatomy": 2, "period": 3, "identity": 2, "motion": 1, "story": 2},
+    "C": {"composition": 3, "anatomy": 2, "period": 3, "identity": 2, "motion": 2, "story": 2},
+    "D": {"composition": 3, "anatomy": 3, "period": 4, "identity": 3, "motion": 3, "story": 3},
+    "E": {"composition": 2, "anatomy": 1, "period": 2, "identity": 1, "motion": 2, "story": 1}
+  },
+  "evidence": {
+    "A": {
+      "composition": "segment 1 rows 2-3: a huge boulder fills the top of frame and crowds out the hillside, losing the balanced-on-the-lip reading",
+      "anatomy": "segment 1 row 2: a second pitted boulder materialises under the balanced one; segment 2 end: boulder melts into a flat pale slab (dolmen-like), a fused morph",
+      "identity": "boulder changes shape and colour (dark rock to pale grey slab) across the take, and the tree on top vanishes",
+      "motion": "segment 1 to 2: abrupt jump from small stacked boulders to a giant swooping boulder; slab pops in at segment 2 row 2",
+      "story": "the picture shows boulders multiplying and a slab forming, not a poised boulder being pushed over to complete its fall"
+    },
+    "B": {
+      "composition": "segment 2 end: the black boulder grows to fill the lower frame with a dust/debris cloud, hiding the slope and the drop",
+      "anatomy": "segment 1 row 2: boulder vanishes after one frame; segment 2 frame 2 shows two small stacked rocks that appear from nowhere",
+      "identity": "boulder is tiny and distant after the fall, then reappears at the ledge and swells to many times its size; the tree is lost",
+      "motion": "segment 1 to 2 join frames hold a tiny speck, then the rock pops back at the cliff and scales up; the fall is not continuous",
+      "story": "the boulder falls but then returns and rises back to the ledge, so the fall is not completed"
+    },
+    "C": {
+      "anatomy": "segment 1 row 2: the original boulder disappears between frames 3 and 4; a second boulder then enters from the lower right and grows, a duplicate object",
+      "identity": "the tree stays standing while the boulder vanishes, then a new boulder with a tree on top fills the frame in segment 2, so the object is not continuous",
+      "motion": "the boulder disappears in one frame, and the lower-right rock scales up with no tumble or glide",
+      "story": "the topple is skipped; the rock reappears large in the foreground, so it does not read as the poised stone being pushed over"
+    },
+    "E": {
+      "composition": "segment 1 row 2 to segment 2: boulder scales up to fill the entire frame, with no hillside or lip visible",
+      "anatomy": "segment 2: the boulder face has rows of window-like slots and later a structure on top, a morph into architecture",
+      "period": "window-like slots and a built structure on the rock in segment 2 rows 1-2 read as a modern or architectural object",
+      "identity": "the boulder turns into a giant slotted rock face and the tree is gone",
+      "motion": "scale pop from small boulder to a frame-filling mass in segment 1 row 2; the rest is a near-static hold with a drift",
+      "story": "a looming wall of rock with openings, not a boulder tipping off the lip of the slope"
+    }
+  },
+  "runner_up_wins_if": "C would win only if its second-segment boulder were accepted as the same stone tumbling toward camera rather than a duplicate rock."
+}

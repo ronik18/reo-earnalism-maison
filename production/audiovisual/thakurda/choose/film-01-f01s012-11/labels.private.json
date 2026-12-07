@@ -1,0 +1,29 @@
+{
+  "ineligible": [
+    {
+      "key": "f01s012-11-t2-c1",
+      "level": "fail",
+      "why": "f01s012-11-t2: motion gate failed: periodic near-duplicate frames: 8 runs, spacing 3-4 frames (stutter); borderline isolated jump at frame 48: 16.9 = 4.9x the median, under the clear-fail level (6x and 3); difference spike at frame 76 looks like motion, not an outlier: 4.3x the median; difference spike at frame 80 looks like motion, not an outlier: 4.3x the median; difference spike at frame 83 looks like motion, not an outlier: 5.0x the median; difference spike at frame 86 looks like motion, not an outlier: 5.7x the median; difference spike at frame 90 looks like motion, not an outlier: 4.1x the median"
+    },
+    {
+      "key": "f01s012-11-t3-c1",
+      "level": "fail",
+      "why": "f01s012-11-t3: motion gate failed: 3 near-duplicate runs without a regular spacing; isolated jump at frame 22: 18.7 = 6.1x the median (back 15.00 vs fwd 18.71); difference spike at frame 45 looks like motion, not an outlier: 6.7x the median; difference spike at frame 49 looks like motion, not an outlier: 7.0x the median"
+    },
+    {
+      "key": "f01s012-11-t4-c1",
+      "level": "fail",
+      "why": "f01s012-11-t4: motion gate failed: periodic near-duplicate frames: 9 runs, spacing 4-4 frames (stutter)"
+    }
+  ],
+  "kind": "clip",
+  "labels": {
+    "A": "f01s012-11-t5-c1",
+    "B": "f01s012-11-c1",
+    "C": "f01s012-11-t6-c1",
+    "D": "f01s012-11-t8-c1",
+    "E": "f01s012-11-t7-c1"
+  },
+  "schema": "eav.choose-private/1",
+  "scope": "film-01-f01s012-11"
+}

@@ -1,0 +1,103 @@
+{
+  "bindings_sha256": "99cfa21edfba04596a7cafd033b730a1b3ce1e270d2e984b408d1a02aa8a89ad",
+  "context": {
+    "narration": "তাহাকে ফেলিয়া দিলেই তবে যেন তাহার সম্পূর্ণতা সাধন এবং দর্শকের মনের তৃপ্তিলাভ হয়।",
+    "neighbours": [
+      {
+        "camera": {
+          "ease": "both",
+          "move": "drift",
+          "pan_x": 0.05,
+          "zoom": 0.03
+        },
+        "framing": "close-up",
+        "layer": "imagined",
+        "motion": "glide",
+        "narration": "করিতেছে অথচ কোন একটা কিছুতে সংলগ্ন হইয়া আছে,",
+        "position": "before",
+        "shot": 10,
+        "subject": "a thin tree root wrapped around the base of a grey boulder tilted on the brink of a rock edge, in soft grey daylight",
+        "transition_in": "cut"
+      },
+      {
+        "camera": {
+          "ease": "both",
+          "move": "push_in",
+          "pan_x": 0.0,
+          "zoom": 0.04
+        },
+        "framing": "medium shot",
+        "layer": "imagined",
+        "motion": "glide",
+        "narration": "কৈলাস বাবুর মিথ্যাগুলি এতই সরল,",
+        "position": "after",
+        "shot": 12,
+        "subject": "a tall wobbling stack of small unlit clay oil-lamp saucers on bare dusty ground, leaning, in soft grey daylight",
+        "transition_in": "cut"
+      }
+    ],
+    "scene": "f01s012",
+    "scene_narration": "আমার এক এক সময় ইচ্ছা করিত, বৃদ্ধ এই যে মিথ্যা দুর্গ অবলম্বন করিয়া বাস করিতেছে এবং মনে করিতেছে ইহা চিরস্থায়ী, এই দুর্গটি দুই তোপে সর্ব্বসমক্ষে উড়াইয়া দিই। একটা পাখীকে সুবিধামত ডালের উপর বসিয়া থাকিতে দেখিলেই শিকারীর ইচ্ছা করে তাহাকে গুলি বসাইয়া দিতে, পাহাড়ের গায়ে একটা প্রস্তর পতনোম্মুখ থাকিতে দেখিলেই বালকের ইচ্ছা করে এক লাথি মারিয়া তাহাকে গড়াইয়া ফেলিতে— যে জিনিষটা প্রতি মুহূর্ত্তে পড়ি পড়ি করিতেছে অথচ কোন একটা কিছুতে সংলগ্ন হইয়া আছে, তাহাকে ফেলিয়া দিলেই তবে যেন তাহার সম্পূর্ণতা সাধন এবং দর্শকের মনের তৃপ্তিলাভ হয়। কৈলাস বাবুর মিথ্যাগুলি এতই সরল, তাহার ভিত্তি এতই দুর্ব্বল, তাহা ঠিক সত্য বন্দুকের লক্ষ্যের সাম্‌নে এমনি বুক ফুলাইয়া নৃত্য করিত যে, তাহাকে মুহূর্ত্তের মধ্যে বিনাশ করিবার জন্য একটি আবেগ উপস্থিত হইত— কেবল নিতান্ত আলস্যবশতঃ এবং সর্ব্বজনসম্মত প্রথার অনুসরণ করিয়া সে কার্য্যে হস্তক্ষেপ করিতাম না।",
+    "scene_spine": "The narrator sometimes longs to blow the old man's false fortress apart with two cannon-shots, as a hunter longs to shoot a bird sitting at ease and a boy to kick a poised boulder down the slope, because things that are about to fall yet hold on tempt the onlooker to complete them, and only idleness and common custom stop him.",
+    "shot": 11,
+    "shot_intent": {
+      "camera": {
+        "ease": "none",
+        "move": "none",
+        "pan_x": 0.0,
+        "zoom": 0.0
+      },
+      "framing": "medium shot",
+      "layer": "imagined",
+      "motion": "wan",
+      "subject": "a grey boulder balanced on the lip of a steep rocky hillside, a thin root at its base, loose pebbles around it, the whole slope falling away below it in view, in grey daylight",
+      "transition_in": "cut"
+    },
+    "what": "clip",
+    "window_s": [
+      37.77,
+      45.101
+    ]
+  },
+  "evidence_below": 3,
+  "kind": "clip",
+  "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "request_sha256": "67bd038b6b7f5b84c21e6f86cdcb143b455f031ecd7ef1b9e83f596b55869b21",
+  "rubric": {
+    "anatomy": "anatomy: eyes, hands, limbs; no duplicated, melting or fused objects",
+    "composition": "composition and visual hierarchy: focal point, balance, readability at film size",
+    "identity": "identity, age and costume continuity against the anchor and neighbouring shots",
+    "motion": "motion naturalness: glide, no stutter or freeze, a clean join between segments",
+    "period": "period and world accuracy: no modern objects, glows or stray text",
+    "story": "story fit: the picture carries what the narration says at that moment"
+  },
+  "scale": [
+    0,
+    4
+  ],
+  "schema": "eav.choose-request/1",
+  "scope": "film-01-f01s012-11",
+  "sheets": {
+    "A": [
+      "sheets/A.png"
+    ],
+    "B": [
+      "sheets/B.png"
+    ],
+    "C": [
+      "sheets/C.png"
+    ],
+    "D": [
+      "sheets/D.png"
+    ],
+    "E": [
+      "sheets/E.png"
+    ]
+  }
+}
