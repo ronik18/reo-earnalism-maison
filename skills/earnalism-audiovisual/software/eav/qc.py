@@ -280,8 +280,8 @@ def hold_hashes(shot_plan_dir: Path, stills_dir: Path = None, scenes: list = Non
             continue
         sid, seen = sp.get("scene_id") or plan.stem, {}
         for shot in sorted(sp.get("shots") or [], key=lambda s: s["n"]):
-            if shot.get("motion") in ("wan", "hosted"):   # shotplan.CLIP_MOTIONS
-                seen.clear()                   # a Wan or hosted clip beat: new information, reuse before it no longer counts
+            if shot.get("motion") in ("wan", "hosted", "sketch"):   # shotplan.CLIP_MOTIONS
+                seen.clear()                   # a Wan, hosted or sketch clip beat: new information, reuse before it no longer counts
                 continue
             f = next((p for p in sorted(stills.glob(f"{sid}-{shot['n']}.*"))
                       if p.suffix.lower() in film.STILL_EXTS), None)

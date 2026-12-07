@@ -614,7 +614,7 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
             "seconds", the render length (the shot's span plus its dissolve halves, see edit_lengths); a glide
             may also carry camera zoom0/near_gain/pan_y/flat/sweep/drain (or a "glide" dict of the same).
     assets  glide: {"image", "depth"} (depth omitted with flat); static: {"image"}; wan: {"clips": [paths]},
-            a take and its continuations in order; hosted: {"clips": [one path]} (encoded as a wan clip)."""
+            a take and its continuations in order; hosted and sketch: {"clips": [one path]} (encoded as a wan clip)."""
     motion = shot.get("motion")
     seconds = shot.get("seconds")
     if not isinstance(seconds, (int, float)) or seconds <= 0:
@@ -632,16 +632,16 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
     elif motion == "static":
         if not assets.get("image"):
             raise ValueError(f"static shot {shot.get('n')} needs its still (assets['image'])")
-    elif motion == "hosted":
-        # a hosted clip covers its shot alone (one clip, no chain), at the film rate after its measured fps: never frozen,
-        # looped or slowed (references/hosted-clips.md)
+    elif motion in ("hosted", "sketch"):
+        # a hosted or sketch clip covers its shot alone (one clip, no chain), at the film rate after its measured fps:
+        # never frozen, looped or slowed (references/hosted-clips.md; film-recipe.md "Sketch shots")
         if not assets.get("clips") or len(assets["clips"]) != 1:
-            raise ValueError(f"hosted shot {shot.get('n')} needs exactly one imported hosted clip; never replaced by a still")
+            raise ValueError(f"{motion} shot {shot.get('n')} needs exactly one imported {motion} clip; never replaced by a still")
         p = probe_clip(assets["clips"][0])
         have = frames_at_film_rate(p["frames"], p["fps"])
         if have < n:
-            raise ValueError(f"hosted shot {shot.get('n')} renders {n} frames but its clip plays only {have} at "
-                             f"{SHOT_FPS} fps ({p['frames']} frames at {p['fps']:g} fps): a hosted clip never freezes, loops "
+            raise ValueError(f"{motion} shot {shot.get('n')} renders {n} frames but its clip plays only {have} at "
+                             f"{SHOT_FPS} fps ({p['frames']} frames at {p['fps']:g} fps): a {motion} clip never freezes, loops "
                              "or slows; re-plan the shot shorter or import a longer clip")
     elif motion == "wan":
         if not assets.get("clips"):
@@ -652,7 +652,7 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
                              f"clip(s)) plays only {have}: add a continuation item (continue_from) to the shot's "
                              "film_clips chain, or re-plan the shot shorter; a take never freezes on its last frame")
     else:
-        raise ValueError(f"shot {shot.get('n')} motion must be wan, glide, static or hosted, not {motion!r}")
+        raise ValueError(f"shot {shot.get('n')} motion must be wan, glide, static, hosted or sketch, not {motion!r}")
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
     out = cache_dir / f"{_shot_key(shot, assets, fps)}.mp4"

@@ -75,7 +75,7 @@ scene; the owner approves the reference scene and each finished film (owner deci
    into the input's `timing`); nothing is guessed.
 2. Write the planner input `film/film-NN/shots/<scene>.input.json`: `spine` (one sentence),
    `fidelity` (the reviewer's R7 note), `motifs` (R8), `shots` (`beats: [first, last]`, `subject`, `framing`,
-   `motion` `wan|glide|static`, `layer` `present|memory|imagined`, `transition_in` `cut|dissolve|match`,
+   `motion` `wan|glide|static|hosted|sketch`, `layer` `present|memory|imagined`, `transition_in` `cut|dissolve|match`,
    `bible_refs`, `camera` for glides, `wan_res` `1280x704|896x512` for Wan, `actions` for a Wan shot over 6 s,
    `sound`, `plants`) and `peak {shot, at}`. Without its own `timing` the input uses the `scene-timing` file
    (its `length_s` too: the last shot runs into the tail, captions end with the words), and the approval
@@ -407,6 +407,51 @@ own notebook name it); a glide still with no matching map still refuses at assem
 into `jobs/<adopted job>/adoption.json`; the stills get a recorded pick. The same adoption again changes nothing.
 
 Hosted clips (the vidIQ route, owner-approved 7 Dec 2026 for MiniMax H3 768p and Veo 3.1 Lite/Fast 720p; the model terms are still to be recorded by the owner): a `hosted` shot's clip is imported by `import-hosted`, never by `adopt` (`adopt` still binds its start still): [hosted clips](hosted-clips.md).
+
+### Sketch shots
+
+Owner decision, 7 Dec 2026: "Sketch has to be a 3D real face sketch". A real person may be shown as a realistic pencil
+portrait **drawn on screen** from a rights-clear photograph, labelled on screen `<NAME> / pencil illustration`; never
+an invented face, never a photograph shown as a drawing. Put `"motion": "sketch", "sketch": {"person": "<bible id or
+plain name>", "label": "NAME|pencil illustration"}` on a shot of the planner input: no picked still, no `camera`, no
+`wan_res` or `hosted_res`. It is approved only by `plan-shots --approve --by --reviewer`, which records
+`approved.sketch_shots`; `require_approved` refuses a stored plan whose sketch shots differ from that list. It is never a
+Wan, Colab or Modal job item, R12 does not count it, it costs 0 CU, 0 credits and US$0, and R1/R2 hold it to the
+ordinary limit (6 s). Root draws the clip LOCALLY: `python3 software/scripts/sketch_reveal.py PHOTO.jpg s1.mp4 --photo
+--seconds <shot + 1 s> --label "NAME|pencil illustration" --seed 7` (1280x720; keep the label inside the 48 px x 27 px
+overscan the encoder crops), then `eav import-sketch --root R --spec sketch.json` (0 CU, no network, never run by
+`orchestrate`; the scene state before it is `sketch_import`, waiting on the operator):
+
+```
+{"schema": "eav.sketch-clips/1", "scene": "<scene id>",
+ "clips": [{"shot": 1, "person": "...", "label": "NAME|pencil illustration", "seed": 7, "file": "s1.mp4",
+            "sha256": "<of the mp4>", "key"?: "<scene>-1s",
+            "photo": {"title": "...", "author": "...", "source_url": "https://...", "licence": "CC0",
+                      "retrieved_at": "2026-12-07T05:00:00Z", "sha256": "<of the source photo file>"}}]}
+```
+
+Hard refusals (nothing written): a licence other than `CC0`, `CC0 1.0`, `Public domain` or `PDM` (CC BY and the like
+need an on-screen credit, and no attribution is drawn); a label without the `pencil illustration` line, or a person or
+label other than the approved plan's; a size other than 1280x720; a measured fps outside 23.5–60.5; a clip that does not
+cover its shot plus `shotplan.CHAIN_MARGIN` frame at 24 fps by its measured fps (the reveal holds its last frame about
+1.2 s; a longer shot is re-planned or redrawn, never looped or frozen); a sha256 mismatch; a `file` that is not a
+relative path inside the spec's folder (no `..`, no symlink); a shot that is not a sketch shot of the approved plan.
+There is **no motion gate, face gate or identity gate** (an illustration is not a photographic face; the adoption
+records `"gates": "skipped: illustration"`, `qc` lists the clip in the cut's media without judging it, and `shot-score`
+scores a sketch take on its review, sync and technical checks only). The import writes the adoption like a hosted clip
+(`jobs/<id>/adoption.json`, an adopted `film_clips` job; a copy at `film_clips/<id>/clips/<key>.mp4` that `film --shots`
+re-hashes before it renders), one `decisions.jsonl` row (kind `sketch`, facts only) and a row per photo in
+`film/film-NN/sketch-rights.json` (title, author, source_url, licence, retrieved_at, sha256) for the rights sign-off. A
+CC0 or public-domain photo needs no on-screen credit, so the end card adds none. Derived languages import their own
+sketch clip (the label is in the picture).
+
+| motion | picture | made by | gates | cost |
+|---|---|---|---|---|
+| `glide` | picked still + depth map | `eav glide` (local) | still gate | stills job |
+| `static` | picked still | local encode | still gate | stills job |
+| `wan` | Wan 2.2 clip chain | `job film_clips` | motion, face, identity | CU (R12 limit) |
+| `hosted` | one vidIQ clip from the picked still | `import-hosted` | motion, face, drift, identity | vidIQ credits |
+| `sketch` | one pencil-portrait clip from a CC0/PD photo | `sketch_reveal.py --photo`, `import-sketch` | none (illustration) | 0 |
 
 ## 9. Assembly (`film --film N --shots --logo … --end-card … --title T --author A [--burn]`)
 

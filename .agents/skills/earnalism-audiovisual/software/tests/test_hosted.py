@@ -125,9 +125,14 @@ class HostedTests(unittest.TestCase):
         doc = json.loads(hosted.TERMS_PATH.read_text(encoding="utf-8"))
         self.assertEqual(doc["schema"], "eav.hosted-terms/1")
         self.assertEqual(sorted(doc["models"]), ["minimax-h3", "veo-3.1-fast", "veo-3.1-lite"])
+        # the owner accepted the Veo terms in chat on 7 Dec 2026 (recorded); MiniMax H3's stay null until the owner reads them
         for m, row in doc["models"].items():
-            self.assertEqual([row[k] for k in ("terms_version", "read_on", "read_by", "commercial_use")], [None] * 4, m)
-            self.assertTrue(hosted.terms_problems(m))
+            if m.startswith("veo-"):
+                self.assertIs(row["commercial_use"], True, m)
+                self.assertFalse(hosted.terms_problems(m), m)
+            else:
+                self.assertEqual([row[k] for k in ("terms_version", "read_on", "read_by", "commercial_use")], [None] * 4, m)
+                self.assertTrue(hosted.terms_problems(m))
         self.write_spec()
         code, out = self.go(terms=False)
         self.assertEqual(code, 2, out)

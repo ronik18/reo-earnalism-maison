@@ -10,9 +10,11 @@ Input (`scene` dict, merged with the plan.json scene fields `scene_id` and `text
   fidelity the reviewer's one-line R7 note (no frame contradicts this or the neighbouring scenes' text)
   motifs   motifs reused from earlier scenes, changed (R8)
   shots    [{beats: [first, last] (or "tail": the last shot only, the R4 tail after the words; the shot before it then
-             ends TAIL_CUT_S after the last word, and its vo is empty), subject, framing, motion: wan|glide|static, layer, transition_in,
-             bible_refs, camera: {move, zoom, pan_x, ease} (required for glide), wan_res (required for
-             wan), hosted_res (required for hosted: 1344x768 or 1280x720), sound: {sfx, music}, plants: [earlier shot numbers] (the peak shot)}]
+             ends TAIL_CUT_S after the last word, and its vo is empty), subject, framing, motion: wan|glide|static|hosted|sketch,
+             layer, transition_in, bible_refs, camera: {move, zoom, pan_x, ease} (required for glide), wan_res (required for
+             wan), hosted_res (required for hosted: 1344x768 or 1280x720), sketch: {person, label} (required for sketch: a
+             pencil portrait drawn on screen from a rights-clear photograph, label "NAME|pencil illustration"; no picked
+             still, camera, wan_res or hosted_res), sound: {sfx, music}, plants: [earlier shot numbers] (the peak shot)}]
   peak     {shot, at}: the shot that carries the peak and the second it lands on
   length_s optional: the scene's length when it runs past its last word (the R4 tail that `scene-timing` measures);
            the last shot ends there, captions still end with the words
@@ -43,14 +45,21 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-MOTIONS = ("wan", "glide", "static", "hosted")
+MOTIONS = ("wan", "glide", "static", "hosted", "sketch")
 WAN_RES = ("1280x704", "896x512")
 # `hosted` (owner, 7 Dec 2026, references/hosted-clips.md): a clip made on the vidIQ hosted route and imported by
 # `import-hosted`, from a picked still. It is NOT a Wan shot: never a Colab/Modal job item, never counted by R12 or priced
 # in CU. HOSTED_RES are the two source sizes of the allowed models (MiniMax H3 768p, Veo 3.1 Lite/Fast 720p), kept apart
 # from WAN_RES; a hosted shot names its own in `hosted_res`.
 HOSTED_RES = ("1344x768", "1280x720")
-CLIP_MOTIONS = ("wan", "hosted")   # shots whose picture is an imported clip (film, qc and the review read their clips)
+# `sketch` (owner decision 7 Dec 2026, "3D real face sketch", references/film-recipe.md "Sketch shots"): a pencil portrait
+# drawn on screen, made LOCALLY by scripts/sketch_reveal.py --photo from a CC0/public-domain photograph and imported by
+# `import-sketch`. No picked still, no camera, never a Wan/Colab/Modal job item, never counted by R12, 0 CU, 0 credits,
+# 0 US$; approved only by plan-shots --approve (approved.sketch_shots). No motion gate, face gate or identity gate: an
+# illustration is not a photographic face.
+SKETCH_LABEL_LINE = "pencil illustration"   # the second line of every sketch's on-screen label
+CLIP_MOTIONS = ("wan", "hosted", "sketch")   # shots whose picture is an imported clip (film, qc and the review read their clips)
+GATED_CLIP_MOTIONS = ("wan", "hosted")   # clip shots the motion, face and identity gates judge (never a sketch)
 LAYERS = ("present", "memory", "imagined")
 TRANSITIONS = ("cut", "dissolve", "match")
 CAPTION_POSITIONS = ("bottom", "top")   # film.CAP_POSITIONS: where a shot's burned-in captions sit
@@ -271,6 +280,13 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
                              "or aspect ratio is refused)")
         if motion != "hosted" and hres is not None:
             raise ValueError(f"shot {i} is not a hosted shot: hosted_res must be absent")
+        sk = si.get("sketch")
+        if motion == "sketch":
+            sk = sketch_spec(sk, i)
+            if si.get("camera") is not None:
+                raise ValueError(f"shot {i} is a sketch shot: camera must be absent (the drawing is the motion)")
+        elif sk is not None:
+            raise ValueError(f"shot {i} is not a sketch shot: sketch must be absent")
         if si.get("layer") not in LAYERS or si.get("transition_in") not in TRANSITIONS:
             raise ValueError(f"shot {i} needs layer ({'|'.join(LAYERS)}) and transition_in ({'|'.join(TRANSITIONS)})")
         refs = si.get("bible_refs")
@@ -301,6 +317,8 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
                 "layer": si["layer"], "transition_in": si["transition_in"]}
         if motion == "hosted":   # only a hosted shot carries the key: every other plan keeps its exact shape
             shot["hosted_res"] = hres
+        if motion == "sketch":   # likewise only a sketch shot carries its person and label
+            shot["sketch"] = sk
         if si.get("plants"):
             shot["plants"] = list(si["plants"])
         cap = si.get("caption")
@@ -333,12 +351,40 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
     if total is not None:
         sp["speech_end"] = bt[-1]["end"]
     clips = wan_clips_needed(sp)   # continuations count (F15): each clip of a chain is generated
-    sp["compute"] = {"stills": len(shots), "wan_shots": len(wan), "wan_clips": sum(clips.values()),
+    sp["compute"] = {"stills": sum(1 for s in shots if s["motion"] != "sketch"), "wan_shots": len(wan),
+                     "wan_clips": sum(clips.values()),
                      "cu": round(sum(clips[s["n"]] * WAN_CU_1280 * _PIXELS[s["wan_res"]] / _PIXELS["1280x704"]
                                      for s in wan), 3)}
     if any(s["motion"] == "hosted" for s in shots):   # credits, not CU: counted apart, never priced here
         sp["compute"]["hosted_shots"] = sum(1 for s in shots if s["motion"] == "hosted")
+    if any(s["motion"] == "sketch" for s in shots):   # made locally: 0 CU, 0 credits, 0 US$
+        sp["compute"]["sketch_shots"] = sum(1 for s in shots if s["motion"] == "sketch")
     return sp
+
+
+def sketch_spec(sk, n) -> dict:
+    """A sketch shot's {"person", "label"}: person a bible id or a plain name, label "NAME|pencil illustration" (the
+    on-screen label drawn into the clip; an illustration is always labelled as one)."""
+    if not isinstance(sk, dict):
+        raise ValueError(f"shot {n} is a sketch shot and needs sketch {{\"person\", \"label\"}}")
+    person, label = sk.get("person"), sk.get("label")
+    if not isinstance(person, str) or not person.strip():
+        raise ValueError(f"shot {n} sketch needs \"person\" (a bible id or a plain name)")
+    if not sketch_label_ok(label):
+        raise ValueError(f"shot {n} sketch label {label!r} must be \"NAME|{SKETCH_LABEL_LINE}\" (the on-screen label "
+                         "names the person and says it is a pencil illustration)")
+    extra = sorted(set(sk) - {"person", "label"})
+    if extra:
+        raise ValueError(f"shot {n} sketch has unknown keys {extra} (only person and label)")
+    return {"person": person.strip(), "label": label.strip()}
+
+
+def sketch_label_ok(label) -> bool:
+    """`label` is "NAME|pencil illustration": a non-empty name line and the illustration line."""
+    if not isinstance(label, str):
+        return False
+    parts = [x.strip() for x in label.split("|")]
+    return len(parts) == 2 and bool(parts[0]) and parts[1].lower() == SKETCH_LABEL_LINE
 
 
 def long_stretches(sp: dict) -> list:
@@ -355,6 +401,11 @@ def wan_shots(sp: dict) -> list:
 def hosted_shots(sp: dict) -> list:
     """The shot numbers whose motion is hosted, in order."""
     return [s["n"] for s in sorted(sp.get("shots") or [], key=lambda s: s["n"]) if s.get("motion") == "hosted"]
+
+
+def sketch_shots(sp: dict) -> list:
+    """The shot numbers whose motion is sketch, in order."""
+    return [s["n"] for s in sorted(sp.get("shots") or [], key=lambda s: s["n"]) if s.get("motion") == "sketch"]
 
 
 def _int_setting(value, name: str, where: str) -> int:
@@ -573,6 +624,8 @@ def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str 
         approved["wan_shots"] = wan_shots(sp)
     if hosted_shots(sp):   # `hosted` is approved here and nowhere else: the approval names the shots (require_approved)
         approved["hosted_shots"] = hosted_shots(sp)
+    if sketch_shots(sp):   # `sketch` likewise: approved here only, by name (require_approved)
+        approved["sketch_shots"] = sketch_shots(sp)
     if over:
         approved["wan_over"] = {"limit": wan_limit, "allowed": allow_wan_over, "wan_shots": count, "by": by.strip(),
                                 "reason": reason.strip()}
@@ -599,6 +652,7 @@ def av_markdown(shotplan: dict) -> str:
         cam = s["camera"]
         look = f"{s['motion']}" + (f" {s['wan_res']}" if s.get("wan_res") else "") + (
             f" {s['hosted_res']}" if s.get("hosted_res") else "") + (
+            f" of {s['sketch']['person']} ({s['sketch']['label'].replace('|', ' / ')})" if s.get("sketch") else "") + (
             f", {cam['move']} zoom {cam['zoom']:g} pan {cam['pan_x']:g} ease {cam['ease']}" if s["motion"] == "glide" else "")
         vis = [f"{s['subject']} ({s['framing']})", f"{look}; {s['layer']}; in: {s['transition_in']}"]
         if s.get("bible_refs"):
@@ -657,6 +711,11 @@ def require_approved(film_dir, scene_id: str) -> dict:
     if hosted and (sp["approved"].get("hosted_shots") != hosted or not sp["approved"].get("plan_sha256")):
         raise NotApproved(f"the stored shot plan of scene {scene_id} has hosted shots {hosted} but the approval covers "
                           f"{sp['approved'].get('hosted_shots')} (and must record the plan hash); `hosted` is approved only "
+                          f"through plan-shots --approve; re-approve: {hint}")
+    sketch = sketch_shots(sp)   # likewise a sketch shot: approved only by name, with the plan hash
+    if sketch and (sp["approved"].get("sketch_shots") != sketch or not sp["approved"].get("plan_sha256")):
+        raise NotApproved(f"the stored shot plan of scene {scene_id} has sketch shots {sketch} but the approval covers "
+                          f"{sp['approved'].get('sketch_shots')} (and must record the plan hash); `sketch` is approved only "
                           f"through plan-shots --approve; re-approve: {hint}")
     hard = [f"{c}: {m}" for c, m in check(sp) if not c.endswith("?")]
     if hard:

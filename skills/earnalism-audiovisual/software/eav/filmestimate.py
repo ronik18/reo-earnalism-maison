@@ -27,6 +27,7 @@ MAX_TAKES = 3
 
 # A hosted shot (shotplan motion "hosted", references/hosted-clips.md) is priced here as a still shot only: its clip costs
 # vidIQ credits (hosted.py caps them per film and month), never Colab/Modal CU, so it adds no Wan clip and no chain.
+# A sketch shot (motion "sketch", film-recipe.md "Sketch shots") is drawn locally from a photograph: no still, no clip, 0 CU.
 def _shots(plan: dict, wan_res: str) -> list:
     """[(start, end, motion, clips, wan_res)] of a shot plan (shotplan.plan) or an R1-minimum plan (scenevoice.r1_min)."""
     shots = plan.get("shots") or []
@@ -142,7 +143,7 @@ def estimate(plans: dict, rates: dict, candidates: int = 1, wan_res: str = "896x
                 chains += [(key if t == 1 else f"{key}-t2", clips, res, f"{key}.png") for t in range(1, takes + 1)]
                 wan_clips += takes * clips
         glides += sum(1 for r in rows if r[2] == "glide")
-        shots += len(rows)
+        shots += sum(1 for r in rows if r[2] != "sketch")   # a stills candidate per shot that has a still
     prefix = f"{slug}-" if slug else ""
     jobs = []
     if shots:

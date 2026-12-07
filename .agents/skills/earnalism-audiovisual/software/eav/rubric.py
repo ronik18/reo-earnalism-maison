@@ -413,8 +413,9 @@ def _r_shot_span(c, d):
 
 def _r_clips_gate(c, d):
     scores, _ = _scores(c)
-    takes = {k: s for k, s in scores.items() if s.get("kind") == "film_clips"}
-    wan = [s for s in c.meta.get("shot_spans") or [] if s.get("motion") in ("wan", "hosted")]   # shotplan.CLIP_MOTIONS: both are film_clips takes
+    # shotplan.GATED_CLIP_MOTIONS: a sketch clip is an illustration with no motion gate (owner decision 7 Dec 2026)
+    takes = {k: s for k, s in scores.items() if s.get("kind") == "film_clips" and not s.get("illustration")}
+    wan = [s for s in c.meta.get("shot_spans") or [] if s.get("motion") in ("wan", "hosted")]   # both are gated film_clips takes
     if not takes:
         if wan:
             return c.item(d, "not_run", f"{len(wan)} Wan shot(s) in the cut have no shot score, so no motion gate state")

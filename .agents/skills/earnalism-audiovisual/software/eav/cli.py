@@ -209,12 +209,14 @@
                            {"timing": [{"start","end","text"}, ...]  measured clauses, re-timed narration seconds
                             (optional: else <scene>.timing.json of scene-timing, its length_s included),
                             "spine", "fidelity" (R7 note), "motifs": [...], "peak": {"shot": n, "at": s},
-                            "shots": [{"beats": [first, last], "subject", "framing", "motion": wan|glide|static|hosted,
+                            "shots": [{"beats": [first, last], "subject", "framing", "motion": wan|glide|static|hosted|sketch,
                               "layer": present|memory|imagined, "transition_in": cut|dissolve|match,
                               "bible_refs": [character keys], "camera": {"move","zoom","pan_x","ease"} (glide),
                               "wan_res": "1280x704"|"896x512" (wan), "actions": [one per 6 s] (a wan shot over 6 s),
                               "hosted_res": "1344x768"|"1280x720" (hosted: a vidIQ clip imported by import-hosted, never
                               a Wan shot; owner-approved 7 Dec 2026, references/hosted-clips.md),
+                              "sketch": {"person", "label": "NAME|pencil illustration"} (sketch: a pencil portrait drawn
+                              locally from a CC0/public-domain photo, imported by import-sketch; owner decision 7 Dec 2026),
                               "sound": {"sfx": [...], "music"},
                               "plants": [earlier shot n] (the peak shot),
                               "cut_at": seconds (optional: the cut before this shot, inside the measured pause that
@@ -255,6 +257,11 @@
                          re-hashed, refused unless the owner recorded the model's terms (references/hosted-terms.json),
                          900 credits per film and 3,600 per month are hard caps, same motion and face gates and a drift
                          check against the start still; 0 CU, no provider call)
+  python3 -m eav.cli import-sketch --root <dir> --spec <sketch.json>
+                         (owner decision 7 Dec 2026, references/film-recipe.md "Sketch shots": a clip per `sketch` shot of
+                         one scene's APPROVED plan, drawn locally by scripts/sketch_reveal.py --photo from a CC0 or
+                         public-domain photograph; re-hashed, 1280x720, covers its shot by measured fps, label
+                         "NAME|pencil illustration"; photos listed in film/film-NN/sketch-rights.json; no gates; 0 CU)
   python3 -m eav.cli hold --root <dir> --film N --keys k1,k2,... [--clear]
                          (shots with no approved still: the film shows the scene's nearest approved still;
                          a picked edit of a held key releases that key)
@@ -349,7 +356,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
-from . import adopt, calibrate, cliptouch, compose, cue, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, touchup, voicecheck
+from . import adopt, calibrate, cliptouch, compose, cue, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
                narration_join, preview, quality, shotscore, social)
 from .record import Record, sha256_file
@@ -2405,7 +2412,7 @@ def _colab_action(rec, job) -> str:
 # Scene states (cli.scene_state; eav orchestrate acts on them). Up to the mix: PRE_MIX_STATES, whose texts are
 # _scene_next's; after it: film --shots --scene, qc, the owner's review (`review`), accepted.
 PRE_MIX_STATES = ("voice", "timing", "paper_edit", "plan_review", "stills_build", "stills_run", "stills_pick",
-                  "clips_build", "clips_run", "hosted_import", "music_build", "music_run", "cue")
+                  "clips_build", "clips_run", "hosted_import", "sketch_import", "music_build", "music_run", "cue")
 POST_MIX_STATES = ("scene_film", "qc", "qc_fix", "scene_ready", "owner_review", "owner_changes", "accepted")
 
 
@@ -2564,6 +2571,13 @@ def scene_state(rec, root, i, sid) -> tuple:
                 f"{sid} on vidIQ from the picked stills (the model and size each shot's hosted_res allows), write hosted.json "
                 f"(schema {hosted.SPEC_SCHEMA}; references/hosted-clips.md), then {PROG} import-hosted {r} --spec hosted.json "
                 "(refused until the owner has recorded the model's terms; 0 CU)")
+    no_sketch = [s for s in sp["shots"] if s["motion"] == "sketch"
+                 and not any(c["item"].get("shot") == s["n"] and k.startswith(sid + "-") for k, c in items.items())]
+    if no_sketch:   # owner decision 7 Dec 2026: drawn locally from a rights-clear photograph; eav only imports them
+        return "sketch_import", (f"Draw the sketch clip(s) of shot(s) {', '.join(str(s['n']) for s in no_sketch)} of scene "
+                f"{sid} with scripts/sketch_reveal.py --photo from a CC0 or public-domain photograph (1280x720, as long as "
+                f"the shot, the label the plan names), write sketch.json (schema {sketch.SPEC_SCHEMA}; "
+                f"references/film-recipe.md \"Sketch shots\"), then {PROG} import-sketch {r} --spec sketch.json (0 CU)")
     if not (film_dir / "audio" / f"{sid}.mix.wav").is_file():
         music = [j for j in _jobs(rec) if j["kind"] == "music" and j["target"] == t and sid in _job_scenes(j)
                  and j["imported"] and not _ended(j)]
@@ -3405,7 +3419,8 @@ def _scene_picks(rec, t, sid) -> dict:
 
 
 def _still_shots(sp) -> list:
-    """The shots that need a picked still: glide and static (the picture) and hosted (the start still of its clip)."""
+    """The shots that need a picked still: glide and static (the picture) and hosted (the start still of its clip); never
+    a sketch shot (its clip is drawn from a photograph, not a still)."""
     return [s for s in sp["shots"] if s["motion"] in ("glide", "static", "hosted")]
 
 
@@ -6354,10 +6369,11 @@ def _scene_face_media(rec, t, sid) -> tuple:
 
     def entry(n, kind, key, path, shot):
         return {"scene": sid, "shot": n, "kind": kind, "key": key, "path": _root_path(rec, path),
-                "sha256": sha256_file(path), "expect_face": _expects_face(shot)}
+                "sha256": sha256_file(path), "expect_face": _expects_face(shot),
+                **({"illustration": True} if shot.get("motion") == "sketch" else {})}
     for shot in sp.get("shots") or []:
         n = shot.get("n")
-        if shot.get("motion") in shotplan.CLIP_MOTIONS:   # wan and hosted clips are judged alike
+        if shot.get("motion") in shotplan.CLIP_MOTIONS:   # wan and hosted clips are judged alike (a sketch is listed, not gated)
             if clip_items is None:
                 clip_items = _film_clip_items(rec, t)
             try:
@@ -6429,6 +6445,8 @@ def _scene_faces(rec, t, sid, recorded=None) -> dict:
         if not path.is_file() or sha256_file(path) != m["sha256"]:
             missing.append(f"shot {n}: {m['path']} {'changed since the cut was assembled' if path.is_file() else 'is missing'}"
                            " (rebuild the cut with film --shots)")
+            continue
+        if m.get("illustration"):   # a sketch shot: the face gate is for photographic faces (owner decision 7 Dec 2026)
             continue
         try:   # a still is named by its shot key (<scene>-<n>), a take by its own key
             r = facegate.gate(path, out, key=key, expect_face=m.get("expect_face", False),
@@ -6530,10 +6548,11 @@ def _scene_identity(rec, t, sid, media) -> dict:
     plan = rec.root / "film" / t / "shots" / f"{sid}.json"
     if not plan.is_file():
         return res
-    refs = {s.get("n"): list(s.get("bible_refs") or []) for s in _json(plan).get("shots") or []}
+    refs = {s.get("n"): list(s.get("bible_refs") or []) for s in _json(plan).get("shots") or []
+            if s.get("motion") != "sketch"}   # a pencil illustration is not judged against a photographic anchor
     by_shot = {}
     for m in media:
-        if m.get("scene", sid) == sid:
+        if m.get("scene", sid) == sid and not m.get("illustration"):
             by_shot.setdefault(m["shot"], []).append({k: m[k] for k in ("key", "kind", "path", "sha256")})
     shots = [{"shot": n, "refs": refs[n], "media": by_shot[n]} for n in sorted(by_shot) if refs.get(n)]
     if not shots:
@@ -6644,9 +6663,10 @@ def cmd_facegate(args):
 def _shot_face_media(rec, t, sid, shot, asset, scene_picks) -> list:
     """The media film --shots puts on screen for one shot, as qc's face gate will judge it (I3)."""
     n, expect = shot["n"], _expects_face(shot)
-    if "clips" in asset:
+    if "clips" in asset:   # a sketch clip is listed (I3: the cut's media) but marked: no face or identity gate judges it
         return [{"scene": sid, "shot": n, "kind": "clip", "key": f.stem, "path": _root_path(rec, f),
-                 "sha256": sha256_file(f), "expect_face": expect} for f in asset["clips"]]
+                 "sha256": sha256_file(f), "expect_face": expect,
+                 **({"illustration": True} if shot.get("motion") == "sketch" else {})} for f in asset["clips"]]
     key = f"{sid}-{n}"
     if sid not in scene_picks:
         scene_picks[sid] = _scene_picks(rec, t, sid)
@@ -6669,14 +6689,17 @@ def _shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps=No
         absent = [f for f in files if not f.is_file()]
         if absent:
             raise Stop(f"scene {sid} shot {n}: clip {absent[0]} is missing", f"{PROG} status --root {rec.root}")
-        for k, f in zip(keys, files):   # a hosted clip is re-hashed against its adoption, as it is placed (never a hard link)
-            if clip_items[k]["item"].get("hosted"):
+        for k, f in zip(keys, files):   # a hosted or sketch clip is re-hashed against its adoption (a copy, never a hard link)
+            route = "hosted" if clip_items[k]["item"].get("hosted") else "sketch" if clip_items[k]["item"].get("sketch") else None
+            if route:
                 jid = clip_items[k]["job_id"]
                 want = (_json(rec.root / "jobs" / jid / "adoption.json").get("files") or {}).get(f"clips/{k}.mp4")
                 if want is None or sha256_file(f) != want:
-                    raise Stop(f"scene {sid} shot {n}: the hosted clip {f} differs from the sha256 recorded at import "
+                    raise Stop(f"scene {sid} shot {n}: the {route} clip {f} differs from the sha256 recorded at import "
                                f"(jobs/{jid}/adoption.json); it is not rendered", f"Restore it from the clip the spec names "
-                               f"or import the hosted clip again ({PROG} import-hosted --root {rec.root} --spec <hosted.json>)")
+                               f"or import the {route} clip again ({PROG} import-{route} --root {rec.root} --spec <{route}.json>)")
+        if shot["motion"] == "sketch":   # an illustration has no motion-gate meaning (owner decision 7 Dec 2026)
+            return {"clips": files}
         found = _motion_verdicts(rec, files, sid, n)
         if review is not None:
             review.update(found)
@@ -9850,7 +9873,8 @@ def _scene_usd(sp: dict, rates: dict) -> float:
     wans = [s for s in shots if s["motion"] == "wan"]
     glides = [s for s in shots if s["motion"] == "glide"]
     clips = shotplan.wan_clips_needed(sp)
-    stills = colab_jobs.derive_compute("stills", {}, rates, STILLS_CANDIDATES_PER_SHOT * len(shots))
+    stills = colab_jobs.derive_compute("stills", {}, rates, STILLS_CANDIDATES_PER_SHOT
+                                       * sum(1 for s in shots if s["motion"] != "sketch"))   # a sketch has no still
     items = []
     for s in wans:
         w, h = (int(x) for x in s["wan_res"].split("x"))
@@ -10745,6 +10769,9 @@ def _adopt_stills(rec, spec, base, sid, shots, load, everything, advisories):
             raise adopt.Refused(f"still key {key!r} is not <scene>-<n> of a shot of scene {sid}")
         if shots[n]["motion"] == "hosted":   # its start still binds like any picked still; its clip only by import-hosted
             pass
+        elif shots[n]["motion"] == "sketch":
+            raise adopt.Refused(f"shot {n} of scene {sid} is a sketch shot: it has no still; its clip is imported only by "
+                                f"`{PROG} import-sketch`")
         elif shots[n]["motion"] not in ("glide", "static"):
             raise adopt.Refused(f"shot {n} of scene {sid} is {shots[n]['motion']}: adopt its takes under \"clips\"")
         if not isinstance(entry, dict) or not entry.get("file"):
@@ -10823,6 +10850,9 @@ def _adopt_clips(rec, spec, base, sid, sp, shots, load):
         if n in shots and shots[n]["motion"] == "hosted":
             raise adopt.Refused(f"clips entry {n_s}: shot {n} of scene {sid} is a hosted shot: its clip is imported only "
                                 f"by `{PROG} import-hosted` (hashes, terms, credit caps and gates; references/hosted-clips.md)")
+        if n in shots and shots[n]["motion"] == "sketch":
+            raise adopt.Refused(f"clips entry {n_s}: shot {n} of scene {sid} is a sketch shot: its clip is imported only "
+                                f"by `{PROG} import-sketch` (hashes, photo rights, label; references/film-recipe.md)")
         if n not in shots or shots[n]["motion"] != "wan":
             raise adopt.Refused(f"clips entry {n_s}: shot {n} of scene {sid} is not a wan shot of the approved plan")
         takes = entry.get("takes") if isinstance(entry, dict) else None
@@ -10961,9 +10991,10 @@ def _adopt_music(spec, load):
     return binding, files, items
 
 
-def _adopt_write(rec, t, sid, jid, kind, doc, files, gate_overrides, picks=None, copy=False):
+def _adopt_write(rec, t, sid, jid, kind, doc, files, gate_overrides, picks=None, copy=False, motion_gate=True):
     """Place one adopted job's files (hard links, else copies, each re-verified; always copies with `copy`, as a hosted
-    clip is placed), its adoption.json and its record rows, all or nothing. Clips without a recorded motion verdict are gated now; a clear fail stops."""
+    clip is placed), its adoption.json and its record rows, all or nothing. Clips without a recorded motion verdict are gated now; a clear fail stops.
+    `motion_gate` False (a sketch clip, an illustration) places clips without a motion verdict."""
     dest = rec.root / ADOPT_DIRS[kind] / jid
     jobs_dir = rec.root / "jobs" / jid
     if dest.exists() or jobs_dir.exists():
@@ -10984,7 +11015,7 @@ def _adopt_write(rec, t, sid, jid, kind, doc, files, gate_overrides, picks=None,
                 raise adopt.Refused(f"the copy of {src} differs from it")
             if kind == "stills" and Path(src).with_name(Path(src).stem + ".gate.json").is_file():
                 shutil.copy2(Path(src).with_name(Path(src).stem + ".gate.json"), out.with_name(out.stem + ".gate.json"))
-            if rel.startswith("clips/"):
+            if rel.startswith("clips/") and motion_gate:
                 if mj:
                     shutil.copy2(mj[0], out.with_name(f"{key}.motion.json"))
                     contact = Path(mj[0]).with_name(f"{key}.contact.png")
@@ -11303,6 +11334,92 @@ def cmd_import_hosted(args):
              else totals["usd"]["reason"]) + ".")
     return 0
 
+
+def cmd_import_sketch(args):
+    """Owner decision 7 Dec 2026 ("3D real face sketch"): import the pencil-portrait clips of the `sketch` shots of one
+    scene's approved plan, drawn locally by scripts/sketch_reveal.py --photo from a CC0 or public-domain photograph; by
+    hash, with the photo's rights listed in film/film-NN/sketch-rights.json; no gates (an illustration); 0 CU, no network."""
+    rec = _record(args.root)
+    spec_path = Path(args.spec)
+    spec = _json(spec_path)
+    base = spec_path.resolve().parent
+    if not isinstance(spec, dict) or spec.get("schema") != sketch.SPEC_SCHEMA or not isinstance(spec.get("scene"), str) \
+            or not isinstance(spec.get("clips"), list) or not spec["clips"]:
+        raise Stop(f"sketch.json needs schema {sketch.SPEC_SCHEMA}, \"scene\" and a non-empty \"clips\" list",
+                   "Fix sketch.json (references/film-recipe.md \"Sketch shots\") and rerun")
+    sid = spec["scene"]
+    args.scene = sid
+    plan = _plan(rec)
+    i = next((k for k, f in enumerate(plan["plan"]["films"], 1) if any(sc["scene_id"] == sid for sc in f["scenes"])), None)
+    if i is None:
+        raise Stop(f"scene {sid} is not in the plan", f"{PROG} status --root {rec.root}")
+    t = _film_target(i)
+    film_dir = rec.root / "film" / t
+    try:
+        sp = shotplan.require_approved(film_dir, sid)
+    except shotplan.NotApproved as e:
+        raise Stop(f"not imported: {e}", f"{PROG} plan-shots --root {rec.root} --film {i} --scene {sid} (approve it)")
+    shots, need = {s["n"]: s for s in sp["shots"]}, shotplan.render_frames(sp["shots"])
+    plan_sha = sha256_file(shotplan.paths(film_dir, sid)["plan"])
+    try:
+        sketch.rights_rows(film_dir)   # an unreadable rights file refuses before anything is written
+        clips, items, files, receipts, seen = {}, [], [], {}, set()
+        for entry in spec["clips"]:
+            n = entry.get("shot") if isinstance(entry, dict) else None
+            if isinstance(n, bool) or not isinstance(n, int) or n not in shots or shots[n]["motion"] != "sketch":
+                raise adopt.Refused(f"clips entry shot {n!r}: not a sketch shot of the approved plan of scene {sid} "
+                                    "(`sketch` is set in the planner input and approved only by plan-shots --approve)")
+            if n in seen:
+                raise adopt.Refused(f"shot {n} appears twice in sketch.json; import one clip per shot")
+            seen.add(n)
+            v = sketch.vet_entry(entry, base, n, shots[n], need[n])
+            key = entry.get("key") or f"{sid}-{n}s"
+            if not isinstance(key, str) or not key.startswith(sid + "-") or "/" in key or "\\" in key:
+                raise adopt.Refused(f"shot {n}: key {key!r} must be <scene>-... with no path separator")
+            r = v["receipt"]
+            r["key"] = key
+            receipts[str(n)] = r
+            lic = {"model": "sketch_reveal.py", "licence": r["photo"]["licence"], "photo": r["photo"]}
+            clips[str(n)] = {"source": {"origin": "sketch", "made_by": r["made_by"], "kind": "sketch_clips",
+                                        "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"},
+                             "takes": [{"key": key, "file": f"{key}.mp4", "sha256": v["sha256"],
+                                        "frames": r["source"]["frames"], "motion_gate": sketch.GATES}],
+                             "frames": r["film_frames_covered"], "needs_frames": r["needs_frames"], "licence": lic}
+            items.append({"key": key, "shot": n, "continue_from": None, "width": 1280, "height": 720, "sketch": True,
+                          "person": r["person"], "fps": r["source"]["fps"]})
+            files.append((v["path"], f"clips/{key}.mp4", v["sha256"], key, None))
+        binding = {"clips": clips, "depth": {}, "sketch": receipts}
+        jid = adopt.binding_id(sid, "sketch", {"binding": binding, "plan_sha256": plan_sha, "target": t})
+        if jid in {j["job_id"] for j in _jobs(rec)}:
+            print(f"Already imported for scene {sid}: {jid}; nothing changed (0 CU).")
+            return 0
+        doc = {"schema": adopt.SCHEMA, "job_id": jid, "kind": "film_clips", "target": t, "scene": sid,
+               "plan_sha256": plan_sha, "binding": binding, "job": {"scene": sid, "items": items}, "spent_cu": 0,
+               "sketch": {"gates": sketch.GATES, "authority": sketch.AUTHORITY, "cost": {"cu": 0, "credits": 0, "usd": 0}},
+               "spec": {"path": _relpath(spec_path, rec.root), "sha256": sha256_file(spec_path)}}
+        _adopt_write(rec, t, sid, jid, "film_clips", doc, files, {}, None, copy=True, motion_gate=False)
+    except adopt.Refused as e:
+        raise Stop(f"not imported: {e}. Nothing more was written", "Fix sketch.json (or the clip it names) and rerun; "
+                   "a sketch clip is never imported without a rights-clear photo, its label or its hash")
+    rows = [{"scene": sid, "shot": int(n), "key": r["key"], "person": r["person"], "label": r["label"],
+             "clip_sha256": r["sha256"], "adoption_job": jid, **r["photo"]} for n, r in receipts.items()]
+    try:
+        sketch.rights_add(film_dir, rows)   # a growing list, not a recorded artifact: the adoption holds the hashes
+    except (OSError, adopt.Refused) as e:
+        print(f"WARNING: {sketch.RIGHTS_FILE} could not be written ({e}); write the photo rows of {jid} into it by hand")
+    try:
+        hosted.log_decision(rec.root, sketch.decision_row(sid, t, list(receipts.values())))
+    except OSError as e:
+        print(f"WARNING: the decisions.jsonl row could not be written ({e}); write it with scripts/decide.py")
+    for r in receipts.values():
+        geo = r["geometry"]
+        print(f"Imported sketch clip {r['key']} ({r['person']}, label \"{r['label'].replace('|', ' / ')}\"): "
+              f"{r['source']['size']} at {r['source']['fps']:g} fps, covers {r['film_frames_covered']} film frames (needs "
+              f"{r['needs_frames']}); scaled x{geo['scale_factor']:g}, centre crop {geo['crop_px_each_side']['x']}px/"
+              f"{geo['crop_px_each_side']['y']}px each side; photo \"{r['photo']['title']}\" by {r['photo']['author']} "
+              f"({r['photo']['licence']}); gates {sketch.GATES}; 0 CU")
+    print(f"Photo rights listed in {_relpath(sketch.rights_path(film_dir), rec.root)} for the rights sign-off.")
+    return 0
 
 def _status_redos(rec):
     """Per narration job: which units a redone take supplies, and redone takes still suspect."""
@@ -11811,7 +11928,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "modal-fetch": cmd_modal_fetch, "r2-probe": cmd_r2_probe, "modal-replay": cmd_modal_replay,
             "film": cmd_film, "reel": cmd_reel, "qc": cmd_qc, "status": cmd_status,
             "bundle-audio": cmd_bundle_audio,
-            "bundle-film": cmd_bundle_film, "adopt": cmd_adopt, "import-hosted": cmd_import_hosted, "preview": cmd_preview, "social": cmd_social,
+            "bundle-film": cmd_bundle_film, "adopt": cmd_adopt, "import-hosted": cmd_import_hosted, "import-sketch": cmd_import_sketch, "preview": cmd_preview, "social": cmd_social,
             "score": cmd_score, "film-score": cmd_film_score, "review": cmd_review,
             "orchestrate": cmd_orchestrate,
             "packaging": lambda a: _growth("packaging", "cmd_packaging", a),
@@ -12075,6 +12192,11 @@ def _parser():
     s.add_argument("--spec", required=True, help=f"hosted.json {{\"schema\": \"{hosted.SPEC_SCHEMA}\", \"scene\", \"clips\": "
                     "[{shot, provider, model, resolution, prompt, start_still_sha256, job_id, credits, file, sha256, "
                     "retrieved_at}]}")
+    s = add("import-sketch", help="import pencil-portrait clips (scripts/sketch_reveal.py --photo, from a CC0 or public-domain "
+                                  "photograph) for the sketch shots of one scene's approved plan, by hash; no gates; 0 CU")
+    s.add_argument("--spec", required=True, help=f"sketch.json {{\"schema\": \"{sketch.SPEC_SCHEMA}\", \"scene\", \"clips\": "
+                    "[{shot, person, photo: {title, author, source_url, licence, retrieved_at, sha256}, label, seed, file, "
+                    "sha256}]}")
     s = add("adopt", help="bind already-imported media (stills, Wan takes, depth maps, music) to one scene's approved "
                           "shots, verified by sha256, with recorded picks, licences and provenance; 0 CU")
     s.add_argument("--spec", required=True, help='adopt.json {"scene", "sources", "stills", "clips", "depth", "music"}')
@@ -12516,7 +12638,7 @@ def main(argv=None) -> int:
     return 0
 
 
-SCENE_ROUTE = ("status", "film", "adopt", "import-hosted", "import-take", "scene-timing", "plan-shots", "cue", "review")   # G6: --scene scopes Next:
+SCENE_ROUTE = ("status", "film", "adopt", "import-hosted", "import-sketch", "import-take", "scene-timing", "plan-shots", "cue", "review")   # G6: --scene scopes Next:
 
 
 def _route_scene(args):

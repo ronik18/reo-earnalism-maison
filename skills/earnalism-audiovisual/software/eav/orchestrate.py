@@ -75,7 +75,7 @@ OWNER, OPERATOR, REVIEWER, COMPUTE = "owner", "operator", "reviewer", "compute"
 ROOT = "root"   # the integration line's session: it writes the adherence review records (design 7.2.4)
 BUILD = {"stills_build": "stills", "clips_build": "film_clips", "music_build": "music"}
 RUN = {"stills_run": "stills", "clips_run": "film_clips", "music_run": "music"}
-WAITS = {"voice": OPERATOR, "hosted_import": OPERATOR, "timing": "", "paper_edit": OPERATOR, "plan_review": REVIEWER, "stills_pick": OWNER,
+WAITS = {"voice": OPERATOR, "hosted_import": OPERATOR, "sketch_import": OPERATOR, "timing": "", "paper_edit": OPERATOR, "plan_review": REVIEWER, "stills_pick": OWNER,
          "cue": "", "scene_film": "", "qc": "", "qc_fix": OPERATOR, "owner_review": OWNER,
          "owner_changes": OPERATOR, "accepted": "", "estimate_hold": OPERATOR, "adherence_review": ROOT,
          "scene_ready": "", "title_film": "", "title_qc": "", "title_qc_fix": OPERATOR, "title_film_score": "",
