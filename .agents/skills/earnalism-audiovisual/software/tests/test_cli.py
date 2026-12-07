@@ -2859,8 +2859,9 @@ class ImportPassagesCliTests(unittest.TestCase):
         with mock.patch.object(cli.voicecheck, "check", side_effect=self.passing):
             code, out = self.import_passages()
         self.assertEqual(code, 0, out)
-        for sid in self.PASSAGES:   # the fixture's English text has no pause marks: one clause per passage
-            code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", sid, "--min-pause", 0.5)
+        for sid in self.PASSAGES:   # the fixture's English sentence ends carry no pause: merged, one clause per passage
+            code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", sid, "--min-pause", 0.5,
+                            "--merge-unpaused")
             self.assertEqual(code, 0, out)
 
     def test_scene_timing_measures_clauses_lead_in_and_tail_for_plan_shots(self):
@@ -2876,16 +2877,16 @@ class ImportPassagesCliTests(unittest.TestCase):
         self.assertEqual(" ".join(t["text"] for t in doc["timing"]), self.PASSAGES["f01s002"][0])
         manifest = json.loads((fdir / "voice" / "f01s002.passages.json").read_text())
         self.assertEqual(len(manifest["join"]["offsets"]), 1)
-        # G5: a pause the punctuation does not explain is a breath inside its clause, matched by position: kept and
-        # listed, never a clause boundary (a boundary with no pause near its words stops: SceneTimingPositionTests)
-        code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", "f01s002", "--min-pause", 0.2)
+        # G5/E1: at a lower threshold the pause the fixture holds after "back." is that sentence's own end (English "."
+        # counts as a sentence mark): matched by position, it cuts the passage into two clauses and is no breath
+        code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", "f01s002", "--min-pause", 0.2,
+                        "--merge-unpaused")
         self.assertEqual(code, 0, out)
-        self.assertIn("breath", out)
         doc2 = json.loads((fdir / "shots" / "f01s002.timing.json").read_text())
-        self.assertEqual(len(doc2["breaths"]), 1)
-        self.assertEqual([t["text"] for t in doc2["timing"]], [t["text"] for t in doc["timing"]])
+        self.assertEqual([t["text"] for t in doc2["timing"]], ["The giant came back.", "He had been away for seven years."])
+        self.assertEqual(doc2["breaths"], [])
         inp = {"spine": "s", "fidelity": "f", "motifs": ["m"], "peak": {"shot": 1, "at": 1.0},
-               "shots": [{"beats": [0, 0], "subject": "the giant", "framing": "wide", "motion": "static",
+               "shots": [{"beats": [0, 1], "subject": "the giant", "framing": "wide", "motion": "static",
                           "layer": "present", "transition_in": "cut", "bible_refs": [], "sound": {}}]}
         shotplan.paths(fdir, "f01s002")["input"].write_text(json.dumps(inp), encoding="utf-8")
         (self.root / "specs").mkdir(exist_ok=True)
@@ -3182,6 +3183,22 @@ class SceneTimingPositionTests(unittest.TestCase):
             with self.assertRaises(cli.Stop) as stop:
                 cli._passage_clauses(wav2, self.TEXT, 0.0, "q", -38, 0.3, merge_unpaused=True)
             self.assertIn("clause 2", str(stop.exception))
+
+    def test_merge_unpaused_also_joins_an_english_sentence_end_the_narrator_ran_through(self):
+        """E1: an English "." is a sentence mark, so a "." with no pause stops by default (never a guessed cut); under
+        merge_unpaused it joins its two clauses like a comma, and the rows spell the original text with its dots."""
+        english = "One two three four, five six seven eight nine. Ten eleven twelve thirteen fourteen fifteen sixteen!"
+        self.TEXT = english   # the fixture's take() lays its pauses on this text
+        with tempfile.TemporaryDirectory() as d:
+            wav = Path(d) / "q.wav"
+            self.take(wav, [0.5, 0.05])
+            with self.assertRaises(cli.Stop) as stop:
+                cli._passage_clauses(wav, english, 0.0, "q", -38, 0.3)
+            self.assertIn("clause 2", str(stop.exception))
+            rows, _, bounds = cli._passage_clauses(wav, english, 0.0, "q", -38, 0.3, merge_unpaused=True)
+        self.assertEqual(" ".join(r["text"] for r in rows), english)
+        self.assertNotIn("\u0964", "".join(r["text"] for r in rows))
+        self.assertTrue(any(b.get("unpaused") for b in bounds))
 
     def test_a_mislabelled_clause_stops_with_its_name(self):
         """The count matches (two pauses for two boundaries), but the sentence end has no pause and a breath sits

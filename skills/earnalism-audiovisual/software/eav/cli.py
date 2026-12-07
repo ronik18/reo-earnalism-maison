@@ -10065,6 +10065,8 @@ def _passage_clauses(wav: Path, plain: str, offset: float, pid: str, threshold_d
     mislabelled clause: it stops, nothing is guessed. With merge_unpaused a COMMA-kind boundary (comma, semicolon,
     dash) the narrator did not pause at joins its two clauses into one timed clause (the narrator ran them together:
     no cut can fall there, and none is invented); a sentence end, turn or heading without its pause still stops."""
+    original = plain
+    plain, swapped = scenevoice._sentence_marked(original)   # English sentence ends ("."): retime's marks have none
     cl = retime.clauses(plain)
     x = retime.read(wav)
     a, b = passages._bounds(x)
@@ -10078,8 +10080,8 @@ def _passage_clauses(wav: Path, plain: str, offset: float, pid: str, threshold_d
     bad = []
     for r in rows:
         where = f"clause {r['clause'] + 1} «{short(cl[r['clause']][0])}» ({r['kind']})"
-        if r["pause"] is None and merge_unpaused and r["kind"] == "comma":
-            continue   # run together by the narrator: one timed clause, no cut here
+        if r["pause"] is None and merge_unpaused and (r["kind"] == "comma" or (r["kind"] == "sentence" and any(swapped))):
+            continue   # run together by the narrator: one timed clause, no cut here (an English "." sentence end too)
         if r["pause"] is None:
             near = min(pauses, key=lambda p_: abs(p_[0] - r["expected_s"]), default=None)
             bad.append(f"{where} ends at no measured pause of at least {min_pause:g} s within {r['tol_s']:.2f} s of where "
@@ -10108,6 +10110,7 @@ def _passage_clauses(wav: Path, plain: str, offset: float, pid: str, threshold_d
                 "expected_s": round(offset + r["expected_s"], 3), "error_s": r["error_s"], "tol_s": r["tol_s"],
                 "local_s_per_char": r["local_s_per_char"], **({"unpaused": True} if r["pause"] is None else {})}
                for r in rows]
+    scenevoice._unmark(out, swapped)   # the rows spell the original text again
     return out, breaths, bounds_
 
 
