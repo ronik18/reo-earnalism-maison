@@ -29,13 +29,14 @@ class Chapter:
 
 
 # ------------------------------------------------------------------------------------------------ the split
+# The heading regex is compiled with re.ASCII (so `\d` is [0-9]); still prefer [0-9] and anchor it (^...$) in the regex you pass.
 def _lines(text: str) -> list[str]:
     return str(text).lstrip("﻿").replace("\r\n", "\n").replace("\r", "\n").split("\n")
 
 
 def _heads(lines: list[str], heading_re: str) -> list[tuple[int, int, str]]:
     try:
-        rx = re.compile(heading_re)
+        rx = re.compile(heading_re, re.ASCII)   # \d, \w, \s match ASCII only: a body line in another script never heads a chapter
     except re.error as e:
         raise ValueError(f"the chapter heading regex is invalid: {e}") from e
     if not {"n", "title"} <= set(rx.groupindex):
@@ -45,10 +46,9 @@ def _heads(lines: list[str], heading_re: str) -> list[tuple[int, int, str]]:
         m = rx.match(ln)
         if not m:
             continue
-        try:
-            n = int(m.group("n"))
-        except (TypeError, ValueError) as e:
-            raise ValueError(f"line {i + 1}: the chapter number {m.group('n')!r} is not an integer") from e
+        if not re.fullmatch(r"[0-9]+", m.group("n") or ""):
+            raise ValueError(f"line {i + 1}: the chapter number {m.group('n')!r} is not an ASCII integer")
+        n = int(m.group("n"))
         title = (m.group("title") or "").strip()
         if not title:
             raise ValueError(f"line {i + 1}: chapter {n} has an empty title")
@@ -79,7 +79,8 @@ def front_matter(text: str, heading_re: str) -> str:
 # ------------------------------------------------------------------------------------------------ blocks
 def _blocks(lines: list[str]) -> list[dict]:
     """Blocks {kind: heading|paragraph|verse, lines} the way `sources.parse_markdown` cuts them: a blank line, a heading line
-    and the change between `>` lines and plain lines each end a block."""
+    (in column 0; an indented `#` line is plain text there too) and the change between `>` lines and plain lines each end a
+    block."""
     out, cur, kind = [], [], None
 
     def flush():
@@ -90,13 +91,14 @@ def _blocks(lines: list[str]) -> list[dict]:
 
     for raw in lines:
         ln = raw.rstrip()
+        verse = ln.lstrip().startswith(">") and not ln.startswith(("\t", "    "))
         if not ln.strip():
             flush()
-        elif _HEADING.match(ln.lstrip()) and not ln.lstrip().startswith(">"):
+        elif not verse and _HEADING.match(ln):    # as sources.parse_markdown: a heading starts in column 0 with 1-3 `#`
             flush()
-            out.append({"kind": "heading", "lines": [ln.strip()]})
+            out.append({"kind": "heading", "lines": [ln]})
         else:
-            k = "verse" if ln.lstrip().startswith(">") else "paragraph"
+            k = "verse" if verse else "paragraph"
             if k != kind:
                 flush()
             kind = k
@@ -139,22 +141,77 @@ def _text(b: dict) -> str:
     return claims.norm("\n".join(b["lines"]))
 
 
-def verbatim_problems(script_text: str, chapter_text: str) -> list[str]:
+def verbatim_problems(script_text: str, chapter_text: str, strict: bool = False) -> list[str]:
     """Every spoken block of the script (story blocks are not book text and are skipped) must be a block of the chapter,
     word for word. Compared with `claims.norm` (NFC, whitespace runs collapsed) and nothing else: a curly quote, a dash or a
     no-break space that became its straight or plain twin is an edit. The trailing citation markers are not text.
-    Returns one line per block that is not in the chapter; a chapter block the script leaves out is not a problem."""
-    book = {_text(b) for b in _chapter_blocks(chapter_text)}
+    Returns one line per block that is not in the chapter. By default a chapter block the script leaves out is not a problem.
+    With strict=True it also reports (a) every chapter block missing from the script's spoken blocks (a cited paragraph
+    rewritten as a story block is missing), (b) spoken blocks out of chapter order, (c) a chapter block used twice."""
+    book = [_text(b) for b in _chapter_blocks(chapter_text)]
+    known = set(book)
     problems, k = [], 0
+    used: set[int] = set()
+    pos = 0
     for b in _script_blocks(script_text):
         if b["story"]:
             continue
         k += 1
         body = _TRAILING.sub("", "\n".join(b["lines"]))
-        if claims.norm(body) not in book:
+        t = claims.norm(body)
+        if t not in known:
             words = " ".join(body.split())
             problems.append(f"paragraph {k} is not verbatim in the chapter: \"{words[:80]}{'...' if len(words) > 80 else ''}\"")
+            continue
+        if not strict:
+            continue
+        ahead = next((i for i in range(pos, len(book)) if book[i] == t and i not in used), None)
+        if ahead is not None:
+            used.add(ahead)
+            pos = ahead + 1
+            continue
+        earlier = next((i for i, x in enumerate(book) if x == t and i not in used), None)
+        if earlier is not None:
+            used.add(earlier)
+            problems.append(f"script paragraph {k} is out of chapter order (chapter paragraph {earlier + 1})")
+        else:
+            first = next(i for i, x in enumerate(book) if x == t)
+            problems.append(f"chapter paragraph {first + 1} is used twice in the script (script paragraph {k})")
+    if strict:
+        problems += [f"chapter paragraph {i + 1} is missing from the script: \"{book[i][:40]}\""
+                     for i in range(len(book)) if i not in used]
     return problems
+
+
+def verify_episodes(chapters: list[Chapter], episodes_dir) -> list[str]:
+    """The strict check on every `NN.md` of a folder against the chapter with that number. One line per problem, each led
+    by the file name; empty when clean. Reads only."""
+    d = Path(episodes_dir)
+    if not d.is_dir():
+        return [f"{d} is not a folder"]
+    by_n = {c.n: c for c in chapters}
+    files = sorted(p for p in d.iterdir() if p.suffix == ".md")
+    if not files:
+        return [f"{d} has no episode .md files"]
+    problems = []
+    for f in files:
+        if not re.fullmatch(r"[0-9]+", f.stem):
+            problems.append(f"{f.name}: not an episode file name (NN.md)")
+        elif int(f.stem) not in by_n:
+            problems.append(f"{f.name}: no chapter {int(f.stem)} in the manuscript (chapters {sorted(by_n)})")
+        else:
+            try:
+                text = f.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError) as e:
+                problems.append(f"{f.name}: unreadable: {e}")
+                continue
+            problems += [f"{f.name}: {p}" for p in verbatim_problems(text, by_n[int(f.stem)].text, strict=True)]
+    return problems
+
+
+def chapter_stats(ch: Chapter) -> tuple[int, int]:
+    """(paragraphs, characters) of a chapter, for the split table: a paragraph is any block that is not a heading."""
+    return sum(b["kind"] != "heading" for b in _chapter_blocks(ch.text)), len(ch.text)
 
 
 # ------------------------------------------------------------------------------------------------ the scaffold
@@ -217,7 +274,7 @@ def scaffold(chapters: list[Chapter], out_dir, *, title: str, language: str, sou
         if missing or not only:
             raise ValueError(f"--only asks for chapter {missing[0] if missing else '(none)'}; the manuscript has {nums}")
     chosen = [c for c in chapters if only is None or c.n in only]
-    width = max(2, len(str(max(c.n for c in chosen))))
+    width = max(2, len(str(max(nums))))       # from the whole book, so a partial run names files like a full one
     refs = {c.n: f"{source_ref}#chapter-{c.n}" for c in chosen}
     scripts = {}
     for c in chosen:

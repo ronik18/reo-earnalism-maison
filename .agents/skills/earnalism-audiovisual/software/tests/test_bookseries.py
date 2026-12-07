@@ -177,3 +177,119 @@ def test_cli_series_scaffold(tmp_path, capsys):
     assert cli.main(argv) == 2
     text = capsys.readouterr().out
     assert "STOP:" in text and "Traceback" not in text
+
+
+# ------------------------------------------------------------------------------------------------ fix round 1
+def test_split_heading_regex_is_ascii_so_a_bengali_digit_body_line_is_not_a_chapter():
+    rx = r"^(?P<n>\d+)\. (?P<title>.+)$"
+    text = "1. First\n\nbody\n\n৩. ১৯৪৭ সালে\n\nmore body\n"
+    chs = bookseries.split_chapters(text, rx)
+    assert [c.n for c in chs] == [1] and "৩." in chs[0].text
+    with pytest.raises(ValueError, match="not an ASCII integer"):
+        bookseries.split_chapters("Chapter ৩: T\n\nx\n", r"^Chapter (?P<n>\S+): (?P<title>.+)$")
+
+
+def test_an_indented_heading_line_is_a_paragraph_as_parse_markdown_reads_it():
+    kinds = [b["kind"] for b in bookseries._chapter_blocks("   ## indented\n\n## real\n\n#### four hashes")]
+    assert kinds == ["paragraph", "heading", "paragraph"]
+
+
+def test_file_number_width_comes_from_the_whole_book(tmp_path):
+    chs = [bookseries.Chapter(1, "A", "One."), bookseries.Chapter(100, "B", "Two.")]
+    bookseries.scaffold(chs, tmp_path / "o", title="T", language="en", source_ref="r", only={1})
+    assert [p.name for p in (tmp_path / "o" / "episodes").iterdir()] == ["001.md"]
+
+
+def _run(capsys, *argv):
+    code = cli.main(list(argv))
+    return code, capsys.readouterr().out
+
+
+def _book(tmp_path):
+    ms = tmp_path / "book.md"
+    ms.write_text(MANUSCRIPT, encoding="utf-8")
+    return ["--manuscript", str(ms), "--heading-re", HEADING]
+
+
+def test_cli_prints_one_table_line_per_chapter_and_expect_stops_before_writing(tmp_path, capsys):
+    base = _book(tmp_path) + ["--title", "T", "--language", "en", "--source-ref", "r", "--out", str(tmp_path / "o")]
+    code, out = _run(capsys, "series-scaffold", *base, "--expect", "2")
+    assert code == 2 and "STOP:" in out and "expected 2 chapters" in out and "found 3" in out
+    assert out.count("chapter ") >= 3 and not (tmp_path / "o").exists()
+    code, out = _run(capsys, "series-scaffold", *base, "--expect", "3")
+    assert code == 0
+    lines = [ln for ln in out.splitlines() if ln.startswith("chapter ")]
+    assert len(lines) == 3 and "First tide" in lines[0] and "2 paragraphs" in lines[0] and f"{len(_chapters()[0].text)} chars" in lines[0]
+
+
+def test_cli_truncates_a_long_title_in_the_table(tmp_path, capsys):
+    ms = tmp_path / "b.md"
+    ms.write_text("CHAPTER 1: " + "w" * 90 + "\n\nBody.\n", encoding="utf-8")
+    code, out = _run(capsys, "series-scaffold", "--manuscript", str(ms), "--heading-re", HEADING, "--title", "T",
+                     "--language", "en", "--source-ref", "r", "--out", str(tmp_path / "o"))
+    line = next(ln for ln in out.splitlines() if ln.startswith("chapter 1"))
+    assert code == 0 and "w" * 60 in line and "w" * 61 not in line
+
+
+CH = "The harbour opened at dawn.\n\nHowever, some say it opened later.\n\nBy noon the fleet was gone."
+
+
+def _strict(script):
+    return bookseries.verbatim_problems(script, CH, strict=True)
+
+
+def test_strict_passes_a_clean_script_and_the_default_still_ignores_omissions():
+    clean = ("The harbour opened at dawn. [1]\n\n<!-- story -->\nA re-hook.\n\n"
+             "However, some say it opened later. [1]\n\nBy noon the fleet was gone. [1]\n")
+    assert _strict(clean) == []
+    dropped = "The harbour opened at dawn. [1]\n\nBy noon the fleet was gone. [1]\n"
+    assert bookseries.verbatim_problems(dropped, CH) == []          # default behaviour is unchanged
+
+
+def test_strict_reports_a_dropped_hedge_paragraph():
+    probs = _strict("The harbour opened at dawn. [1]\n\nBy noon the fleet was gone. [1]\n")
+    assert probs == ['chapter paragraph 2 is missing from the script: "However, some say it opened later."']
+
+
+def test_strict_reports_reordered_and_duplicated_paragraphs():
+    swapped = ("The harbour opened at dawn. [1]\n\nBy noon the fleet was gone. [1]\n\n"
+               "However, some say it opened later. [1]\n")
+    probs = _strict(swapped)
+    assert len(probs) == 1 and "out of chapter order" in probs[0] and "chapter paragraph 2" in probs[0]
+    dup = CH.replace("\n\n", " [1]\n\n") + " [1]\n\nThe harbour opened at dawn. [1]\n"
+    probs = _strict(dup)
+    assert len(probs) == 1 and "chapter paragraph 1 is used twice" in probs[0]
+
+
+def test_strict_reports_a_cited_paragraph_rewritten_as_a_story_block_as_missing():
+    script = ("The harbour opened at dawn. [1]\n\n<!-- story -->\nHowever, some say it opened later.\n\n"
+              "By noon the fleet was gone. [1]\n")
+    probs = _strict(script)
+    assert probs == ['chapter paragraph 2 is missing from the script: "However, some say it opened later."']
+
+
+def test_strict_keeps_reporting_edits_and_truncates_the_quoted_start():
+    probs = bookseries.verbatim_problems("An edited line. [1]\n", "x" * 60, strict=True)
+    assert any("not verbatim" in p for p in probs) and any('"' + "x" * 40 + '"' in p and "x" * 41 not in p for p in probs)
+
+
+def test_cli_verify_runs_the_strict_check_on_every_episode_and_writes_nothing(tmp_path, capsys):
+    base = _book(tmp_path)
+    out = tmp_path / "scaf"
+    assert _run(capsys, "series-scaffold", *base, "--title", "T", "--language", "en", "--source-ref", "r", "--out", str(out))[0] == 0
+    before = sorted(p.name for p in out.rglob("*"))
+    code, text = _run(capsys, "series-scaffold", *base, "--verify", str(out / "episodes"))
+    assert code == 0 and "verified 3 episode" in text
+    ep = out / "episodes" / "02.md"
+    ep.write_text(ep.read_text(encoding="utf-8").replace("Nobody argued with her after that. [2]\n\n", ""), encoding="utf-8")
+    code, text = _run(capsys, "series-scaffold", *base, "--verify", str(out / "episodes"))
+    assert code == 2 and "02.md: chapter paragraph 2 is missing" in text and "Traceback" not in text
+    assert sorted(p.name for p in out.rglob("*")) == before
+    (out / "episodes" / "09.md").write_text("x [9]\n", encoding="utf-8")
+    code, text = _run(capsys, "series-scaffold", *base, "--verify", str(out / "episodes"))
+    assert code == 2 and "09.md: no chapter 9" in text
+
+
+def test_cli_scaffold_still_needs_its_inputs_when_not_verifying(tmp_path, capsys):
+    code, text = _run(capsys, "series-scaffold", *_book(tmp_path))
+    assert code == 2 and "--out" in text

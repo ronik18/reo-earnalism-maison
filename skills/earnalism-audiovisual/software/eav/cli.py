@@ -11446,13 +11446,35 @@ def cmd_lang_root(args):
 
 def cmd_series_scaffold(args):
     """A book manuscript to a series scaffold (eav/bookseries.py): outline.md and one verbatim, cited episodes/NN.md per
-    chapter. Writes text only; the reviewer's factcheck.json and the owner's sign-off are never written here."""
+    chapter. Writes text only; the reviewer's factcheck.json and the owner's sign-off are never written here. With --verify
+    DIR it writes nothing and runs the strict verbatim check on every episode file of DIR."""
     from . import bookseries   # imported here only, like cmd_claims
     ms = Path(args.manuscript)
     try:
         text = ms.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as e:
         raise Stop(f"manuscript {ms} is unreadable: {e}", "Give a UTF-8 text or Markdown file") from e
+    chapters = bookseries.split_chapters(text, args.heading_re)
+    for ch in chapters:
+        paras, chars = bookseries.chapter_stats(ch)
+        title = ch.title if len(ch.title) <= 60 else ch.title[:60]
+        print(f"chapter {ch.n}  {title}  {paras} paragraphs  {chars} chars")
+    if args.expect is not None and len(chapters) != args.expect:
+        raise ValueError(f"expected {args.expect} chapters, found {len(chapters)} (see the table above); fix --heading-re or "
+                         "the manuscript, then rerun")
+    if args.verify:
+        problems = bookseries.verify_episodes(chapters, args.verify)
+        for p in problems:
+            print(p)
+        if problems:
+            print(f"Next: fix the {len(problems)} problem(s) above in the episode scripts, then rerun --verify")
+            return 2
+        print(f"verified {sum(1 for f in Path(args.verify).iterdir() if f.suffix == '.md')} episode(s) against the manuscript")
+        return 0
+    missing = [f for f in ("title", "language", "source_ref", "out") if not getattr(args, f)]
+    if missing:
+        raise Stop("series-scaffold needs " + ", ".join("--" + m.replace("_", "-") for m in missing) + " (or --verify DIR)",
+                   "Give the missing options and rerun")
     story = None
     if args.story:
         try:
@@ -11463,13 +11485,13 @@ def cmd_series_scaffold(args):
                        "Fix the story file and rerun") from e
         if not all(isinstance(v, list) for v in story.values()):
             raise Stop(f"story file {args.story}: every chapter maps to a list of lines", "Fix the story file and rerun")
-    res = bookseries.scaffold(bookseries.split_chapters(text, args.heading_re), args.out, title=args.title,
-                              language=args.language, source_ref=args.source_ref, story=story,
-                              only=set(args.only) if args.only else None)
+    res = bookseries.scaffold(chapters, args.out, title=args.title, language=args.language, source_ref=args.source_ref,
+                              story=story, only=set(args.only) if args.only else None)
     print(f"series scaffold written: {res['outline']}")
     print("episodes: " + ", ".join(str(n) for n in res["episodes"]))
     print(f"Next: read the scripts, then the reviewer writes factcheck.json beside {Path(res['outline']).name} and the owner signs "
-          f"the scripts off ({PROG} source ... --series)")
+          f"the scripts off ({PROG} source ... --series); {PROG} series-scaffold --manuscript ... --verify {Path(args.out) / 'episodes'} "
+          "re-checks them against the book")
 
 
 SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
@@ -12119,13 +12141,18 @@ def _parser():
                            "prints the shot lint's L12? advice for the ledger's people")
     s.add_argument("--film", type=int, required=True)
     s = sub.add_parser("series-scaffold", help="a book manuscript to a series scaffold: outline.md and one verbatim, cited "
-                                               "episodes/NN.md per chapter (writes text only; never a fact-check or a sign-off)")
-    s.add_argument("--manuscript", required=True, help="the book text (UTF-8)")
-    s.add_argument("--heading-re", required=True, help="the chapter heading line, a regex with named groups (?P<n>..) and (?P<title>..)")
-    s.add_argument("--title", required=True, help="the series title")
-    s.add_argument("--language", required=True, help="the manuscript's language code (never inferred)")
-    s.add_argument("--source-ref", required=True, help="the citation reference; chapter N is cited as REF#chapter-N")
-    s.add_argument("--out", required=True, help="a new folder for outline.md and episodes/ (nothing is overwritten)")
+                                               "episodes/NN.md per chapter (writes text only; never a fact-check or a sign-off); "
+                                               "prints one line per chapter; --verify DIR re-checks scripts strictly")
+    s.add_argument("--manuscript", "--book", required=True, help="the book text (UTF-8)")
+    s.add_argument("--heading-re", required=True, help="the chapter heading line, a regex with named groups (?P<n>..) and "
+                   "(?P<title>..); compiled ASCII-only, so use [0-9] and anchor it (^...$)")
+    s.add_argument("--expect", type=int, metavar="N", help="stop (exit 2, nothing written) unless the split yields exactly N chapters")
+    s.add_argument("--verify", metavar="EPISODES_DIR", help="write nothing: run the strict verbatim check (dropped, reordered, "
+                   "duplicated or story-rewritten paragraphs) on every NN.md of this folder; exit 2 on a problem")
+    s.add_argument("--title", help="the series title (scaffold)")
+    s.add_argument("--language", help="the manuscript's language code, never inferred (scaffold)")
+    s.add_argument("--source-ref", help="the citation reference; chapter N is cited as REF#chapter-N (scaffold)")
+    s.add_argument("--out", help="a new folder for outline.md and episodes/; nothing is overwritten (scaffold)")
     s.add_argument("--only", type=int, nargs="+", action="extend", metavar="N", help="scaffold just these chapters")
     s.add_argument("--story", help="JSON {\"<chapter>\": [\"promise\", \"re-hook\", ..., \"pointer\"]}: the owner's story lines")
     s = add("choose", help="the pick judge: a blind request for root's reviewers, then --apply records the winner "
