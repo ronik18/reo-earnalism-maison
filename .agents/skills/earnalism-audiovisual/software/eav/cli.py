@@ -198,7 +198,8 @@
                          (the release pack: film/film-NN/release-pack.json, schema eav.release-pack/1, status `held` or
                          `ready_for_owner_review` only; held unless the claims gate passes, every shot has a clean faceless
                          face verdict, every item of references/series-sensitivity.json is cleared in the owner's
-                         sensitivity.json and the legal clearance verifies; prints the reasons; exit 5 when held, 0 when ready)
+                         sensitivity.json, the legal clearance verifies and the production record was built from the outline.md and
+                         episodes/ on disk (script_ok); prints the reasons; exit 5 when held, 0 when ready)
   python3 -m eav.cli plan-shots --root <dir> --film N --scene ID [--bible <world-bible.json>] [--rates <rates.json>]
                          [--approve --by <name> --reviewer <name> [--allow-wan-over N --reason <text>]]
                          (the paper edit, R11: lays film/film-NN/shots/<scene>.input.json out on its measured timing,
@@ -11527,9 +11528,9 @@ def cmd_series_scaffold(args):
     print(f"series scaffold written: {res['outline']}")
     print(f"manifest: {res['manifest']} (chapters/NN.txt and their sha256; a claims ledger's source.path names "
           "chapters/NN.txt of its film and pins that sha256)")
-    print("Copy the manifest, the chapter texts and the scripts into the title root (the folder claims and series-pack read; "
-          "the clearance is bound to the film's episodes/NN.md bytes): "
-          f"cp -r {Path(res['manifest'])} {Path(args.out) / 'chapters'} {Path(args.out) / 'episodes'} <title root>/")
+    print("Copy the manifest, the outline, the chapter texts and the scripts into the title root (the folder claims and series-pack "
+          "read; the clearance is bound to the film's episodes/NN.md bytes and the production record to the outline and scripts): "
+          f"cp -r {Path(res['manifest'])} {Path(res['outline'])} {Path(args.out) / 'chapters'} {Path(args.out) / 'episodes'} <title root>/")
     print("episodes: " + ", ".join(str(n) for n in res["episodes"]))
     print(f"Next: read the scripts, then the reviewer writes factcheck.json beside {Path(res['outline']).name} and the owner signs "
           f"the scripts off ({PROG} source ... --series); {PROG} series-scaffold --manuscript ... --verify {Path(args.out) / 'episodes'} "
@@ -12187,7 +12188,8 @@ def _parser():
                    "(default <root>/manifest.json when it exists; without one the release pack holds)")
     s = add("series-pack", help="the release pack with the legal and sensitivity hold: film-NN/release-pack.json is `held` or "
                                 "`ready_for_owner_review` (never approved or published) from the claims gate, the faceless-still "
-                                "verdicts, the owner's sensitivity.json and the legal clearance; exit 5 when held; reads only")
+                                "verdicts, the owner's sensitivity.json, the legal clearance and the script binding (the production "
+                                "record built from the outline.md and episodes/ on disk); exit 5 when held; reads only")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--clearance", help="the owner's clearance file (default <root>/clearance.json)")
     s.add_argument("--sensitivity", help="the owner's sensitivity.json (default film-NN/sensitivity.json)")

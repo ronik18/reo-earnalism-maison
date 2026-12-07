@@ -1,5 +1,7 @@
-"""The series release pack (schema eav.release-pack/1): one film's claims, faceless stills, sensitivity items and legal
-clearance read together into a hold.
+"""The series release pack (schema eav.release-pack/1): one film's claims, faceless stills, sensitivity items, legal
+clearance and script binding read together into a hold. The script binding (`script_ok`) requires the film's production
+record (`<root>/record.json`) to have been built from the scripts now on disk: its `source.adapter.input_sha256` must equal
+`series.scripts_sha256(<root>/outline.md)` as the files are now.
 
 The status is exactly `held` or `ready_for_owner_review` and nothing else: the pack never says, and never records, that
 anything is approved, published or scheduled. Every gate fails closed: a missing or unreadable file, a still with no
@@ -10,6 +12,7 @@ provider call, no network, and the owner's files (clearance, sensitivity, claims
 requires the series manifest (`<root>/manifest.json`): the ledger's source must be the film's chapter text in it."""
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from . import claims, sourcerights
@@ -290,6 +293,48 @@ def _clearance(root: Path, clearance_path, film_no: int, manifest_path=None) -> 
     return [r if r.startswith("clearance") else f"clearance: {r}" for r in reasons], binding
 
 
+# ------------------------------------------------------------------------------------------------ script binding
+_HEX64 = re.compile(r"[0-9a-f]{64}")
+
+
+def _script_binding(root: Path) -> tuple:
+    """(reasons, binding): why the film's production record was not built from the scripts now on disk (empty: it was), and
+    `{"recorded", "now"}`. `recorded` is `source.adapter.input_sha256` of `<root>/record.json`, as `make --series` stored it
+    (None unless it is a 64-hex string); `now` is `series.scripts_sha256(<root>/outline.md)`, the outline and every episode
+    script it names as they are now (None when it cannot be computed). A missing or malformed record, a missing hash,
+    a hash that is not 64 lowercase hex digits of a string, a missing or unreadable outline and a hash that differs each
+    hold. The clearance binds the script's bytes; this binds the film that was made to them."""
+    from . import series   # lazily: series imports cli, which imports this module lazily
+    root = Path(root)
+    reasons, recorded, now = [], None, None
+    try:
+        data = json.loads((root / "record.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        data = None
+        reasons.append(f"script: no usable production record at {root / 'record.json'} ({type(e).__name__}); the film is not "
+                       "bound to its scripts (make --series records adapter.input_sha256 there)")
+    if data is not None:
+        src = data.get("source") if isinstance(data, dict) else None
+        ad = src.get("adapter") if isinstance(src, dict) else None
+        value = ad.get("input_sha256") if isinstance(ad, dict) else None
+        if isinstance(value, str) and _HEX64.fullmatch(value):
+            recorded = value
+        else:
+            reasons.append("script: the production record has no source.adapter.input_sha256 that is 64 lowercase hex "
+                           f"digits (found {type(value).__name__}); the film was not built from scripts by `make --series`")
+    outline = root / "outline.md"
+    try:
+        now = series.scripts_sha256(outline)
+    except (ValueError, OSError, KeyError) as e:
+        reasons.append(f"script: the scripts cannot be hashed from {outline} ({type(e).__name__}: {e}); copy outline.md and "
+                       "episodes/ from the scaffold into the title root")
+    if recorded is not None and now is not None and recorded != now:
+        reasons.append(f"script: the production record was built from scripts {recorded[:12]}..., the scripts on disk are now "
+                       f"{now[:12]}...; the film must be rebuilt from, and re-signed against, the edited scripts, and the "
+                       "owner's clearance must be re-bound to them")
+    return reasons, {"recorded": recorded, "now": now}
+
+
 # ------------------------------------------------------------------------------------------------ the pack
 def _scenes(root: Path, film_no: int) -> list:
     try:
@@ -312,12 +357,13 @@ def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_
     face_problems, flags = _faceless(root, film_no, plans)
     sens, sens_problems = _sensitivity(film_dir, sensitivity_path)
     clear_problems, binding = _clearance(root, clearance_path, film_no, manifest_path)
+    script_problems, script_bind = _script_binding(root)
     calibrated = bool(flags) and all(flags)
     notes = []
     if not calibrated:
         notes.append("The face gate's thresholds are not calibrated (or no verdict carried that flag): a faceless pass is a "
                      "screening result, not certification. The owner's look at the stills stands in for it.")
-    reasons = claim_problems + face_problems + sens_problems + clear_problems
+    reasons = claim_problems + face_problems + sens_problems + clear_problems + script_problems
     pack = {"schema": SCHEMA, "film": film_no,
             "status": STATUS_HELD if reasons else STATUS_READY,
             "reasons": reasons,
@@ -326,6 +372,8 @@ def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_
             "sensitivity": sens,
             "clearance_ok": not clear_problems,
             "clearance_binding": binding,
+            "script_ok": not script_problems,
+            "script_binding": script_bind,
             "face_gate": {"thresholds_calibrated": calibrated},
             "manifest": manifest,
             "notes": notes}

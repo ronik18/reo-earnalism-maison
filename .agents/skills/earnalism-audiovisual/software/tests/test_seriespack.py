@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from eav import cli, seriespack, sourcerights
+from eav import cli, series, seriespack, sourcerights
 from tests.test_claims import CHAPTER, _doc
 
 REAL_SCENE_FACE_MEDIA = cli._scene_face_media
@@ -56,6 +56,7 @@ def title(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "_scene_face_media", current_picks)
     (root / "episodes").mkdir()
     (root / "episodes" / "01.md").write_bytes(SCRIPT)
+    _record_film(root)
     ev = tmp_path / "evidence"
     ev.mkdir()
     (ev / "deed.txt").write_text("the deed\n", encoding="utf-8")
@@ -74,6 +75,27 @@ def title(tmp_path, monkeypatch):
 
 
 MANUSCRIPT_SHA = "cd" * 32
+OUTLINE = ('---\n{"schema": "eav.series-outline/1", "title": "T", "language": "en",\n'
+           ' "episodes": [{"n": 1, "title": "One", "script": "episodes/01.md"}],\n'
+           ' "sources": [{"n": 1, "ref": "r"}]}\n---\n\nNotes, not spoken.\n')
+
+
+def _record_film(root):
+    """What `make --series` leaves: <root>/outline.md beside episodes/, and the production record's
+    source.adapter.input_sha256 equal to series.scripts_sha256 of them (the film was built from these scripts)."""
+    (root / "outline.md").write_text(OUTLINE, encoding="utf-8")
+    _set_recorded(root, series.scripts_sha256(root / "outline.md"))
+
+
+def _set_recorded(root, value, *, adapter=True):
+    """Set (or, adapter=False, remove) the production record's adapter.input_sha256 as `make` stores it."""
+    p = root / "record.json"
+    rec = json.loads(p.read_text(encoding="utf-8"))
+    if adapter:
+        rec["source"]["adapter"] = {"id": "series", "version": 1, "input_sha256": value}
+    else:
+        rec["source"].pop("adapter", None)
+    p.write_text(json.dumps(rec), encoding="utf-8")
 
 
 def _bind(root, chapter_text, n=1, **over):
@@ -135,6 +157,115 @@ def test_changed_evidence_voids_the_clearance(title, tmp_path):
 
 def _clearance_reasons(pack):
     return [r for r in pack["reasons"] if r.startswith("clearance")]
+
+
+def _script_reasons(pack):
+    return [r for r in pack["reasons"] if r.startswith("script:")]
+
+
+def test_a_film_built_from_the_scripts_on_disk_is_ready_with_script_ok(title):
+    root, _, _ = title
+    pack = seriespack.build(root, 1)
+    now = series.scripts_sha256(root / "outline.md")
+    assert pack["status"] == "ready_for_owner_review" and pack["script_ok"] is True and _script_reasons(pack) == []
+    assert pack["script_binding"] == {"recorded": now, "now": now}
+    saved = json.loads((root / "film" / "film-01" / "release-pack.json").read_text(encoding="utf-8"))
+    assert saved["script_ok"] is True and saved["script_binding"] == pack["script_binding"]
+
+
+def test_a_script_edited_after_the_record_was_built_holds(title):
+    root, _, _ = title
+    recorded = series.scripts_sha256(root / "outline.md")
+    (root / "episodes" / "01.md").write_bytes(SCRIPT + b"One more sentence.\n")
+    now = series.scripts_sha256(root / "outline.md")
+    pack = seriespack.build(root, 1)
+    why = _script_reasons(pack)
+    assert pack["status"] == "held" and pack["script_ok"] is False and len(why) == 1, pack["reasons"]
+    assert recorded[:12] in why[0] and now[:12] in why[0] and "rebuilt" in why[0] and "re-bound" in why[0]
+    assert pack["script_binding"] == {"recorded": recorded, "now": now}
+
+
+def test_an_edited_outline_holds_too(title):
+    root, _, _ = title
+    (root / "outline.md").write_text(OUTLINE.replace('"title": "T"', '"title": "T2"'), encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["script_ok"] is False and len(_script_reasons(pack)) == 1
+
+
+def test_scripts_edited_and_the_clearance_rebound_still_holds(title, tmp_path):
+    root, _, _ = title
+    edited = SCRIPT + b"One more sentence.\n"
+    (root / "episodes" / "01.md").write_bytes(edited)
+    new = hashlib.sha256(edited).hexdigest()
+    ev = tmp_path / "evidence" / "rights.json"
+    doc = json.loads(ev.read_text(encoding="utf-8"))
+    doc["input_sha256"] = new
+    ev.write_text(json.dumps(doc), encoding="utf-8")
+    res = sourcerights.check(ev, new)
+    assert res["ok"], res["reasons"]
+    (root / "clearance.json").write_text(json.dumps(res["clearance"]), encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["clearance_ok"] is True                      # the owner's clearance now matches the edited script
+    assert pack["status"] == "held" and pack["script_ok"] is False and len(_script_reasons(pack)) == 1   # the film is stale
+
+
+def test_a_missing_outline_holds(title):
+    root, _, _ = title
+    (root / "outline.md").unlink()
+    pack = seriespack.build(root, 1)
+    why = _script_reasons(pack)
+    assert pack["status"] == "held" and pack["script_ok"] is False and len(why) == 1 and "outline.md" in why[0], why
+    assert pack["script_binding"]["now"] is None and pack["script_binding"]["recorded"] is not None
+
+
+def test_an_outline_that_cannot_be_hashed_holds(title):
+    root, _, _ = title
+    (root / "episodes" / "01.md").unlink()                   # the outline names a script that is not there
+    pack = seriespack.build(root, 1)
+    why = _script_reasons(pack)
+    assert pack["script_ok"] is False and any("ValueError" in r for r in why), why
+
+
+def test_a_missing_production_record_holds(title):
+    root, _, _ = title
+    (root / "record.json").unlink()
+    pack = seriespack.build(root, 1)
+    why = _script_reasons(pack)
+    assert pack["status"] == "held" and pack["script_ok"] is False and why and "record.json" in why[0], why
+    assert pack["script_binding"]["recorded"] is None
+
+
+@pytest.mark.parametrize("body", ["{torn", "[]", '"x"', "{}", '{"source": []}', '{"source": {"adapter": "series"}}'])
+def test_a_record_with_no_adapter_hash_holds(title, body):
+    root, _, _ = title
+    (root / "record.json").write_text(body, encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["script_ok"] is False and len(_script_reasons(pack)) >= 1
+
+
+def test_a_record_without_an_adapter_holds(title):
+    root, _, _ = title
+    _set_recorded(root, None, adapter=False)
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["script_ok"] is False and _script_reasons(pack)
+
+
+@pytest.mark.parametrize("bad", [12345, [1, 2], True, 0, {"x": 1}, None, ""])
+def test_an_adapter_hash_of_the_wrong_type_holds(title, bad):
+    root, _, _ = title
+    _set_recorded(root, bad)
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["script_ok"] is False and _script_reasons(pack), pack["reasons"]
+    assert pack["script_binding"]["recorded"] is None
+
+
+def test_an_adapter_hash_that_is_not_64_lowercase_hex_holds(title):
+    root, _, _ = title
+    good = series.scripts_sha256(root / "outline.md")
+    for bad in (good[:63], good + "0", good.upper(), good[:63] + "g", " " + good, good + "\n"):
+        _set_recorded(root, bad)
+        pack = seriespack.build(root, 1)
+        assert pack["status"] == "held" and pack["script_ok"] is False and _script_reasons(pack), bad
 
 
 def test_a_script_edited_after_the_clearance_holds(title):
