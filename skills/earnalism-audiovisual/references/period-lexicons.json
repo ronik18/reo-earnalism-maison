@@ -26,5 +26,28 @@
       {"term": "chimney", "reason": "no chimneys on these houses; cooking smoke came from courtyard hearths", "suggest": "flat roofs with parapets"}
     ]
   },
+  "india-1947-64": {
+    "label": "India and its neighbours, 1947-1964: the Nehru years, Partition to the 1962 war; radios, typewriters, telegrams, propeller aircraft, jeeps; no digital or late-century objects",
+    "terms": [
+      {"term": "smartphone", "reason": "no smartphones before 2007", "suggest": "a black bakelite desk telephone"},
+      {"term": "mobile phone", "reason": "no mobile phones in the period", "suggest": "a black bakelite desk telephone"},
+      {"term": "laptop", "reason": "no laptops in the period", "suggest": "a manual typewriter"},
+      {"term": "computer", "reason": "no computers in offices of the period", "suggest": "a manual typewriter"},
+      {"term": "led", "reason": "LED lighting is late twentieth century", "suggest": "a brass desk lamp with a warm bulb"},
+      {"term": "flat-screen", "reason": "no flat screens", "suggest": "a wooden valve radio"},
+      {"term": "television", "reason": "no television broadcast in India before 1959 and none in these rooms", "suggest": "a wooden valve radio"},
+      {"term": "digital", "reason": "no digital displays", "suggest": "a round amber dial"},
+      {"term": "neon sign", "reason": "neon signs do not belong in these streets", "suggest": "a plain painted board"},
+      {"term": "plastic chair", "reason": "moulded plastic furniture is later", "suggest": "a wooden chair"},
+      {"term": "glass curtain wall", "reason": "glass-fronted towers are later", "suggest": "a stone government building"},
+      {"term": "skyscraper", "reason": "no skyscrapers in these cities", "suggest": "a stone government building"},
+      {"term": "drone", "reason": "no drones", "suggest": "a propeller aircraft"},
+      {"term": "solar panel", "reason": "no solar panels", "suggest": "a tin roof"},
+      {"term": "cctv", "reason": "no cameras on walls", "suggest": "a plain wall"},
+      {"term": "assault rifle", "reason": "self-loading bolt-action and early self-loading rifles only", "suggest": "a bolt-action rifle"},
+      {"term": "barcode", "reason": "no barcodes", "suggest": "a plain paper tag"},
+      {"term": "qr code", "reason": "no QR codes", "suggest": "a plain paper tag"}
+    ]
+  },
   "bible_fields": ["period_and_place", "clean_frame", "palette_and_light", "light_by_time", "judge_attire"]
 }

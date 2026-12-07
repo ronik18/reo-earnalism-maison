@@ -1,0 +1,166 @@
+{
+ "note": "Read by software/scripts/stills_specs.py: the place/palette tail and light of each still, set from the Atlas Table look (series-ch01 notes). Present layer = documentary Atlas Table; the plan's imagined (1962 ridge) shots fall in the same branch, their cold light is chosen by the lights list; memory layer uses the memory variants. Place words carry no digits or years. Order: first matching rule wins. Matching is by substring on the lower-cased plan subject. pack_tokens is 56: this title's confirmed style pack (political-history-documentary v1) prefix is about 56 tokens by colab_jobs.estimate_t5_tokens, not Thakurda's 29.",
+ "pack_tokens": 56,
+ "present": {
+  "place": "Atlas Table documentary look, mid-century.",
+  "palette": "Brass and teal accents."
+ },
+ "memory": {
+  "place": "Atlas Table documentary look, a memory plate.",
+  "grey": {
+   "palette": "Muted slate tones.",
+   "light": "Soft grey hall light.",
+   "words": [
+    "hall",
+    "empty",
+    "grey",
+    "cold"
+   ]
+  },
+  "gold": {
+   "palette": "Warm amber and brass tones.",
+   "light": "Warm amber lamplight."
+  }
+ },
+ "lights": [
+  {
+   "words": [
+    "lamp",
+    "reading light",
+    "desk light",
+    "lantern",
+    "chandelier",
+    "electric light"
+   ],
+   "light": "Warm brass lamplight."
+  },
+  {
+   "words": [
+    "night",
+    "starlight",
+    "starry",
+    "darkness",
+    "nightfall"
+   ],
+   "light": "Deep blue night."
+  },
+  {
+   "words": [
+    "cold blue-grey",
+    "cold light",
+    "cold grey",
+    "cold clear",
+    "cold winter",
+    "cold blue",
+    "cold dusk",
+    "cold dawn",
+    "cold evening",
+    "cold afternoon",
+    "cold morning",
+    "cold window",
+    "snow",
+    "frost",
+    "frozen",
+    "ridgeline",
+    "himalayan ridge"
+   ],
+   "light": "Cold blue-grey light."
+  },
+  {
+   "words": [
+    "dusk",
+    "evening",
+    "darkening"
+   ],
+   "light": "Warm low light, deep blue dusk."
+  },
+  {
+   "words": [
+    "dawn",
+    "first light",
+    "sunrise",
+    "early morning"
+   ],
+   "light": "Pale early light."
+  },
+  {
+   "words": [
+    "morning"
+   ],
+   "light": "Soft warm morning light."
+  },
+  {
+   "words": [
+    "hot hazy",
+    "hot afternoon",
+    "hazy",
+    "haze"
+   ],
+   "light": "Warm hazy light."
+  },
+  {
+   "words": [
+    "afternoon",
+    "late light",
+    "late golden",
+    "golden"
+   ],
+   "light": "Warm afternoon light."
+  },
+  {
+   "words": [
+    "midday",
+    "hard white",
+    "bright"
+   ],
+   "light": "Bright flat white light."
+  },
+  {
+   "words": [
+    "hard",
+    "harsh",
+    "cool"
+   ],
+   "light": "Cool even light."
+  },
+  {
+   "words": [
+    "autumn",
+    "mist"
+   ],
+   "light": "Soft misty light."
+  },
+  {
+   "words": [
+    "grey",
+    "storm",
+    "overcast",
+    "rain"
+   ],
+   "light": "Soft grey daylight."
+  },
+  {
+   "words": [
+    "daylight",
+    "window",
+    "sunlit",
+    "sunlight",
+    "shaft"
+   ],
+   "light": "Soft north daylight."
+  },
+  {
+   "words": [
+    "warm",
+    "soft",
+    "pale"
+   ],
+   "light": "Warm soft light."
+  }
+ ],
+ "default_light": "Soft even light.",
+ "size": [
+  1344,
+  768
+ ]
+}

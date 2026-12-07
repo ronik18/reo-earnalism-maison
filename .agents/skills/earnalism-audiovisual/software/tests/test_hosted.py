@@ -290,10 +290,11 @@ class HostedTests(unittest.TestCase):
 
     # ------------------------------------------------------------------ caps
     def test_over_the_film_cap_is_refused(self):
-        self.seed([self.row(880, "job_old")])
-        self.write_spec()                                                       # 880 + 20 = 900 holds
+        cap = hosted.FILM_CREDIT_CAP
+        self.seed([self.row(cap - 20, "job_old")])
+        self.write_spec()                                                       # cap - 20 + 20 = the cap holds
         self.assertEqual(self.go()[0], 0)
-        self.seed([self.row(1, "job_one")])                                    # now 901 would be over: a fresh clip refused
+        self.seed([self.row(1, "job_one")])                                    # now cap + 1 would be over: a fresh clip refused
         other = self.d / "clips" / "two.mp4"
         lavfi(other, seconds=8.5)
         self.write_spec(self.entry(file="clips/two.mp4", sha256=sha(other), job_id="job_test-0002", credits=20,
@@ -301,16 +302,17 @@ class HostedTests(unittest.TestCase):
         before = self.credits.read_bytes()
         code, out = self.go()
         self.assertEqual(code, 2, out)
-        self.assertIn("over the 900 per film", out)
+        self.assertIn(f"over the {cap} per film", out)
         self.assertEqual(self.credits.read_bytes(), before)
 
     def test_over_the_film_cap_in_one_import_is_refused_and_nothing_is_written(self):
-        self.seed([self.row(890, "job_old")])
-        self.write_spec()                                                       # 890 + 20 = 910
+        cap = hosted.FILM_CREDIT_CAP
+        self.seed([self.row(cap - 10, "job_old")])
+        self.write_spec()                                                       # cap - 10 + 20 = cap + 10
         code, out = self.go()
         self.assertEqual(code, 2, out)
-        self.assertIn("910 hosted credits", out)
-        self.assertIn("over the 900 per film", out)
+        self.assertIn(f"{cap + 10} hosted credits", out)
+        self.assertIn(f"over the {cap} per film", out)
         self.assertEqual(len(json.loads(self.credits.read_text())["rows"]), 1)
         self.assertFalse([j for j in cli._jobs(Record.load(self.root)) if j["adopted"] and j["kind"] == "film_clips"])
         self.assertFalse((self.root / "decisions.jsonl").exists())
@@ -559,7 +561,7 @@ class HostedTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         rows = json.loads(self.credits.read_text())["rows"]
         self.assertEqual([(r["job_id"], r["credits"]) for r in rows], [("job_test-0001", 20)])   # counted once
-        self.assertIn("film 20/900", out)
+        self.assertIn(f"film 20/{hosted.FILM_CREDIT_CAP}", out)
         # the same vidIQ job with another file is still refused
         other = self.d / "clips" / "other.mp4"
         lavfi(other, seconds=8.5)
@@ -592,7 +594,7 @@ class HostedUnits(unittest.TestCase):
 
     def test_allowed_models_and_caps_are_the_owners(self):
         self.assertEqual(sorted(hosted.MODELS), ["minimax-h3", "veo-3.1-fast", "veo-3.1-lite"])
-        self.assertEqual((hosted.FILM_CREDIT_CAP, hosted.MONTH_CREDIT_CAP, hosted.TITLE_USD_CAP), (900, 3600, 10.0))
+        self.assertEqual((hosted.FILM_CREDIT_CAP, hosted.MONTH_CREDIT_CAP, hosted.TITLE_USD_CAP), (2640, 3600, 10.0))
         self.assertEqual({v[1] for v in hosted.MODELS.values()}, set(shotplan.HOSTED_RES))
 
     def test_the_shipped_policy_has_no_invented_rate(self):

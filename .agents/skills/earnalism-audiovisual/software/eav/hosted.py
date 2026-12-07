@@ -12,7 +12,7 @@ hosted.json`, schema eav.hosted-clips/1). This module verifies the spec's clips 
           film.CLIP_SCALE_W and crops only that overscan; the receipt records source size, scale factor and crop.
   length  one clip covers its shot alone plus shotplan.CHAIN_MARGIN frames at the film rate (24 fps), by the clip's
           measured fps; never frozen, looped or slowed.
-  caps    900 credits per film and 3,600 per month (the UTC month of the import, from the clock here, never from the
+  caps    2,640 credits per film and 3,600 per month (the UTC month of the import, from the clock here, never from the
           spec) are hard refusals, counted from a credit ledger kept beside the
           allowance ledger (<ledger>.hosted-credits.json). The dollar cap needs the owner's usd_per_credit
           (references/hosted-policy.json); without it that check is reported as unchecked.
@@ -42,7 +42,7 @@ LEDGER_SCHEMA = "eav.hosted-credits/1"
 PROVIDER = "vidIQ"
 # model -> (resolution label, source size). Owner approval, 7 Dec 2026: these three and no other hosted model.
 MODELS = {"minimax-h3": ("768p", "1344x768"), "veo-3.1-lite": ("720p", "1280x720"), "veo-3.1-fast": ("720p", "1280x720")}
-FILM_CREDIT_CAP = 900      # vidIQ credits per film (owner, 6-7 Dec 2026): a hard refusal
+FILM_CREDIT_CAP = 2640     # vidIQ credits per film: a hard refusal. 900 until 7 Dec 2026, raised for the Bharat Chapter 1 hybrid film (22 Veo 3.1 Lite clips = 1,760 credits, plus one retake of half = 2,640) on the owner's words "Raise the month or title cap as much as needed. Do not compromise on quality."
 MONTH_CREDIT_CAP = 3600    # vidIQ credits per calendar month (UTC month of the import clock), all titles: a hard refusal
 TITLE_USD_CAP = 10.0       # US$ per title: checked only with the owner's usd_per_credit
 MIN_FPS, MAX_FPS = 23.5, 60.5   # below the film rate a clip would repeat frames; above, frames are dropped, never interpolated
