@@ -198,7 +198,7 @@
                          (the release pack: film/film-NN/release-pack.json, schema eav.release-pack/1, status `held` or
                          `ready_for_owner_review` only; held unless the claims gate passes, every shot has a clean faceless
                          face verdict, every item of references/series-sensitivity.json is cleared in the owner's
-                         sensitivity.json and the legal clearance verifies; prints the reasons; exit 0 either way)
+                         sensitivity.json and the legal clearance verifies; prints the reasons; exit 5 when held, 0 when ready)
   python3 -m eav.cli plan-shots --root <dir> --film N --scene ID [--bible <world-bible.json>] [--rates <rates.json>]
                          [--approve --by <name> --reviewer <name> [--allow-wan-over N --reason <text>]]
                          (the paper edit, R11: lays film/film-NN/shots/<scene>.input.json out on its measured timing,
@@ -11440,8 +11440,9 @@ def cmd_claims(args):
 
 def cmd_series_pack(args):
     """The release pack with the legal and sensitivity hold (eav/seriespack.py): reads the film's claims, faceless-still
-    verdicts, the owner's sensitivity and clearance files; writes film-NN/release-pack.json. `held` or
-    `ready_for_owner_review` only: it approves, publishes and schedules nothing, and exits 0 for either."""
+    verdicts (bound to the current picks' sha256), the owner's sensitivity and clearance files; writes film-NN/release-pack.json. `held` or
+    `ready_for_owner_review` only: it approves, publishes and schedules nothing. Exit 0 only when ready for the owner's
+    review; exit 5 when held (like the claims gate), so an exit-code gate never reads a hold as success."""
     from . import seriespack   # imported here only, like cmd_claims
     rec = _record(args.root)
     try:
@@ -11451,7 +11452,11 @@ def cmd_series_pack(args):
     print(f"release pack for film {args.film}: {pack['status']}")
     for line in pack["reasons"] + pack["notes"]:
         print(f"  {line}")
-    print(f"wrote {rec.root / 'film' / _film_target(args.film) / 'release-pack.json'}")
+    out = rec.root / "film" / _film_target(args.film) / "release-pack.json"
+    print(f"wrote {out}")
+    if pack["status"] != seriespack.STATUS_READY:
+        raise Stop(f"film {args.film} is held: {len(pack['reasons'])} reason(s) in {out}",
+                   f"Clear what the reasons name, then {PROG} series-pack --root {rec.root} --film {args.film}", code=5)
 
 
 def cmd_make(args):
@@ -12114,7 +12119,7 @@ def _parser():
     s.add_argument("--film", type=int, required=True)
     s = add("series-pack", help="the release pack with the legal and sensitivity hold: film-NN/release-pack.json is `held` or "
                                 "`ready_for_owner_review` (never approved or published) from the claims gate, the faceless-still "
-                                "verdicts, the owner's sensitivity.json and the legal clearance; exit 0 either way; reads only")
+                                "verdicts, the owner's sensitivity.json and the legal clearance; exit 5 when held; reads only")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--clearance", help="the owner's clearance file (default <root>/clearance.json)")
     s.add_argument("--sensitivity", help="the owner's sensitivity.json (default film-NN/sensitivity.json)")

@@ -5,15 +5,30 @@ import json
 
 import pytest
 
-from eav import seriespack, sourcerights
+from eav import cli, seriespack, sourcerights
 from tests.test_claims import CHAPTER, _doc
+
+REAL_SCENE_FACE_MEDIA = cli._scene_face_media
 
 INPUT = hashlib.sha256(b"a cleared input\n").hexdigest()
 FORBIDDEN_KEYS = {"approved", "published", "scheduled"}
 
 
+def _media_path(root, key):
+    return next((root / "media").glob(key + ".*"))
+
+
+def _sha(root, key):
+    return hashlib.sha256(_media_path(root, key).read_bytes()).hexdigest()
+
+
+def _keys(shot, sid="f01s014"):
+    key = f"{sid}-{shot['n']}"
+    return [key, key + "-c1"] if shot["motion"] == "wan" else [key]
+
+
 @pytest.fixture
-def title(tmp_path):
+def title(tmp_path, monkeypatch):
     """A title root: film 1 with one approved shot plan, a passing claims ledger, a clean faceless verdict for every
     shot, a verified clearance and every sensitivity item cleared."""
     from tests.test_shotplan import _title
@@ -25,8 +40,18 @@ def title(tmp_path):
     film = root / "film" / "film-01"
     (film / "claims.json").write_text(json.dumps(_doc([])), encoding="utf-8")
     plan = json.loads((film / "shots" / "f01s014.json").read_text(encoding="utf-8"))
+    (root / "media").mkdir()
     for s in plan["shots"]:
-        _face(root, f"f01s014-{s['n']}")
+        for key in _keys(s):
+            (root / "media" / (key + (".mp4" if s["motion"] == "wan" else ".png"))).write_bytes(b"media " + key.encode())
+            _face(root, key)
+
+    def current_picks(rec, t, sid):   # what cli._scene_face_media reads from the record, as the files are now
+        found = [{"scene": sid, "shot": s["n"], "kind": "clip" if s["motion"] == "wan" else "still", "key": key,
+                  "path": _media_path(root, key).relative_to(root).as_posix(), "sha256": _sha(root, key),
+                  "expect_face": False} for s in plan["shots"] for key in _keys(s)]
+        return found, []
+    monkeypatch.setattr(cli, "_scene_face_media", current_picks)
     ev = tmp_path / "evidence"
     ev.mkdir()
     (ev / "deed.txt").write_text("the deed\n", encoding="utf-8")
@@ -45,7 +70,7 @@ def title(tmp_path):
 
 
 def _face(root, key, scene="f01s014", **over):
-    doc = {"key": key, "file": key + ".png", "kind": "still", "sha256": "ab" * 32, "sampled": 1, "pass": True,
+    doc = {"key": key, "file": key + ".png", "kind": "still", "sha256": _sha(root, key), "sampled": 1, "pass": True,
            "needs_review": False, "expect_no_face": True, "faces_found": 0, "unreadable": False,
            "thresholds_calibrated": False, "calibrated_on": None, **over}
     d = root / "qc" / "faces" / scene
@@ -175,11 +200,112 @@ def test_a_verdict_that_is_not_a_clean_faceless_pass_holds(title, over):
     assert pack["status"] == "held" and pack["faceless_ok"] is False
 
 
-def test_a_clip_chain_is_judged_by_its_keys(title):
+def _wan_shot(plan):
+    return next(s for s in plan["shots"] if s["motion"] == "wan")
+
+
+def _still_shot(plan):
+    return next(s for s in plan["shots"] if s["motion"] != "wan")
+
+
+def test_a_face_in_any_clip_of_a_chain_holds(title):
     root, _, plan = title
-    _face(root, _first_key(plan) + "-c1", faces_found=1, **{"pass": False})
+    key = _keys(_wan_shot(plan))[1]
+    _face(root, key, faces_found=1, **{"pass": False})
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["faceless_ok"] is False and any(key in r for r in pack["reasons"])
+
+
+def test_a_stale_verdict_after_the_still_changed_holds(title):
+    root, _, plan = title
+    key = _keys(_still_shot(plan))[0]
+    _media_path(root, key).write_bytes(b"the still was replaced")   # the old verdict judged other bytes
     pack = seriespack.build(root, 1)
     assert pack["status"] == "held" and pack["faceless_ok"] is False
+    assert any(key in r and "stale" in r for r in pack["reasons"]), pack["reasons"]
+    _face(root, key)   # re-judged: the verdict now binds the current bytes
+    assert seriespack.build(root, 1)["status"] == "ready_for_owner_review"
+
+
+def test_a_verdict_with_no_recorded_sha_is_stale(title):
+    root, _, plan = title
+    key = _keys(_still_shot(plan))[0]
+    _face(root, key, sha256=None)
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and any(key in r and "stale" in r for r in pack["reasons"])
+
+
+def test_a_partly_judged_wan_chain_holds(title):
+    root, _, plan = title
+    shot = _wan_shot(plan)
+    base, tail = _keys(shot)
+    (root / "qc" / "faces" / "f01s014" / f"{tail}.face.json").unlink()
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["faceless_ok"] is False
+    assert any(f"shot {shot['n']}" in r and "partly judged" in r for r in pack["reasons"]), pack["reasons"]
+    assert any(tail in r for r in pack["reasons"])
+
+
+def test_a_chain_clip_replaced_after_judging_holds(title):
+    root, _, plan = title
+    tail = _keys(_wan_shot(plan))[1]
+    _media_path(root, tail).write_bytes(b"a new take")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and any(tail in r and "stale" in r for r in pack["reasons"])
+
+
+def test_chain_verdicts_do_not_stand_in_for_a_missing_still_verdict(title):
+    root, _, plan = title
+    key = _keys(_still_shot(plan))[0]
+    (root / "qc" / "faces" / "f01s014" / f"{key}.face.json").unlink()
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and any(key in r and "missing" in r for r in pack["reasons"])
+
+
+def test_a_shot_with_no_current_pick_holds(title, monkeypatch):
+    root, _, plan = title
+    real = cli._scene_face_media
+    monkeypatch.setattr(cli, "_scene_face_media",
+                        lambda rec, t, sid: ([m for m in real(rec, t, sid)[0] if m["key"] != _keys(_still_shot(plan))[0]], []))
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and any(f"shot {_still_shot(plan)['n']}" in r for r in pack["reasons"])
+
+
+def test_media_the_picks_could_not_find_holds(title, monkeypatch):
+    root, _, _ = title
+    monkeypatch.setattr(cli, "_scene_face_media", lambda rec, t, sid: ([], ["shot 3: clip x is missing"]))
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and any("shot 3: clip x is missing" in r for r in pack["reasons"])
+
+
+def test_a_pick_reader_that_fails_holds(title, monkeypatch):
+    root, _, _ = title
+
+    def boom(rec, t, sid):
+        raise cli.Stop("picked still changed since it was picked", "pick again")
+    monkeypatch.setattr(cli, "_scene_face_media", boom)
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["faceless_ok"] is False and any("picked still changed" in r for r in pack["reasons"])
+
+
+def test_the_real_pick_reader_is_the_one_used(title, monkeypatch):
+    """Unpatched, cli._scene_face_media reads the record: the Wan shots have no imported clips here, so they hold; a still
+    put in the film's stills folder is found and judged by its sha256."""
+    root, _, plan = title
+    monkeypatch.setattr(cli, "_scene_face_media", REAL_SCENE_FACE_MEDIA)
+    stills = root / "film" / "film-01" / "stills"
+    stills.mkdir()
+    for s in plan["shots"]:
+        if s["motion"] != "wan":
+            key = _keys(s)[0]
+            (stills / f"{key}.png").write_bytes(_media_path(root, key).read_bytes())
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["faceless_ok"] is False
+    assert any("film_clips" in r for r in pack["reasons"])
+    skey = _keys(_still_shot(plan))[0]
+    assert not any(skey in r for r in pack["reasons"]), pack["reasons"]
+    (stills / f"{skey}.png").write_bytes(b"replaced")
+    assert any(skey in r and "stale" in r for r in seriespack.build(root, 1)["reasons"])
 
 
 def test_uncalibrated_face_gate_is_a_visible_note_not_a_certificate(title):
@@ -191,7 +317,8 @@ def test_uncalibrated_face_gate_is_a_visible_note_not_a_certificate(title):
     root2 = root
     plan = json.loads((root2 / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))
     for s in plan["shots"]:
-        _face(root2, f"f01s014-{s['n']}", thresholds_calibrated=True, calibrated_on="cd" * 32)
+        for key in _keys(s):
+            _face(root2, key, thresholds_calibrated=True, calibrated_on="cd" * 32)
     pack = seriespack.build(root2, 1)
     assert pack["face_gate"]["thresholds_calibrated"] is True
     assert not any("not calibrated" in n.lower() for n in pack["notes"])
@@ -278,7 +405,7 @@ def test_series_pack_cli_prints_held_and_writes_the_pack(title):
     root, run, _ = title
     (root / "clearance.json").unlink()
     code, out = run("series-pack", "--root", root, "--film", 1)
-    assert code == 0, out
+    assert code == 5, out   # a hold is never read as success by an exit-code gate
     assert "held" in out and "clearance" in out and "Traceback" not in out
     assert json.loads((root / "film" / "film-01" / "release-pack.json").read_text(encoding="utf-8"))["status"] == "held"
 
@@ -291,7 +418,40 @@ def test_series_pack_cli_ready_and_explicit_files(title, tmp_path):
     assert "published" not in out.lower() and "approved" not in out.lower()
 
 
+def test_series_pack_cli_film_not_in_the_plan_exits_2(title):
+    root, run, _ = title
+    code, out = run("series-pack", "--root", root, "--film", 9)
+    assert code == 2 and "Traceback" not in out
+
+
 def test_series_pack_cli_stops_without_a_title(tmp_path):
     from tests.test_cli import run
     code, out = run("series-pack", "--root", tmp_path / "none", "--film", 1)
     assert code == 2 and "Traceback" not in out
+
+
+# ----------------------------------------------------------------------------- the reference list itself
+@pytest.mark.parametrize("items", [[], [{"id": "a", "text": "t"}, {"id": "a", "text": "u"}], [{"id": "", "text": "t"}],
+                                   [{"id": "a", "text": " "}], [{"id": "a"}], ["a"], [{"id": 1, "text": "t"}], None])
+def test_a_malformed_reference_list_is_refused(title, tmp_path, monkeypatch, items):
+    root, run, _ = title
+    ref = tmp_path / "ref.json"
+    ref.write_text(json.dumps({"schema": "eav.series-sensitivity/1", "items": items}), encoding="utf-8")
+    monkeypatch.setattr(seriespack, "SENSITIVITY", ref)
+    with pytest.raises(ValueError, match="sensitivity"):
+        seriespack.build(root, 1)
+    assert not (root / "film" / "film-01" / "release-pack.json").exists()
+    code, out = run("series-pack", "--root", root, "--film", 1)
+    assert code == 2 and "sensitivity" in out and "Traceback" not in out
+
+
+def test_a_wrong_schema_or_unreadable_reference_list_is_refused(title, tmp_path, monkeypatch):
+    root, _, _ = title
+    ref = tmp_path / "ref.json"
+    ref.write_text(json.dumps({"schema": "x", "items": [{"id": "a", "text": "t"}]}), encoding="utf-8")
+    monkeypatch.setattr(seriespack, "SENSITIVITY", ref)
+    with pytest.raises(ValueError, match="sensitivity"):
+        seriespack.build(root, 1)
+    monkeypatch.setattr(seriespack, "SENSITIVITY", tmp_path / "absent.json")
+    with pytest.raises(ValueError, match="sensitivity"):
+        seriespack.build(root, 1)

@@ -73,9 +73,22 @@ def _verdict_problem(doc) -> str | None:
     return None
 
 
-def _faceless(root: Path, plans: list) -> tuple:
-    """(problems, calibrated flags): every shot of the film needs at least one face verdict `qc/faces/<scene>/<key>.face.json`
-    with key `<scene>-<n>` (the still) or `<scene>-<n>-...` (a Wan clip's chain), and every such verdict must be clean."""
+def _picks(root: Path, film_no: int, sid) -> tuple:
+    """(current media, why some could not be found): `cli._scene_face_media`, the reader qc uses for the picks the film
+    would be assembled from now (the Wan chain of each Wan shot, the picked still of every other shot), each with its
+    current sha256. Imported here only: cli imports this module lazily too. A failure to read the picks is a reason."""
+    from . import cli
+    try:
+        rec = cli._record(root)
+        return cli._scene_face_media(rec, f"film-{film_no:02d}", sid)
+    except Exception as e:   # fail closed: Stop, a broken archive, a missing record, anything: the picks were not read
+        return [], [f"the current picks could not be read ({type(e).__name__}: {e})"]
+
+
+def _faceless(root: Path, film_no: int, plans: list) -> tuple:
+    """(problems, calibrated flags). Every CURRENT picked medium of every shot (the still, or each clip of a Wan chain)
+    needs `qc/faces/<scene>/<key>.face.json` that is clean AND records the sha256 of that very medium: a verdict of
+    another file (a replaced still) is stale, a medium with no verdict is missing, a chain with some clips judged is partly judged."""
     problems, flags = [], []
     if not plans:
         problems.append("faceless: the film has no shot plan, so no still was checked")
@@ -85,38 +98,75 @@ def _faceless(root: Path, plans: list) -> tuple:
         shots = sp.get("shots") or []
         if not shots:
             problems.append(f"faceless: scene {sid} has no shots")
+        media, unfound = _picks(root, film_no, sid)
+        problems += [f"faceless: scene {sid}: {why} (missing media)" for why in unfound]
+        by_shot = {}
+        for m in media:
+            by_shot.setdefault(m.get("shot"), []).append(m)
         for s in shots:
-            key = f"{sid}-{s.get('n')}"
-            files = sorted(p for p in d.glob("*.face.json") if p.name[:-len(".face.json")] == key
-                           or p.name.startswith(key + "-")) if d.is_dir() else []
-            if not files:
-                problems.append(f"faceless: shot {key} has no face verdict in {d} (an unjudged still is not faceless)")
-            for p in files:
+            n = s.get("n")
+            mine = by_shot.get(n, [])
+            if not mine and not unfound:
+                problems.append(f"faceless: shot {n} ({sid}-{n}) has no current picked medium (missing media), so nothing was judged")
+            absent, found_one = [], False
+            for m in mine:
+                key = m["key"]
+                p = d / f"{key}.face.json"
                 try:
                     doc = _read(p)
+                except FileNotFoundError:
+                    absent.append(key)
+                    continue
                 except (OSError, ValueError) as e:
-                    problems.append(f"faceless: {p.name} is unreadable ({type(e).__name__}); an unjudged still is not faceless")
+                    found_one = True
+                    problems.append(f"faceless: shot {n} {key}: the verdict {p.name} is unreadable ({type(e).__name__}); "
+                                    "an unjudged still is not faceless")
+                    continue
+                found_one = True
+                if isinstance(doc, dict) and doc.get("sha256") != m.get("sha256"):
+                    problems.append(f"faceless: shot {n} {key}: the verdict is stale (it judged sha256 "
+                                    f"{str(doc.get('sha256'))[:12]}, the current file is {str(m.get('sha256'))[:12]}); judge it again")
                     continue
                 why = _verdict_problem(doc)
                 if why:
-                    problems.append(f"faceless: shot {key} ({p.name}): {why}")
+                    problems.append(f"faceless: shot {n} {key} ({p.name}): {why}")
                     continue
                 flags.append(doc.get("thresholds_calibrated") is True)
+            if absent and found_one:
+                problems.append(f"faceless: shot {n} is partly judged: no verdict for {', '.join(absent)} "
+                                f"({len(mine) - len(absent)} of {len(mine)} judged)")
+            elif absent:
+                problems.append(f"faceless: shot {n} {', '.join(absent)} has no face verdict in {d} (missing; "
+                                "an unjudged still is not faceless)")
     return problems, flags
 
 
 # ------------------------------------------------------------------------------------------------ sensitivity
+def _reference_ids() -> list:
+    """The ids of references/series-sensitivity.json. ValueError when the skill's own list is unusable (wrong schema, no
+    items, an item without a non-empty text, an empty or repeated id): it is not a hold the owner can clear."""
+    try:
+        ref = _read(SENSITIVITY)
+    except (OSError, ValueError) as e:
+        raise ValueError(f"sensitivity: the item list {SENSITIVITY} is unreadable ({type(e).__name__}: {e})") from e
+    items = ref.get("items") if isinstance(ref, dict) else None
+    if not isinstance(ref, dict) or ref.get("schema") != SENSITIVITY_SCHEMA or not isinstance(items, list) or not items:
+        raise ValueError(f"sensitivity: {SENSITIVITY} must be {{\"schema\": \"{SENSITIVITY_SCHEMA}\", \"items\": [...]}} with items")
+    ids = []
+    for i, it in enumerate(items):
+        if (not isinstance(it, dict) or not isinstance(it.get("id"), str) or not it["id"].strip()
+                or not isinstance(it.get("text"), str) or not it["text"].strip()):
+            raise ValueError(f"sensitivity: item #{i + 1} of {SENSITIVITY} needs a non-empty id and text")
+        ids.append(it["id"])
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"sensitivity: {SENSITIVITY} repeats an id")
+    return ids
+
+
 def _sensitivity(film_dir: Path, sensitivity_path) -> tuple:
     """({item id: "open" | "cleared"}, problems). Cleared only by the owner's file {"cleared": [ids], "by", "quote"};
     a missing or malformed file clears nothing."""
-    try:
-        ref = _read(SENSITIVITY)
-        items = ref["items"]
-        if ref.get("schema") != SENSITIVITY_SCHEMA or not items:
-            raise ValueError("wrong schema or no items")
-        ids = [i["id"] for i in items]
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
-        return {}, [f"sensitivity: the item list {SENSITIVITY} is unusable ({type(e).__name__}: {e})"]
+    ids = _reference_ids()
     path = Path(sensitivity_path) if sensitivity_path else film_dir / "sensitivity.json"
     out, problems = {i: "open" for i in ids}, []
     try:
@@ -180,7 +230,7 @@ def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_
     scenes = _scenes(root, film_no)
     film_dir = root / "film" / f"film-{film_no:02d}"
     claim_problems, plans = _claims_problems(root, film_dir, film_no, scenes)
-    face_problems, flags = _faceless(root, plans)
+    face_problems, flags = _faceless(root, film_no, plans)
     sens, sens_problems = _sensitivity(film_dir, sensitivity_path)
     clear_problems = _clearance(root, clearance_path)
     calibrated = bool(flags) and all(flags)
