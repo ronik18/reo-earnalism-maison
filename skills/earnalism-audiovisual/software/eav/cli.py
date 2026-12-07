@@ -6377,6 +6377,17 @@ def _scene_face_media(rec, t, sid) -> tuple:
     return found, missing
 
 
+def _faceless_declared(out_dir, key) -> bool:
+    """Whether `<out_dir>/<key>.face.json` was written by `facegate --expect-no-face` (the operator's declaration that
+    the shot shows no person): a qc rerun keeps that declaration instead of overwriting the verdict as a plain one, which
+    the release pack would then hold. A missing, unreadable or malformed verdict declares nothing."""
+    try:
+        doc = json.loads((Path(out_dir) / f"{key}.face.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return isinstance(doc, dict) and doc.get("expect_no_face") is True
+
+
 def _scene_faces(rec, t, sid, recorded=None) -> dict:
     """Run the face gate over a scene's clips and stills into qc/faces/<scene>/ (cached by sha256) and draw the
     scene's face close-up sheet qc/<scene>-faces.jpg. `recorded`: the media film --shots recorded in the cut's meta
@@ -6416,7 +6427,8 @@ def _scene_faces(rec, t, sid, recorded=None) -> dict:
                            " (rebuild the cut with film --shots)")
             continue
         try:   # a still is named by its shot key (<scene>-<n>), a take by its own key
-            r = facegate.gate(path, out, key=key, expect_face=m.get("expect_face", False))
+            r = facegate.gate(path, out, key=key, expect_face=m.get("expect_face", False),
+                              expect_no_face=_faceless_declared(out, key) and not m.get("expect_face", False))
         except facegate.Unavailable as e:
             missing.append(f"shot {n}: {e}")
             continue
@@ -6593,6 +6605,12 @@ def cmd_facegate(args):
     if not media:
         raise Stop("no clips or stills given", "Pass clip or still files, or a folder of them")
     out = Path(args.out) if args.out else None
+    if out and args.expect_no_face and out.parent.name == "faces":   # qc/faces/<scene>: the release pack reads <scene>-<n>
+        for m in media:   # facegate has no --key: the verdict is named after the file's stem
+            if not re.fullmatch(rf"{re.escape(out.name)}-\d+[A-Za-z0-9]*(?:-c\d+)?", m.stem):
+                print(f"NOTE {m.name}: its verdict is named {m.stem}.face.json, which the release pack never reads from "
+                      f"{out}: it reads {out.name}-<n>.face.json (a still is <scene>-<n>, a clip its take key). Gate the "
+                      f"assembled film/film-NN/stills/{out.name}-<n>.png, not a pick named <key>--cN")
     failed, cal = 0, None
     for m in media:
         try:
@@ -6604,7 +6622,9 @@ def cmd_facegate(args):
             print(f"NOT RUN {m.name}: {e} (counts as a failure)")
             continue
         failed += not r["pass"]
-        print(facegate.summary_line(r) + (f" faces_found={r['faces_found']}" if args.expect_no_face else "")
+        print(facegate.summary_line(r)
+              + ((" faces_found=n/a (unreadable: no frame was judged)" if r.get("unreadable")
+                  else f" faces_found={r['faces_found']}") if args.expect_no_face else "")
               + (f" Sheet: {r['sheet']}" if r.get("sheet") else ""))
     print(f"{len(media)} file(s) gated, {failed} failed. Written beside each file (or in --out): <key>.face.json and "
           "<key>.faces.png; the media are untouched. "

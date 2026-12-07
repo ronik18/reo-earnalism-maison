@@ -159,21 +159,21 @@ def _decide(videos, small, med_pct, med_ctr) -> dict:
     return {"action": "keep", "target": None, "reason": "no format stands out and no well-watched video is under-clicked"}
 
 
-def _recorded(log: Path, prefix: str) -> bool:
-    """Whether the title log already has this week's analytics row. A missing log, an unreadable one, a blank line, a
-    damaged line or a line that is not an object is skipped, never fatal."""
+def _recorded(log: Path, prefix: str) -> str | None:
+    """The `what` of the title log's first analytics row for this week, or None when there is none. A missing log, an
+    unreadable one, a blank line, a damaged line or a line that is not an object is skipped, never fatal."""
     try:
         lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
     except OSError:
-        return False
+        return None
     for line in lines:
         try:
             row = json.loads(line)
         except ValueError:
             continue
         if isinstance(row, dict) and row.get("kind") == "other" and str(row.get("what", "")).startswith(prefix):
-            return True
-    return False
+            return str(row["what"])
+    return None
 
 
 def _record(root: Path, rep: dict, week: str) -> str:
@@ -184,9 +184,13 @@ def _record(root: Path, rep: dict, week: str) -> str:
     path.write_text(json.dumps(rep, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     log = root / "decisions.jsonl"
     prefix = f"analytics {week}:"
-    if _recorded(log, prefix):
-        return f"Decision already recorded for {week} in {log}; report rewritten, no second row."
+    first = _recorded(log, prefix)
     what = f"{prefix} {rep['decision']['action']}" + (f" ({rep['caution']})" if rep["caution"] else "")
+    if first is not None:
+        old = first[len(prefix):].strip().split(" (")[0]
+        new = what[len(prefix):].strip().split(" (")[0]
+        note = f"; decision changed {old} to {new}, first row kept" if old != new else ""
+        return f"Decision already recorded for {week} in {log}; report rewritten, no second row{note}."
     row = {"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "kind": "other",
            "what": what, "evidence": str(path), "authority": "standing delegation, owner, 5 Dec 2026"}
     with open(log, "a", encoding="utf-8") as f:

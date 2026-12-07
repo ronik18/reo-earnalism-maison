@@ -111,7 +111,7 @@ the chapter text the scripts were verified against, as UTF-8 bytes with no newli
      "manuscript_sha256": "<sha256 of the manuscript file's bytes>",
      "chapters": [{"n": 14, "file": "chapters/14.txt", "sha256": "<sha256 of that file's bytes>"}]}
 
-`--only` writes only the chosen chapters' texts and rows. Like the scripts, an existing `chapters/NN.txt` or
+`--only` writes only the chosen chapters' texts and rows (the outline lists only those episodes too). Like the scripts, an existing `chapters/NN.txt` or
 `manifest.json` is never overwritten, and everything is checked before anything is written. Film N is chapter N (the
 title holds one film per chapter, `film-14` is chapter 14), and the manifest is what binds a film's claims ledger to
 that chapter: copy `manifest.json`, `outline.md`, `chapters/` and `episodes/` unchanged into the title root, point the ledger's `source.path` at
@@ -119,6 +119,19 @@ that chapter: copy `manifest.json`, `outline.md`, `chapters/` and `episodes/` un
 prints this copy step; with `--out DIR`, from wherever DIR is named:
 
     cp -r DIR/manifest.json DIR/outline.md DIR/chapters DIR/episodes <title root>/
+
+Known limits of batched scaffolds (documented, not fixed: the scaffold never overwrites, and merging would edit another
+file's rows):
+
+- Each `--only` batch needs its own new `--out`: its `outline.md` and `manifest.json` cannot be shared with another
+  batch's. To build one title from several batches, scaffold every chapter in one run (`--only` is for a trial), or
+  merge the batches' `episodes` and `sources` entries into one `outline.md` and their `chapters` rows into one
+  `manifest.json` by hand (keep `title`, `source_ref` and a 64-hex `manuscript_sha256`) before the copy step.
+- `manuscript_sha256` is an audit field. Nothing recomputes it (the manuscript is not in the title root); it must only be
+  64 lowercase hex digits and is recorded in `release-pack.json`. The binding is the chapter row's `sha256`.
+- The release pack re-hashes only film N's chapter row and file, the one row that film's ledger is bound to. Another
+  chapter's file in `chapters/` is not read by film N's pack, so a missing or edited text of another chapter holds that
+  chapter's own pack, not this one.
 
 What is checked (a present manifest alone proves nothing; a hand-typed stub fails): `claims` and `series-pack` require
 the schema, a non-empty `title` and `source_ref`, a `manuscript_sha256` of 64 lowercase hex digits (the library
@@ -181,6 +194,13 @@ Rules (all by comparison with the book's own words):
     single-curly-quoted span (‘...’) whose opening mark does not follow a letter or digit, whose closing mark is not
     followed by one, and which holds a space or 2+ letters: the apostrophe of "don’t" or "India’s" never opens a span
     ("India’s 1998 test" has only the literal 1998).
+  - A straight-single-quoted span ('...') follows the same rules (the opening mark not after a letter or digit, the
+    closing mark not before one, a space or 2+ letters inside). A straight apostrophe cannot be told from a closing
+    mark inside a word, so the span ends at the first mark not followed by a letter or digit: 'don't go' is one span,
+    "India's 1998 test" has only the literal 1998. This errs on the side of flagging more.
+  - A dotted abbreviation of capitals (U.S., U.S.A., U.K, M.P.: two or more capitals joined by dots, the last dot
+    optional) is a label, covered by a claim text holding it as a whole token (U.S.A. is not in "U.S.A.S."). Lowercase
+    "e.g." and "i.e." are not flagged.
   - An ALL-CAPS token of 3+ ASCII capitals (NATO, ISRO, DRDO) is a label, covered by a claim text holding it as a
     whole token, case-sensitive ("Nato" in the book does not cover NATO on screen). "I", "TV" and other 2-letter
     tokens are not labels. An ALL-CAPS hedge word on screen ("REPORTEDLY") is a label too and the book's
@@ -217,7 +237,8 @@ faceless. Each `<key>.face.json` records `expect_no_face` and `faces_found` (the
 judged). A pass proves only that this classical eye-on-skin detector FOUND no face, not that none exists (a mask, a
 profile or a heavily stylised face can slip through), so the owner's pick and review of the sheet stay the gate.
 `--expect-no-face` cannot be combined with `--expect-face` (exit 2). A cached `face.json` is reused only when its
-`expect_no_face` value matches the request.
+`expect_no_face` value matches the request. The L12 lint lines for the film's shot plans are shown beside the faceless
+verdicts in the `series-pack` output (section 6).
 
 ### Shot-plan lint L12 (exists)
 
@@ -246,8 +267,20 @@ the assembled stills instead: `film --shots` links every picked still into `film
 ignored). For a Wan shot, gate the picked chain's clips (`<title>/film_clips/<job>/clips/<k>.mp4`) into the same folder. Never
 rename a pick to `<scene>-<n>`: the pick record names `<key>--cN`, and a renamed pick stops every reader of the picks.
 Re-run `film --shots` first when a pick changed since the last assembly (the old link would be judged, and the pack
-then calls the verdict stale). A rerun of `qc` rewrites the same verdict files without `expect_no_face`, and the pack
-then holds those shots: after any `qc` rerun, run the `facegate --expect-no-face` line again.
+then calls the verdict stale).
+
+Which command writes the faceless verdict: only `facegate --expect-no-face --out <title>/qc/faces/<scene>`. When that
+`--out` is a `qc/faces/<scene>` folder, `facegate` prints a `NOTE` for every file whose stem is not `<scene>-<n>` (or a
+clip's take key, `<scene>-<n>` plus letters, or `-cK`) and so would write a verdict the pack never reads, such as a pick
+named `<key>--cN`; the pack's own "no face verdict" reason also lists the other verdict files it found there. A rerun
+of `qc` rewrites the same verdict files, and it keeps the faceless declaration: a key whose existing verdict has
+`expect_no_face` true is judged again as faceless (a face still fails it), unless the shot plan names a character for
+that shot (then `expect_face` wins and the pack holds). A shot never judged with `--expect-no-face` is still judged as
+an ordinary shot by `qc`, and the pack holds it until `facegate --expect-no-face` has run. To drop a declaration,
+delete that verdict file.
+
+An unreadable image fails (`faces_found=n/a (unreadable: no frame was judged)` is printed, never a count of 0); without
+`--expect-no-face` an unreadable file is `NOT RUN` and counts as a failure.
 
 ## 5. Season release order (optional)
 
@@ -281,7 +314,7 @@ The pack holds unless all five pass:
 | Key | Passes when |
 | --- | --- |
 | `claims_ok` | the claims gate (section 3) finds no problem: ledger present, every shot plan approved and unchanged, and the series manifest (`<title>/manifest.json`, required: a missing or unreadable one holds) binds the ledger's source to film N's chapter |
-| `faceless_ok` | every CURRENT picked medium (the picked still of a still shot, every clip of a Wan chain, as `film --shots` would assemble them now) has a `qc/faces/<scene>/<key>.face.json` judged with `expect_no_face`, passing, no review finding, `faces_found` 0, at least one frame sampled, AND recording the sha256 of that very file. A replaced still (its old verdict is "stale"), a pick with no verdict ("missing"), a chain with only some clips judged ("partly judged"), an unreadable image or verdict and a pick the reader cannot find all hold |
+| `faceless_ok` | every CURRENT picked medium (the picked still of a still shot, every clip of a Wan chain, as `film --shots` would assemble them now) has a `qc/faces/<scene>/<key>.face.json` judged with `expect_no_face`, passing, no review finding, `faces_found` 0, at least one frame sampled, AND recording the sha256 of that very file. A replaced still (its old verdict is "stale"), a pick with no verdict ("missing"), a chain with only some clips judged ("partly judged"), an unreadable image or verdict, a pick the reader cannot find, and a verdict made by another face gate than the current one (its `version`, `code_sha256` or `thresholds` differ from `facegate`'s own, or are missing: "judge it again") all hold |
 | `sensitivity` | every item of `references/series-sensitivity.json` is `cleared`; the owner clears them in `film-NN/sensitivity.json` as `{"cleared": [ids], "by", "quote"}` (a missing or malformed file clears nothing) |
 | `clearance_ok` | the owner's clearance file (default `<title>/clearance.json`, an `eav.source-clearance/1` block) verifies against its evidence and the policy and covers every active region (IN, US, GB, SG, PH, TH), and its `input_sha256` equals the sha256 of the film's own script (`<title>/episodes/NN.md`, raw bytes; a missing script or any edit after clearing holds, and the pack records it as `clearance_binding {script, sha256}`); a missing or malformed file holds, with a reason starting "clearance" |
 | `script_ok` | the film's production record was built from the scripts now on disk: `<title>/record.json` holds `source.adapter.input_sha256` (what `make --series` records) as 64 lowercase hex digits, and it equals `series.scripts_sha256(<title>/outline.md)` (the outline and every episode script it names) as the files are now. A missing, unreadable or malformed record, a missing or non-hex hash of any type, a missing or unhashable outline or script, and a script edited since the film was built all hold, with a reason starting "script:"; the film must then be rebuilt from, and re-signed against, the edited scripts, and the owner's clearance re-bound. The pack records `script_binding {recorded, now}` |
@@ -291,9 +324,15 @@ partisan framing of a living leader; Kashmir, 1984, the Emergency and communal v
 reconstructions are labelled on screen; the platform's synthetic-media disclosure is the owner's step at upload; the
 defamation and speech-law read for the six active regions is the owner's clearance.
 
-`face_gate.thresholds_calibrated` and `notes` carry the face gate's own flag. While the thresholds are uncalibrated, a
-faceless pass is a screening result, not certification, and the pack says so (a note, not a hold). The pack trusts a
-verdict's recorded sha256 and does not re-run the gate, so after a gate change rerun `facegate --expect-no-face`.
+`face_gate.thresholds_calibrated` and `notes` carry the calibration status. The pack recomputes it from the
+calibration record for the current gate (`calibrate.status`: the record must match the thresholds, the labels and the
+gate's own code sha256) and never reads the verdict file's `thresholds_calibrated`; it is true only when every
+verdict is clean. `face_gate` also records the gate `version` and `code_sha256` the pack compared. While the thresholds
+are uncalibrated, a faceless pass is a screening result, not certification, and the pack says so (a note, not a hold).
+The pack does not re-run the gate: it trusts a verdict's recorded sha256 only if the verdict was made by the current
+gate (version, code, thresholds), so after any gate change rerun `facegate --expect-no-face`. The shot lint's `L12?`
+lines for the film's plans (with the ledger's `people`) are printed in the pack's notes, beside the faceless result,
+and kept in `release-pack.json` as `l12_advice`; they are advice and never hold.
 `ready_for_owner_review` means only that the owner may now review; approval, upload, publishing and scheduling stay
 with the owner.
 

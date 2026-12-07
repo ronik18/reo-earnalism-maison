@@ -470,6 +470,51 @@ def test_other_script_digits_are_digits_as_before():
     assert claims._covers("in ১৯৭১", "১৯৭১") and not claims._covers("in 1971", "১৯৭১")
 
 
+def test_bengali_digits_are_onscreen_literals_that_need_a_claim_of_the_same_digits():
+    """End to end: Bengali digits on screen are literals (`\\d` matches them), the gate asks for a claim, only the same
+    digits cover them (grouped too), and a token edge holds in that script."""
+    ch = "যুদ্ধ ১৯৭১ সালে হয়েছিল। মৃত ১,০০০ জন। The year ১৯৭১ is cited."
+    assert claims.onscreen_literals("a card ১৯৭১ and ১,০০০ and ১২") == ["১৯৭১", "১,০০০", "১২"]
+    year = _claim(kind="date", text="১৯৭১", cite="যুদ্ধ ১৯৭১ সালে হয়েছিল।")
+    dead = _claim(i="c2", kind="number", text="১,০০০", cite="মৃত ১,০০০ জন।")
+    assert _one(ch, [], "a card ১৯৭১") == ["shot s1-1: on-screen ১৯৭১ has no claim"]
+    assert _one(ch, [year], "a card ১৯৭১") == []
+    assert _one(ch, [year, dead], "a card ১৯৭১ and ১,০০০") == []
+    assert _one(ch, [year], "a card ১৯৭১ and ১,০০০") == ["shot s1-1: on-screen ১,০০০ has no claim"]
+    assert _one(ch, [dead], "a card ১৯৭১") == ["shot s1-1: on-screen ১৯৭১ has no claim"]
+    latin = _claim(kind="date", text="1971", cite="The year ১৯৭১ is cited.")
+    assert any("does not appear in its cite" in x for x in _one(ch, [latin], "a card ১৯৭১"))   # Latin digits are not these
+    assert not claims._covers("সাল ১৯৭১০", "১৯৭১") and not claims._covers("সাল ১১,০০০", "১,০০০")
+    assert claims._covers("মৃত ১,০০০ জন", "১,০০০")
+
+
+def test_straight_single_quote_spans_are_quoted_literals_but_apostrophes_are_not():
+    assert claims.onscreen_literals("a sign 'no entry' at the gate") == ["no entry"]
+    assert claims.onscreen_literals("a banner 'Quit' on the wall") == ["Quit"]
+    assert claims.onscreen_literals("the 'don't go' card") == ["don't go"]     # an apostrophe inside the span
+    assert claims.onscreen_literals("India's 1998 test") == ["1998"]           # an apostrophe in a word opens nothing
+    assert claims.onscreen_literals("don't, won't and the people's 'a'") == []
+    assert claims.onscreen_literals("the soldiers' boots, rock 'n' roll") == []
+    assert claims.onscreen_literals("the '90s and '80s") == ["90", "80"]       # only the digits, as before
+    ch = "The banner read 'no entry' that day."
+    item = _claim(kind="quote", text="'no entry'", cite="The banner read 'no entry' that day.")
+    assert _one(ch, [item], "a banner 'no entry'") == []
+    assert _one(ch, [], "a banner 'no entry'") == ["shot s1-1: on-screen no entry has no claim"]
+    assert _one(ch, [{**item, "text": "no"}], "a banner 'no entry'") != []     # a part of the span is not the span
+
+
+def test_dotted_capital_abbreviations_are_labels_that_need_a_claim():
+    assert claims.onscreen_literals("a map of the U.S.A. and U.K.") == ["U.S.A.", "U.K."]
+    assert claims.onscreen_literals("the U.S and a J.K. card") == ["U.S", "J.K."]
+    assert claims.onscreen_literals("e.g. a map, i.e. a wall, the U.S.Army") == ["U.S"]     # lowercase e.g./i.e. are not
+    assert claims.onscreen_literals("a map of the US and USA") == ["USA"]                     # undotted: as before
+    ch = "He flew to the U.S.A. in 1998."
+    item = _claim(kind="label", text="U.S.A.", cite="He flew to the U.S.A. in 1998.")
+    assert _one(ch, [item], "a map of the U.S.A.") == []
+    assert _one(ch, [], "a map of the U.S.A.") == ["shot s1-1: on-screen U.S.A. has no claim"]
+    assert not claims._covers("the U.S.A.S. team", "U.S.A.") and not claims._covers("the u.s.a. flag", "U.S.A.")
+
+
 # ----------------------------------------------------------------------------- final fix round 1: a stub manifest fails
 def _row(**over):
     m = _manifest([(1, _sha(CHAPTER))])

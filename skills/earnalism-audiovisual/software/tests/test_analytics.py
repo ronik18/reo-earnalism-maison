@@ -147,3 +147,18 @@ def test_under_ten_videos_row_says_noise_caution(tmp_path):
     assert code == 0, out
     what = _rows(root)[0]["what"]
     assert what.startswith("analytics 2026-W49: keep") and "noise" in what and "4 video(s)" in what
+
+
+def test_a_rerun_with_a_different_action_says_so_and_keeps_the_first_row(tmp_path):
+    from eav import analytics
+    root = tmp_path / "root"
+    root.mkdir()
+    rep = lambda action: {"week": "2026-W49", "decision": {"action": action}, "caution": None}
+    first = analytics._record(root, rep("keep"), "2026-W49")
+    assert first.startswith("Recorded in") and "keep" in first
+    same = analytics._record(root, rep("keep"), "2026-W49")
+    assert "no second row." in same and "decision changed" not in same
+    changed = analytics._record(root, rep("retitle"), "2026-W49")
+    assert "decision changed keep to retitle, first row kept" in changed
+    lines = (root / "decisions.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1 and "analytics 2026-W49: keep" in lines[0]

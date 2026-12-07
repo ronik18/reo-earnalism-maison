@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from eav import cli, series, seriespack, sourcerights
+from eav import calibrate, cli, facegate, series, seriespack, sourcerights
 from tests.test_claims import CHAPTER, _doc
 
 REAL_SCENE_FACE_MEDIA = cli._scene_face_media
@@ -111,7 +111,8 @@ def _bind(root, chapter_text, n=1, **over):
 def _face(root, key, scene="f01s014", **over):
     doc = {"key": key, "file": key + ".png", "kind": "still", "sha256": _sha(root, key), "sampled": 1, "pass": True,
            "needs_review": False, "expect_no_face": True, "faces_found": 0, "unreadable": False,
-           "thresholds_calibrated": False, "calibrated_on": None, **over}
+           "thresholds_calibrated": False, "calibrated_on": None, "version": facegate.VERSION,
+           "code_sha256": facegate.CODE_SHA256, "thresholds": json.loads(json.dumps(facegate.THRESHOLDS)), **over}
     d = root / "qc" / "faces" / scene
     d.mkdir(parents=True, exist_ok=True)
     (d / f"{key}.face.json").write_text(json.dumps(doc), encoding="utf-8")
@@ -595,14 +596,122 @@ def test_uncalibrated_face_gate_is_a_visible_note_not_a_certificate(title):
     assert pack["status"] == "ready_for_owner_review"
     assert pack["face_gate"]["thresholds_calibrated"] is False
     assert any("calibrat" in n.lower() and "not" in n.lower() for n in pack["notes"])
-    root2 = root
-    plan = json.loads((root2 / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))
+
+
+def _all_faces(root, plan, **over):
     for s in plan["shots"]:
         for key in _keys(s):
-            _face(root2, key, thresholds_calibrated=True, calibrated_on="cd" * 32)
-    pack = seriespack.build(root2, 1)
-    assert pack["face_gate"]["thresholds_calibrated"] is True
+            _face(root, key, **over)
+
+
+def test_a_verdict_files_own_calibrated_flag_is_not_trusted(title, monkeypatch):
+    """The verdicts say thresholds_calibrated true, but the calibration record does not match the current gate."""
+    root, _, plan = title
+    _all_faces(root, plan, thresholds_calibrated=True, calibrated_on="cd" * 32)
+    monkeypatch.setattr(calibrate, "status", lambda gate, thresholds, path=None: {"thresholds_calibrated": False,
+                                                                                   "calibrated_on": None})
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "ready_for_owner_review"          # a screening result: a note, not a hold
+    assert pack["face_gate"]["thresholds_calibrated"] is False
+    assert any("not calibrated" in n.lower() for n in pack["notes"])
+
+
+def test_calibrated_is_recomputed_from_the_record_for_the_current_gate(title, monkeypatch):
+    root, _, plan = title
+    seen = []
+
+    def status(gate, thresholds, path=None):
+        seen.append((gate, thresholds))
+        return {"thresholds_calibrated": True, "calibrated_on": "ab" * 32}
+    monkeypatch.setattr(calibrate, "status", status)
+    pack = seriespack.build(root, 1)
+    assert pack["face_gate"]["thresholds_calibrated"] is True and seen == [("face", dict(facegate.THRESHOLDS))]
     assert not any("not calibrated" in n.lower() for n in pack["notes"])
+    assert pack["face_gate"]["version"] == facegate.VERSION and pack["face_gate"]["code_sha256"] == facegate.CODE_SHA256
+    # a held pack is never called calibrated, whatever the record says
+    (root / "qc" / "faces" / "f01s014" / f"{_first_key(plan)}.face.json").unlink()
+    held = seriespack.build(root, 1)
+    assert held["status"] == "held" and held["face_gate"]["thresholds_calibrated"] is False
+
+
+@pytest.mark.parametrize("over, word", [
+    ({"version": facegate.VERSION - 1}, "version"),
+    ({"code_sha256": "0" * 64}, "code"),
+    ({"code_sha256": None}, "code"),
+    ({"thresholds": {"step": 99}}, "thresholds"),
+])
+def test_a_verdict_of_another_gate_holds(title, over, word):
+    root, _, plan = title
+    _face(root, _first_key(plan), **over)
+    pack = seriespack.build(root, 1)
+    why = [r for r in pack["reasons"] if _first_key(plan) in r]
+    assert pack["status"] == "held" and pack["faceless_ok"] is False, pack["reasons"]
+    assert len(why) == 1 and "judge it again" in why[0] and word in why[0], why
+
+
+@pytest.mark.parametrize("drop", ["version", "code_sha256", "thresholds"])
+def test_a_verdict_without_the_gate_identity_fails_closed(title, drop):
+    root, _, plan = title
+    key = _first_key(plan)
+    p = root / "qc" / "faces" / "f01s014" / f"{key}.face.json"
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    del doc[drop]
+    p.write_text(json.dumps(doc), encoding="utf-8")
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "held" and pack["faceless_ok"] is False
+
+
+def test_a_verdict_named_after_a_pick_is_found_with_a_hint(title):
+    """facegate names a verdict after the gated file's stem: <key>--c2.face.json is never read as <key>.face.json."""
+    root, _, plan = title
+    key = _first_key(plan)
+    d = root / "qc" / "faces" / "f01s014"
+    (d / f"{key}.face.json").rename(d / f"{key}--c2.face.json")
+    pack = seriespack.build(root, 1)
+    why = [r for r in pack["reasons"] if key in r and "no face verdict" in r]
+    assert pack["status"] == "held" and len(why) == 1, pack["reasons"]
+    assert f"{key}--c2.face.json" in why[0] and "stem" in why[0] and "<scene>-<n>" in why[0], why[0]
+
+
+def test_a_missing_verdict_with_no_other_files_has_no_hint(title):
+    root, _, plan = title
+    key = _first_key(plan)
+    (root / "qc" / "faces" / "f01s014" / f"{key}.face.json").unlink()
+    why = [r for r in seriespack.build(root, 1)["reasons"] if key in r and "no face verdict" in r]
+    assert len(why) == 1 and "found other verdicts" not in why[0]
+
+
+def test_l12_advice_is_shown_with_the_pack_and_is_not_a_hold(title):
+    root, _, plan = title
+    from eav import claims
+    sp = json.loads((root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))
+    want = claims.l12_advice([sp], [])
+    assert want, "the fixture's plan asks for faces in some shot, so the lint advises"
+    pack = seriespack.build(root, 1)
+    assert pack["status"] == "ready_for_owner_review"          # advice, never a hold
+    assert pack["l12_advice"] == want
+    assert any("L12?" in n and all(line in n for line in want) for n in pack["notes"]), pack["notes"]
+    saved = json.loads((root / "film" / "film-01" / "release-pack.json").read_text(encoding="utf-8"))
+    assert saved["l12_advice"] == want
+
+
+def test_l12_advice_reads_the_ledgers_people(title):
+    root, _, plan = title
+    from eav import claims
+    ledger = root / "film" / "film-01" / "claims.json"
+    doc = json.loads(ledger.read_text(encoding="utf-8"))
+    before = seriespack.build(root, 1)["l12_advice"]
+    sp = json.loads((root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))
+    doc["people"] = ["Gandhiji"]
+    ledger.write_text(json.dumps(doc), encoding="utf-8")
+    assert seriespack.build(root, 1)["l12_advice"] == claims.l12_advice([sp], ["Gandhiji"]) and len(before) >= 1
+
+
+def test_l12_lines_are_printed_by_series_pack(title):
+    root, run, plan = title
+    code, out = run("series-pack", "--root", root, "--film", 1)
+    assert code == 0, out
+    assert "L12?" in out and "asks for a face or a real person's likeness" in out, out
 
 
 def test_claims_failure_holds(title):

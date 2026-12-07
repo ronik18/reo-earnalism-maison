@@ -22,7 +22,13 @@ _CHAPTER_FILE = re.compile(r"chapters/([0-9]+)\.txt")
 # a single-curly-quoted span: the opening mark not after a word character, the closing one not before one, so the
 # apostrophe of "don\u2019t" or "India\u2019s" never opens or closes a span (the span may contain such an apostrophe)
 _SINGLE = re.compile(r"(?<!\w)\u2018([^\u2018]+?)\u2019(?!\w)")
+# a straight-single-quoted span: like _SINGLE (the opening mark not after a word character, the closing one not before one),
+# but a straight apostrophe cannot tell a closing mark from one inside a word, so the span runs to the first mark that is
+# not followed by a word character ('we don't go' is one span). Lazy and multi-line: it errs on the side of flagging more
+_STRAIGHT = re.compile(r"(?<!\w)'(.+?)'(?!\w)", re.S)
 _CAPS = re.compile(r"(?<!\w)[A-Z]{3,}(?!\w)")   # an ALL-CAPS label: 3+ ASCII capitals as a whole token (NATO, ISRO)
+# a dotted capitals abbreviation: U.S., U.S.A., U.K, M.P. (two or more capitals joined by dots; the last dot is optional)
+_DOTTED = re.compile(r"(?<!\w)[A-Z](?:\.[A-Z])+\.?(?!\w)")
 _SENTENCE_END = re.compile(r"[.?!][\"\u201d\u2019')\]]*(?=\s|$)")
 _OPENERS = "\"\u201c\u2018'(["
 _CLOSERS = "\"\u201d\u2019')]\u00bb"
@@ -61,7 +67,13 @@ def onscreen_literals(subject: str) -> list:
     - A double-quoted span ("..." or \u201c...\u201d) and a single-curly-quoted span (\u2018...\u2019) whose opening mark
       does not follow a word character, whose closing mark is not followed by one, and that holds a space or 2+ letters
       (an apostrophe inside a word, as in don\u2019t or India\u2019s, never opens a span).
-    - An ALL-CAPS token of 3+ ASCII capitals (NATO, ISRO), a label; "I" and "TV" are not."""
+    - A straight-single-quoted span ('...'), by the same rules as the curly one: the opening mark does not follow a word
+      character, the closing mark is not followed by one, and the span holds a space or 2+ letters. A straight apostrophe
+      cannot be told from a closing mark inside a word, so the span ends at the first mark not followed by a word
+      character ('don't go' is one span); this errs on the side of flagging more.
+    - An ALL-CAPS token of 3+ ASCII capitals (NATO, ISRO), a label; "I" and "TV" are not.
+    - A dotted abbreviation of capitals (U.S., U.S.A., U.K, M.P.): two or more capitals joined by dots, with or without
+      the last dot, a label covered by a claim text holding it as a whole token."""
     subject = subject or ""
     found = list(_numbers(subject)) + [(m.start(), m.group(0)) for m in _DATE.finditer(subject)]
     for m in _QUOTED.finditer(subject):
@@ -72,7 +84,12 @@ def onscreen_literals(subject: str) -> list:
         inner = m.group(1).strip()
         if inner and (re.search(r"\s", inner) or sum(ch.isalpha() for ch in inner) >= 2):
             found.append((m.start(), inner))
+    for m in _STRAIGHT.finditer(subject):
+        inner = m.group(1).strip()
+        if inner and (re.search(r"\s", inner) or sum(ch.isalpha() for ch in inner) >= 2):
+            found.append((m.start(), inner))
     found += [(m.start(), m.group(0)) for m in _CAPS.finditer(subject)]
+    found += [(m.start(), m.group(0)) for m in _DOTTED.finditer(subject)]
     return [lit for _, lit in sorted(found, key=lambda x: x[0])]
 
 
@@ -88,11 +105,13 @@ def _is_number(lit: str) -> bool:
 def _contains(hay: str, needle: str) -> bool:
     """needle in hay as a whole token: a word character, or a digit with its separators (, . /), may not touch an edge
     (1971 is not in 19710, 1,000 is not in 11,000 or 1,000,000, 998 is not in 1998, 26/11 is not in 26/11/2008).
-    Case-sensitive: NATO is not in "Nato"."""
+    Case-sensitive: NATO is not in "Nato". A dotted abbreviation (U.S.A.) may not be followed by a word character either."""
     if not needle:
         return False
     head = ("(?<!\\w)" if needle[:1].isalnum() else "") + ("(?<!\\d[.,/])" if needle[:1].isdigit() else "")
     tail = ("(?!\\w)" if needle[-1:].isalnum() else "") + ("(?![.,/]\\d)" if needle[-1:].isdigit() else "")
+    if _DOTTED.fullmatch(needle):   # U.S.A. is not in U.S.A.S.: a trailing dot does not end the token by itself
+        tail += "(?!\\w)"
     return re.search(head + re.escape(needle) + tail, hay) is not None
 
 

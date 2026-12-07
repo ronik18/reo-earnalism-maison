@@ -6,8 +6,10 @@ record (`<root>/record.json`) to have been built from the scripts now on disk: i
 The status is exactly `held` or `ready_for_owner_review` and nothing else: the pack never says, and never records, that
 anything is approved, published or scheduled. Every gate fails closed: a missing or unreadable file, a still with no
 usable face verdict, a malformed clearance or sensitivity file and an open sensitivity item each hold the pack. The
-face gate's verdicts are a screening, not a certificate: while its thresholds are not calibrated (the gate's own
-`thresholds_calibrated` flag) the pack says so. Read-only apart from `<film_dir>/release-pack.json`: no spending, no
+face gate's verdicts are a screening, not a certificate: a verdict made by another gate version or code than the current
+`facegate` (its `version` and `code_sha256`) or with other thresholds holds (judge it again), and while the thresholds are
+not calibrated the pack says so; the pack recomputes that from the calibration record (`calibrate.status`) and never
+trusts the verdict file's own `thresholds_calibrated` flag. Read-only apart from `<film_dir>/release-pack.json`: no spending, no
 provider call, no network, and the owner's files (clearance, sensitivity, claims) are never edited. The claims gate also
 requires the series manifest (`<root>/manifest.json`): the ledger's source must be the film's chapter text in it."""
 import hashlib
@@ -15,7 +17,7 @@ import json
 import re
 from pathlib import Path
 
-from . import claims, sourcerights
+from . import calibrate, claims, facegate, sourcerights
 
 SCHEMA = "eav.release-pack/1"
 SENSITIVITY_SCHEMA = "eav.series-sensitivity/1"
@@ -102,7 +104,9 @@ def _claims_problems(root: Path, film_dir: Path, film_no: int, scenes: list, man
 # ------------------------------------------------------------------------------------------------ faceless stills
 def _verdict_problem(doc) -> str | None:
     """Why one `.face.json` is not a clean faceless pass (None: it is). An unreadable still, a verdict made without
-    `expect_no_face`, a face found, a review finding and a verdict that judged no frame all fail."""
+    `expect_no_face`, a face found, a review finding and a verdict that judged no frame all fail. So does a verdict made by
+    another gate than the current one (its `version`, `code_sha256` or `thresholds` differ from `facegate`'s own): it is
+    not trusted, judge it again."""
     if not isinstance(doc, dict):
         return "its verdict is not a JSON object"
     if doc.get("unreadable"):
@@ -117,6 +121,18 @@ def _verdict_problem(doc) -> str | None:
         return f"faces_found is {doc.get('faces_found')!r}, not 0"
     if not _is_int(doc.get("sampled")) or doc["sampled"] < 1:
         return "no frame was judged"
+    return _gate_problem(doc)
+
+
+def _gate_problem(doc: dict) -> str | None:
+    """Why a verdict was not made by the current face gate (None: it was): its `version`, `code_sha256` and `thresholds`
+    must equal facegate's now. A verdict with none of them (hand-written, or from before they were recorded) fails closed."""
+    if doc.get("version") != facegate.VERSION or doc.get("code_sha256") != facegate.CODE_SHA256:
+        return (f"the verdict was made by face gate version {doc.get('version')!r}, code {str(doc.get('code_sha256'))[:12]}; "
+                f"the current gate is version {facegate.VERSION}, code {facegate.CODE_SHA256[:12]}; judge it again "
+                "(facegate --expect-no-face)")
+    if doc.get("thresholds") != json.loads(json.dumps(facegate.THRESHOLDS)):
+        return "the verdict was judged with thresholds other than the current gate's; judge it again (facegate --expect-no-face)"
     return None
 
 
@@ -133,10 +149,10 @@ def _picks(root: Path, film_no: int, sid) -> tuple:
 
 
 def _faceless(root: Path, film_no: int, plans: list) -> tuple:
-    """(problems, calibrated flags). Every CURRENT picked medium of every shot (the still, or each clip of a Wan chain)
+    """(problems, the number of clean verdicts). Every CURRENT picked medium of every shot (the still, or each clip of a Wan chain)
     needs `qc/faces/<scene>/<key>.face.json` that is clean AND records the sha256 of that very medium: a verdict of
     another file (a replaced still) is stale, a medium with no verdict is missing, a chain with some clips judged is partly judged."""
-    problems, flags = [], []
+    problems, clean = [], 0
     if not plans:
         problems.append("faceless: the film has no shot plan, so no still was checked")
     for sp in plans:
@@ -150,6 +166,11 @@ def _faceless(root: Path, film_no: int, plans: list) -> tuple:
         by_shot = {}
         for m in media:
             by_shot.setdefault(m.get("shot"), []).append(m)
+        wanted = {f"{m['key']}.face.json" for m in media}
+        stray = sorted(p.name for p in d.glob("*.face.json") if p.name not in wanted) if d.is_dir() else []
+        hint = (f"; found other verdicts there ({', '.join(stray[:6])}{', ...' if len(stray) > 6 else ''}): facegate names a "
+                "verdict after the gated file's stem and the pack reads <scene>-<n>, so gate "
+                f"film/film-{film_no:02d}/stills/<scene>-<n>.png, not a pick named <key>--cN") if stray else ""
         for s in shots:
             n = s.get("n")
             mine = by_shot.get(n, [])
@@ -178,14 +199,14 @@ def _faceless(root: Path, film_no: int, plans: list) -> tuple:
                 if why:
                     problems.append(f"faceless: shot {n} {key} ({p.name}): {why}")
                     continue
-                flags.append(doc.get("thresholds_calibrated") is True)
+                clean += 1
             if absent and found_one:
                 problems.append(f"faceless: shot {n} is partly judged: no verdict for {', '.join(absent)} "
-                                f"({len(mine) - len(absent)} of {len(mine)} judged)")
+                                f"({len(mine) - len(absent)} of {len(mine)} judged){hint}")
             elif absent:
                 problems.append(f"faceless: shot {n} {', '.join(absent)} has no face verdict in {d} (missing; "
-                                "an unjudged still is not faceless)")
-    return problems, flags
+                                f"an unjudged still is not faceless){hint}")
+    return problems, clean
 
 
 # ------------------------------------------------------------------------------------------------ sensitivity
@@ -358,6 +379,20 @@ def _scenes(root: Path, film_no: int) -> list:
         raise ValueError(f"film {film_no} is not in {root / 'plan.json'} ({type(e).__name__})") from e
 
 
+def _l12_lines(film_dir: Path, plans: list) -> list:
+    """The shot lint's `L12?` advice for the film's shot plans (`claims.l12_advice`, given the ledger's `people`), shown
+    beside the faceless verdicts. Advice only: it never holds. An unreadable ledger names no people; a lint that fails is
+    reported as one line, never raised."""
+    try:
+        people = _read(film_dir / "claims.json").get("people")
+    except (OSError, ValueError, AttributeError):
+        people = None
+    try:
+        return claims.l12_advice(plans, people if isinstance(people, list) and all(isinstance(x, str) for x in people) else [])
+    except Exception as e:   # advice must not turn into a crash, or hide the hold behind a traceback
+        return [f"L12? advice could not be computed ({type(e).__name__})"]
+
+
 def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_path: str | None = None,
           manifest_path: str | None = None) -> dict:
     """Read the film's gates and write `<film_dir>/release-pack.json`. ValueError when the film is not in plan.json.
@@ -368,15 +403,21 @@ def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_
     scenes = _scenes(root, film_no)
     film_dir = root / "film" / f"film-{film_no:02d}"
     claim_problems, plans, manifest = _claims_problems(root, film_dir, film_no, scenes, manifest_path)
-    face_problems, flags = _faceless(root, film_no, plans)
+    face_problems, clean = _faceless(root, film_no, plans)
     sens, sens_problems = _sensitivity(film_dir, sensitivity_path)
     clear_problems, binding = _clearance(root, clearance_path, film_no, manifest_path)
     script_problems, script_bind = _script_binding(root, film_no, manifest_path)
-    calibrated = bool(flags) and all(flags)
+    # recomputed from the calibration record for the current gate, never read from a verdict file's own flag
+    calibrated = bool(clean) and not face_problems and calibrate.status("face", dict(facegate.THRESHOLDS))["thresholds_calibrated"]
     notes = []
     if not calibrated:
-        notes.append("The face gate's thresholds are not calibrated (or no verdict carried that flag): a faceless pass is a "
-                     "screening result, not certification. The owner's look at the stills stands in for it.")
+        notes.append("The face gate's thresholds are not calibrated (the calibration record does not match the current gate, "
+                     "or no verdict was clean): a faceless pass is a screening result, not certification. The owner's look "
+                     "at the stills stands in for it.")
+    l12 = _l12_lines(film_dir, plans)
+    if l12:
+        notes.append("L12? advice (a face or a real person's likeness may be asked for; not a hold, read each line "
+                     "beside the faceless verdicts): " + " | ".join(l12))
     reasons = claim_problems + face_problems + sens_problems + clear_problems + script_problems
     pack = {"schema": SCHEMA, "film": film_no,
             "status": STATUS_HELD if reasons else STATUS_READY,
@@ -388,7 +429,9 @@ def build(root, film_no: int, *, clearance_path: str | None = None, sensitivity_
             "clearance_binding": binding,
             "script_ok": not script_problems,
             "script_binding": script_bind,
-            "face_gate": {"thresholds_calibrated": calibrated},
+            "face_gate": {"thresholds_calibrated": calibrated, "version": facegate.VERSION,
+                          "code_sha256": facegate.CODE_SHA256},
+            "l12_advice": l12,
             "manifest": manifest,
             "notes": notes}
     film_dir.mkdir(parents=True, exist_ok=True)
