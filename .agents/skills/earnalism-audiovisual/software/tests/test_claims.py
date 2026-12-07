@@ -1,0 +1,158 @@
+"""The claims ledger: every on-screen date, number, quotation and label traces to a verbatim cite in the book."""
+import hashlib
+import json
+
+import pytest
+
+from eav import claims
+from eav.cli import Stop  # noqa: F401  (the gate exits through it)
+
+CHAPTER = ("The court sat in 1998 and ruled. Reportedly 3,000 were killed in the riots. "
+           "He wrote, “a b”, and left the hall.")
+
+
+def _doc(items, chapter=CHAPTER, film=1):
+    return {"schema": "eav.claims/1", "film": film,
+            "source": {"path": "source/ch.txt", "sha256": hashlib.sha256(chapter.encode()).hexdigest()},
+            "people": [], "claims": items}
+
+
+def _claim(i="c1", shot="s1-1", kind="date", text="1998", cite="The court sat in 1998 and ruled.", hedge=None):
+    return {"id": i, "shot": shot, "kind": kind, "text": text, "cite": cite, "hedge": hedge}
+
+
+def _plan(subject="a map", sid="s1", n=1):
+    return {"scene_id": sid, "shots": [{"n": n, "start": 0.0, "end": 4.0, "subject": subject}]}
+
+
+def _check(items, plans=None, chapter=CHAPTER):
+    return claims.check(_doc(items, chapter), chapter, plans if plans is not None else [_plan("a ledger dated 1998")])
+
+
+def test_cite_must_be_verbatim_in_chapter():
+    out = _check([_claim(cite="The court never sat in 1998.")])
+    assert "claim c1: cite not found in the chapter" in out
+
+
+def test_text_must_appear_in_its_cite():
+    out = _check([_claim(text="1998", cite="He wrote, “a b”, and left the hall.")])
+    assert any(l.startswith("claim c1:") and "1998" in l and "cite" in l for l in out)
+
+
+def test_missing_hedge_fails():
+    item = _claim(kind="number", text="3,000", cite="Reportedly 3,000 were killed in the riots.", hedge=None)
+    plans = [_plan("a tally reading 3,000")]
+    out = _check([item], plans)
+    assert 'claim c1: drops the book\'s hedge "reportedly"' in out
+    assert _check([{**item, "hedge": "reportedly"}], plans) == []
+
+
+def test_invented_hedge_fails():
+    out = _check([_claim(hedge="allegedly")])
+    assert any("hedge" in l and "allegedly" in l for l in out)
+    out = _check([_claim(hedge="alleged")])   # a known hedge the book's words do not carry
+    assert any(l.startswith("claim c1:") and "alleged" in l for l in out)
+
+
+def test_every_onscreen_literal_needs_a_claim():
+    out = claims.check(_doc([]), CHAPTER, [_plan("a ledger page dated 1971")])
+    assert "shot s1-1: on-screen 1971 has no claim" in out
+
+
+def test_curly_quote_and_nbsp_survive_norm():
+    assert claims.norm("“a b”") == "“a b”"
+    assert claims.norm("a b") == "a b"          # NBSP is not whitespace-folded
+    assert claims.norm("a \t\n  b") == "a b"
+    straight = _claim(kind="quote", text='"a b"', cite='He wrote, "a b", and left the hall.')
+    out = _check([straight], [_plan('a card reading "a b"')])
+    assert "claim c1: cite not found in the chapter" in out
+
+
+def test_clean_ledger_passes():
+    items = [_claim(),
+             _claim("c2", kind="number", text="3,000", cite="Reportedly 3,000 were killed in the riots.", hedge="reportedly")]
+    plans = [{"scene_id": "s1", "shots": [{"n": 1, "subject": "a ledger dated 1998"}, {"n": 2, "subject": "a tally 3,000"}]}]
+    items[1]["shot"] = "s1-2"
+    assert claims.check(_doc(items), CHAPTER, plans) == []
+
+
+def test_rejects_unknown_kind_duplicate_id_unknown_shot_and_stale_source():
+    out = _check([_claim(kind="colour"), _claim(), _claim(shot="s9-1")])
+    assert any("unknown kind" in l for l in out)
+    assert any("duplicate id" in l for l in out)
+    assert any("not a shot of the film's plans" in l for l in out)
+    doc = _doc([_claim()])
+    doc["source"]["sha256"] = "0" * 64
+    assert any("sha256" in l for l in claims.check(doc, CHAPTER, [_plan("a ledger dated 1998")]))
+
+
+def test_malformed_documents_are_problem_lines_not_crashes():
+    assert claims.check({}, CHAPTER, [])
+    assert claims.check({"schema": "eav.claims/1", "claims": ["x", {"id": "c"}]}, CHAPTER, [])
+
+
+def test_onscreen_literals():
+    s = 'a card "Hello there" dated 1971, 3,000 dead, 1.5 m, year 12, room 7'
+    assert claims.onscreen_literals(s) == ["Hello there", "1971", "3,000", "1.5"]
+    assert claims.onscreen_literals("no figures") == []
+    assert "x y" in claims.onscreen_literals("sign “x y”")
+
+
+def test_hedges_are_the_fixed_list():
+    assert claims.HEDGES == ("reported", "reportedly", "claimed", "alleged", "according to", "estimated",
+                             "said to", "about", "nearly", "roughly")
+
+
+# ----------------------------------------------------------------------------- CLI
+def _cli_title(tmp_path):
+    from tests.test_shotplan import _title
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    (root / "source").mkdir()
+    (root / "source" / "ch.txt").write_text(CHAPTER, encoding="utf-8")
+    return root, run
+
+
+def _write(root, doc):
+    (root / "film" / "film-01" / "claims.json").write_text(json.dumps(doc), encoding="utf-8")
+
+
+def test_claims_cli_exits_5_on_a_bad_ledger_and_0_on_a_good_one(tmp_path):
+    root, run = _cli_title(tmp_path)
+    plan = json.loads((root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))
+    sid = f"f01s014-{plan['shots'][0]['n']}"
+    good = _doc([])
+    assert not any(claims.onscreen_literals(s.get("subject") or "") for s in plan["shots"]), "fixture grew a literal"
+    _write(root, good)
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 0, out
+    bad = _doc([_claim(shot=sid, cite="not in the chapter")])
+    _write(root, bad)
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 5 and "claim c1: cite not found in the chapter" in out
+
+
+def test_claims_cli_missing_shot_plan_is_a_problem_line(tmp_path):
+    root, run = _cli_title(tmp_path)
+    (root / "film" / "film-01" / "shots" / "f01s014.json").unlink()
+    _write(root, _doc([]))
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 5 and "scene f01s014" in out and "Traceback" not in out
+    (root / "film" / "film-01" / "shots" / "f01s014.json").write_text("{not json", encoding="utf-8")
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert code == 5 and "scene f01s014" in out
+
+
+def test_claims_cli_prints_l12_advice_for_people_without_failing(tmp_path):
+    root, run = _cli_title(tmp_path)
+    p = root / "film" / "film-01" / "shots" / "f01s014.json"
+    plan = json.loads(p.read_text(encoding="utf-8"))
+    plan["shots"][0]["subject"] = "Zorbalina Quint at a desk"
+    p.write_text(json.dumps(plan), encoding="utf-8")
+    # the edit voids the approval hash, so an approved-plan refusal is a problem line; the advice still prints
+    doc = _doc([])
+    doc["people"] = ["Zorbalina Quint"]
+    _write(root, doc)
+    code, out = run("claims", "--root", root, "--film", 1)
+    assert "L12?" in out
