@@ -1,13 +1,77 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 751904,
+      "path": "f01s004-5.depth.png",
+      "sha256": "a2f56db5c42bc7e85342ddd9eba48da4de8b29f04c2b797fa0f9b003026c9ff1"
+    },
+    {
+      "bytes": 715765,
+      "path": "f01s006-1.depth.png",
+      "sha256": "340cf8a5560e999307c722f5e36c25ba2567e0c4f3283b7468ebf032de7bbe76"
+    },
+    {
+      "bytes": 957586,
+      "path": "f01s008-3.depth.png",
+      "sha256": "1dafdebed9071463d046b229ecd7d0139127e1c5ea7b2de08c2f9b0c6a6ea170"
+    },
+    {
+      "bytes": 778290,
+      "path": "f01s012-3.depth.png",
+      "sha256": "4f80554bff87508fc19a53677b8c889e1cfca0846d474c897aef269f76d5a967"
+    },
+    {
+      "bytes": 833065,
+      "path": "f01s021-11.depth.png",
+      "sha256": "a1cb63f06ecad5b3137ba8de38e06be8ea3dd3843458f42cf4b43a2a881f3bc3"
+    },
+    {
+      "bytes": 724060,
+      "path": "f01s023-11.depth.png",
+      "sha256": "cb0c1eea1d0756b2726643620ad2f1efbf66440991e51fe02c3710ecdf061aba"
+    },
+    {
+      "bytes": 849497,
+      "path": "f01s024-10.depth.png",
+      "sha256": "af2e7702054011c6a1481168be9ac79e36fefb9394fab6baa701c2b65bb9a21a"
+    },
+    {
+      "bytes": 6784133,
+      "path": "inputs.zip",
+      "sha256": "9f4651c1bb294a6265b156224e719efd7fcf292537d29bbd0526738053c56bb7"
+    },
+    {
+      "bytes": 1783,
+      "path": "manifest.json",
+      "sha256": "764d43e90583a11fdaa3da12949d78e452c24e15052b0863766d2578791f6d83"
+    },
+    {
+      "bytes": 96,
+      "path": "sessions.jsonl",
+      "sha256": "f71768ed9af69449226e454cc1f2c5f4e5dcd57ac513b4dff526d866d7fa9605"
+    }
+  ],
+  "finished_at": "2026-12-08T12:01:54+00:00",
   "gpu": "A100-40GB",
   "job_id": "film-clips-thakurda-depth-redo",
+  "modal_contacted_at": "2026-12-08T12:00:55+00:00",
   "pending_run_id": "film-clips-thakurda-depth-redo#1",
   "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-depth-redo/run-1/",
   "requested_at": "2026-12-08T11:56:48+00:00",
+  "run": {
+    "error": null,
+    "run_id": "film-clips-thakurda-depth-redo#1",
+    "seconds": 34.148951702999966,
+    "status": "ok",
+    "usd": 0.6306259019713167
+  },
   "running_at": "2026-12-08T12:00:49+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 34.148951702999966,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.6306259019713167,
   "worst_case_usd": 2.623344
 }
