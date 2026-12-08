@@ -1,0 +1,74 @@
+{
+  "bed": "f01s025.bed.e42633ec2d37.wav",
+  "bed_sha256": "e42633ec2d3753899cd44cf2285aab4fb8b5a6945fbc8898b66eff3d95ab8ed9",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 55.857,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -40.58,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "lamp flame"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+        "sfx": "lamp flame",
+        "start": 0.0
+      },
+      {
+        "at": 41.824,
+        "dur": 3.913,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -40.58,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "water lapping"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/water-lapping.wav",
+        "sfx": "water lapping",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [
+    "0de92bfc9f80a976a324e719b2790cd3e8ffa153027ecd904b6ad09be7234ad3",
+    "c2fd47bbe8bc1df2ad5d138e030b78ebd87c267f4708709ccb459723c69c1f15"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 40.0,
+  "peak_limited_db": 0.4,
+  "scene": "f01s025",
+  "seconds": 55.857,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s025-drone-743548109",
+    "phrase": "f01s025-phrase-743548111",
+    "solo": "f01s025-solo-743548110"
+  },
+  "stems_job": "music-f01s025-vcsl",
+  "tail": "f01s025.tail.wav",
+  "true_peak": -2.9,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s025.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "52f0df76ded866589b7a56a0a805e70906a1a24bb9891e40e7041c55f813a5c2",
+  "voided_keep": []
+}

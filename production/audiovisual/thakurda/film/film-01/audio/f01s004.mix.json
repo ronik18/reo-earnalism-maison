@@ -1,0 +1,107 @@
+{
+  "bed": "f01s004.bed.bffeab2117cd.wav",
+  "bed_sha256": "bffeab2117cd277b600b8cfb2fed4514b8652110a5564a8f5a29047922f15827",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 63.751,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -40.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "lamp flame"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+        "sfx": "lamp flame",
+        "start": 0.0
+      },
+      {
+        "at": 37.812,
+        "dur": 7.554,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -40.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "rain and wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/rain-and-wind.wav",
+        "sfx": "rain and wind",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 45.216,
+        "dur": 2.01,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -37.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "coins clinking"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/coins-clinking.wav",
+        "sfx": "coins clinking"
+      },
+      {
+        "at": 50.837,
+        "dur": 2.01,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -37.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "coins clinking"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/coins-clinking.wav",
+        "sfx": "coins clinking"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "182f3d306f2a1b9a9947ad53ed59292ee1c898de5c6f4eba9aa82fd76107afd7",
+    "f9191fa4689a11b258539ef515eead63dd20ee5dcb1965defb5aa4fbec6bdfa3"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 54.0,
+  "peak_limited_db": 0.0,
+  "scene": "f01s004",
+  "seconds": 63.751,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s004-drone-743548109",
+    "phrase": "f01s004-phrase-743548111",
+    "solo": "f01s004-solo-743548110"
+  },
+  "stems_job": "music-f01s004-vcsl",
+  "tail": "f01s004.tail.wav",
+  "true_peak": -3.0,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s004.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "0fbf3eb7c8525f9b16e5dee56f253c9045e243ba14a2017e656f06c9af74a561",
+  "voided_keep": []
+}

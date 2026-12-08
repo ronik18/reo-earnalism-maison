@@ -1,0 +1,58 @@
+{
+  "bed": "f01s007.bed.22de031b9450.wav",
+  "bed_sha256": "22de031b94503fc45527b21a9fb770a19d35634e0d4453e8d1bf70be80beab56",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 47.589,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.61,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "lane ambience"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+        "sfx": "lane ambience",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [
+    "186ae42847303d21b9fa32a824514a919434e48649e929ec00fea32506c4ff9c",
+    "5dd81356bd16c266ef0270181a299d98034b25ec2a00fc3c42fc81b78b0de865",
+    "c593aadd9614b46460a1a69d2eaeef8edbfdfbae65f94a7818575dda68807447"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 40.0,
+  "peak_limited_db": 0.8,
+  "scene": "f01s007",
+  "seconds": 47.589,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s007-drone-743548109",
+    "phrase": "f01s007-phrase-743548111",
+    "solo": "f01s007-solo-743548110"
+  },
+  "stems_job": "music-f01s007-vcsl",
+  "tail": "f01s007.tail.wav",
+  "true_peak": -2.8,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s007.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "a114cbf18246509df5b3c17c4d57c35271c6845e618a35e2bb86776e8b4080d0",
+  "voided_keep": []
+}

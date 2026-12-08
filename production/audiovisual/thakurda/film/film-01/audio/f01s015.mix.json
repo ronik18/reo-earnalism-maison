@@ -1,0 +1,57 @@
+{
+  "bed": "f01s015.bed.2696fbf89017.wav",
+  "bed_sha256": "2696fbf8901789446815984fc9839c29bf82735564b2d25dffe3c729b449ee28",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 52.293,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.12,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "distant morning birds, quiet lane"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/distant-morning-birds-quiet-lane.wav",
+        "sfx": "distant morning birds, quiet lane",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [
+    "0758f67a70cc49006cfc89b2d0009a34ae129704c1b6d6931bca6cdf8aea50a9",
+    "a10724e6963e3538ffaa2a74f616660512af1a2112111ce25579e1dd99970cfd"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 36.8,
+  "peak_limited_db": 0.3,
+  "scene": "f01s015",
+  "seconds": 52.293,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s015-drone-743548109",
+    "phrase": "f01s015-phrase-743548111",
+    "solo": "f01s015-solo-743548110"
+  },
+  "stems_job": "music-f01s015-vcsl",
+  "tail": "f01s015.tail.wav",
+  "true_peak": -2.8,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s015.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "2a188b6f56d8da203980fb12b56abb2a990dcc9c7ea80d48ea0b4befa6096c01",
+  "voided_keep": []
+}

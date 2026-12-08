@@ -1,0 +1,91 @@
+{
+  "bed": "f01s011.bed.683d5b286e4e.wav",
+  "bed_sha256": "683d5b286e4efc7f940a48baf0acec3385088e72fd661594c09214e2780fa473",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 84.455,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.25,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "day room tone"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/day-room-tone.wav",
+        "sfx": "day room tone",
+        "start": 0.0
+      },
+      {
+        "at": 0.0,
+        "dur": 11.475,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.25,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "lamp flame"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+        "sfx": "lamp flame",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 25.532,
+        "dur": 2.187,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.25,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "fingers tapping wood"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/fingers-tapping-wood.wav",
+        "sfx": "fingers tapping wood"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "78a471259269650a7c252dfc770af3bbcb6eb6e26358dc94ac262c8e5850e541",
+    "aa0005d9769489fc0f44303d9998240a3528e079c9027efdcffdc8ed141ebd06"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 70.0,
+  "peak_limited_db": 0.2,
+  "scene": "f01s011",
+  "seconds": 84.455,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s011-drone-743548109",
+    "phrase": "f01s011-phrase-743548111",
+    "solo": "f01s011-solo-743548110"
+  },
+  "stems_job": "music-f01s011-vcsl",
+  "tail": "f01s011.tail.wav",
+  "true_peak": -2.9,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s011.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "fe42eba2d391ba3e5f1c4ea815a1df54b5406d10cb3f9529204646cdee082be8",
+  "voided_keep": []
+}

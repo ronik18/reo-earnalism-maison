@@ -1,0 +1,74 @@
+{
+  "bed": "f01s027.bed.c1354a9579ca.wav",
+  "bed_sha256": "c1354a9579cabc0102fa85e567e3ed3b38a6af23b02bd1c168ae7d1897536f52",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 31.359,
+        "dur": 40.205,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -42.85,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "lane ambience"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+        "sfx": "lane ambience",
+        "start": 0.0
+      },
+      {
+        "at": 58.274,
+        "dur": 13.29,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -42.85,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "low men's chuckles"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/low-mens-chuckles.wav",
+        "sfx": "low men's chuckles",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [
+    "bbd58cfa14019ceb8dcb1b9531b87328620f2176f4659cbd7d3502aa4757ff11",
+    "f969e011867f469a3fffc9de85a517988ac0ed2a80bc95766e3abc4dfd1e474c"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 55.1,
+  "peak_limited_db": 2.3,
+  "scene": "f01s027",
+  "seconds": 71.564,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s027-drone-743548109",
+    "phrase": "f01s027-phrase-743548111",
+    "solo": "f01s027-solo-743548110"
+  },
+  "stems_job": "music-f01s027-vcsl",
+  "tail": "f01s027.tail.wav",
+  "true_peak": -2.8,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s027.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "1b750f13121ff0732fb6baa703b7383a2334589ad7239d740aec456388f09771",
+  "voided_keep": []
+}

@@ -1,0 +1,57 @@
+{
+  "bed": "f01s023.bed.5a2763f90bbf.wav",
+  "bed_sha256": "5a2763f90bbf890caa720f5b596d570386a951d534186bdcd455d052a5ae4b08",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 11.165,
+        "dur": 41.279,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -40.18,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "soft sobbing"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/soft-sobbing.wav",
+        "sfx": "soft sobbing",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [
+    "7942804c0d6e934d6fa0a42aa3f7131acbe5781178f3d64311acf634e2996878",
+    "c0f3cc5f65182b8c42884f3d40fe3948337a6ebccc44ca2ef2c71c11c2d16221"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 37.4,
+  "peak_limited_db": 0.0,
+  "scene": "f01s023",
+  "seconds": 52.444,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s023-drone-743548109",
+    "phrase": "f01s023-phrase-743548111",
+    "solo": "f01s023-solo-743548110"
+  },
+  "stems_job": "music-f01s023-vcsl",
+  "tail": "f01s023.tail.wav",
+  "true_peak": -3.1,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s023.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "bece317db08502295a9ced38310d5613b55c659fccfc295b2e8f61a1ea22aabe",
+  "voided_keep": []
+}

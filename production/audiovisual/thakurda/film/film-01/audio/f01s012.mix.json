@@ -1,0 +1,107 @@
+{
+  "bed": "f01s012.bed.b4238ed0424c.wav",
+  "bed_sha256": "b4238ed0424cd571e1cefe0bb836fcb23bd71ea8b526210a25e67ffef7d0bd37",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 70.45,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -40.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "day room tone"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/day-room-tone.wav",
+        "sfx": "day room tone",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 9.354,
+        "dur": 4.44,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -37.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "cannon fire"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/cannon-fire.wav",
+        "sfx": "cannon fire"
+      },
+      {
+        "at": 14.044,
+        "dur": 1.8,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -37.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "bird chirp"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/bird-chirp.wav",
+        "sfx": "bird chirp"
+      },
+      {
+        "at": 38.02,
+        "dur": 6.4,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -37.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "rockfall"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/rockfall.wav",
+        "sfx": "rockfall"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "280702b37c0d50ce71545070bb3ae0f4ee1f56058e39d6ff16df4d56b7a30bc0",
+    "07447cf4348cd4a7cad1d5cdce808a875e07f207a58d728423f640ea58405df9",
+    "8e204eac17a718e1dc5cdde5ea5877242b30734c6d8110368ba7719fe3c31316"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 58.6,
+  "peak_limited_db": 0.5,
+  "scene": "f01s012",
+  "seconds": 70.45,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s012-drone-743548109",
+    "phrase": "f01s012-phrase-743548111",
+    "solo": "f01s012-solo-743548110"
+  },
+  "stems_job": "music-f01s012-vcsl",
+  "tail": "f01s012.tail.wav",
+  "true_peak": -2.9,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s012.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "7f582bf6ac973dad6be4863f7baebd88e96409a33148a790fb5e6b21b21fb074",
+  "voided_keep": []
+}

@@ -1,0 +1,74 @@
+{
+  "bed": "f01s008.bed.50849c152254.wav",
+  "bed_sha256": "50849c1522543d2498f4c3fb8d7188c621512ec00f2fcc61f6f23cc9148c1310",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 19.368,
+        "dur": 24.044,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.86,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "crowd murmur"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/crowd-murmur.wav",
+        "sfx": "crowd murmur",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 30.146,
+        "dur": 2.216,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.86,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "paper rustle"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/paper-rustle.wav",
+        "sfx": "paper rustle"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "351435da41e2fc6407a50454cf7a3e3b06ed407f3e5b7a385fcb2d749b1c3354",
+    "a34bc9dd511f03cebd231ebd89511f556c57e37ac7d5de7d82e9e84dde27e8bb"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 33.2,
+  "peak_limited_db": 1.0,
+  "scene": "f01s008",
+  "seconds": 43.412,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s008-drone-743548109",
+    "phrase": "f01s008-phrase-743548111",
+    "solo": "f01s008-solo-743548110"
+  },
+  "stems_job": "music-f01s008-vcsl",
+  "tail": "f01s008.tail.wav",
+  "true_peak": -2.9,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s008.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "ba859b15cdbdcc88723fdd66e491ccd80bc39aa078883e4bbc64a529b0f358cb",
+  "voided_keep": []
+}

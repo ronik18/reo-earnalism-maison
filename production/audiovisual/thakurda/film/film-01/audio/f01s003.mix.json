@@ -1,0 +1,57 @@
+{
+  "bed": "f01s003.bed.ea43e4eba37c.wav",
+  "bed_sha256": "ea43e4eba37ca1f1decbfec41e87314c9523569132672f0de5bb8fbec2803e4d",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 10.649,
+        "dur": 58.999,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -40.57,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "lamp flame"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+        "sfx": "lamp flame",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [
+    "0aca8c3e278b8b5b63a5ad8c4306ff70fc0bd47a3dc4d30f9d0f7fbc46f2a699",
+    "b44c05f21c0e1fbd8589d6496eeb4f5e0e6ca7dea9d77c000e14e4d2780d6a2c"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 52.6,
+  "peak_limited_db": 0.6,
+  "scene": "f01s003",
+  "seconds": 69.648,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s003-drone-743548109",
+    "phrase": "f01s003-phrase-743548111",
+    "solo": "f01s003-solo-743548110"
+  },
+  "stems_job": "music-f01s003-vcsl",
+  "tail": "f01s003.tail.wav",
+  "true_peak": -2.8,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s003.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "aa1ed282598ac546036cef7062ef481c092701ca9081e95e224b2b4e5b3bf2ee",
+  "voided_keep": []
+}

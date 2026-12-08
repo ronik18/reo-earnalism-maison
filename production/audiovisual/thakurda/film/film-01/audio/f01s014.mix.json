@@ -1,0 +1,107 @@
+{
+  "bed": "f01s014.bed.541417260c7e.wav",
+  "bed_sha256": "541417260c7ee7c33d07a20cadb1db7a0ccfcebfb9ade431a14c969ff7ee2eba",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 47.206,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.3,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "distant morning birds, quiet lane"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/distant-morning-birds-quiet-lane.wav",
+        "sfx": "distant morning birds, quiet lane",
+        "start": 0.0
+      },
+      {
+        "at": 45.206,
+        "dur": 2.0,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.3,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "pigeons cooing"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/pigeons-cooing.wav",
+        "sfx": "pigeons cooing",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 8.343,
+        "dur": 3.841,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.3,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "brass balance creak"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/brass-balance-creak.wav",
+        "sfx": "brass balance creak"
+      },
+      {
+        "at": 31.186,
+        "dur": 4.0,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.3,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "brass balance creak"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/brass-balance-creak.wav",
+        "sfx": "brass balance creak"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "7efd171b11385eecbd8294b598198da13e8517c978cacc410289af60d7f81b38",
+    "56b494a6f463e9f5b0c08959e2e4575da5c46765d2ad57af311aaef636f102fa"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 37.5,
+  "peak_limited_db": 1.0,
+  "scene": "f01s014",
+  "seconds": 47.206,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s014-drone-743548109",
+    "phrase": "f01s014-phrase-743548111",
+    "solo": "f01s014-solo-743548110"
+  },
+  "stems_job": "music-f01s014-vcsl",
+  "tail": "f01s014.tail.wav",
+  "true_peak": -2.7,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s014.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "9f78ed979b44cf0855fbd62afec3d226926f5516546d7205f53c1a95d6effac4",
+  "voided_keep": []
+}

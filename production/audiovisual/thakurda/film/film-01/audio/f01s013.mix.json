@@ -1,0 +1,90 @@
+{
+  "bed": "f01s013.bed.261d73914af0.wav",
+  "bed_sha256": "261d73914af00b116673c1684c3f54e8e4a5440c1a253e3d10478be9bd345e80",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 45.541,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.01,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "lane ambience"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+        "sfx": "lane ambience",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 22.672,
+        "dur": 4.128,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.01,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "footsteps on brick"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/footsteps-on-brick.wav",
+        "sfx": "footsteps on brick"
+      },
+      {
+        "at": 35.226,
+        "dur": 2.361,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.01,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "footsteps on brick"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/footsteps-on-brick.wav",
+        "sfx": "footsteps on brick"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "e8fa6fba5d8019a76bf801dd774f4e05c8536fe190b50f0556c76b7872a4a8f7",
+    "8856e46278cc3fc6ac2c8a64eaa9d7abbe84b379a027bc290a43e7e8e5a6db83"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 38.2,
+  "peak_limited_db": 0.9,
+  "scene": "f01s013",
+  "seconds": 45.541,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s013-drone-743548109",
+    "phrase": "f01s013-phrase-743548111",
+    "solo": "f01s013-solo-743548110"
+  },
+  "stems_job": "music-f01s013-vcsl",
+  "tail": "f01s013.tail.wav",
+  "true_peak": -2.7,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s013.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "8db7da08d086feef1142cfd79bfa0b79df4e3e79e1324d2366382fc9e729e6de",
+  "voided_keep": []
+}

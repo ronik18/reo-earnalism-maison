@@ -1,0 +1,106 @@
+{
+  "bed": "f01s020.bed.4a1390644adc.wav",
+  "bed_sha256": "4a1390644adcd85dba7e1f427dab8410cbd16fb3ad32639b38d3911c4d22adcc",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 12.901,
+        "dur": 51.435,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -41.33,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "noon hush (distant crow, cicada)"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/noon-hush-distant-crow-cicada.wav",
+        "sfx": "noon hush (distant crow, cicada)",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 21.831,
+        "dur": 4.43,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.33,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "carriage wheels and hooves"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/carriage-wheels-and-hooves.wav",
+        "sfx": "carriage wheels and hooves"
+      },
+      {
+        "at": 46.375,
+        "dur": 3.579,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.33,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "hurried footsteps on bare floor"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/hurried-footsteps-on-bare-floor.wav",
+        "sfx": "hurried footsteps on bare floor"
+      },
+      {
+        "at": 62.886,
+        "dur": 1.45,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -38.33,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "horse stamp and harness"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/horse-stamp-and-harness.wav",
+        "sfx": "horse stamp and harness"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "739a5c4ffcaaadfb965c384b79b37251d1f69335090015f4e03a03838e6ada03",
+    "2fd0105ab544b8d475d1fb3fc739fc5e058ba56fe955bfca9ecca91de661b17e"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 50.0,
+  "peak_limited_db": 0.9,
+  "scene": "f01s020",
+  "seconds": 64.336,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s020-drone-743548109",
+    "phrase": "f01s020-phrase-743548111",
+    "solo": "f01s020-solo-743548110"
+  },
+  "stems_job": "music-f01s020-vcsl",
+  "tail": "f01s020.tail.wav",
+  "true_peak": -2.8,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s020.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "52da64ba685b9693ef1cc6aa3a71e41f0d53084df680d66d17d3c0931f596d2a",
+  "voided_keep": []
+}

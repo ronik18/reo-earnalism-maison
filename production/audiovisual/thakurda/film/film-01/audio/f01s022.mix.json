@@ -1,0 +1,90 @@
+{
+  "bed": "f01s022.bed.9681d86f704d.wav",
+  "bed_sha256": "9681d86f704d85e4cb42de65fb94c7a243f88871e05d5873d5a17a7b83df4e01",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 38.048,
+        "dur": 22.915,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -40.82,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "noon hush (distant crow, cicada)"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/noon-hush-distant-crow-cicada.wav",
+        "sfx": "noon hush (distant crow, cicada)",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 23.412,
+        "dur": 2.703,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -37.82,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "horse stamp and harness"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/horse-stamp-and-harness.wav",
+        "sfx": "horse stamp and harness"
+      },
+      {
+        "at": 38.598,
+        "dur": 3.89,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -37.82,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "horse harness jingle"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/horse-harness-jingle.wav",
+        "sfx": "horse harness jingle"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "b52f22001149e7d07a6ac50cb444274f372db474091aef9700de0b08df9365c4",
+    "88d5c964761fca75a6ba00b0b43ba6365565fa8f2d7421cbd816ea913e2e5173"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 45.4,
+  "peak_limited_db": 0.0,
+  "scene": "f01s022",
+  "seconds": 60.963,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s022-drone-743548109",
+    "phrase": "f01s022-phrase-743548111",
+    "solo": "f01s022-solo-743548110"
+  },
+  "stems_job": "music-f01s022-vcsl",
+  "tail": "f01s022.tail.wav",
+  "true_peak": -3.0,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s022.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "5be4d938372eb438e24b2e4394f0f5a6b99814c94d0c48c0f2c9b31c6cd02d37",
+  "voided_keep": []
+}

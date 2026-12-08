@@ -1,0 +1,74 @@
+{
+  "bed": "f01s006.bed.afeb132bdbf7.wav",
+  "bed_sha256": "afeb132bdbf7db5c0fa1f03b31943def6e241d02442d5007525e9bf39864e63c",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 41.81,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -42.06,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "lane ambience"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+        "sfx": "lane ambience",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 15.275,
+        "dur": 0.98,
+        "fin": 0.02,
+        "fout": 0.49,
+        "gain_db": -39.06,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
+          "title": "cloth flap"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/cloth-flap.wav",
+        "sfx": "cloth flap"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [
+    "c23190126fcb3b90c67e0a9688ad8e7dbf7c78d907a56c3e77ad8eed816f486b",
+    "5f750ca21d332af22ef4106bb5e53bf8084ccb08d7ecd97b8f2354da2034dab2"
+  ],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 34.35,
+  "peak_limited_db": 1.6,
+  "scene": "f01s006",
+  "seconds": 41.81,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s006-drone-743548109",
+    "phrase": "f01s006-phrase-743548111",
+    "solo": "f01s006-solo-743548110"
+  },
+  "stems_job": "music-f01s006-vcsl",
+  "tail": "f01s006.tail.wav",
+  "true_peak": -2.7,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s006.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "2074af523cb7b2bfa39914c44bb58310b2b6813cba09178d608aff12e5b3a30b",
+  "voided_keep": []
+}
