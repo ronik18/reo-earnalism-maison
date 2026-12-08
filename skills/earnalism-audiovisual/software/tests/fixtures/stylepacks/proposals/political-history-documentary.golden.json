@@ -5,7 +5,7 @@
    "cast": "79c69446042216e5eeecb042a55955c804341dcc68395defbc8f45ca84f42d17",
    "plan": "432fd76c3d73b337a7738469516121871f2eb795eeebd2bf5a79e4ca9668f432",
    "roster": "8528ca724eece24c013e08fcd6545ced8856733f887d462842954acefc06dc42",
-   "style_pack": "622333dcd5901e215e6543e02beb4320d475615a585ad057896384c83f674445"
+   "style_pack": "5d4d6a2d9d18241dc476b0c7c1a30bfe12b47862bc35bab11317be77c9bbf78a"
   },
   "complete": true,
   "decision": null,
@@ -42,7 +42,7 @@
   "bound": {
    "cast": "e12a9d639c30265660c415ce0bcc086f4311e9c79979b1cec3e6fa089c5b789d",
    "plan": "a52f5dd81fe00e63146a5d562617c1824a3d34110b745b12250942ddacb557ba",
-   "style_pack": "622333dcd5901e215e6543e02beb4320d475615a585ad057896384c83f674445"
+   "style_pack": "5d4d6a2d9d18241dc476b0c7c1a30bfe12b47862bc35bab11317be77c9bbf78a"
   },
   "decision": null,
   "edges": {
@@ -94,7 +94,7 @@
  "style_pack": {
   "alternatives": [],
   "bound": {
-   "treatment": "cc931fa3d255e0fd669b83abb0db54352859fc8f3b03eba2d3b9cf5398e96873"
+   "treatment": "e629ba114dc0edaa0b7b23935c97f647a0297ac7e0cfc868c11a23998e652b21"
   },
   "decision": null,
   "proposed": {
@@ -197,12 +197,12 @@
     "version": "1",
     "visual": {
      "anchors": {
-      "framing": "wide frames of maps and documents, objects, architecture and landscapes, hands, silhouettes and the backs of heads at a distance",
+      "framing": "full-bleed wide frames of maps and documents, objects, architecture and landscapes, silhouettes at a distance",
       "light": "flat archive light with a soft lamp glow",
-      "palette": "muted ochre, ink-blue, newsprint grey",
+      "palette": "muted ochre, ink-blue, ash grey",
       "texture": "aged paper grain, ink lines and folded map creases"
      },
-     "prompt_prefix": "Archival maps with animated routes, period papers and documents, a rifle, a wireless set, a briefcase, architecture, landscapes, hands and backs of heads at a distance, silhouettes, instruments, timelines, muted ochre, ink-blue and newsprint grey, wide frames."
+     "prompt_prefix": "Archival maps with animated routes, period papers and documents, architecture, landscapes, silhouettes, instruments, timelines, muted ochre, ink-blue and ash grey, full-bleed wide frames, blank unlettered maps and paper."
     },
     "voices": {
      "narrator": {
@@ -237,7 +237,7 @@
    },
    "pack": "political-history-documentary",
    "path": "references/style-packs/political-history-documentary.json",
-   "sha256": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a"
+   "sha256": "dfd305b5222c02edf9903970cc54e524bdd75d702da0276a639a8a00527c7a15"
   },
   "reasons": [
    "the style pack follows the proposed treatment (fable); the owner confirms both in one step"
@@ -260,7 +260,7 @@
     "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
     "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
     "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
-    "political-history-documentary": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a",
+    "political-history-documentary": "dfd305b5222c02edf9903970cc54e524bdd75d702da0276a639a8a00527c7a15",
     "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
    },
    "source": "59d5148869970fcc10db627e537706e5134f7007be6f68d578a744ac4b613837"

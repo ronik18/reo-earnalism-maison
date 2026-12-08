@@ -28,11 +28,11 @@
     }
   },
   "visual": {
-    "prompt_prefix": "Archival maps with animated routes, period papers and documents, a rifle, a wireless set, a briefcase, architecture, landscapes, hands and backs of heads at a distance, silhouettes, instruments, timelines, muted ochre, ink-blue and newsprint grey, wide frames.",
+    "prompt_prefix": "Archival maps with animated routes, period papers and documents, architecture, landscapes, silhouettes, instruments, timelines, muted ochre, ink-blue and ash grey, full-bleed wide frames, blank unlettered maps and paper.",
     "anchors": {
-      "palette": "muted ochre, ink-blue, newsprint grey",
+      "palette": "muted ochre, ink-blue, ash grey",
       "light": "flat archive light with a soft lamp glow",
-      "framing": "wide frames of maps and documents, objects, architecture and landscapes, hands, silhouettes and the backs of heads at a distance",
+      "framing": "full-bleed wide frames of maps and documents, objects, architecture and landscapes, silhouettes at a distance",
       "texture": "aged paper grain, ink lines and folded map creases"
     }
   },
