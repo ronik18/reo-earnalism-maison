@@ -75,14 +75,18 @@ class Trailer:
     def _framed(self, page: Image.Image, t: float):
         """A site page as a paper sheet with a gold hairline, scrolling gently down."""
         frame = self.bg.copy()
-        fw = int(self.w * 0.62)
-        scale = fw / page.width
-        view_h = int(self.h * 0.70)
+        portrait = self.h > self.w
+        fw = int(self.w * (0.90 if portrait else 0.62))
+        # Portrait shows 72% of the page width from the content margin, so its text stays readable on a phone.
+        src_w = int(page.width * (0.72 if portrait else 1.0))
+        src_x = int(page.width * 0.10) if portrait else 0  # the site's content column starts ~10% in
+        scale = fw / src_w
+        view_h = int(self.h * (0.62 if portrait else 0.70))
         src_view = int(view_h / scale)
         max_scroll = max(0, page.height - src_view)
         top = int(min(max_scroll, page.width * 0.14) * _ease(t))
-        crop = page.crop((0, top, page.width, top + src_view)).resize((fw, view_h), Image.LANCZOS)
-        x, y = (self.w - fw) // 2, int(self.h * 0.07)
+        crop = page.crop((src_x, top, src_x + src_w, top + src_view)).resize((fw, view_h), Image.LANCZOS)
+        x, y = (self.w - fw) // 2, int(self.h * (0.10 if portrait else 0.07))
         shadow = Image.new("RGBA", frame.size, (0, 0, 0, 0))
         ImageDraw.Draw(shadow).rectangle([x + 10, y + 26, x + fw + 10, y + view_h + 26], fill=(8, 2, 4, 200))
         frame = Image.alpha_composite(frame.convert("RGBA"), shadow.filter(ImageFilter.GaussianBlur(26)))
@@ -93,7 +97,7 @@ class Trailer:
 
     def _card(self, card: Image.Image, t: float):
         frame = self.bg.copy().convert("RGBA")
-        side = int(self.h * 0.66 * (1.0 + 0.04 * _ease(t)))
+        side = int(min(self.h * 0.66, self.w * 0.86) * (1.0 + 0.04 * _ease(t)))
         img = card.resize((side, side), Image.LANCZOS)
         x, y = (self.w - side) // 2, int(self.h * 0.40 - side / 2)
         shadow = Image.new("RGBA", frame.size, (0, 0, 0, 0))
@@ -103,10 +107,23 @@ class Trailer:
         ImageDraw.Draw(frame).rectangle([x - 1, y - 1, x + side, y + side], outline=FOIL, width=2)
         return frame.convert("RGB")
 
+    def _portrait_card(self, t):
+        """Portrait formats: the banner's ivory logo card (inside its safe area), cut out and centred."""
+        b = self.src["banner"]
+        sx = b.width / 2560
+        card = b.crop((int(507 * sx), int(509 * sx), int(2053 * sx), int(932 * sx)))
+        cw = int(self.w * 0.94 * (1.0 + 0.02 * _ease(t)))
+        ch = int(card.height * cw / card.width)
+        frame = self.bg.copy()
+        frame.paste(card.resize((cw, ch), Image.LANCZOS), ((self.w - cw) // 2, int(self.h * 0.40 - ch / 2)))
+        return frame
+
     def picture(self, kind, key, t):
         if kind == "wall":
             return Image.blend(self._cover(self.src["wall"], 1.0 + 0.10 * _ease(t)),
                                Image.new("RGB", (self.w, self.h), BINDING_DEEP), 0.35)
+        if kind in ("banner", "end") and self.h > self.w:
+            return self._portrait_card(t)
         if kind == "banner":
             return self._cover(self.src["banner"], 1.12 - 0.08 * _ease(t))
         if kind == "end":
@@ -137,12 +154,23 @@ class Trailer:
         layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
         big = kind in ("wall",)
-        size = int(self.h * (0.075 if big else 0.048))
+        base = min(self.w, self.h)
+        size = int(base * (0.075 if big else 0.048))
         y = int(self.h * (0.47 if big else 0.82))
         if kind == "end":
             y = int(self.h * 0.80)
         if kind == "banner":
             y = int(self.h * 0.86)
+        wrapped = []
+        for text, script in lines:
+            font, fb = self._font(script, size)
+            if self._text_w(d, text, font, fb) > self.w * 0.9 and " " in text:
+                words = text.split(" ")
+                best = min(range(1, len(words)), key=lambda k: abs(len(" ".join(words[:k])) - len(text) / 2))
+                wrapped += [(" ".join(words[:best]), script), (" ".join(words[best:]), script)]
+            else:
+                wrapped.append((text, script))
+        lines = wrapped
         # soft band behind lower-third captions for legibility
         if not big:
             band = Image.new("RGBA", frame.size, (0, 0, 0, 0))

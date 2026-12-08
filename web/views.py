@@ -1099,8 +1099,20 @@ def certificate(request, locale, certificate_id):
     data = certificate_public(certificate_id)
     owner = data.pop("owner_id")
     own = request.user.is_authenticated and owner == request.user.pk
-    return page(request, locale, "web/certificate.html", certificate=data, own_certificate=own,
-                share_url=django_settings.PUBLIC_BASE_URL.rstrip("/") + request.path, active_nav="learn")
+    share_url = django_settings.PUBLIC_BASE_URL.rstrip("/") + request.path
+    before, _, after = text("certificate_completed_track").partition("{title}")
+    length = len(data["display_name"])
+    issued = data["issued_at"]
+    linkedin = {
+        # LinkedIn's public add-to-profile and share links; only the owner is offered them.
+        "add": "https://www.linkedin.com/profile/add?" + urlencode({
+            "startTask": "CERTIFICATION_NAME", "name": data["track_title"], "organizationName": "Earnalism",
+            "issueYear": issued.year, "issueMonth": issued.month, "certUrl": share_url, "certId": data["certificate_id"]}),
+        "share": "https://www.linkedin.com/sharing/share-offsite/?" + urlencode({"url": share_url}),
+    } if own else None
+    return page(request, locale, "web/certificate.html", certificate=data, own_certificate=own, share_url=share_url,
+                certificate_before=before.strip(), certificate_after=after.strip(), linkedin=linkedin,
+                name_size="xlong" if length > 48 else "long" if length > 26 else "", active_nav="learn")
 
 
 @require_POST

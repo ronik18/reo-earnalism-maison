@@ -1,5 +1,7 @@
 """Completion certificates: earned only by finishing every lesson; public by link; owner-controlled."""
+import html
 import json
+import re
 import tempfile
 import time
 import uuid
@@ -103,6 +105,30 @@ class CertificateTests(TestCase):
         self.sign_in(self.user)
         self.client.post(f'/en/certificates/{cert.pk}/withdraw/')
         self.assertFalse(Certificate.objects.exists())
+
+    def test_certificate_sheet_seal_verification_and_owner_only_linkedin(self):
+        """The premium sheet (production/design/certificate): real data only, verifiable, LinkedIn for the owner."""
+        from urllib.parse import parse_qs, urlsplit
+        self.finish()
+        cert = services.issue_certificate(self.user, self.track.pk, 'Asha "A" <Sen>')
+        public = Client().get(f'/en/certificates/{cert.pk}/')
+        share = f'/en/certificates/{cert.pk}/'
+        self.assertContains(public, 'class="cert-seal"')
+        self.assertContains(public, 'This certifies that')
+        self.assertContains(public, 'Asha &quot;A&quot; &lt;Sen&gt;')
+        self.assertContains(public, f'<dd class="cert-code">{cert.pk}</dd>')
+        self.assertContains(public, '<p class="cert-track" lang="bn">Reading বিচারক</p>')
+        self.assertRegex(public.content.decode(), r'data-certificate-qr data-url="https?://[^"]+' + share + '"')
+        self.assertNotContains(public, 'linkedin.com')
+        self.sign_in(self.user)
+        mine = self.client.get(share).content.decode()
+        add = re.search(r'href="(https://www\.linkedin\.com/profile/add\?[^"]+)"', mine).group(1)
+        query = parse_qs(urlsplit(html.unescape(add)).query)
+        self.assertEqual(query['certId'], [str(cert.pk)])
+        self.assertEqual(query['name'], ['Reading বিচারক'])
+        self.assertEqual(query['organizationName'], ['Earnalism'])
+        self.assertTrue(query['certUrl'][0].endswith(share))
+        self.assertIn('https://www.linkedin.com/sharing/share-offsite/?url=', mine)
 
     def test_export_includes_and_account_deletion_removes_certificates(self):
         from accounts.privacy import _write_export, delete_account
