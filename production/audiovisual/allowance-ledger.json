@@ -5230,18 +5230,20 @@
       {
         "run_id": "film-clips-thakurda-take4#1",
         "job_id": "film-clips-thakurda-take4",
-        "usd": 3.601877777777778,
-        "seconds": 0.0,
+        "usd": 0.8590042090581446,
+        "seconds": 263.803115254,
         "at": "2026-12-08T13:11:31+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-08T13:44:56.622095+00:00"
       },
       {
         "run_id": "film-clips-thakurda-take5#1",
         "job_id": "film-clips-thakurda-take5",
-        "usd": 3.0986888888888893,
-        "seconds": 0.0,
+        "usd": 1.0906680729709057,
+        "seconds": 496.7611906970001,
         "at": "2026-12-08T13:37:48+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-08T13:57:33.268720+00:00"
       },
       {
         "run_id": "bharat-ch01-stills-f01-v2-c4of7#1",

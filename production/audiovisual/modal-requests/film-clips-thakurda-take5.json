@@ -1,12 +1,82 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 176,
+      "path": "done.json",
+      "sha256": "11407f16b6e27fca06ebfdf2cd0f9d6096ca51c84ae9cb672b85fe9428aff4ae"
+    },
+    {
+      "bytes": 618538,
+      "path": "f01s028-5-t4-c1.last-depth.png",
+      "sha256": "6e2b3140293c431f3f8c156368de6c3fc5e60e51f85a83b569fc331f0cfc2f41"
+    },
+    {
+      "bytes": 855277,
+      "path": "f01s028-5-t4-c1.last.png",
+      "sha256": "07f335c9b0874333d04b31154d7069409184f50d505aef075209986fd80f03c2"
+    },
+    {
+      "bytes": 29941704,
+      "path": "f01s028-5-t4-c1.mp4",
+      "sha256": "2e5b309cd9df720111b885d4715846a69deff81175755720d106fa35da8a1edf"
+    },
+    {
+      "bytes": 732673,
+      "path": "f01s028-5-t4.last-depth.png",
+      "sha256": "bdde1f5d07f1bf8acddb94c1b43195b5fdd6e74e17bd7e954ed3efcfe4c9a1fa"
+    },
+    {
+      "bytes": 966231,
+      "path": "f01s028-5-t4.last.png",
+      "sha256": "b14d5d34f7fff2e7af2af95a3386bbd58edae810dc32625b19ce2a873ce68025"
+    },
+    {
+      "bytes": 32999246,
+      "path": "f01s028-5-t4.mp4",
+      "sha256": "3574a7b5585dae33442ea8a91f170d12bb2e178f8aeda5871bd47ab7997a251f"
+    },
+    {
+      "bytes": 789086,
+      "path": "f01s028-5.depth.png",
+      "sha256": "ae7a2aaa3bce855fb54888989f9bf2404e4ee4473278634230f7be977335b5f6"
+    },
+    {
+      "bytes": 1035695,
+      "path": "inputs.zip",
+      "sha256": "18d43aef71b28e84e9889178b25254b7cd328689e203e1f35d3b778cb6059c84"
+    },
+    {
+      "bytes": 1903,
+      "path": "manifest.json",
+      "sha256": "c1fec8df859f8b860bba9c6aae66637d94250c97a233b8790ed9b72b2b7a55e2"
+    },
+    {
+      "bytes": 1121,
+      "path": "sessions.jsonl",
+      "sha256": "822a23c33fbc84d2720207a802588aa97127913f4a847c1d9f687059fcdd1597"
+    }
+  ],
+  "finished_at": "2026-12-08T13:58:04+00:00",
   "gpu": "A100-40GB",
   "job_id": "film-clips-thakurda-take5",
+  "modal_contacted_at": "2026-12-08T13:49:08+00:00",
   "pending_run_id": "film-clips-thakurda-take5#1",
   "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-take5/run-1/",
   "requested_at": "2026-12-08T13:37:48+00:00",
+  "run": {
+    "error": null,
+    "run_id": "film-clips-thakurda-take5#1",
+    "seconds": 496.7611906970001,
+    "status": "ok",
+    "usd": 1.0906680729709057
+  },
+  "running_at": "2026-12-08T13:48:49+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "requested",
+  "seconds": 496.7611906970001,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 1.0906680729709057,
   "worst_case_usd": 3.098689
 }
