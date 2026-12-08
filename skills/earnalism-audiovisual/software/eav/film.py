@@ -77,16 +77,17 @@ def still_band(path) -> int:
 BAND_MAX_FRAC, BAND_MARGIN = 0.22, 2   # a still whose bands exceed this share of its height is regenerated, not trimmed
 
 
-def trim_still_bands(path) -> dict:
-    """Trim flat black top/bottom bands (still_band's test) from the still at `path`: crop them (plus BAND_MARGIN px),
-    scale the rest to cover the original frame and centre-crop the sides, written to a NEW file that replaces `path`
-    (a film's stills are hard links to the imported candidates, which must stay exactly as imported). Returns
-    {"top", "bottom"} in px, or {} when there is nothing to trim or the bands exceed BAND_MAX_FRAC."""
+def trim_still_bands(image, out, depth=None, depth_out=None) -> dict:
+    """Write a trimmed copy of the still `image` to `out`: flat black top/bottom bands (still_band's test) cropped away
+    (plus BAND_MARGIN px), the rest scaled to cover the original frame and centre-cropped at the sides. The original is
+    never touched (a film's stills are hard links to the imported candidates, and the depth map is bound to their
+    sha256). A depth map is cut the same way (`depth` -> `depth_out`) so it stays aligned with the picture.
+    Returns {"top", "bottom"} in px, or {} when there is nothing to trim (nothing is written) or the bands exceed
+    BAND_MAX_FRAC (the still must be regenerated)."""
     import os
     import numpy as np
     from PIL import Image
-    path = Path(path)
-    img = Image.open(path).convert("RGB")
+    img = Image.open(image).convert("RGB")
     g = np.asarray(img.convert("L"))
     h, w = g.shape
 
@@ -101,12 +102,21 @@ def trim_still_bands(path) -> dict:
     top, bottom = rows(g), rows(g[::-1])
     if max(top, bottom) < BAND_MIN_FRAC * h or (top + bottom) > BAND_MAX_FRAC * h:
         return {}
-    crop = img.crop((0, top + BAND_MARGIN if top else 0, w, h - (bottom + BAND_MARGIN if bottom else 0)))
-    big = crop.resize((round(w * h / crop.height), h), Image.LANCZOS)
-    x = (big.width - w) // 2
-    tmp = path.with_name(path.name + ".tmp")
-    big.crop((x, 0, x + w, h)).save(tmp, format="PNG")
-    os.replace(tmp, path)
+    t0, b0 = (top + BAND_MARGIN if top else 0), (bottom + BAND_MARGIN if bottom else 0)
+
+    def cut(im, dst):
+        iw, ih = im.size
+        y0, y1 = round(t0 / h * ih), ih - round(b0 / h * ih)
+        crop = im.crop((0, y0, iw, y1))
+        big = crop.resize((round(iw * ih / crop.height), ih), Image.LANCZOS)
+        x = (big.width - iw) // 2
+        tmp = Path(dst).with_name(Path(dst).name + ".tmp")
+        big.crop((x, 0, x + iw, ih)).save(tmp, format="PNG")
+        os.replace(tmp, dst)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    cut(img, out)
+    if depth is not None:
+        cut(Image.open(depth), depth_out)
     return {"top": top, "bottom": bottom}
 
 

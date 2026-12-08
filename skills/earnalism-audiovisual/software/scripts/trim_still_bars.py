@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Trim flat black letterbox bands (top/bottom) baked into generated stills, then cover-fit back to the full frame.
+"""DEPRECATED: `film --shots` now trims these bands itself, on a copy (film.trim_still_bands), and a film rebuilds its
+stills from the picks on every run, so a folder trimmed by this script is overwritten. Kept only to inspect a still folder.
+
+Trim flat black letterbox bands (top/bottom) baked into generated stills, then cover-fit back to the full frame.
 
 Image models sometimes paint a flat black band along the top and/or bottom edge (15-75 px of 768). A glide cannot
 hide it, and the film's `black_bars` QC gate fails on it. This crops the band (plus a 2 px safety margin) and

@@ -6718,6 +6718,15 @@ def _shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps=No
                        f"{PROG} job film_clips --root {rec.root} --film {int(t[5:])} --rates <rates.json> --spec "
                        f"<clips.json with \"scene\": \"{sid}\">, run it and import it (or set the shot flat)")
         assets["depth"] = depth
+    if shot["motion"] in ("glide", "static"):   # a baked letterbox band fails qc black_bars: a trimmed copy, the pick stays as imported
+        tdir = Path(stills_dir).parent / "stills-trimmed"
+        d = assets.get("depth")
+        timg = tdir / f"{stem}.png"
+        tdepth = tdir / f"{stem}.depth.png" if d else None
+        if film.trim_still_bands(still, timg, d, tdepth):
+            assets["image"] = timg
+            if d:
+                assets["depth"] = tdepth
     return assets
 
 
@@ -6836,9 +6845,6 @@ def _cinematic_stills(rec, t, scenes, out) -> tuple:
             os.link(src, dst)
         except OSError:
             shutil.copy2(src, dst)
-        bands = film.trim_still_bands(dst)   # a baked letterbox band fails qc black_bars
-        if bands:
-            info[key]["trimmed_bands"] = bands
     extra = {**({"gate_overrides": overridden} if overridden else {}),
              **({"release_blockers": blockers} if blockers else {})}
     for blk in blockers:
@@ -6955,10 +6961,9 @@ def _film_shots(args, rec, plan, t, scs):
             if shot["motion"] == "glide" and assets[-1].get("image"):
                 band = film.still_band(assets[-1]["image"])   # a baked letterbox band fails qc black_bars after the encode
                 if band:
-                    raise Stop(f"scene {sid} shot {shot['n']}: the still has a flat black band of {band} px at its edge "
-                               "(a glide cannot hide it; qc black_bars would fail the film)",
-                               "Trim it: python3 skills/earnalism-audiovisual/software/scripts/trim_still_bars.py "
-                               "--stills <film-NN/stills> --backup <film-NN/stills-orig-bars>, then rerun film")
+                    raise Stop(f"scene {sid} shot {shot['n']}: the still keeps a flat black band of {band} px at its edge after "
+                               "trimming (more than 22% of its height; qc black_bars would fail the film)",
+                               "Regenerate the still (a fresh candidate and pick), then rerun film")
             face_media += _shot_face_media(rec, t, sid, shot, assets[-1], scene_picks)
         mixes.append(scene_mix)
     _film_identity(rec, t, [sid for sid, _, _ in scenes], face_media)

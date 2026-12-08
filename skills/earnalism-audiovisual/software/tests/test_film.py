@@ -730,19 +730,25 @@ class ShotFilmTests(unittest.TestCase):
         thin = pic.copy(); thin[:8] = 0
         self.assertEqual(film.still_band(save("n.png", thin)), 0)   # under 2% of the height
 
-    def test_trim_still_bands_replaces_a_hard_link_without_touching_the_original(self):
+    def test_trim_still_bands_writes_a_copy_and_cuts_the_depth_map_alike(self):
         import os
         import numpy as np
         pic = np.full((768, 1344), 120.0); pic[:40] = 0; pic[-30:] = 0
-        src, dst = self.d / "orig.png", self.d / "film.png"
+        depth = np.tile(np.linspace(0, 255, 768)[:, None], (1, 1344))
+        src, dst, dsrc = self.d / "orig.png", self.d / "film.png", self.d / "orig.depth.png"
         Image.fromarray(pic.astype("uint8")).convert("RGB").save(src)
+        Image.fromarray(depth.astype("uint8")).save(dsrc)
         before = hashlib.sha256(src.read_bytes()).hexdigest()
-        os.link(src, dst)
-        self.assertEqual(film.trim_still_bands(dst), {"top": 40, "bottom": 30})
-        self.assertEqual(hashlib.sha256(src.read_bytes()).hexdigest(), before)   # the imported candidate is untouched
-        self.assertEqual(Image.open(dst).size, (1344, 768))
-        self.assertEqual(film.still_band(dst), 0)
-        self.assertEqual(film.trim_still_bands(dst), {})   # nothing left to trim
+        out, dout = self.d / "trim" / "t.png", self.d / "trim" / "t.depth.png"
+        self.assertEqual(film.trim_still_bands(src, out, dsrc, dout), {"top": 40, "bottom": 30})
+        self.assertEqual(hashlib.sha256(src.read_bytes()).hexdigest(), before)   # the pick is untouched
+        self.assertEqual(Image.open(out).size, (1344, 768))
+        self.assertEqual(Image.open(dout).size, (1344, 768))
+        self.assertEqual(film.still_band(out), 0)
+        d = np.asarray(Image.open(dout).convert("L")).astype(float)
+        self.assertGreater(d[0].mean(), depth[0].mean() + 10)   # cut from the same rows: the top of the depth map moved down
+        self.assertEqual(film.trim_still_bands(out, self.d / "none.png"), {})   # nothing left to trim, nothing written
+        self.assertFalse((self.d / "none.png").exists())
 
     # ---------------------------------------------------------------- picking the Wan clip of a shot
     def test_pick_wan_clips_follows_continuations_and_refuses_ambiguity(self):

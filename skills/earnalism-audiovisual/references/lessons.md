@@ -180,11 +180,14 @@ Each line is a mistake of this run, its cost, and the permanent change (code unl
   shot, levels under the scene's own voice, a fallback bed so no scene is silent, a main bed from its first listing to the scene end so
   day and night never mix). The CC0 library is original numpy synthesis (`<title>/sfx/synth_sfx.py`, licences keyed by file name):
   brief a sub-agent with `references`' name rule (name lower-cased, hyphens) and verify its files yourself (`ffprobe`, peak, licences).
-- **Baked letterbox bands (13-73 px of 768) in 36 glide stills failed `black_bars` after a 40 minute encode.** `film --shots` now stops
-  before encoding on any glide still with a flat black top/bottom band of 2%+ (`film.still_band`) and names `scripts/trim_still_bars.py`
-  (crop the band, cover-fit back, originals kept; side bands are painted walls and stay). Run it right after the stills import.
-- **A trimmed still was written in place through a hard link and changed the imported candidate in `stills/`.** Never save over a still:
-  write a temp file and `os.replace` it (the script does); film stills are hard links to the tracked chunk candidates.
+- **Baked letterbox bands (13-73 px of 768) in 36 glide stills failed `black_bars` after a 40 minute encode.** The film step now writes a
+  trimmed copy (`film.trim_still_bands`: crop the flat black top/bottom rows, cover-fit back, the depth map cut alike) into
+  `film-NN/stills-trimmed/` and renders from it; the pick, its sha256 and the depth-map binding stay as imported. A still with
+  over 22% banding stops the film (regenerate it). Side bands are painted walls and are left alone.
+- **Never edit a still in place: film stills are hard links to the imported candidates, and `film` rebuilds `film-NN/stills` from the
+  picks on every run.** My first trim wrote through the link (changing the tracked candidate, restored from my backup) and the next
+  film run overwrote it anyway; the depth map is keyed by the still's sha256, so a changed file lost it. A fix to what a film sees
+  belongs in the film step, on a copy.
 - **A generated clip can pump brightness by 10+ levels (f01s006-5) and fails `hitches`.** `film.clip_pumps` measures every Wan/hosted clip
   (p95 step over 3 or any step over 4 levels) and `_encode_wan` applies `deflicker` to those only; a clean clip keeps its cache key.
   Boundary hitches of 1-4 levels where a clip enters a dissolve are not clip faults: look at the film, do not re-roll for them.
@@ -198,8 +201,8 @@ Each line is a mistake of this run, its cost, and the permanent change (code unl
   progress from it.
 - **A chained script keeps going after a failed step:** the first film run stopped after 7 s (rc 2) and the chain still ran
   `film-score` and `qc` on the stale film. Chain steps with `&&` (or `set -e`), and print each step's exit code.
-- **A film re-links its stills from the picks on every run** (`_cinematic_stills` rebuilds `film-NN/stills`): a hand-trimmed still is
-  overwritten. A fix to what a film sees belongs in the film step (now `film.trim_still_bands` runs there), never in a working folder.
+- **Killing a script leaves its ffmpeg children running** (4 decoders ate 70% CPU each until killed by PID): kill the children too, and
+  check `ps` for orphans before launching the next heavy step.
 - **Edit the code a running chain will import only atomically and tested** (a chain's later `film-score`/`qc` step loads the new files).
 - Process (workflow, no code): decide the fx and ambience rule before the first re-cue (it was run three times: coverage, then day/night);
   run `film-score` and `qc` on one scene's cut (`film --scene`) before the whole 40 minute film when only mixes or stills changed.
