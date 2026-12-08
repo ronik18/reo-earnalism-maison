@@ -3659,7 +3659,7 @@
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 2.9813333333333336,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -3667,7 +3667,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-08T07:05:09+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.193507,
+    "cu_equivalent": 1.94
   },
   {
     "job_id": "bharat-ch01-stills-f01-c3of7-r1",
@@ -3688,11 +3690,16 @@
     "job_id": "bharat-ch01-stills-f01-c4of7-r1",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
-    "units": 2.9637333333333333,
+    "units": 0.0,
     "state": "reserved",
     "forecast_units": 2.9637333333333333,
     "edition_id": "x-series-bharat-crossroads-ch01",
-    "root": "bharat-crossroads/series-ch01"
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 2.9637333333333333,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-08T07:27:54+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "bharat-ch01-stills-f01-c5of7-r1",
@@ -4832,6 +4839,14 @@
         "usd": 2.8685349999999996,
         "seconds": 0.0,
         "at": "2026-12-08T07:05:09+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "bharat-ch01-stills-f01-c4of7-r1#1",
+        "job_id": "bharat-ch01-stills-f01-c4of7-r1",
+        "usd": 2.8685349999999996,
+        "seconds": 0.0,
+        "at": "2026-12-08T07:27:54+00:00",
         "status": "pending"
       }
     ]
