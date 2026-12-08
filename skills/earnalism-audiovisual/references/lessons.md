@@ -362,3 +362,6 @@ Verified this day (gate output, sheets and the full stills on disk):
 - **A Modal re-roll can be blocked by the title cap even with the month cap lifted.** Thakurda held US$45.40 of its US$48 override when f01s010-13 needed a
   US$3.10 worst-case re-roll; the job stays built and inert, and the owner raises the title cap (spending is the owner's). Keep a reserve of one worst-case
   re-roll per remaining gate when planning a title's cap.
+- **A Wan clip is made from `clip-sources/<key>.png`, not from the picked still.** Verified (8 Dec 2026): f01s025-8's defect-fix still was picked, but the take7 clip
+  was generated from the old source (ochre sari, bun) and showed another Kusum than the plait and faded blue sari of the pick. Whenever a still is re-picked for a
+  Wan shot, copy the pick into `clip-sources/` first and compare sha256 of the two before requesting the clip; look at the clip's first frame beside the pick.
