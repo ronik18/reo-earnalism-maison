@@ -79,7 +79,8 @@ Files to touch: `billing/`, `library/`, `learning/`, `web/`, `client/`, `templat
 - Test seams: Reader island tests and browser regression suite
 - Blocked by: 3.1
 
-#### Step 3.3: Completion certificate (Size: S), Media/commerce
+#### Step 3.3: Completion badge (Size: S), Media/commerce
+- Owner decision, 8 Dec 2026: the completion certificate is replaced by a completion BADGE with an emblem per track; the word "certificate" no longer appears in the UI. The public verification link, one-per-member-and-track rule and stored data are unchanged (design deviation approved by the owner).
 - Acceptance criteria: finishing a track with the quiz passed produces a verifiable certificate page (unique ID, no personal data beyond the display name the member chooses).
 - Verification command: `.venv/bin/python manage.py test learning --noinput`
 - Files likely touched: `learning/models.py`, `learning/views.py`, `learning/migrations/`
