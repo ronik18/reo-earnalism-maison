@@ -350,3 +350,15 @@ Verified this day (gate output, sheets and the full stills on disk):
 - **Git hygiene in a media tree.** `git add -A` over `production/audiovisual` hangs on about 1 GB of untracked media and can leave `.git/index.lock`; use targeted adds
   and keep regenerable caches in `.gitignore`. Merge the workflow bot's `modal-jobs: ... running/done` commits (`git fetch` then `git merge FETCH_HEAD`) before
   every push. Identity-gate cache files change while a film runs: commit them after the run, not during.
+- **Never change picks, clip-picks, imports or the bible while `film`, `film-score` or `qc` is running.** Verified (8 Dec 2026): a clip pick and a take import
+  landed mid-run, so `qc` read the new `clip-picks.json` against an older cut and failed `not_run:faces` ("clip pick ... is not one of its takes"), and the film
+  still held the old shot. Land every change first, then rebuild, and treat any qc result older than the newest pick, import or bible edit as void.
+- **A hand or thin-object morph inside a Wan clip shows as a `hitches` failure with a tiny luma step.** f01s010-13-t3 (qc hitch at 591.292 s) had clasped hands
+  turn into open hands in one frame: a 0.9-level luma step in a run of 0.2-0.5, motion gate green. Map a hitch time to a shot with the cut's offsets (title card
+  plus cumulative scene seconds), look at 10 consecutive frames, and re-roll the take with the hands told to rest on the knees; do not override, do not
+  deflicker. Prompt Wan for head and shoulder motion only when the shot is a seated group.
+- **A group character that is never framed face-on is not a missing anchor.** chaprasi (a badge close-up and two peons seen from behind) had no anchor, which
+  made the identity gate `not_run` for two scenes; the fix is `"identity": "group"` in the bible with a note of the shots that justify it, not an invented anchor.
+- **A Modal re-roll can be blocked by the title cap even with the month cap lifted.** Thakurda held US$45.40 of its US$48 override when f01s010-13 needed a
+  US$3.10 worst-case re-roll; the job stays built and inert, and the owner raises the title cap (spending is the owner's). Keep a reserve of one worst-case
+  re-roll per remaining gate when planning a title's cap.

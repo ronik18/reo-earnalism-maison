@@ -1,0 +1,30 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s010"
+ ],
+ "items": [
+  {
+   "key": "f01s010-13-t4",
+   "shot": 13,
+   "image": "f01s010-13.png",
+   "continue_from": null,
+   "seed": 75501,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The two moustached neighbours turn toward each other and shake their heads slowly in turn while Kailas babu listens and smiles. Every hand stays resting on a knee or in a lap and does not move; only heads and shoulders move. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s010-13-t4-c1",
+   "shot": 13,
+   "image": null,
+   "continue_from": "f01s010-13-t4",
+   "seed": 75502,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, his smile softening, turns his head toward the window and lowers his gaze, the neighbours nod and settle. All hands stay resting on knees and do not move. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  }
+ ]
+}

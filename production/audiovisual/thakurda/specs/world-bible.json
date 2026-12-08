@@ -118,7 +118,9 @@
       "appearance": "two liveried Bengali peons, lean men of about 35 with black moustaches, red turbans, long white tunics with a red sash and a plain polished brass badge plate on a red shoulder belt",
       "anchor": "none: the peons are a pair seen at a distance; if a shot frames a peon's face, the shot plan names \"chaprasi\" in bible_refs and an anchor is added first",
       "anchor_file": null,
-      "seed_family": "7100 series"
+      "seed_family": "7100 series",
+      "identity": "group",
+      "identity_note": "8 Dec 2026 (root): chaprasi is referenced only by f01s020-7 (badge-plate close-up), f01s020-8 and f01s022-11 (peons seen from behind): no peon face is framed, so no single anchor can judge them; the face gate still judges any face in frame. Add an anchor first if a later shot frames a peon's face."
     },
     "neighbours": {
       "speaker": "পাড়ার লোকেরা",
