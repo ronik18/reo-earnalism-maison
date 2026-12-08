@@ -604,5 +604,38 @@ class TruncationTests(unittest.TestCase):
             self.assertAlmostEqual(got[0]["seconds"], 2.0, delta=0.05)
 
 
+class ResidualMarginLagTests(unittest.TestCase):
+    """Thakurda film-01, 8 Dec 2026: the mix chain delays the voice ~5 ms; unaligned, 25 of 28 scenes read -10..-19 dB."""
+
+    def _wav(self, path, x, ch):
+        pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
+        with wave.open(str(path), "wb") as w:
+            w.setnchannels(ch)
+            w.setsampwidth(2)
+            w.setframerate(48000)
+            w.writeframes(pcm.tobytes())
+
+    def test_a_delayed_voice_still_reads_its_true_margin(self):
+        rng = np.random.default_rng(5)
+        n = 48000 * 12
+        env = np.repeat(rng.random(n // 4800 + 1) > 0.35, 4800)[:n]
+        voice = rng.normal(0, 0.1, n) * env
+        music = rng.normal(0, 0.01, n)                      # 20 dB under the voice
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            self._wav(d / "voice.wav", voice, 1)
+            for delay, name in ((0, "a"), (240, "b")):      # 0 and 5 ms
+                mixed = np.concatenate([np.zeros(delay), voice])[:n] + music
+                self._wav(d / f"{name}.wav", np.stack([mixed, mixed], 1), 2)
+            a = qc.residual_margin(d / "a.wav", d / "voice.wav")
+            b = qc.residual_margin(d / "b.wav", d / "voice.wav")
+        self.assertGreater(a, 15.0)
+        self.assertAlmostEqual(a, b, delta=1.0)
+
+    def test_voice_lag_is_zero_when_nothing_correlates(self):
+        rng = np.random.default_rng(6)
+        self.assertEqual(qc.voice_lag(rng.normal(0, 1, 48000 * 3), rng.normal(0, 1, 48000 * 3), 48000), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

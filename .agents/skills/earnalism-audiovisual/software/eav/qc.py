@@ -412,6 +412,40 @@ def digital_zero_runs(audio: Path, exempt_tail_s: float = 0.0) -> list:
             if (b - a) / cue.SR > ZERO_RUN_S and a / cue.SR < total - exempt_tail_s]
 
 
+def voice_lag(mix_mono, voice, sr, reach_s: float = 0.05) -> int:
+    """How many samples later the voice sits in `mix_mono` (-reach_s..+reach_s, FFT cross-correlation on a 3:1
+    decimation), 0 when nothing correlates (normalised peak under 0.3). A constant few-ms delay left the voice itself
+    in the residual of `residual_margin`: 25 of 28 Thakurda scenes read -10 to -19 dB against +16 to +17 once aligned
+    (8 Dec 2026)."""
+    import numpy as np
+    n = min(len(mix_mono), len(voice))
+    k = 3
+    a = np.asarray(voice[:n - n % k], np.float64).reshape(-1, k).mean(axis=1)
+    b = np.asarray(mix_mono[:n - n % k], np.float64).reshape(-1, k).mean(axis=1)
+    na, nb = float(np.sqrt((a * a).sum())), float(np.sqrt((b * b).sum()))
+    if na < 1e-9 or nb < 1e-9:
+        return 0
+    reach = int(reach_s * sr / k)
+    size = 1 << (2 * len(a) - 1).bit_length()
+    c = np.fft.irfft(np.fft.rfft(b, size) * np.conj(np.fft.rfft(a, size)), size)
+    c = np.concatenate([c[-reach:], c[:reach + 1]])
+    j = int(np.argmax(c))
+    if c[j] / (na * nb) < 0.3:
+        return 0
+    lag = (j - reach) * k
+    # the 3:1 decimation is only good to +-1 sample at the full rate, which already costs ~13 dB of residual on the
+    # voice's own 6 kHz band: settle the last samples on the full-rate signals
+    x, y = np.asarray(voice[:n], np.float64), np.asarray(mix_mono[:n], np.float64)
+    best, best_v = lag, -1e300
+    for cand in range(lag - k, lag + k + 1):
+        u, w = (x[:n - cand], y[cand:]) if cand >= 0 else (x[-cand:], y[:n + cand])
+        m = min(len(u), len(w))
+        v = float(np.dot(u[:m], w[:m]))
+        if v > best_v:
+            best, best_v = cand, v
+    return best
+
+
 def residual_margin(mix: Path, voice: Path):
     """Voice over everything else in `mix`, dB, or None when the voice never speaks: the voice is fitted into the
     stereo mix with one least-squares gain and the margin is rms(fitted voice) / rms(residual) over the speech
@@ -422,6 +456,11 @@ def residual_margin(mix: Path, voice: Path):
     from . import cue
     m = cue.read(mix, ch=2)
     v = cue.read(voice, ch=1)[:, 0]
+    lag = voice_lag(m.mean(axis=1), v, cue.SR)   # the mix chain delays the voice by a few ms (limiter look-ahead)
+    if lag > 0:
+        m = m[lag:]
+    elif lag < 0:
+        v = v[-lag:]
     n = min(len(m), len(v))
     m, v = m[:n], v[:n]
     hop = cue.SR // 100

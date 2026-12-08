@@ -366,18 +366,20 @@ class MixMeasurementTests(unittest.TestCase):
         power = np.where(voiced, 1e-2, 1e-4)      # speech 20 dB above the bed: a 20 dB window-to-window drop
         steps = dict(fq.level_steps(power, voiced))
         self.assertIsNone(steps[0])               # nothing comparable: no speech frames in window 1
-        self.assertAlmostEqual(steps[1], 0.0, places=6)
+        self.assertIsNone(steps[1])
         self.assertTrue(abs(fq.level_steps(power)[0][1]) > fq.JUMP_DB)   # the old whole-window reading
 
-    def test_a_step_in_the_bed_or_in_the_speech_is_still_a_jump(self):
+    def test_a_swell_of_the_bed_in_a_pause_is_not_a_jump_but_a_step_in_the_speech_is(self):
         win = int(fq.JUMP_WINDOW_S * 100)
         voiced = np.zeros(win * 3, bool)
         voiced[::2] = True                        # speech on every other frame in every window
         power = np.where(voiced, 1e-2, 1e-4)
-        power[win:] = np.where(voiced[win:], 1e-2, 1e-3)   # the bed rises 10 dB in window 1 onwards
+        power[win:2 * win] = np.where(voiced[win:2 * win], 1e-2, 1e-2 * 10 ** -1.0)   # bed up 20 dB in window 1 pauses
         steps = dict(fq.level_steps(power, voiced))
-        self.assertAlmostEqual(steps[0], 10.0, places=6)
+        self.assertAlmostEqual(steps[0], 0.0, places=6)
         self.assertAlmostEqual(steps[1], 0.0, places=6)
+        power[2 * win:] = np.where(voiced[2 * win:], 1e-2 * 10 ** 1.2, 1e-4)             # speech +12 dB in window 2
+        self.assertAlmostEqual(dict(fq.level_steps(power, voiced))[1], 12.0, places=6)
 
 
 if __name__ == "__main__":

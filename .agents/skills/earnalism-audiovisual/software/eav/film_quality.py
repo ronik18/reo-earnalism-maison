@@ -92,11 +92,12 @@ def join_steps(power, join_times_s) -> list:
 
 def level_steps(power, voiced=None) -> list:
     """[(k, dB step or None)] for each pair of adjacent JUMP_WINDOW_S windows k and k+1 of the 10 ms frame `power`.
-    With a `voiced` mask (narration speech frames on the same timeline) the step is the larger of the voiced-frame
-    level change and the pause-frame level change, each counted only when both windows hold at least JUMP_MIN_FRAMES
-    such frames: speech then a pause moves a whole window by 8-12 dB and is not a mix fault (Thakurda film-01,
-    8 Dec 2026: seven "jumps", every one a 64-94% voiced window next to a 0-35% voiced one). Without a mask the
-    whole-window level is compared. None where nothing was comparable."""
+    With a `voiced` mask (narration speech frames on the same timeline) only the SPEECH frames are compared, and only
+    when both windows hold at least JUMP_MIN_FRAMES of them. Two readings of the whole window failed on Thakurda
+    film-01 (8 Dec 2026): speech next to a pause moved a window 8-12 dB (7 false jumps), and the pause frames alone
+    swing 10-18 dB by design (the score swells when the duck releases; foley and ambience come and go) while the speech
+    frames stay within 1-2 dB of -14 dB. A step in the bed under a pause is the pumping advice's business, not this
+    gate's. Without a mask the whole-window level is compared. None where nothing was comparable."""
     import numpy as np
     win = int(JUMP_WINDOW_S * 100)
     mask = None
@@ -104,20 +105,16 @@ def level_steps(power, voiced=None) -> list:
         mask = np.zeros(len(power), bool)
         mask[:min(len(power), len(voiced))] = np.asarray(voiced)[:len(power)]
 
-    def level(a, which):
+    def level(a):
         seg = power[a:a + win]
-        if which is None:
+        if mask is None:
             return float(_db(seg.mean()))
-        m = (mask if which else ~mask)[a:a + win]
+        m = mask[a:a + win]
         return float(_db(seg[m].mean())) if m.sum() >= JUMP_MIN_FRAMES else None
 
-    wins = [(level(a, True), level(a, False)) if mask is not None else (level(a, None), None)
-            for a in range(0, len(power) - win + 1, win)]
-    out = []
-    for k in range(len(wins) - 1):
-        steps = [y - x for x, y in zip(wins[k], wins[k + 1]) if x is not None and y is not None]
-        out.append((k, max(steps, key=abs) if steps else None))
-    return out
+    wins = [level(a) for a in range(0, len(power) - win + 1, win)]
+    return [(k, (wins[k + 1] - wins[k]) if wins[k] is not None and wins[k + 1] is not None else None)
+            for k in range(len(wins) - 1)]
 
 
 ALIGN_MAX_S = 0.05      # the mix chain may delay the voice against narration.wav by up to this (limiter look-ahead, filters)
@@ -563,9 +560,16 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
             lag, lag_corr = mix_lag(narr, mix)   # the mix chain delays the voice by a few ms: align before the fit
             mixa, narra = (mix[lag:], narr) if lag >= 0 else (mix, narr[-lag:])
             n = min(len(narra), len(mixa))
-            g = float(np.dot(mixa[:n], narra[:n]) / max(1e-12, float(np.dot(narra[:n], narra[:n]))))
-            music_p, method = _frame_power(mixa[:n] - g * narra[:n]), "mix residual"
-            speech_p = _frame_power(g * narra[:n])
+            # one gain per scene: every scene is mastered to its own loudness, so a film-wide gain fits none of them
+            bounds = [0] + [int(round(c * SR)) for _, c in cuts if 0 < int(round(c * SR)) < n] + [n]
+            music_parts, speech_parts = [], []
+            for lo, hi in zip(bounds, bounds[1:]):
+                nn, mm = narra[lo:hi], mixa[lo:hi]
+                g = float(np.dot(mm, nn) / max(1e-12, float(np.dot(nn, nn))))
+                music_parts.append(mm - g * nn)
+                speech_parts.append(g * nn)
+            music_p, method = _frame_power(np.concatenate(music_parts)), "mix residual"
+            speech_p = _frame_power(np.concatenate(speech_parts))
             narr_p = _frame_power(narra[:n])   # voiced/pause frames are read on the same aligned timeline
         n = min(len(speech_p), len(music_p))
         voiced = _db(narr_p[:n]) > VOICED_DB

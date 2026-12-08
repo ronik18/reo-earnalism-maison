@@ -1,7 +1,11 @@
 # Lessons from the independent reviews (film 1 "Thakurda", f01s001-f01s028)
 
 What the independent reviewers raised again and again. Read this before a paper edit; the measurable ones are `shotlint`
-advice (L1-L11) and print when `plan-shots` runs.
+advice (L1-L13) and print when `plan-shots` runs. `L13?` is opt-in (`eav/depicts.py`): a planner-input shot may carry
+`"depicts": [{"clause": "<spoken clause>", "shows": "<the visible element>"}]`; every spoken clause of a shot that has the
+list and no matching entry is advice, and the reviewer's `.av.md` gets a "Word to prop" table. Nothing is printed for a film
+in which no shot has `depicts`; the data sits beside the shots in the plan (`sp["depicts"]`), outside the plan hash and the
+shot cache keys.
 
 ## Pictures (FLUX stills, 180-token prompt)
 - Positive-only: "no horses" draws horses. Say what is there ("slack traces on the floor"), never what is not (L8).
@@ -213,3 +217,28 @@ Each line is a mistake of this run, its cost, and the permanent change (code unl
   Before a long render check `du` of the scratchpad and delete finished scratch copies; do not leave a second production tree there.
 - Process (workflow, no code): decide the fx and ambience rule before the first re-cue (it was run three times: coverage, then day/night);
   run `film-score` and `qc` on one scene's cut (`film --scene`) before the whole 40 minute film when only mixes or stills changed.
+
+## 8 Dec 2026 retrospective: measurements that failed the film for the wrong reason
+- **A gate that fails every window of a film is a measurement smell, not a mix fault.** `film-score` read speech 16.6 dB UNDER music
+  in all 1541 windows (0 of 5 points) and `qc` failed 25 of 28 scenes' margin, yet the mix records said voice 17 dB over music. Cause:
+  the mix chain delays the voice by 5.0 ms (239 samples at 48 kHz), and a one-gain fit of the narration inside the mix leaves the voice
+  itself in the residual. Aligned, speech is +15.9 dB over everything else and every scene's margin is 16.5-16.8 dB. Both fits now
+  estimate the lag first (`film_quality.mix_lag`, `qc.voice_lag`; a 3:1 decimated search is only good to +-1 sample, which still
+  costs ~13 dB at 6 kHz, so settle the last samples at full rate). Before trusting a failing gate over the whole film, cross-correlate the
+  two signals and read the residual's spectrum; add a synthetic known-delay test to every gate that fits one signal inside another.
+- **Compare like with like in a level-jump check.** Seven "jumps" of -8 to -12 dB were a 64-94% voiced window next to a 0-35% voiced
+  one: speech then a pause. `film_quality.level_steps` now compares voiced frames with voiced frames and pause frames with pause
+  frames (each counted only with at least 0.5 s of them) and ignores the speech/pause alternation.
+- **A Modal image must carry everything the notebook's own `pip install` cell would install, in the same order, and its transitive
+  pins too.** Run 1 died on a mixed `huggingface_hub` (the cell reinstalled it under the loaded modules); run 2 on `sentencepiece`
+  0.2.3, whose protobuf-7 generated code (`gencode 7.36.1`) cannot load under the cell's `protobuf<7`. Check a suspect wheel before a
+  paid re-run: `pip download <pkg>==<v> --no-deps --only-binary=:all: --python-version 3.12 --platform manylinux2014_x86_64` and read
+  its `*_pb2.py` header (a `ValidateProtobufRuntimeVersion(...)` line means it needs that protobuf). The cell and the image now pin
+  `sentencepiece<0.2.3`; `tests/test_modal_run.py` ties the image layers to the cell text.
+- **ffmpeg started without `-nostdin` swallows the shell's next stdin bytes**: a chain fed on a shell's stdin (`bash -s`, `sh < file`)
+  lost the line after `film` (`cho: command not found`), so `film-score` never ran. `eav.cli` now points fd 0 at /dev/null first thing.
+- **A status note must come from the same logic the command uses.** `status` said narration "is rebuilt" from the rebase event
+  alone; it now asks `_latest_job`/`_stale_narration` and says current, built-not-imported, or not rebuilt.
+- **Parallel code agents without worktrees** (disk had 6 GB free; a worktree of this repo does not fit): give each a disjoint file
+  set in the shared checkout, forbid commits, and commit explicit paths from root after each report. The `.agents` mirror drifts the
+  moment two agents edit: re-sync it once, at integration, and run `test_skill_files`.

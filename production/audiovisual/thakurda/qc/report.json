@@ -31,9 +31,8 @@
     "film-01 FACE REVIEW f01s002 shot 4 f01s002-4: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s002 shot 6 f01s002-6: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s002 shot 7 f01s002-7: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s002 shot 8 f01s002-8: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s002 shot 13 f01s002-13: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 IDENTITY FAIL f01s003 shot 1 kailas: ear_ratio off vs anchor (no other judged shot); torso_red_delta off vs anchor (no other judged shot); sheet qc/identity/f01s003-kailas.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - white hair, thick white moustache and goatee, same skin; caricatured ears are the film's style. Recorded by root as a delegated call; the owner may reverse.)",
+    "film-01 IDENTITY REVIEW f01s003 shot 1 kailas: f01s003-1: media changed; sheet qc/identity/f01s003-kailas.jpg",
     "film-01 IDENTITY REVIEW f01s003 shot 11 narrator: ear_ratio vs anchor; sheet qc/identity/f01s003-narrator.jpg",
     "film-01 FACE REVIEW f01s003 shot 3 f01s003-3: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s003 shot 4 f01s003-4: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
@@ -43,11 +42,9 @@
     "film-01 FACE REVIEW f01s003 shot 10 f01s003-10: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s003 shot 13 f01s003-13: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s003 shot 16 f01s003-16: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s003 shot 18 f01s003-18: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 IDENTITY FAIL f01s004 shot 3 kailas: ear_ratio off vs anchor and vs 1 of 1 other shot(s); torso_red_delta vs shot 5; sheet qc/identity/f01s004-kailas.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - grey moustache and fuller beard, same hair and skin; beard longer than the anchor. Recorded by root as a delegated call; the owner may reverse.)",
     "film-01 IDENTITY FAIL f01s004 shot 5 kailas: torso_red_delta off vs anchor and vs 1 of 1 other shot(s); ear_ratio vs shot 3; sheet qc/identity/f01s004-kailas.jpg (override: FIRST CUT ONLY: independent sheet review found a continuity defect - foreground face has no moustache or beard and a bald crown (bearded man at the door behind). Redo pending; shown here so the first cut can assemble, not accepted as correct.)",
     "film-01 IDENTITY REVIEW f01s004 shot 4 narrator: no face found in f01s004-4; no face found; sheet qc/identity/f01s004-narrator.jpg",
-    "film-01 FACE REVIEW f01s004 shot 7 f01s004-7: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s004 shot 8 f01s004-8: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s004 shot 9 f01s004-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s004 shot 10 f01s004-10: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
@@ -59,16 +56,12 @@
     "film-01 FACE REVIEW f01s004 shot 15 f01s004-15: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s005 shot 1 f01s005-1: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s005 shot 2 f01s005-2: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s005 shot 3 f01s005-3: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s005 shot 5 f01s005-5: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s005 shot 6 f01s005-6: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s005 shot 8 f01s005-8: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s005 shot 9 f01s005-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s005 shot 11 f01s005-11-c1: double pupil, frames 28-28 (1.17-1.17 s of the take); two pupils in one eye: r 3.0 at (545,13) and r 3.0 at (532,24), 2.84x apart, sclera between 0.69",
     "film-01 FACE REVIEW f01s005 shot 11 f01s005-11-c1: missing pupil, frames 96-98 (4.00-4.08 s of the take); open eye (0.78 tall for its width) with no pupil and no thick dark mass (radius 3.6 px); the other eye has 1",
     "film-01 FACE REVIEW f01s005 shot 13 f01s005-13: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s005 shot 17 f01s005-17: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s005 shot 18 f01s005-18: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s005 shot 21 f01s005-21: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 IDENTITY FAIL f01s006 shot 1 kailas: ear_ratio off vs anchor and vs 2 of 2 other shot(s); torso_red_delta vs anchor; sheet qc/identity/f01s006-kailas.jpg (override: FIRST CUT ONLY: independent sheet review found a continuity defect - clean-shaven, no moustache, lighter skin against the anchor. Redo pending; shown here so the first cut can assemble, not accepted as correct.)",
     "film-01 IDENTITY REVIEW f01s006 shot 5 kailas: ear_ratio vs anchor; torso_red_delta vs anchor; sheet qc/identity/f01s006-kailas.jpg",
@@ -77,7 +70,6 @@
     "film-01 FACE REVIEW f01s006 shot 4 f01s006-4: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s006 shot 7 f01s006-7: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s006 shot 10 f01s006-10: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s006 shot 11 f01s006-11: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 IDENTITY FAIL f01s007 shot 1 kailas: ear_ratio off vs anchor (no other judged shot); torso_red_delta off vs anchor (no other judged shot); sheet qc/identity/f01s007-kailas.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - black brows, white hair, moustache, goatee, brown skin: closest to the anchor. Recorded by root as a delegated call; the owner may reverse.)",
     "film-01 IDENTITY REVIEW f01s007 shot 8 kailas: no face found in f01s007-8; no face found; sheet qc/identity/f01s007-kailas.jpg",
     "film-01 FACE REVIEW f01s007 shot 1 f01s007-1-c1: morph, frames 108-108 (4.50-4.50 s of the take); eye white area changed 3.58x since the previous sample",
@@ -88,49 +80,39 @@
     "film-01 FACE REVIEW f01s007 shot 6 f01s007-6: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s007 shot 7 f01s007-7: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s007 shot 9 f01s007-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s007 shot 11 f01s007-11: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s008 shot 2 f01s008-2: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s008 shot 6 f01s008-6: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s008 shot 7 f01s008-7-t2-c1: not judged, frames 0-120 (0.00-5.00 s of the take); a character is expected (shot plan) but no eye on a face was judged in 56 of 61 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s008 shot 9 f01s008-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s009 shot 1 f01s009-1: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s009 shot 3 f01s009-3: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s009 shot 4 f01s009-4: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s009 shot 6 f01s009-6: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s009 shot 7 f01s009-7: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s009 shot 9 f01s009-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s009 shot 10 f01s009-10-c1: morph, frames 66-72 (2.75-3.00 s of the take); eye white area changed 2.39x since the previous sample",
     "film-01 FACE REVIEW f01s009 shot 13 f01s009-13: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s009 shot 14 f01s009-14: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s010 shot 2 f01s010-2: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s010 shot 3 f01s010-3: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s010 shot 4 f01s010-4: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s010 shot 5 f01s010-5: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s010 shot 8 f01s010-8: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s010 shot 10 f01s010-10: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s010 shot 13 f01s010-13: not judged, frames 0-120 (0.00-5.00 s of the take); a character is expected (shot plan) but no eye on a face was judged in 58 of 61 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s010 shot 13 f01s010-13-c1: not judged, frames 2-120 (0.08-5.00 s of the take); a character is expected (shot plan) but no eye on a face was judged in 40 of 61 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s010 shot 14 f01s010-14: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s010 shot 15 f01s010-15: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s010 shot 17 f01s010-17: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s010 shot 18 f01s010-18: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s011 shot 8 f01s011-8: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s011 shot 10 f01s011-10: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s011 shot 12 f01s011-12: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s011 shot 15 f01s011-15: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s011 shot 18 f01s011-18: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s011 shot 19 f01s011-19: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s011 shot 20 f01s011-20: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 IDENTITY FAIL f01s012 shot 3 kailas: torso_red_delta off vs anchor (no other judged shot); sheet qc/identity/f01s012-kailas.jpg (override: FIRST CUT ONLY: independent sheet review found a continuity defect - nearly bald crown, no moustache or goatee, bare chest with a bead mala. Redo pending; shown here so the first cut can assemble, not accepted as correct.)",
     "film-01 IDENTITY REVIEW f01s012 shot 1 narrator: no face found in f01s012-1; no face found; sheet qc/identity/f01s012-narrator.jpg",
     "film-01 IDENTITY REVIEW f01s012 shot 15 narrator: no face found in f01s012-15; no face found; sheet qc/identity/f01s012-narrator.jpg",
-    "film-01 IDENTITY REVIEW f01s012 shot 16 narrator: ear_ratio vs anchor; sheet qc/identity/f01s012-narrator.jpg",
-    "film-01 IDENTITY REVIEW f01s012 shot 17 narrator: ear_ratio vs anchor; sheet qc/identity/f01s012-narrator.jpg",
+    "film-01 IDENTITY FAIL f01s012 shot 16 narrator: ear_ratio off vs anchor (no other judged shot); sheet qc/identity/f01s012-narrator.jpg (override: Root sheet review (8 Dec 2026, qc/identity/f01s012-narrator.jpg): stands - same man as the anchor (thick black moustache, heavy brows, side-swept dark hair, ochre and cream cloth); the head is turned three-quarters so the ear shows, which the frontal anchor cannot match: ear_ratio is a pose artefact. Recorded by root as a delegated call; the owner may reverse.)",
+    "film-01 IDENTITY REVIEW f01s012 shot 17 narrator: f01s012-17: media changed; sheet qc/identity/f01s012-narrator.jpg",
     "film-01 FACE REVIEW f01s012 shot 5 f01s012-5: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s012 shot 6 f01s012-6: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s012 shot 8 f01s012-8: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s012 shot 9 f01s012-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s012 shot 10 f01s012-10: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s012 shot 11 f01s012-11-t8: not judged, frames 0-120 (0.00-5.00 s of the take); a character is expected (shot plan) but no eye on a face was judged in 61 of 61 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s012 shot 11 f01s012-11-t8-c1: not judged, frames 0-120 (0.00-5.00 s of the take); a character is expected (shot plan) but no eye on a face was judged in 52 of 61 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s012 shot 12 f01s012-12: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
@@ -161,7 +143,6 @@
     "film-01 FACE REVIEW f01s014 shot 9 f01s014-9-c1: morph, frames 18-24 (0.75-1.00 s of the take); eye white area changed 4.17x since the previous sample",
     "film-01 FACE REVIEW f01s014 shot 10 f01s014-10: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s014 shot 11 f01s014-11: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s015 shot 1 f01s015-1: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s015 shot 5 f01s015-5-t2: morph, frames 100-100 (4.17-4.17 s of the take); eye white area changed 2.62x since the previous sample",
     "film-01 FACE REVIEW f01s015 shot 5 f01s015-5-t2: morph, frames 100-100 (4.17-4.17 s of the take); eye white area changed 2.61x since the previous sample",
     "film-01 FACE REVIEW f01s015 shot 5 f01s015-5-t2-c1: not judged, frames 2-120 (0.08-5.00 s of the take); a character is expected (shot plan) but no eye on a face was judged in 60 of 61 sampled frame(s): look at them on the sheet",
@@ -169,7 +150,6 @@
     "film-01 FACE REVIEW f01s015 shot 9 f01s015-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s015 shot 10 f01s015-10: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s015 shot 11 f01s015-11: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s016 shot 7 f01s016-7: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s016 shot 9 f01s016-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s016 shot 12 f01s016-12: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 IDENTITY FAIL f01s017 shot 6 kailas: torso_red_delta off vs anchor (no other judged shot); sheet qc/identity/f01s017-kailas.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - white moustache and beard, white brows, same skin, grey robe. Recorded by root as a delegated call; the owner may reverse.)",
@@ -194,34 +174,31 @@
     "film-01 FACE REVIEW f01s020 shot 5 f01s020-5: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s020 shot 7 f01s020-7: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s020 shot 15 f01s020-15: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 IDENTITY REVIEW f01s021 shot 3 friend: ear_ratio vs shot 11; sheet qc/identity/f01s021-friend.jpg",
-    "film-01 IDENTITY FAIL f01s021 shot 11 friend: ear_ratio off vs anchor and vs 1 of 1 other shot(s); sheet qc/identity/f01s021-friend.jpg (override: FIRST CUT ONLY: independent sheet review found a continuity defect - hatted man small; full black beard not visible, hat olive rather than black silk. Redo pending; shown here so the first cut can assemble, not accepted as correct.)",
+    "film-01 IDENTITY REVIEW f01s021 shot 11 friend: f01s021-11: media changed; sheet qc/identity/f01s021-friend.jpg",
     "film-01 IDENTITY FAIL f01s021 shot 6 ganesh: torso_red_delta off vs anchor (no other judged shot); sheet qc/identity/f01s021-ganesh.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - grey moustache and cropped hair, dark brows; torso delta is bare skin against cloth. Recorded by root as a delegated call; the owner may reverse.)",
     "film-01 IDENTITY REVIEW f01s021 shot 3 kailas: fewer than 2 judged frames; torso_red_delta vs anchor; ear_ratio vs shot 7; sheet qc/identity/f01s021-kailas.jpg",
     "film-01 IDENTITY REVIEW f01s021 shot 5 kailas: torso_red_delta vs anchor; ear_ratio vs shot 7; sheet qc/identity/f01s021-kailas.jpg",
     "film-01 IDENTITY FAIL f01s021 shot 7 kailas: ear_ratio off vs anchor and vs 2 of 2 other shot(s); torso_red_delta vs anchor; sheet qc/identity/f01s021-kailas.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - side view in a white pagri; near-identical rendering to the anchor. Recorded by root as a delegated call; the owner may reverse.)",
     "film-01 IDENTITY REVIEW f01s021 shot 9 kailas: no face found in f01s021-9; no face found; sheet qc/identity/f01s021-kailas.jpg",
-    "film-01 IDENTITY REVIEW f01s021 shot 11 kailas: no face found in f01s021-11; no face found; sheet qc/identity/f01s021-kailas.jpg",
-    "film-01 FACE REVIEW f01s021 shot 1 f01s021-1: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
+    "film-01 IDENTITY REVIEW f01s021 shot 11 kailas: f01s021-11: media changed; sheet qc/identity/f01s021-kailas.jpg",
     "film-01 FACE REVIEW f01s021 shot 2 f01s021-2: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s021 shot 3 f01s021-3-t2-c1: missing pupil, frames 10-12 (0.42-0.50 s of the take); close-up eye (17520 px of white) with no pupil and no thick dark mass (radius 15.0 px)",
     "film-01 FACE REVIEW f01s021 shot 4 f01s021-4: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s021 shot 10 f01s021-10: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s022 shot 2 f01s022-2: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s022 shot 9 f01s022-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s022 shot 10 f01s022-10: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s022 shot 11 f01s022-11: not judged, frames 2-120 (0.08-5.00 s of the take); a character is expected (shot plan) but no eye on a face was judged in 37 of 61 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s022 shot 11 f01s022-11-c1: not judged, frames 0-120 (0.00-5.00 s of the take); a character is expected (shot plan) but no eye on a face was judged in 61 of 61 sampled frame(s): look at them on the sheet",
     "film-01 IDENTITY FAIL f01s023 shot 11 kailas: torso_red_delta off vs anchor (no other judged shot); sheet qc/identity/f01s023-kailas.jpg (override: FIRST CUT ONLY: independent sheet review found a continuity defect - teal kurta and tan turban where the bible gives white jamajora and pagri (face matches). Redo pending; shown here so the first cut can assemble, not accepted as correct.)",
     "film-01 IDENTITY REVIEW f01s023 shot 4 kusum: no face found in f01s023-4; no face found; sheet qc/identity/f01s023-kusum.jpg",
-    "film-01 IDENTITY REVIEW f01s023 shot 5 kusum: no face found in f01s023-5; no face found; sheet qc/identity/f01s023-kusum.jpg",
-    "film-01 IDENTITY FAIL f01s023 shot 6 kusum: ear_ratio off vs anchor and vs 5 of 6 other shot(s); torso_red_delta off vs anchor and vs 5 of 6 other shot(s); sheet qc/identity/f01s023-kusum.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - round face, large dark eyes, earring; hair in a bun rather than the plait. Recorded by root as a delegated call; the owner may reverse.)",
-    "film-01 IDENTITY REVIEW f01s023 shot 7 kusum: ear_ratio vs shot 6; torso_red_delta vs shot 6; torso_red_delta vs shot 10; ear_ratio vs shot 13; torso_red_delta vs shot 14; sheet qc/identity/f01s023-kusum.jpg",
-    "film-01 IDENTITY REVIEW f01s023 shot 8 kusum: ear_ratio vs anchor; torso_red_delta vs shot 6; torso_red_delta vs shot 10; sheet qc/identity/f01s023-kusum.jpg",
-    "film-01 IDENTITY REVIEW f01s023 shot 9 kusum: ear_ratio vs shot 6; torso_red_delta vs shot 6; torso_red_delta vs shot 10; ear_ratio vs shot 13; sheet qc/identity/f01s023-kusum.jpg",
-    "film-01 IDENTITY FAIL f01s023 shot 10 kusum: torso_red_delta off vs anchor and vs 6 of 6 other shot(s); ear_ratio vs shot 6; ear_ratio vs shot 8; ear_ratio vs shot 13; sheet qc/identity/f01s023-kusum.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - tiny figure in a wide frame, blue sari over her head; torso flag is the dark sari. Recorded by root as a delegated call; the owner may reverse.)",
-    "film-01 IDENTITY FAIL f01s023 shot 13 kusum: ear_ratio off vs anchor and vs 4 of 6 other shot(s); torso_red_delta vs shot 6; torso_red_delta vs shot 10; torso_red_delta vs shot 14; sheet qc/identity/f01s023-kusum.jpg (override: FIRST CUT ONLY: independent sheet review found a continuity defect - tight close-up reads as an older woman against the round anchor. Redo pending; shown here so the first cut can assemble, not accepted as correct.)",
-    "film-01 IDENTITY REVIEW f01s023 shot 14 kusum: torso_red_delta vs anchor; ear_ratio vs shot 6; ear_ratio vs shot 8; ear_ratio vs shot 13; sheet qc/identity/f01s023-kusum.jpg",
+    "film-01 IDENTITY REVIEW f01s023 shot 5 kusum: f01s023-5: media changed; sheet qc/identity/f01s023-kusum.jpg",
+    "film-01 IDENTITY REVIEW f01s023 shot 6 kusum: f01s023-6: media changed; sheet qc/identity/f01s023-kusum.jpg",
+    "film-01 IDENTITY REVIEW f01s023 shot 7 kusum: torso_red_delta vs shot 10; ear_ratio vs shot 13; torso_red_delta vs shot 14; sheet qc/identity/f01s023-kusum.jpg",
+    "film-01 IDENTITY REVIEW f01s023 shot 8 kusum: ear_ratio vs anchor; torso_red_delta vs shot 10; sheet qc/identity/f01s023-kusum.jpg",
+    "film-01 IDENTITY REVIEW f01s023 shot 9 kusum: torso_red_delta vs shot 10; ear_ratio vs shot 13; sheet qc/identity/f01s023-kusum.jpg",
+    "film-01 IDENTITY FAIL f01s023 shot 10 kusum: torso_red_delta off vs anchor and vs 5 of 5 other shot(s); ear_ratio vs shot 8; ear_ratio vs shot 13; sheet qc/identity/f01s023-kusum.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - tiny figure in a wide frame, blue sari over her head; torso flag is the dark sari. Recorded by root as a delegated call; the owner may reverse.)",
+    "film-01 IDENTITY FAIL f01s023 shot 13 kusum: ear_ratio off vs anchor and vs 4 of 5 other shot(s); torso_red_delta vs shot 10; torso_red_delta vs shot 14; sheet qc/identity/f01s023-kusum.jpg (override: FIRST CUT ONLY: independent sheet review found a continuity defect - tight close-up reads as an older woman against the round anchor. Redo pending; shown here so the first cut can assemble, not accepted as correct.)",
+    "film-01 IDENTITY FAIL f01s023 shot 14 kusum: torso_red_delta off vs anchor and vs 3 of 5 other shot(s); ear_ratio vs shot 8; ear_ratio vs shot 13; sheet qc/identity/f01s023-kusum.jpg (override: Root sheet review (8 Dec 2026, qc/identity/f01s023-kusum.jpg): stands - profile of the young woman with the dark braid and blue sari of the anchor, lamp-lit so the skin and torso read redder (torso_red_delta) and the ear is hidden by the turn. Recorded by root as a delegated call; the owner may reverse.)",
     "film-01 IDENTITY REVIEW f01s023 shot 1 narrator: no face found in f01s023-1; no face found; sheet qc/identity/f01s023-narrator.jpg",
     "film-01 IDENTITY REVIEW f01s023 shot 2 narrator: no face found in f01s023-2; no face found; sheet qc/identity/f01s023-narrator.jpg",
     "film-01 IDENTITY REVIEW f01s023 shot 3 narrator: no face found in f01s023-3; no face found; sheet qc/identity/f01s023-narrator.jpg",
@@ -245,9 +222,9 @@
     "film-01 FACE REVIEW f01s024 shot 8 f01s024-8: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s024 shot 9 f01s024-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s024 shot 12 f01s024-12: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 IDENTITY FAIL f01s025 shot 2 kusum: ear_ratio off vs anchor and vs 2 of 2 other shot(s); torso_red_delta off vs anchor and vs 2 of 2 other shot(s); sheet qc/identity/f01s025-kusum.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - long plait, blue sari, earring; red lips only difference. Recorded by root as a delegated call; the owner may reverse.)",
-    "film-01 IDENTITY REVIEW f01s025 shot 7 kusum: ear_ratio vs shot 2; torso_red_delta vs shot 2; torso_red_delta vs shot 8; sheet qc/identity/f01s025-kusum.jpg",
-    "film-01 IDENTITY FAIL f01s025 shot 8 kusum: torso_red_delta off vs anchor and vs 2 of 2 other shot(s); ear_ratio vs shot 2; sheet qc/identity/f01s025-kusum.jpg (override: FIRST CUT ONLY: independent sheet review found a continuity defect - video frame: more mature face, bun and ochre sari where the bible says plait and faded blue. Redo pending; shown here so the first cut can assemble, not accepted as correct.)",
+    "film-01 IDENTITY REVIEW f01s025 shot 2 kusum: f01s025-2: media changed; sheet qc/identity/f01s025-kusum.jpg",
+    "film-01 IDENTITY REVIEW f01s025 shot 7 kusum: torso_red_delta vs shot 8; sheet qc/identity/f01s025-kusum.jpg",
+    "film-01 IDENTITY FAIL f01s025 shot 8 kusum: torso_red_delta off vs anchor and vs 1 of 1 other shot(s); sheet qc/identity/f01s025-kusum.jpg (override: FIRST CUT ONLY: independent sheet review found a continuity defect - video frame: more mature face, bun and ochre sari where the bible says plait and faded blue. Redo pending; shown here so the first cut can assemble, not accepted as correct.)",
     "film-01 IDENTITY FAIL f01s025 shot 1 narrator: ear_ratio off vs anchor (no other judged shot); sheet qc/identity/f01s025-narrator.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - black hair, thin curled moustache, brown skin. Recorded by root as a delegated call; the owner may reverse.)",
     "film-01 IDENTITY REVIEW f01s025 shot 4 narrator: no face found in f01s025-4; no face found; sheet qc/identity/f01s025-narrator.jpg",
     "film-01 IDENTITY REVIEW f01s025 shot 11 narrator: no face found in f01s025-11; no face found; sheet qc/identity/f01s025-narrator.jpg",
@@ -264,13 +241,13 @@
     "film-01 IDENTITY REVIEW f01s026 shot 8 kusum: ear_ratio vs shot 10; ear_ratio vs shot 12; sheet qc/identity/f01s026-kusum.jpg",
     "film-01 IDENTITY REVIEW f01s026 shot 10 kusum: ear_ratio vs anchor; sheet qc/identity/f01s026-kusum.jpg",
     "film-01 IDENTITY REVIEW f01s026 shot 12 kusum: ear_ratio vs anchor; sheet qc/identity/f01s026-kusum.jpg",
-    "film-01 IDENTITY FAIL f01s026 shot 1 narrator: ear_ratio off vs anchor and vs 2 of 3 other shot(s); sheet qc/identity/f01s026-narrator.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - face turned and downcast; black hair and brown skin. Recorded by root as a delegated call; the owner may reverse.)",
+    "film-01 IDENTITY REVIEW f01s026 shot 1 narrator: ear_ratio vs anchor; sheet qc/identity/f01s026-narrator.jpg",
     "film-01 IDENTITY REVIEW f01s026 shot 2 narrator: no face found in f01s026-2; no face found; sheet qc/identity/f01s026-narrator.jpg",
-    "film-01 IDENTITY REVIEW f01s026 shot 3 narrator: ear_ratio vs shot 1; ear_ratio vs shot 5; ear_ratio vs shot 11; sheet qc/identity/f01s026-narrator.jpg",
+    "film-01 IDENTITY REVIEW f01s026 shot 3 narrator: f01s026-3: media changed; sheet qc/identity/f01s026-narrator.jpg",
     "film-01 IDENTITY REVIEW f01s026 shot 4 narrator: no face found in f01s026-4; no face found; sheet qc/identity/f01s026-narrator.jpg",
-    "film-01 IDENTITY REVIEW f01s026 shot 5 narrator: ear_ratio vs shot 1; ear_ratio vs shot 3; ear_ratio vs shot 11; sheet qc/identity/f01s026-narrator.jpg",
+    "film-01 IDENTITY REVIEW f01s026 shot 5 narrator: ear_ratio vs shot 1; ear_ratio vs shot 11; sheet qc/identity/f01s026-narrator.jpg",
     "film-01 IDENTITY REVIEW f01s026 shot 7 narrator: no face found in f01s026-7; no face found; sheet qc/identity/f01s026-narrator.jpg",
-    "film-01 IDENTITY FAIL f01s026 shot 11 narrator: ear_ratio off vs anchor and vs 2 of 3 other shot(s); sheet qc/identity/f01s026-narrator.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - profile: black hair, moustache, long nose; sheet crop blurred. Recorded by root as a delegated call; the owner may reverse.)",
+    "film-01 IDENTITY REVIEW f01s026 shot 11 narrator: ear_ratio vs anchor; sheet qc/identity/f01s026-narrator.jpg",
     "film-01 IDENTITY REVIEW f01s026 shot 13 narrator: no face found in f01s026-13; no face found; sheet qc/identity/f01s026-narrator.jpg",
     "film-01 FACE REVIEW f01s026 shot 1 f01s026-1: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s026 shot 4 f01s026-4: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
@@ -286,32 +263,30 @@
     "film-01 IDENTITY REVIEW f01s028 shot 3 kailas: no face found in f01s028-3; no face found; sheet qc/identity/f01s028-kailas.jpg",
     "film-01 IDENTITY REVIEW f01s028 shot 5 kailas: fewer than 2 judged frames; no face found in f01s028-5-c1; sheet qc/identity/f01s028-kailas.jpg",
     "film-01 IDENTITY FAIL f01s028 shot 6 kailas: ear_ratio off vs anchor and vs 2 of 2 other shot(s); torso_red_delta vs anchor; sheet qc/identity/f01s028-kailas.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - white hair, black brows, full white beard, brown skin. Recorded by root as a delegated call; the owner may reverse.)",
-    "film-01 IDENTITY REVIEW f01s028 shot 8 kailas: no face found in f01s028-8; no face found; sheet qc/identity/f01s028-kailas.jpg",
+    "film-01 IDENTITY REVIEW f01s028 shot 8 kailas: f01s028-8: media changed; sheet qc/identity/f01s028-kailas.jpg",
     "film-01 IDENTITY FAIL f01s028 shot 11 kailas: torso_red_delta off vs anchor and vs 2 of 2 other shot(s); ear_ratio vs shot 6; sheet qc/identity/f01s028-kailas.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - extreme close-up with wrinkles; moustache and brows match; eye colour the soft spot. Recorded by root as a delegated call; the owner may reverse.)",
     "film-01 IDENTITY REVIEW f01s028 shot 15 kailas: torso_red_delta vs anchor; ear_ratio vs shot 6; sheet qc/identity/f01s028-kailas.jpg",
     "film-01 IDENTITY REVIEW f01s028 shot 2 narrator: no face found in f01s028-2; no face found; sheet qc/identity/f01s028-narrator.jpg",
     "film-01 IDENTITY REVIEW f01s028 shot 5 narrator: no face found in f01s028-5; no face found in f01s028-5-c1; no face found; sheet qc/identity/f01s028-narrator.jpg",
-    "film-01 IDENTITY FAIL f01s028 shot 10 narrator: ear_ratio off vs anchor (no other judged shot); sheet qc/identity/f01s028-narrator.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - profile: black hair, black moustache. Recorded by root as a delegated call; the owner may reverse.)",
-    "film-01 IDENTITY REVIEW f01s028 shot 13 narrator: no face found in f01s028-13; no face found; sheet qc/identity/f01s028-narrator.jpg",
+    "film-01 IDENTITY REVIEW f01s028 shot 10 narrator: f01s028-10: media changed; sheet qc/identity/f01s028-narrator.jpg",
+    "film-01 IDENTITY REVIEW f01s028 shot 13 narrator: f01s028-13: media changed; sheet qc/identity/f01s028-narrator.jpg",
     "film-01 FACE REVIEW f01s028 shot 1 f01s028-1: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s028 shot 2 f01s028-2: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s028 shot 4 f01s028-4: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s028 shot 7 f01s028-7: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s028 shot 12 f01s028-12: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s028 shot 13 f01s028-13: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s028 shot 14 f01s028-14: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s028 shot 15 f01s028-15: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s028 shot 16 f01s028-16: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 faces NOT JUDGED (no eye on a face found): f01s001 shot 1 f01s001-1, f01s001 shot 2 f01s001-2, f01s001 shot 3 f01s001-3, f01s001 shot 5 f01s001-5, f01s001 shot 6 f01s001-6, f01s001 shot 7 f01s001-7, f01s001 shot 8 f01s001-8, f01s001 shot 9 f01s001-9, f01s001 shot 11 f01s001-11, f01s001 shot 12 f01s001-12, f01s001 shot 12 f01s001-12-c1, f01s001 shot 13 f01s001-13, f01s001 shot 15 f01s001-15, f01s002 shot 1 f01s002-1, f01s002 shot 2 f01s002-2, f01s002 shot 3 f01s002-3, f01s002 shot 4 f01s002-4, f01s002 shot 6 f01s002-6, f01s002 shot 7 f01s002-7, f01s002 shot 8 f01s002-8, f01s002 shot 9 f01s002-9, f01s002 shot 9 f01s002-9-c1, f01s002 shot 10 f01s002-10, f01s002 shot 12 f01s002-12, f01s002 shot 13 f01s002-13, f01s003 shot 3 f01s003-3, f01s003 shot 4 f01s003-4, f01s003 shot 6 f01s003-6, f01s003 shot 7 f01s003-7, f01s003 shot 8 f01s003-8, f01s003 shot 9 f01s003-9, f01s003 shot 10 f01s003-10, f01s003 shot 13 f01s003-13, f01s003 shot 15 f01s003-15, f01s003 shot 16 f01s003-16, f01s003 shot 18 f01s003-18, f01s004 shot 1 f01s004-1, f01s004 shot 2 f01s004-2, f01s004 shot 7 f01s004-7, f01s004 shot 8 f01s004-8, f01s004 shot 9 f01s004-9, f01s004 shot 10 f01s004-10, f01s004 shot 11 f01s004-11-t2, f01s004 shot 11 f01s004-11-t2-c1, f01s004 shot 13 f01s004-13, f01s004 shot 14 f01s004-14, f01s004 shot 15 f01s004-15, f01s004 shot 16 f01s004-16, f01s005 shot 1 f01s005-1, f01s005 shot 2 f01s005-2, f01s005 shot 3 f01s005-3, f01s005 shot 5 f01s005-5, f01s005 shot 6 f01s005-6, f01s005 shot 7 f01s005-7, f01s005 shot 8 f01s005-8, f01s005 shot 9 f01s005-9, f01s005 shot 13 f01s005-13, f01s005 shot 17 f01s005-17, f01s005 shot 18 f01s005-18, f01s005 shot 21 f01s005-21, f01s006 shot 3 f01s006-3, f01s006 shot 4 f01s006-4, f01s006 shot 7 f01s006-7, f01s006 shot 10 f01s006-10, f01s006 shot 11 f01s006-11, f01s007 shot 2 f01s007-2, f01s007 shot 3 f01s007-3, f01s007 shot 4 f01s007-4, f01s007 shot 5 f01s007-5, f01s007 shot 6 f01s007-6, f01s007 shot 7 f01s007-7, f01s007 shot 9 f01s007-9, f01s007 shot 10 f01s007-10, f01s007 shot 11 f01s007-11, f01s008 shot 2 f01s008-2, f01s008 shot 6 f01s008-6, f01s008 shot 7 f01s008-7-t2-c1, f01s008 shot 9 f01s008-9, f01s009 shot 1 f01s009-1, f01s009 shot 3 f01s009-3, f01s009 shot 4 f01s009-4, f01s009 shot 6 f01s009-6, f01s009 shot 7 f01s009-7, f01s009 shot 9 f01s009-9, f01s009 shot 13 f01s009-13, f01s009 shot 14 f01s009-14, f01s010 shot 2 f01s010-2, f01s010 shot 3 f01s010-3, f01s010 shot 4 f01s010-4, f01s010 shot 5 f01s010-5, f01s010 shot 7 f01s010-7, f01s010 shot 8 f01s010-8, f01s010 shot 10 f01s010-10, f01s010 shot 12 f01s010-12, f01s010 shot 13 f01s010-13, f01s010 shot 13 f01s010-13-c1, f01s010 shot 14 f01s010-14, f01s010 shot 15 f01s010-15, f01s010 shot 16 f01s010-16, f01s010 shot 17 f01s010-17, f01s010 shot 18 f01s010-18, f01s011 shot 2 f01s011-2, f01s011 shot 8 f01s011-8, f01s011 shot 10 f01s011-10, f01s011 shot 12 f01s011-12, f01s011 shot 15 f01s011-15, f01s011 shot 18 f01s011-18, f01s011 shot 19 f01s011-19, f01s011 shot 20 f01s011-20, f01s012 shot 2 f01s012-2, f01s012 shot 4 f01s012-4, f01s012 shot 5 f01s012-5, f01s012 shot 6 f01s012-6, f01s012 shot 7 f01s012-7, f01s012 shot 8 f01s012-8, f01s012 shot 9 f01s012-9, f01s012 shot 10 f01s012-10, f01s012 shot 11 f01s012-11-t8, f01s012 shot 11 f01s012-11-t8-c1, f01s012 shot 12 f01s012-12, f01s012 shot 13 f01s012-13, f01s012 shot 14 f01s012-14, f01s012 shot 18 f01s012-18, f01s013 shot 1 f01s013-1, f01s013 shot 3 f01s013-3, f01s013 shot 7 f01s013-7, f01s013 shot 9 f01s013-9, f01s013 shot 11 f01s013-11, f01s014 shot 1 f01s014-1, f01s014 shot 4 f01s014-4, f01s014 shot 5 f01s014-5, f01s014 shot 6 f01s014-6, f01s014 shot 7 f01s014-7, f01s014 shot 8 f01s014-8, f01s014 shot 10 f01s014-10, f01s014 shot 11 f01s014-11, f01s015 shot 1 f01s015-1, f01s015 shot 2 f01s015-2, f01s015 shot 3 f01s015-3, f01s015 shot 5 f01s015-5-t2-c1, f01s015 shot 7 f01s015-7, f01s015 shot 9 f01s015-9, f01s015 shot 10 f01s015-10, f01s015 shot 11 f01s015-11, f01s016 shot 7 f01s016-7, f01s016 shot 9 f01s016-9, f01s016 shot 12 f01s016-12, f01s017 shot 1 f01s017-1, f01s017 shot 2 f01s017-2, f01s017 shot 4 f01s017-4, f01s017 shot 5 f01s017-5-t2, f01s017 shot 5 f01s017-5-t2-c1, f01s017 shot 8 f01s017-8-t2-c1, f01s017 shot 8 f01s017-8-t2-c2, f01s018 shot 5 f01s018-5, f01s018 shot 6 f01s018-6, f01s018 shot 7 f01s018-7, f01s018 shot 11 f01s018-11, f01s018 shot 16 f01s018-16, f01s018 shot 17 f01s018-17, f01s019 shot 2 f01s019-2, f01s019 shot 3 f01s019-3, f01s019 shot 5 f01s019-5, f01s019 shot 7 f01s019-7, f01s019 shot 17 f01s019-17, f01s020 shot 3 f01s020-3, f01s020 shot 5 f01s020-5, f01s020 shot 7 f01s020-7, f01s020 shot 15 f01s020-15, f01s021 shot 1 f01s021-1, f01s021 shot 2 f01s021-2, f01s021 shot 4 f01s021-4, f01s021 shot 8 f01s021-8, f01s021 shot 10 f01s021-10, f01s022 shot 2 f01s022-2, f01s022 shot 7 f01s022-7, f01s022 shot 9 f01s022-9, f01s022 shot 10 f01s022-10, f01s022 shot 11 f01s022-11, f01s022 shot 11 f01s022-11-c1, f01s022 shot 15 f01s022-15, f01s023 shot 1 f01s023-1, f01s023 shot 2 f01s023-2, f01s023 shot 3 f01s023-3, f01s023 shot 12 f01s023-12, f01s023 shot 15 f01s023-15, f01s024 shot 2 f01s024-2, f01s024 shot 4 f01s024-4, f01s024 shot 5 f01s024-5, f01s024 shot 6 f01s024-6, f01s024 shot 7 f01s024-7, f01s024 shot 8 f01s024-8, f01s024 shot 9 f01s024-9, f01s024 shot 12 f01s024-12, f01s025 shot 3 f01s025-3, f01s025 shot 4 f01s025-4, f01s025 shot 5 f01s025-5, f01s025 shot 6 f01s025-6, f01s025 shot 9 f01s025-9, f01s025 shot 10 f01s025-10, f01s025 shot 12 f01s025-12, f01s025 shot 13 f01s025-13, f01s026 shot 1 f01s026-1, f01s026 shot 4 f01s026-4, f01s026 shot 6 f01s026-6, f01s026 shot 7 f01s026-7, f01s026 shot 13 f01s026-13, f01s027 shot 4 f01s027-4, f01s027 shot 7 f01s027-7, f01s027 shot 8 f01s027-8, f01s027 shot 13 f01s027-13, f01s027 shot 17 f01s027-17, f01s028 shot 1 f01s028-1, f01s028 shot 2 f01s028-2, f01s028 shot 4 f01s028-4, f01s028 shot 7 f01s028-7, f01s028 shot 12 f01s028-12, f01s028 shot 13 f01s028-13, f01s028 shot 14 f01s028-14, f01s028 shot 15 f01s028-15, f01s028 shot 16 f01s028-16; look at them on the face sheet"
+    "film-01 faces NOT JUDGED (no eye on a face found): f01s001 shot 1 f01s001-1, f01s001 shot 2 f01s001-2, f01s001 shot 3 f01s001-3, f01s001 shot 5 f01s001-5, f01s001 shot 6 f01s001-6, f01s001 shot 7 f01s001-7, f01s001 shot 8 f01s001-8, f01s001 shot 9 f01s001-9, f01s001 shot 11 f01s001-11, f01s001 shot 12 f01s001-12, f01s001 shot 12 f01s001-12-c1, f01s001 shot 13 f01s001-13, f01s001 shot 15 f01s001-15, f01s002 shot 1 f01s002-1, f01s002 shot 3 f01s002-3, f01s002 shot 4 f01s002-4, f01s002 shot 6 f01s002-6, f01s002 shot 7 f01s002-7, f01s002 shot 9 f01s002-9, f01s002 shot 9 f01s002-9-c1, f01s002 shot 12 f01s002-12, f01s002 shot 13 f01s002-13, f01s003 shot 3 f01s003-3, f01s003 shot 4 f01s003-4, f01s003 shot 6 f01s003-6, f01s003 shot 7 f01s003-7, f01s003 shot 8 f01s003-8, f01s003 shot 9 f01s003-9, f01s003 shot 10 f01s003-10, f01s003 shot 13 f01s003-13, f01s003 shot 15 f01s003-15, f01s003 shot 16 f01s003-16, f01s004 shot 2 f01s004-2, f01s004 shot 8 f01s004-8, f01s004 shot 9 f01s004-9, f01s004 shot 10 f01s004-10, f01s004 shot 11 f01s004-11-t2, f01s004 shot 11 f01s004-11-t2-c1, f01s004 shot 13 f01s004-13, f01s004 shot 14 f01s004-14, f01s004 shot 15 f01s004-15, f01s004 shot 16 f01s004-16, f01s005 shot 1 f01s005-1, f01s005 shot 2 f01s005-2, f01s005 shot 5 f01s005-5, f01s005 shot 6 f01s005-6, f01s005 shot 7 f01s005-7, f01s005 shot 13 f01s005-13, f01s005 shot 17 f01s005-17, f01s005 shot 21 f01s005-21, f01s006 shot 3 f01s006-3, f01s006 shot 4 f01s006-4, f01s006 shot 7 f01s006-7, f01s006 shot 10 f01s006-10, f01s007 shot 2 f01s007-2, f01s007 shot 3 f01s007-3, f01s007 shot 4 f01s007-4, f01s007 shot 5 f01s007-5, f01s007 shot 6 f01s007-6, f01s007 shot 7 f01s007-7, f01s007 shot 9 f01s007-9, f01s007 shot 10 f01s007-10, f01s008 shot 2 f01s008-2, f01s008 shot 6 f01s008-6, f01s008 shot 7 f01s008-7-t2-c1, f01s008 shot 9 f01s008-9, f01s009 shot 1 f01s009-1, f01s009 shot 3 f01s009-3, f01s009 shot 6 f01s009-6, f01s009 shot 7 f01s009-7, f01s009 shot 9 f01s009-9, f01s009 shot 13 f01s009-13, f01s009 shot 14 f01s009-14, f01s010 shot 3 f01s010-3, f01s010 shot 4 f01s010-4, f01s010 shot 7 f01s010-7, f01s010 shot 8 f01s010-8, f01s010 shot 12 f01s010-12, f01s010 shot 13 f01s010-13, f01s010 shot 13 f01s010-13-c1, f01s010 shot 14 f01s010-14, f01s010 shot 15 f01s010-15, f01s010 shot 16 f01s010-16, f01s011 shot 8 f01s011-8, f01s011 shot 10 f01s011-10, f01s011 shot 12 f01s011-12, f01s011 shot 15 f01s011-15, f01s011 shot 18 f01s011-18, f01s011 shot 20 f01s011-20, f01s012 shot 2 f01s012-2, f01s012 shot 4 f01s012-4, f01s012 shot 5 f01s012-5, f01s012 shot 6 f01s012-6, f01s012 shot 7 f01s012-7, f01s012 shot 9 f01s012-9, f01s012 shot 11 f01s012-11-t8, f01s012 shot 11 f01s012-11-t8-c1, f01s012 shot 12 f01s012-12, f01s012 shot 13 f01s012-13, f01s012 shot 14 f01s012-14, f01s012 shot 18 f01s012-18, f01s013 shot 1 f01s013-1, f01s013 shot 3 f01s013-3, f01s013 shot 7 f01s013-7, f01s013 shot 9 f01s013-9, f01s013 shot 11 f01s013-11, f01s014 shot 1 f01s014-1, f01s014 shot 4 f01s014-4, f01s014 shot 5 f01s014-5, f01s014 shot 6 f01s014-6, f01s014 shot 7 f01s014-7, f01s014 shot 8 f01s014-8, f01s014 shot 10 f01s014-10, f01s014 shot 11 f01s014-11, f01s015 shot 2 f01s015-2, f01s015 shot 3 f01s015-3, f01s015 shot 5 f01s015-5-t2-c1, f01s015 shot 7 f01s015-7, f01s015 shot 9 f01s015-9, f01s015 shot 10 f01s015-10, f01s015 shot 11 f01s015-11, f01s016 shot 9 f01s016-9, f01s016 shot 12 f01s016-12, f01s017 shot 1 f01s017-1, f01s017 shot 2 f01s017-2, f01s017 shot 4 f01s017-4, f01s017 shot 5 f01s017-5-t2, f01s017 shot 5 f01s017-5-t2-c1, f01s017 shot 8 f01s017-8-t2-c1, f01s017 shot 8 f01s017-8-t2-c2, f01s018 shot 5 f01s018-5, f01s018 shot 6 f01s018-6, f01s018 shot 7 f01s018-7, f01s018 shot 11 f01s018-11, f01s018 shot 16 f01s018-16, f01s018 shot 17 f01s018-17, f01s019 shot 2 f01s019-2, f01s019 shot 5 f01s019-5, f01s019 shot 7 f01s019-7, f01s019 shot 17 f01s019-17, f01s020 shot 3 f01s020-3, f01s020 shot 5 f01s020-5, f01s020 shot 7 f01s020-7, f01s020 shot 15 f01s020-15, f01s021 shot 2 f01s021-2, f01s021 shot 4 f01s021-4, f01s021 shot 8 f01s021-8, f01s021 shot 10 f01s021-10, f01s022 shot 2 f01s022-2, f01s022 shot 9 f01s022-9, f01s022 shot 11 f01s022-11, f01s022 shot 11 f01s022-11-c1, f01s022 shot 15 f01s022-15, f01s023 shot 1 f01s023-1, f01s023 shot 2 f01s023-2, f01s023 shot 3 f01s023-3, f01s023 shot 12 f01s023-12, f01s023 shot 15 f01s023-15, f01s024 shot 2 f01s024-2, f01s024 shot 4 f01s024-4, f01s024 shot 5 f01s024-5, f01s024 shot 6 f01s024-6, f01s024 shot 7 f01s024-7, f01s024 shot 8 f01s024-8, f01s024 shot 9 f01s024-9, f01s024 shot 12 f01s024-12, f01s025 shot 3 f01s025-3, f01s025 shot 4 f01s025-4, f01s025 shot 5 f01s025-5, f01s025 shot 6 f01s025-6, f01s025 shot 10 f01s025-10, f01s025 shot 12 f01s025-12, f01s025 shot 13 f01s025-13, f01s026 shot 1 f01s026-1, f01s026 shot 4 f01s026-4, f01s026 shot 6 f01s026-6, f01s026 shot 7 f01s026-7, f01s026 shot 13 f01s026-13, f01s027 shot 4 f01s027-4, f01s027 shot 7 f01s027-7, f01s027 shot 8 f01s027-8, f01s027 shot 13 f01s027-13, f01s027 shot 17 f01s027-17, f01s028 shot 1 f01s028-1, f01s028 shot 2 f01s028-2, f01s028 shot 4 f01s028-4, f01s028 shot 7 f01s028-7, f01s028 shot 14 f01s028-14, f01s028 shot 15 f01s028-15, f01s028 shot 16 f01s028-16; look at them on the face sheet",
+    "film-01 faces: the picks changed after the cut was assembled (f01s002 shot 2: the cut has 31f944134019, the current pick is 93399a7931fc; f01s002 shot 8: the cut has b2df1e71bf55, the current pick is be96a5141f7f; f01s002 shot 10: the cut has dae25957e460, the current pick is 9c019f48f9f9; f01s002 shot 11: the cut has a1de5d541b08, the current pick is fec4ae9ddd33; f01s003 shot 1: the cut has 7f589c027616, the current pick is 93708bd2458d; f01s003 shot 5: the cut has 9bfdc42298f2, the current pick is ea6cdf5324fc; f01s003 shot 18: the cut has cc683810deb9, the current pick is 7da21e13ba5c; f01s004 shot 1: the cut has fc5405229265, the current pick is f534486fc73c; f01s004 shot 7: the cut has df08eadb31ac, the current pick is 7765594423df; f01s005 shot 3: the cut has 8ddf2bec3d01, the current pick is 437b691ff815; f01s005 shot 8: the cut has 6d709af795d1, the current pick is d7ca59cdfe58; f01s005 shot 9: the cut has b1702982be49, the current pick is 7805b556353a; f01s005 shot 15: the cut has 5758d8124954, the current pick is f986f7a75e5f; f01s005 shot 18: the cut has e919f74d90ba, the current pick is 10439e6aa4ba; f01s005 shot 19: the cut has a45dfba93e5f, the current pick is 8e2a70aa051e; f01s006 shot 11: the cut has a4d4e9bd638f, the current pick is 77ff35629d2e; f01s007 shot 11: the cut has d5693adac733, the current pick is 4649c829eea2; f01s009 shot 4: the cut has f607042bd9ef, the current pick is 7f456aa45e0c; f01s009 shot 12: the cut has cf23259edf30, the current pick is 84995992d66f; f01s010 shot 2: the cut has 00592faafe28, the current pick is 902f9e34796c; f01s010 shot 5: the cut has 41d6cb80a260, the current pick is d51b917f2441; f01s010 shot 10: the cut has 2ee500b0411f, the current pick is 70a627720d58; f01s010 shot 17: the cut has 7e0755fc1096, the current pick is 8586b9ce4818; f01s010 shot 18: the cut has beecaaf7ed58, the current pick is 1855ab8c54f8; f01s011 shot 2: the cut has 5060358d5ee1, the current pick is 117a99150c31; f01s011 shot 19: the cut has 64ce8e5bb6f9, the current pick is e12a4ecadb7f; f01s012 shot 8: the cut has 99b88dc00f1b, the current pick is 166d777e8d9f; f01s012 shot 10: the cut has 1517f458820d, the current pick is d13da1c7c3f0; f01s012 shot 17: the cut has 0c9bff87e94d, the current pick is 411ee3887626; f01s015 shot 1: the cut has 3b9442a8d18a, the current pick is 69ad0c0a0169; f01s015 shot 4: the cut has cdebbce34152, the current pick is 599ce41b230c; f01s016 shot 4: the cut has 34ee3efce26a, the current pick is 79a65dcd4016; f01s016 shot 5: the cut has d42105c19b15, the current pick is 06b65f25a780; f01s016 shot 7: the cut has 15e477277a2e, the current pick is b8e95fea34fa; f01s016 shot 11: the cut has daf80ce45814, the current pick is ffe8fa336392; f01s019 shot 3: the cut has ee91354247fa, the current pick is 7100a4500392; f01s019 shot 6: the cut has c63abda12324, the current pick is afb8b2f5b753; f01s019 shot 13: the cut has fd97ece160e0, the current pick is 9f946cf41088; f01s020 shot 1: the cut has 6dc7fdc037bb, the current pick is 2aad17a2bb8e; f01s020 shot 10: the cut has 2855e88d5bd1, the current pick is b018f8049ebf; f01s021 shot 1: the cut has c9549ef2fd7c, the current pick is 6f1e24d2187f; f01s021 shot 11: the cut has 789176cb48ed, the current pick is 58cb40b8069d; f01s022 shot 1: the cut has d1ae25757c73, the current pick is 8b911982572e; f01s022 shot 7: the cut has 0e23b59277db, the current pick is cea79c071d0c; f01s022 shot 8: the cut has 6480618aee72, the current pick is cd5e50c68f58; f01s022 shot 10: the cut has 4cdbe0b6f046, the current pick is b85e614ac99d; f01s023 shot 5: the cut has 07ee1d301561, the current pick is 428f3de228cf; f01s023 shot 6: the cut has be390c24d827, the current pick is 42673706e1fc; f01s025 shot 2: the cut has e3263743dc75, the current pick is bce3d1d937f7; f01s025 shot 9: the cut has 854adeed30e8, the current pick is aee52da6b69d; f01s026 shot 3: the cut has 7d417fa25e78, the current pick is 761cab2b2f0e; f01s027 shot 5: the cut has 3bf2d73df1bd, the current pick is a3e6bd83576a; f01s027 shot 9: the cut has 6c1c852b3309, the current pick is a7874bb2f6f7; f01s027 shot 10: the cut has cd76c580160a, the current pick is 2a9102d4c5e9; f01s027 shot 16: the cut has b953fd4a63ac, the current pick is fa1a2abad83e; f01s028 shot 8: the cut has ad12f527c15a, the current pick is 1e0395dd0e71; f01s028 shot 10: the cut has 7204d0924fa7, the current pick is 546f26a59db4; f01s028 shot 12: the cut has 45677bfb5557, the current pick is 339b268f74f9; f01s028 shot 13: the cut has 89f100d38aa9, the current pick is b7ccb3590e40): faces fails until film --shots rebuilds it"
   ],
   "failed": [
+    "film-01:not_run:faces",
     "film-01:not_run:identity",
     "film-01:new_info",
     "film-01:black_bars",
     "film-01:hitches",
-    "film-01:sound_on_picture",
-    "film-01:margin",
-    "film-01:faces"
+    "film-01:margin"
   ],
   "items": {
     "film-01": {
@@ -319,7 +294,6 @@
         "black_bars": "fail",
         "captions": "pass",
         "digital_zero": "pass",
-        "faces": "fail",
         "flashes": "pass",
         "hitches": "fail",
         "holds": "pass",
@@ -327,7 +301,7 @@
         "margin": "fail",
         "new_info": "fail",
         "peak_silence": "pass",
-        "sound_on_picture": "fail",
+        "sound_on_picture": "pass",
         "true_peak": "pass"
       },
       "contact_sheet": "film-01-contact.jpg",
@@ -335,8 +309,7 @@
         "fails": [
           "f01s004-12",
           "f01s008-3",
-          "f01s019-12",
-          "f01s028-8"
+          "f01s019-12"
         ],
         "flagged": [
           {
@@ -464,18 +437,6 @@
             "frames": [
               0
             ],
-            "key": "f01s002-8",
-            "kind": "not_judged",
-            "scene": "f01s002",
-            "severity": "review",
-            "shot": 8,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
             "key": "f01s002-13",
             "kind": "not_judged",
             "scene": "f01s002",
@@ -577,30 +538,6 @@
             "scene": "f01s003",
             "severity": "review",
             "shot": 16,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s003-18",
-            "kind": "not_judged",
-            "scene": "f01s003",
-            "severity": "review",
-            "shot": 18,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s004-7",
-            "kind": "not_judged",
-            "scene": "f01s004",
-            "severity": "review",
-            "shot": 7,
             "times": []
           },
           {
@@ -1014,18 +951,6 @@
             "frames": [
               0
             ],
-            "key": "f01s005-3",
-            "kind": "not_judged",
-            "scene": "f01s005",
-            "severity": "review",
-            "shot": 3,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
             "key": "f01s005-5",
             "kind": "not_judged",
             "scene": "f01s005",
@@ -1043,30 +968,6 @@
             "scene": "f01s005",
             "severity": "review",
             "shot": 6,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s005-8",
-            "kind": "not_judged",
-            "scene": "f01s005",
-            "severity": "review",
-            "shot": 8,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s005-9",
-            "kind": "not_judged",
-            "scene": "f01s005",
-            "severity": "review",
-            "shot": 9,
             "times": []
           },
           {
@@ -1128,18 +1029,6 @@
             "frames": [
               0
             ],
-            "key": "f01s005-18",
-            "kind": "not_judged",
-            "scene": "f01s005",
-            "severity": "review",
-            "shot": 18,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
             "key": "f01s005-21",
             "kind": "not_judged",
             "scene": "f01s005",
@@ -1193,18 +1082,6 @@
             "scene": "f01s006",
             "severity": "review",
             "shot": 10,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s006-11",
-            "kind": "not_judged",
-            "scene": "f01s006",
-            "severity": "review",
-            "shot": 11,
             "times": []
           },
           {
@@ -1303,18 +1180,6 @@
             "scene": "f01s007",
             "severity": "review",
             "shot": 9,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s007-11",
-            "kind": "not_judged",
-            "scene": "f01s007",
-            "severity": "review",
-            "shot": 11,
             "times": []
           },
           {
@@ -1518,18 +1383,6 @@
             "frames": [
               0
             ],
-            "key": "f01s009-4",
-            "kind": "not_judged",
-            "scene": "f01s009",
-            "severity": "review",
-            "shot": 4,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
             "key": "f01s009-6",
             "kind": "not_judged",
             "scene": "f01s009",
@@ -1606,18 +1459,6 @@
             "frames": [
               0
             ],
-            "key": "f01s010-2",
-            "kind": "not_judged",
-            "scene": "f01s010",
-            "severity": "review",
-            "shot": 2,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
             "key": "f01s010-3",
             "kind": "not_judged",
             "scene": "f01s010",
@@ -1642,35 +1483,11 @@
             "frames": [
               0
             ],
-            "key": "f01s010-5",
-            "kind": "not_judged",
-            "scene": "f01s010",
-            "severity": "review",
-            "shot": 5,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
             "key": "f01s010-8",
             "kind": "not_judged",
             "scene": "f01s010",
             "severity": "review",
             "shot": 8,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s010-10",
-            "kind": "not_judged",
-            "scene": "f01s010",
-            "severity": "review",
-            "shot": 10,
             "times": []
           },
           {
@@ -1922,30 +1739,6 @@
             "frames": [
               0
             ],
-            "key": "f01s010-17",
-            "kind": "not_judged",
-            "scene": "f01s010",
-            "severity": "review",
-            "shot": 17,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s010-18",
-            "kind": "not_judged",
-            "scene": "f01s010",
-            "severity": "review",
-            "shot": 18,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
             "key": "f01s011-8",
             "kind": "not_judged",
             "scene": "f01s011",
@@ -2006,18 +1799,6 @@
             "frames": [
               0
             ],
-            "key": "f01s011-19",
-            "kind": "not_judged",
-            "scene": "f01s011",
-            "severity": "review",
-            "shot": 19,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
             "key": "f01s011-20",
             "kind": "not_judged",
             "scene": "f01s011",
@@ -2054,35 +1835,11 @@
             "frames": [
               0
             ],
-            "key": "f01s012-8",
-            "kind": "not_judged",
-            "scene": "f01s012",
-            "severity": "review",
-            "shot": 8,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
             "key": "f01s012-9",
             "kind": "not_judged",
             "scene": "f01s012",
             "severity": "review",
             "shot": 9,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s012-10",
-            "kind": "not_judged",
-            "scene": "f01s012",
-            "severity": "review",
-            "shot": 10,
             "times": []
           },
           {
@@ -2580,18 +2337,6 @@
             "times": []
           },
           {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s015-1",
-            "kind": "not_judged",
-            "scene": "f01s015",
-            "severity": "review",
-            "shot": 1,
-            "times": []
-          },
-          {
             "detail": "eye white area changed 2.62x since the previous sample",
             "frames": [
               100
@@ -2797,18 +2542,6 @@
             "scene": "f01s015",
             "severity": "review",
             "shot": 11,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s016-7",
-            "kind": "not_judged",
-            "scene": "f01s016",
-            "severity": "review",
-            "shot": 7,
             "times": []
           },
           {
@@ -3432,18 +3165,6 @@
             "frames": [
               0
             ],
-            "key": "f01s021-1",
-            "kind": "not_judged",
-            "scene": "f01s021",
-            "severity": "review",
-            "shot": 1,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
             "key": "f01s021-2",
             "kind": "not_judged",
             "scene": "f01s021",
@@ -3513,18 +3234,6 @@
             "scene": "f01s022",
             "severity": "review",
             "shot": 9,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s022-10",
-            "kind": "not_judged",
-            "scene": "f01s022",
-            "severity": "review",
-            "shot": 10,
             "times": []
           },
           {
@@ -4254,42 +3963,6 @@
             "times": []
           },
           {
-            "detail": "two pupils in one eye: r 4.0 at (745,658) and r 3.0 at (736,682), 3.66x apart, sclera between 0.5",
-            "frames": [
-              0
-            ],
-            "key": "f01s028-8",
-            "kind": "double_pupil",
-            "scene": "f01s028",
-            "severity": "fail",
-            "shot": 8,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s028-12",
-            "kind": "not_judged",
-            "scene": "f01s028",
-            "severity": "review",
-            "shot": 12,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s028-13",
-            "kind": "not_judged",
-            "scene": "f01s028",
-            "severity": "review",
-            "shot": 13,
-            "times": []
-          },
-          {
             "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
             "frames": [
               0
@@ -4498,26 +4171,6 @@
             "shot": 1,
             "verdict": "review"
           },
-          "f01s002-10": {
-            "expect_face": false,
-            "face_json": "qc/faces/f01s002/f01s002-10.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "9c019f48f9f957a75e70ab5c0bd8bede5731ceff8e52a2c9625ed68729808760",
-            "sheet": "qc/faces/f01s002/f01s002-10.faces.png",
-            "shot": 10,
-            "verdict": "not judged"
-          },
-          "f01s002-11": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s002/f01s002-11.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "fec4ae9ddd33e4d34fe5ce1780065adcfce72e22253ff00a0fb086f3ced28807",
-            "sheet": "qc/faces/f01s002/f01s002-11.faces.png",
-            "shot": 11,
-            "verdict": "pass"
-          },
           "f01s002-12": {
             "expect_face": false,
             "face_json": "qc/faces/f01s002/f01s002-12.face.json",
@@ -4537,16 +4190,6 @@
             "sheet": "qc/faces/f01s002/f01s002-13.faces.png",
             "shot": 13,
             "verdict": "review"
-          },
-          "f01s002-2": {
-            "expect_face": false,
-            "face_json": "qc/faces/f01s002/f01s002-2.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "93399a7931fcd5328293e73f92ec391e90dd066f259aef2bc6116d641d3ded18",
-            "sheet": "qc/faces/f01s002/f01s002-2.faces.png",
-            "shot": 2,
-            "verdict": "not judged"
           },
           "f01s002-3": {
             "expect_face": true,
@@ -4598,16 +4241,6 @@
             "shot": 7,
             "verdict": "review"
           },
-          "f01s002-8": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s002/f01s002-8.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "be96a5141f7f7f3dc1f7de24ebc878c5f76231d18c52d1033685e55b5ac57b63",
-            "sheet": "qc/faces/f01s002/f01s002-8.faces.png",
-            "shot": 8,
-            "verdict": "review"
-          },
           "f01s002-9": {
             "expect_face": false,
             "face_json": "qc/faces/f01s002/f01s002-9.face.json",
@@ -4627,16 +4260,6 @@
             "sheet": "qc/faces/f01s002/f01s002-9-c1.faces.png",
             "shot": 9,
             "verdict": "not judged"
-          },
-          "f01s003-1": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s003/f01s003-1.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "93708bd2458df93de3bff18d080812db06ce7a17103da7c0c4751de0a894ca08",
-            "sheet": "qc/faces/f01s003/f01s003-1.faces.png",
-            "shot": 1,
-            "verdict": "pass"
           },
           "f01s003-10": {
             "expect_face": true,
@@ -4718,16 +4341,6 @@
             "shot": 17,
             "verdict": "pass"
           },
-          "f01s003-18": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s003/f01s003-18.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "7da21e13ba5cf5c2d9657f2711ffafef9847c554bb28a6079b7ab191b8485fc0",
-            "sheet": "qc/faces/f01s003/f01s003-18.faces.png",
-            "shot": 18,
-            "verdict": "review"
-          },
           "f01s003-2": {
             "expect_face": false,
             "face_json": "qc/faces/f01s003/f01s003-2.face.json",
@@ -4757,16 +4370,6 @@
             "sheet": "qc/faces/f01s003/f01s003-4.faces.png",
             "shot": 4,
             "verdict": "review"
-          },
-          "f01s003-5": {
-            "expect_face": false,
-            "face_json": "qc/faces/f01s003/f01s003-5.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "ea6cdf5324fce61dceafd6d0e15ecd939e2483683c36bdbd75be62f23b057a51",
-            "sheet": "qc/faces/f01s003/f01s003-5.faces.png",
-            "shot": 5,
-            "verdict": "pass"
           },
           "f01s003-6": {
             "expect_face": true,
@@ -4807,16 +4410,6 @@
             "sheet": "qc/faces/f01s003/f01s003-9.faces.png",
             "shot": 9,
             "verdict": "review"
-          },
-          "f01s004-1": {
-            "expect_face": false,
-            "face_json": "qc/faces/f01s004/f01s004-1.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "f534486fc73c6638684ef8b30245c18ef824160c6120bd5696dcc9ed5d646b55",
-            "sheet": "qc/faces/f01s004/f01s004-1.faces.png",
-            "shot": 1,
-            "verdict": "not judged"
           },
           "f01s004-10": {
             "expect_face": true,
@@ -4948,16 +4541,6 @@
             "shot": 6,
             "verdict": "pass"
           },
-          "f01s004-7": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s004/f01s004-7.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "7765594423dfd0555b1434d6087c1bece1de38fd05474a3ebbef21e0f933d2bc",
-            "sheet": "qc/faces/f01s004/f01s004-7.faces.png",
-            "shot": 7,
-            "verdict": "review"
-          },
           "f01s004-8": {
             "expect_face": true,
             "face_json": "qc/faces/f01s004/f01s004-8.face.json",
@@ -5048,16 +4631,6 @@
             "shot": 14,
             "verdict": "pass"
           },
-          "f01s005-15": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s005/f01s005-15.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "f986f7a75e5fba7c8ca1a57c8049063830cac8690d1ae85b09bbd7fc452a7373",
-            "sheet": "qc/faces/f01s005/f01s005-15.faces.png",
-            "shot": 15,
-            "verdict": "pass"
-          },
           "f01s005-16": {
             "expect_face": true,
             "face_json": "qc/faces/f01s005/f01s005-16.face.json",
@@ -5077,26 +4650,6 @@
             "sheet": "qc/faces/f01s005/f01s005-17.faces.png",
             "shot": 17,
             "verdict": "review"
-          },
-          "f01s005-18": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s005/f01s005-18.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "10439e6aa4ba3984a83cfde3e5502b829fbaf14d5515098c135c4a5e2a025962",
-            "sheet": "qc/faces/f01s005/f01s005-18.faces.png",
-            "shot": 18,
-            "verdict": "review"
-          },
-          "f01s005-19": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s005/f01s005-19.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "8e2a70aa051e7aad863ad99f2657b3fb219f2d9a26815908321ad25848c28160",
-            "sheet": "qc/faces/f01s005/f01s005-19.faces.png",
-            "shot": 19,
-            "verdict": "pass"
           },
           "f01s005-2": {
             "expect_face": true,
@@ -5126,16 +4679,6 @@
             "sha256": "fc005c46bb0fc8c23163e2c9de43e19d264d3db0dd35ea182123d53b6e8d81ea",
             "sheet": "qc/faces/f01s005/f01s005-21.faces.png",
             "shot": 21,
-            "verdict": "review"
-          },
-          "f01s005-3": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s005/f01s005-3.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "437b691ff815945f0fed277defd32edf45b2ddf8eaab1843c10399792606787a",
-            "sheet": "qc/faces/f01s005/f01s005-3.faces.png",
-            "shot": 3,
             "verdict": "review"
           },
           "f01s005-4": {
@@ -5178,26 +4721,6 @@
             "shot": 7,
             "verdict": "not judged"
           },
-          "f01s005-8": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s005/f01s005-8.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "d7ca59cdfe58439ba2cd88b1d74f9a07f35d43a92e37fdbd6ce0f6378ec9992e",
-            "sheet": "qc/faces/f01s005/f01s005-8.faces.png",
-            "shot": 8,
-            "verdict": "review"
-          },
-          "f01s005-9": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s005/f01s005-9.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "7805b556353ad055eda35dcf49c20c351355f1da4faa0f38b51742485f073695",
-            "sheet": "qc/faces/f01s005/f01s005-9.faces.png",
-            "shot": 9,
-            "verdict": "review"
-          },
           "f01s006-1": {
             "expect_face": true,
             "face_json": "qc/faces/f01s006/f01s006-1.face.json",
@@ -5216,16 +4739,6 @@
             "sha256": "34501e1038fc9f5f037785cb3b881b756c27543f7f8042748d25a601f5511cc9",
             "sheet": "qc/faces/f01s006/f01s006-10.faces.png",
             "shot": 10,
-            "verdict": "review"
-          },
-          "f01s006-11": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s006/f01s006-11.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "77ff35629d2e40cc9817b50d92ffa0380891df6f14725ec96816d2b0087f3412",
-            "sheet": "qc/faces/f01s006/f01s006-11.faces.png",
-            "shot": 11,
             "verdict": "review"
           },
           "f01s006-2": {
@@ -5337,16 +4850,6 @@
             "sheet": "qc/faces/f01s007/f01s007-10.faces.png",
             "shot": 10,
             "verdict": "not judged"
-          },
-          "f01s007-11": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s007/f01s007-11.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "4649c829eea23519a032073728c2903eb693b2569949be38bfc44189c7f6a4b8",
-            "sheet": "qc/faces/f01s007/f01s007-11.faces.png",
-            "shot": 11,
-            "verdict": "review"
           },
           "f01s007-2": {
             "expect_face": true,
@@ -5568,16 +5071,6 @@
             "shot": 11,
             "verdict": "pass"
           },
-          "f01s009-12": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s009/f01s009-12.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "84995992d66f04f8d04537647ff2895d1e28a593fedb0a9417c6d77fc5ac2b1b",
-            "sheet": "qc/faces/f01s009/f01s009-12.faces.png",
-            "shot": 12,
-            "verdict": "pass"
-          },
           "f01s009-13": {
             "expect_face": true,
             "face_json": "qc/faces/f01s009/f01s009-13.face.json",
@@ -5616,16 +5109,6 @@
             "sha256": "0fff03b3819091f7a9db067e70a1d5ecf3ee5b423754f29902b7450605f67db3",
             "sheet": "qc/faces/f01s009/f01s009-3.faces.png",
             "shot": 3,
-            "verdict": "review"
-          },
-          "f01s009-4": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s009/f01s009-4.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "7f456aa45e0cf6566cf80d22cc2bd97d5dc6171ac695e734612b0c6d81a6a1b7",
-            "sheet": "qc/faces/f01s009/f01s009-4.faces.png",
-            "shot": 4,
             "verdict": "review"
           },
           "f01s009-5": {
@@ -5687,16 +5170,6 @@
             "sheet": "qc/faces/f01s010/f01s010-1.faces.png",
             "shot": 1,
             "verdict": "pass"
-          },
-          "f01s010-10": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s010/f01s010-10.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "70a627720d580a0774795a04162ad74775ee521f76f13106e74a854bf7d2b6cb",
-            "sheet": "qc/faces/f01s010/f01s010-10.faces.png",
-            "shot": 10,
-            "verdict": "review"
           },
           "f01s010-11": {
             "expect_face": true,
@@ -5768,36 +5241,6 @@
             "shot": 16,
             "verdict": "not judged"
           },
-          "f01s010-17": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s010/f01s010-17.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "8586b9ce4818439b82a2dd0f3af6fa50061691ae88f3088c96aa2db478a513f5",
-            "sheet": "qc/faces/f01s010/f01s010-17.faces.png",
-            "shot": 17,
-            "verdict": "review"
-          },
-          "f01s010-18": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s010/f01s010-18.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "1855ab8c54f840f4358544985ea4963202eff8c99a5ec9471f23199f7adf65d1",
-            "sheet": "qc/faces/f01s010/f01s010-18.faces.png",
-            "shot": 18,
-            "verdict": "review"
-          },
-          "f01s010-2": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s010/f01s010-2.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "902f9e34796ccdb042345ef225626fdee4a564434b171c83b5856095c8207f75",
-            "sheet": "qc/faces/f01s010/f01s010-2.faces.png",
-            "shot": 2,
-            "verdict": "review"
-          },
           "f01s010-3": {
             "expect_face": true,
             "face_json": "qc/faces/f01s010/f01s010-3.face.json",
@@ -5816,16 +5259,6 @@
             "sha256": "0f629e5f71de3a36a1fe238b1023c34c8e745647c188897e95654aa68daf94d2",
             "sheet": "qc/faces/f01s010/f01s010-4.faces.png",
             "shot": 4,
-            "verdict": "review"
-          },
-          "f01s010-5": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s010/f01s010-5.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "d51b917f2441cedb926e3204456d43adb802befbae43c34377e23a006db5d33f",
-            "sheet": "qc/faces/f01s010/f01s010-5.faces.png",
-            "shot": 5,
             "verdict": "review"
           },
           "f01s010-6": {
@@ -5978,26 +5411,6 @@
             "shot": 18,
             "verdict": "review"
           },
-          "f01s011-19": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s011/f01s011-19.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "e12a4ecadb7fe80891fc2e9b2a7c1a0852a5b02a7d802be7894427b1c0bc4103",
-            "sheet": "qc/faces/f01s011/f01s011-19.faces.png",
-            "shot": 19,
-            "verdict": "review"
-          },
-          "f01s011-2": {
-            "expect_face": false,
-            "face_json": "qc/faces/f01s011/f01s011-2.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "117a99150c31b3635fcc27c53f52eef7c9ceed6f13b9927bf9fd581de2e63e9c",
-            "sheet": "qc/faces/f01s011/f01s011-2.faces.png",
-            "shot": 2,
-            "verdict": "not judged"
-          },
           "f01s011-20": {
             "expect_face": true,
             "face_json": "qc/faces/f01s011/f01s011-20.face.json",
@@ -6088,16 +5501,6 @@
             "shot": 1,
             "verdict": "pass"
           },
-          "f01s012-10": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s012/f01s012-10.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "d13da1c7c3f05483f9c647dbae75c8f0b5bbca85a85ff2d67234d9dfc9d1c42a",
-            "sheet": "qc/faces/f01s012/f01s012-10.faces.png",
-            "shot": 10,
-            "verdict": "review"
-          },
           "f01s012-11-t8": {
             "expect_face": true,
             "face_json": "qc/faces/f01s012/f01s012-11-t8.face.json",
@@ -6166,16 +5569,6 @@
             "sha256": "a6f2999ec05ece03e26a62c27d70ef3933bab0b4a184825c996bead164097829",
             "sheet": "qc/faces/f01s012/f01s012-16.faces.png",
             "shot": 16,
-            "verdict": "pass"
-          },
-          "f01s012-17": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s012/f01s012-17.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "411ee388762672d226d5115cce8c75ad2b112dd228319bdc06e211c584a198d9",
-            "sheet": "qc/faces/f01s012/f01s012-17.faces.png",
-            "shot": 17,
             "verdict": "pass"
           },
           "f01s012-18": {
@@ -6247,16 +5640,6 @@
             "sheet": "qc/faces/f01s012/f01s012-7.faces.png",
             "shot": 7,
             "verdict": "not judged"
-          },
-          "f01s012-8": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s012/f01s012-8.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "166d777e8d9f69c37c313d76b6d6cbc3e9c71b6042d1a89ee7d03f7a64184eed",
-            "sheet": "qc/faces/f01s012/f01s012-8.faces.png",
-            "shot": 8,
-            "verdict": "review"
           },
           "f01s012-9": {
             "expect_face": true,
@@ -6508,16 +5891,6 @@
             "shot": 9,
             "verdict": "review"
           },
-          "f01s015-1": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s015/f01s015-1.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "69ad0c0a01697e3ede082979e5ebfd5fc0d3c47daaeac0ff4122f4b98401813b",
-            "sheet": "qc/faces/f01s015/f01s015-1.faces.png",
-            "shot": 1,
-            "verdict": "review"
-          },
           "f01s015-10": {
             "expect_face": true,
             "face_json": "qc/faces/f01s015/f01s015-10.face.json",
@@ -6577,16 +5950,6 @@
             "sheet": "qc/faces/f01s015/f01s015-3.faces.png",
             "shot": 3,
             "verdict": "not judged"
-          },
-          "f01s015-4": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s015/f01s015-4.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "599ce41b230c2c96c40294718fce5137a73dc651d2c87efa86a2cc6ea495eb4d",
-            "sheet": "qc/faces/f01s015/f01s015-4.faces.png",
-            "shot": 4,
-            "verdict": "pass"
           },
           "f01s015-5-t2": {
             "expect_face": true,
@@ -6668,16 +6031,6 @@
             "shot": 10,
             "verdict": "pass"
           },
-          "f01s016-11": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s016/f01s016-11.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "ffe8fa336392ec0d299aa413ff21d1f80b4d10cab49517dec0b314cfa9656334",
-            "sheet": "qc/faces/f01s016/f01s016-11.faces.png",
-            "shot": 11,
-            "verdict": "pass"
-          },
           "f01s016-12": {
             "expect_face": true,
             "face_json": "qc/faces/f01s016/f01s016-12.face.json",
@@ -6708,26 +6061,6 @@
             "shot": 3,
             "verdict": "pass"
           },
-          "f01s016-4": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s016/f01s016-4.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "79a65dcd4016d0d89f8c584e00f48943798011fab86438567e052a21de59766b",
-            "sheet": "qc/faces/f01s016/f01s016-4.faces.png",
-            "shot": 4,
-            "verdict": "pass"
-          },
-          "f01s016-5": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s016/f01s016-5.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "06b65f25a780f76477ba757d2378d9c0c5207da294bdf0172a81bf5ba6e7b8dd",
-            "sheet": "qc/faces/f01s016/f01s016-5.faces.png",
-            "shot": 5,
-            "verdict": "pass"
-          },
           "f01s016-6": {
             "expect_face": true,
             "face_json": "qc/faces/f01s016/f01s016-6.face.json",
@@ -6737,16 +6070,6 @@
             "sheet": "qc/faces/f01s016/f01s016-6.faces.png",
             "shot": 6,
             "verdict": "pass"
-          },
-          "f01s016-7": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s016/f01s016-7.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "b8e95fea34fad90858b4a637cdd9e06bc8316b0453c865d4d86d08b87e0d0c9f",
-            "sheet": "qc/faces/f01s016/f01s016-7.faces.png",
-            "shot": 7,
-            "verdict": "review"
           },
           "f01s016-8": {
             "expect_face": true,
@@ -7108,16 +6431,6 @@
             "shot": 12,
             "verdict": "fail"
           },
-          "f01s019-13": {
-            "expect_face": false,
-            "face_json": "qc/faces/f01s019/f01s019-13.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "9f946cf41088006becb4173cbd7211bc49adf2b1bd4d5dbe429f841c665219db",
-            "sheet": "qc/faces/f01s019/f01s019-13.faces.png",
-            "shot": 13,
-            "verdict": "pass"
-          },
           "f01s019-14": {
             "expect_face": true,
             "face_json": "qc/faces/f01s019/f01s019-14.face.json",
@@ -7178,16 +6491,6 @@
             "shot": 2,
             "verdict": "review"
           },
-          "f01s019-3": {
-            "expect_face": false,
-            "face_json": "qc/faces/f01s019/f01s019-3.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "7100a4500392ea4f78b7dd14d416352828fb4e9d412be29ea032381daa47b4ef",
-            "sheet": "qc/faces/f01s019/f01s019-3.faces.png",
-            "shot": 3,
-            "verdict": "not judged"
-          },
           "f01s019-4": {
             "expect_face": true,
             "face_json": "qc/faces/f01s019/f01s019-4.face.json",
@@ -7207,16 +6510,6 @@
             "sheet": "qc/faces/f01s019/f01s019-5.faces.png",
             "shot": 5,
             "verdict": "not judged"
-          },
-          "f01s019-6": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s019/f01s019-6.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "afb8b2f5b753812fa865f2cafe20a0a3b06f2ca0a6e301e4cbf761e847ebcb8b",
-            "sheet": "qc/faces/f01s019/f01s019-6.faces.png",
-            "shot": 6,
-            "verdict": "pass"
           },
           "f01s019-7": {
             "expect_face": false,
@@ -7246,26 +6539,6 @@
             "sha256": "76df5d65dba34e09617d32ace433082bcde497b2956fd53ebc352f4814c60116",
             "sheet": "qc/faces/f01s019/f01s019-9.faces.png",
             "shot": 9,
-            "verdict": "pass"
-          },
-          "f01s020-1": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s020/f01s020-1.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "2aad17a2bb8ecae0674e95711f529458294fc3173b852d76bda13542eb2e59fc",
-            "sheet": "qc/faces/f01s020/f01s020-1.faces.png",
-            "shot": 1,
-            "verdict": "pass"
-          },
-          "f01s020-10": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s020/f01s020-10.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "b018f8049ebff1e550ffbba4b18ef22a47ed504b972b0534eba81036610a0910",
-            "sheet": "qc/faces/f01s020/f01s020-10.faces.png",
-            "shot": 10,
             "verdict": "pass"
           },
           "f01s020-11": {
@@ -7408,16 +6681,6 @@
             "shot": 9,
             "verdict": "pass"
           },
-          "f01s021-1": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s021/f01s021-1.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "6f1e24d2187fbaa8d61bb6600355bf1b2dc9448fa804383203e08ed4c129917c",
-            "sheet": "qc/faces/f01s021/f01s021-1.faces.png",
-            "shot": 1,
-            "verdict": "review"
-          },
           "f01s021-10": {
             "expect_face": true,
             "face_json": "qc/faces/f01s021/f01s021-10.face.json",
@@ -7427,16 +6690,6 @@
             "sheet": "qc/faces/f01s021/f01s021-10.faces.png",
             "shot": 10,
             "verdict": "review"
-          },
-          "f01s021-11": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s021/f01s021-11.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "58cb40b8069dff2ec1d936d950c2f7a6840151467929da8007a5870638fade1e",
-            "sheet": "qc/faces/f01s021/f01s021-11.faces.png",
-            "shot": 11,
-            "verdict": "pass"
           },
           "f01s021-2": {
             "expect_face": true,
@@ -7527,26 +6780,6 @@
             "sheet": "qc/faces/f01s021/f01s021-9.faces.png",
             "shot": 9,
             "verdict": "pass"
-          },
-          "f01s022-1": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s022/f01s022-1.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "8b911982572ee5e2a9ed2136353c9c9cbc95f8ce6eb5ec02d1e84f176e5234c6",
-            "sheet": "qc/faces/f01s022/f01s022-1.faces.png",
-            "shot": 1,
-            "verdict": "pass"
-          },
-          "f01s022-10": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s022/f01s022-10.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "b85e614ac99d2ffad00092e185e83923b2424ca509b5e70ba9adcb232420390c",
-            "sheet": "qc/faces/f01s022/f01s022-10.faces.png",
-            "shot": 10,
-            "verdict": "review"
           },
           "f01s022-11": {
             "expect_face": true,
@@ -7656,26 +6889,6 @@
             "sha256": "a6e6ac6b1139e76ef593163cb78cf0e2b261be678d159122f69d80b539c56629",
             "sheet": "qc/faces/f01s022/f01s022-6.faces.png",
             "shot": 6,
-            "verdict": "pass"
-          },
-          "f01s022-7": {
-            "expect_face": false,
-            "face_json": "qc/faces/f01s022/f01s022-7.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "cea79c071d0cb1c1977b76592116c706403c4ec589035b7218333befcdfe0e5a",
-            "sheet": "qc/faces/f01s022/f01s022-7.faces.png",
-            "shot": 7,
-            "verdict": "not judged"
-          },
-          "f01s022-8": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s022/f01s022-8.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "cd5e50c68f58cfde01e6c6188d609187b513ab25dce620f93dd3abd26bc41b84",
-            "sheet": "qc/faces/f01s022/f01s022-8.faces.png",
-            "shot": 8,
             "verdict": "pass"
           },
           "f01s022-9": {
@@ -7796,26 +7009,6 @@
             "sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f",
             "sheet": "qc/faces/f01s023/f01s023-4.faces.png",
             "shot": 4,
-            "verdict": "pass"
-          },
-          "f01s023-5": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s023/f01s023-5.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "428f3de228cf05a495651efe90bad85acc1279efc5bfd988873519b975a41b45",
-            "sheet": "qc/faces/f01s023/f01s023-5.faces.png",
-            "shot": 5,
-            "verdict": "pass"
-          },
-          "f01s023-6": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s023/f01s023-6.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "42673706e1fcbdc1a13243eeff24b34647e145e143ccf6a1273ccdc31adb156a",
-            "sheet": "qc/faces/f01s023/f01s023-6.faces.png",
-            "shot": 6,
             "verdict": "pass"
           },
           "f01s023-7": {
@@ -8028,16 +7221,6 @@
             "shot": 13,
             "verdict": "review"
           },
-          "f01s025-2": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s025/f01s025-2.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "bce3d1d937f78d95977595d454fe4d7c0dc5d50640596c3edd619dcc5f7e84a0",
-            "sheet": "qc/faces/f01s025/f01s025-2.faces.png",
-            "shot": 2,
-            "verdict": "pass"
-          },
           "f01s025-3": {
             "expect_face": true,
             "face_json": "qc/faces/f01s025/f01s025-3.face.json",
@@ -8108,16 +7291,6 @@
             "shot": 8,
             "verdict": "review"
           },
-          "f01s025-9": {
-            "expect_face": false,
-            "face_json": "qc/faces/f01s025/f01s025-9.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "aee52da6b69dd3f2bbbe52ad7c9091fe910af4011ecef23c78a369d07e95c219",
-            "sheet": "qc/faces/f01s025/f01s025-9.faces.png",
-            "shot": 9,
-            "verdict": "not judged"
-          },
           "f01s026-1": {
             "expect_face": true,
             "face_json": "qc/faces/f01s026/f01s026-1.face.json",
@@ -8186,16 +7359,6 @@
             "sha256": "b85fc279943efa1769bca04ec28fc8f4a9daa88df1ac68eae35b9ade1dd7132f",
             "sheet": "qc/faces/f01s026/f01s026-2.faces.png",
             "shot": 2,
-            "verdict": "pass"
-          },
-          "f01s026-3": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s026/f01s026-3.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "761cab2b2f0eac5855a0c5c3981a0e022d01b98c077c8e6bb09070da03781470",
-            "sheet": "qc/faces/f01s026/f01s026-3.faces.png",
-            "shot": 3,
             "verdict": "pass"
           },
           "f01s026-4": {
@@ -8268,16 +7431,6 @@
             "shot": 1,
             "verdict": "pass"
           },
-          "f01s027-10": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s027/f01s027-10.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "2a9102d4c5e9245ba53c8ec35f32d2d6d8d92822fb0b68d04e0e5da613e1eb6d",
-            "sheet": "qc/faces/f01s027/f01s027-10.faces.png",
-            "shot": 10,
-            "verdict": "pass"
-          },
           "f01s027-11": {
             "expect_face": true,
             "face_json": "qc/faces/f01s027/f01s027-11.face.json",
@@ -8338,16 +7491,6 @@
             "shot": 15,
             "verdict": "pass"
           },
-          "f01s027-16": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s027/f01s027-16.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "fa1a2abad83ed4084c4627ed43e3a665876fba47a8b62509b46881ae2b134807",
-            "sheet": "qc/faces/f01s027/f01s027-16.faces.png",
-            "shot": 16,
-            "verdict": "pass"
-          },
           "f01s027-17": {
             "expect_face": true,
             "face_json": "qc/faces/f01s027/f01s027-17.face.json",
@@ -8398,16 +7541,6 @@
             "shot": 4,
             "verdict": "review"
           },
-          "f01s027-5": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s027/f01s027-5.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "a3e6bd83576adff88f83cb2a2f46a663e9c6c4ae32da25c2baa8ba9cfc8e1e7e",
-            "sheet": "qc/faces/f01s027/f01s027-5.faces.png",
-            "shot": 5,
-            "verdict": "pass"
-          },
           "f01s027-6": {
             "expect_face": true,
             "face_json": "qc/faces/f01s027/f01s027-6.face.json",
@@ -8438,16 +7571,6 @@
             "shot": 8,
             "verdict": "review"
           },
-          "f01s027-9": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s027/f01s027-9.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "a7874bb2f6f704225939024a566fd681e113612b951459592b77c9d9a46bd5cd",
-            "sheet": "qc/faces/f01s027/f01s027-9.faces.png",
-            "shot": 9,
-            "verdict": "pass"
-          },
           "f01s028-1": {
             "expect_face": true,
             "face_json": "qc/faces/f01s028/f01s028-1.face.json",
@@ -8458,16 +7581,6 @@
             "shot": 1,
             "verdict": "review"
           },
-          "f01s028-10": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s028/f01s028-10.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "546f26a59db4f54b2c777299e83d06519618a4e8cf9443ba65ae8e6f508f71b5",
-            "sheet": "qc/faces/f01s028/f01s028-10.faces.png",
-            "shot": 10,
-            "verdict": "pass"
-          },
           "f01s028-11": {
             "expect_face": true,
             "face_json": "qc/faces/f01s028/f01s028-11.face.json",
@@ -8477,26 +7590,6 @@
             "sheet": "qc/faces/f01s028/f01s028-11.faces.png",
             "shot": 11,
             "verdict": "pass"
-          },
-          "f01s028-12": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s028/f01s028-12.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "339b268f74f952a2c158c0c91c03a983fd7383a7d904cb85d924cf32ad1960c3",
-            "sheet": "qc/faces/f01s028/f01s028-12.faces.png",
-            "shot": 12,
-            "verdict": "review"
-          },
-          "f01s028-13": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s028/f01s028-13.face.json",
-            "judged_fraction": 0.0,
-            "kind": "still",
-            "sha256": "b7ccb3590e409badb2fe4371fa05ca4fe64191b02ec62917d402a15141d98907",
-            "sheet": "qc/faces/f01s028/f01s028-13.faces.png",
-            "shot": 13,
-            "verdict": "review"
           },
           "f01s028-14": {
             "expect_face": true,
@@ -8598,16 +7691,6 @@
             "shot": 7,
             "verdict": "review"
           },
-          "f01s028-8": {
-            "expect_face": true,
-            "face_json": "qc/faces/f01s028/f01s028-8.face.json",
-            "judged_fraction": 1.0,
-            "kind": "still",
-            "sha256": "1e0395dd0e71e3eec7ad81f86004a374193cf6812aa6d6a9c776d2dcbf115d0d",
-            "sheet": "qc/faces/f01s028/f01s028-8.faces.png",
-            "shot": 8,
-            "verdict": "fail"
-          },
           "f01s028-9": {
             "expect_face": true,
             "face_json": "qc/faces/f01s028/f01s028-9.face.json",
@@ -8635,15 +7718,12 @@
           "f01s001 shot 13 f01s001-13",
           "f01s001 shot 15 f01s001-15",
           "f01s002 shot 1 f01s002-1",
-          "f01s002 shot 2 f01s002-2",
           "f01s002 shot 3 f01s002-3",
           "f01s002 shot 4 f01s002-4",
           "f01s002 shot 6 f01s002-6",
           "f01s002 shot 7 f01s002-7",
-          "f01s002 shot 8 f01s002-8",
           "f01s002 shot 9 f01s002-9",
           "f01s002 shot 9 f01s002-9-c1",
-          "f01s002 shot 10 f01s002-10",
           "f01s002 shot 12 f01s002-12",
           "f01s002 shot 13 f01s002-13",
           "f01s003 shot 3 f01s003-3",
@@ -8656,10 +7736,7 @@
           "f01s003 shot 13 f01s003-13",
           "f01s003 shot 15 f01s003-15",
           "f01s003 shot 16 f01s003-16",
-          "f01s003 shot 18 f01s003-18",
-          "f01s004 shot 1 f01s004-1",
           "f01s004 shot 2 f01s004-2",
-          "f01s004 shot 7 f01s004-7",
           "f01s004 shot 8 f01s004-8",
           "f01s004 shot 9 f01s004-9",
           "f01s004 shot 10 f01s004-10",
@@ -8671,21 +7748,16 @@
           "f01s004 shot 16 f01s004-16",
           "f01s005 shot 1 f01s005-1",
           "f01s005 shot 2 f01s005-2",
-          "f01s005 shot 3 f01s005-3",
           "f01s005 shot 5 f01s005-5",
           "f01s005 shot 6 f01s005-6",
           "f01s005 shot 7 f01s005-7",
-          "f01s005 shot 8 f01s005-8",
-          "f01s005 shot 9 f01s005-9",
           "f01s005 shot 13 f01s005-13",
           "f01s005 shot 17 f01s005-17",
-          "f01s005 shot 18 f01s005-18",
           "f01s005 shot 21 f01s005-21",
           "f01s006 shot 3 f01s006-3",
           "f01s006 shot 4 f01s006-4",
           "f01s006 shot 7 f01s006-7",
           "f01s006 shot 10 f01s006-10",
-          "f01s006 shot 11 f01s006-11",
           "f01s007 shot 2 f01s007-2",
           "f01s007 shot 3 f01s007-3",
           "f01s007 shot 4 f01s007-4",
@@ -8694,50 +7766,39 @@
           "f01s007 shot 7 f01s007-7",
           "f01s007 shot 9 f01s007-9",
           "f01s007 shot 10 f01s007-10",
-          "f01s007 shot 11 f01s007-11",
           "f01s008 shot 2 f01s008-2",
           "f01s008 shot 6 f01s008-6",
           "f01s008 shot 7 f01s008-7-t2-c1",
           "f01s008 shot 9 f01s008-9",
           "f01s009 shot 1 f01s009-1",
           "f01s009 shot 3 f01s009-3",
-          "f01s009 shot 4 f01s009-4",
           "f01s009 shot 6 f01s009-6",
           "f01s009 shot 7 f01s009-7",
           "f01s009 shot 9 f01s009-9",
           "f01s009 shot 13 f01s009-13",
           "f01s009 shot 14 f01s009-14",
-          "f01s010 shot 2 f01s010-2",
           "f01s010 shot 3 f01s010-3",
           "f01s010 shot 4 f01s010-4",
-          "f01s010 shot 5 f01s010-5",
           "f01s010 shot 7 f01s010-7",
           "f01s010 shot 8 f01s010-8",
-          "f01s010 shot 10 f01s010-10",
           "f01s010 shot 12 f01s010-12",
           "f01s010 shot 13 f01s010-13",
           "f01s010 shot 13 f01s010-13-c1",
           "f01s010 shot 14 f01s010-14",
           "f01s010 shot 15 f01s010-15",
           "f01s010 shot 16 f01s010-16",
-          "f01s010 shot 17 f01s010-17",
-          "f01s010 shot 18 f01s010-18",
-          "f01s011 shot 2 f01s011-2",
           "f01s011 shot 8 f01s011-8",
           "f01s011 shot 10 f01s011-10",
           "f01s011 shot 12 f01s011-12",
           "f01s011 shot 15 f01s011-15",
           "f01s011 shot 18 f01s011-18",
-          "f01s011 shot 19 f01s011-19",
           "f01s011 shot 20 f01s011-20",
           "f01s012 shot 2 f01s012-2",
           "f01s012 shot 4 f01s012-4",
           "f01s012 shot 5 f01s012-5",
           "f01s012 shot 6 f01s012-6",
           "f01s012 shot 7 f01s012-7",
-          "f01s012 shot 8 f01s012-8",
           "f01s012 shot 9 f01s012-9",
-          "f01s012 shot 10 f01s012-10",
           "f01s012 shot 11 f01s012-11-t8",
           "f01s012 shot 11 f01s012-11-t8-c1",
           "f01s012 shot 12 f01s012-12",
@@ -8757,7 +7818,6 @@
           "f01s014 shot 8 f01s014-8",
           "f01s014 shot 10 f01s014-10",
           "f01s014 shot 11 f01s014-11",
-          "f01s015 shot 1 f01s015-1",
           "f01s015 shot 2 f01s015-2",
           "f01s015 shot 3 f01s015-3",
           "f01s015 shot 5 f01s015-5-t2-c1",
@@ -8765,7 +7825,6 @@
           "f01s015 shot 9 f01s015-9",
           "f01s015 shot 10 f01s015-10",
           "f01s015 shot 11 f01s015-11",
-          "f01s016 shot 7 f01s016-7",
           "f01s016 shot 9 f01s016-9",
           "f01s016 shot 12 f01s016-12",
           "f01s017 shot 1 f01s017-1",
@@ -8782,7 +7841,6 @@
           "f01s018 shot 16 f01s018-16",
           "f01s018 shot 17 f01s018-17",
           "f01s019 shot 2 f01s019-2",
-          "f01s019 shot 3 f01s019-3",
           "f01s019 shot 5 f01s019-5",
           "f01s019 shot 7 f01s019-7",
           "f01s019 shot 17 f01s019-17",
@@ -8790,15 +7848,12 @@
           "f01s020 shot 5 f01s020-5",
           "f01s020 shot 7 f01s020-7",
           "f01s020 shot 15 f01s020-15",
-          "f01s021 shot 1 f01s021-1",
           "f01s021 shot 2 f01s021-2",
           "f01s021 shot 4 f01s021-4",
           "f01s021 shot 8 f01s021-8",
           "f01s021 shot 10 f01s021-10",
           "f01s022 shot 2 f01s022-2",
-          "f01s022 shot 7 f01s022-7",
           "f01s022 shot 9 f01s022-9",
-          "f01s022 shot 10 f01s022-10",
           "f01s022 shot 11 f01s022-11",
           "f01s022 shot 11 f01s022-11-c1",
           "f01s022 shot 15 f01s022-15",
@@ -8819,7 +7874,6 @@
           "f01s025 shot 4 f01s025-4",
           "f01s025 shot 5 f01s025-5",
           "f01s025 shot 6 f01s025-6",
-          "f01s025 shot 9 f01s025-9",
           "f01s025 shot 10 f01s025-10",
           "f01s025 shot 12 f01s025-12",
           "f01s025 shot 13 f01s025-13",
@@ -8837,8 +7891,6 @@
           "f01s028 shot 2 f01s028-2",
           "f01s028 shot 4 f01s028-4",
           "f01s028 shot 7 f01s028-7",
-          "f01s028 shot 12 f01s028-12",
-          "f01s028 shot 13 f01s028-13",
           "f01s028 shot 14 f01s028-14",
           "f01s028 shot 15 f01s028-15",
           "f01s028 shot 16 f01s028-16"
@@ -8872,53 +7924,76 @@
           "f01s026": "qc/f01s026-faces.jpg",
           "f01s027": "qc/f01s027-faces.jpg",
           "f01s028": "qc/f01s028-faces.jpg"
-        }
+        },
+        "stale": [
+          "f01s002 shot 2: the cut has 31f944134019, the current pick is 93399a7931fc",
+          "f01s002 shot 8: the cut has b2df1e71bf55, the current pick is be96a5141f7f",
+          "f01s002 shot 10: the cut has dae25957e460, the current pick is 9c019f48f9f9",
+          "f01s002 shot 11: the cut has a1de5d541b08, the current pick is fec4ae9ddd33",
+          "f01s003 shot 1: the cut has 7f589c027616, the current pick is 93708bd2458d",
+          "f01s003 shot 5: the cut has 9bfdc42298f2, the current pick is ea6cdf5324fc",
+          "f01s003 shot 18: the cut has cc683810deb9, the current pick is 7da21e13ba5c",
+          "f01s004 shot 1: the cut has fc5405229265, the current pick is f534486fc73c",
+          "f01s004 shot 7: the cut has df08eadb31ac, the current pick is 7765594423df",
+          "f01s005 shot 3: the cut has 8ddf2bec3d01, the current pick is 437b691ff815",
+          "f01s005 shot 8: the cut has 6d709af795d1, the current pick is d7ca59cdfe58",
+          "f01s005 shot 9: the cut has b1702982be49, the current pick is 7805b556353a",
+          "f01s005 shot 15: the cut has 5758d8124954, the current pick is f986f7a75e5f",
+          "f01s005 shot 18: the cut has e919f74d90ba, the current pick is 10439e6aa4ba",
+          "f01s005 shot 19: the cut has a45dfba93e5f, the current pick is 8e2a70aa051e",
+          "f01s006 shot 11: the cut has a4d4e9bd638f, the current pick is 77ff35629d2e",
+          "f01s007 shot 11: the cut has d5693adac733, the current pick is 4649c829eea2",
+          "f01s009 shot 4: the cut has f607042bd9ef, the current pick is 7f456aa45e0c",
+          "f01s009 shot 12: the cut has cf23259edf30, the current pick is 84995992d66f",
+          "f01s010 shot 2: the cut has 00592faafe28, the current pick is 902f9e34796c",
+          "f01s010 shot 5: the cut has 41d6cb80a260, the current pick is d51b917f2441",
+          "f01s010 shot 10: the cut has 2ee500b0411f, the current pick is 70a627720d58",
+          "f01s010 shot 17: the cut has 7e0755fc1096, the current pick is 8586b9ce4818",
+          "f01s010 shot 18: the cut has beecaaf7ed58, the current pick is 1855ab8c54f8",
+          "f01s011 shot 2: the cut has 5060358d5ee1, the current pick is 117a99150c31",
+          "f01s011 shot 19: the cut has 64ce8e5bb6f9, the current pick is e12a4ecadb7f",
+          "f01s012 shot 8: the cut has 99b88dc00f1b, the current pick is 166d777e8d9f",
+          "f01s012 shot 10: the cut has 1517f458820d, the current pick is d13da1c7c3f0",
+          "f01s012 shot 17: the cut has 0c9bff87e94d, the current pick is 411ee3887626",
+          "f01s015 shot 1: the cut has 3b9442a8d18a, the current pick is 69ad0c0a0169",
+          "f01s015 shot 4: the cut has cdebbce34152, the current pick is 599ce41b230c",
+          "f01s016 shot 4: the cut has 34ee3efce26a, the current pick is 79a65dcd4016",
+          "f01s016 shot 5: the cut has d42105c19b15, the current pick is 06b65f25a780",
+          "f01s016 shot 7: the cut has 15e477277a2e, the current pick is b8e95fea34fa",
+          "f01s016 shot 11: the cut has daf80ce45814, the current pick is ffe8fa336392",
+          "f01s019 shot 3: the cut has ee91354247fa, the current pick is 7100a4500392",
+          "f01s019 shot 6: the cut has c63abda12324, the current pick is afb8b2f5b753",
+          "f01s019 shot 13: the cut has fd97ece160e0, the current pick is 9f946cf41088",
+          "f01s020 shot 1: the cut has 6dc7fdc037bb, the current pick is 2aad17a2bb8e",
+          "f01s020 shot 10: the cut has 2855e88d5bd1, the current pick is b018f8049ebf",
+          "f01s021 shot 1: the cut has c9549ef2fd7c, the current pick is 6f1e24d2187f",
+          "f01s021 shot 11: the cut has 789176cb48ed, the current pick is 58cb40b8069d",
+          "f01s022 shot 1: the cut has d1ae25757c73, the current pick is 8b911982572e",
+          "f01s022 shot 7: the cut has 0e23b59277db, the current pick is cea79c071d0c",
+          "f01s022 shot 8: the cut has 6480618aee72, the current pick is cd5e50c68f58",
+          "f01s022 shot 10: the cut has 4cdbe0b6f046, the current pick is b85e614ac99d",
+          "f01s023 shot 5: the cut has 07ee1d301561, the current pick is 428f3de228cf",
+          "f01s023 shot 6: the cut has be390c24d827, the current pick is 42673706e1fc",
+          "f01s025 shot 2: the cut has e3263743dc75, the current pick is bce3d1d937f7",
+          "f01s025 shot 9: the cut has 854adeed30e8, the current pick is aee52da6b69d",
+          "f01s026 shot 3: the cut has 7d417fa25e78, the current pick is 761cab2b2f0e",
+          "f01s027 shot 5: the cut has 3bf2d73df1bd, the current pick is a3e6bd83576a",
+          "f01s027 shot 9: the cut has 6c1c852b3309, the current pick is a7874bb2f6f7",
+          "f01s027 shot 10: the cut has cd76c580160a, the current pick is 2a9102d4c5e9",
+          "f01s027 shot 16: the cut has b953fd4a63ac, the current pick is fa1a2abad83e",
+          "f01s028 shot 8: the cut has ad12f527c15a, the current pick is 1e0395dd0e71",
+          "f01s028 shot 10: the cut has 7204d0924fa7, the current pick is 546f26a59db4",
+          "f01s028 shot 12: the cut has 45677bfb5557, the current pick is 339b268f74f9",
+          "f01s028 shot 13: the cut has 89f100d38aa9, the current pick is b7ccb3590e40"
+        ]
       },
       "film_score": {
         "accepted": false,
-        "film_sha256": "7057ee0b9a75d9d9ef5a23c00d62ca911f5d9bd8c5255d82ae7b0dea0b0ebd0b",
+        "film_sha256": "aaf12c9a80569742cea2ae1d03cb6eadbe7cc47278139f59bebefa4f50dcb27e",
         "score": 90.8
       },
       "gates": {
         "black_bars": [
-          92.0,
-          92.5,
-          93.0,
-          105.0,
-          105.5,
-          106.0,
-          106.5,
-          111.5,
-          112.0,
-          112.5,
-          113.0,
-          119.5,
-          120.0,
-          120.5,
-          121.0,
-          121.5,
-          122.0,
-          122.5,
-          123.0,
-          123.5,
-          311.5,
-          312.0,
-          312.5,
-          313.0,
-          313.5,
-          314.0,
-          328.0,
-          328.5,
-          329.0,
-          329.5,
-          330.0,
-          330.5,
-          331.0,
-          331.5,
-          332.0,
-          332.5,
-          333.0,
-          333.5,
           385.0,
           385.5,
           386.0,
@@ -8936,62 +8011,7 @@
           392.0,
           392.5,
           393.0,
-          393.5,
-          549.0,
-          549.5,
-          550.0,
-          550.5,
-          551.0,
-          551.5,
-          552.0,
-          552.5,
-          553.0,
-          553.5,
-          610.0,
-          610.5,
-          759.5,
-          760.0,
-          760.5,
-          761.0,
-          761.5,
-          762.0,
-          859.5,
-          860.0,
-          1082.5,
-          1083.0,
-          1083.5,
-          1084.0,
-          1084.5,
-          1085.0,
-          1085.5,
-          1086.0,
-          1086.5,
-          1087.0,
-          1173.5,
-          1174.0,
-          1174.5,
-          1175.0,
-          1175.5,
-          1176.0,
-          1176.5,
-          1177.0,
-          1177.5,
-          1330.0,
-          1330.5,
-          1331.0,
-          1474.5,
-          1475.0,
-          1475.5,
-          1476.0,
-          1553.0,
-          1553.5,
-          1554.0,
-          1557.0,
-          1557.5,
-          1584.0,
-          1584.5,
-          1648.5,
-          1649.0
+          393.5
         ],
         "captions": [],
         "digital_zero": [],
@@ -9004,6 +8024,7 @@
             400.958,
             512.042,
             517.042,
+            554.208,
             702.75,
             741.333,
             841.208,
@@ -9013,7 +8034,6 @@
             904.0,
             1152.292,
             1168.125,
-            1173.625,
             1181.25,
             1189.75,
             1213.333,
@@ -9026,7 +8046,6 @@
             1532.625,
             1535.833,
             1579.75,
-            1583.792,
             1667.333
           ],
           "max_per_s": 1,
@@ -9034,13 +8053,6 @@
         },
         "hitches": [
           100.292,
-          227.5,
-          358.958,
-          359.167,
-          360.292,
-          361.292,
-          361.667,
-          362.667,
           850.542,
           850.708,
           851.417,
@@ -9051,31 +8063,31 @@
           "f01s001": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -10.9,
+            "residual_ok": false
           },
           "f01s002": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -14.1,
+            "residual_ok": false
           },
           "f01s003": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -12.7,
+            "residual_ok": false
           },
           "f01s004": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
+            "residual_db": 16.6,
             "residual_ok": true
           },
           "f01s005": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
+            "residual_db": 16.8,
             "residual_ok": true
           },
           "f01s006": {
@@ -9087,38 +8099,38 @@
           "f01s007": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -16.7,
+            "residual_ok": false
           },
           "f01s008": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": -16.7,
+            "residual_db": -16.8,
             "residual_ok": false
           },
           "f01s009": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -16.4,
+            "residual_ok": false
           },
           "f01s010": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -13.0,
+            "residual_ok": false
           },
           "f01s011": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -12.3,
+            "residual_ok": false
           },
           "f01s012": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -14.5,
+            "residual_ok": false
           },
           "f01s013": {
             "music_db": 17.0,
@@ -9135,55 +8147,55 @@
           "f01s015": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -18.7,
+            "residual_ok": false
           },
           "f01s016": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -14.3,
+            "residual_ok": false
           },
           "f01s017": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": -17.4,
+            "residual_db": -17.5,
             "residual_ok": false
           },
           "f01s018": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -17.8,
+            "residual_ok": false
           },
           "f01s019": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -13.2,
+            "residual_ok": false
           },
           "f01s020": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -14.3,
+            "residual_ok": false
           },
           "f01s021": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -11.2,
+            "residual_ok": false
           },
           "f01s022": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
+            "residual_db": 16.8,
             "residual_ok": true
           },
           "f01s023": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
+            "residual_db": 16.8,
             "residual_ok": true
           },
           "f01s024": {
@@ -9195,8 +8207,8 @@
           "f01s025": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -12.0,
+            "residual_ok": false
           },
           "f01s026": {
             "music_db": 17.0,
@@ -9213,8 +8225,8 @@
           "f01s028": {
             "music_db": 17.0,
             "music_ok": true,
-            "residual_db": 17.0,
-            "residual_ok": true
+            "residual_db": -9.9,
+            "residual_ok": false
           }
         },
         "new_info_gaps": [
@@ -9273,203 +8285,7 @@
           "f01s027": -200.0,
           "f01s028": -200.0
         },
-        "sound_on_picture": [
-          "f01s001 shot 1: temple bell",
-          "f01s001 shot 5: crowd murmur",
-          "f01s001 shot 8: cloth tearing",
-          "f01s001 shot 10: shehnai",
-          "f01s001 shot 10: night crickets",
-          "f01s001 shot 11: night crickets",
-          "f01s001 shot 12: lamps catching",
-          "f01s001 shot 13: silver threads falling",
-          "f01s002 shot 1: lamp flame",
-          "f01s002 shot 3: lamp flame",
-          "f01s002 shot 4: lamp flame",
-          "f01s002 shot 7: lamp flame",
-          "f01s002 shot 9: crowd murmur",
-          "f01s002 shot 10: lamp snuffed",
-          "f01s003 shot 4: lamp flame",
-          "f01s003 shot 10: lamp flame",
-          "f01s003 shot 12: lamp flame",
-          "f01s003 shot 13: lamp flame",
-          "f01s003 shot 18: lamp flame",
-          "f01s004 shot 1: lamp flame",
-          "f01s004 shot 6: lamp flame",
-          "f01s004 shot 11: rain and wind",
-          "f01s004 shot 11: lamp flame",
-          "f01s004 shot 12: coins clinking",
-          "f01s004 shot 13: coins clinking",
-          "f01s004 shot 14: lamp flame",
-          "f01s004 shot 16: lamp flame",
-          "f01s005 shot 1: lamp flame",
-          "f01s005 shot 7: lamp flame",
-          "f01s005 shot 10: crowd murmur",
-          "f01s005 shot 11: crowd murmur",
-          "f01s005 shot 12: lane ambience",
-          "f01s005 shot 13: lane ambience",
-          "f01s005 shot 14: lane ambience",
-          "f01s005 shot 15: lane ambience",
-          "f01s005 shot 16: lane ambience",
-          "f01s005 shot 17: lane ambience",
-          "f01s005 shot 18: lane ambience",
-          "f01s005 shot 19: lane ambience",
-          "f01s005 shot 20: lane ambience",
-          "f01s005 shot 21: lane ambience",
-          "f01s006 shot 5: cloth flap",
-          "f01s008 shot 5: crowd murmur",
-          "f01s008 shot 6: crowd murmur",
-          "f01s008 shot 7: paper rustle",
-          "f01s009 shot 1: hookah bubbling",
-          "f01s010 shot 1: hookah bubbling",
-          "f01s010 shot 7: rain and wind",
-          "f01s010 shot 8: rain and wind",
-          "f01s010 shot 9: rain and wind",
-          "f01s010 shot 10: rain and wind",
-          "f01s010 shot 11: rain and wind",
-          "f01s010 shot 12: rain and wind",
-          "f01s010 shot 13: rain and wind",
-          "f01s010 shot 14: rain and wind",
-          "f01s010 shot 15: rain and wind",
-          "f01s010 shot 16: rain and wind",
-          "f01s010 shot 17: rain and wind",
-          "f01s010 shot 18: light rain drip",
-          "f01s011 shot 1: day room tone",
-          "f01s011 shot 2: lamp flame",
-          "f01s011 shot 2: day room tone",
-          "f01s011 shot 3: day room tone",
-          "f01s011 shot 4: day room tone",
-          "f01s011 shot 5: day room tone",
-          "f01s011 shot 6: day room tone",
-          "f01s011 shot 7: day room tone",
-          "f01s011 shot 7: fingers tapping wood",
-          "f01s011 shot 8: day room tone",
-          "f01s011 shot 9: day room tone",
-          "f01s011 shot 10: day room tone",
-          "f01s011 shot 11: day room tone",
-          "f01s011 shot 12: day room tone",
-          "f01s011 shot 13: day room tone",
-          "f01s011 shot 14: day room tone",
-          "f01s011 shot 15: day room tone",
-          "f01s011 shot 16: day room tone",
-          "f01s011 shot 17: day room tone",
-          "f01s011 shot 18: day room tone",
-          "f01s011 shot 19: day room tone",
-          "f01s011 shot 20: day room tone",
-          "f01s012 shot 4: cannon fire",
-          "f01s012 shot 5: bird chirp",
-          "f01s012 shot 11: rockfall",
-          "f01s013 shot 1: lane ambience",
-          "f01s013 shot 2: lane ambience",
-          "f01s013 shot 3: lane ambience",
-          "f01s013 shot 4: lane ambience",
-          "f01s013 shot 5: lane ambience",
-          "f01s013 shot 6: lane ambience",
-          "f01s013 shot 6: footsteps on brick",
-          "f01s013 shot 7: lane ambience",
-          "f01s013 shot 8: lane ambience",
-          "f01s013 shot 9: lane ambience",
-          "f01s013 shot 9: footsteps on brick",
-          "f01s013 shot 10: lane ambience",
-          "f01s013 shot 11: lane ambience",
-          "f01s013 shot 12: lane ambience",
-          "f01s014 shot 1: distant morning birds, quiet lane",
-          "f01s014 shot 2: distant morning birds, quiet lane",
-          "f01s014 shot 3: distant morning birds, quiet lane",
-          "f01s014 shot 3: brass balance creak",
-          "f01s014 shot 9: brass balance creak",
-          "f01s014 shot 11: pigeons cooing",
-          "f01s016 shot 2: lane ambience",
-          "f01s016 shot 3: lane ambience",
-          "f01s016 shot 4: lane ambience",
-          "f01s016 shot 5: lane ambience",
-          "f01s016 shot 6: lane ambience",
-          "f01s016 shot 7: lane ambience",
-          "f01s016 shot 8: lane ambience",
-          "f01s016 shot 9: lamp flame",
-          "f01s016 shot 9: lane ambience",
-          "f01s016 shot 10: lane ambience",
-          "f01s016 shot 11: lane ambience",
-          "f01s016 shot 12: lane ambience",
-          "f01s017 shot 4: distant thunder",
-          "f01s017 shot 8: pen scratching",
-          "f01s018 shot 1: lane ambience",
-          "f01s018 shot 2: lane ambience",
-          "f01s018 shot 3: lane ambience",
-          "f01s018 shot 4: lane ambience",
-          "f01s018 shot 5: lane ambience",
-          "f01s018 shot 6: lane ambience",
-          "f01s018 shot 7: lane ambience",
-          "f01s018 shot 7: lamp flame",
-          "f01s018 shot 8: lane ambience",
-          "f01s018 shot 9: lane ambience",
-          "f01s018 shot 10: lane ambience",
-          "f01s018 shot 11: lane ambience",
-          "f01s018 shot 12: lane ambience",
-          "f01s018 shot 13: lane ambience",
-          "f01s018 shot 14: lane ambience",
-          "f01s018 shot 15: lane ambience",
-          "f01s018 shot 16: lane ambience",
-          "f01s018 shot 17: lane ambience",
-          "f01s018 shot 18: lane ambience",
-          "f01s019 shot 5: lane ambience",
-          "f01s019 shot 6: lane ambience",
-          "f01s019 shot 7: lane ambience",
-          "f01s019 shot 8: lane ambience",
-          "f01s019 shot 9: lane ambience",
-          "f01s020 shot 4: noon hush (distant crow, cicada)",
-          "f01s020 shot 5: noon hush (distant crow, cicada)",
-          "f01s020 shot 6: carriage wheels and hooves",
-          "f01s020 shot 6: noon hush (distant crow, cicada)",
-          "f01s020 shot 7: noon hush (distant crow, cicada)",
-          "f01s020 shot 8: noon hush (distant crow, cicada)",
-          "f01s020 shot 9: noon hush (distant crow, cicada)",
-          "f01s020 shot 10: noon hush (distant crow, cicada)",
-          "f01s020 shot 11: noon hush (distant crow, cicada)",
-          "f01s020 shot 12: hurried footsteps on bare floor",
-          "f01s020 shot 12: noon hush (distant crow, cicada)",
-          "f01s020 shot 13: noon hush (distant crow, cicada)",
-          "f01s020 shot 14: noon hush (distant crow, cicada)",
-          "f01s020 shot 15: horse stamp and harness",
-          "f01s020 shot 15: noon hush (distant crow, cicada)",
-          "f01s021 shot 8: lamp flame",
-          "f01s022 shot 7: horse stamp and harness",
-          "f01s022 shot 11: noon hush (distant crow, cicada)",
-          "f01s022 shot 11: horse harness jingle",
-          "f01s022 shot 12: noon hush (distant crow, cicada)",
-          "f01s022 shot 13: noon hush (distant crow, cicada)",
-          "f01s023 shot 4: soft sobbing",
-          "f01s023 shot 5: soft sobbing",
-          "f01s023 shot 14: soft sobbing",
-          "f01s023 shot 15: soft sobbing",
-          "f01s024 shot 1: soft sobbing",
-          "f01s024 shot 2: carriage wheels",
-          "f01s024 shot 4: soft sobbing",
-          "f01s024 shot 5: soft sobbing",
-          "f01s024 shot 6: soft sobbing",
-          "f01s024 shot 10: sparrow chirping",
-          "f01s025 shot 1: lamp flame",
-          "f01s025 shot 6: lamp flame",
-          "f01s025 shot 8: lamp flame",
-          "f01s025 shot 9: lamp flame",
-          "f01s025 shot 10: water lapping",
-          "f01s025 shot 13: lamp flame",
-          "f01s026 shot 1: lamp flame",
-          "f01s026 shot 2: lane ambience",
-          "f01s026 shot 3: lane ambience",
-          "f01s026 shot 4: lane ambience",
-          "f01s026 shot 5: lane ambience",
-          "f01s026 shot 10: soft hand claps",
-          "f01s027 shot 9: lane ambience",
-          "f01s027 shot 10: lane ambience",
-          "f01s027 shot 11: lane ambience",
-          "f01s027 shot 12: lane ambience",
-          "f01s027 shot 13: lane ambience",
-          "f01s027 shot 15: low men's chuckles",
-          "f01s027 shot 16: low men's chuckles",
-          "f01s027 shot 17: low men's chuckles",
-          "f01s028 shot 12: brass chain settling",
-          "f01s028 shot 16: lane ambience"
-        ]
+        "sound_on_picture": []
       },
       "identity": {
         "fails": [],
@@ -9490,15 +8306,13 @@
           {
             "character": "kailas",
             "key": "identity:f01s003-1:kailas",
-            "override": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - white hair, thick white moustache and goatee, same skin; caricatured ears are the film's style. Recorded by root as a delegated call; the owner may reverse.",
             "reasons": [
-              "ear_ratio off vs anchor (no other judged shot)",
-              "torso_red_delta off vs anchor (no other judged shot)"
+              "f01s003-1: media changed"
             ],
             "scene": "f01s003",
             "sheet": "qc/identity/f01s003-kailas.jpg",
             "shot": 1,
-            "verdict": "fail"
+            "verdict": "review"
           },
           {
             "character": "narrator",
@@ -9650,19 +8464,20 @@
           {
             "character": "narrator",
             "key": "identity:f01s012-16:narrator",
+            "override": "Root sheet review (8 Dec 2026, qc/identity/f01s012-narrator.jpg): stands - same man as the anchor (thick black moustache, heavy brows, side-swept dark hair, ochre and cream cloth); the head is turned three-quarters so the ear shows, which the frontal anchor cannot match: ear_ratio is a pose artefact. Recorded by root as a delegated call; the owner may reverse.",
             "reasons": [
-              "ear_ratio vs anchor"
+              "ear_ratio off vs anchor (no other judged shot)"
             ],
             "scene": "f01s012",
             "sheet": "qc/identity/f01s012-narrator.jpg",
             "shot": 16,
-            "verdict": "review"
+            "verdict": "fail"
           },
           {
             "character": "narrator",
             "key": "identity:f01s012-17:narrator",
             "reasons": [
-              "ear_ratio vs anchor"
+              "f01s012-17: media changed"
             ],
             "scene": "f01s012",
             "sheet": "qc/identity/f01s012-narrator.jpg",
@@ -9862,26 +8677,14 @@
           },
           {
             "character": "friend",
-            "key": "identity:f01s021-3:friend",
-            "reasons": [
-              "ear_ratio vs shot 11"
-            ],
-            "scene": "f01s021",
-            "sheet": "qc/identity/f01s021-friend.jpg",
-            "shot": 3,
-            "verdict": "review"
-          },
-          {
-            "character": "friend",
             "key": "identity:f01s021-11:friend",
-            "override": "FIRST CUT ONLY: independent sheet review found a continuity defect - hatted man small; full black beard not visible, hat olive rather than black silk. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
             "reasons": [
-              "ear_ratio off vs anchor and vs 1 of 1 other shot(s)"
+              "f01s021-11: media changed"
             ],
             "scene": "f01s021",
             "sheet": "qc/identity/f01s021-friend.jpg",
             "shot": 11,
-            "verdict": "fail"
+            "verdict": "review"
           },
           {
             "character": "ganesh",
@@ -9949,8 +8752,7 @@
             "character": "kailas",
             "key": "identity:f01s021-11:kailas",
             "reasons": [
-              "no face found in f01s021-11",
-              "no face found"
+              "f01s021-11: media changed"
             ],
             "scene": "f01s021",
             "sheet": "qc/identity/f01s021-kailas.jpg",
@@ -9985,8 +8787,7 @@
             "character": "kusum",
             "key": "identity:f01s023-5:kusum",
             "reasons": [
-              "no face found in f01s023-5",
-              "no face found"
+              "f01s023-5: media changed"
             ],
             "scene": "f01s023",
             "sheet": "qc/identity/f01s023-kusum.jpg",
@@ -9996,22 +8797,18 @@
           {
             "character": "kusum",
             "key": "identity:f01s023-6:kusum",
-            "override": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - round face, large dark eyes, earring; hair in a bun rather than the plait. Recorded by root as a delegated call; the owner may reverse.",
             "reasons": [
-              "ear_ratio off vs anchor and vs 5 of 6 other shot(s)",
-              "torso_red_delta off vs anchor and vs 5 of 6 other shot(s)"
+              "f01s023-6: media changed"
             ],
             "scene": "f01s023",
             "sheet": "qc/identity/f01s023-kusum.jpg",
             "shot": 6,
-            "verdict": "fail"
+            "verdict": "review"
           },
           {
             "character": "kusum",
             "key": "identity:f01s023-7:kusum",
             "reasons": [
-              "ear_ratio vs shot 6",
-              "torso_red_delta vs shot 6",
               "torso_red_delta vs shot 10",
               "ear_ratio vs shot 13",
               "torso_red_delta vs shot 14"
@@ -10026,7 +8823,6 @@
             "key": "identity:f01s023-8:kusum",
             "reasons": [
               "ear_ratio vs anchor",
-              "torso_red_delta vs shot 6",
               "torso_red_delta vs shot 10"
             ],
             "scene": "f01s023",
@@ -10038,8 +8834,6 @@
             "character": "kusum",
             "key": "identity:f01s023-9:kusum",
             "reasons": [
-              "ear_ratio vs shot 6",
-              "torso_red_delta vs shot 6",
               "torso_red_delta vs shot 10",
               "ear_ratio vs shot 13"
             ],
@@ -10053,8 +8847,7 @@
             "key": "identity:f01s023-10:kusum",
             "override": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - tiny figure in a wide frame, blue sari over her head; torso flag is the dark sari. Recorded by root as a delegated call; the owner may reverse.",
             "reasons": [
-              "torso_red_delta off vs anchor and vs 6 of 6 other shot(s)",
-              "ear_ratio vs shot 6",
+              "torso_red_delta off vs anchor and vs 5 of 5 other shot(s)",
               "ear_ratio vs shot 8",
               "ear_ratio vs shot 13"
             ],
@@ -10068,8 +8861,7 @@
             "key": "identity:f01s023-13:kusum",
             "override": "FIRST CUT ONLY: independent sheet review found a continuity defect - tight close-up reads as an older woman against the round anchor. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
             "reasons": [
-              "ear_ratio off vs anchor and vs 4 of 6 other shot(s)",
-              "torso_red_delta vs shot 6",
+              "ear_ratio off vs anchor and vs 4 of 5 other shot(s)",
               "torso_red_delta vs shot 10",
               "torso_red_delta vs shot 14"
             ],
@@ -10081,16 +8873,16 @@
           {
             "character": "kusum",
             "key": "identity:f01s023-14:kusum",
+            "override": "Root sheet review (8 Dec 2026, qc/identity/f01s023-kusum.jpg): stands - profile of the young woman with the dark braid and blue sari of the anchor, lamp-lit so the skin and torso read redder (torso_red_delta) and the ear is hidden by the turn. Recorded by root as a delegated call; the owner may reverse.",
             "reasons": [
-              "torso_red_delta vs anchor",
-              "ear_ratio vs shot 6",
+              "torso_red_delta off vs anchor and vs 3 of 5 other shot(s)",
               "ear_ratio vs shot 8",
               "ear_ratio vs shot 13"
             ],
             "scene": "f01s023",
             "sheet": "qc/identity/f01s023-kusum.jpg",
             "shot": 14,
-            "verdict": "review"
+            "verdict": "fail"
           },
           {
             "character": "narrator",
@@ -10227,22 +9019,18 @@
           {
             "character": "kusum",
             "key": "identity:f01s025-2:kusum",
-            "override": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - long plait, blue sari, earring; red lips only difference. Recorded by root as a delegated call; the owner may reverse.",
             "reasons": [
-              "ear_ratio off vs anchor and vs 2 of 2 other shot(s)",
-              "torso_red_delta off vs anchor and vs 2 of 2 other shot(s)"
+              "f01s025-2: media changed"
             ],
             "scene": "f01s025",
             "sheet": "qc/identity/f01s025-kusum.jpg",
             "shot": 2,
-            "verdict": "fail"
+            "verdict": "review"
           },
           {
             "character": "kusum",
             "key": "identity:f01s025-7:kusum",
             "reasons": [
-              "ear_ratio vs shot 2",
-              "torso_red_delta vs shot 2",
               "torso_red_delta vs shot 8"
             ],
             "scene": "f01s025",
@@ -10255,8 +9043,7 @@
             "key": "identity:f01s025-8:kusum",
             "override": "FIRST CUT ONLY: independent sheet review found a continuity defect - video frame: more mature face, bun and ochre sari where the bible says plait and faded blue. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
             "reasons": [
-              "torso_red_delta off vs anchor and vs 2 of 2 other shot(s)",
-              "ear_ratio vs shot 2"
+              "torso_red_delta off vs anchor and vs 1 of 1 other shot(s)"
             ],
             "scene": "f01s025",
             "sheet": "qc/identity/f01s025-kusum.jpg",
@@ -10360,14 +9147,13 @@
           {
             "character": "narrator",
             "key": "identity:f01s026-1:narrator",
-            "override": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - face turned and downcast; black hair and brown skin. Recorded by root as a delegated call; the owner may reverse.",
             "reasons": [
-              "ear_ratio off vs anchor and vs 2 of 3 other shot(s)"
+              "ear_ratio vs anchor"
             ],
             "scene": "f01s026",
             "sheet": "qc/identity/f01s026-narrator.jpg",
             "shot": 1,
-            "verdict": "fail"
+            "verdict": "review"
           },
           {
             "character": "narrator",
@@ -10385,9 +9171,7 @@
             "character": "narrator",
             "key": "identity:f01s026-3:narrator",
             "reasons": [
-              "ear_ratio vs shot 1",
-              "ear_ratio vs shot 5",
-              "ear_ratio vs shot 11"
+              "f01s026-3: media changed"
             ],
             "scene": "f01s026",
             "sheet": "qc/identity/f01s026-narrator.jpg",
@@ -10411,7 +9195,6 @@
             "key": "identity:f01s026-5:narrator",
             "reasons": [
               "ear_ratio vs shot 1",
-              "ear_ratio vs shot 3",
               "ear_ratio vs shot 11"
             ],
             "scene": "f01s026",
@@ -10434,14 +9217,13 @@
           {
             "character": "narrator",
             "key": "identity:f01s026-11:narrator",
-            "override": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - profile: black hair, moustache, long nose; sheet crop blurred. Recorded by root as a delegated call; the owner may reverse.",
             "reasons": [
-              "ear_ratio off vs anchor and vs 2 of 3 other shot(s)"
+              "ear_ratio vs anchor"
             ],
             "scene": "f01s026",
             "sheet": "qc/identity/f01s026-narrator.jpg",
             "shot": 11,
-            "verdict": "fail"
+            "verdict": "review"
           },
           {
             "character": "narrator",
@@ -10496,8 +9278,7 @@
             "character": "kailas",
             "key": "identity:f01s028-8:kailas",
             "reasons": [
-              "no face found in f01s028-8",
-              "no face found"
+              "f01s028-8: media changed"
             ],
             "scene": "f01s028",
             "sheet": "qc/identity/f01s028-kailas.jpg",
@@ -10557,21 +9338,19 @@
           {
             "character": "narrator",
             "key": "identity:f01s028-10:narrator",
-            "override": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - profile: black hair, black moustache. Recorded by root as a delegated call; the owner may reverse.",
             "reasons": [
-              "ear_ratio off vs anchor (no other judged shot)"
+              "f01s028-10: media changed"
             ],
             "scene": "f01s028",
             "sheet": "qc/identity/f01s028-narrator.jpg",
             "shot": 10,
-            "verdict": "fail"
+            "verdict": "review"
           },
           {
             "character": "narrator",
             "key": "identity:f01s028-13:narrator",
             "reasons": [
-              "no face found in f01s028-13",
-              "no face found"
+              "f01s028-13: media changed"
             ],
             "scene": "f01s028",
             "sheet": "qc/identity/f01s028-narrator.jpg",
@@ -10598,33 +9377,28 @@
         },
         "overrides": {
           "identity:f01s002-5:kailas": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - wide shot; same white-haired old man, larger moustache; ear/torso numbers come from a tiny face. Recorded by root as a delegated call; the owner may reverse.",
-          "identity:f01s003-1:kailas": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - white hair, thick white moustache and goatee, same skin; caricatured ears are the film's style. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s004-3:kailas": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - grey moustache and fuller beard, same hair and skin; beard longer than the anchor. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s004-5:kailas": "FIRST CUT ONLY: independent sheet review found a continuity defect - foreground face has no moustache or beard and a bald crown (bearded man at the door behind). Redo pending; shown here so the first cut can assemble, not accepted as correct.",
           "identity:f01s006-1:kailas": "FIRST CUT ONLY: independent sheet review found a continuity defect - clean-shaven, no moustache, lighter skin against the anchor. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
           "identity:f01s007-1:kailas": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - black brows, white hair, moustache, goatee, brown skin: closest to the anchor. Recorded by root as a delegated call; the owner may reverse.",
+          "identity:f01s012-16:narrator": "Root sheet review (8 Dec 2026, qc/identity/f01s012-narrator.jpg): stands - same man as the anchor (thick black moustache, heavy brows, side-swept dark hair, ochre and cream cloth); the head is turned three-quarters so the ear shows, which the frontal anchor cannot match: ear_ratio is a pose artefact. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s012-3:kailas": "FIRST CUT ONLY: independent sheet review found a continuity defect - nearly bald crown, no moustache or goatee, bare chest with a bead mala. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
           "identity:f01s013-3:kailas": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - seen through a window grille, face small and partly hidden; grey beard and white brows. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s017-3:narrator": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - black hair, upturned moustache, same skin; only the expression differs. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s017-5:narrator": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - video frame: same man, thin clipped moustache. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s017-6:kailas": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - white moustache and beard, white brows, same skin, grey robe. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s017-8:narrator": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - face turned down at a desk; no feature contradicts the anchor. Recorded by root as a delegated call; the owner may reverse.",
-          "identity:f01s021-11:friend": "FIRST CUT ONLY: independent sheet review found a continuity defect - hatted man small; full black beard not visible, hat olive rather than black silk. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
           "identity:f01s021-6:ganesh": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - grey moustache and cropped hair, dark brows; torso delta is bare skin against cloth. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s021-7:kailas": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - side view in a white pagri; near-identical rendering to the anchor. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s023-10:kusum": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - tiny figure in a wide frame, blue sari over her head; torso flag is the dark sari. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s023-10:narrator": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - a few blocky pixels of a distant figure: measurement artefact. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s023-11:kailas": "FIRST CUT ONLY: independent sheet review found a continuity defect - teal kurta and tan turban where the bible gives white jamajora and pagri (face matches). Redo pending; shown here so the first cut can assemble, not accepted as correct.",
           "identity:f01s023-13:kusum": "FIRST CUT ONLY: independent sheet review found a continuity defect - tight close-up reads as an older woman against the round anchor. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
-          "identity:f01s023-6:kusum": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - round face, large dark eyes, earring; hair in a bun rather than the plait. Recorded by root as a delegated call; the owner may reverse.",
+          "identity:f01s023-14:kusum": "Root sheet review (8 Dec 2026, qc/identity/f01s023-kusum.jpg): stands - profile of the young woman with the dark braid and blue sari of the anchor, lamp-lit so the skin and torso read redder (torso_red_delta) and the ear is hidden by the turn. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s024-10:kailas": "FIRST CUT ONLY: independent sheet review found a continuity defect - olive turban and robe instead of the formal white; rouge cheeks. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
           "identity:f01s024-6:kusum": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - face turned down, little to judge; same figure. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s025-1:narrator": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - black hair, thin curled moustache, brown skin. Recorded by root as a delegated call; the owner may reverse.",
-          "identity:f01s025-2:kusum": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - long plait, blue sari, earring; red lips only difference. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s025-8:kusum": "FIRST CUT ONLY: independent sheet review found a continuity defect - video frame: more mature face, bun and ochre sari where the bible says plait and faded blue. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
-          "identity:f01s026-11:narrator": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - profile: black hair, moustache, long nose; sheet crop blurred. Recorded by root as a delegated call; the owner may reverse.",
-          "identity:f01s026-1:narrator": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - face turned and downcast; black hair and brown skin. Recorded by root as a delegated call; the owner may reverse.",
-          "identity:f01s028-10:narrator": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - profile: black hair, black moustache. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s028-11:kailas": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - extreme close-up with wrinkles; moustache and brows match; eye colour the soft spot. Recorded by root as a delegated call; the owner may reverse.",
           "identity:f01s028-6:kailas": "Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - white hair, black brows, full white beard, brown skin. Recorded by root as a delegated call; the owner may reverse."
         },
@@ -10810,10 +9584,11 @@
         }
       },
       "not_run": {
+        "faces": "shot 2: stills/stills-c6f3e085/f01s002-2--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 8: stills/stills-c6f3e085/f01s002-8--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 10: stills/stills-c6f3e085/f01s002-10--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 11: stills/stills-c6f3e085/f01s002-11--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 1: stills/stills-f0b285c2/f01s003-1--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 5: stills/stills-a5edeb91/f01s003-5--c2.png changed since the cut was assembled (rebuild the cut with film --shots); shot 18: stills/stills-f0b285c2/f01s003-18--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 1: stills/stills-ed96d9b7-c1of4/f01s004-1--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 7: stills/stills-ed96d9b7-c1of4/f01s004-7--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 3: stills/stills-ed96d9b7-c1of4/f01s005-3--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 8: stills/stills-42efe319-c1of2/f01s005-8--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 9: stills/stills-ed96d9b7-c1of4/f01s005-9--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 15: stills/stills-42efe319-c1of2/f01s005-15--c3.png changed since the cut was assembled (rebuild the cut with film --shots); shot 18: stills/stills-ed96d9b7-c1of4/f01s005-18--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 19: stills/stills-42efe319-c1of2/f01s005-19--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 11: stills/stills-ed96d9b7-c1of4/f01s006-11--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 11: stills/stills-ed96d9b7-c1of4/f01s007-11--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 4: stills/stills-42efe319-c1of2/f01s009-4--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 12: stills/stills-ed96d9b7-c1of4/f01s009-12--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 2: stills/stills-42efe319-c1of2/f01s010-2--c2.png changed since the cut was assembled (rebuild the cut with film --shots); shot 5: stills/stills-ed96d9b7-c1of4/f01s010-5--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 10: stills/stills-ed96d9b7-c2of4/f01s010-10--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 17: stills/stills-42efe319-c1of2/f01s010-17--c3.png changed since the cut was assembled (rebuild the cut with film --shots); shot 18: stills/stills-ed96d9b7-c2of4/f01s010-18--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 2: stills/stills-42efe319-c1of2/f01s011-2--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 19: stills/stills-ed96d9b7-c2of4/f01s011-19--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 8: stills/stills-ed96d9b7-c2of4/f01s012-8--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 10: stills/stills-ed96d9b7-c2of4/f01s012-10--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 17: stills/stills-ed96d9b7-c2of4/f01s012-17--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 1: stills/stills-ed96d9b7-c2of4/f01s015-1--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 4: stills/stills-ed96d9b7-c2of4/f01s015-4--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 4: stills/stills-ed96d9b7-c3of4/f01s016-4--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 5: stills/stills-42efe319-c2of2/f01s016-5--c2.png changed since the cut was assembled (rebuild the cut with film --shots); shot 7: stills/stills-ed96d9b7-c3of4/f01s016-7--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 11: stills/stills-ed96d9b7-c3of4/f01s016-11--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 3: stills/stills-ed96d9b7-c3of4/f01s019-3--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 6: stills/stills-ed96d9b7-c3of4/f01s019-6--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 13: stills/stills-ed96d9b7-c3of4/f01s019-13--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 1: stills/stills-ed96d9b7-c3of4/f01s020-1--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 10: stills/stills-ed96d9b7-c3of4/f01s020-10--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 1: stills/stills-ed96d9b7-c3of4/f01s021-1--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 11: stills/stills-42efe319-c2of2/f01s021-11--c2.png changed since the cut was assembled (rebuild the cut with film --shots); shot 1: stills/stills-ed96d9b7-c3of4/f01s022-1--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 7: stills/stills-42efe319-c2of2/f01s022-7--c3.png changed since the cut was assembled (rebuild the cut with film --shots); shot 8: stills/stills-42efe319-c2of2/f01s022-8--c3.png changed since the cut was assembled (rebuild the cut with film --shots); shot 10: stills/stills-ed96d9b7-c3of4/f01s022-10--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 5: stills/stills-ed96d9b7-c4of4/f01s023-5--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 6: stills/stills-ed96d9b7-c4of4/f01s023-6--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 2: stills/stills-ed96d9b7-c4of4/f01s025-2--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 9: stills/stills-ed96d9b7-c4of4/f01s025-9--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 3: stills/stills-ed96d9b7-c4of4/f01s026-3--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 5: stills/stills-ed96d9b7-c4of4/f01s027-5--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 9: stills/stills-42efe319-c2of2/f01s027-9--c2.png changed since the cut was assembled (rebuild the cut with film --shots); shot 10: stills/stills-ed96d9b7-c4of4/f01s027-10--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 16: stills/stills-ed96d9b7-c4of4/f01s027-16--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 8: stills/stills-ed96d9b7-c4of4/f01s028-8--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 10: stills/stills-ed96d9b7-c4of4/f01s028-10--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 12: stills/stills-ed96d9b7-c4of4/f01s028-12--c1.png changed since the cut was assembled (rebuild the cut with film --shots); shot 13: stills/stills-ed96d9b7-c4of4/f01s028-13--c1.png changed since the cut was assembled (rebuild the cut with film --shots)",
         "identity": "f01s005: character neighbours has no anchor_file (path, sha256, face_box) in the world bible; f01s008: character neighbours has no anchor_file (path, sha256, face_box) in the world bible; f01s009: character neighbours has no anchor_file (path, sha256, face_box) in the world bible; f01s010: character neighbours has no anchor_file (path, sha256, face_box) in the world bible; f01s011: character neighbours has no anchor_file (path, sha256, face_box) in the world bible; f01s015: character suppliants has no anchor_file (path, sha256, face_box) in the world bible; f01s016: character nayanjor_babus has no anchor_file (path, sha256, face_box) in the world bible; f01s018: character neighbours has no anchor_file (path, sha256, face_box) in the world bible; f01s019: character neighbours has no anchor_file (path, sha256, face_box) in the world bible; f01s020: character chaprasi has no anchor_file (path, sha256, face_box) in the world bible; f01s022: character chaprasi has no anchor_file (path, sha256, face_box) in the world bible; f01s027: character neighbours has no anchor_file (path, sha256, face_box) in the world bible"
       },
-      "sha256": "7057ee0b9a75d9d9ef5a23c00d62ca911f5d9bd8c5255d82ae7b0dea0b0ebd0b",
-      "true_peak": -1.8
+      "sha256": "aaf12c9a80569742cea2ae1d03cb6eadbe7cc47278139f59bebefa4f50dcb27e",
+      "true_peak": -2.2
     }
   },
   "listening": "unassessed until the owner reviews the package",
