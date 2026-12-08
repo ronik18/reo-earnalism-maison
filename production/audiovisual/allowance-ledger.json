@@ -5415,10 +5415,11 @@
       {
         "run_id": "film-clips-thakurda-take10#1",
         "job_id": "film-clips-thakurda-take10",
-        "usd": 3.0986888888888893,
-        "seconds": 0.0,
+        "usd": 1.097519253653489,
+        "seconds": 503.65064613199996,
         "at": "2026-12-08T16:25:29+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-08T16:38:42.453928+00:00"
       }
     ]
   }
