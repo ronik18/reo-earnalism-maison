@@ -171102,6 +171102,23 @@
       },
       "path": "film/film-01/film-01.mp4",
       "sha256": "7057ee0b9a75d9d9ef5a23c00d62ca911f5d9bd8c5255d82ae7b0dea0b0ebd0b"
+    },
+    {
+      "bytes": 448920,
+      "kind": "qc_report",
+      "meta": {
+        "failed": [
+          "film-01:not_run:identity",
+          "film-01:new_info",
+          "film-01:black_bars",
+          "film-01:hitches",
+          "film-01:sound_on_picture",
+          "film-01:margin",
+          "film-01:faces"
+        ]
+      },
+      "path": "qc/report.json",
+      "sha256": "9f653688373df3db0bb1301cfe83fa976d1ca140476bbb7709c562f0b06e850d"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -188765,6 +188782,22 @@
       },
       "result": "film_scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-08T01:23:10.411919+00:00",
+      "detail": {
+        "failed": [
+          "film-01:not_run:identity",
+          "film-01:new_info",
+          "film-01:black_bars",
+          "film-01:hitches",
+          "film-01:sound_on_picture",
+          "film-01:margin",
+          "film-01:faces"
+        ]
+      },
+      "result": "fail",
+      "stage": "qc"
     }
   ],
   "ledger": "../allowance-ledger.json",
