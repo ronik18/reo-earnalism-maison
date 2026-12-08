@@ -5133,14 +5133,6 @@
         "settled_at": "2026-12-08T12:30:01.586802+00:00"
       },
       {
-        "run_id": "film-clips-thakurda-take3-1#1",
-        "job_id": "film-clips-thakurda-take3-1",
-        "usd": 5.177077777777779,
-        "seconds": 0.0,
-        "at": "2026-12-08T12:38:54+00:00",
-        "status": "pending"
-      },
-      {
         "run_id": "film-clips-thakurda-take3-2#1",
         "job_id": "film-clips-thakurda-take3-2",
         "usd": 3.0986888888888893,
@@ -5171,6 +5163,15 @@
         "seconds": 0.0,
         "at": "2026-12-08T12:51:36+00:00",
         "status": "pending"
+      },
+      {
+        "run_id": "film-clips-thakurda-take3-1#1",
+        "job_id": "film-clips-thakurda-take3-1",
+        "usd": 1.9741593357950005,
+        "seconds": 1385.1881589,
+        "at": "2026-12-08T12:38:54+00:00",
+        "status": "ok",
+        "settled_at": "2026-12-08T13:06:45.765126+00:00"
       }
     ]
   }
