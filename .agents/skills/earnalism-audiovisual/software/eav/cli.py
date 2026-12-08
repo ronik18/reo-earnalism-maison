@@ -6836,6 +6836,9 @@ def _cinematic_stills(rec, t, scenes, out) -> tuple:
             os.link(src, dst)
         except OSError:
             shutil.copy2(src, dst)
+        bands = film.trim_still_bands(dst)   # a baked letterbox band fails qc black_bars
+        if bands:
+            info[key]["trimmed_bands"] = bands
     extra = {**({"gate_overrides": overridden} if overridden else {}),
              **({"release_blockers": blockers} if blockers else {})}
     for blk in blockers:
@@ -6949,6 +6952,13 @@ def _film_shots(args, rec, plan, t, scs):
                                "end": round(film.TITLE_S + at + shot["end"], 3),
                                **({"key": f"{sid}-{shot['n']}"} if shot["motion"] not in shotplan.CLIP_MOTIONS else {})})
             assets.append(_shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps, review))
+            if shot["motion"] == "glide" and assets[-1].get("image"):
+                band = film.still_band(assets[-1]["image"])   # a baked letterbox band fails qc black_bars after the encode
+                if band:
+                    raise Stop(f"scene {sid} shot {shot['n']}: the still has a flat black band of {band} px at its edge "
+                               "(a glide cannot hide it; qc black_bars would fail the film)",
+                               "Trim it: python3 skills/earnalism-audiovisual/software/scripts/trim_still_bars.py "
+                               "--stills <film-NN/stills> --backup <film-NN/stills-orig-bars>, then rerun film")
             face_media += _shot_face_media(rec, t, sid, shot, assets[-1], scene_picks)
         mixes.append(scene_mix)
     _film_identity(rec, t, [sid for sid, _, _ in scenes], face_media)
@@ -6989,6 +6999,12 @@ def _film_shots(args, rec, plan, t, scs):
         burned = film_dir / f"{stem}.burned.mp4"
         film.assemble_shots(clips, lens, overlaps, mixed, burned, burn=True, **common)
     m = mix.measure(out)
+    audio_from = None
+    if burned and m["true_peak"] > film.SHOT_TP_MAX:   # the two encodes' true peaks differ run to run: borrow the passing one
+        mb = mix.measure(burned)
+        if mb["true_peak"] <= film.SHOT_TP_MAX and abs(mb["lufs"] - FILM_LUFS) <= LUFS_TOL:
+            film.remux_audio(out, burned, out)
+            m, audio_from = mix.measure(out), burned.name
     if m["true_peak"] > film.SHOT_TP_MAX or abs(m["lufs"] - FILM_LUFS) > LUFS_TOL:   # R10
         raise Stop(f"QC failure: the film measures {m['lufs']:.1f} LUFS and {m['true_peak']:.1f} dBTP; the gate "
                    f"is {FILM_LUFS:g} +-{LUFS_TOL:g} LUFS and at most {film.SHOT_TP_MAX} dBTP",
@@ -6996,7 +7012,8 @@ def _film_shots(args, rec, plan, t, scs):
     meta = {"target": t, "mode": "shots", "lufs": m["lufs"], "true_peak": m["true_peak"], "stills": stills_info,
             "motion_review": review, "face_media": face_media, "shot_spans": shot_spans, **scored,
             "scenes": [s for s, _, _ in scenes], "shots": len(shots), "cards_sha256": sha256_file(film_dir / "cards" / "cards.json"),
-            "captions_sha256": sha256_file(vtt), **({"caption_top": caption_top} if caption_top else {}), **info}
+            "captions_sha256": sha256_file(vtt), **({"caption_top": caption_top} if caption_top else {}),
+            **({"audio_from": audio_from} if audio_from else {}), **info}
     if only:   # a scene's own cut: its own artifact kinds, so the whole film's record (and bundle-film) never sees it
         scene_meta = {"target": t, "scene": only}
         rec.add_artifact("scene_mix", mixed, scene_meta)
@@ -9746,6 +9763,11 @@ def cmd_cue(args):
     if not amb["ok"]:   # a warning, not a gate: the references keep a room bed under every scene
         print(f"warning: ambience covers {amb['share']:.0%} of scene {args.scene} (house target "
               f"{cue.AMBIENCE_MIN_SHARE:.0%}): add an ambience bed in fx.json")
+    unplaced = qc.sound_on_picture(sp, list(items["ambience"]) + list(items["foley"]))   # R4, known now, not after a 40 min film
+    if unplaced:
+        print(f"warning: {len(unplaced)} planned sound(s) of scene {args.scene} are not placed in fx.json and qc "
+              f"sound_on_picture will fail: " + "; ".join(unplaced[:6]) + (" ..." if len(unplaced) > 6 else "")
+              + f". Build the file with scripts/fx_from_plan.py (a CC0 sound per planned name), then rerun cue")
     _write_json(out.with_suffix(".json"), {"scene": args.scene, "stems_job": args.stems, "stems": roles,
                                       "peak_at": sp["peak"]["at"], "voice": str(voice.resolve()),
                                       "fx": {k: [{**e, "path": str(Path(e["path"]).resolve()),

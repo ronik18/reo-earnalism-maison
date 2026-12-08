@@ -169,3 +169,37 @@ Evidence: production/audiovisual/thakurda/decisions.jsonl, modal-requests/*.json
 - **Release reservations.** Jobs refused by a cap or never requested still held 20.38 CU of Colab reservations (7 jobs). Close deferred jobs when the route moves to Modal.
 - **Plan the score before assembly.** A film that is assembled with `--shots` needs a per-scene cue for every scene; a title with no confirmed score arc cannot assemble. Confirm the score arc (local VCSL is free) at the start, with the treatment, not at the end.
 - **Owner minutes were never logged.** Log every hand-over with `scripts/timeline.py --owner`; Thakurda has a 9.7-day span and no owner-minute baseline.
+
+## Thakurda assembly and QC loop: what broke and what now stops it (8 Dec 2026)
+
+Each line is a mistake of this run, its cost, and the permanent change (code unless marked).
+
+- **195 planned sounds were never cued; the film assembled, scored 90.8 and only qc found it.** `cue --fx` accepted an empty fx and the
+  plans' `sound.sfx` names had no files. Now `cue` prints `warning: N planned sound(s) ... not placed` (the R4 check, run at cue time);
+  `scripts/fx_from_plan.py` turns the approved plans plus a folder of CC0 files into every scene's fx.json (bed runs, foley at the
+  shot, levels under the scene's own voice, a fallback bed so no scene is silent, a main bed from its first listing to the scene end so
+  day and night never mix). The CC0 library is original numpy synthesis (`<title>/sfx/synth_sfx.py`, licences keyed by file name):
+  brief a sub-agent with `references`' name rule (name lower-cased, hyphens) and verify its files yourself (`ffprobe`, peak, licences).
+- **Baked letterbox bands (13-73 px of 768) in 36 glide stills failed `black_bars` after a 40 minute encode.** `film --shots` now stops
+  before encoding on any glide still with a flat black top/bottom band of 2%+ (`film.still_band`) and names `scripts/trim_still_bars.py`
+  (crop the band, cover-fit back, originals kept; side bands are painted walls and stay). Run it right after the stills import.
+- **A trimmed still was written in place through a hard link and changed the imported candidate in `stills/`.** Never save over a still:
+  write a temp file and `os.replace` it (the script does); film stills are hard links to the tracked chunk candidates.
+- **A generated clip can pump brightness by 10+ levels (f01s006-5) and fails `hitches`.** `film.clip_pumps` measures every Wan/hosted clip
+  (p95 step over 3 or any step over 4 levels) and `_encode_wan` applies `deflicker` to those only; a clean clip keeps its cache key.
+  Boundary hitches of 1-4 levels where a clip enters a dissolve are not clip faults: look at the film, do not re-roll for them.
+- **The staged join was added only after two OOM kills at 411 inputs** (ffmpeg holds 30-50 MB per input): above `STAGE_INPUTS` (100) clips
+  the join is staged; keep ~5 GB of disk free for it and never raise the limit.
+- **`--burn` encodes the audio twice and the true peak differs by up to 1 dB run to run;** the master failed the -1.5 dBTP gate by 0.1.
+  `film` now borrows the burned rendition's audio (stream copy, `film.remux_audio`, recorded as `meta.audio_from`) when only the master fails.
+- **Wait on a PID, never `pgrep -f`** (it matched its own command line, I declared a live run dead and launched a duplicate that overwrote
+  the recorded film). **`setsid nohup` forks:** `$!` is not the script; `echo $$` inside the script to a pid file. Killing "the loop" by
+  that `$!` left two re-cue loops racing on the same files. A `| grep` in a detached script buffers its log until exit: do not read
+  progress from it.
+- **A chained script keeps going after a failed step:** the first film run stopped after 7 s (rc 2) and the chain still ran
+  `film-score` and `qc` on the stale film. Chain steps with `&&` (or `set -e`), and print each step's exit code.
+- **A film re-links its stills from the picks on every run** (`_cinematic_stills` rebuilds `film-NN/stills`): a hand-trimmed still is
+  overwritten. A fix to what a film sees belongs in the film step (now `film.trim_still_bands` runs there), never in a working folder.
+- **Edit the code a running chain will import only atomically and tested** (a chain's later `film-score`/`qc` step loads the new files).
+- Process (workflow, no code): decide the fx and ambience rule before the first re-cue (it was run three times: coverage, then day/night);
+  run `film-score` and `qc` on one scene's cut (`film --scene`) before the whole 40 minute film when only mixes or stills changed.

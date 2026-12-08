@@ -29,6 +29,7 @@ from pathlib import Path
 import numpy as np
 
 BED_MIN_S, MERGE_GAP_S, CHAIN_OVERLAP_S = 30.0, 1.0, 2.0
+AMBIENCE_TARGET = 0.8   # cue.AMBIENCE_MIN_SHARE: the house target
 BED_BRIDGE_S, EDGE_FILL_S = 8.0, 6.0   # a bed carries across a gap this short (ambience rarely stops mid-scene); a run within this of the scene edge reaches it
 FADE_IN_S, FADE_OUT_S = 1.2, 1.5
 
@@ -126,6 +127,12 @@ def build(shot_plan: dict, files: dict, voice_db: float, amb_below: float, foley
                     foley.append({"path": str(path), "sfx": name, "at": round(at, 3), "dur": round(dur, 3),
                                   "gain_db": round(voice_db - foley_below, 2), "fin": 0.02,
                                   "fout": round(min(0.6, dur / 2), 3)})
+    covered = sum(e["dur"] for e in amb)
+    if amb and covered < AMBIENCE_TARGET * scene_s:   # still thin: the scene's main bed runs from its first listing to the scene's end
+        main = dominant_bed({"ambience": amb})
+        path, secs = files[main]
+        first = min(e["at"] for e in amb if e["sfx"] == main)   # never before the plan first lists it: day and night must not mix
+        amb = [e for e in amb if e["sfx"] != main] + bed_entries(path, (first + 0.3, scene_s), secs, scene_s, voice_db - amb_below, main)
     if not amb and fallback:
         name, path, secs = fallback
         amb = bed_entries(path, (0.0, scene_s), secs, scene_s, voice_db - amb_below, name)

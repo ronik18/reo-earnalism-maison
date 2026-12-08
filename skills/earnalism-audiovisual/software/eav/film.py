@@ -52,6 +52,77 @@ def _ffmpeg(args):
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-v", "error", *args], check=True)
 
 
+BAND_MIN_FRAC = 0.02   # qc BAR_FRAC: a band of at least 2% of the height fails black_bars
+
+
+def still_band(path) -> int:
+    """Rows (px) of the larger flat black band along the top or bottom edge of a still, when it is at least BAND_MIN_FRAC
+    of the height, else 0. A row is black when its mean is under 6 and no pixel exceeds 48 (the same test
+    scripts/trim_still_bars.py trims). Side bands are painted walls, not letterboxing, and are not counted."""
+    import numpy as np
+    from PIL import Image
+    g = np.asarray(Image.open(path).convert("L"))
+    best = 0
+    for rows in (g, g[::-1]):
+        k = 0
+        for r in rows:
+            if r.mean() < 6.0 and r.max() <= 48:
+                k += 1
+            else:
+                break
+        best = max(best, k)
+    return best if best >= BAND_MIN_FRAC * g.shape[0] else 0
+
+
+BAND_MAX_FRAC, BAND_MARGIN = 0.22, 2   # a still whose bands exceed this share of its height is regenerated, not trimmed
+
+
+def trim_still_bands(path) -> dict:
+    """Trim flat black top/bottom bands (still_band's test) from the still at `path`: crop them (plus BAND_MARGIN px),
+    scale the rest to cover the original frame and centre-crop the sides, written to a NEW file that replaces `path`
+    (a film's stills are hard links to the imported candidates, which must stay exactly as imported). Returns
+    {"top", "bottom"} in px, or {} when there is nothing to trim or the bands exceed BAND_MAX_FRAC."""
+    import os
+    import numpy as np
+    from PIL import Image
+    path = Path(path)
+    img = Image.open(path).convert("RGB")
+    g = np.asarray(img.convert("L"))
+    h, w = g.shape
+
+    def rows(a):
+        k = 0
+        for r in a:
+            if r.mean() < 6.0 and r.max() <= 48:
+                k += 1
+            else:
+                break
+        return k
+    top, bottom = rows(g), rows(g[::-1])
+    if max(top, bottom) < BAND_MIN_FRAC * h or (top + bottom) > BAND_MAX_FRAC * h:
+        return {}
+    crop = img.crop((0, top + BAND_MARGIN if top else 0, w, h - (bottom + BAND_MARGIN if bottom else 0)))
+    big = crop.resize((round(w * h / crop.height), h), Image.LANCZOS)
+    x = (big.width - w) // 2
+    tmp = path.with_name(path.name + ".tmp")
+    big.crop((x, 0, x + w, h)).save(tmp, format="PNG")
+    os.replace(tmp, path)
+    return {"top": top, "bottom": bottom}
+
+
+def remux_audio(video: Path, audio_from: Path, out: Path):
+    """`video`'s picture (and any soft caption track) with the audio stream of `audio_from`, all stream-copied: no
+    re-encode. A film with a burned rendition encodes its audio twice and the two true peaks differ by up to a dB
+    (the AAC encode is not deterministic across runs); the master can borrow the rendition whose peak passes."""
+    tmp = out.with_name(out.stem + ".remux" + out.suffix)
+    try:
+        _ffmpeg(["-i", str(video), "-i", str(audio_from), "-map", "0:v", "-map", "1:a", "-map", "0:s?", "-c", "copy",
+                 "-movflags", "+faststart", str(tmp)])
+        tmp.replace(out)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def _dirs(dirs) -> list:
     """One folder, or the folders of a chunk group in chunk order."""
     return [Path(d) for d in dirs] if isinstance(dirs, (list, tuple)) else [Path(dirs)]

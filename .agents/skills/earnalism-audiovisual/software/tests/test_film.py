@@ -704,6 +704,46 @@ class ShotFilmTests(unittest.TestCase):
         finally:
             film.clip_pumps = real
 
+    def test_remux_audio_borrows_the_other_renditions_audio_without_re_encoding(self):
+        a, b, out = self.d / "a.mp4", self.d / "b.mp4", self.d / "out.mp4"
+        for path, f in ((a, 220), (b, 880)):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=gray:s=128x72:r=24:d=1",
+                            "-f", "lavfi", "-i", f"sine=frequency={f}:duration=1", "-c:v", "libx264", "-c:a", "aac",
+                            "-shortest", str(path)], check=True)
+        film.remux_audio(a, b, out)
+        self.assertEqual(probe(out, "v:0", "codec_name"), "h264")
+        self.assertEqual(hashlib.sha256(subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-map", "0:a", "-c", "copy", "-f", "adts", "-"], capture_output=True).stdout).hexdigest(),
+                         hashlib.sha256(subprocess.run(["ffmpeg", "-v", "error", "-i", str(b), "-map", "0:a", "-c", "copy", "-f", "adts", "-"], capture_output=True).stdout).hexdigest())
+
+    def test_still_band_finds_letterbox_rows_and_ignores_side_walls_and_dark_pictures(self):
+        import numpy as np
+        def save(name, arr):
+            Image.fromarray(arr.astype("uint8")).convert("RGB").save(self.d / name)
+            return self.d / name
+        pic = np.full((768, 1344), 120.0)
+        top = pic.copy(); top[:40] = 0
+        side = pic.copy(); side[:, -200:] = 0
+        dark = np.full((768, 1344), 20.0); dark[::2] = 30   # a dark painted picture: no flat black rows
+        self.assertEqual(film.still_band(save("t.png", top)), 40)
+        self.assertEqual(film.still_band(save("s.png", side)), 0)
+        self.assertEqual(film.still_band(save("d.png", dark)), 0)
+        thin = pic.copy(); thin[:8] = 0
+        self.assertEqual(film.still_band(save("n.png", thin)), 0)   # under 2% of the height
+
+    def test_trim_still_bands_replaces_a_hard_link_without_touching_the_original(self):
+        import os
+        import numpy as np
+        pic = np.full((768, 1344), 120.0); pic[:40] = 0; pic[-30:] = 0
+        src, dst = self.d / "orig.png", self.d / "film.png"
+        Image.fromarray(pic.astype("uint8")).convert("RGB").save(src)
+        before = hashlib.sha256(src.read_bytes()).hexdigest()
+        os.link(src, dst)
+        self.assertEqual(film.trim_still_bands(dst), {"top": 40, "bottom": 30})
+        self.assertEqual(hashlib.sha256(src.read_bytes()).hexdigest(), before)   # the imported candidate is untouched
+        self.assertEqual(Image.open(dst).size, (1344, 768))
+        self.assertEqual(film.still_band(dst), 0)
+        self.assertEqual(film.trim_still_bands(dst), {})   # nothing left to trim
+
     # ---------------------------------------------------------------- picking the Wan clip of a shot
     def test_pick_wan_clips_follows_continuations_and_refuses_ambiguity(self):
         items = [{"key": "s1-6", "shot": 6}, {"key": "s1-6x", "shot": 6, "continue_from": "s1-6"},

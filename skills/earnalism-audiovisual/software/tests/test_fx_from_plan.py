@@ -40,6 +40,14 @@ class FxFromPlanTest(unittest.TestCase):
         self.assertAlmostEqual(out["ambience"][0]["at"] + out["ambience"][0]["dur"], 10.0)
         self.assertEqual(fx.dominant_bed(out), "day room tone")
 
+    def test_thin_ambience_extends_the_main_bed_over_the_scene(self):
+        plan = {"seconds": 60.0, "shots": [{"n": 1, "start": 0.0, "end": 5.0, "sound": {"sfx": ["lane ambience"]}},
+                                           {"n": 2, "start": 40.0, "end": 45.0, "sound": {"sfx": ["lane ambience"]}}]}
+        out, _ = fx.build(plan, {"lane ambience": (Path("/x/lane.wav"), 95.0)}, -20.0, 26.0, 23.0)
+        self.assertGreaterEqual(out["ambience"][0]["at"], 0.0)
+        self.assertAlmostEqual(out["ambience"][-1]["at"] + out["ambience"][-1]["dur"], 60.0, delta=1.0)
+        self.assertGreater(sum(e["dur"] for e in out["ambience"]), 55.0)
+
     def test_bed_longer_than_file_is_chained(self):
         plan = {"seconds": 60.0, "shots": [{"n": 1, "start": 0.0, "end": 60.0, "sound": {"sfx": ["rain"]}}]}
         out, _ = fx.build(plan, {"rain": (Path("/x/rain.wav"), 35.0)}, -20.0, 26.0, 23.0)
