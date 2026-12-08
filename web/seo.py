@@ -22,12 +22,14 @@ SHARE_CARD = "maison/share/earnalism-share-1200x630.jpg"
 SHARE_CARD_ALT = ("The Earnalism logo and the line “Carry a world of stories.” beside an illustration of "
                   "a woman writing by lamplight on a veranda as monsoon rain falls over a river")
 FAVICON = "maison/icons/favicon.ico"
+SVG_SIZE = 480  # the badge emblem is drawn on a 480-unit square
 
-# Pages with no sharing tags: signed-in, staff and token pages.
+# Pages with no sharing tags: signed-in, staff and token pages. The public badge page is not listed: it carries
+# sharing tags (its emblem is the share image) but stays noindex like every page that does not set allow_index.
 PRIVATE_ROUTES = {
     "vault", "personal-list", "downloads", "settings", "checkout", "staff-review", "staff-review-cover",
-    "certificate-issue", "certificate-withdraw", "classroom", "password-reset-confirm", "verify-email",
-    "welcome", "independent-account", "sign-out", "certificate", "verify-landing", "reset-landing", "email-link-landing",
+    "badge-issue", "badge-withdraw", "classroom", "password-reset-confirm", "verify-email",
+    "welcome", "independent-account", "sign-out", "verify-landing", "reset-landing", "email-link-landing",
 }
 
 # url name -> (page title, description). Title pages, readers, series and collections are built from data below.
@@ -137,6 +139,11 @@ def page_meta(request, ctx, template=""):
         name = item.get("title") if isinstance(item, dict) else None
         title = (f"Question · {name}" if route == "question" else name) if name else "Learn"
         description = (item.get("description") if isinstance(item, dict) else None) or f"{title} on Earnalism."
+    elif route == "badge" and isinstance(ctx.get("badge"), dict):
+        from .i18n import text
+        badge = ctx["badge"]
+        title = f"{text('badge')}: {badge['track_title']}"
+        description = f"{badge['display_name']} completed every lesson of {badge['track_title']} on Earnalism."
     elif ctx.get("legal_title"):
         title = ctx["legal_title"]
     if edition and not status_page:
@@ -146,12 +153,19 @@ def page_meta(request, ctx, template=""):
                or not settings.PUBLIC_BASE_URL)
     canonical = absolute(canonical_path(request, edition))
     image = absolute(cover["url"]) if cover else absolute(static(SHARE_CARD))
+    image_alt, image_size, card = (cover.get("alt") if cover else SHARE_CARD_ALT), (
+        (cover.get("width"), cover.get("height")) if cover else (1200, 630)), "summary_large_image"
+    if route == "badge" and not status_page and isinstance(ctx.get("badge"), dict):
+        # The share image is the badge's own emblem, a square SVG served beside the page.
+        badge = ctx["badge"]
+        image = absolute(reverse("web:badge-svg", args=["en", badge["badge_id"]]))
+        image_alt, image_size, card = title, (SVG_SIZE, SVG_SIZE), "summary"
     return {
         "title": full_title, "description": _shorten(description or SITE_DESCRIPTION), "share": not private,
         "canonical": canonical, "type": og_type, "locale": OG_LOCALES.get(locale, "en_US"),
-        "image": image, "image_alt": cover.get("alt") if cover else SHARE_CARD_ALT,
-        "image_width": cover.get("width") if cover else 1200, "image_height": cover.get("height") if cover else 630,
-        "card": "summary_large_image",
+        "image": image, "image_alt": image_alt,
+        "image_width": image_size[0], "image_height": image_size[1],
+        "card": card,
         "alternates": [{"hreflang": code, "href": canonical} for code in SERVED_LOCALES] + [{"hreflang": "x-default", "href": canonical}],
     }
 

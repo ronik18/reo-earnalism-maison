@@ -9,7 +9,7 @@ from uuid import UUID
 from django import forms
 from django.conf import settings as django_settings
 from django.core.exceptions import ObjectDoesNotExist
-from django.http import Http404, HttpResponseRedirect, QueryDict
+from django.http import Http404, HttpResponse, HttpResponsePermanentRedirect, HttpResponseRedirect, QueryDict
 from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
@@ -120,7 +120,7 @@ def page(request, locale, template, status=200, **extra):
 
 
 def error_page(request, locale, code="error", status=400):
-    aliases = {"not_found": "not_found", "access_denied": "not_authorized", "entitlement_required": "not_authorized", "region_unavailable": "not_authorized", "invalid_token": "token_expired", "token_used": "token_expired", "action_token_invalid": "token_expired", "unverified_email": "email_unverified"}
+    aliases = {"not_found": "not_found", "access_denied": "not_authorized", "entitlement_required": "not_authorized", "region_unavailable": "not_authorized", "invalid_token": "token_expired", "token_used": "token_expired", "action_token_invalid": "token_expired", "unverified_email": "email_unverified", "certificate_unavailable": "badge_unavailable"}
     return page(request, locale, "web/status.html", status=status, error_key=aliases.get(code, code if code in catalogue(locale) else "error"))
 
 
@@ -937,7 +937,9 @@ def track(request, locale, track_id):
     data = track_detail(request.user, track_id)
     result = interview_questions_page(request,request.user,track_id) if data.get("kind") == "sde_interview" and data.get("access") != "locked" else {"items":[],"next_cursor":None}
     from learning.classroom import is_teacher
-    return page(request, locale, "web/track.html", track=data, questions=result["items"], next_cursor=result["next_cursor"], active_nav="learn", teacher=is_teacher(request.user))
+    earned = data.get("certificate") or {}
+    badge_state = {"badge_id": earned.get("certificate_id"), "eligible": bool(earned.get("eligible"))}
+    return page(request, locale, "web/track.html", track=data, badge=badge_state, questions=result["items"], next_cursor=result["next_cursor"], active_nav="learn", teacher=is_teacher(request.user))
 
 
 def _require_reviewer(user):
@@ -1082,34 +1084,73 @@ def worksheet(request, locale, track_id):
     return response
 
 
+def _badge_view_data(data):
+    """The public badge fields under badge names. The service keeps its own names; pages and the SVG see these."""
+    return {"badge_id": data["certificate_id"], "display_name": data["display_name"], "track_id": data["track_id"],
+            "track_title": data["track_title"], "track_locale": data["track_locale"],
+            "lessons_completed": data["lessons_completed"], "issued_at": data["issued_at"]}
+
+
 @require_POST
 @member_required
 @domain_view
-def certificate_issue(request, locale, track_id):
+def badge_issue(request, locale, track_id):
     request.user.request_territory = trusted_territory(request)
     from learning.services import issue_certificate
-    cert = issue_certificate(request.user, track_id, request.POST.get("display_name", ""))
-    return HttpResponseRedirect(reverse("web:certificate", args=[locale, cert.id]))
+    earned = issue_certificate(request.user, track_id, request.POST.get("display_name", ""))
+    return HttpResponseRedirect(reverse("web:badge", args=[locale, earned.id]))
 
 
 @require_GET
 @domain_view
-def certificate(request, locale, certificate_id):
+def badge(request, locale, badge_id):
     from learning.services import certificate_public
-    data = certificate_public(certificate_id)
+    data = certificate_public(badge_id)
     owner = data.pop("owner_id")
     own = request.user.is_authenticated and owner == request.user.pk
-    return page(request, locale, "web/certificate.html", certificate=data, own_certificate=own,
+    return page(request, locale, "web/badge.html", badge=_badge_view_data(data), own_badge=own,
                 share_url=django_settings.PUBLIC_BASE_URL.rstrip("/") + request.path, active_nav="learn")
+
+
+@require_GET
+def badge_svg(request, locale, badge_id):
+    """The badge as a standalone image: the public page's data and nothing else, cacheable for a few minutes."""
+    from learning.services import certificate_public
+    if locale not in ("en", "bn"):
+        raise Http404
+    try:
+        data = certificate_public(badge_id)
+    except DomainError:
+        raise Http404
+    from .badge import render_for_data
+    response = HttpResponse(render_for_data(_badge_view_data(data), standalone=True), content_type="image/svg+xml; charset=utf-8")
+    response["Cache-Control"] = "public, max-age=300"
+    response["X-Content-Type-Options"] = "nosniff"
+    response["X-Robots-Tag"] = "noindex"
+    response["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+    response["Content-Language"] = "en"
+    return response
 
 
 @require_POST
 @member_required
 @domain_view
-def certificate_withdraw(request, locale, certificate_id):
+def badge_withdraw(request, locale, badge_id):
     from learning.services import withdraw_certificate
-    withdraw_certificate(request.user, certificate_id)
+    withdraw_certificate(request.user, badge_id)
     return HttpResponseRedirect(reverse("web:learn", args=[locale]))
+
+
+def legacy_badge_redirect(request, locale, target, **kwargs):
+    """Old certificate addresses: 301 for a page view, 308 for a form post so it is not turned into a GET."""
+    if locale not in ("en", "bn"):
+        raise Http404
+    url = reverse(f"web:{target}", args=[locale, *kwargs.values()])
+    if request.method in ("GET", "HEAD"):
+        return HttpResponsePermanentRedirect(url)
+    response = HttpResponse(status=308)
+    response["Location"] = url
+    return response
 
 
 @require_GET

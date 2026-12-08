@@ -95,7 +95,7 @@ def _write_export(user,file,deadline,allowed_sections=None):
     from learning.models import ClassroomSession
     arrays['classroom_sessions']=ClassroomSession.objects.filter(teacher=user).values('edition_id','unit_id','started_at')
     from learning.models import Certificate
-    arrays['certificates']=Certificate.objects.filter(user=user).values('id','track_id','display_name','lessons_completed','issued_at')
+    arrays['badges']=Certificate.objects.filter(user=user).values('id','track_id','display_name','lessons_completed','issued_at')
     from .models import SignupAttribution
     arrays['signup_attribution']=SignupAttribution.objects.filter(user=user).values('source','campaign','content','landing_path','created_at')
     from core.models import PassInterest

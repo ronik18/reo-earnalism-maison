@@ -548,17 +548,20 @@ STRINGS.update({
     "format_switch": ("Switch format", "Switch format"),
 })
 STRINGS.update({
-    "certificate": ("Certificate of completion", "সমাপ্তির শংসাপত্র"),
-    "certificate_completed": ("completed every lesson of", "সম্পূর্ণ করেছেন সব পাঠ"),
-    "certificate_lessons": ("Lessons completed", "সম্পন্ন পাঠ"),
-    "certificate_issued": ("Issued", "প্রদানের তারিখ"),
-    "certificate_verify": ("Anyone with this link can check this certificate.", "এই লিঙ্ক থাকলে যে কেউ শংসাপত্রটি যাচাই করতে পারবেন।"),
-    "certificate_get": ("Get your certificate", "আপনার শংসাপত্র নিন"),
-    "certificate_name": ("Name to show on the certificate", "শংসাপত্রে যে নাম দেখাবে"),
-    "certificate_name_help": ("Anyone you share the link with will see this name.", "লিঙ্কটি যাঁদের দেবেন, তাঁরা এই নাম দেখবেন।"),
-    "certificate_view": ("View your certificate", "আপনার শংসাপত্র দেখুন"),
-    "certificate_withdraw": ("Withdraw certificate", "শংসাপত্র প্রত্যাহার করুন"),
-    "certificate_ready": ("You finished every lesson.", "আপনি সব পাঠ শেষ করেছেন।"),
+    "badge": ("Badge", "ব্যাজ"),
+    "badge_completed": ("completed every lesson of", "সম্পূর্ণ করেছেন সব পাঠ"),
+    "badge_lessons": ("Lessons completed", "সম্পন্ন পাঠ"),
+    "badge_issued": ("Issued", "প্রদানের তারিখ"),
+    "badge_verify": ("Anyone with this link can check this badge.", "এই লিঙ্ক থাকলে যে কেউ ব্যাজটি যাচাই করতে পারবেন।"),
+    "badge_get": ("Get your badge", "আপনার ব্যাজ নিন"),
+    "badge_name": ("Name to show on the badge", "ব্যাজে যে নাম দেখাবে"),
+    "badge_name_help": ("Anyone you share the link with will see this name.", "লিঙ্কটি যাঁদের দেবেন, তাঁরা এই নাম দেখবেন।"),
+    "badge_view": ("View your badge", "আপনার ব্যাজ দেখুন"),
+    "badge_withdraw": ("Withdraw badge", "ব্যাজ প্রত্যাহার করুন"),
+    "badge_ready": ("You finished every lesson.", "আপনি সব পাঠ শেষ করেছেন।"),
+    "badge_lessons_one": ("1 lesson", "১টি পাঠ"),
+    "badge_lessons_many": ("{n} lessons", "{n}টি পাঠ"),
+    "badge_unavailable": ("Badges are not offered for accounts managed by a parent or guardian.", "অভিভাবক-পরিচালিত অ্যাকাউন্টে ব্যাজ দেওয়া হয় না।"),
 })
 
 STRINGS.update({

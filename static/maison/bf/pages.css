@@ -182,8 +182,8 @@ body[data-route=settings] .account-legal-links a{display:inline-flex;align-items
 .bfp-learn .book-grid>p{padding:32px 0}
 .bfp-learn>a.button,.bfp-learn>.page-title+a.button{margin:0 0 8px}
 .bfp-learn>a.button.secondary:last-child{margin-top:32px}
-.bfp-track>a:first-child,.bfp-lesson>a:first-child,.bfp-certificate>a:first-child,.bfp-question .narrow>a:first-child{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-bottom:12px}
-.bfp-track h2,.bfp-certificate h2{margin:40px 0 4px}
+.bfp-track>a:first-child,.bfp-lesson>a:first-child,.bfp-badge>a:first-child,.bfp-question .narrow>a:first-child{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-bottom:12px}
+.bfp-track h2,.bfp-badge h2{margin:40px 0 4px}
 .bfp-track .collection-header{margin-bottom:24px}
 
 /* ---------- lesson, question, quiz: reading measure ---------- */
@@ -201,12 +201,23 @@ body[data-route=settings] .account-legal-links a{display:inline-flex;align-items
 .bfp-question section article{padding:14px 0;border-top:1px solid rgba(181,141,63,.45)}
 .bfp-question h1{font-size:clamp(2rem,4vw,3rem)}
 
-/* certificate: a framed slip */
-.bfp-certificate>header{max-width:760px;margin:24px auto 0;padding:56px clamp(20px,6vw,64px) 40px;text-align:center;background:var(--p-paper-deep);border:1px solid var(--p-line);outline:1px solid rgba(181,141,63,.5);outline-offset:-10px;box-shadow:var(--p-shadow);border-radius:2px}
-.bfp-certificate>header::after{display:none}
-.bfp-certificate>header .lead{margin-inline:auto}
-.bfp-certificate>p,.bfp-certificate>.actions{max-width:760px;margin-inline:auto;text-align:center;justify-content:center}
-.bfp-certificate>a:first-child{max-width:760px;display:flex;margin-inline:auto}
+/* badge: a framed page around the track's emblem; the emblem is inline SVG, same palette in every theme */
+.bfp.bfp.bfp-badge>.collection-header{max-width:760px;margin:24px auto 0;padding:40px clamp(20px,6vw,64px) 40px;text-align:center;background:var(--p-paper-deep);border:1px solid var(--p-line);outline:1px solid rgba(181,141,63,.5);outline-offset:-10px;box-shadow:var(--p-shadow);border-radius:2px}
+.bfp.bfp.bfp-badge>.collection-header::after{display:none}
+.bfp-badge>.collection-header .lead{margin-inline:auto}
+.bfp.bfp.bfp-badge>p,.bfp.bfp.bfp-badge>.actions{max-width:760px;margin-inline:auto;text-align:center;justify-content:center}
+.bfp-badge>a:first-child{max-width:760px;display:flex;margin-inline:auto}
+.bfp-badge h1{font-size:clamp(1.9rem,5vw,3rem)}
+.bfp-badge-emblem{width:min(100%,420px);aspect-ratio:1;margin:0 auto 24px;filter:drop-shadow(0 14px 22px rgba(42,11,20,.28))}
+.bfp .bfp-badge-svg{display:block;width:100%;height:auto;overflow:visible}
+.bfp-track .bfp-badge-link{display:inline-flex;flex:none;width:96px;height:96px;filter:drop-shadow(0 6px 10px rgba(42,11,20,.25))}
+.bfp-track .bfp-badge-link .bfp-badge-svg{width:96px;height:96px}
+.bfp-track a.bfp-badge-link{border-radius:50%}
+.bfp-track a.bfp-badge-link:focus-visible{outline:3px solid var(--p-binding);outline-offset:3px}
+.bfp-track .bfp-badge-own{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:32px}
+.bfp-track .bfp-badge-offer{display:flex;align-items:center;gap:20px;margin-top:40px}
+.bfp-track .bfp-badge-offer h2{margin:0 0 4px}
+.bfp-track .bfp-badge-offer .notice{margin:0}
 
 /* ---------- legal and long-form (privacy, terms, contact, guardian): readable measure ---------- */
 .bfp-legal .narrow,.bfp-legal .ornamental-panel{max-width:720px;margin:0;background:none;border:0;box-shadow:none;padding:0;border-radius:0}

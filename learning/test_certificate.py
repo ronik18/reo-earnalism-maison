@@ -1,4 +1,4 @@
-"""Completion certificates: earned only by finishing every lesson; public by link; owner-controlled."""
+"""Completion badges (model Certificate): earned only by finishing every lesson; public by link; owner-controlled."""
 import json
 import tempfile
 import time
@@ -69,7 +69,7 @@ class CertificateTests(TestCase):
             services.issue_certificate(self.user, self.track.pk, 'Asha')
         self.assertEqual(caught.exception.code, 'certificate_unavailable')
 
-    def test_database_enforces_one_named_certificate_per_track(self):
+    def test_database_enforces_one_named_badge_per_track(self):
         Certificate.objects.create(user=self.user, track=self.track, display_name='Asha', lessons_completed=2)
         for row in ({'display_name': 'Again', 'lessons_completed': 2},):
             with self.assertRaises(IntegrityError), transaction.atomic():
@@ -82,29 +82,44 @@ class CertificateTests(TestCase):
         self.finish()
         self.sign_in(self.user)
         page = self.client.get(f'/en/tracks/{self.track.pk}/')
-        self.assertContains(page, f'action="/en/tracks/{self.track.pk}/certificate/"')
+        self.assertContains(page, f'action="/en/tracks/{self.track.pk}/badge/"')
         self.assertContains(page, 'value="Asha"')
-        response = self.client.post(f'/en/tracks/{self.track.pk}/certificate/', {'display_name': '<b>Asha</b>'})
+        response = self.client.post(f'/en/tracks/{self.track.pk}/badge/', {'display_name': '<b>Asha</b>'})
         cert = Certificate.objects.get()
-        self.assertRedirects(response, f'/en/certificates/{cert.pk}/', fetch_redirect_response=False)
-        mine = self.client.get(f'/en/certificates/{cert.pk}/')
+        self.assertRedirects(response, f'/en/badges/{cert.pk}/', fetch_redirect_response=False)
+        mine = self.client.get(f'/en/badges/{cert.pk}/')
         self.assertContains(mine, '&lt;b&gt;Asha&lt;/b&gt;')
-        self.assertContains(mine, f'action="/en/certificates/{cert.pk}/withdraw/"')
+        self.assertContains(mine, f'action="/en/badges/{cert.pk}/withdraw/"')
         self.assertNotContains(mine, 'learner@example.test')
-        public = Client().get(f'/en/certificates/{cert.pk}/')  # a visitor with no account
-        self.assertContains(public, 'Certificate of completion')
+        public = Client().get(f'/en/badges/{cert.pk}/')  # a visitor with no account
+        self.assertContains(public, 'Badge')
+        self.assertNotContains(public, 'Certificate of completion')
         self.assertContains(public, 'Reading বিচারক')
-        self.assertNotContains(public, f'action="/en/certificates/{cert.pk}/withdraw/"')
-        self.assertEqual(self.client.get(f'/en/certificates/{uuid.uuid4()}/').status_code, 404)
+        self.assertNotContains(public, f'action="/en/badges/{cert.pk}/withdraw/"')
+        self.assertEqual(self.client.get(f'/en/badges/{uuid.uuid4()}/').status_code, 404)
+        image = Client().get(f'/en/badges/{cert.pk}/badge.svg')
+        self.assertEqual((image.status_code, image['Content-Type'].split(';')[0]), (200, 'image/svg+xml'))
         stranger = get_user_model().objects.create_user('stranger@example.test', PASSWORD, is_verified=True)
         self.sign_in(stranger)
-        self.client.post(f'/en/certificates/{cert.pk}/withdraw/')
+        self.client.post(f'/en/badges/{cert.pk}/withdraw/')
         self.assertTrue(Certificate.objects.filter(pk=cert.pk).exists())
         self.sign_in(self.user)
-        self.client.post(f'/en/certificates/{cert.pk}/withdraw/')
+        self.client.post(f'/en/badges/{cert.pk}/withdraw/')
         self.assertFalse(Certificate.objects.exists())
 
-    def test_export_includes_and_account_deletion_removes_certificates(self):
+    def test_old_certificate_urls_redirect_permanently_to_the_badge_urls(self):
+        cert_id, track_id = uuid.uuid4(), uuid.uuid4()
+        for old, new, method, status in (
+            (f'/en/certificates/{cert_id}/', f'/en/badges/{cert_id}/', 'get', 301),
+            (f'/en/certificates/{cert_id}/withdraw/', f'/en/badges/{cert_id}/withdraw/', 'post', 308),
+            (f'/en/tracks/{track_id}/certificate/', f'/en/tracks/{track_id}/badge/', 'post', 308),
+        ):
+            with self.subTest(old=old):
+                response = getattr(Client(), method)(old)
+                self.assertEqual(response.status_code, status)
+                self.assertEqual(response['Location'], new)
+
+    def test_export_includes_and_account_deletion_removes_badges(self):
         from accounts.privacy import _write_export, delete_account
         from core.models import OutboxJob
         self.finish()
@@ -112,7 +127,33 @@ class CertificateTests(TestCase):
         with tempfile.TemporaryFile() as handle:
             _write_export(self.user, handle, time.monotonic() + 30)
             exported = json.loads(handle.read())
-        self.assertEqual([row['display_name'] for row in exported['certificates']], ['Asha'])
+        self.assertEqual([row['display_name'] for row in exported['badges']], ['Asha'])
         job = OutboxJob.objects.create(kind='privacy_delete', actor=self.user, dedupe_key=uuid.uuid4().hex, payload={}, not_before=timezone.now())
         delete_account(job)
         self.assertFalse(Certificate.objects.filter(pk=cert.pk).exists())
+
+    def test_member_facing_messages_say_badge_never_certificate(self):
+        """Messages only: error codes, dict keys and class names keep their technical names."""
+        self.finish()
+        messages = []
+        for bad in ('', 'x' * 101):
+            with self.assertRaises(DomainError) as caught:
+                services.issue_certificate(self.user, self.track.pk, bad)
+            messages.append(caught.exception.message)
+        self.user.guardian_managed = True
+        with self.assertRaises(DomainError) as caught:
+            services.issue_certificate(self.user, self.track.pk, 'Asha')
+        messages.append(caught.exception.message)
+        self.user.guardian_managed = False
+        badge = services.issue_certificate(self.user, self.track.pk, 'Asha')
+        for call in (lambda: services.withdraw_certificate(self.user, uuid.uuid4()),
+                     lambda: services.certificate_public(uuid.uuid4()),
+                     lambda: services.certificate_public('not-a-uuid')):
+            with self.assertRaises(DomainError) as caught:
+                call()
+            messages.append(caught.exception.message)
+        self.assertIn('Badge not found.', messages)
+        public = services.certificate_public(badge.pk)
+        values = [value for value in public.values() if isinstance(value, str)]
+        for text in messages + values:
+            self.assertNotIn('certificate', text.lower())

@@ -11,6 +11,23 @@ def ui(context, key, **values):
     return value.format(**values) if values else value
 
 
+@register.simple_tag(takes_context=True)
+def badge_emblem(context, badge, compact=False):
+    """The inline-SVG emblem of a badge dict (public badge fields), or of a track when given a track dict."""
+    from django.utils.safestring import mark_safe
+    from web.badge import render_for_data
+    return mark_safe(render_for_data(badge, ui_locale=context.get("ui_locale", "en"), compact=bool(compact)))
+
+
+@register.simple_tag(takes_context=True)
+def track_emblem(context, track):
+    """A small text-free emblem for a track page, the same medallion the member's badge carries."""
+    from django.utils.safestring import mark_safe
+    from web.badge import render_for_data
+    data = {"track_id": track["track_id"], "track_title": track["title"], "display_name": "", "track_locale": track.get("locale")}
+    return mark_safe(render_for_data(data, ui_locale=context.get("ui_locale", "en"), compact=True))
+
+
 @register.filter
 def item(value, key):
     return value.get(key, "") if isinstance(value, dict) else ""
