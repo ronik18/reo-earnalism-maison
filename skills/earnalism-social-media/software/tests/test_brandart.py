@@ -4,12 +4,13 @@ from pathlib import Path
 
 from PIL import Image
 
-from esm.brandart import CANVAS, EMBLEM_BOX, square_icon, youtube_collage
+from esm.brandart import CANVAS, EMBLEM_BOX, LAYOUTS, OFFER, collage, square_icon, youtube_collage
 
 REPO = Path(__file__).resolve().parents[4]
 LOGO = REPO / "static" / "maison" / "logo.png"
 FONTS = {"bengali": REPO / "billing" / "fonts" / "MaisonSansBengali.ttf",
-         "ui": REPO / "billing" / "fonts" / "MaisonSansLatin.ttf"}
+         "ui": REPO / "billing" / "fonts" / "MaisonSansLatin.ttf",
+         "display": REPO / "billing" / "fonts" / "MaisonSansLatin.ttf"}
 COVERS = [REPO / "library" / "intake" / s / "front.jpg" for s in ("bicharak", "samapti", "kshudhita-pashan")]
 
 
@@ -19,6 +20,19 @@ class BrandArtTest(unittest.TestCase):
             out = youtube_collage(COVERS, LOGO, FONTS, Path(tmp) / "b.png")
             with Image.open(out) as img:
                 self.assertEqual(img.size, CANVAS)
+
+    def test_every_platform_cover_has_its_size(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for platform, (size, box) in LAYOUTS.items():
+                x0, y0, x1, y1 = box
+                self.assertTrue(0 <= x0 < x1 <= size[0] and 0 <= y0 < y1 <= size[1], platform)
+                out = collage(platform, COVERS, LOGO, FONTS, Path(tmp) / f"{platform}.png")
+                with Image.open(out) as img:
+                    self.assertEqual(img.size, size, platform)
+
+    def test_offer_line_names_more_than_the_classics(self):
+        for item in ("Audiobooks", "Science & facts", "Learning tracks", "Classroom"):
+            self.assertIn(item, OFFER)
 
     def test_icon_is_square_and_emblem_untouched_in_colour(self):
         with tempfile.TemporaryDirectory() as tmp:

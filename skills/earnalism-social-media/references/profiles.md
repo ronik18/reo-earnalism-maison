@@ -22,7 +22,10 @@ Owner request, 4 Dec 2026: present theearnalism as a premium, professional digit
 - **Images:**
   - Banners are in `production/social/profile/`. They are drawn by `esm/banners.py` from the brand palette and fonts, with the icon pasted unchanged.
   - Upload them as they are. Don't let a platform's "enhance" or crop tool redraw the logo.
-- **Positioning line, everywhere:** *গল্পে শেখা, শেখায় গল্প* (learn through stories, stories that teach).
+- **Taglines (owner request, 8 Dec 2026), one Bengali and one English, always together on one line:**
+  - Bengali: *গল্পে শেখা, শেখায় গল্প*
+  - English: *Stories that teach. Learning that stays.*
+- **Platform line, under the taglines** (the whole platform, not only the classics): *Books · Audiobooks · Visual stories · Science & facts · Learning tracks · Classroom*. Every item is live today; remove one if it ever stops being true.
 
 ## YouTube: @theearnalism (YouTube Studio → Customization, then Settings)
 
@@ -108,7 +111,7 @@ Listen · read side by side · learn with quizzes
 | Description / About | the block below (197/255) |
 | Website | `https://theearnalism.com/en/?utm_source=facebook&utm_campaign=profile&utm_content=website` |
 | Action button | **Learn more** → `https://theearnalism.com/en/?utm_source=facebook&utm_campaign=profile&utm_content=button` |
-| Cover photo | `production/social/profile/facebook-cover.png` (1640×624; content inside the mobile-safe centre) |
+| Cover photo | `production/social/profile/facebook-cover-collage.png` (1640×856; the card sits where both the desktop and mobile crops show it). Plain fallback: `facebook-cover.png` |
 | Featured | pin this week's quote card post |
 | Contact | business email (unchanged); no phone |
 
@@ -126,7 +129,7 @@ A storytelling library for learning: read classic Bengali & English stories free
 | Bio | the block below (158/160) |
 | Location | `India` |
 | Website | `https://theearnalism.com/en/?utm_source=x&utm_campaign=profile&utm_content=website` |
-| Header | `production/social/profile/x-header.png` (1500×500; the avatar covers the lower left, so the content sits right of it) |
+| Header | `production/social/profile/x-header-collage.png` (1500×500; the card sits right of the avatar). Plain fallback: `x-header.png` |
 | Pinned post | the best-performing quote post of the week, with its link in the first reply |
 | Professional category (if a professional account) | **Education** |
 
@@ -163,7 +166,7 @@ Classic Bengali & English stories, free to read. Listen, read side by side, lear
 | Company size | unchanged (do not inflate) |
 | Specialties | Bengali literature · Classic stories · Audiobooks · Digital library · Bilingual reading · Learning tracks · Classroom resources · Storytelling · Educational content · Bengali language learning |
 | Custom button | **Visit website** → the website link above |
-| Cover image | `production/social/profile/linkedin-cover.png` (1128×191) |
+| Cover image | `production/social/profile/linkedin-cover-collage.png` (1128×191; the logo on the left, the taglines and platform line on the right). Plain fallback: `linkedin-cover.png` |
 | Logo | `production/social/profile/square-icon.png` |
 
 Overview:
