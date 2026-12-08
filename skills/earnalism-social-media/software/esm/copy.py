@@ -23,22 +23,24 @@ def label(t: dict) -> str:
     return f"{t['title']} ({AI_LABEL})" if t.get("ai_translation") else t["title"]
 
 
-TOPIC_TAGS = {"x": 1, "threads": 1, "facebook": 2, "instagram": 2, "whatsapp": 2}  # HASHTAG_STRATEGY.md
+def _author_cluster(t: dict):
+    author = t.get("author", "")
+    if "রবীন্দ্রনাথ" in author or "Tagore" in author:
+        return "author_tagore"
+    if "Wilde" in author:
+        return "author_wilde"
+    return None
 
 
-def hashtags(t: dict, platform: str = "instagram") -> list:
-    """Brand trio plus topic tags: at most 1 on X and Threads, at most 2 on Facebook and Instagram.
-    WhatsApp copy carries no tags; its field keeps the Instagram set."""
-    lang, author = t["language"], display_author(t["author"], t["language"])
-    if lang == "bn":
-        first = t["author"].split()[0] if t["author"].strip() else ""
-        topic = [f"#{first}" if first else "", "#বাংলাগল্প"]
-    else:
-        name = "".join(w.capitalize() if w.islower() else w for w in re.findall(r"[A-Za-z]+", author))
-        topic = ["#BengaliLiterature" if t.get("ai_translation") else "#ClassicStories", f"#{name}" if name else ""]
-        if not t.get("ai_translation"):
-            topic.reverse()
-    return BRAND_TAGS + [x for x in topic if x][:TOPIC_TAGS[platform]]
+def hashtags(t: dict, platform: str = "instagram", seed: int = 0) -> list:
+    """Per-platform brand tags plus a rotating slice of the hashtag bank (esm/hashtags.py).
+    WhatsApp copy carries no tags; its field keeps the Instagram set for reference."""
+    from esm import hashtags as bank
+    author = _author_cluster(t)
+    picked = bank.select(bank.profile_for(t), "instagram" if platform == "whatsapp" else platform, seed, author)
+    if author is None:  # a title by another author never carries Tagore or Wilde tags
+        picked = [x for x in picked if x not in bank.BANK["author_tagore"] + bank.BANK["author_wilde"]]
+    return picked
 
 
 def keywords(t: dict) -> list:

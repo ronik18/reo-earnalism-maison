@@ -143,17 +143,30 @@ class WeekTests(unittest.TestCase):
             self.assertEqual(p["kind"], "quote")
 
     def test_hashtags_per_platform(self):
+        from esm.hashtags import BRAND, DISCOVERY
+        caps = {"instagram": 5, "x": 2, "threads": 1, "facebook": 6, "whatsapp": 5}
         doc, _, _ = run()
         for p in doc["posts"]:
-            tags = p["hashtags"]
-            self.assertEqual(tags[:3], ["#earnalism", "#learnalism", "#theearnalism"])
-            top = 1 if p["platform"] in ("x", "threads") else 2
-            self.assertLessEqual(len(tags) - 3, top)
-            self.assertGreaterEqual(len(tags), 4)
-            if p["platform"] != "whatsapp":
+            tags, plat = p["hashtags"], p["platform"]
+            brand = BRAND["instagram" if plat == "whatsapp" else plat]
+            self.assertEqual(tags[:len(brand)], brand)
+            self.assertLessEqual(len(tags), caps[plat])
+            self.assertEqual(len(set(tags)), len(tags))
+            if plat != "whatsapp":
                 self.assertTrue(p["copy"].rstrip().endswith(" ".join(tags)))
-            for filler in ("#viral", "#fyp"):
+            for filler in ("#viral", "#fyp", "#explore", "#foryou"):
                 self.assertNotIn(filler, tags)
+
+    def test_hashtags_rotate_across_posts(self):
+        doc, _, _ = run()
+        ig = [tuple(p["hashtags"]) for p in doc["posts"] if p["platform"] == "instagram"]
+        self.assertGreater(len(set(ig)), 1)
+
+    def test_no_audio_tags_without_audio(self):
+        doc, _, _ = run()
+        for p in doc["posts"]:
+            for tag in ("#Audiobook", "#Audiobooks", "#BengaliAudiobook", "#AudioStory"):
+                self.assertNotIn(tag, p["hashtags"])
 
     def test_adult_titles_have_note_and_no_child_angle(self):
         doc, _, _ = run()

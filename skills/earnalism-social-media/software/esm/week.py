@@ -132,7 +132,7 @@ def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_car
         qs = quotes[t["slug"]]
         qi = (d // len(chosen)) % len(qs) if qs else None
         kind = "quote" if qs and (platform == "instagram" or d % 2 == 0) else "intro"
-        tags = copy.hashtags(t, platform)
+        tags = copy.hashtags(t, platform, seed=n)
         pid = f"{week}-{n:02d}"
 
         def make(kind):
