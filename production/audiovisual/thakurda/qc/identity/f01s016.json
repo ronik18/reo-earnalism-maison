@@ -108,38 +108,38 @@
       {
        "key": "f01s016-1",
        "kind": "still",
-       "path": "stills/stills-ed96d9b7-c2of4/f01s016-1--c1.png",
-       "sha256": "dc6e067977d5813d30a6f5dd68a9f18034c0c0e372e88ae4f2d0753b95df96e8",
+       "path": "stills/stills-thakurda-identity-redo/f01s016-1--c3.png",
+       "sha256": "d3e15a625ddd109737ce09a5ff8291ee8b822acbc357114c54ef7d3b4e6e66ac",
        "frames": []
       }
      ],
      "verdict": "fail",
      "face": [
-      421,
-      152,
-      131,
-      165
+      423,
+      140,
+      116,
+      149
      ],
      "landmarks": [
       [
-       481.2939,
-       223.182
+       471.5448,
+       203.3657
       ],
       [
-       529.6329,
-       230.2524
+       512.2248,
+       209.2067
       ],
       [
-       511.3752,
-       258.7374
+       492.6083,
+       232.8568
       ],
       [
-       475.8887,
-       276.0674
+       467.5474,
+       250.6277
       ],
       [
-       514.215,
-       283.6052
+       501.0319,
+       255.8103
       ]
      ],
      "sample": {
@@ -147,13 +147,13 @@
       "frame": null
      },
      "measures": {
-      "ear_gold": 0.0,
-      "torso_red": 0.1375,
-      "bindi_area": 0.0246,
-      "bindi_fill": 0.9634,
+      "ear_gold": 0.1486,
+      "torso_red": 0.0274,
+      "bindi_area": 0.0172,
+      "bindi_fill": 0.5662,
       "torso_hue": [
-       0.9174,
-       0.0824,
+       0.282,
+       0.7179,
        0.0,
        0.0,
        0.0,
@@ -163,52 +163,39 @@
        0.0,
        0.0,
        0.0,
-       0.0002
+       0.0001
       ],
-      "face_ratio": 1.108,
+      "face_ratio": 1.1569,
       "frontal": true
      },
      "vs_anchor": {
-      "ear_ratio": 9.0333,
-      "torso_red_delta": 0.0251,
-      "identity_cos": 0.3073,
-      "bindi_fill_delta": 0.4088,
-      "torso_hue_dist": 0.4126,
-      "face_ratio_delta": 0.0978,
+      "ear_ratio": 5.4834,
+      "torso_red_delta": 0.1352,
+      "identity_cos": 0.2809,
+      "bindi_fill_delta": 0.0116,
+      "torso_hue_dist": 0.0913,
+      "face_ratio_delta": 0.1467,
       "off": [
-       "ear_ratio"
+       "ear_ratio",
+       "torso_red_delta"
       ]
      },
      "vs_shots": {
-      "5": {
-       "ear_ratio": 49.9667,
-       "torso_red_delta": 0.1231,
-       "identity_cos": 0.5749,
-       "bindi_fill_delta": 0.5912,
-       "torso_hue_dist": 0.3869,
-       "face_ratio_delta": 0.2171,
-       "off": [
-        "ear_ratio",
-        "torso_red_delta"
-       ]
-      },
       "8": {
-       "ear_ratio": 5.1333,
-       "torso_red_delta": 0.1252,
-       "identity_cos": 0.3273,
-       "bindi_fill_delta": 0.6405,
-       "torso_hue_dist": 0.3533,
+       "ear_ratio": 9.6494,
+       "torso_red_delta": 0.0151,
+       "identity_cos": 0.2975,
+       "bindi_fill_delta": 0.2433,
+       "torso_hue_dist": 0.1553,
        "face_ratio_delta": null,
        "off": [
-        "ear_ratio",
-        "torso_red_delta"
+        "ear_ratio"
        ]
       }
      },
      "reasons": [
-      "ear_ratio off vs anchor and vs 2 of 2 other shot(s)",
-      "torso_red_delta vs shot 5",
-      "torso_red_delta vs shot 8"
+      "ear_ratio off vs anchor and vs 1 of 1 other shot(s)",
+      "torso_red_delta vs anchor"
      ]
     },
     {
@@ -217,106 +204,21 @@
       {
        "key": "f01s016-5",
        "kind": "still",
-       "path": "stills/stills-42efe319-c2of2/f01s016-5--c2.png",
-       "sha256": "06b65f25a780f76477ba757d2378d9c0c5207da294bdf0172a81bf5ba6e7b8dd",
+       "path": "stills/stills-thakurda-identity-redo/f01s016-5--c1.png",
+       "sha256": "2b6cff1e0bbac67197c04bc1a566ba3a165aa59fc84a480b444156ad0d5af817",
        "frames": []
       }
      ],
-     "verdict": "fail",
-     "face": [
-      425,
-      176,
-      163,
-      204
-     ],
-     "landmarks": [
-      [
-       473.2341,
-       260.216
-      ],
-      [
-       547.8194,
-       257.8616
-      ],
-      [
-       514.3066,
-       301.1849
-      ],
-      [
-       482.0865,
-       327.0695
-      ],
-      [
-       547.2249,
-       323.7085
-      ]
-     ],
-     "sample": {
-      "media": "f01s016-5",
-      "frame": null
-     },
-     "measures": {
-      "ear_gold": 0.1499,
-      "torso_red": 0.0144,
-      "bindi_area": 0.008,
-      "bindi_fill": 0.3722,
-      "torso_hue": [
-       0.4403,
-       0.5596,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0
-      ],
-      "face_ratio": 0.8909,
-      "frontal": true
-     },
-     "vs_anchor": {
-      "ear_ratio": 5.5314,
-      "torso_red_delta": 0.1482,
-      "identity_cos": 0.4256,
-      "bindi_fill_delta": 0.1824,
-      "torso_hue_dist": 0.0285,
-      "face_ratio_delta": 0.1193,
-      "off": [
-       "ear_ratio",
-       "torso_red_delta"
-      ]
-     },
-     "vs_shots": {
-      "1": {
-       "ear_ratio": 49.9667,
-       "torso_red_delta": 0.1231,
-       "identity_cos": 0.5749,
-       "bindi_fill_delta": 0.5912,
-       "torso_hue_dist": 0.3869,
-       "face_ratio_delta": 0.2171,
-       "off": [
-        "ear_ratio",
-        "torso_red_delta"
-       ]
-      },
-      "8": {
-       "ear_ratio": 9.7338,
-       "torso_red_delta": 0.0021,
-       "identity_cos": 0.41,
-       "bindi_fill_delta": 0.0493,
-       "torso_hue_dist": 0.0477,
-       "face_ratio_delta": null,
-       "off": [
-        "ear_ratio"
-       ]
-      }
-     },
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
      "reasons": [
-      "ear_ratio off vs anchor and vs 2 of 2 other shot(s)",
-      "torso_red_delta vs anchor"
+      "no face found in f01s016-5",
+      "no face found"
      ]
     },
     {
@@ -398,23 +300,11 @@
      },
      "vs_shots": {
       "1": {
-       "ear_ratio": 5.1333,
-       "torso_red_delta": 0.1252,
-       "identity_cos": 0.3273,
-       "bindi_fill_delta": 0.6405,
-       "torso_hue_dist": 0.3533,
-       "face_ratio_delta": null,
-       "off": [
-        "ear_ratio",
-        "torso_red_delta"
-       ]
-      },
-      "5": {
-       "ear_ratio": 9.7338,
-       "torso_red_delta": 0.0021,
-       "identity_cos": 0.41,
-       "bindi_fill_delta": 0.0493,
-       "torso_hue_dist": 0.0477,
+       "ear_ratio": 9.6494,
+       "torso_red_delta": 0.0151,
+       "identity_cos": 0.2975,
+       "bindi_fill_delta": 0.2433,
+       "torso_hue_dist": 0.1553,
        "face_ratio_delta": null,
        "off": [
         "ear_ratio"
@@ -423,8 +313,7 @@
      },
      "reasons": [
       "torso_red_delta vs anchor",
-      "ear_ratio vs shot 1",
-      "ear_ratio vs shot 5"
+      "ear_ratio vs shot 1"
      ]
     },
     {
@@ -520,38 +409,38 @@
       {
        "key": "f01s016-1",
        "kind": "still",
-       "path": "stills/stills-ed96d9b7-c2of4/f01s016-1--c1.png",
-       "sha256": "dc6e067977d5813d30a6f5dd68a9f18034c0c0e372e88ae4f2d0753b95df96e8",
+       "path": "stills/stills-thakurda-identity-redo/f01s016-1--c3.png",
+       "sha256": "d3e15a625ddd109737ce09a5ff8291ee8b822acbc357114c54ef7d3b4e6e66ac",
        "frames": []
       }
      ],
-     "verdict": "review",
+     "verdict": "fail",
      "face": [
-      920,
-      192,
-      112,
-      145
+      921,
+      176,
+      94,
+      125
      ],
      "landmarks": [
       [
-       940.6385,
-       248.9012
+       939.462,
+       221.8773
       ],
       [
-       988.5453,
-       248.6843
+       975.1001,
+       224.5112
       ],
       [
-       957.1073,
-       278.7623
+       946.5361,
+       248.5399
       ],
       [
-       945.5567,
-       300.2639
+       940.0137,
+       265.9646
       ],
       [
-       985.7282,
-       300.0063
+       972.1523,
+       267.739
       ]
      ],
      "sample": {
@@ -559,56 +448,56 @@
       "frame": null
      },
      "measures": {
-      "ear_gold": 0.0002,
-      "torso_red": 0.1493,
-      "bindi_area": 0.0176,
-      "bindi_fill": 0.6433,
+      "ear_gold": 0.0511,
+      "torso_red": 0.0026,
+      "bindi_area": 0.0016,
+      "bindi_fill": 0.5185,
       "torso_hue": [
-       0.44,
-       0.5031,
+       0.2795,
+       0.6974,
+       0.0231,
        0.0,
        0.0,
        0.0,
        0.0,
-       0.0482,
-       0.0073,
-       0.0001,
        0.0,
-       0.0001,
-       0.0012
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
-      "face_ratio": 1.0719,
+      "face_ratio": 1.2222,
       "frontal": false
      },
      "vs_anchor": {
-      "ear_ratio": 1.0,
-      "torso_red_delta": 0.1467,
-      "identity_cos": 0.5843,
-      "bindi_fill_delta": 0.6433,
-      "torso_hue_dist": 0.3217,
+      "ear_ratio": 17.0333,
+      "torso_red_delta": 0.0,
+      "identity_cos": 0.4418,
+      "bindi_fill_delta": 0.5185,
+      "torso_hue_dist": 0.4684,
       "face_ratio_delta": null,
       "off": [
-       "torso_red_delta"
+       "ear_ratio"
       ]
      },
      "vs_shots": {
       "5": {
-       "ear_ratio": 6.4,
-       "torso_red_delta": 0.0582,
-       "identity_cos": 0.6145,
-       "bindi_fill_delta": 0.1345,
-       "torso_hue_dist": 0.2959,
+       "ear_ratio": 6.2317,
+       "torso_red_delta": 0.0094,
+       "identity_cos": 0.4871,
+       "bindi_fill_delta": 0.0371,
+       "torso_hue_dist": 0.4004,
        "face_ratio_delta": null,
        "off": [
         "ear_ratio"
        ]
       },
       "10": {
-       "ear_ratio": 99.5333,
-       "torso_red_delta": 0.0636,
-       "identity_cos": 0.5456,
-       "bindi_fill_delta": 0.3296,
-       "torso_hue_dist": 0.2649,
+       "ear_ratio": 5.8434,
+       "torso_red_delta": 0.0831,
+       "identity_cos": 0.3427,
+       "bindi_fill_delta": 0.2048,
+       "torso_hue_dist": 0.3818,
        "face_ratio_delta": null,
        "off": [
         "ear_ratio",
@@ -617,9 +506,8 @@
       }
      },
      "reasons": [
-      "torso_red_delta vs anchor",
-      "ear_ratio vs shot 5",
-      "ear_ratio vs shot 10"
+      "ear_ratio off vs anchor and vs 2 of 2 other shot(s)",
+      "torso_red_delta vs shot 10"
      ]
     },
     {
@@ -651,38 +539,38 @@
       {
        "key": "f01s016-5",
        "kind": "still",
-       "path": "stills/stills-42efe319-c2of2/f01s016-5--c2.png",
-       "sha256": "06b65f25a780f76477ba757d2378d9c0c5207da294bdf0172a81bf5ba6e7b8dd",
+       "path": "stills/stills-thakurda-identity-redo/f01s016-5--c1.png",
+       "sha256": "2b6cff1e0bbac67197c04bc1a566ba3a165aa59fc84a480b444156ad0d5af817",
        "frames": []
       }
      ],
-     "verdict": "fail",
+     "verdict": "review",
      "face": [
-      803,
-      179,
-      152,
-      194
+      864,
+      209,
+      148,
+      163
      ],
      "landmarks": [
       [
-       832.0917,
-       264.4286
+       905.0411,
+       278.4726
       ],
       [
-       893.3823,
-       259.1354
+       969.8989,
+       281.78
       ],
       [
-       857.8281,
-       300.0497
+       937.3829,
+       315.8985
       ],
       [
-       846.6354,
-       331.4635
+       909.0187,
+       334.8972
       ],
       [
-       894.4832,
-       326.2636
+       960.1015,
+       336.9158
       ]
      ],
      "sample": {
@@ -690,66 +578,65 @@
       "frame": null
      },
      "measures": {
-      "ear_gold": 0.0192,
-      "torso_red": 0.0911,
-      "bindi_area": 0.0003,
-      "bindi_fill": 0.7778,
+      "ear_gold": 0.0082,
+      "torso_red": 0.012,
+      "bindi_area": 0.0002,
+      "bindi_fill": 0.5556,
       "torso_hue": [
-       0.7914,
-       0.2034,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0053
+       0.5923,
+       0.2434,
+       0.0188,
+       0.005,
+       0.0018,
+       0.053,
+       0.0236,
+       0.0002,
+       0.0001,
+       0.0002,
+       0.0039,
+       0.0577
       ],
-      "face_ratio": 1.0978,
+      "face_ratio": 0.8601,
       "frontal": true
      },
      "vs_anchor": {
-      "ear_ratio": 6.4,
-      "torso_red_delta": 0.0885,
-      "identity_cos": 0.5115,
-      "bindi_fill_delta": 0.7778,
-      "torso_hue_dist": 0.4046,
-      "face_ratio_delta": 0.1867,
-      "off": [
-       "ear_ratio",
-       "torso_red_delta"
-      ]
+      "ear_ratio": 2.7333,
+      "torso_red_delta": 0.0094,
+      "identity_cos": 0.7999,
+      "bindi_fill_delta": 0.5556,
+      "torso_hue_dist": 0.3025,
+      "face_ratio_delta": 0.051,
+      "off": []
      },
      "vs_shots": {
       "1": {
-       "ear_ratio": 6.4,
-       "torso_red_delta": 0.0582,
-       "identity_cos": 0.6145,
-       "bindi_fill_delta": 0.1345,
-       "torso_hue_dist": 0.2959,
+       "ear_ratio": 6.2317,
+       "torso_red_delta": 0.0094,
+       "identity_cos": 0.4871,
+       "bindi_fill_delta": 0.0371,
+       "torso_hue_dist": 0.4004,
        "face_ratio_delta": null,
        "off": [
         "ear_ratio"
        ]
       },
       "10": {
-       "ear_ratio": 15.5521,
-       "torso_red_delta": 0.0054,
-       "identity_cos": 0.5558,
-       "bindi_fill_delta": 0.4641,
-       "torso_hue_dist": 0.1232,
+       "ear_ratio": 36.4146,
+       "torso_red_delta": 0.0737,
+       "identity_cos": 0.3287,
+       "bindi_fill_delta": 0.2419,
+       "torso_hue_dist": 0.2318,
        "face_ratio_delta": null,
        "off": [
-        "ear_ratio"
+        "ear_ratio",
+        "torso_red_delta"
        ]
       }
      },
      "reasons": [
-      "ear_ratio off vs anchor and vs 2 of 2 other shot(s)",
-      "torso_red_delta vs anchor"
+      "ear_ratio vs shot 1",
+      "ear_ratio vs shot 10",
+      "torso_red_delta vs shot 10"
      ]
     },
     {
@@ -832,11 +719,11 @@
      },
      "vs_shots": {
       "1": {
-       "ear_ratio": 99.5333,
-       "torso_red_delta": 0.0636,
-       "identity_cos": 0.5456,
-       "bindi_fill_delta": 0.3296,
-       "torso_hue_dist": 0.2649,
+       "ear_ratio": 5.8434,
+       "torso_red_delta": 0.0831,
+       "identity_cos": 0.3427,
+       "bindi_fill_delta": 0.2048,
+       "torso_hue_dist": 0.3818,
        "face_ratio_delta": null,
        "off": [
         "ear_ratio",
@@ -844,20 +731,21 @@
        ]
       },
       "5": {
-       "ear_ratio": 15.5521,
-       "torso_red_delta": 0.0054,
-       "identity_cos": 0.5558,
-       "bindi_fill_delta": 0.4641,
-       "torso_hue_dist": 0.1232,
+       "ear_ratio": 36.4146,
+       "torso_red_delta": 0.0737,
+       "identity_cos": 0.3287,
+       "bindi_fill_delta": 0.2419,
+       "torso_hue_dist": 0.2318,
        "face_ratio_delta": null,
        "off": [
-        "ear_ratio"
+        "ear_ratio",
+        "torso_red_delta"
        ]
       }
      },
      "reasons": [
       "ear_ratio off vs anchor and vs 2 of 2 other shot(s)",
-      "torso_red_delta vs anchor"
+      "torso_red_delta off vs anchor and vs 2 of 2 other shot(s)"
      ]
     }
    ]

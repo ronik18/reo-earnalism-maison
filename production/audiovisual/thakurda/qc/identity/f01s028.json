@@ -129,10 +129,10 @@
      "shot": 5,
      "media": [
       {
-       "key": "f01s028-5",
+       "key": "f01s028-5-t4",
        "kind": "clip",
-       "path": "film_clips/film-clips-2d2f1d91/clips/f01s028-5.mp4",
-       "sha256": "0308b5ce9dc50bc089259a6e49b8c9c56573c1bf1bf595593a3c6bd9ed397d32",
+       "path": "film_clips/film-clips-thakurda-take5/clips/f01s028-5-t4.mp4",
+       "sha256": "3574a7b5585dae33442ea8a91f170d12bb2e178f8aeda5871bd47ab7997a251f",
        "frames": [
         12,
         60,
@@ -140,10 +140,10 @@
        ]
       },
       {
-       "key": "f01s028-5-c1",
+       "key": "f01s028-5-t4-c1",
        "kind": "clip",
-       "path": "film_clips/film-clips-2d2f1d91/clips/f01s028-5-c1.mp4",
-       "sha256": "b15383f358b13ece784ef9cf416d2ed9583591a4aa392eb28f6a683663d6b227",
+       "path": "film_clips/film-clips-thakurda-take5/clips/f01s028-5-t4-c1.mp4",
+       "sha256": "2e5b309cd9df720111b885d4715846a69deff81175755720d106fa35da8a1edf",
        "frames": [
         12,
         60,
@@ -160,7 +160,7 @@
      "vs_shots": {},
      "reasons": [
       "fewer than 2 judged frames",
-      "no face found in f01s028-5-c1"
+      "no face found in f01s028-5-t4-c1"
      ]
     },
     {
@@ -598,10 +598,10 @@
      "shot": 5,
      "media": [
       {
-       "key": "f01s028-5",
+       "key": "f01s028-5-t4",
        "kind": "clip",
-       "path": "film_clips/film-clips-2d2f1d91/clips/f01s028-5.mp4",
-       "sha256": "0308b5ce9dc50bc089259a6e49b8c9c56573c1bf1bf595593a3c6bd9ed397d32",
+       "path": "film_clips/film-clips-thakurda-take5/clips/f01s028-5-t4.mp4",
+       "sha256": "3574a7b5585dae33442ea8a91f170d12bb2e178f8aeda5871bd47ab7997a251f",
        "frames": [
         12,
         60,
@@ -609,10 +609,10 @@
        ]
       },
       {
-       "key": "f01s028-5-c1",
+       "key": "f01s028-5-t4-c1",
        "kind": "clip",
-       "path": "film_clips/film-clips-2d2f1d91/clips/f01s028-5-c1.mp4",
-       "sha256": "b15383f358b13ece784ef9cf416d2ed9583591a4aa392eb28f6a683663d6b227",
+       "path": "film_clips/film-clips-thakurda-take5/clips/f01s028-5-t4-c1.mp4",
+       "sha256": "2e5b309cd9df720111b885d4715846a69deff81175755720d106fa35da8a1edf",
        "frames": [
         12,
         60,
@@ -628,8 +628,8 @@
      "vs_anchor": null,
      "vs_shots": {},
      "reasons": [
-      "no face found in f01s028-5",
-      "no face found in f01s028-5-c1",
+      "no face found in f01s028-5-t4",
+      "no face found in f01s028-5-t4-c1",
       "no face found"
      ]
     },
