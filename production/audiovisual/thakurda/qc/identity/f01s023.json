@@ -108,38 +108,38 @@
       {
        "key": "f01s023-11",
        "kind": "still",
-       "path": "stills/stills-thakurda-continuity/f01s023-11--c2.png",
-       "sha256": "40670cf4c6f76071eb269055c52fdd8e895ef752c646fa162a53af98967aba64",
+       "path": "stills/stills-thakurda-defects/f01s023-11--c3.png",
+       "sha256": "0afe84875481724c962258ec8d073da30006489babb725f558801be1267bec39",
        "frames": []
       }
      ],
      "verdict": "fail",
      "face": [
-      562,
-      160,
-      236,
+      581,
+      162,
+      244,
       272
      ],
      "landmarks": [
       [
-       643.8786,
-       261.7692
+       651.6146,
+       277.9272
       ],
       [
-       740.0309,
-       268.0879
+       751.126,
+       282.8249
       ],
       [
-       694.9865,
-       320.0669
+       701.0301,
+       337.4587
       ],
       [
-       641.1324,
-       354.3277
+       650.8693,
+       363.7955
       ],
       [
-       725.0927,
-       359.7758
+       736.4404,
+       369.291
       ]
      ],
      "sample": {
@@ -147,15 +147,15 @@
       "frame": null
      },
      "measures": {
-      "ear_gold": 0.1738,
-      "torso_red": 0.0029,
-      "bindi_area": 0.0007,
-      "bindi_fill": 0.1762,
+      "ear_gold": 0.0,
+      "torso_red": 0.048,
+      "bindi_area": 0.0241,
+      "bindi_fill": 0.7471,
       "torso_hue": [
-       0.3478,
-       0.6522,
-       0.0,
-       0.0,
+       0.6844,
+       0.2982,
+       0.0173,
+       0.0002,
        0.0,
        0.0,
        0.0,
@@ -165,16 +165,16 @@
        0.0,
        0.0
       ],
-      "face_ratio": 0.9604,
+      "face_ratio": 0.8683,
       "frontal": true
      },
      "vs_anchor": {
-      "ear_ratio": 6.4133,
-      "torso_red_delta": 0.1597,
-      "identity_cos": 0.5551,
-      "bindi_fill_delta": 0.3784,
-      "torso_hue_dist": 0.0416,
-      "face_ratio_delta": 0.0498,
+      "ear_ratio": 9.0333,
+      "torso_red_delta": 0.1146,
+      "identity_cos": 0.3691,
+      "bindi_fill_delta": 0.1925,
+      "torso_hue_dist": 0.2262,
+      "face_ratio_delta": 0.1419,
       "off": [
        "ear_ratio",
        "torso_red_delta"

@@ -38,6 +38,792 @@
  },
  "thresholds_calibrated": true,
  "calibrated_on": "7c04f42b8ed6100695538248f45ac7a38196d03b638e4eded6099c9fe6d075ab",
- "not_run": "character chaprasi has no anchor_file (path, sha256, face_box) in the world bible",
- "characters": {}
+ "not_run": null,
+ "characters": {
+  "friend": {
+   "anchor": {
+    "path": "production/audiovisual/thakurda/stills/stills-fafc74ea/anchor-friend-1--c3.png",
+    "sha256": "bc96be577b1cd13d7be48583962d2332693b77f4cb5dd29d643fd271c4b29dcb",
+    "face_box": [
+     573,
+     157,
+     161,
+     181
+    ],
+    "face": [
+     573,
+     157,
+     161,
+     181
+    ],
+    "landmarks": [
+     [
+      626.2053,
+      231.5909
+     ],
+     [
+      693.7132,
+      232.0195
+     ],
+     [
+      664.7772,
+      269.9021
+     ],
+     [
+      635.8417,
+      299.1645
+     ],
+     [
+      686.2855,
+      298.4098
+     ]
+    ],
+    "measures": {
+     "ear_gold": 0.0,
+     "torso_red": 0.0,
+     "bindi_area": 0.0141,
+     "bindi_fill": 0.4381,
+     "torso_hue": [
+      0.2611,
+      0.3016,
+      0.1513,
+      0.0352,
+      0.057,
+      0.0207,
+      0.0301,
+      0.0114,
+      0.0259,
+      0.0166,
+      0.0653,
+      0.0238
+     ],
+     "face_ratio": 0.9923,
+     "frontal": true
+    }
+   },
+   "shots": [
+    {
+     "shot": 14,
+     "media": [
+      {
+       "key": "f01s020-14",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c3of4/f01s020-14--c1.png",
+       "sha256": "2f8ef8c0f99c0e0181b8517e875f3d483537da9777b274f0f29d3789b37a1efe",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s020-14",
+      "no face found"
+     ]
+    }
+   ]
+  },
+  "ganesh": {
+   "anchor": {
+    "path": "production/audiovisual/thakurda/stills/stills-fafc74ea/anchor-ganesh-1--c2.png",
+    "sha256": "2f31d9956b6a927610a8901e67ac89d4f55ade2804d6c7b0e9216b31408b2192",
+    "face_box": [
+     621,
+     121,
+     182,
+     201
+    ],
+    "face": [
+     621,
+     121,
+     182,
+     201
+    ],
+    "landmarks": [
+     [
+      663.8833,
+      191.5451
+     ],
+     [
+      727.173,
+      199.4863
+     ],
+     [
+      679.1216,
+      231.6158
+     ],
+     [
+      659.7142,
+      259.5482
+     ],
+     [
+      717.6746,
+      264.0301
+     ]
+    ],
+    "measures": {
+     "ear_gold": 0.0006,
+     "torso_red": 0.126,
+     "bindi_area": 0.032,
+     "bindi_fill": 0.7302,
+     "torso_hue": [
+      0.8816,
+      0.1182,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0002
+     ],
+     "face_ratio": 1.0445,
+     "frontal": false
+    }
+   },
+   "shots": [
+    {
+     "shot": 10,
+     "media": [
+      {
+       "key": "f01s020-10",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c3of4/f01s020-10--c1.png",
+       "sha256": "b018f8049ebff1e550ffbba4b18ef22a47ed504b972b0534eba81036610a0910",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s020-10",
+      "no face found"
+     ]
+    },
+    {
+     "shot": 11,
+     "media": [
+      {
+       "key": "f01s020-11",
+       "kind": "still",
+       "path": "stills/stills-42efe319-c2of2/f01s020-11--c3.png",
+       "sha256": "c7d683f0e0cb77392c05620c0cd085767c6168012f6a6031e9ddd18f5f7ac21b",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s020-11",
+      "no face found"
+     ]
+    }
+   ]
+  },
+  "kailas": {
+   "anchor": {
+    "path": "production/audiovisual/thakurda/film/film-01/stills/f01s010-6.png",
+    "sha256": "512eb91b6598ede932fbd93d32f2ad920e5ef33d1ff5c860dca885b3828d000a",
+    "face_box": [
+     577,
+     142,
+     264,
+     331
+    ],
+    "face": [
+     577,
+     142,
+     264,
+     331
+    ],
+    "landmarks": [
+     [
+      665.1995,
+      263.3365
+     ],
+     [
+      778.7704,
+      275.6273
+     ],
+     [
+      722.865,
+      335.207
+     ],
+     [
+      658.2227,
+      378.265
+     ],
+     [
+      755.2993,
+      389.4705
+     ]
+    ],
+    "measures": {
+     "ear_gold": 0.0271,
+     "torso_red": 0.1626,
+     "bindi_area": 0.0363,
+     "bindi_fill": 0.5546,
+     "torso_hue": [
+      0.403,
+      0.5968,
+      0.0002,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face_ratio": 1.0102,
+     "frontal": true
+    }
+   },
+   "shots": [
+    {
+     "shot": 2,
+     "media": [
+      {
+       "key": "f01s020-2",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c3of4/f01s020-2--c1.png",
+       "sha256": "2cad3ce3074b4c9b6ccaa58bf77419db1fd73bfc4bfb36099415e958d64f50bc",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s020-2",
+      "no face found"
+     ]
+    },
+    {
+     "shot": 9,
+     "media": [
+      {
+       "key": "f01s020-9",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c3of4/f01s020-9--c1.png",
+       "sha256": "49ca5e77db49feeac9f7d2a704d1b5a671cbddb8b6948b41f2d297dd22a85f92",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": [
+      572,
+      123,
+      190,
+      269
+     ],
+     "landmarks": [
+      [
+       626.8721,
+       228.1193
+      ],
+      [
+       716.2583,
+       227.8553
+      ],
+      [
+       672.0261,
+       281.8215
+      ],
+      [
+       635.2376,
+       321.8148
+      ],
+      [
+       710.7376,
+       320.6626
+      ]
+     ],
+     "sample": {
+      "media": "f01s020-9",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.0047,
+      "torso_red": 0.0125,
+      "bindi_area": 0.0046,
+      "bindi_fill": 0.4678,
+      "torso_hue": [
+       0.5924,
+       0.4069,
+       0.0007,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "face_ratio": 1.0434,
+      "frontal": true
+     },
+     "vs_anchor": {
+      "ear_ratio": 5.766,
+      "torso_red_delta": 0.1501,
+      "identity_cos": 0.5509,
+      "bindi_fill_delta": 0.0868,
+      "torso_hue_dist": 0.135,
+      "face_ratio_delta": 0.0332,
+      "off": [
+       "ear_ratio",
+       "torso_red_delta"
+      ]
+     },
+     "vs_shots": {
+      "11": {
+       "ear_ratio": 6.0426,
+       "torso_red_delta": 0.0115,
+       "identity_cos": 0.5338,
+       "bindi_fill_delta": 0.2465,
+       "torso_hue_dist": 0.0432,
+       "face_ratio_delta": 0.0355,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "13": {
+       "ear_ratio": 3.5106,
+       "torso_red_delta": 0.1045,
+       "identity_cos": 0.6848,
+       "bindi_fill_delta": 0.071,
+       "torso_hue_dist": 0.1695,
+       "face_ratio_delta": 0.101,
+       "off": [
+        "torso_red_delta"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio vs anchor",
+      "torso_red_delta vs anchor"
+     ]
+    },
+    {
+     "shot": 11,
+     "media": [
+      {
+       "key": "f01s020-11",
+       "kind": "still",
+       "path": "stills/stills-42efe319-c2of2/f01s020-11--c3.png",
+       "sha256": "c7d683f0e0cb77392c05620c0cd085767c6168012f6a6031e9ddd18f5f7ac21b",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": [
+      776,
+      188,
+      158,
+      207
+     ],
+     "landmarks": [
+      [
+       818.0854,
+       269.227
+      ],
+      [
+       889.1095,
+       266.7559
+      ],
+      [
+       853.2949,
+       307.8521
+      ],
+      [
+       830.337,
+       341.2073
+      ],
+      [
+       887.4373,
+       337.6441
+      ]
+     ],
+     "sample": {
+      "media": "f01s020-11",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.0284,
+      "torso_red": 0.001,
+      "bindi_area": 0.0006,
+      "bindi_fill": 0.7143,
+      "torso_hue": [
+       0.5339,
+       0.4656,
+       0.0004,
+       0.0001,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0001
+      ],
+      "face_ratio": 1.0079,
+      "frontal": true
+     },
+     "vs_anchor": {
+      "ear_ratio": 1.048,
+      "torso_red_delta": 0.1616,
+      "identity_cos": 0.5161,
+      "bindi_fill_delta": 0.1597,
+      "torso_hue_dist": 0.0937,
+      "face_ratio_delta": 0.0023,
+      "off": [
+       "torso_red_delta"
+      ]
+     },
+     "vs_shots": {
+      "9": {
+       "ear_ratio": 6.0426,
+       "torso_red_delta": 0.0115,
+       "identity_cos": 0.5338,
+       "bindi_fill_delta": 0.2465,
+       "torso_hue_dist": 0.0432,
+       "face_ratio_delta": 0.0355,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "13": {
+       "ear_ratio": 1.7212,
+       "torso_red_delta": 0.116,
+       "identity_cos": 0.5012,
+       "bindi_fill_delta": 0.1755,
+       "torso_hue_dist": 0.1281,
+       "face_ratio_delta": 0.0655,
+       "off": [
+        "torso_red_delta"
+       ]
+      }
+     },
+     "reasons": [
+      "torso_red_delta vs anchor",
+      "ear_ratio vs shot 9"
+     ]
+    },
+    {
+     "shot": 12,
+     "media": [
+      {
+       "key": "f01s020-12",
+       "kind": "clip",
+       "path": "film_clips/film-clips-fccfc391/clips/f01s020-12.mp4",
+       "sha256": "dafb93915f1858232134fd4e755ba226ad1f0f93b5bcf4a55d2650876848c205",
+       "frames": [
+        12,
+        60,
+        108
+       ]
+      },
+      {
+       "key": "f01s020-12-c1",
+       "kind": "clip",
+       "path": "film_clips/film-clips-fccfc391/clips/f01s020-12-c1.mp4",
+       "sha256": "b40a1d5cb58f8c83270352d3e5609184aa3a8fedd5a394e564aea289c1970d32",
+       "frames": [
+        12,
+        60,
+        108
+       ]
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "fewer than 2 judged frames",
+      "no face found in f01s020-12-c1"
+     ]
+    },
+    {
+     "shot": 13,
+     "media": [
+      {
+       "key": "f01s020-13",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c3of4/f01s020-13--c1.png",
+       "sha256": "0fbd09ae1f5b57310b81feba60809380d8496a13f212370c6a3a174a2def2b43",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": [
+      586,
+      157,
+      193,
+      238
+     ],
+     "landmarks": [
+      [
+       650.3988,
+       249.9859
+      ],
+      [
+       735.4552,
+       266.2502
+      ],
+      [
+       682.3418,
+       309.2794
+      ],
+      [
+       634.2861,
+       328.7728
+      ],
+      [
+       705.6096,
+       344.0793
+      ]
+     ],
+     "sample": {
+      "media": "f01s020-13",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.0165,
+      "torso_red": 0.117,
+      "bindi_area": 0.0234,
+      "bindi_fill": 0.5388,
+      "torso_hue": [
+       0.3565,
+       0.6435,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "face_ratio": 0.9424,
+      "frontal": true
+     },
+     "vs_anchor": {
+      "ear_ratio": 1.6424,
+      "torso_red_delta": 0.0456,
+      "identity_cos": 0.4839,
+      "bindi_fill_delta": 0.0158,
+      "torso_hue_dist": 0.0354,
+      "face_ratio_delta": 0.0678,
+      "off": []
+     },
+     "vs_shots": {
+      "9": {
+       "ear_ratio": 3.5106,
+       "torso_red_delta": 0.1045,
+       "identity_cos": 0.6848,
+       "bindi_fill_delta": 0.071,
+       "torso_hue_dist": 0.1695,
+       "face_ratio_delta": 0.101,
+       "off": [
+        "torso_red_delta"
+       ]
+      },
+      "11": {
+       "ear_ratio": 1.7212,
+       "torso_red_delta": 0.116,
+       "identity_cos": 0.5012,
+       "bindi_fill_delta": 0.1755,
+       "torso_hue_dist": 0.1281,
+       "face_ratio_delta": 0.0655,
+       "off": [
+        "torso_red_delta"
+       ]
+      }
+     },
+     "reasons": [
+      "torso_red_delta vs shot 9",
+      "torso_red_delta vs shot 11"
+     ]
+    }
+   ]
+  },
+  "narrator": {
+   "anchor": {
+    "path": "production/audiovisual/thakurda/stills/stills-8952ce07/anchor-narrator-1--c3.png",
+    "sha256": "5c754fa6cb44d3d8a42b2954f4f4198b5e2fc3c1d86660c9341c0ec828a91ad2",
+    "face_box": [
+     551,
+     91,
+     238,
+     323
+    ],
+    "face": [
+     551,
+     91,
+     238,
+     323
+    ],
+    "landmarks": [
+     [
+      614.5392,
+      214.324
+     ],
+     [
+      730.3441,
+      212.8676
+     ],
+     [
+      673.7114,
+      282.0052
+     ],
+     [
+      626.465,
+      329.6904
+     ],
+     [
+      727.8766,
+      327.0812
+     ]
+    ],
+    "measures": {
+     "ear_gold": 0.0426,
+     "torso_red": 0.0109,
+     "bindi_area": 0.0069,
+     "bindi_fill": 0.5532,
+     "torso_hue": [
+      0.0451,
+      0.9549,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face_ratio": 0.992,
+     "frontal": true
+    }
+   },
+   "shots": [
+    {
+     "shot": 1,
+     "media": [
+      {
+       "key": "f01s020-1",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c3of4/f01s020-1--c1.png",
+       "sha256": "2aad17a2bb8ecae0674e95711f529458294fc3173b852d76bda13542eb2e59fc",
+       "frames": []
+      }
+     ],
+     "verdict": "fail",
+     "face": [
+      587,
+      145,
+      190,
+      242
+     ],
+     "landmarks": [
+      [
+       643.1414,
+       238.2353
+      ],
+      [
+       730.369,
+       236.7949
+      ],
+      [
+       688.2363,
+       284.3352
+      ],
+      [
+       648.2653,
+       317.0105
+      ],
+      [
+       729.5609,
+       314.6042
+      ]
+     ],
+     "sample": {
+      "media": "f01s020-1",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.1864,
+      "torso_red": 0.0209,
+      "bindi_area": 0.0069,
+      "bindi_fill": 0.4762,
+      "torso_hue": [
+       0.1342,
+       0.8657,
+       0.0001,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0001
+      ],
+      "face_ratio": 0.8978,
+      "frontal": true
+     },
+     "vs_anchor": {
+      "ear_ratio": 4.3756,
+      "torso_red_delta": 0.01,
+      "identity_cos": 0.4802,
+      "bindi_fill_delta": 0.077,
+      "torso_hue_dist": 0.1142,
+      "face_ratio_delta": 0.0942,
+      "off": [
+       "ear_ratio"
+      ]
+     },
+     "vs_shots": {},
+     "reasons": [
+      "ear_ratio off vs anchor (no other judged shot)"
+     ]
+    }
+   ]
+  }
+ }
 }
