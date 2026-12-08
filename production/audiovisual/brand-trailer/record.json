@@ -32,6 +32,258 @@
       },
       "path": "jobs/brand-trailer-narration-9af73d3b/narration.ipynb",
       "sha256": "0c40342992a0dded9ec2a7c31273e033314960a0a5468ec34615232c89b4e5b3"
+    },
+    {
+      "bytes": 199724,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/brand-trailer-narration-9af73d3b/riya-line-01.wav",
+      "sha256": "ec91cc4531e16e17eba761bca4574ab4f5b368c5fd24806fec0b6b0ff532de6d"
+    },
+    {
+      "bytes": 326700,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/brand-trailer-narration-9af73d3b/tisha-line-02.wav",
+      "sha256": "f3ec29630fad312c3950bb9874d4867f4a735d1250aea29bf79e4f5b8154d63c"
+    },
+    {
+      "bytes": 455724,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/brand-trailer-narration-9af73d3b/tisha-line-03.wav",
+      "sha256": "d69f27ae0a75e62bc4f79559a86e305df52e7cc2dd496f312de940dc205e468a"
+    },
+    {
+      "bytes": 232492,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/brand-trailer-narration-9af73d3b/tisha-line-04.wav",
+      "sha256": "6ada7e3d41dd8dfb2818d335132316a8bfa1bcda072e52a334bbd353d8322368"
+    },
+    {
+      "bytes": 223276,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/brand-trailer-narration-9af73d3b/tisha-line-05.wav",
+      "sha256": "9f33b709dc3cf3f267adc370e1beafce11263a9d3127a599ea8e751db1aafd7d"
+    },
+    {
+      "bytes": 315436,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/brand-trailer-narration-9af73d3b/tisha-line-06.wav",
+      "sha256": "da67900fdd4b629a12ca2d0b06d978f7cdd9d025d8eead3485442e4159de1427"
+    },
+    {
+      "bytes": 352300,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/brand-trailer-narration-9af73d3b/tisha-line-07.wav",
+      "sha256": "a76fb9a07adf3bb05ed1db357cfd8301a32989af8d719092b2c3fd2faebac150"
+    },
+    {
+      "bytes": 370732,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/brand-trailer-narration-9af73d3b/tisha-line-08.wav",
+      "sha256": "a4729ee82f7050576a7fdfe2491cfc0daad48bf3e6255067921801f06495812b"
+    },
+    {
+      "bytes": 223276,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/brand-trailer-narration-9af73d3b/tisha-line-09.wav",
+      "sha256": "02b35d7127b56c0003389d3210825ffb2d910534fb424c0afaa1615e5b1a3926"
     }
   ],
   "created_at": "2026-12-08T05:30:53.628910+00:00",
@@ -286,6 +538,104 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-08T06:48:36.124699+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "narration/brand-trailer-narration-9af73d3b/riya-line-01.wav",
+          "narration/brand-trailer-narration-9af73d3b/tisha-line-02.wav",
+          "narration/brand-trailer-narration-9af73d3b/tisha-line-03.wav",
+          "narration/brand-trailer-narration-9af73d3b/tisha-line-04.wav",
+          "narration/brand-trailer-narration-9af73d3b/tisha-line-05.wav",
+          "narration/brand-trailer-narration-9af73d3b/tisha-line-06.wav",
+          "narration/brand-trailer-narration-9af73d3b/tisha-line-07.wav",
+          "narration/brand-trailer-narration-9af73d3b/tisha-line-08.wav",
+          "narration/brand-trailer-narration-9af73d3b/tisha-line-09.wav"
+        ],
+        "input_zip_sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-08T06:48:36.732228+00:00",
+      "detail": {
+        "folder": "audition/brand-trailer-narration-9af73d3b",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "stats": {
+          "Riya": {
+            "median_chars_per_s": 10.6,
+            "suspect": [],
+            "takes": {
+              "line-01": {
+                "chars_per_s": 10.6,
+                "seconds": 2.264
+              }
+            }
+          },
+          "Tisha": {
+            "median_chars_per_s": 11.9,
+            "suspect": [],
+            "takes": {
+              "line-02": {
+                "chars_per_s": 10.8,
+                "seconds": 3.704
+              },
+              "line-03": {
+                "chars_per_s": 14.52,
+                "seconds": 5.166
+              },
+              "line-04": {
+                "chars_per_s": 13.66,
+                "seconds": 2.635
+              },
+              "line-05": {
+                "chars_per_s": 11.06,
+                "seconds": 2.531
+              },
+              "line-06": {
+                "chars_per_s": 10.91,
+                "seconds": 3.576
+              },
+              "line-07": {
+                "chars_per_s": 11.02,
+                "seconds": 3.994
+              },
+              "line-08": {
+                "chars_per_s": 11.9,
+                "seconds": 4.203
+              },
+              "line-09": {
+                "chars_per_s": 13.04,
+                "seconds": 2.531
+              }
+            }
+          }
+        }
+      },
+      "result": "imported",
+      "stage": "audition"
     }
   ],
   "ledger": "../allowance-ledger.json",
