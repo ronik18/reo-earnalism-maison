@@ -12,7 +12,8 @@ Owner request, 4 Dec 2026: present theearnalism as a premium, professional digit
   - classroom mode and worksheets.
 
   Don't add counts, prices, awards or "No. 1". Don't promise dates.
-- **Keep:** the handle `@theearnalism`, the exact profile icon (`skills/earnalism-video/assets/social-profile-icon.jpg`) and the brand hashtag trio.
+- **Keep:** the handle `@theearnalism` and the brand hashtag trio.
+- **Profile picture (owner choice, 8 Dec 2026):** `production/social/profile/square-icon.png`, the Earnalism emblem from the official logo, pixels unchanged (`square-icon-transparent.png` where a transparent background is wanted). Use it on every platform so all profiles match the YouTube banner and the website icon. It replaces the black diamond icon.
 - **Name limits:**
   - Instagram allows 2 name changes in 14 days.
   - Facebook's Page name is locked until 11 Jan 2027, so don't try it before then.
@@ -29,8 +30,8 @@ Owner request, 4 Dec 2026: present theearnalism as a premium, professional digit
 |---|---|
 | Name | `theearnalism` (unchanged) |
 | Handle | `@theearnalism` (unchanged) |
-| Banner | `production/social/profile/youtube-banner.png` (2560×1440; content inside the 1546×423 safe area) |
-| Picture | the existing icon (unchanged) |
+| Banner | `production/social/profile/youtube-banner-collage.png` (owner choice, 8 Dec 2026): a wall of the live covers under a burgundy veil, with the official Earnalism logo on an ivory card inside the 1546×423 safe area. The plainer `youtube-banner.png` is the fallback. |
+| Picture | `production/social/profile/square-icon.png` (1080×1080, the Earnalism emblem cropped from `static/maison/logo.png`, same mark as the site's app icon; it survives the circular crop) |
 | Watermark | the icon, "entire video" |
 | Description | the block below (905/1000 characters) |
 | Links (in this order; the first shows on the banner) | 1. `Read free stories` → `https://theearnalism.com/en/?utm_source=youtube&utm_campaign=profile&utm_content=links` · 2. `Instagram` → https://www.instagram.com/theearnalism/ · 3. `Facebook` → https://www.facebook.com/theearnalism/ · 4. `X` → https://x.com/theearnalism · 5. `LinkedIn` → https://www.linkedin.com/company/theearnalism/ · 6. `Threads` → https://www.threads.com/@theearnalism |
@@ -163,7 +164,7 @@ Classic Bengali & English stories, free to read. Listen, read side by side, lear
 | Specialties | Bengali literature · Classic stories · Audiobooks · Digital library · Bilingual reading · Learning tracks · Classroom resources · Storytelling · Educational content · Bengali language learning |
 | Custom button | **Visit website** → the website link above |
 | Cover image | `production/social/profile/linkedin-cover.png` (1128×191) |
-| Logo | the existing icon (unchanged) |
+| Logo | `production/social/profile/square-icon.png` |
 
 Overview:
 
@@ -192,7 +193,7 @@ Teachers, schools and partners: write to us through theearnalism.com.
 |---|---|
 | Name | `theearnalism` |
 | Description | `Bengali & English classic stories from theearnalism: one exact line from the book, and a link to read the whole story free. গল্পে শেখা, শেখায় গল্প।` |
-| Icon | the existing icon |
+| Icon | `production/social/profile/square-icon.png` |
 
 ## After every change
 
