@@ -53,3 +53,8 @@ production/audiovisual/*/film/**/*.mp4
 
 # ঠাকুর্দ্দা: the fetched Modal download cache (the imported cues live in music/)
 production/audiovisual/thakurda/.downloads/
+
+# eav run locks (transient)
+production/audiovisual/**/.make.lock
+production/audiovisual/**/.orchestrate.lock
+production/audiovisual/**/.record.lock
