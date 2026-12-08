@@ -4983,10 +4983,11 @@
       {
         "run_id": "film-clips-thakurda-depth-redo2#1",
         "job_id": "film-clips-thakurda-depth-redo2",
-        "usd": 2.5994777777777784,
-        "seconds": 0.0,
+        "usd": 0.6200082564765945,
+        "seconds": 23.471989753000003,
         "at": "2026-12-08T12:03:38+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-08T12:07:06.041173+00:00"
       }
     ]
   }
