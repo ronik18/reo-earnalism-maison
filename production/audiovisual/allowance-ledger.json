@@ -4004,6 +4004,36 @@
     "cu_equivalent": 10.91
   },
   {
+    "job_id": "stills-thakurda-defects",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 1.5205333333333333,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 1.5205333333333333,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-08T15:12:30+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "film-clips-thakurda-take6",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 2.6487499999999997,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 2.6487499999999997,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-08T15:12:49+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -5266,6 +5296,22 @@
         "at": "2026-12-08T13:37:59+00:00",
         "status": "ok",
         "settled_at": "2026-12-08T13:55:41.369439+00:00"
+      },
+      {
+        "run_id": "stills-thakurda-defects#1",
+        "job_id": "stills-thakurda-defects",
+        "usd": 1.7682749999999996,
+        "seconds": 0.0,
+        "at": "2026-12-08T15:12:30+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "film-clips-thakurda-take6#1",
+        "job_id": "film-clips-thakurda-take6",
+        "usd": 3.598894444444445,
+        "seconds": 0.0,
+        "at": "2026-12-08T15:12:49+00:00",
+        "status": "pending"
       }
     ]
   }

@@ -1,0 +1,50 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s014"
+ ],
+ "items": [
+  {
+   "key": "f01s014-9-t3",
+   "shot": 9,
+   "image": "f01s014-9.png",
+   "continue_from": null,
+   "seed": 75401,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator sits still at the desk, breathing slowly, his eyes move from the brass balance to the folded sheet and back with a worried frown, he leans slightly toward the scale and straightens. The balance, its pans and the silver coins stay completely still. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s014-9-t3-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s014-9-t3",
+   "seed": 75402,
+   "width": 1280,
+   "height": 704,
+   "prompt": "He exhales, lowers his gaze to the silver coins and rests his hand beside them, shoulders sinking. The balance and its pans do not move. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s014-9-t4",
+   "shot": 9,
+   "image": "f01s014-9.png",
+   "continue_from": null,
+   "seed": 75411,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator sits still at the desk, breathing slowly, his eyes move from the brass balance to the folded sheet and back with a worried frown, he leans slightly toward the scale and straightens. The balance, its pans and the silver coins stay completely still. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s014-9-t4-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s014-9-t4",
+   "seed": 75412,
+   "width": 1280,
+   "height": 704,
+   "prompt": "He exhales, lowers his gaze to the silver coins and rests his hand beside them, shoulders sinking. The balance and its pans do not move. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}
