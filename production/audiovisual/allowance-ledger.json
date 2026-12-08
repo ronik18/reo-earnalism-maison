@@ -5009,10 +5009,11 @@
       {
         "run_id": "stills-thakurda-identity-redo#1",
         "job_id": "stills-thakurda-identity-redo",
-        "usd": 2.2513324999999997,
-        "seconds": 0.0,
+        "usd": 0.12210009218673247,
+        "seconds": 180.22153828299997,
         "at": "2026-12-08T12:20:46+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-08T12:30:01.586802+00:00"
       }
     ]
   }
