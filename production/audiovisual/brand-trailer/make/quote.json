@@ -1,0 +1,87 @@
+{
+  "colab": {
+    "cu": 0.0,
+    "fits": true,
+    "month_cap": 100.0,
+    "month_used": 65.441,
+    "title_cap": 60.0,
+    "title_used": 0.0
+  },
+  "complete": false,
+  "edition_id": "x-text-brand-trailer",
+  "eleven": {
+    "available": 394932.0,
+    "basis": "untagged_chars",
+    "credits": 375,
+    "fits": true,
+    "floor": 15000,
+    "monthly": 441650,
+    "open": 0,
+    "reserve": 57,
+    "used_known": true,
+    "used_this_month": 31718.0,
+    "with_reserve": 432
+  },
+  "films": [
+    {
+      "basis": "provisional",
+      "cps": 14.0,
+      "cps_source": "voices-elevenlabs.json en narrator cps",
+      "estimate_sha256": "7e2031833a43cf113e08acb53889114ae44fdca94a6dbe1ecff9946abbd68a48",
+      "figure_cu": 3.222,
+      "figure_usd": 2.7831,
+      "film": 1,
+      "priced": true,
+      "split": {
+        "colab_cu": 0.0,
+        "colab_jobs": 0,
+        "modal_jobs": 2,
+        "modal_usd": 3.2372,
+        "reserve_on_modal_usd": 0.5566
+      },
+      "worst_usd": 3.7938
+    }
+  ],
+  "inputs": {
+    "cast": null,
+    "score": null,
+    "style_pack": {
+      "confirmed": false,
+      "id": null,
+      "sha256": null,
+      "version": null
+    }
+  },
+  "langs": [
+    {
+      "ai_translation": false,
+      "credits": 375,
+      "label": null,
+      "lang": "en",
+      "reserve": 57,
+      "role": "source"
+    }
+  ],
+  "missing": [
+    "the spoken en author",
+    "the spoken en closing",
+    "cast not confirmed: ElevenLabs credits for the cast are not priced"
+  ],
+  "modal": {
+    "fits": true,
+    "minimum_usd": 2.7831,
+    "month_cap": 42.5,
+    "month_spent": 33.6557,
+    "own_spent": 0.0,
+    "title_cap": 10.0,
+    "title_spent": 0.0,
+    "usd": 3.7938,
+    "worst_usd": 3.7938
+  },
+  "month": "2026-12",
+  "schema": "eav.make-quote/1",
+  "sha256": "46331e81e4ec1c429fb8cdd8ad9fffdd89610c7a73ba752b607de6ebb6fed3b7",
+  "source_sha256": "c3fc9d9322b035a0d9314126982c0fe61bb5cdbcd50c53d278831891d7599d05",
+  "title_slug": "brand-trailer",
+  "wall_hours": 0.81
+}

@@ -1,0 +1,82 @@
+{
+  "language": "en",
+  "plan": {
+    "films": [
+      {
+        "scenes": [
+          {
+            "anchor_ids": [
+              "44fd6a6c-82be-5d44-be2b-0e19266f215c",
+              "112c3d9f-4005-5037-a789-bcf4c64cf4a0",
+              "884e5139-5564-5fed-9c8f-8111c981b200",
+              "5b15e969-6608-506c-84b4-6a773b672be7",
+              "38856470-abbc-5deb-a2f5-5c819101f43f",
+              "1e1973c5-9925-55ca-9d59-1fb9dfde008f",
+              "c04c5f8d-6cdd-5287-81ad-4fe4766ee969",
+              "f987c7f2-cb80-5272-9143-ebfbd79adb12"
+            ],
+            "blocks": [
+              {
+                "anchor_id": "44fd6a6c-82be-5d44-be2b-0e19266f215c",
+                "kind": "paragraph",
+                "text": "Stories that teach. Learning that stays."
+              },
+              {
+                "anchor_id": "112c3d9f-4005-5037-a789-bcf4c64cf4a0",
+                "kind": "paragraph",
+                "text": "Classic Bengali and English stories, restored from their original editions."
+              },
+              {
+                "anchor_id": "884e5139-5564-5fed-9c8f-8111c981b200",
+                "kind": "paragraph",
+                "text": "Free to read, in Bengali or English."
+              },
+              {
+                "anchor_id": "5b15e969-6608-506c-84b4-6a773b672be7",
+                "kind": "paragraph",
+                "text": "Listen to narrated editions."
+              },
+              {
+                "anchor_id": "38856470-abbc-5deb-a2f5-5c819101f43f",
+                "kind": "paragraph",
+                "text": "Read Bengali and English, side by side."
+              },
+              {
+                "anchor_id": "1e1973c5-9925-55ca-9d59-1fb9dfde008f",
+                "kind": "paragraph",
+                "text": "Learn with tracks, quizzes and certificates."
+              },
+              {
+                "anchor_id": "c04c5f8d-6cdd-5287-81ad-4fe4766ee969",
+                "kind": "paragraph",
+                "text": "A growing library, plus science and curious facts."
+              },
+              {
+                "anchor_id": "f987c7f2-cb80-5272-9143-ebfbd79adb12",
+                "kind": "paragraph",
+                "text": "theearnalism. Start reading free."
+              }
+            ],
+            "flag": "under_30s",
+            "keyframes": 2,
+            "scene_id": "f01s001",
+            "seconds": 26.0,
+            "text": "Stories that teach. Learning that stays.\n\nClassic Bengali and English stories, restored from their original editions.\n\nFree to read, in Bengali or English.\n\nListen to narrated editions.\n\nRead Bengali and English, side by side.\n\nLearn with tracks, quizzes and certificates.\n\nA growing library, plus science and curious facts.\n\ntheearnalism. Start reading free."
+          }
+        ],
+        "unit_ids": [
+          "f4643f1c-6213-5928-81a3-fa44bd1121b0"
+        ]
+      }
+    ],
+    "series": false
+  },
+  "voice": {
+    "description": "Tisha speaks with a natural Indian English accent in a warm, mellow voice, with a moderate pitch and slightly expressive intonation, in a relaxed, even manner, at a moderate pace, with calm, gently expressive storytelling. The recording is of very high quality, with very clear audio and the speaker's voice sounding very close up, with no background noise.",
+    "preset_key": "en_tisha::story",
+    "profile": "en_tisha",
+    "roster_sha256": "37607117fedfc95c9b8ee2d6544f1721f7f7f57cbfa3addd3466e1cce2ebbd61",
+    "temperature": 0.91
+  },
+  "wpm": 120
+}

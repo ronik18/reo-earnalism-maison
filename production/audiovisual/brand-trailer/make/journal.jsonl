@@ -1,0 +1,9 @@
+{"at": "2026-12-08T05:23:55.858758+00:00", "detail": {"jid": "2d9dca8932c74940babc8a6d442a5aa0", "mode": "real", "run_id": "ea9c622a0daf"}, "result": "run_started", "stage": "make"}
+{"at": "2026-12-08T05:23:55.860663+00:00", "detail": {"jid": "34e5098ae1734525a39a171aa5214b6a"}, "result": "p3_aware", "stage": "make"}
+{"at": "2026-12-08T05:23:55.861297+00:00", "detail": {"jid": "ef6d465595b24eb2b6197bc9b42471d1"}, "result": "p4_aware", "stage": "make"}
+{"at": "2026-12-08T05:23:55.861861+00:00", "detail": {"jid": "3afd8a152d634934910c5b07332e7476"}, "result": "p5_aware", "stage": "make"}
+{"at": "2026-12-08T05:23:55.862272+00:00", "detail": {"jid": "76f890527c8a40ca8c7dae56bc314fba"}, "result": "p6_aware", "stage": "make"}
+{"at": "2026-12-08T05:23:55.864232+00:00", "detail": {"jid": "f8f1a52055b9459e998e859117e431e0", "run_id": "ea9c622a0daf", "stage": "source", "waiting_on": "owner"}, "result": "run_finished", "stage": "make"}
+{"at": "2026-12-08T05:30:53.323213+00:00", "detail": {"jid": "f40b4417213440cb97d90e55236e6d67", "mode": "real", "run_id": "6532c00e246e"}, "result": "run_started", "stage": "make"}
+{"at": "2026-12-08T05:30:53.336598+00:00", "detail": {"adapter": "text", "evidence_sha256": "6308f9f479b5306400ded885c53f8a225aea8a6c22054590e5d095bfa41229a7", "input_sha256": "babb6ca74931bbbc60db37280dbfaaec4524d709abcbfa32c1c833d31d6bd899", "jid": "0dcacb4d11ce409584dc08200d3397a2", "src_sha256": "c3fc9d9322b035a0d9314126982c0fe61bb5cdbcd50c53d278831891d7599d05"}, "result": "source_adapted", "stage": "make"}
+{"at": "2026-12-08T05:30:53.338877+00:00", "detail": {"argv": ["init", "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer/make/src.json", "--root", "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer", "--slug", "brand-trailer"], "jid": "910a58ddb7d64d00a292f56bdaa7a033", "run_id": "6532c00e246e", "stage": "init"}, "result": "stage_started", "stage": "make"}

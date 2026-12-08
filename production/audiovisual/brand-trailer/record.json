@@ -1,0 +1,331 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2945,
+      "kind": "source",
+      "meta": {
+        "revision_id": "r-babb6ca74931bbbc"
+      },
+      "path": "source.json",
+      "sha256": "c3fc9d9322b035a0d9314126982c0fe61bb5cdbcd50c53d278831891d7599d05"
+    },
+    {
+      "bytes": 3529,
+      "kind": "plan",
+      "meta": {
+        "films": 1,
+        "series": false
+      },
+      "path": "plan.json",
+      "sha256": "dd1f1a7a870e73a5272d731a9d5fcda20b1ad8c2b093575c28874a48ea6622dc"
+    },
+    {
+      "bytes": 45158,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.1181066666666666,
+        "inputs_zip": "jobs/brand-trailer-narration-9af73d3b/inputs.zip",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "job_kind": "narration",
+        "manifest": "jobs/brand-trailer-narration-9af73d3b/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/brand-trailer-narration-9af73d3b/narration.ipynb",
+      "sha256": "0c40342992a0dded9ec2a7c31273e033314960a0a5468ec34615232c89b4e5b3"
+    }
+  ],
+  "created_at": "2026-12-08T05:30:53.628910+00:00",
+  "events": [
+    {
+      "at": "2026-12-08T05:30:53.631215+00:00",
+      "detail": {
+        "audio_rights_on_maison": false,
+        "slug": "brand-trailer",
+        "source_kind": "text"
+      },
+      "result": "ok",
+      "stage": "init"
+    },
+    {
+      "at": "2026-12-08T05:30:53.730230+00:00",
+      "detail": {
+        "jid": "2d9dca8932c74940babc8a6d442a5aa0",
+        "mode": "real",
+        "replayed": true,
+        "run_id": "ea9c622a0daf"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:53.732997+00:00",
+      "detail": {
+        "jid": "34e5098ae1734525a39a171aa5214b6a",
+        "replayed": true
+      },
+      "result": "p3_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:53.734897+00:00",
+      "detail": {
+        "jid": "ef6d465595b24eb2b6197bc9b42471d1",
+        "replayed": true
+      },
+      "result": "p4_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:53.736563+00:00",
+      "detail": {
+        "jid": "3afd8a152d634934910c5b07332e7476",
+        "replayed": true
+      },
+      "result": "p5_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:53.738217+00:00",
+      "detail": {
+        "jid": "76f890527c8a40ca8c7dae56bc314fba",
+        "replayed": true
+      },
+      "result": "p6_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:53.739381+00:00",
+      "detail": {
+        "jid": "f8f1a52055b9459e998e859117e431e0",
+        "replayed": true,
+        "run_id": "ea9c622a0daf",
+        "stage": "source",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:53.741348+00:00",
+      "detail": {
+        "jid": "f40b4417213440cb97d90e55236e6d67",
+        "mode": "real",
+        "replayed": true,
+        "run_id": "6532c00e246e"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:53.742481+00:00",
+      "detail": {
+        "adapter": "text",
+        "evidence_sha256": "6308f9f479b5306400ded885c53f8a225aea8a6c22054590e5d095bfa41229a7",
+        "input_sha256": "babb6ca74931bbbc60db37280dbfaaec4524d709abcbfa32c1c833d31d6bd899",
+        "jid": "0dcacb4d11ce409584dc08200d3397a2",
+        "replayed": true,
+        "src_sha256": "c3fc9d9322b035a0d9314126982c0fe61bb5cdbcd50c53d278831891d7599d05"
+      },
+      "result": "source_adapted",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:53.743564+00:00",
+      "detail": {
+        "argv": [
+          "init",
+          "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer/make/src.json",
+          "--root",
+          "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer",
+          "--slug",
+          "brand-trailer"
+        ],
+        "jid": "910a58ddb7d64d00a292f56bdaa7a033",
+        "replayed": true,
+        "run_id": "6532c00e246e",
+        "stage": "init"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:53.745854+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "8751c051fea145c5a26a117f85016b8a",
+        "run_id": "6532c00e246e",
+        "stage": "init"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:53.748864+00:00",
+      "detail": {
+        "argv": [
+          "plan",
+          "--root",
+          "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer"
+        ],
+        "jid": "14372e36261747c3b8896740e04934c5",
+        "run_id": "6532c00e246e",
+        "stage": "plan"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:54.023705+00:00",
+      "detail": {
+        "films": 1,
+        "flags": [
+          "f01s001:under_30s"
+        ],
+        "voice": "en_tisha::story"
+      },
+      "result": "ok",
+      "stage": "plan"
+    },
+    {
+      "at": "2026-12-08T05:30:54.097056+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "35628b74ebab4fa6b02384c4973ad719",
+        "run_id": "6532c00e246e",
+        "stage": "plan"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:54.134847+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "treatment"
+        ],
+        "jid": "17e425927f5d4f12a0fd7c9ecd85c69a",
+        "run_id": "6532c00e246e",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:54.146491+00:00",
+      "detail": {
+        "bound": {
+          "packs": {
+            "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+            "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+            "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+            "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+            "political-history-documentary": "94d7e7049f39eaf3f2bf899828aeb6209c1c8ab69bade9e92571069c8628811a",
+            "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+          },
+          "source": "c3fc9d9322b035a0d9314126982c0fe61bb5cdbcd50c53d278831891d7599d05"
+        },
+        "jid": "3b0ec072631c46d799e3abf30ed0a5aa",
+        "sha256": "e021789a86c322c648cbf2d83617b5564d68903ff2c997e50409a2395f8bb8c7",
+        "slot": "treatment"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:54.151021+00:00",
+      "detail": {
+        "bound": {
+          "treatment": "e021789a86c322c648cbf2d83617b5564d68903ff2c997e50409a2395f8bb8c7"
+        },
+        "jid": "c43fc1fcfd6c465596309070cef49ef9",
+        "sha256": "9182e07ec2242a61684ecc321d24db72a2dc86521c1b55c33b103e4d7f02f8d4",
+        "slot": "style_pack"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:54.152725+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "82f3589f01b542a7bae53a7ddf72bb12",
+        "run_id": "6532c00e246e",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:30:54.175188+00:00",
+      "detail": {
+        "jid": "19d29967c40e4070b4659d1c776cbe58",
+        "run_id": "6532c00e246e",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-08T05:31:01.029744+00:00",
+      "detail": {
+        "forecast_units": 1.1181066666666666,
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "kind": "narration"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T05:31:01.030994+00:00",
+      "detail": {
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "kind": "narration",
+        "target": "audition"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    }
+  ],
+  "ledger": "../allowance-ledger.json",
+  "schema": "earnalism.audiovisual_record.v1",
+  "source": {
+    "adapter": {
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer/make/rights/brand-trailer.json",
+      "id": "text",
+      "input_path": "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer/source/brand-trailer-en.md",
+      "input_sha256": "babb6ca74931bbbc60db37280dbfaaec4524d709abcbfa32c1c833d31d6bd899",
+      "version": "1"
+    },
+    "clearance": {
+      "at": "2026-12-08T05:30:26Z",
+      "basis": "owned_original",
+      "by": "the owner (Earnalism)",
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/brand-trailer/make/rights/brand-trailer.json",
+      "evidence_sha256": "6308f9f479b5306400ded885c53f8a225aea8a6c22054590e5d095bfa41229a7",
+      "ignored_regions": [],
+      "input_sha256": "babb6ca74931bbbc60db37280dbfaaec4524d709abcbfa32c1c833d31d6bd899",
+      "policy_sha256": "009c26e276a01a4572e367babbc98b748dcda2c692733403f9c3c9eaeb2d583b",
+      "regions": [
+        "IN",
+        "US",
+        "GB",
+        "SG",
+        "PH",
+        "TH"
+      ],
+      "schema": "eav.source-clearance/1"
+    },
+    "content_sha256": "24dd5a4ccb52dc78810d5d78a6602547267a0af97f8ea4551f069900d6e70181",
+    "edition_id": "x-text-brand-trailer",
+    "export_sha256": "c3fc9d9322b035a0d9314126982c0fe61bb5cdbcd50c53d278831891d7599d05",
+    "language": "en",
+    "public_domain_evidence": false,
+    "revision_id": "r-babb6ca74931bbbc",
+    "rights": {},
+    "state": "adapted"
+  },
+  "title_caps": "../title-caps.json",
+  "title_slug": "brand-trailer"
+}
