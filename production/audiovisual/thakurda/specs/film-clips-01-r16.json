@@ -4,7 +4,14 @@
   "f01s010",
   "f01s021",
   "f01s023",
-  "f01s028"
+  "f01s028",
+  "f01s009",
+  "f01s011",
+  "f01s015",
+  "f01s016",
+  "f01s018",
+  "f01s019",
+  "f01s027"
  ],
  "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
  "min_vram_gib": 30,
@@ -16,8 +23,8 @@
    "image": "f01s001-12.png",
    "continue_from": null,
    "seed": 75100,
-   "width": 1280,
-   "height": 704,
+   "width": 896,
+   "height": 512,
    "prompt": "Row after row of clay lamps flare into flame, the fire spreading from the front courtyard up the balconies and parapets, flames flickering, the night sky turning to gold as the light visibly brightens. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
   },
   {
@@ -26,8 +33,8 @@
    "image": null,
    "continue_from": "f01s001-12-t3",
    "seed": 75101,
-   "width": 1280,
-   "height": 704,
+   "width": 896,
+   "height": 512,
    "prompt": "The glow climbs the pillars and sweeps up the facade, the windows light one after another, the whole mansion blazes like noon, sparks drifting upward. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
   },
   {
