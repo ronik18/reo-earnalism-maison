@@ -130,11 +130,11 @@ def mix_lag(narr, mix) -> tuple:
     music, 0.0 of 5 points; aligned it is +15.9 dB). Returns (0, 0.0) when no chunk correlates."""
     import numpy as np
     n = min(len(narr), len(mix))
-    size, reach = int(ALIGN_CHUNK_S * SR), int(ALIGN_MAX_S * SR)
+    size, reach = min(int(ALIGN_CHUNK_S * SR), n), int(ALIGN_MAX_S * SR)
     lags, corrs = [], []
     for frac in (0.25, 0.5, 0.75):
         a0 = int(n * frac) - size // 2
-        if a0 < 0 or a0 + size > n:
+        if a0 < 0 or a0 + size > n or size < 2 * reach:
             continue
         a, b = narr[a0:a0 + size].astype(np.float64), mix[a0:a0 + size].astype(np.float64)
         na, nb = float(np.sqrt((a * a).sum())), float(np.sqrt((b * b).sum()))
@@ -557,20 +557,28 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
             music_p, method = _frame_power(at_film_start(_pcm(stem))), "score stem"
             speech_p = narr_p
         else:  # mix = gain x (narration + score): the residual after the fitted narration is music
-            lag, lag_corr = mix_lag(narr, mix)   # the mix chain delays the voice by a few ms: align before the fit
-            mixa, narra = (mix[lag:], narr) if lag >= 0 else (mix, narr[-lag:])
-            n = min(len(narra), len(mixa))
-            # one gain per scene: every scene is mastered to its own loudness, so a film-wide gain fits none of them
+            n = min(len(narr), len(mix))
+            # one lag and one gain per scene: a scene the peak limiter never touched has no look-ahead delay, the
+            # others are 5 ms late, and every scene is mastered to its own loudness (Thakurda film-01, 8 Dec 2026)
             bounds = [0] + [int(round(c * SR)) for _, c in cuts if 0 < int(round(c * SR)) < n] + [n]
-            music_parts, speech_parts = [], []
+            music_parts, speech_parts, lags = [], [], []
             for lo, hi in zip(bounds, bounds[1:]):
-                nn, mm = narra[lo:hi], mixa[lo:hi]
-                g = float(np.dot(mm, nn) / max(1e-12, float(np.dot(nn, nn))))
-                music_parts.append(mm - g * nn)
-                speech_parts.append(g * nn)
+                nn, mm = narr[lo:hi], mix[lo:hi]
+                lag, _ = mix_lag(nn, mm)
+                lags.append(lag)
+                if lag >= 0:
+                    x, y, pad = nn[:len(nn) - lag], mm[lag:], lag
+                else:
+                    x, y, pad = nn[-lag:], mm[:len(mm) + lag], -lag
+                m_ = min(len(x), len(y))
+                x, y = x[:m_], y[:m_]
+                g = float(np.dot(y, x) / max(1e-12, float(np.dot(x, x))))
+                music_parts.append(np.concatenate([y - g * x, np.zeros(hi - lo - m_, np.float32)]))
+                speech_parts.append(np.concatenate([g * x, np.zeros(hi - lo - m_, np.float32)]))
+            lag = int(np.median(lags)) if lags else 0
             music_p, method = _frame_power(np.concatenate(music_parts)), "mix residual"
             speech_p = _frame_power(np.concatenate(speech_parts))
-            narr_p = _frame_power(narra[:n])   # voiced/pause frames are read on the same aligned timeline
+            narr_p = _frame_power(narr[:n])   # voiced/pause frames on the same (narration) timeline
         n = min(len(speech_p), len(music_p))
         voiced = _db(narr_p[:n]) > VOICED_DB
         win, need = int(INTEL_WINDOW_S * 100), int(INTEL_MIN_VOICED_S * 100)

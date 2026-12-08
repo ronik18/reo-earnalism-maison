@@ -354,6 +354,16 @@ class MixMeasurementTests(unittest.TestCase):
         resid = a - g * voice[:len(a)]
         self.assertGreater(10 * np.log10(float((g * voice[:len(a)]).var() / resid.var())), 15.0)
 
+    def test_mix_lag_per_scene_segment(self):
+        rng = np.random.default_rng(8)
+        sr = fq.SR
+        n = sr * 15                                             # a short scene: the chunk shrinks to fit
+        env = np.repeat(rng.random(n // 1600 + 1) > 0.4, 1600)[:n]
+        voice = (rng.normal(0, 0.1, n) * env).astype(np.float32)
+        late = np.concatenate([np.zeros(80, np.float32), voice])[:n]
+        self.assertEqual(fq.mix_lag(voice, late)[0], 80)
+        self.assertEqual(fq.mix_lag(voice, voice.copy())[0], 0)   # a scene the limiter never touched
+
     def test_mix_lag_is_zero_when_nothing_correlates(self):
         rng = np.random.default_rng(4)
         a, b = rng.normal(0, 0.1, fq.SR * 90).astype(np.float32), rng.normal(0, 0.1, fq.SR * 90).astype(np.float32)
