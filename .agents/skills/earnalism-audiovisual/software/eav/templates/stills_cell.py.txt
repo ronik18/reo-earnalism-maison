@@ -352,8 +352,10 @@ def _load_models():
     import numpy as np
     token = os.environ.get("HF_TOKEN")
     lic = {n: _licence_and_revision(n, token) for n in GATE_MODELS}
-    gate_dir = pathlib.Path("/content/gate-models")
-    gate_dir.mkdir(exist_ok=True)
+    # Colab has /content; Modal and other runners do not (the Bharat chapter 1 stills ran ungated for that reason).
+    import tempfile
+    gate_dir = pathlib.Path("/content" if pathlib.Path("/content").is_dir() else tempfile.gettempdir()) / "gate-models"
+    gate_dir.mkdir(parents=True, exist_ok=True)
     try:
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "mediapipe"], check=True)
         import mediapipe as mp

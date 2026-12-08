@@ -1344,6 +1344,15 @@ class StillsGateTests(unittest.TestCase):
         exec(src[src.index("GATE_LICENCE_ALLOWLIST ="):src.index("# --- gate helper end")], ns)
         return ns
 
+    def test_stills_gate_models_dir_does_not_need_content(self):
+        """Modal has no /content: the gate model folder must fall back to a temp dir (the Bharat chapter 1 stills ran
+        ungated with FileNotFoundError '/content/gate-models')."""
+        gate = self.gate_src(self.stills(job_id="stills-c"))
+        self.assertIn('pathlib.Path("/content").is_dir()', gate)
+        self.assertIn("tempfile.gettempdir()", gate)
+        self.assertIn("mkdir(parents=True, exist_ok=True)", gate)
+        self.assertNotIn('pathlib.Path("/content/gate-models")', gate)
+
     def test_stills_notebook_has_gate_cell_and_allowlist(self):
         import ast
         codes = self.cells(self.stills())

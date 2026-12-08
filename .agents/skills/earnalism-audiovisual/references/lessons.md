@@ -242,3 +242,72 @@ Each line is a mistake of this run, its cost, and the permanent change (code unl
 - **Parallel code agents without worktrees** (disk had 6 GB free; a worktree of this repo does not fit): give each a disjoint file
   set in the shared checkout, forbid commits, and commit explicit paths from root after each report. The `.agents` mirror drifts the
   moment two agents edit: re-sync it once, at integration, and run `test_skill_files`.
+
+## 8 Dec 2026 efficiency pass: every lesson so far in one place
+
+Sources: the sections above, `thakurda/decisions.jsonl` (118 rows) and `qc/report.json`, the Bharat chapter 1 `record.json`, the session
+transcript, and the orchestrating session's retrospective. Tags: **verified** (seen in a repo file or the transcript), **belief**
+(retrospective or inference, figure not re-counted), **proposal** (needs code or an owner decision). The checklist form is
+[efficiency-playbook.md](efficiency-playbook.md); gate failures by cause are in [gate-triage.md](gate-triage.md).
+
+- **Pilot one scene end to end before film-wide generation.** Verified: Thakurda's first `film` event is 8 Dec 00:06 and first `qc` 01:23, on a
+  title initialised 26 Nov, after every stills, clip and cue job. Belief: all four causes found then were scene-local (195 unplaced sfx, letterbox
+  bands, the 5 ms mix lag, group characters with no anchors) and cost about 13 film runs and 8.5 hours.
+- **Identity prerequisites belong at plan approval; the identity gate belongs at stills import.** Verified: of 30 first-run identity flags, 22 stood and 8
+  were real continuity defects, found after all stills existed; 12 scenes were `not_run:identity` because group characters (neighbours, suppliants,
+  nayanjor_babus, chaprasi) had no `anchor_file`; the Kailas anchor disagreed with the bible (goatee vs clean chin). **Adopted policy** (root, under the owner's delegation of 8 Dec 2026, `decisions.jsonl` kind `policy`): `plan-shots --approve`
+  refuses a `bible_ref` with no `anchor_file` unless the bible marks it `"identity": "group"`; a group character is never passed: `qc` lists it per scene as
+  `group: not judged`, it never counts as a pass, and the owner's review pack names it; `film --shots` refuses a `not_run:identity` caused by a missing
+  anchor. Code queued for root after the Thakurda qc run (`plan-shots`, `qc.py`).
+- **Any change to stills, picks, anchors or clips after assembly means re-assembly.** Verified: `qc` listed 50+ shots `not_run:faces` "changed since the
+  cut was assembled". Do the changes, assemble once, then qc. Proposal: qc says "rebuild with `film --shots`" first and stops; `status` prints "qc stale"
+  when the report predates the film sha or the last change to qc.py or film_quality.py.
+- **qc is the release gate; film-score must not disagree with it.** Verified: film-01 scored 94.7 while qc failed `black_bars` and `new_info`. Proposal:
+  qc's black_bars, new_info and hitches cap the score; run `film-score` on a qc-clean cut.
+- **No full assembly on provisional picks or first-cut-only overrides** (the s14/9 pick known bad stayed in the cut; 8 real identity defects were overridden
+  "first cut only"). Proposal: only `--scene` or diagnostic cuts, which write no release record.
+- **Run `new_info` on each scene's cut at scene approval.** Belief (cause inferred): flat-camera edits and glides on a near-static still are what the
+  measure cannot count as new information; fixing them after the film exists means re-plans of approved scenes.
+- **Decide the runner (Modal or Colab) before `job`, and probe a new kind with one request.** Belief: 97 supersedes over 16 titles, three parallel Modal
+  clip runs failing on one ImportError (US$1.08), 12 failed first runs (US$2.41), 37 clip sessions built before a zip passed 100 MB (lessons above: 80.12 CU
+  reserved), Bharat's seven chunks rebuilt from Colab to Modal. Verified: a Colab-exchange job is superseded as a group, then rebuilt with
+  `job stills --replace-chunk` before `modal-request`.
+- **Modal stills route facts** (verified, Bharat chapter 1, 8 Dec): the workflow triggers on pushes touching `production/audiovisual/modal-requests/*.json`, so a
+  series root must write into the flat folder (`modal_requests.requests_dir`); the worst case reserves about US$2.87 a chunk until settled while the
+  actual chunk was about US$0.19 (five minutes), so request in waves; the workflow pushes ledger changes back, so expect a three-way merge by position and
+  `run_id`; `.downloads/` is an ignored cache of duplicates.
+- **Stills from Modal carry no gate output.** Verified: 667 stills in the chapter record have `gate.ran false` with `FileNotFoundError: '/content/gate-models'`:
+  the gate cell writes to the Colab path, which Modal lacks, and its guard swallows the error (`gate.skipped` is null, so it is not the clock guard).
+  Proposal: create the directory in `stills_cell.py.txt`, with a test. Until then schedule the gates after import. `shot-score` scores only picked shots,
+  so there is no film-wide stills score before the picks (1 of about 330 scored).
+- **Never `cat` `exchange.json`:** it holds signed R2 URLs (one was printed once, on a superseded unused job). Print key names only.
+- **Disk before a render.** Verified: 5.4 GB free at 93% on this volume on 8 Dec; a film re-render needs about 5 GB temp. Run `python3 -m eav.preflight --root R`
+  (disk, stale cut, ungated stills; tested, not yet wired into `film`/`qc`). Keep generated media out of commits (hooks that demand committing
+  untracked media are answered with the reason, not obeyed).
+- **Parallel work with a visible task list** (verified: the owner asked for parallelism five times on 7-8 Dec and asked on 8 Dec why tasks were not being
+  orchestrated and monitored): open a task list, assign disjoint files, start the next independent task while a run waits, report progress from the list.
+  Waiting commands: `run_in_background`, Monitor or a bounded `until` loop (`sleep` and chains are blocked).
+- **Re-rolls and caps in the estimate.** Belief: re-rolls were about 42% of Modal clip spend (price about 0.7 of take 1 into `film-estimate`); the title cap was
+  raised five times on 7 Dec and actual spend ran 2.6 times the estimate: set the cap once, with the reserve.
+- **Stills completeness and risk before the first job.** Belief: 11 of 21 Thakurda stills jobs were redo, gap or fix (about 54% of stills compute); hand-written
+  specs skipped shots (the two Wan shots found by the census, above). Use `stills_specs.py`, then count shots against specs.
+- **Narration redo stops when the score stops improving.** Belief: 75.3, 79.5, 74.1 over three rounds, 37% of the ElevenLabs credits; keep the best take per
+  line and skip re-scoring an identical `takes_set_sha256` (8 of 40 score events).
+- **Treatment confirmation hashes the chosen pack only** (adopted policy, 8 Dec 2026): ids and sha256 of unchosen packs are recorded as informational; any
+  change to the chosen pack re-opens the confirmation. Evidence: adding an unrelated pack re-opened Thakurda's confirmation on the eve of assembly. Code queued
+  for root (make confirmation), with a test that an unchosen-pack change does not re-open it and a chosen-pack change does.
+- **No change to the true-peak default for shot films** (adopted as documentation, 8 Dec 2026): `film.py` already starts the master limiter at
+  `SHOT_TP_MAX - LIMITER_START_MARGIN` = -1.5 - 0.5 = -2.0 dBTP and tightens it after measuring the encoded AAC (verified in `film.py`); a -1.4 dBTP master was
+  caught and corrected by that loop. Queued for root: check that the plain (non-shot) film path has the same start margin.
+- **Hosted clips are a design decision, not a binding.** Verified (7 Dec): the tooling refused to bind hosted clips to approved glide shots (adopt accepts Wan
+  clips only; hosted clips were 1344x768 against the 1280x704 and 896x512 eav accepts; no licence record). Route hosted clips through the design note and
+  `hosted-clips.md`, not by editing an approved plan.
+- **Series tools assume chapter number = plan position** (verified 7 Dec): a one-chapter pilot with chapter 14 at position 1 made `series-pack` and `claims`
+  say "film 14 is not in plan.json". Check `--film` semantics on a pilot before relying on a series command.
+- **Colab 503 is capacity or unaccepted terms, not a bug** (verified 7 Dec output): open Colab in the browser once, try an L4 there; otherwise move the job to
+  Modal rather than retry. Modal's estimate then was 5.5 to 6 hours for the first takes; say such a timing to the owner at once.
+- **Say the correction when a figure was wrong** (verified: the "one of three takes" claim was corrected to 0 failures in takes 5-8): put the right numbers in
+  the retro entry the same turn.
+- **Owner-only reminders**, so no round waits on a question root may answer: review hand-off and verdicts, `episodes --approve`, `packaging-pick`, a certain
+  gate fail's `--override-fail`, spend past a cap, publishing and rights stay with the owner; root decides the judgement calls of `autonomy.md` without waiting
+  and logs them. Stills picks stay a recommendation until the backtest passes, unless the owner delegates them in words.

@@ -98,6 +98,20 @@ taste or cannot be undone, ask; otherwise decide.
 8. **Slow-path check:** if root is about to do the same multi-step job by hand a second time (spec writing, redo sets, fetching,
    settling, pricing), build the script or brief first.
 
+## Operating discipline (8 Dec 2026 efficiency pass; [playbook](efficiency-playbook.md), [lessons](lessons.md))
+
+- Parallel by default: open a task list, give each agent a disjoint file set, start the next independent task while a run waits, report from the list.
+  The owner has asked for this repeatedly and rebuked serial execution on 8 Dec.
+- Pilot one scene end to end (anchors, stills with gates, clips, `cue --fx`, `film --scene`, `film-score`, `qc`) before film-wide generation.
+- Decide root's calls without waiting: the table at the top, and the order of fixes. Do not ask the owner for what a lesson already answers.
+  The owner's own stay theirs: review hand-off and verdicts, `episodes --approve`, `packaging-pick`, `make-quote` and `make-confirm` `--record`,
+  `--override-fail`, spend past a cap, publishing, rights, design-baseline changes. A title's stills picks are root's only when the owner delegates
+  them in words for that title (Bharat stills, 8 Dec) or the backtest has enabled them; clip picks go through `choose`.
+- Preflight before long or paid steps: `python3 -m eav.preflight --root R` (disk, stale cut, ungated stills); `scripts/handover_check.py` for Colab.
+- Policies adopted under the owner's 8 Dec 2026 delegation (`decisions.jsonl`, kind `policy`): the identity-anchor rule at plan approval (group characters are
+  never passed), the chosen-pack-only treatment hash, and no true-peak default change for shot films. Code for the first two is queued for root.
+- Never print signed URLs or `exchange.json`; keep generated media out of commits; no `git reset`, stash or force push.
+
 ## Honesty
 
 A decision made under this delegation is recorded as the delegation's, never as the owner's words. A `breath_min` reason
