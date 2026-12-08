@@ -65,7 +65,9 @@ RESULT_NAME = "_request-result.json"
 PROBE_DIR = "_probe/"
 FALLBACK_BRANCH = "modal-results/{job_id}"  # or modal-results/<job_id>-run-<GitHub run id> if taken
 JOB_ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
-TITLE_ROOT_RE = re.compile(r"^production/audiovisual/[a-z0-9][a-z0-9-]*$")
+# A title root is production/audiovisual/<slug>, or <series>/<slug> for a series' chapter (one more segment, same
+# characters: no dots, so no "..", no absolute path, and still nothing outside production/audiovisual/).
+TITLE_ROOT_RE = re.compile(r"^production/audiovisual/[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)?$")
 PER_PAGE = 1000
 RUN_TO_REQUEST = {"ok": "done", "failed": "failed", "hard_stopped": "hard_stopped", "restarted": "failed"}
 TIMEOUT_S = 120
@@ -83,8 +85,12 @@ class R2Error(Exception):
 
 # ---------------------------------------------------------------- request files
 def requests_dir(root) -> Path:
-    """production/audiovisual/<slug> -> production/audiovisual/modal-requests."""
-    return Path(root).resolve().parent / "modal-requests"
+    """production/audiovisual/<slug> -> production/audiovisual/modal-requests; a series chapter root
+    (production/audiovisual/<series>/<slug>) uses the same one directory, the only one the workflow watches."""
+    parent = Path(root).resolve().parent
+    if parent.parent.name == "audiovisual" and parent.name != "audiovisual":
+        parent = parent.parent
+    return parent / "modal-requests"
 
 
 def request_path(root, job_id) -> Path:
