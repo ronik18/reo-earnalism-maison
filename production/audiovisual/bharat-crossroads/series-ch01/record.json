@@ -1643,6 +1643,15 @@
       },
       "path": "jobs/bharat-ch01-stills-f01-c7of7/stills.ipynb",
       "sha256": "c2e488547f2fe01b0bf56dd3f0527c5e5336c8928424468ef5c4f291c5b34792"
+    },
+    {
+      "bytes": 2957,
+      "kind": "episodes_plan",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/episodes.plan.json",
+      "sha256": "42033c3922b51b5787db8e354755fc53f360c7bfee1e344c76cab1d1757c8c5a"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -5507,6 +5516,16 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-08T03:26:08.318806+00:00",
+      "detail": {
+        "acts": 0,
+        "episodes": 5,
+        "target": "film-01"
+      },
+      "result": "planned",
+      "stage": "episodes"
     }
   ],
   "ledger": "../../allowance-ledger.json",

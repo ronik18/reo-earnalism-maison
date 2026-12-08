@@ -1,0 +1,176 @@
+{
+  "schema": "eav.episodes-plan/1",
+  "film": 1,
+  "head_s": 4.0,
+  "tail_s": 8.0,
+  "acts": [],
+  "episodes": [
+    {
+      "n": 1,
+      "act": null,
+      "scenes": [
+        "f01s001",
+        "f01s002",
+        "f01s003",
+        "f01s004"
+      ],
+      "seconds": 213.208
+    },
+    {
+      "n": 2,
+      "act": null,
+      "scenes": [
+        "f01s005",
+        "f01s006",
+        "f01s007",
+        "f01s008",
+        "f01s009"
+      ],
+      "seconds": 248.792
+    },
+    {
+      "n": 3,
+      "act": null,
+      "scenes": [
+        "f01s010",
+        "f01s011",
+        "f01s012",
+        "f01s013",
+        "f01s014"
+      ],
+      "seconds": 273.042
+    },
+    {
+      "n": 4,
+      "act": null,
+      "scenes": [
+        "f01s015",
+        "f01s016",
+        "f01s017",
+        "f01s018",
+        "f01s019"
+      ],
+      "seconds": 270.708
+    },
+    {
+      "n": 5,
+      "act": null,
+      "scenes": [
+        "f01s020",
+        "f01s021",
+        "f01s022",
+        "f01s023",
+        "f01s024",
+        "f01s025",
+        "f01s026"
+      ],
+      "seconds": 284.208
+    }
+  ],
+  "scenes": {
+    "f01s001": {
+      "episode": 1,
+      "episode_end": false
+    },
+    "f01s002": {
+      "episode": 1,
+      "episode_end": false
+    },
+    "f01s003": {
+      "episode": 1,
+      "episode_end": false
+    },
+    "f01s004": {
+      "episode": 1,
+      "episode_end": true
+    },
+    "f01s005": {
+      "episode": 2,
+      "episode_end": false
+    },
+    "f01s006": {
+      "episode": 2,
+      "episode_end": false
+    },
+    "f01s007": {
+      "episode": 2,
+      "episode_end": false
+    },
+    "f01s008": {
+      "episode": 2,
+      "episode_end": false
+    },
+    "f01s009": {
+      "episode": 2,
+      "episode_end": true
+    },
+    "f01s010": {
+      "episode": 3,
+      "episode_end": false
+    },
+    "f01s011": {
+      "episode": 3,
+      "episode_end": false
+    },
+    "f01s012": {
+      "episode": 3,
+      "episode_end": false
+    },
+    "f01s013": {
+      "episode": 3,
+      "episode_end": false
+    },
+    "f01s014": {
+      "episode": 3,
+      "episode_end": true
+    },
+    "f01s015": {
+      "episode": 4,
+      "episode_end": false
+    },
+    "f01s016": {
+      "episode": 4,
+      "episode_end": false
+    },
+    "f01s017": {
+      "episode": 4,
+      "episode_end": false
+    },
+    "f01s018": {
+      "episode": 4,
+      "episode_end": false
+    },
+    "f01s019": {
+      "episode": 4,
+      "episode_end": true
+    },
+    "f01s020": {
+      "episode": 5,
+      "episode_end": false
+    },
+    "f01s021": {
+      "episode": 5,
+      "episode_end": false
+    },
+    "f01s022": {
+      "episode": 5,
+      "episode_end": false
+    },
+    "f01s023": {
+      "episode": 5,
+      "episode_end": false
+    },
+    "f01s024": {
+      "episode": 5,
+      "episode_end": false
+    },
+    "f01s025": {
+      "episode": 5,
+      "episode_end": false
+    },
+    "f01s026": {
+      "episode": 5,
+      "episode_end": true
+    }
+  }
+}
