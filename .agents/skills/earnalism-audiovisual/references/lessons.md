@@ -204,5 +204,12 @@ Each line is a mistake of this run, its cost, and the permanent change (code unl
 - **Killing a script leaves its ffmpeg children running** (4 decoders ate 70% CPU each until killed by PID): kill the children too, and
   check `ps` for orphans before launching the next heavy step.
 - **Edit the code a running chain will import only atomically and tested** (a chain's later `film-score`/`qc` step loads the new files).
+- **The identity gate's shot pool depends on the picture the film sees, not only on the picks:** trimming the letterbox bands changed
+  the stills the gate compared, so ear_ratio and torso_red_delta fired on pose artefacts (f01s012-16 narrator three-quarter turn,
+  f01s023-14 kusum lamp-lit profile) and stopped the film at run 13. Read the sheet, record the override with the sheet's reason
+  (`picks/gate-overrides.json`, root's call, the owner may reverse), and log it; a gate that stops after a tooling change is the
+  gate working, not a regression to patch away.
+- **Disk was the real limiter, three times (2-3 GB free during the join):** a stale scratch checkout in the scratchpad held 5.3 GB.
+  Before a long render check `du` of the scratchpad and delete finished scratch copies; do not leave a second production tree there.
 - Process (workflow, no code): decide the fx and ambience rule before the first re-cue (it was run three times: coverage, then day/night);
   run `film-score` and `qc` on one scene's cut (`film --scene`) before the whole 40 minute film when only mixes or stills changed.
