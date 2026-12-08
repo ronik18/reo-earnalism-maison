@@ -3818,6 +3818,21 @@
     "cu_equivalent": 6.2
   },
   {
+    "job_id": "stills-thakurda-identity-redo",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 2.1541333333333332,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 2.1541333333333332,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-08T12:20:46+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -4990,6 +5005,14 @@
         "at": "2026-12-08T12:03:38+00:00",
         "status": "ok",
         "settled_at": "2026-12-08T12:07:06.041173+00:00"
+      },
+      {
+        "run_id": "stills-thakurda-identity-redo#1",
+        "job_id": "stills-thakurda-identity-redo",
+        "usd": 2.2513324999999997,
+        "seconds": 0.0,
+        "at": "2026-12-08T12:20:46+00:00",
+        "status": "pending"
       }
     ]
   }

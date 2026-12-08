@@ -194003,6 +194003,56 @@
       },
       "path": "jobs/film-clips-thakurda-depth-redo2/film_clips.ipynb",
       "sha256": "d70beb5b60b4e07ff3b709f10d798423ded5684788cfad38e172dafdc50a7ba4"
+    },
+    {
+      "bytes": 726442,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1c523ff56d36b9edd4c46743816521530f94fb068beafef28cb421a1c702f443",
+        "job_id": "film-clips-thakurda-depth-redo2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo2/depth/f01s019-12.depth.png",
+      "sha256": "35005420df2a524ab96e648a64c8f536be2a782b2344430d2c8a21f7a815d7cc"
+    },
+    {
+      "bytes": 58383,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 2.1541333333333332,
+        "inputs_zip": "jobs/stills-thakurda-identity-redo/inputs.zip",
+        "job_id": "stills-thakurda-identity-redo",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-thakurda-identity-redo/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-thakurda-identity-redo/stills.ipynb",
+      "sha256": "d0f66065cd29285d5f8179d6c6e1033b19b00debca7dbaca60d9558665d44581"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -212288,6 +212338,75 @@
         "kind": "film_clips",
         "scenes": [
           "f01s019"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-08T12:07:35.342520+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "film_clips/film-clips-thakurda-depth-redo2/depth/f01s019-12.depth.png"
+        ],
+        "input_zip_sha256": "1c523ff56d36b9edd4c46743816521530f94fb068beafef28cb421a1c702f443",
+        "job_id": "film-clips-thakurda-depth-redo2",
+        "kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-08T12:20:40.100127+00:00",
+      "detail": {
+        "forecast_units": 2.1541333333333332,
+        "job_id": "stills-thakurda-identity-redo",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T12:20:40.325200+00:00",
+      "detail": {
+        "job_id": "stills-thakurda-identity-redo",
+        "kind": "stills",
+        "scenes": [
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s016",
+          "f01s018",
+          "f01s019",
+          "f01s027",
+          "f01s015"
         ],
         "target": "film-01"
       },

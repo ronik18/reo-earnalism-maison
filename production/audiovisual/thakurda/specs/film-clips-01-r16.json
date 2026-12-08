@@ -1,0 +1,114 @@
+{
+ "scenes": [
+  "f01s001",
+  "f01s010",
+  "f01s021",
+  "f01s023",
+  "f01s028"
+ ],
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "items": [
+  {
+   "key": "f01s001-12-t3",
+   "shot": 12,
+   "image": "f01s001-12.png",
+   "continue_from": null,
+   "seed": 75100,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Row after row of clay lamps flare into flame, the fire spreading from the front courtyard up the balconies and parapets, flames flickering, the night sky turning to gold as the light visibly brightens. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s001-12-t3-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s001-12-t3",
+   "seed": 75101,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The glow climbs the pillars and sweeps up the facade, the windows light one after another, the whole mansion blazes like noon, sparks drifting upward. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s010-13-t3",
+   "shot": 13,
+   "image": "f01s010-13.png",
+   "continue_from": null,
+   "seed": 75102,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The two moustached neighbours turn toward each other and shake their heads in turn, one lifts both palms in a shrug, while Kailas babu listens and smiles. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s010-13-t3-c1",
+   "shot": 13,
+   "image": null,
+   "continue_from": "f01s010-13-t3",
+   "seed": 75103,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu nods slowly, his smile softening, turns his head toward the window and lowers his gaze, one neighbour pats his shoulder. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s021-3-t3",
+   "shot": 3,
+   "image": "f01s021-3.png",
+   "continue_from": null,
+   "seed": 75104,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts the blank sheet toward the window light, turns it over, then lowers it to his lap while the friend shifts in his chair and settles his top hat. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s021-3-t3-c1",
+   "shot": 3,
+   "image": null,
+   "continue_from": "f01s021-3-t3",
+   "seed": 75105,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu's right hand opens outward in one slow sweep, then he bows his head and shoulders low, and the friend leans forward. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s023-10-t3",
+   "shot": 10,
+   "image": "f01s023-10.png",
+   "continue_from": null,
+   "seed": 75106,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum lifts her chin, her fists clenched, and walks across the room toward the narrator, her sari swaying, the narrator stepping back a pace. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s023-10-t3-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s023-10-t3",
+   "seed": 75107,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum speaks fiercely with one arm lifted toward the narrator, her shoulders shaking, then turns away and wipes her cheek with the end of her sari. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s028-5-t3",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 75108,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu rises from the edge of the divan, takes two steps and folds both arms around the narrator, who embraces him back, the two swaying together. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s028-5-t3-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5-t3",
+   "seed": 75109,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu throws his head back in a joyful laugh, pats the narrator's back, then holds him at arm's length, beaming. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  }
+ ]
+}
