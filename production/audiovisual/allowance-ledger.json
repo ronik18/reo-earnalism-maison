@@ -5467,10 +5467,11 @@
       {
         "run_id": "stills-thakurda-defects3#1",
         "job_id": "stills-thakurda-defects3",
-        "usd": 1.6876524999999998,
-        "seconds": 0.0,
+        "usd": 0.057010975341862516,
+        "seconds": 84.14904109500003,
         "at": "2026-12-08T16:58:24+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-08T17:03:46.742939+00:00"
       }
     ]
   }
