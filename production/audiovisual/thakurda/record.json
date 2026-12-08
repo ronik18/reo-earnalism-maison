@@ -180286,6 +180286,22 @@
       },
       "path": "film/film-01/film-01.mp4",
       "sha256": "aaf12c9a80569742cea2ae1d03cb6eadbe7cc47278139f59bebefa4f50dcb27e"
+    },
+    {
+      "bytes": 410106,
+      "kind": "qc_report",
+      "meta": {
+        "failed": [
+          "film-01:not_run:faces",
+          "film-01:not_run:identity",
+          "film-01:new_info",
+          "film-01:black_bars",
+          "film-01:hitches",
+          "film-01:margin"
+        ]
+      },
+      "path": "qc/report.json",
+      "sha256": "b6b4107aa3ddd69c983681089fb20e71129670cc3f192da3635a6ab161bac04f"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -197976,6 +197992,133 @@
       },
       "result": "assembled",
       "stage": "film"
+    },
+    {
+      "at": "2026-12-08T06:23:24.213750+00:00",
+      "detail": {
+        "categories": {
+          "consistency": 9.43,
+          "delivery": 10.0,
+          "mix": 13.59,
+          "pacing": 15.0,
+          "picture": 22.76,
+          "sync": 20.0
+        },
+        "film_quality_min": 80.0,
+        "film_sha256": "aaf12c9a80569742cea2ae1d03cb6eadbe7cc47278139f59bebefa4f50dcb27e",
+        "findings_by_fix": {
+          "listen": 13,
+          "regenerate_still": 17,
+          "remix": 8
+        },
+        "json_sha256": "25582469aeedd02b10444f17e783511b4607202bcfa2c62f2d12bb63838469d7",
+        "passed": true,
+        "path": "quality/film-01.json",
+        "score": 90.8,
+        "target": "film-01",
+        "unmeasured": 0
+      },
+      "result": "film_scored",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-08T06:41:27.532733+00:00",
+      "detail": {
+        "failed": [
+          "film-01:not_run:faces",
+          "film-01:not_run:identity",
+          "film-01:new_info",
+          "film-01:black_bars",
+          "film-01:hitches",
+          "film-01:margin"
+        ]
+      },
+      "result": "fail",
+      "stage": "qc"
+    },
+    {
+      "at": "2026-12-08T06:47:06.866173+00:00",
+      "detail": {
+        "categories": {
+          "consistency": 9.43,
+          "delivery": 10.0,
+          "mix": 10.0,
+          "pacing": 15.0,
+          "picture": 22.76,
+          "sync": 20.0
+        },
+        "film_quality_min": 80.0,
+        "film_sha256": "aaf12c9a80569742cea2ae1d03cb6eadbe7cc47278139f59bebefa4f50dcb27e",
+        "findings_by_fix": {
+          "listen": 13,
+          "regenerate_still": 17,
+          "remix": 215
+        },
+        "json_sha256": "4ec465a63bd26288c8fb60333c71c0570f92a8ff7c47c35c9d7151d72a37d9f3",
+        "passed": true,
+        "path": "quality/film-01.json",
+        "score": 87.2,
+        "target": "film-01",
+        "unmeasured": 0
+      },
+      "result": "film_scored",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-08T06:53:08.327672+00:00",
+      "detail": {
+        "categories": {
+          "consistency": 9.43,
+          "delivery": 10.0,
+          "mix": 15.0,
+          "pacing": 15.0,
+          "picture": 22.76,
+          "sync": 20.0
+        },
+        "film_quality_min": 80.0,
+        "film_sha256": "aaf12c9a80569742cea2ae1d03cb6eadbe7cc47278139f59bebefa4f50dcb27e",
+        "findings_by_fix": {
+          "listen": 13,
+          "regenerate_still": 17,
+          "remix": 69
+        },
+        "json_sha256": "471626b201ca3b63ef2b07ecb52a9e94d82fd490ea2e529e45a715c391cc1937",
+        "passed": true,
+        "path": "quality/film-01.json",
+        "score": 92.2,
+        "target": "film-01",
+        "unmeasured": 0
+      },
+      "result": "film_scored",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-08T06:58:41.487627+00:00",
+      "detail": {
+        "categories": {
+          "consistency": 9.43,
+          "delivery": 10.0,
+          "mix": 17.47,
+          "pacing": 15.0,
+          "picture": 22.76,
+          "sync": 20.0
+        },
+        "film_quality_min": 80.0,
+        "film_sha256": "aaf12c9a80569742cea2ae1d03cb6eadbe7cc47278139f59bebefa4f50dcb27e",
+        "findings_by_fix": {
+          "listen": 13,
+          "regenerate_still": 17,
+          "remix": 74
+        },
+        "json_sha256": "a555d6ccde42025b861eed64ef4276f8a19562341d29d0f7a09d62f8b8fadfc6",
+        "passed": true,
+        "path": "quality/film-01.json",
+        "score": 94.7,
+        "target": "film-01",
+        "unmeasured": 0
+      },
+      "result": "film_scored",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",
