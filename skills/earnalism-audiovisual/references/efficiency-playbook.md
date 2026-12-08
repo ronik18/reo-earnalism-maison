@@ -44,7 +44,7 @@ the skill or the plan, then generate the rest. Never assemble the whole film wit
    integration branch). A series root (`production/audiovisual/<series>/<chapter>`) is supported by `modal_requests.requests_dir`;
    an older checkout wrote the request under the series folder and nothing ran.
 2. The worst case reserves about US$2.87 a stills chunk until it settles; the actual chunk was about US$0.19 and 5 minutes. With
-   the US$42.50 month shared, request in waves of three (`max-parallel` 3) and let settled rows free headroom; one refusal for a
+   the month cap shared, request in waves of three (`max-parallel` 3) and let settled rows free headroom; one refusal for a
    cap is the ledger working.
 3. The workflow pushes ledger and request changes back to the branch. Pull before you request or settle; a conflict in
    `allowance-ledger.json` is merged by position and `run_id` (rows are a list; keep `indent=2`, no sort keys), never by taking one side.

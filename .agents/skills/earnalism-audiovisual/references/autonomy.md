@@ -28,7 +28,7 @@ Root runs these without asking while every figure fits the caps; each is logged 
 
 - **Modal:** only through the one route, `modal-request` and the `modal-jobs` workflow (`references/modal-route.md`), and only
   after the film is priced. Root may record the film's estimate (`film-estimate --record --by Claude`, a delegation, not the
-  owner's quote) when the first pass plus its 25 % reserve fits the title's US$10 and the month's US$42.50 left after
+  owner's quote) when the first pass plus its 25 % reserve fits the title's US$10 and the month cap's headroom left after
   the shared ledger (`modal-reconcile`, `modal-settle`). Cheapest sufficient GPU and fewest takes; stills 1 candidate, Wan 2 takes per shot as the recipe says; fixes only inside the reserve.
 - **Colab:** root builds the job, the notebook and the import. A Colab session runs in the owner's own signed-in Colab Pro account, which
   this environment cannot open, so a Colab job is prepared completely (`job ... --spec`, exchange staged, `import` command ready) and
@@ -61,7 +61,7 @@ The other items of that list below (packaging-pick, review, episodes --approve, 
 
 ## Still the owner's (stop, say what is needed, carry on with everything else)
 
-- Spending beyond the Modal/Colab delegation below: a job past a cap (Modal US$10 a title, US$42.50 a month), `--allow-wan-over`,
+- Spending beyond the Modal/Colab delegation below: a job past a cap (Modal US$10 a title, US$100 a month), `--allow-wan-over`,
   a new paid provider or plan, ElevenLabs or any other provider's spend. Caps are ceilings, never targets.
 - Publishing or posting anything, staging on Maison, social accounts, and any provider or account mutation.
 - Rights and clearance: source clearance, the publication policy, `publication_clearance`, narration approval and `--accept-*`.

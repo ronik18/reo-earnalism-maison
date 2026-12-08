@@ -7,7 +7,7 @@ Reserve means the job's forecast goes on the ledger when `job` builds it, before
 (60 CU unless the owner sets another number; বিচারক is 100), 100 CU per month across titles.
 
 **Modal instead of Colab** (any `stills`, `music`, `narration`, `film_clips`, `retouch` or `edit` step below; owner approval 29 Nov 2026, approved
-US$100; capped at US$42.50 a month shared by all titles (`modal_month_cap_usd` in rates.json),
+US$100; capped at US$100 a month shared by all titles (`modal_month_cap_usd` in rates.json),
 and US$10 per title (`modal_title_cap_usd`; the same US$10 for atithi, samapti and megh-o-roudra, `modal_title_cap_usd_overrides`)): build as for Colab, then `python3 -m eav.cli modal-request <job_id> --root R
 --colab-units <CU, 0 if none>`; root commits the request with the ledger and pushes the integration branch; the
 `modal-jobs` workflow runs it; then `modal-fetch` and `import`. It refuses when the month's Modal spend (the latest bill

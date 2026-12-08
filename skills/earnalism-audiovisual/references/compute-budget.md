@@ -315,7 +315,7 @@ variable `GITHUB_ACTIONS` is `true`: Modal runs only through the modal-jobs work
 `eav modal-request` and pushed to the integration branch.
 
 Modal is capped in dollars only (owner decisions of 26 and 29 November 2026), both figures read from
-`production/audiovisual/rates.json` (or `--rates`) and never defaulted: **US$42.50 per UTC calendar month**
+`production/audiovisual/rates.json` (or `--rates`) and never defaulted: **US$100 per UTC calendar month**
 (`modal_month_cap_usd`), shared by every Modal job of every title and session, and **US$10.00 per title over the
 title's whole life** (`modal_title_cap_usd`, the dollar value of the 60 CU title cap at $0.10/CU; keyed like the CU
 title cap, by `edition_id`), except where `modal_title_cap_usd_overrides` names the title's slug: owner, 29 Nov
@@ -350,14 +350,14 @@ bound and Modal does not bill as GPU time); a larger wall-clock figure is kept o
 pending row(s), else its one finished row still holding an estimate, or the row `--run` names
 (pending or finished). The row keeps its first estimate as `estimated_usd` and records
 `billed: true`; the caps always read the rows. Because the ledger is an estimate, it is not a hard
-dollar stop: **the owner keeps the Modal workspace spend limit at the month cap or less** (US$42.50, Modal's maximum). That
+dollar stop: **the owner keeps the Modal workspace spend limit at the month cap or less** (Modal's own Starter workspace limit of US$42.50 is a provider setting only the owner can raise). That
 limit is the hard backstop; without it, hold every Modal request.
 
 - Before contacting Modal, `modal-run` forecasts the worst case the function timeout allows,
   `(DEADLINE_SECONDS + 900) x USD_PER_S[GPU_FOR_KIND[kind]] x MODAL_OVERHEAD_FACTOR` (film_clips, retouch and
   edit: `modal_run.usd_forecast` of the build manifest, the longer hard stop + 900 s at the dearer GPU plus 4 cores
   and 48 GiB, x 1.25, from `modal_usd_per_hour`), and refuses (exit 3, naming spent, forecast and
-  remaining) if the month's spend plus that exceeds the month cap (US$42.50), or the title's lifetime Modal spend
+  remaining) if the month's spend plus that exceeds the month cap, or the title's lifetime Modal spend
   (every month, pending rows included) plus that exceeds the title cap (US$10.00). Hold and ask the owner; never run
   past either. A run that may still be going in the next UTC month (start + timeout + 1800 s of
   image build and queue) is checked against that month's cap too, and if it ends there its row
@@ -400,7 +400,7 @@ limit is the hard backstop; without it, hold every Modal request.
   Colab-only jobs still need `--units`.
 - `status` prints the Colab CU per title and month (including Colab work on jobs that moved to
   Modal) and
-  `modal: $X.XX of $42.50 this month (all titles: the latest bill, what settled after it and every open
+  `modal: $X.XX of $100 this month (all titles: the latest bill, what settled after it and every open
   forecast); title: $Y.YY of $6.00 (UTC month YYYY-MM; ...)`.
 - Narration, stills, music, film_clips, retouch and edit run on Modal (the last three on the GPU their
   build manifest prefers, A100 first with its L4 fallback, refused past the 3-hour function timeout:
@@ -479,7 +479,7 @@ Modal function as an in-memory secret (never written, printed or recorded). A ga
    nothing), one workflow run at a time across all branches (concurrency group `modal-jobs`) and one
    request at a time; it lists only `requested` requests and marks each `running` (with
    `running_at`) before the probe, so a request is never run twice. The hard backstop is the Modal
-   workspace spend limit, kept by the owner at the month cap or less (US$42.50, Modal's maximum).
+   workspace spend limit, kept by the owner at the month cap or less (Modal's own Starter workspace limit of US$42.50 is a provider setting only the owner can raise).
 3. **Fetch** (in the session, after pulling the branch): `eav modal-fetch <job_id> --root <title
    root> [--into <dir>]` lists and downloads every object under the request's prefix through
    api.cloudflare.com (the session proxy supplies the credential), refuses a missing, extra or
@@ -521,5 +521,5 @@ It is read-only and reports Modal spent against the month cap, ElevenLabs credit
 cap and it is before day 20. A film `fits` only when its `film-estimate` figure (passed as `--forecast`) is within the title cap and within the month's
 remaining room; a title with no estimate is listed as `no film estimate`. The report never enforces anything: the ledger reserve stays the only enforcer.
 
-Queue order: Bengali classics as serial parts first; Aesop volumes after, as free reach content. Revenue valve: film budget above US$42.50 only after the
+Queue order: Bengali classics as serial parts first; Aesop volumes after, as free reach content. Revenue valve: film budget above the month cap only after the
 owner raises Modal's workspace limit, and only while it is at most 25% of last month's net Pass revenue.

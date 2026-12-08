@@ -41,7 +41,7 @@ Label, licence and rights findings are never `auto` and never waivable.
 Only these are applied automatically: regenerate named shots through the existing automatic-fix route while `budget.reserve_used` stays
 inside the 25% reserve; re-mix; re-cut or re-time; re-run a deterministic stage. If a subprocess cannot be wired safely the loop prints the
 exact command list and says so. It never edits creative inputs, never approves or waives anything, and never exceeds the Modal US$10 per
-title and US$42.50 per month caps, the Colab caps or the ElevenLabs caps. Spending still goes through the integration line's modal-jobs
+title and US$100 per month caps, the Colab caps or the ElevenLabs caps. Spending still goes through the integration line's modal-jobs
 workflow and the existing quote/ledger path.
 
 ## The five stops

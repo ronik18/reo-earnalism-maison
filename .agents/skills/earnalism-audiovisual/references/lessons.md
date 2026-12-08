@@ -311,3 +311,42 @@ transcript, and the orchestrating session's retrospective. Tags: **verified** (s
 - **Owner-only reminders**, so no round waits on a question root may answer: review hand-off and verdicts, `episodes --approve`, `packaging-pick`, a certain
   gate fail's `--override-fail`, spend past a cap, publishing and rights stay with the owner; root decides the judgement calls of `autonomy.md` without waiting
   and logs them. Stills picks stay a recommendation until the backtest passes, unless the owner delegates them in words.
+
+## 8 Dec 2026: the first identity-gate run with anchors, and the defect census (film 1 "Thakurda")
+
+Verified this day (gate output, sheets and the full stills on disk):
+
+- **The identity gate crops one face per shot and slot, and in multi-person shots it can crop a neighbour.** The first run with anchors failed 34 shots at once.
+  Of the 34, three were first judged "real defects" from the sheet crops (f01s005-15, f01s011-11, f01s015-5) and all three were wrong: the full stills show
+  Kailas (white hair, white moustache) and the young narrator correctly, and the gate had cropped a neighbour or an older suppliant (in f01s027-9 the kailas and
+  narrator crops were swapped). **Rule: never rule "defect" or "stands" from a sheet crop alone. Open the full still (or the frame) of every failing shot whose
+  `bible_refs` names a second person, a group (neighbours, suppliants, friend) or a crowd, and judge the right face there.** Queued for root: the sheet shows the
+  full-frame thumbnail beside the crop and marks a shot "crop uncertain" when other named characters are present.
+- **Stale "FIRST CUT ONLY ... redo pending" overrides hide what was fixed and what was not.** Eight such overrides were in `picks/gate-overrides.json`. Checking each
+  against the current still on 8 Dec: f01s004-5, f01s006-1, f01s012-3 and f01s024-10 had already been redone and now match the bible (so the file claimed four
+  defects that no longer existed); f01s023-11 (tan turban), f01s021-11 (no formal pagri and jamajora) and f01s025-8 (bun and ochre sari) were still wrong; and two
+  defects were not in the file at all (f01s019-12 bald, goatee, no moustache; f01s014-9 Wan clip with a ballooning brass pan). **Rule: a first-cut override records the
+  sha256 of the still it judged, and a redo (or any new still) re-opens it; before a film is called ready, run a defect census that compares every flagged shot's
+  current image with the bible's `appearance` / `appearance_formal` and `formal_when`.** Queued for root: the sha in the override and a check that refuses a
+  mismatch.
+- **Run the identity gate when stills are picked, not at film assembly.** The first film run with anchors stopped after two minutes with 34 fails; reviewing 13
+  sheets then cost more than reviewing them per scene as the stills were picked. `facegate` and the identity gate belong in the picks round.
+- **The bible and the prompts must say the same thing.** The bible gives Kailas "a smooth clean-shaven chin ... white moustache"; the anchor (f01s010-6) and most
+  stills carry a tiny white goatee, and the redo prompt lead named it. One source: build every still prompt lead from the bible's `appearance` string (or change
+  the bible through the owner), and name the moustache and chin explicitly in the lead, because FLUX gives a bald crown, a goatee and no moustache when told less
+  (f01s019-12).
+- **Formal costume is scene-bound** (`formal_when`: f01s020-f01s023, and f01s024 where the text keeps him formal): the formal stills must show the white pagri and
+  the white silk jamajora. Two shots (f01s021-11 from behind, f01s023-11) came back in ochre or tan.
+- **Do not ask Wan to move thin brass objects.** f01s014-9's pans ballooned into a platter-sized disc when the prompt said the beam trembles and settles. Prompt the
+  person's small movement and write that the balance and its pans stay completely still.
+- **A motion-gate stop can be a real action, so look before overriding.** f01s028-5-t4-c1 failed on spikes at frames 96-116; the frames were the two men walking into
+  a bright doorway and a light flare brightening (no tear, no morph) and the shot uses about 107 frames, so most flagged frames were trimmed. The override states
+  that review. Check the used span (shot length times fps) before judging frames past it.
+- **The Modal-side stills gate did not run its face, hand and period checks** (models and scipy missing in the job image: "did not run"). Local `facegate` and a
+  visual review carried the picks. Queued for root: make the Modal job fail loudly, not report "did not run", when a gate dependency is missing.
+- **Caps (owner, 8 Dec 2026):** the US$42.50 month cap is lifted (`modal_month_cap_usd` 100 in rates.json); per-title caps stand (US$10; Thakurda's override 48.0
+  with the owner's quotes). Modal's own Starter workspace limit of US$42.50 is provider-side and only the owner can raise it: a job can fail there while the
+  ledger still has room. Say so in the plan, not after the failure.
+- **Git hygiene in a media tree.** `git add -A` over `production/audiovisual` hangs on about 1 GB of untracked media and can leave `.git/index.lock`; use targeted adds
+  and keep regenerable caches in `.gitignore`. Merge the workflow bot's `modal-jobs: ... running/done` commits (`git fetch` then `git merge FETCH_HEAD`) before
+  every push. Identity-gate cache files change while a film runs: commit them after the run, not during.

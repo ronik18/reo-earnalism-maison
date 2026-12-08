@@ -330,7 +330,7 @@ worst case first, the minimum plan's figure for information.
 
 Cap sources (never typed into make code; a test greps `eav/make*.py` for the literals):
 
-- Modal: `budget.modal_caps(rates, slug, known_title_slugs)` over `rates.json`: `modal_month_cap_usd` (US$42.50) and
+- Modal: `budget.modal_caps(rates, slug, known_title_slugs)` over `rates.json`: `modal_month_cap_usd` (US$100, owner 8 Dec 2026) and
   `modal_title_cap_usd` (US$10, with `modal_title_cap_usd_overrides` per title). Spend from the shared ledger
   (`modal_spent`, `modal_title_usd`).
 - Colab: `budget.MONTH_CAP` per month and `budget.title_cap(ledger, slug, title_caps)`, i.e. `title-caps.json` beside the
