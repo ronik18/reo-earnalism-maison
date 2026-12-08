@@ -72,3 +72,5 @@ production/audiovisual/*/series-ch01/qc/
 production/audiovisual/thakurda/sfx/*.wav
 production/audiovisual/thakurda/music/music-*-vcsl/*.wav
 production/audiovisual/thakurda/jobs/music-*-vcsl/outputs/*.wav
+# full-film review copies (over GitHub's 100 MB file limit; the master is ignored too)
+production/audiovisual/*/review/film-*-review-*.mp4
