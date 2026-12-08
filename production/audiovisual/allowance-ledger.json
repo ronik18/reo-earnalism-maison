@@ -3953,21 +3953,31 @@
     "job_id": "bharat-ch01-stills-f01-v2-c6of7",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
-    "units": 2.9637333333333333,
+    "units": 0.0,
     "state": "reserved",
     "forecast_units": 2.9637333333333333,
     "edition_id": "x-series-bharat-crossroads-ch01",
-    "root": "bharat-crossroads/series-ch01"
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 2.9637333333333333,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-08T19:47:17+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "bharat-ch01-stills-f01-v2-c7of7",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
-    "units": 2.9637333333333333,
+    "units": 0.0,
     "state": "reserved",
     "forecast_units": 2.9637333333333333,
     "edition_id": "x-series-bharat-crossroads-ch01",
-    "root": "bharat-crossroads/series-ch01"
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 2.9637333333333333,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-08T19:47:18+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "film-clips-thakurda-take4",
@@ -5604,6 +5614,22 @@
         "at": "2026-12-08T19:13:03+00:00",
         "status": "ok",
         "settled_at": "2026-12-08T19:24:59.903059+00:00"
+      },
+      {
+        "run_id": "bharat-ch01-stills-f01-v2-c6of7#1",
+        "job_id": "bharat-ch01-stills-f01-v2-c6of7",
+        "usd": 2.8685349999999996,
+        "seconds": 0.0,
+        "at": "2026-12-08T19:47:17+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "bharat-ch01-stills-f01-v2-c7of7#1",
+        "job_id": "bharat-ch01-stills-f01-v2-c7of7",
+        "usd": 2.8685349999999996,
+        "seconds": 0.0,
+        "at": "2026-12-08T19:47:18+00:00",
+        "status": "pending"
       }
     ]
   }
