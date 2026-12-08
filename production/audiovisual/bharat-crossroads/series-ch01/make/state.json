@@ -11,13 +11,9 @@
       "status": "passed"
     },
     "G2": {
-      "evidence": {
-        "at": "2026-12-07T19:44:11.064455+00:00",
-        "result": "quote_decided",
-        "stage": "make"
-      },
+      "evidence": null,
       "standing": false,
-      "status": "passed"
+      "status": "open"
     },
     "G3": {
       "evidence": null,
@@ -44,28 +40,28 @@
     "cast": {
       "path": "make/inputs/cast.json",
       "schema": "eav.cast-proposal/1",
-      "sha256": "2d3ce77530829f86f29e33a11733cc5d32c07565e8e5b16f4c380d12093156a3",
-      "status": "confirmed",
+      "sha256": "0b06f5b3a7de896bbc03ff05c548716fedf8538558d066b628765c4f14b3780f",
+      "status": "proposed",
       "version": "1"
     },
     "score_arc": {
       "path": "make/inputs/score-arc.json",
       "schema": "eav.score-arc/1",
       "sha256": "cf31160b8f7a76c1b3c7d8f7961eeafe57acd7b9933efc4334d65df57584ade0",
-      "status": "confirmed",
+      "status": "proposed",
       "version": "1"
     },
     "style_pack": {
       "path": "make/inputs/style-pack.json",
       "schema": "eav.style-pack-choice/1",
-      "sha256": "4483b4d75ac0c176d3405a693faf9a45d40ea2930d93a31eec85ac34e52f3f7e",
+      "sha256": "69f942a47865ee85527147177cfd120a359f9eb26bb39b4bcf3fef56b7615966",
       "status": "confirmed",
       "version": "1"
     },
     "treatment": {
       "path": "make/inputs/treatment.json",
       "schema": "eav.treatment/1",
-      "sha256": "edf476fc4adeff50a5bd63b5c17c5d027596e5d542fff8cd77b6df353797227c",
+      "sha256": "165f34fab3174d2aa996576b09ea10f2d0f25e1784161be597e8f627bb3f11b0",
       "status": "confirmed",
       "version": "1"
     }
@@ -79,23 +75,14 @@
     }
   ],
   "mode": "real",
-  "narration": {
-    "en": {
-      "action": "await",
-      "job": null,
-      "order": 1,
-      "round": 1,
-      "score": null
-    }
-  },
   "quote": {
-    "basis": "provisional",
+    "basis": "measured",
     "complete": false,
-    "decided_sha256": "91d2fcfc729337fc4e197b9c415e97f626f454fdc918f307880e2a5598a6e028",
+    "decided_sha256": null,
     "path": "make/quote.json",
-    "sha256": "91d2fcfc729337fc4e197b9c415e97f626f454fdc918f307880e2a5598a6e028"
+    "sha256": "ef7a35d5923428f28a4a5f0b6c37ab8e6dbabbf6e13017978169eb6082a2d803"
   },
-  "run_id": "fcd1f41384d4",
+  "run_id": "7e5d0b87eac7",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
@@ -114,7 +101,7 @@
     },
     "sha256": "85bb8cf03f2c88d28f297819e53bc857c88fd07bf594eb37da378a4211cfca13"
   },
-  "stage": "narration",
+  "stage": "quote",
   "stages": {
     "film": {
       "at": null,
@@ -132,7 +119,7 @@
       "at": "2026-12-07T19:44:16.199972+00:00",
       "attempts": 2,
       "run_id": "c901a10b035c",
-      "status": "waiting"
+      "status": "pending"
     },
     "plan": {
       "at": "2026-12-07T17:20:10.594580+00:00",
@@ -147,10 +134,10 @@
       "status": "pending"
     },
     "quote": {
-      "at": "2026-12-07T19:43:52.762659+00:00",
-      "attempts": 5,
-      "run_id": "8e78641cecf9",
-      "status": "done"
+      "at": "2026-12-08T12:51:05.558677+00:00",
+      "attempts": 7,
+      "run_id": "7e5d0b87eac7",
+      "status": "waiting"
     },
     "source": {
       "at": null,
@@ -172,11 +159,12 @@
     }
   },
   "title_slug": "bharat-crossroads-ch01",
-  "updated_at": "2026-12-07T19:57:43.436812+00:00",
+  "updated_at": "2026-12-08T12:51:06.745110+00:00",
   "waiting": {
     "gate": null,
-    "next": "Root (the integration line) voices order make/narration/order-001.json (43 take(s), at most 19599 credits): python3 -m eav.cli eleven reserve --ledger <elevenlabs-ledger.json> --plan /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/make/narration/takes-film-01/takes-plan.json --scripts <scripts> --remaining <credits left> --order /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/make/narration/order-001.json; then issue, generate and settle each take, and python3 -m eav.cli import-take film-01 --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --manifest /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/make/narration/takes-film-01/takes-plan.json --scripts <scripts> --audio <audio> --engine elevenlabs --model eleven_v3 --eleven-ledger <elevenlabs-ledger.json>. make never reserves, issues, settles or imports",
-    "on": "root",
-    "stage": "narration"
+    "input": "cast",
+    "next": "The owner confirms the cast: make proposes en: narrator narrator; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --slot cast, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --slot cast --record --sha 0b06f5b3a7de896bbc03ff05c548716fedf8538558d066b628765c4f14b3780f --by <owner> --quote \"<the owner's words>\"",
+    "on": "owner",
+    "stage": "quote"
   }
 }
