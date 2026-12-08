@@ -3456,7 +3456,29 @@ def _scene_picks(rec, t, sid) -> dict:
                 raise Stop(f"picked still {c['file']} changed since it was picked",
                            f"{PROG} pick --root {rec.root} --job {j['job_id']} --choices <json>")
             out[key] = {"path": src, "sha256": c["sha256"], "job_id": j["job_id"], "candidate": c.get("candidate")}
+            ret = _live_pick_retouch(rec, t, j["job_id"], c)
+            if ret is not None:   # the film and the gates see the retouched still, never the defective pick
+                out[key] = {**out[key], "path": ret[0], "sha256": ret[1], "retouch": ret[2], "picked_path": src}
     return out
+
+
+def _live_pick_retouch(rec, t, job_id, choice):
+    """(path, sha256, retouch artifact path) of the newest live `retouch` of exactly this pick (same import job, made from
+    this pick's sha256, <key>--c<n> named by its candidate), else None. A retouched file that is missing or no longer
+    matches its recorded sha256 stops the film like any picked still that changed."""
+    stem = Path(choice["file"]).stem
+    chain = [a for a in _retouches(rec, t, stem)
+             if not a["undone"] and a["meta"].get("source_job_id") == job_id
+             and a["meta"].get("source_sha256") == choice["sha256"]]
+    if not chain:
+        return None
+    head = chain[-1]
+    path = rec.root / head["path"]
+    if not path.is_file() or sha256_file(path) != head["sha256"]:
+        raise Stop(f"retouched still {head['path']} is missing or no longer matches its recorded sha256; retouches are "
+                   "never edited by hand", f"Restore it from git, or retire it: {PROG} retouch-undo {stem} --root "
+                   f"{rec.root} --target {t} --reason \"<why>\"")
+    return path, head["sha256"], head["path"]
 
 
 def _still_shots(sp) -> list:
@@ -6580,6 +6602,20 @@ def _bible_anchors(rec) -> tuple:
     return {c: v["anchor_file"] for c, v in chars.items() if isinstance(v, dict) and isinstance(v.get("anchor_file"), dict)}, None
 
 
+def _group_characters(rec) -> set:
+    """Characters of the world bible that are a crowd or a group, never one face: no anchor_file and either
+    "identity": "group" or an "anchor" text that says so ("none: a group ..."). No single anchor can judge them, so the
+    identity gate leaves them out and says nothing is not run for them (adopted 8 Dec 2026, lessons.md); the face gate
+    still judges every face in the frame."""
+    bible = rec.root / "specs" / "world-bible.json"
+    try:
+        chars = _json(bible).get("characters") or {} if bible.is_file() else {}
+    except (OSError, ValueError):
+        return set()
+    return {c for c, v in chars.items() if isinstance(v, dict) and not v.get("anchor_file")
+            and (v.get("identity") == "group" or str(v.get("anchor") or "").lower().startswith("none: a group"))}
+
+
 def _scene_identity(rec, t, sid, media) -> dict:
     """Run the character-consistency gate over one scene's media (the face media of the cut, or the current picks):
     each shot's bible_refs from its shot plan, joined with its media. Returns {"judged", "not_run", "fails" [override
@@ -6589,7 +6625,8 @@ def _scene_identity(rec, t, sid, media) -> dict:
     plan = rec.root / "film" / t / "shots" / f"{sid}.json"
     if not plan.is_file():
         return res
-    refs = {s.get("n"): list(s.get("bible_refs") or []) for s in _json(plan).get("shots") or []
+    groups = _group_characters(rec)
+    refs = {s.get("n"): [c for c in s.get("bible_refs") or [] if c not in groups] for s in _json(plan).get("shots") or []
             if s.get("motion") != "sketch"}   # a pencil illustration is not judged against a photographic anchor
     by_shot = {}
     for m in media:

@@ -39,5 +39,9 @@
  "faces:f01s008-3": {
   "reason": "Viewed the still and qc/faces/f01s008/f01s008-3.faces.png: all three men have open eyes with clear dark pupils; the gate's 'close-up eye with no pupil' fired on the left man's wide eye (false alarm, the pupil is there, with its highlight). Recorded by root as a delegated call; the owner may reverse.",
   "sha256": "732df5e3e692265f97d313ca99a03690c6627db88111ed92379809646fc545bd"
+ },
+ "faces:f01s028-8": {
+  "reason": "Viewed qc/faces/f01s028/f01s028-8.faces.png: the red box sits on strands of the white beard, not on an eye; both eyes of the old man in the close-up have one clear pupil each (false alarm). Recorded by root as a delegated call; the owner may reverse.",
+  "sha256": "1e0395dd0e71e3eec7ad81f86004a374193cf6812aa6d6a9c776d2dcbf115d0d"
  }
 }
