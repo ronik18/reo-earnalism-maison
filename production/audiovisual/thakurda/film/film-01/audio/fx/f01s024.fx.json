@@ -1,0 +1,45 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/soft-sobbing.wav",
+   "sfx": "soft sobbing",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 3.557,
+   "gain_db": -42.88,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/soft-sobbing.wav",
+   "sfx": "soft sobbing",
+   "at": 11.065,
+   "start": 0.0,
+   "dur": 14.142,
+   "gain_db": -42.88,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/sparrow-chirping.wav",
+   "sfx": "sparrow chirping",
+   "at": 35.257,
+   "start": 0.0,
+   "dur": 11.315,
+   "gain_db": -42.88,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/carriage-wheels.wav",
+   "sfx": "carriage wheels",
+   "at": 3.407,
+   "dur": 5.096,
+   "gain_db": -39.88,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

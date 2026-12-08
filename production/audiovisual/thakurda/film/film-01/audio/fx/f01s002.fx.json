@@ -1,0 +1,35 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+   "sfx": "lamp flame",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 26.846,
+   "gain_db": -41.35,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/crowd-murmur.wav",
+   "sfx": "crowd murmur",
+   "at": 29.331,
+   "start": 0.0,
+   "dur": 10.586,
+   "gain_db": -41.35,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-snuffed.wav",
+   "sfx": "lamp snuffed",
+   "at": 39.767,
+   "dur": 1.86,
+   "gain_db": -38.35,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

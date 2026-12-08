@@ -1,0 +1,43 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/day-room-tone.wav",
+   "sfx": "day room tone",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 70.45,
+   "gain_db": -40.77,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/cannon-fire.wav",
+   "sfx": "cannon fire",
+   "at": 9.354,
+   "dur": 4.44,
+   "gain_db": -37.77,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/bird-chirp.wav",
+   "sfx": "bird chirp",
+   "at": 14.044,
+   "dur": 1.8,
+   "gain_db": -37.77,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/rockfall.wav",
+   "sfx": "rockfall",
+   "at": 38.02,
+   "dur": 6.4,
+   "gain_db": -37.77,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

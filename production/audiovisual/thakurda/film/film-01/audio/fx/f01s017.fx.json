@@ -1,0 +1,34 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+   "sfx": "lane ambience",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 37.25,
+   "gain_db": -42.53,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/distant-thunder.wav",
+   "sfx": "distant thunder",
+   "at": 10.48,
+   "dur": 1.563,
+   "gain_db": -39.53,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/pen-scratching.wav",
+   "sfx": "pen scratching",
+   "at": 25.922,
+   "dur": 3.819,
+   "gain_db": -39.53,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

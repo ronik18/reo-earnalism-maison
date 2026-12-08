@@ -1,0 +1,25 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+   "sfx": "lane ambience",
+   "at": 31.359,
+   "start": 0.0,
+   "dur": 19.135,
+   "gain_db": -42.85,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/low-mens-chuckles.wav",
+   "sfx": "low men's chuckles",
+   "at": 58.274,
+   "start": 0.0,
+   "dur": 13.29,
+   "gain_db": -42.85,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": []
+}

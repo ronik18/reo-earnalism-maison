@@ -1,0 +1,45 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+   "sfx": "lamp flame",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 6.163,
+   "gain_db": -40.78,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+   "sfx": "lamp flame",
+   "at": 25.412,
+   "start": 0.0,
+   "dur": 3.083,
+   "gain_db": -40.78,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/crowd-murmur.wav",
+   "sfx": "crowd murmur",
+   "at": 36.451,
+   "start": 0.0,
+   "dur": 13.258,
+   "gain_db": -40.78,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+   "sfx": "lane ambience",
+   "at": 49.009,
+   "start": 0.0,
+   "dur": 41.58,
+   "gain_db": -40.78,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": []
+}

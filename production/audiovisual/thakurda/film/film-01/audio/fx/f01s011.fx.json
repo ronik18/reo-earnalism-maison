@@ -1,0 +1,35 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/day-room-tone.wav",
+   "sfx": "day room tone",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 84.455,
+   "gain_db": -41.25,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+   "sfx": "lamp flame",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 11.475,
+   "gain_db": -41.25,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/fingers-tapping-wood.wav",
+   "sfx": "fingers tapping wood",
+   "at": 25.532,
+   "dur": 2.187,
+   "gain_db": -38.25,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

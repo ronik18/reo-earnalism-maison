@@ -1,0 +1,34 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+   "sfx": "lane ambience",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 45.541,
+   "gain_db": -41.01,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/footsteps-on-brick.wav",
+   "sfx": "footsteps on brick",
+   "at": 22.672,
+   "dur": 4.128,
+   "gain_db": -38.01,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/footsteps-on-brick.wav",
+   "sfx": "footsteps on brick",
+   "at": 35.226,
+   "dur": 2.361,
+   "gain_db": -38.01,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

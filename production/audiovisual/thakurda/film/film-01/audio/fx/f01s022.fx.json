@@ -1,0 +1,34 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/noon-hush-distant-crow-cicada.wav",
+   "sfx": "noon hush (distant crow, cicada)",
+   "at": 38.048,
+   "start": 0.0,
+   "dur": 15.718,
+   "gain_db": -40.82,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/horse-stamp-and-harness.wav",
+   "sfx": "horse stamp and harness",
+   "at": 23.412,
+   "dur": 2.703,
+   "gain_db": -37.82,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/horse-harness-jingle.wav",
+   "sfx": "horse harness jingle",
+   "at": 38.598,
+   "dur": 3.89,
+   "gain_db": -37.82,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

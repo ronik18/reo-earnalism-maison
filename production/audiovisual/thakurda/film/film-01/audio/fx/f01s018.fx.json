@@ -1,0 +1,25 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+   "sfx": "lane ambience",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 66.182,
+   "gain_db": -40.74,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamp-flame.wav",
+   "sfx": "lamp flame",
+   "at": 24.384,
+   "start": 0.0,
+   "dur": 4.255,
+   "gain_db": -40.74,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": []
+}

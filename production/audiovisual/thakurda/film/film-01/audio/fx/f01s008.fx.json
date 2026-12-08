@@ -1,0 +1,25 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/crowd-murmur.wav",
+   "sfx": "crowd murmur",
+   "at": 19.368,
+   "start": 0.0,
+   "dur": 10.928,
+   "gain_db": -41.86,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/paper-rustle.wav",
+   "sfx": "paper rustle",
+   "at": 30.146,
+   "dur": 2.216,
+   "gain_db": -38.86,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

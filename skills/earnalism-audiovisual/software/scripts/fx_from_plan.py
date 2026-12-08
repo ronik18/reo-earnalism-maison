@@ -6,8 +6,9 @@ placed over that shot. This script turns the plan into the placement:
 
   * a sound's file is its name lower-cased, apostrophes dropped, every other run of non-alphanumerics one hyphen
     (`low men's chuckles` -> `low-mens-chuckles.wav`);
-  * a file of at least BED_MIN_S seconds is an ambience bed: consecutive shots that list it (gaps up to MERGE_GAP_S)
-    share one entry from the first shot's start to the last shot's end, faded in/out, chained when longer than the file;
+  * a file of at least BED_MIN_S seconds is an ambience bed: shots that list it (gaps up to BED_BRIDGE_S) share one
+    entry, a run near the scene edge reaching it (EDGE_FILL_S), so ambience covers most of the scene;
+    one entry from the first shot's start to the last shot's end, faded in/out, chained when longer than the file;
   * a shorter file is foley: one entry from just after each listing shot starts, as long as the sound or the shot;
   * levels are relative to the scene's own narration (RMS of its voiced frames), so the sounds sit under the voice
     whatever the voice level: ambience `--amb-below` dB, foley `--foley-below` dB under it. The cue's
@@ -28,6 +29,7 @@ from pathlib import Path
 import numpy as np
 
 BED_MIN_S, MERGE_GAP_S, CHAIN_OVERLAP_S = 30.0, 1.0, 2.0
+BED_BRIDGE_S, EDGE_FILL_S = 8.0, 6.0   # a bed carries across a gap this short (ambience rarely stops mid-scene); a run within this of the scene edge reaches it
 FADE_IN_S, FADE_OUT_S = 1.2, 1.5
 
 
@@ -83,8 +85,19 @@ def bed_entries(path: Path, run: tuple, file_s: float, scene_s: float, gain: flo
     return out
 
 
-def build(shot_plan: dict, files: dict, voice_db: float, amb_below: float, foley_below: float) -> tuple:
-    """(fx dict, missing names). `files` maps sound name -> (Path, seconds) for the names that have a file."""
+def dominant_bed(fx: dict):
+    """The ambience name that covers most of a scene's fx, or None."""
+    cover = {}
+    for e in fx.get("ambience") or []:
+        cover[e["sfx"]] = cover.get(e["sfx"], 0.0) + e["dur"]
+    return max(cover, key=cover.get) if cover else None
+
+
+def build(shot_plan: dict, files: dict, voice_db: float, amb_below: float, foley_below: float,
+          fallback: tuple = None) -> tuple:
+    """(fx dict, missing names). `files` maps sound name -> (Path, seconds) for the names that have a file.
+    `fallback` = (name, path, seconds): a bed laid under the whole scene when its plan lists no ambience, so the film
+    never drops to silence (the previous scene's dominant bed: the place does not change on a cut)."""
     scene_s = float(shot_plan["seconds"])
     by_name, missing = {}, []
     for sh in sorted(shot_plan["shots"], key=lambda s: s["n"]):
@@ -98,7 +111,12 @@ def build(shot_plan: dict, files: dict, voice_db: float, amb_below: float, foley
     for name, spans in by_name.items():
         path, secs = files[name]
         if secs >= BED_MIN_S:
-            for run in merge_runs(spans):
+            runs = merge_runs(spans, BED_BRIDGE_S)
+            if runs[0][0] <= EDGE_FILL_S:
+                runs[0] = (0.0, runs[0][1])
+            if scene_s - runs[-1][1] <= EDGE_FILL_S:
+                runs[-1] = (runs[-1][0], scene_s)
+            for run in runs:
                 amb += bed_entries(path, run, secs, scene_s, voice_db - amb_below, name)
         else:
             for a, b in spans:
@@ -108,6 +126,9 @@ def build(shot_plan: dict, files: dict, voice_db: float, amb_below: float, foley
                     foley.append({"path": str(path), "sfx": name, "at": round(at, 3), "dur": round(dur, 3),
                                   "gain_db": round(voice_db - foley_below, 2), "fin": 0.02,
                                   "fout": round(min(0.6, dur / 2), 3)})
+    if not amb and fallback:
+        name, path, secs = fallback
+        amb = bed_entries(path, (0.0, scene_s), secs, scene_s, voice_db - amb_below, name)
     key = lambda e: e["at"]
     return {"ambience": sorted(amb, key=key), "foley": sorted(foley, key=key)}, missing
 
@@ -128,7 +149,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     sfx = Path(a.sfx)
     stems = {p.stem: p for p in sfx.glob("*.wav")}
-    bad = {}
+    bad, prev_bed = {}, None
     for plan_path in sorted((film / "shots").glob("*.json")):
         if plan_path.name.endswith((".input.json", ".timing.json")) or ".input" in plan_path.name:
             continue
@@ -141,7 +162,11 @@ def main() -> int:
                  for n in names if sound_file_stem(n) in stems}
         voice = film / "voice" / f"{sid}.wav"
         vdb = voiced_rms_db(voice)
-        fx, missing = build(plan, files, vdb, a.amb_below, a.foley_below)
+        fb = None
+        if prev_bed and sound_file_stem(prev_bed) in stems:
+            fb = (prev_bed, stems[sound_file_stem(prev_bed)], wav_seconds(stems[sound_file_stem(prev_bed)]))
+        fx, missing = build(plan, files, vdb, a.amb_below, a.foley_below, fb)
+        prev_bed = dominant_bed(fx) or prev_bed
         for n in missing:
             bad.setdefault(n, []).append(sid)
         (out / f"{sid}.fx.json").write_text(json.dumps(fx, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -1,0 +1,71 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/crowd-murmur.wav",
+   "sfx": "crowd murmur",
+   "at": 16.321,
+   "start": 0.0,
+   "dur": 5.706,
+   "gain_db": -41.14,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/night-crickets.wav",
+   "sfx": "night crickets",
+   "at": 40.023,
+   "start": 0.0,
+   "dur": 6.555,
+   "gain_db": -41.14,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/temple-bell.wav",
+   "sfx": "temple bell",
+   "at": 0.25,
+   "dur": 2.767,
+   "gain_db": -38.14,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/cloth-tearing.wav",
+   "sfx": "cloth tearing",
+   "at": 28.987,
+   "dur": 1.563,
+   "gain_db": -38.14,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/shehnai.wav",
+   "sfx": "shehnai",
+   "at": 40.573,
+   "dur": 4.185,
+   "gain_db": -38.14,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lamps-catching.wav",
+   "sfx": "lamps catching",
+   "at": 46.428,
+   "dur": 6.0,
+   "gain_db": -38.14,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/silver-threads-falling.wav",
+   "sfx": "silver threads falling",
+   "at": 53.328,
+   "dur": 3.8,
+   "gain_db": -38.14,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

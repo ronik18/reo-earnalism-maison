@@ -1,0 +1,44 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/distant-morning-birds-quiet-lane.wav",
+   "sfx": "distant morning birds, quiet lane",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 12.584,
+   "gain_db": -41.3,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/pigeons-cooing.wav",
+   "sfx": "pigeons cooing",
+   "at": 45.206,
+   "start": 0.0,
+   "dur": 2.0,
+   "gain_db": -41.3,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/brass-balance-creak.wav",
+   "sfx": "brass balance creak",
+   "at": 8.343,
+   "dur": 3.841,
+   "gain_db": -38.3,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/brass-balance-creak.wav",
+   "sfx": "brass balance creak",
+   "at": 31.186,
+   "dur": 4.0,
+   "gain_db": -38.3,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

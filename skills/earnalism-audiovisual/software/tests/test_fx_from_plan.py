@@ -33,6 +33,13 @@ class FxFromPlanTest(unittest.TestCase):
         self.assertAlmostEqual(out["foley"][0]["gain_db"], -43.0)
         self.assertGreaterEqual(out["foley"][0]["at"], 6.0)
 
+    def test_scene_without_a_bed_takes_the_fallback_bed(self):
+        plan = {"seconds": 10.0, "shots": [{"n": 1, "start": 0.0, "end": 10.0, "sound": {"sfx": []}}]}
+        out, _ = fx.build(plan, {}, -20.0, 26.0, 23.0, ("day room tone", Path("/x/day.wav"), 95.0))
+        self.assertEqual(out["ambience"][0]["sfx"], "day room tone")
+        self.assertAlmostEqual(out["ambience"][0]["at"] + out["ambience"][0]["dur"], 10.0)
+        self.assertEqual(fx.dominant_bed(out), "day room tone")
+
     def test_bed_longer_than_file_is_chained(self):
         plan = {"seconds": 60.0, "shots": [{"n": 1, "start": 0.0, "end": 60.0, "sound": {"sfx": ["rain"]}}]}
         out, _ = fx.build(plan, {"rain": (Path("/x/rain.wav"), 35.0)}, -20.0, 26.0, 23.0)
