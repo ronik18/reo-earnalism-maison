@@ -56,18 +56,24 @@
    "text": "Learn with tracks, quizzes and certificates."
   },
   {
-   "start_s": 34.3,
+   "start_s": 34.12,
    "end_s": 38.0,
    "language": "en",
    "voice": "en_tisha",
    "text": "A growing library, plus science and curious facts."
   },
   {
-   "start_s": 38.3,
+   "start_s": 38.6,
    "end_s": 42.0,
    "language": "en",
    "voice": "en_tisha",
    "text": "theearnalism. Start reading free."
   }
- ]
+ ],
+ "produced": {
+  "job": "brand-trailer-narration-9af73d3b",
+  "files": "production/social/trailer/narration/line-01.wav … line-09.wav on claude/wonderful-bardeen-s9k90x",
+  "modal_usd": 0.0906,
+  "mix": "each line loudness-normalised to -16 LUFS, placed at its start (line 8 at 34.12 s, line 9 at 38.60 s so neither overruns), summed, then -14 LUFS / -1.5 dBTP for the whole track"
+ }
 }
