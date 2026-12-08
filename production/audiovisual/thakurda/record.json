@@ -217406,6 +217406,20 @@
       },
       "path": "film_clips/film-clips-thakurda-take10/clips/f01s025-8-t4.motion.json",
       "sha256": "fe541ec654732f2a80b36a303fd7778000162c75276769191e7d77e7fb2739d2"
+    },
+    {
+      "bytes": 58358,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.4149333333333334,
+        "inputs_zip": "jobs/stills-thakurda-defects2/inputs.zip",
+        "job_id": "stills-thakurda-defects2",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-thakurda-defects2/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-thakurda-defects2/stills.ipynb",
+      "sha256": "e04a2368d13fad281e216e349e5c5faaaa5f1372abd9134c9be273db3f6026d2"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -236899,6 +236913,32 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-08T16:47:50.662708+00:00",
+      "detail": {
+        "forecast_units": 1.4149333333333334,
+        "job_id": "stills-thakurda-defects2",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T16:47:50.919165+00:00",
+      "detail": {
+        "job_id": "stills-thakurda-defects2",
+        "kind": "stills",
+        "scenes": [
+          "f01s019",
+          "f01s021",
+          "f01s023",
+          "f01s025"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
