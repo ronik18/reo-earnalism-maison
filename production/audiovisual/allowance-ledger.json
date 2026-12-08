@@ -4008,7 +4008,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5205333333333333,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -4016,14 +4016,16 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-08T15:12:30+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.063778,
+    "cu_equivalent": 0.64
   },
   {
     "job_id": "film-clips-thakurda-take6",
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 2.6487499999999997,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -4031,6 +4033,23 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-08T15:12:49+00:00",
+    "modal_runs_issued": 1,
+    "usd": 1.451621,
+    "cu_equivalent": 14.52
+  },
+  {
+    "job_id": "film-clips-thakurda-take7",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 2.035625,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 2.035625,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-08T15:36:30+00:00",
     "modal_runs_issued": 1
   },
   {
@@ -5314,6 +5333,14 @@
         "at": "2026-12-08T15:12:49+00:00",
         "status": "ok",
         "settled_at": "2026-12-08T15:32:26.312362+00:00"
+      },
+      {
+        "run_id": "film-clips-thakurda-take7#1",
+        "job_id": "film-clips-thakurda-take7",
+        "usd": 3.110622222222223,
+        "seconds": 0.0,
+        "at": "2026-12-08T15:36:30+00:00",
+        "status": "pending"
       }
     ]
   }
