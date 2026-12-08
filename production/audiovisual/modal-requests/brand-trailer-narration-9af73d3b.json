@@ -1,13 +1,37 @@
 {
   "colab_units": 0.0,
+  "error": "ImportError: cannot import name 'refresh_xet_connection_info' from 'huggingface_hub.utils' (/usr/local/lib/python3.12/site-packages/huggingface_hub/utils/__init__.py)",
+  "files": [
+    {
+      "bytes": 8620,
+      "path": "inputs.zip",
+      "sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d"
+    },
+    {
+      "bytes": 195,
+      "path": "sessions.jsonl",
+      "sha256": "18bd047864a5eae5b470582443d2a7213d9636048d7022225e2b87b807847221"
+    }
+  ],
+  "finished_at": "2026-12-08T05:36:30+00:00",
   "gpu": "L4",
   "job_id": "brand-trailer-narration-9af73d3b",
+  "modal_contacted_at": "2026-12-08T05:34:58+00:00",
   "pending_run_id": "brand-trailer-narration-9af73d3b#1",
   "r2_prefix": "gpu-jobs/brand-trailer/brand-trailer-narration-9af73d3b/run-1/",
   "requested_at": "2026-12-08T05:31:04+00:00",
+  "run": {
+    "error": "ImportError: cannot import name 'refresh_xet_connection_info' from 'huggingface_hub.utils' (/usr/local/lib/python3.12/site-packages/huggingface_hub/utils/__init__.py)",
+    "run_id": "brand-trailer-narration-9af73d3b#1",
+    "seconds": 87.585875536,
+    "status": "failed",
+    "usd": 0.02430508046124
+  },
   "running_at": "2026-12-08T05:34:51+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 87.585875536,
+  "status": "failed",
   "title_root": "production/audiovisual/brand-trailer",
+  "usd": 0.02430508046124,
   "worst_case_usd": 0.598568
 }
