@@ -5597,10 +5597,11 @@
       {
         "run_id": "film-clips-thakurda-take11#1",
         "job_id": "film-clips-thakurda-take11",
-        "usd": 3.0986888888888893,
-        "seconds": 0.0,
+        "usd": 1.0841137877673612,
+        "seconds": 490.17028937500004,
         "at": "2026-12-08T19:13:03+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-08T19:24:59.903059+00:00"
       }
     ]
   }
