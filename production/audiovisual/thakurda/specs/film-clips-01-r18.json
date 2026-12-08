@@ -1,0 +1,30 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s028"
+ ],
+ "items": [
+  {
+   "key": "f01s028-5-t4",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 75300,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu rises quickly from the divan and the two men embrace, then sway side to side laughing, the narrator patting his back, Kailas babu throwing his head back in joy. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s028-5-t4-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5-t4",
+   "seed": 75301,
+   "width": 1280,
+   "height": 704,
+   "prompt": "They part to arm's length laughing, then walk together toward the bright doorway arm in arm, their backs turning to the camera, the room light flaring around them. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  }
+ ]
+}
