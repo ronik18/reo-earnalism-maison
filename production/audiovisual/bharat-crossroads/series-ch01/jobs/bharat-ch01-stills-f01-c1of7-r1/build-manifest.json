@@ -1,0 +1,26 @@
+{
+  "authority_created": false,
+  "chunk": {
+    "group": "bharat-ch01-stills-f01",
+    "index": 1,
+    "of": 7
+  },
+  "deadline_seconds": 3354,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-stills-f01-c1of7-r1",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "l4"
+  },
+  "inputs_sha256": "bd7c1071584979e98e77cb9402dbfff99b489a72d644f198dca1e3759e99e844",
+  "job_id": "bharat-ch01-stills-f01-c1of7-r1",
+  "kind": "stills",
+  "min_vram_gib": 0,
+  "model": {
+    "repo": "black-forest-labs/FLUX.1-schnell",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "04603d7c3716e18013a446f66bef9e2032b727ad930d64d12f2db60e83baba35",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "bharat-crossroads-ch01"
+}

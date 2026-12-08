@@ -1652,6 +1652,139 @@
       },
       "path": "film/film-01/episodes.plan.json",
       "sha256": "42033c3922b51b5787db8e354755fc53f360c7bfee1e344c76cab1d1757c8c5a"
+    },
+    {
+      "bytes": 58195,
+      "kind": "colab_job",
+      "meta": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 1,
+          "of": 7
+        },
+        "forecast_units": 2.9813333333333336,
+        "inputs_zip": "jobs/bharat-ch01-stills-f01-c1of7-r1/inputs.zip",
+        "job_id": "bharat-ch01-stills-f01-c1of7-r1",
+        "job_kind": "stills",
+        "manifest": "jobs/bharat-ch01-stills-f01-c1of7-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-stills-f01-c1of7-r1/stills.ipynb",
+      "sha256": "04603d7c3716e18013a446f66bef9e2032b727ad930d64d12f2db60e83baba35"
+    },
+    {
+      "bytes": 58195,
+      "kind": "colab_job",
+      "meta": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 2,
+          "of": 7
+        },
+        "forecast_units": 2.9813333333333336,
+        "inputs_zip": "jobs/bharat-ch01-stills-f01-c2of7-r1/inputs.zip",
+        "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+        "job_kind": "stills",
+        "manifest": "jobs/bharat-ch01-stills-f01-c2of7-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-stills-f01-c2of7-r1/stills.ipynb",
+      "sha256": "a660da77232286bbab21b6705a0506401a5ec1f85ad69cba790b8d4f28d442c3"
+    },
+    {
+      "bytes": 58195,
+      "kind": "colab_job",
+      "meta": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 3,
+          "of": 7
+        },
+        "forecast_units": 2.9637333333333333,
+        "inputs_zip": "jobs/bharat-ch01-stills-f01-c3of7-r1/inputs.zip",
+        "job_id": "bharat-ch01-stills-f01-c3of7-r1",
+        "job_kind": "stills",
+        "manifest": "jobs/bharat-ch01-stills-f01-c3of7-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-stills-f01-c3of7-r1/stills.ipynb",
+      "sha256": "5bb45579af72541b33170e821fc654dcd592796247b5704c5ff9c3e6519caeed"
+    },
+    {
+      "bytes": 58195,
+      "kind": "colab_job",
+      "meta": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 4,
+          "of": 7
+        },
+        "forecast_units": 2.9637333333333333,
+        "inputs_zip": "jobs/bharat-ch01-stills-f01-c4of7-r1/inputs.zip",
+        "job_id": "bharat-ch01-stills-f01-c4of7-r1",
+        "job_kind": "stills",
+        "manifest": "jobs/bharat-ch01-stills-f01-c4of7-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-stills-f01-c4of7-r1/stills.ipynb",
+      "sha256": "2fc20e9a4ca6ad534e9808c37adb7e4d48ed0366bb40c88e05ed9c2f87910133"
+    },
+    {
+      "bytes": 58195,
+      "kind": "colab_job",
+      "meta": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 5,
+          "of": 7
+        },
+        "forecast_units": 2.9637333333333333,
+        "inputs_zip": "jobs/bharat-ch01-stills-f01-c5of7-r1/inputs.zip",
+        "job_id": "bharat-ch01-stills-f01-c5of7-r1",
+        "job_kind": "stills",
+        "manifest": "jobs/bharat-ch01-stills-f01-c5of7-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-stills-f01-c5of7-r1/stills.ipynb",
+      "sha256": "715c12191df7afb9a9f3fc3a0bad803abc7b73c71c2bbfe18910e3d6bc9b3ca0"
+    },
+    {
+      "bytes": 58195,
+      "kind": "colab_job",
+      "meta": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 6,
+          "of": 7
+        },
+        "forecast_units": 2.9637333333333333,
+        "inputs_zip": "jobs/bharat-ch01-stills-f01-c6of7-r1/inputs.zip",
+        "job_id": "bharat-ch01-stills-f01-c6of7-r1",
+        "job_kind": "stills",
+        "manifest": "jobs/bharat-ch01-stills-f01-c6of7-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-stills-f01-c6of7-r1/stills.ipynb",
+      "sha256": "c3308e693ace91c671ac2bc671ac32e258eac66acbccfa8a811f1d359577e86f"
+    },
+    {
+      "bytes": 58195,
+      "kind": "colab_job",
+      "meta": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 7,
+          "of": 7
+        },
+        "forecast_units": 2.9637333333333333,
+        "inputs_zip": "jobs/bharat-ch01-stills-f01-c7of7-r1/inputs.zip",
+        "job_id": "bharat-ch01-stills-f01-c7of7-r1",
+        "job_kind": "stills",
+        "manifest": "jobs/bharat-ch01-stills-f01-c7of7-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-stills-f01-c7of7-r1/stills.ipynb",
+      "sha256": "8d3f86e04ab0950854804477fa22b628848f4dda28386f5836a1be8e00469ab1"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -5526,6 +5659,713 @@
       },
       "result": "planned",
       "stage": "episodes"
+    },
+    {
+      "at": "2026-12-08T06:22:15.483388+00:00",
+      "detail": {
+        "bytes": 97357,
+        "job_id": "bharat-ch01-stills-f01-c1of7",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c1of7/inputs.zip",
+        "sha256": "ec6f9dbb23e34452726c5ac10377c5a5d8b482edbea8daad5f570494e7ae1155"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:30:44.204289+00:00",
+      "detail": {
+        "expires_at": "2026-12-09T06:29:31.617075+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c1of7/inputs.zip",
+        "inputs_sha256": "ec6f9dbb23e34452726c5ac10377c5a5d8b482edbea8daad5f570494e7ae1155",
+        "job_id": "bharat-ch01-stills-f01-c1of7",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c1of7/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:30:45.496339+00:00",
+      "detail": {
+        "bytes": 94919,
+        "job_id": "bharat-ch01-stills-f01-c2of7",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c2of7/inputs.zip",
+        "sha256": "fa40e1947f0c61117c0f9df2ca4310badca490a46e054cbae351d1fac63dca01"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:30:48.428686+00:00",
+      "detail": {
+        "bytes": 96986,
+        "job_id": "bharat-ch01-stills-f01-c3of7",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c3of7/inputs.zip",
+        "sha256": "42a1704c6913fbb29cec2b4095f0d1ebe213050628e4af6f8bfc0f6e06de05de"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:30:50.679685+00:00",
+      "detail": {
+        "bytes": 96248,
+        "job_id": "bharat-ch01-stills-f01-c4of7",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c4of7/inputs.zip",
+        "sha256": "f1f4d321cdbeba6137281a84b5ff5745f22227acdc48d7951883cb05b8fa24eb"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:30:52.623282+00:00",
+      "detail": {
+        "bytes": 95268,
+        "job_id": "bharat-ch01-stills-f01-c5of7",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c5of7/inputs.zip",
+        "sha256": "4acc97ad045e1b2ccbd54f43107baa0d31f95c9f2c1b914a9bedc93ba21b5590"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:30:54.588941+00:00",
+      "detail": {
+        "bytes": 95186,
+        "job_id": "bharat-ch01-stills-f01-c6of7",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c6of7/inputs.zip",
+        "sha256": "fdc485f91d7f83d8f6cebc4187b5468c0f44788509359f6e02b19d1fa5ec98f5"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:30:56.693231+00:00",
+      "detail": {
+        "bytes": 95370,
+        "job_id": "bharat-ch01-stills-f01-c7of7",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c7of7/inputs.zip",
+        "sha256": "6bb640b1ef6e9ff75544f6d95d75f0c80813467df4eb9eb41123aa2937172569"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:33:26.161358+00:00",
+      "detail": {
+        "expires_at": "2026-12-09T06:31:00+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c2of7/inputs.zip",
+        "inputs_sha256": "fa40e1947f0c61117c0f9df2ca4310badca490a46e054cbae351d1fac63dca01",
+        "job_id": "bharat-ch01-stills-f01-c2of7",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c2of7/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:33:26.730305+00:00",
+      "detail": {
+        "expires_at": "2026-12-09T06:32:24+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c3of7/inputs.zip",
+        "inputs_sha256": "42a1704c6913fbb29cec2b4095f0d1ebe213050628e4af6f8bfc0f6e06de05de",
+        "job_id": "bharat-ch01-stills-f01-c3of7",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c3of7/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:33:27.305255+00:00",
+      "detail": {
+        "expires_at": "2026-12-09T06:31:02.816226+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c4of7/inputs.zip",
+        "inputs_sha256": "f1f4d321cdbeba6137281a84b5ff5745f22227acdc48d7951883cb05b8fa24eb",
+        "job_id": "bharat-ch01-stills-f01-c4of7",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c4of7/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:33:27.841185+00:00",
+      "detail": {
+        "expires_at": "2026-12-09T06:32:36+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c5of7/inputs.zip",
+        "inputs_sha256": "4acc97ad045e1b2ccbd54f43107baa0d31f95c9f2c1b914a9bedc93ba21b5590",
+        "job_id": "bharat-ch01-stills-f01-c5of7",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c5of7/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:33:28.320729+00:00",
+      "detail": {
+        "expires_at": "2026-12-09T06:32:42.792829+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c6of7/inputs.zip",
+        "inputs_sha256": "fdc485f91d7f83d8f6cebc4187b5468c0f44788509359f6e02b19d1fa5ec98f5",
+        "job_id": "bharat-ch01-stills-f01-c6of7",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c6of7/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T06:33:29.072157+00:00",
+      "detail": {
+        "expires_at": "2026-12-09T06:32:27+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c7of7/inputs.zip",
+        "inputs_sha256": "6bb640b1ef6e9ff75544f6d95d75f0c80813467df4eb9eb41123aa2937172569",
+        "job_id": "bharat-ch01-stills-f01-c7of7",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-stills-f01-c7of7/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.694925+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c1of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.708612+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c1of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.720160+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c2of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.732582+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c2of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.743197+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c3of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.754649+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c3of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.764364+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c4of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.776389+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c4of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.787224+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c5of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.798726+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c5of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.809364+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c6of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.821401+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c6of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.832627+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c7of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:15.845854+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-c7of7",
+        "reason": "Owner chose Modal over Colab for the Bharat Ch1 stills (8 Dec 2026); the chunks never ran on Colab and are rebuilt for Modal"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:16.133027+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 1,
+          "of": 7
+        },
+        "forecast_units": 2.9813333333333336,
+        "job_id": "bharat-ch01-stills-f01-c1of7-r1",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:16.139526+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 1,
+          "of": 7,
+          "replaces": "bharat-ch01-stills-f01-c1of7"
+        },
+        "job_id": "bharat-ch01-stills-f01-c1of7-r1",
+        "kind": "stills",
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-08T07:03:16.458085+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 2,
+          "of": 7
+        },
+        "forecast_units": 2.9813333333333336,
+        "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:16.463572+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 2,
+          "of": 7,
+          "replaces": "bharat-ch01-stills-f01-c2of7"
+        },
+        "job_id": "bharat-ch01-stills-f01-c2of7-r1",
+        "kind": "stills",
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-08T07:03:16.777211+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 3,
+          "of": 7
+        },
+        "forecast_units": 2.9637333333333333,
+        "job_id": "bharat-ch01-stills-f01-c3of7-r1",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:16.782309+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 3,
+          "of": 7,
+          "replaces": "bharat-ch01-stills-f01-c3of7"
+        },
+        "job_id": "bharat-ch01-stills-f01-c3of7-r1",
+        "kind": "stills",
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-08T07:03:17.035893+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 4,
+          "of": 7
+        },
+        "forecast_units": 2.9637333333333333,
+        "job_id": "bharat-ch01-stills-f01-c4of7-r1",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:17.041633+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 4,
+          "of": 7,
+          "replaces": "bharat-ch01-stills-f01-c4of7"
+        },
+        "job_id": "bharat-ch01-stills-f01-c4of7-r1",
+        "kind": "stills",
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-08T07:03:17.412010+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 5,
+          "of": 7
+        },
+        "forecast_units": 2.9637333333333333,
+        "job_id": "bharat-ch01-stills-f01-c5of7-r1",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:17.417631+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 5,
+          "of": 7,
+          "replaces": "bharat-ch01-stills-f01-c5of7"
+        },
+        "job_id": "bharat-ch01-stills-f01-c5of7-r1",
+        "kind": "stills",
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-08T07:03:17.680072+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 6,
+          "of": 7
+        },
+        "forecast_units": 2.9637333333333333,
+        "job_id": "bharat-ch01-stills-f01-c6of7-r1",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:17.685769+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 6,
+          "of": 7,
+          "replaces": "bharat-ch01-stills-f01-c6of7"
+        },
+        "job_id": "bharat-ch01-stills-f01-c6of7-r1",
+        "kind": "stills",
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-08T07:03:17.949362+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 7,
+          "of": 7
+        },
+        "forecast_units": 2.9637333333333333,
+        "job_id": "bharat-ch01-stills-f01-c7of7-r1",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-08T07:03:17.955650+00:00",
+      "detail": {
+        "chunk": {
+          "group": "bharat-ch01-stills-f01",
+          "index": 7,
+          "of": 7,
+          "replaces": "bharat-ch01-stills-f01-c7of7"
+        },
+        "job_id": "bharat-ch01-stills-f01-c7of7-r1",
+        "kind": "stills",
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../../allowance-ledger.json",
