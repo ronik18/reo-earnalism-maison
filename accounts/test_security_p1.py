@@ -2,6 +2,7 @@
 F1 admin sign-in limits, F2 account-wide guess guard without stranger lockout,
 uniform login answer (owner decision), F5 return_path checks, F3 contact limits."""
 import socket
+from types import SimpleNamespace
 from unittest.mock import patch
 from django.conf import settings
 from django.test import Client, TestCase, override_settings
@@ -18,6 +19,20 @@ CHOICE = {'password_purpose_consent': True, 'password_purpose_version': PASSWORD
 def _no_network(*args, **kwargs):
     raise AssertionError('tests must not reach the network')
 
+
+# Rate limits count in fixed wall-clock windows (accounts.services: 900 s for the
+# account-failure cap, 600 s and others for check_rate). A burst that straddles a
+# window edge is split across two counters and never reaches the cap, so these
+# tests pin the clock the services read to one instant (400 s into a 900 s window,
+# 100 s into a 600 s one) instead of racing the real clock.
+FIXED_INSTANT = 1795000500 + 400.25
+
+
+def freeze_rate_windows(case):
+    clock = patch('accounts.services.time', SimpleNamespace(time=lambda: FIXED_INSTANT))
+    clock.start()
+    case.addCleanup(clock.stop)
+
 ADULT = {'account_capacity': 'adult', 'account_notice_version': 'india-account-v1', 'account_terms_consent': True}
 
 @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend', SUPPORT_EMAIL='support@example.test')
@@ -25,6 +40,7 @@ ADULT = {'account_capacity': 'adult', 'account_notice_version': 'india-account-v
 @patch.object(socket.socket, 'connect', _no_network)
 class SecurityP1Tests(TestCase):
     def setUp(self):
+        freeze_rate_windows(self)
         self.user = User.objects.create_user('owner@example.test', PASS, is_verified=True)
 
     def client_for(self, ip):
@@ -173,6 +189,7 @@ class SecurityP1Tests(TestCase):
 class SecurityP1ReviewFollowUpTests(TestCase):
     """Follow-ups from the independent review of the P1 fix."""
     def setUp(self):
+        freeze_rate_windows(self)
         self.user = User.objects.create_user('second@example.test', PASS, is_verified=True)
 
     def request(self, cookies=None):
@@ -235,6 +252,7 @@ class KnownClientAfterPasswordChangeTests(TestCase):
     NEW = 'Brand-New-Password-58'
 
     def setUp(self):
+        freeze_rate_windows(self)
         self.user = User.objects.create_user('locked@example.test', PASS, is_verified=True)
 
     client_for = SecurityP1Tests.client_for
