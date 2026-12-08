@@ -2,6 +2,20 @@
 
 Owner rule — 15 November 2026: include **#earnalism #learnalism #theearnalism together** in every future published YouTube video/Short description and Instagram, Facebook or X video/post caption. Preserve these exact lowercase spellings. This does not authorize publishing, editing old posts, new services or spending.
 
+**Owner amendment, 8 Dec 2026 (supersedes the trio-everywhere rule above for social posts).** Brand tags now depend on the platform, so the discovery slots can be used:
+
+| Platform | Brand tags | Discovery tags | Total |
+|---|---|---|---|
+| YouTube | trio | 9 | 12 (never more than 15) |
+| Facebook | trio | 3 | 6 |
+| LinkedIn | trio | 2 | 5 |
+| Instagram | `#theearnalism` | 4 | 5 (hard cap) |
+| X | `#theearnalism` | 1 | 2 |
+| Threads | none | 1 | 1 (Threads takes one topic tag; the brand is in the text) |
+| WhatsApp | none | none | 0 |
+
+Discovery tags rotate from the bank in `skills/earnalism-social-media/software/esm/hashtags.py`, so posts differ instead of repeating one block. The vetting, fit and no-filler rules below still apply. Posts already approved keep the tags they were approved with.
+
 ## Select for fit, not a promised viral multiplier
 
 At each episode’s packaging, identify the actual subject, viewer question, language and intended audience, then make a brief current platform-specific hashtag check. Reuse valid research for unchanged copy in the same release; do not copy a permanent optional tag bank between topics. Shortlist only tags that accurately describe the finished content. Check relevant native suggestions/search results when available; inspect meaning and context, not merely the largest post count. Trending, popular or suggested does not mean a tag will increase this video's distribution. Do not claim a tag is tested, unrestricted or currently trending without dated evidence. A missing search surface is a data limitation, not a release blocker.

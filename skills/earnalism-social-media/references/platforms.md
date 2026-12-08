@@ -1,6 +1,13 @@
 # Platform playbooks
 
-Account identity, bio and icon come from `SOCIAL_BRAND.md`, and hashtags from `HASHTAG_STRATEGY.md`: the trio `#earnalism #learnalism #theearnalism` plus topic tags: **X and Threads: at most 1 topic tag (4 in all); Instagram and Facebook: at most 2 (5 in all)**. WhatsApp copy needs none. `esm` applies these per platform. Every link is a tagged link from `posts.json`.
+Account identity, bio and icon come from `SOCIAL_BRAND.md`. Hashtags follow the owner's 8 Dec 2026 amendment in `HASHTAG_STRATEGY.md`:
+- YouTube 12: the trio plus 9 discovery tags.
+- Facebook 6 and LinkedIn 5: the trio plus 3 and 2.
+- Instagram 5: `#theearnalism` plus 4.
+- X 2: `#theearnalism` plus 1.
+- Threads 1: a topic tag only.
+
+Discovery tags rotate from the bank in `esm/hashtags.py`, and `esm` applies all of this. Every link is a tagged link from `posts.json`.
 
 ## YouTube (primary when films exist)
 
@@ -45,6 +52,6 @@ From x-growth, scaled down because the Bengali-literature audience on X is small
 ## Before posting, per platform
 
 1. The copy matches `posts.json` exactly, the quote is untouched and the link is the tagged one.
-2. The brand trio is present and the topic tags are within the platform limit (X and Threads 1; Instagram and Facebook 2).
+2. The hashtags are exactly those in `posts.json`: the right brand tags for the platform, within its limit.
 3. The AI label is on if the visual is AI.
 4. After posting, reload the public post and check that the saved text and link are correct. A filled form is not proof that it posted.

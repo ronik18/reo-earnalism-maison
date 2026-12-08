@@ -33,7 +33,7 @@ Every quote we share is the book's own words. Every story links to the full text
 
 Start reading free: https://theearnalism.com/en/?utm_source=facebook&utm_campaign=brand-intro&utm_content=post
 
-#earnalism #learnalism #theearnalism #BengaliLiterature #Tagore
+#earnalism #learnalism #theearnalism #গল্পেশেখা #BengaliLiterature #ClassicLiterature
 ```
 
 ## Facebook Page (Bengali; post the day after the English one)
@@ -54,7 +54,7 @@ theearnalism — বাংলা ও ইংরেজি সাহিত্যে
 
 আজই বিনামূল্যে পড়া শুরু করুন: https://theearnalism.com/en/?utm_source=facebook&utm_campaign=brand-intro&utm_content=post-bn
 
-#earnalism #learnalism #theearnalism #বাংলাগল্প #রবীন্দ্রনাথ
+#earnalism #learnalism #theearnalism #বাংলাগল্প #রবীন্দ্রনাথ #গল্পেশেখা
 ```
 
 ## LinkedIn company page
@@ -84,7 +84,7 @@ Explore the library: https://theearnalism.com/en/?utm_source=linkedin&utm_campai
 
 Teachers, schools and partners: we'd be glad to hear from you.
 
-#earnalism #learnalism #theearnalism #EdTech #DigitalLibrary #BengaliLiterature
+#earnalism #learnalism #theearnalism #EdTech #LearnBengali
 ```
 
 ## Instagram (caption; the bio link goes to the home page, tagged `utm_content=bio-intro`)
@@ -99,7 +99,7 @@ Tagore's ক্ষুধিত পাষাণ, বিচারক, সমাপ
 
 The library is free: link in bio 🔗
 
-#earnalism #learnalism #theearnalism #BengaliLiterature #Tagore
+#theearnalism #গল্পেশেখা #BengaliLiterature #ClassicLiterature #LearnBengali
 ```
 
 Bio link for intro week: `https://theearnalism.com/en/?utm_source=instagram&utm_campaign=brand-intro&utm_content=bio-intro`
@@ -114,7 +114,7 @@ Classic Bengali & English stories, free to read, with narration, side-by-side tr
 গল্পে শেখা, শেখায় গল্প
 Stories that teach. Learning that stays.
 
-#earnalism #learnalism #theearnalism #Tagore
+#theearnalism #BengaliLiterature
 ```
 
 First reply:
@@ -133,7 +133,7 @@ Tagore, Wilde and more, restored from their original editions and free to read. 
 গল্পে শেখা, শেখায় গল্প
 Stories that teach. Learning that stays.
 
-#earnalism #learnalism #theearnalism #BengaliLiterature
+#BengaliLiterature
 ```
 
 First reply:
@@ -168,6 +168,8 @@ Subscribe so you don't miss a story.
 
 ## YouTube (full set)
 
+**Where each text goes:** the channel's About box takes the channel description in `skills/earnalism-social-media/references/profiles.md` (under 1,000 characters). The description below goes in the brand video's own description box (up to 5,000 characters).
+
 ### 1. The existing "Earnalism | Brand Introduction" video (update its details; the video itself is unchanged)
 
 Title (≤100 characters, keyword first):
@@ -196,7 +198,7 @@ Every quote we share is the book's own words.
 
 Bengali audiobook, Bangla golpo, Rabindranath Tagore stories, Tagore short stories, Bengali literature, learn Bengali through stories.
 
-#earnalism #learnalism #theearnalism
+#earnalism #learnalism #theearnalism #গল্পেশেখা #BengaliLiterature #ClassicLiterature #LearnBengali #Storytelling #বাংলাগল্প #Bengali #StoriesThatTeach #BanglaGolpo
 ```
 
 Tags:

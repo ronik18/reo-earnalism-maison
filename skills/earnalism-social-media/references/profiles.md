@@ -36,7 +36,7 @@ Owner request, 4 Dec 2026: present theearnalism as a premium, professional digit
 | Banner | `production/social/profile/youtube-banner-collage.png` (owner choice, 8 Dec 2026): a wall of the live covers under a burgundy veil, with the official Earnalism logo on an ivory card inside the 1546×423 safe area. The plainer `youtube-banner.png` is the fallback. |
 | Picture | `production/social/profile/square-icon.png` (1080×1080, the Earnalism emblem cropped from `static/maison/logo.png`, same mark as the site's app icon; it survives the circular crop) |
 | Watermark | the icon, "entire video" |
-| Description | the block below (905/1000 characters) |
+| Description (channel About box) | the block below (799 of 1000, counted the way YouTube counts: emoji 2, line breaks 2). This is not the brand-intro video description, which goes in the video's own 5,000-character box |
 | Links (in this order; the first shows on the banner) | 1. `Read free stories` → `https://theearnalism.com/en/?utm_source=youtube&utm_campaign=profile&utm_content=links` · 2. `Instagram` → https://www.instagram.com/theearnalism/ · 3. `Facebook` → https://www.facebook.com/theearnalism/ · 4. `X` → https://x.com/theearnalism · 5. `LinkedIn` → https://www.linkedin.com/company/theearnalism/ · 6. `Threads` → https://www.threads.com/@theearnalism |
 | Links on banner | first 1 link |
 | Contact info | the business email the owner already uses (not changed here) |
@@ -49,22 +49,20 @@ Owner request, 4 Dec 2026: present theearnalism as a premium, professional digit
 Channel description:
 
 ```
-theearnalism is a storytelling library for curious readers and learners: classic Bengali and English stories, told well and free to read.
+Stories that teach. Learning that stays. গল্পে শেখা, শেখায় গল্প।
 
-গল্পে শেখা, শেখায় গল্প — learn through stories.
+theearnalism is a digital library where stories and learning meet: classic Bengali and English stories by Rabindranath Tagore, Oscar Wilde and more, restored from their original editions and free to read.
 
 On this channel:
-• Curious facts from science and everyday life, in short videos
-• Story Shorts and audiobook films of classic stories, with subtitles, added as each one is finished
+• Short videos on science and curious facts
+• Story Shorts and audiobook films of classic stories, added as each one is finished
 
 On theearnalism.com:
 • Read every released story free, in Bengali or English
 • Listen to narrated editions of selected titles
-• Read Bengali and English side by side on paired titles (AI translations are always labelled)
+• Read Bengali and English side by side (AI translations are labelled)
 • Learning tracks with quizzes and a completion certificate
 • Classroom mode for teachers
-
-Stories include Rabindranath Tagore's ক্ষুধিত পাষাণ (The Hungry Stone), বিচারক, সমাপ্তি, শাস্তি and অতিথি, and Oscar Wilde's The Selfish Giant.
 
 New videos every week. Subscribe, and start reading free at theearnalism.com
 ```
