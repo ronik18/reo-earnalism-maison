@@ -8,7 +8,9 @@ if RUN is not True:
 import subprocess, sys
 subprocess.run([sys.executable, "-m", "pip", "install", "-q",
                 "git+https://github.com/huggingface/parler-tts.git@d108732cd57788ec86bc857d99a6cabd66663d68",
-                "soundfile"], check=True)
+                "soundfile", "sentencepiece<0.2.3"], check=True)
+# sentencepiece 0.2.3 ships protobuf-7 generated code (gencode 7.36.1), which the protobuf<7 below cannot load
+# (VersionError, Modal brand-trailer narration 8 Dec 2026): stay on 0.2.2 or older.
 # parler-tts pulls descript-audiotools, which resolves protobuf 4.25; transformers then fails on
 # google.protobuf.runtime_version (protobuf >= 5.26). Restore a current protobuf before any import.
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "protobuf>=5.26,<7"], check=True)

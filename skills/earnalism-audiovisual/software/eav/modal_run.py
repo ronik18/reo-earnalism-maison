@@ -71,10 +71,11 @@ GPU_IMAGE_PACKAGES = ("torch", "torchvision", "torchaudio", "transformers", "acc
 
 # The narration notebook's own pip cell (templates/narration_cell.py.txt) installs these two layers after the Modal
 # function's process has imported huggingface_hub, so parler-tts' pins changed the library on disk under loaded modules
-# (ImportError: cannot import name 'refresh_xet_connection_info', brand-trailer narration, 8 Dec 2026). They go into the
+# (ImportError: cannot import name 'refresh_xet_connection_info', brand-trailer narration, 8 Dec 2026), and sentencepiece 0.2.3
+# (protobuf-7 generated code) cannot load under the protobuf<7 pin (VersionError, same job, run 2). They go into the
 # image up front, in the same two steps and order, so that cell's pip install changes nothing.
 PARLER_TTS_PIN = "git+https://github.com/huggingface/parler-tts.git@d108732cd57788ec86bc857d99a6cabd66663d68"
-NARRATION_IMAGE_LAYERS = ((PARLER_TTS_PIN, "soundfile"), ("protobuf>=5.26,<7",))
+NARRATION_IMAGE_LAYERS = ((PARLER_TTS_PIN, "soundfile", "sentencepiece<0.2.3"), ("protobuf>=5.26,<7",))
 
 
 def image_layers(kind) -> tuple:

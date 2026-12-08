@@ -1,37 +1,12 @@
 {
   "colab_units": 0.0,
-  "error": "VersionError: Detected incompatible Protobuf Gencode/Runtime versions when loading sentencepiece_model.proto: gencode 7.36.1 runtime 6.33.6. Runtime version cannot be older than the linked gencode version. See Protobuf version guarantees at https://protobuf.dev/support/cross-version-runtime-guarantee.",
-  "files": [
-    {
-      "bytes": 8620,
-      "path": "inputs.zip",
-      "sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d"
-    },
-    {
-      "bytes": 292,
-      "path": "sessions.jsonl",
-      "sha256": "180449bdd8f5f8ba7bf2334a26bbc065cf144cea09439c38aac22c18a72b8506"
-    }
-  ],
-  "finished_at": "2026-12-08T06:29:04+00:00",
   "gpu": "L4",
   "job_id": "brand-trailer-narration-9af73d3b",
-  "modal_contacted_at": "2026-12-08T06:27:06+00:00",
-  "pending_run_id": "brand-trailer-narration-9af73d3b#2",
-  "r2_prefix": "gpu-jobs/brand-trailer/brand-trailer-narration-9af73d3b/run-2/",
-  "requested_at": "2026-12-08T06:23:52+00:00",
-  "run": {
-    "error": "VersionError: Detected incompatible Protobuf Gencode/Runtime versions when loading sentencepiece_model.proto: gencode 7.36.1 runtime 6.33.6. Runtime version cannot be older than the linked gencode version. See Protobuf version guarantees at https://protobuf.dev/support/cross-version-runtime-guarantee.",
-    "run_id": "brand-trailer-narration-9af73d3b#2",
-    "seconds": 113.44383401900001,
-    "status": "failed",
-    "usd": 0.031480663940272505
-  },
-  "running_at": "2026-12-08T06:27:00+00:00",
+  "pending_run_id": "brand-trailer-narration-9af73d3b#3",
+  "r2_prefix": "gpu-jobs/brand-trailer/brand-trailer-narration-9af73d3b/run-3/",
+  "requested_at": "2026-12-08T06:41:41+00:00",
   "schema": "earnalism.modal-request.v1",
-  "seconds": 113.44383401900001,
-  "status": "failed",
+  "status": "requested",
   "title_root": "production/audiovisual/brand-trailer",
-  "usd": 0.031480663940272505,
   "worst_case_usd": 0.598568
 }

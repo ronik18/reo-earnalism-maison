@@ -532,7 +532,7 @@ class ModalRunTests(unittest.TestCase):
         self.assertEqual(modal_run.image_layers("narration"), modal_run.NARRATION_IMAGE_LAYERS)
         self.assertEqual([package for layer in modal_run.NARRATION_IMAGE_LAYERS for package in layer],
                          ["git+https://github.com/huggingface/parler-tts.git@d108732cd57788ec86bc857d99a6cabd66663d68",
-                          "soundfile", "protobuf>=5.26,<7"])
+                          "soundfile", "sentencepiece<0.2.3", "protobuf>=5.26,<7"])
         self.assertLess(cell.index(modal_run.PARLER_TTS_PIN), cell.index('"protobuf>=5.26,<7"'))
         for kind in ("stills", "music", "film_clips"):  # other kinds keep their existing images
             self.assertEqual(modal_run.image_layers(kind), ())
