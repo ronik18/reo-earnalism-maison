@@ -299,7 +299,7 @@ dollars abandoned.
 Never: lower steps, resolution or frames of a prepared job; write a `compute` block;
 split a job to slip under a cap; shrink a measured rate; edit, delete or reset the ledger; run on another account;
 buy units; retry a failed job past its forecast; point a title at a fresh ledger. For Modal also
-never: run past or raise the US$42.50 month or US$10 title cap, skip or delete the pending row, run `reel_clips` on Modal,
+never: run past the US$10 title cap or raise it without the owner (the US$42.50 month cap was lifted to US$100 by the owner on 8 Dec 2026; see AGENTS.md), skip or delete the pending row, run `reel_clips` on Modal,
 or rebuild a whole group when one closed chunk needs `--replace-chunk`.
 
 ## Actuals
