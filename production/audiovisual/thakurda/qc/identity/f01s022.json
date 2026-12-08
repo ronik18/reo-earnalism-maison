@@ -717,90 +717,8 @@
       {
        "key": "f01s022-12",
        "kind": "still",
-       "path": "stills/stills-ed96d9b7-c3of4/f01s022-12--c1.png",
-       "sha256": "760970f2f07369ed03982cf2fd77c4c4a1aac1652ca99344b6631bd5fd1bb566",
-       "frames": []
-      }
-     ],
-     "verdict": "fail",
-     "face": [
-      626,
-      234,
-      139,
-      158
-     ],
-     "landmarks": [
-      [
-       672.4232,
-       295.8714
-      ],
-      [
-       722.6315,
-       297.9532
-      ],
-      [
-       697.1354,
-       325.4033
-      ],
-      [
-       673.2643,
-       342.6646
-      ],
-      [
-       717.1339,
-       344.7641
-      ]
-     ],
-     "sample": {
-      "media": "f01s022-12",
-      "frame": null
-     },
-     "measures": {
-      "ear_gold": 0.0982,
-      "torso_red": 0.0629,
-      "bindi_area": 0.001,
-      "bindi_fill": 0.5,
-      "torso_hue": [
-       0.5515,
-       0.3923,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0001,
-       0.0033,
-       0.0181,
-       0.0189,
-       0.0157
-      ],
-      "face_ratio": 0.9325,
-      "frontal": true
-     },
-     "vs_anchor": {
-      "ear_ratio": 3.6236,
-      "torso_red_delta": 0.0997,
-      "identity_cos": 0.3728,
-      "bindi_fill_delta": 0.0546,
-      "torso_hue_dist": 0.2113,
-      "face_ratio_delta": 0.0777,
-      "off": [
-       "torso_red_delta"
-      ]
-     },
-     "vs_shots": {},
-     "reasons": [
-      "torso_red_delta off vs anchor (no other judged shot)"
-     ]
-    },
-    {
-     "shot": 13,
-     "media": [
-      {
-       "key": "f01s022-13",
-       "kind": "still",
-       "path": "stills/stills-ed96d9b7-c3of4/f01s022-13--c1.png",
-       "sha256": "f84c850829e1e693bbf78d8571e63f2ce120e6a5311b4212e1e1deff43444636",
+       "path": "stills/stills-thakurda-defects5/f01s022-12--c1.png",
+       "sha256": "97d631f044666ce664fa6595f99e11766f7582e5368bc16cc73d3b9cb9a3babb",
        "frames": []
       }
      ],
@@ -812,8 +730,92 @@
      "vs_anchor": null,
      "vs_shots": {},
      "reasons": [
-      "no face found in f01s022-13",
+      "no face found in f01s022-12",
       "no face found"
+     ]
+    },
+    {
+     "shot": 13,
+     "media": [
+      {
+       "key": "f01s022-13",
+       "kind": "still",
+       "path": "stills/stills-thakurda-defects5/f01s022-13--c3.png",
+       "sha256": "e53c8103f8d0a6e1e96f0f7cfbc999bdc9c78043cabac012d887bf89843b51a8",
+       "frames": []
+      }
+     ],
+     "verdict": "fail",
+     "face": [
+      885,
+      303,
+      73,
+      90
+     ],
+     "landmarks": [
+      [
+       900.1601,
+       338.8878
+      ],
+      [
+       934.927,
+       339.3522
+      ],
+      [
+       915.6557,
+       359.1465
+      ],
+      [
+       901.1863,
+       369.2543
+      ],
+      [
+       928.8927,
+       372.2149
+      ]
+     ],
+     "sample": {
+      "media": "f01s022-13",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.2048,
+      "torso_red": 0.0,
+      "bindi_area": 0.0,
+      "bindi_fill": 0.0,
+      "torso_hue": [
+       0.154,
+       0.846,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "face_ratio": 0.9121,
+      "frontal": true
+     },
+     "vs_anchor": {
+      "ear_ratio": 7.5572,
+      "torso_red_delta": 0.1626,
+      "identity_cos": 0.5203,
+      "bindi_fill_delta": 0.5546,
+      "torso_hue_dist": 0.2008,
+      "face_ratio_delta": 0.0981,
+      "off": [
+       "ear_ratio",
+       "torso_red_delta"
+      ]
+     },
+     "vs_shots": {},
+     "reasons": [
+      "ear_ratio off vs anchor (no other judged shot)",
+      "torso_red_delta off vs anchor (no other judged shot)"
      ]
     }
    ]
