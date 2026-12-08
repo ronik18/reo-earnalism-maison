@@ -6712,8 +6712,10 @@ def _shot_face_media(rec, t, sid, shot, asset, scene_picks) -> list:
     if sid not in scene_picks:
         scene_picks[sid] = _scene_picks(rec, t, sid)
     src = scene_picks[sid].get(key, {}).get("path") or asset["image"]   # the pick itself, not the rebuilt link
+    # the sha256 is the pick's own file, the one `path` names and qc re-hashes: the film step may show a trimmed copy
+    # of it (letterbox bands), and a hash of that copy made every trimmed still read "changed since the cut"
     return [{"scene": sid, "shot": n, "kind": "still", "key": key, "path": _root_path(rec, src),
-             "sha256": sha256_file(asset["image"]), "expect_face": expect}]
+             "sha256": sha256_file(src if Path(src).is_absolute() else rec.root / src), "expect_face": expect}]
 
 
 def _shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps=None, review=None) -> dict:
