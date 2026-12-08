@@ -1,0 +1,531 @@
+{
+ "key": "f01s001-12--c2",
+ "file": "f01s001-12--c2.png",
+ "kind": "still",
+ "sha256": "9fe62850635756750a4ca7098b0f91fdbb0f4f5a84af42b67cf00c2c55bb4409",
+ "fps": null,
+ "sampled": 1,
+ "frames": [
+  {
+   "frame": 0,
+   "eyes": [
+    {
+     "box": [
+      1186,
+      65,
+      23,
+      11
+     ],
+     "sclera_area": 73,
+     "sclera_v": 187.0,
+     "ring_dark": 0.77,
+     "skin": 0.22,
+     "open": 0.48,
+     "closeup": false,
+     "dark_r": 3.6,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1204,
+      69,
+      30,
+      20
+     ],
+     "sclera_area": 133,
+     "sclera_v": 206.0,
+     "ring_dark": 0.83,
+     "skin": 0.27,
+     "open": 0.67,
+     "closeup": false,
+     "dark_r": 5.2,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": [
+      {
+       "x": 1210,
+       "y": 88,
+       "r": 3.2,
+       "cov": 0.42,
+       "core": 0.21,
+       "elong": 1.36
+      }
+     ]
+    },
+    {
+     "box": [
+      1137,
+      74,
+      56,
+      39
+     ],
+     "sclera_area": 303,
+     "sclera_v": 208.0,
+     "ring_dark": 0.63,
+     "skin": 0.23,
+     "open": 0.7,
+     "closeup": false,
+     "dark_r": 5.0,
+     "pupil_r_min": 4.3,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1115,
+      81,
+      37,
+      12
+     ],
+     "sclera_area": 81,
+     "sclera_v": 145.0,
+     "ring_dark": 0.44,
+     "skin": 0.46,
+     "open": 0.32,
+     "closeup": false,
+     "dark_r": 6.2,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": [
+      {
+       "x": 1136,
+       "y": 90,
+       "r": 5.0,
+       "cov": 0.33,
+       "core": 0.21,
+       "elong": 1.54
+      }
+     ]
+    },
+    {
+     "box": [
+      1179,
+      88,
+      29,
+      19
+     ],
+     "sclera_area": 196,
+     "sclera_v": 146.5,
+     "ring_dark": 0.43,
+     "skin": 0.02,
+     "open": 0.66,
+     "closeup": false,
+     "dark_r": 2.8,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1097,
+      106,
+      43,
+      32
+     ],
+     "sclera_area": 235,
+     "sclera_v": 228.0,
+     "ring_dark": 0.88,
+     "skin": 0.18,
+     "open": 0.74,
+     "closeup": false,
+     "dark_r": 9.2,
+     "pupil_r_min": 3.5,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1107,
+      142,
+      48,
+      36
+     ],
+     "sclera_area": 302,
+     "sclera_v": 143.5,
+     "ring_dark": 0.86,
+     "skin": 0.08,
+     "open": 0.75,
+     "closeup": false,
+     "dark_r": 4.2,
+     "pupil_r_min": 4.0,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1124,
+      156,
+      36,
+      29
+     ],
+     "sclera_area": 141,
+     "sclera_v": 185.0,
+     "ring_dark": 0.45,
+     "skin": 0.21,
+     "open": 0.81,
+     "closeup": false,
+     "dark_r": 2.2,
+     "pupil_r_min": 3.2,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1055,
+      221,
+      59,
+      54
+     ],
+     "sclera_area": 96,
+     "sclera_v": 133.0,
+     "ring_dark": 0.86,
+     "skin": 0.28,
+     "open": 0.92,
+     "closeup": false,
+     "dark_r": 5.0,
+     "pupil_r_min": 5.9,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      850,
+      234,
+      36,
+      9
+     ],
+     "sclera_area": 81,
+     "sclera_v": 171.0,
+     "ring_dark": 0.51,
+     "skin": 0.36,
+     "open": 0.25,
+     "closeup": false,
+     "dark_r": 3.2,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      885,
+      243,
+      19,
+      15
+     ],
+     "sclera_area": 83,
+     "sclera_v": 201.0,
+     "ring_dark": 0.54,
+     "skin": 0.06,
+     "open": 0.79,
+     "closeup": false,
+     "dark_r": 1.4,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      756,
+      252,
+      139,
+      57
+     ],
+     "sclera_area": 860,
+     "sclera_v": 189.0,
+     "ring_dark": 0.57,
+     "skin": 0.39,
+     "open": 0.41,
+     "closeup": false,
+     "dark_r": 20.0,
+     "pupil_r_min": 6.3,
+     "iris": true,
+     "pupils": [
+      {
+       "x": 835,
+       "y": 286,
+       "r": 20.0,
+       "cov": 0.35,
+       "core": 0.19,
+       "elong": 1.7
+      }
+     ]
+    },
+    {
+     "box": [
+      1014,
+      275,
+      41,
+      38
+     ],
+     "sclera_area": 63,
+     "sclera_v": 119.0,
+     "ring_dark": 0.71,
+     "skin": 0.16,
+     "open": 0.93,
+     "closeup": false,
+     "dark_r": 2.2,
+     "pupil_r_min": 4.2,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      800,
+      299,
+      77,
+      80
+     ],
+     "sclera_area": 245,
+     "sclera_v": 223.0,
+     "ring_dark": 0.73,
+     "skin": 0.13,
+     "open": 1.04,
+     "closeup": false,
+     "dark_r": 14.8,
+     "pupil_r_min": 8.5,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1121,
+      506,
+      50,
+      30
+     ],
+     "sclera_area": 80,
+     "sclera_v": 141.0,
+     "ring_dark": 0.42,
+     "skin": 0.39,
+     "open": 0.6,
+     "closeup": false,
+     "dark_r": 3.6,
+     "pupil_r_min": 3.3,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1015,
+      581,
+      16,
+      23
+     ],
+     "sclera_area": 69,
+     "sclera_v": 137.0,
+     "ring_dark": 0.5,
+     "skin": 0.2,
+     "open": 1.44,
+     "closeup": false,
+     "dark_r": 2.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      814,
+      651,
+      85,
+      113
+     ],
+     "sclera_area": 4108,
+     "sclera_v": 113.0,
+     "ring_dark": 0.38,
+     "skin": 0.3,
+     "open": 1.33,
+     "closeup": false,
+     "dark_r": 10.0,
+     "pupil_r_min": 9.3,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      299,
+      667,
+      86,
+      101
+     ],
+     "sclera_area": 2416,
+     "sclera_v": 118.0,
+     "ring_dark": 0.49,
+     "skin": 0.11,
+     "open": 1.17,
+     "closeup": false,
+     "dark_r": 7.0,
+     "pupil_r_min": 9.5,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      934,
+      713,
+      120,
+      37
+     ],
+     "sclera_area": 2748,
+     "sclera_v": 112.0,
+     "ring_dark": 0.39,
+     "skin": 0.0,
+     "open": 0.31,
+     "closeup": false,
+     "dark_r": 9.4,
+     "pupil_r_min": 4.1,
+     "iris": true,
+     "pupils": []
+    }
+   ],
+   "pairs": [],
+   "findings": [
+    {
+     "kind": "glow",
+     "box": [
+      772,
+      312,
+      72,
+      56
+     ],
+     "detail": "small cyan/blue-green light, 2205 px (hue 90, LED-like?)"
+    }
+   ],
+   "glows": [
+    {
+     "box": [
+      772,
+      312,
+      72,
+      56
+     ],
+     "area": 2205,
+     "hue": 90,
+     "solidity": 1.0,
+     "surround": 0.49
+    }
+   ],
+   "lighting": "re-balanced and stretched"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "glow",
+   "severity": "review",
+   "frames": [
+    0
+   ],
+   "times": [],
+   "box": [
+    772,
+    312,
+    72,
+    56
+   ],
+   "boxes": [
+    [
+     772,
+     312,
+     72,
+     56
+    ]
+   ],
+   "detail": "small cyan/blue-green light, 2205 px (hue 90, LED-like?)",
+   "samples": 1
+  }
+ ],
+ "pass": true,
+ "needs_review": true,
+ "notes": [
+  "REVIEW glow: still; small cyan/blue-green light, 2205 px (hue 90, LED-like?)"
+ ],
+ "flagged_frames": [
+  0
+ ],
+ "face_frames": 1,
+ "judged_fraction": 1.0,
+ "not_judged": false,
+ "unjudged_frames": [],
+ "expect_face": true,
+ "expect_no_face": false,
+ "faces_found": 1,
+ "identity": "not measured: the DINOv2 anchor similarity needs torch, which this container lacks; identity, age, moles and marks are judged on the face close-up sheet",
+ "method": "classical OpenCV (sclera/pupil geometry on flat 2-D art), no model, no download; OpenCV is Apache-2.0 (references/model-licences.md)",
+ "version": 3,
+ "code_sha256": "740311f65e81526859e54a58b6b3a5d2e3bade50ff474b61a35c0b2c2e2216c6",
+ "thresholds": {
+  "step": 2,
+  "sclera_max_sat": 70,
+  "sclera_min_v": 110,
+  "sclera_local_contrast": 18,
+  "local_win_frac": 0.03,
+  "local_win_frac_large": 0.1,
+  "local_win_frac_huge": 0.3,
+  "eye_min_area": 60,
+  "eye_max_frac": 0.02,
+  "closeup_max_frac": 0.25,
+  "closeup_min_aspect": 0.9,
+  "closeup_max_aspect": 4.0,
+  "single_min_frac": 0.006,
+  "eye_min_aspect": 0.2,
+  "eye_max_aspect": 5.0,
+  "ring_dark_min": 0.35,
+  "dark_rel": 0.5,
+  "skin_hue_lo": 5,
+  "skin_hue_hi": 22,
+  "skin_min_sat": 90,
+  "skin_max_sat": 215,
+  "fair_hue_hi": 16,
+  "fair_min_sat": 40,
+  "fair_min_v": 140,
+  "skin_min": 0.45,
+  "off_face_skin_max": 0.3,
+  "off_face_ring_dark": 0.5,
+  "pupil_min_r_px": 3.0,
+  "pupil_min_r_rel": 0.11,
+  "pupil_min_cov": 0.3,
+  "pupil_core_max": 0.25,
+  "pupil_elong_max": 2.1,
+  "double_min_r_ratio": 0.5,
+  "double_min_sep": 1.15,
+  "double_between_sclera": 0.3,
+  "double_persist": 3,
+  "missing_persist": 4,
+  "missing_min_side": 18,
+  "missing_dark_rel": 0.8,
+  "open_min_ratio": 0.35,
+  "eye_max_open": 1.5,
+  "judged_min_frac": 0.5,
+  "pair_min_sep": 1.0,
+  "pair_max_sep": 5.0,
+  "pair_max_dy": 1.2,
+  "pair_max_area_ratio": 10.0,
+  "strict_ring_dark": 0.5,
+  "strict_max_dy": 0.8,
+  "strict_pupil_cov": 0.5,
+  "strict_pupil_core": 0.15,
+  "asym_area_ratio": 8.0,
+  "asym_pupil_ratio": 2.5,
+  "morph_area_ratio": 2.2,
+  "glow_hue_lo": 81,
+  "glow_hue_hi": 92,
+  "glow_min_sat": 40,
+  "glow_min_v": 200,
+  "glow_min_area": 40,
+  "glow_min_solidity": 0.8,
+  "glow_surround_rel": 0.6,
+  "glow_max_frac": 0.003,
+  "glow_persist": 3,
+  "off_face_persist": 3,
+  "sheet_every": 4,
+  "sheet_scale": 3.0,
+  "sheet_tile": 300,
+  "sheet_cols": 6
+ },
+ "thresholds_calibrated": true,
+ "calibrated_on": "7c04f42b8ed6100695538248f45ac7a38196d03b638e4eded6099c9fe6d075ab",
+ "calibration_basis": "carried_over",
+ "calibration": "28 Nov 2026, scene 14 v7: take f01s014-9p (the veiled mother, two pupils in her left eye) fails in 53 of 61 sampled frames (0-106, the owner's 0:51 is about frame 55); its start still pilot/v6/art/f01s014-9.png has the same double pupil (FLUX drew it, Wan kept it) and fails too; takes 12a, 13s, 13t, 14x and the scene's other picked stills raise nothing; the pale cyan LED of the original take 12a and of anchor-hem.png is a glow. False-positive sweep over 406 other stills and pilot takes of both titles (r9 candidates, pilot clips): see references/film-recipe.md. 28 Nov 2026 (hardening): the labelled scene 14 set references/calibration/scene14-labels.json (9p, 9q, start still 9 and Selfish Giant f01s002-2--c1 fail; the one-pupil still, 14y frames 66-70 and 9r frames 78-120 pass) is caught with no false alarm by these thresholds (eav calibrate, references/calibration/face-thresholds.json). Uncalibrated beyond that evidence.",
+ "sheet": "f01s001-12--c2.faces.png"
+}

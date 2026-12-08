@@ -1,0 +1,2016 @@
+{
+ "schema": "earnalism.audiovisual-identity.v1",
+ "scene": "f01s027",
+ "version": 1,
+ "code_sha256": "00c774d141ea8b800951be717e9d1bb87d62c19fd51c20a50b4f42bbe6fd9a99",
+ "models": {
+  "sface": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+  "yunet": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0"
+ },
+ "thresholds": {
+  "face_score": 0.6,
+  "nms": 0.3,
+  "top_k": 20,
+  "anchor_min_iou": 0.3,
+  "ear_floor": 0.003,
+  "ear_ratio_fail": 4.0,
+  "torso_red_fail": 0.06,
+  "gold_h": [
+   14,
+   32
+  ],
+  "gold_min_s": 110,
+  "gold_min_v": 140,
+  "red_h_lo": 8,
+  "red_h_hi": 170,
+  "red_min_s": 110,
+  "red_min_v": 70,
+  "hue_min_s": 60,
+  "hue_bins": 12,
+  "frontal_max_yaw": 0.15,
+  "frames": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "min_frames": 2,
+  "sheet_tile": 240
+ },
+ "thresholds_calibrated": true,
+ "calibrated_on": "7c04f42b8ed6100695538248f45ac7a38196d03b638e4eded6099c9fe6d075ab",
+ "not_run": null,
+ "characters": {
+  "kailas": {
+   "anchor": {
+    "path": "production/audiovisual/thakurda/film/film-01/stills/f01s010-6.png",
+    "sha256": "512eb91b6598ede932fbd93d32f2ad920e5ef33d1ff5c860dca885b3828d000a",
+    "face_box": [
+     577,
+     142,
+     264,
+     331
+    ],
+    "face": [
+     577,
+     142,
+     264,
+     331
+    ],
+    "landmarks": [
+     [
+      665.1995,
+      263.3365
+     ],
+     [
+      778.7704,
+      275.6273
+     ],
+     [
+      722.865,
+      335.207
+     ],
+     [
+      658.2227,
+      378.265
+     ],
+     [
+      755.2993,
+      389.4705
+     ]
+    ],
+    "measures": {
+     "ear_gold": 0.0271,
+     "torso_red": 0.1626,
+     "bindi_area": 0.0363,
+     "bindi_fill": 0.5546,
+     "torso_hue": [
+      0.403,
+      0.5968,
+      0.0002,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face_ratio": 1.0102,
+     "frontal": true
+    }
+   },
+   "shots": [
+    {
+     "shot": 1,
+     "media": [
+      {
+       "key": "f01s027-1",
+       "kind": "still",
+       "path": "stills/stills-42efe319-c2of2/f01s027-1--c3.png",
+       "sha256": "f3eedbfc2ae310cfeec50313c985683b5150475a62f62325f68a29655b44becd",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s027-1",
+      "no face found"
+     ]
+    },
+    {
+     "shot": 5,
+     "media": [
+      {
+       "key": "f01s027-5",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-5--c1.png",
+       "sha256": "a3e6bd83576adff88f83cb2a2f46a663e9c6c4ae32da25c2baa8ba9cfc8e1e7e",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": [
+      572,
+      137,
+      200,
+      252
+     ],
+     "landmarks": [
+      [
+       637.68,
+       240.2186
+      ],
+      [
+       728.2079,
+       231.5951
+      ],
+      [
+       694.8162,
+       284.6685
+      ],
+      [
+       649.3729,
+       320.8495
+      ],
+      [
+       733.8965,
+       312.4124
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-5",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.0869,
+      "torso_red": 0.1119,
+      "bindi_area": 0.0169,
+      "bindi_fill": 0.5195,
+      "torso_hue": [
+       0.9001,
+       0.0993,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0006
+      ],
+      "face_ratio": 0.8928,
+      "frontal": true
+     },
+     "vs_anchor": {
+      "ear_ratio": 3.2066,
+      "torso_red_delta": 0.0507,
+      "identity_cos": 0.4401,
+      "bindi_fill_delta": 0.0351,
+      "torso_hue_dist": 0.3928,
+      "face_ratio_delta": 0.1174,
+      "off": []
+     },
+     "vs_shots": {
+      "9": {
+       "ear_ratio": 28.9667,
+       "torso_red_delta": 0.0753,
+       "identity_cos": 0.4387,
+       "bindi_fill_delta": 0.0326,
+       "torso_hue_dist": 0.595,
+       "face_ratio_delta": 0.1524,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      },
+      "10": {
+       "ear_ratio": 28.9667,
+       "torso_red_delta": 0.0289,
+       "identity_cos": 0.4926,
+       "bindi_fill_delta": 0.047,
+       "torso_hue_dist": 0.0976,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "12": {
+       "ear_ratio": 1.771,
+       "torso_red_delta": 0.1112,
+       "identity_cos": 0.5859,
+       "bindi_fill_delta": 0.1412,
+       "torso_hue_dist": 0.4679,
+       "face_ratio_delta": 0.0463,
+       "off": [
+        "torso_red_delta"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio vs shot 9",
+      "torso_red_delta vs shot 9",
+      "ear_ratio vs shot 10",
+      "torso_red_delta vs shot 12"
+     ]
+    },
+    {
+     "shot": 9,
+     "media": [
+      {
+       "key": "f01s027-9",
+       "kind": "still",
+       "path": "stills/stills-42efe319-c2of2/f01s027-9--c2.png",
+       "sha256": "a7874bb2f6f704225939024a566fd681e113612b951459592b77c9d9a46bd5cd",
+       "frames": []
+      }
+     ],
+     "verdict": "fail",
+     "face": [
+      936,
+      300,
+      72,
+      93
+     ],
+     "landmarks": [
+      [
+       948.0425,
+       335.7524
+      ],
+      [
+       979.952,
+       335.2071
+      ],
+      [
+       959.3933,
+       354.0402
+      ],
+      [
+       951.962,
+       368.8164
+      ],
+      [
+       978.7023,
+       368.7998
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-9",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.0004,
+      "torso_red": 0.0366,
+      "bindi_area": 0.0413,
+      "bindi_fill": 0.5521,
+      "torso_hue": [
+       0.1383,
+       0.8581,
+       0.0006,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0003,
+       0.0027
+      ],
+      "face_ratio": 1.0452,
+      "frontal": true
+     },
+     "vs_anchor": {
+      "ear_ratio": 9.0333,
+      "torso_red_delta": 0.126,
+      "identity_cos": 0.4732,
+      "bindi_fill_delta": 0.0025,
+      "torso_hue_dist": 0.219,
+      "face_ratio_delta": 0.035,
+      "off": [
+       "ear_ratio",
+       "torso_red_delta"
+      ]
+     },
+     "vs_shots": {
+      "5": {
+       "ear_ratio": 28.9667,
+       "torso_red_delta": 0.0753,
+       "identity_cos": 0.4387,
+       "bindi_fill_delta": 0.0326,
+       "torso_hue_dist": 0.595,
+       "face_ratio_delta": 0.1524,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      },
+      "10": {
+       "ear_ratio": 1.0,
+       "torso_red_delta": 0.1042,
+       "identity_cos": 0.4731,
+       "bindi_fill_delta": 0.0144,
+       "torso_hue_dist": 0.682,
+       "face_ratio_delta": null,
+       "off": [
+        "torso_red_delta"
+       ]
+      },
+      "12": {
+       "ear_ratio": 51.3,
+       "torso_red_delta": 0.0359,
+       "identity_cos": 0.4555,
+       "bindi_fill_delta": 0.1086,
+       "torso_hue_dist": 0.1812,
+       "face_ratio_delta": 0.1061,
+       "off": [
+        "ear_ratio"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio off vs anchor and vs 2 of 3 other shot(s)",
+      "torso_red_delta off vs anchor and vs 2 of 3 other shot(s)"
+     ]
+    },
+    {
+     "shot": 10,
+     "media": [
+      {
+       "key": "f01s027-10",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-10--c1.png",
+       "sha256": "2a9102d4c5e9245ba53c8ec35f32d2d6d8d92822fb0b68d04e0e5da613e1eb6d",
+       "frames": []
+      }
+     ],
+     "verdict": "fail",
+     "face": [
+      397,
+      115,
+      229,
+      334
+     ],
+     "landmarks": [
+      [
+       501.9865,
+       239.3462
+      ],
+      [
+       601.2457,
+       245.7311
+      ],
+      [
+       573.8566,
+       308.4837
+      ],
+      [
+       503.6079,
+       356.7263
+      ],
+      [
+       588.2476,
+       360.859
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-10",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.0025,
+      "torso_red": 0.1408,
+      "bindi_area": 0.0174,
+      "bindi_fill": 0.5665,
+      "torso_hue": [
+       0.9668,
+       0.0331,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0002
+      ],
+      "face_ratio": 1.1702,
+      "frontal": false
+     },
+     "vs_anchor": {
+      "ear_ratio": 9.0333,
+      "torso_red_delta": 0.0218,
+      "identity_cos": 0.5379,
+      "bindi_fill_delta": 0.0119,
+      "torso_hue_dist": 0.4851,
+      "face_ratio_delta": null,
+      "off": [
+       "ear_ratio"
+      ]
+     },
+     "vs_shots": {
+      "5": {
+       "ear_ratio": 28.9667,
+       "torso_red_delta": 0.0289,
+       "identity_cos": 0.4926,
+       "bindi_fill_delta": 0.047,
+       "torso_hue_dist": 0.0976,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "9": {
+       "ear_ratio": 1.0,
+       "torso_red_delta": 0.1042,
+       "identity_cos": 0.4731,
+       "bindi_fill_delta": 0.0144,
+       "torso_hue_dist": 0.682,
+       "face_ratio_delta": null,
+       "off": [
+        "torso_red_delta"
+       ]
+      },
+      "12": {
+       "ear_ratio": 51.3,
+       "torso_red_delta": 0.1401,
+       "identity_cos": 0.5628,
+       "bindi_fill_delta": 0.0942,
+       "torso_hue_dist": 0.5558,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio off vs anchor and vs 2 of 3 other shot(s)",
+      "torso_red_delta vs shot 9",
+      "torso_red_delta vs shot 12"
+     ]
+    },
+    {
+     "shot": 11,
+     "media": [
+      {
+       "key": "f01s027-11",
+       "kind": "still",
+       "path": "stills/stills-42efe319-c2of2/f01s027-11--c1.png",
+       "sha256": "4a66435656ab02ad357353a25870b2e94c60abf36461e3ca89a4c8d49288d6cb",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s027-11",
+      "no face found"
+     ]
+    },
+    {
+     "shot": 12,
+     "media": [
+      {
+       "key": "f01s027-12",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-12--c1.png",
+       "sha256": "6a6cf415b8940b69818bcef51838778790042a191bd213605a54930452ea5602",
+       "frames": []
+      }
+     ],
+     "verdict": "fail",
+     "face": [
+      591,
+      147,
+      215,
+      261
+     ],
+     "landmarks": [
+      [
+       666.5735,
+       242.2412
+      ],
+      [
+       758.0369,
+       252.5654
+      ],
+      [
+       714.1036,
+       302.7986
+      ],
+      [
+       659.0798,
+       328.6492
+      ],
+      [
+       742.3864,
+       337.4872
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-12",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.1539,
+      "torso_red": 0.0007,
+      "bindi_area": 0.0241,
+      "bindi_fill": 0.6607,
+      "torso_hue": [
+       0.3041,
+       0.6698,
+       0.0261,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "face_ratio": 0.9391,
+      "frontal": true
+     },
+     "vs_anchor": {
+      "ear_ratio": 5.679,
+      "torso_red_delta": 0.1619,
+      "identity_cos": 0.3809,
+      "bindi_fill_delta": 0.1061,
+      "torso_hue_dist": 0.1241,
+      "face_ratio_delta": 0.0711,
+      "off": [
+       "ear_ratio",
+       "torso_red_delta"
+      ]
+     },
+     "vs_shots": {
+      "5": {
+       "ear_ratio": 1.771,
+       "torso_red_delta": 0.1112,
+       "identity_cos": 0.5859,
+       "bindi_fill_delta": 0.1412,
+       "torso_hue_dist": 0.4679,
+       "face_ratio_delta": 0.0463,
+       "off": [
+        "torso_red_delta"
+       ]
+      },
+      "9": {
+       "ear_ratio": 51.3,
+       "torso_red_delta": 0.0359,
+       "identity_cos": 0.4555,
+       "bindi_fill_delta": 0.1086,
+       "torso_hue_dist": 0.1812,
+       "face_ratio_delta": 0.1061,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "10": {
+       "ear_ratio": 51.3,
+       "torso_red_delta": 0.1401,
+       "identity_cos": 0.5628,
+       "bindi_fill_delta": 0.0942,
+       "torso_hue_dist": 0.5558,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio off vs anchor and vs 2 of 3 other shot(s)",
+      "torso_red_delta off vs anchor and vs 2 of 3 other shot(s)"
+     ]
+    },
+    {
+     "shot": 14,
+     "media": [
+      {
+       "key": "f01s027-14-t3",
+       "kind": "clip",
+       "path": "film_clips/film-clips-fb50a909/clips/f01s027-14-t3.mp4",
+       "sha256": "c814fc13e9af6291cb4c5541a2d4c53c527fa2145e83da51ed50d57885cbb227",
+       "frames": [
+        12,
+        60,
+        108
+       ]
+      },
+      {
+       "key": "f01s027-14-t3-c1",
+       "kind": "clip",
+       "path": "film_clips/film-clips-fb50a909/clips/f01s027-14-t3-c1.mp4",
+       "sha256": "617d8b934329957b5f9221b2f2feae14217609917e67b29a12534c3c086bd15f",
+       "frames": [
+        12,
+        60,
+        108
+       ]
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s027-14-t3",
+      "no face found in f01s027-14-t3-c1",
+      "no face found"
+     ]
+    }
+   ]
+  },
+  "kusum": {
+   "anchor": {
+    "path": "production/audiovisual/thakurda/stills/stills-fafc74ea/anchor-kusum-1--c3.png",
+    "sha256": "7a62d5960553f773aa82a1dd2762b93b7b00134c855cd468edbc2bd6a4c1c7a7",
+    "face_box": [
+     596,
+     177,
+     174,
+     186
+    ],
+    "face": [
+     596,
+     177,
+     174,
+     186
+    ],
+    "landmarks": [
+     [
+      649.3475,
+      255.962
+     ],
+     [
+      720.6524,
+      257.1043
+     ],
+     [
+      687.8506,
+      296.6679
+     ],
+     [
+      658.7405,
+      321.644
+     ],
+     [
+      711.6146,
+      321.3683
+     ]
+    ],
+    "measures": {
+     "ear_gold": 0.0001,
+     "torso_red": 0.0026,
+     "bindi_area": 0.0,
+     "bindi_fill": 0.0,
+     "torso_hue": [
+      0.505,
+      0.1961,
+      0.0532,
+      0.0015,
+      0.0011,
+      0.0056,
+      0.2322,
+      0.0011,
+      0.0002,
+      0.0001,
+      0.0002,
+      0.0036
+     ],
+     "face_ratio": 0.9111,
+     "frontal": true
+    }
+   },
+   "shots": [
+    {
+     "shot": 1,
+     "media": [
+      {
+       "key": "f01s027-1",
+       "kind": "still",
+       "path": "stills/stills-42efe319-c2of2/f01s027-1--c3.png",
+       "sha256": "f3eedbfc2ae310cfeec50313c985683b5150475a62f62325f68a29655b44becd",
+       "frames": []
+      }
+     ],
+     "verdict": "fail",
+     "face": [
+      479,
+      170,
+      107,
+      135
+     ],
+     "landmarks": [
+      [
+       531.2156,
+       229.3524
+      ],
+      [
+       569.0729,
+       225.8319
+      ],
+      [
+       565.6133,
+       248.5369
+      ],
+      [
+       537.8009,
+       271.6941
+      ],
+      [
+       568.2194,
+       269.7623
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-1",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.016,
+      "torso_red": 0.0758,
+      "bindi_area": 0.0003,
+      "bindi_fill": 0.75,
+      "torso_hue": [
+       0.7295,
+       0.1985,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0001,
+       0.072
+      ],
+      "face_ratio": 1.137,
+      "frontal": false
+     },
+     "vs_anchor": {
+      "ear_ratio": 5.3333,
+      "torso_red_delta": 0.0732,
+      "identity_cos": 0.3817,
+      "bindi_fill_delta": 0.75,
+      "torso_hue_dist": 0.4237,
+      "face_ratio_delta": null,
+      "off": [
+       "ear_ratio",
+       "torso_red_delta"
+      ]
+     },
+     "vs_shots": {},
+     "reasons": [
+      "ear_ratio off vs anchor (no other judged shot)",
+      "torso_red_delta off vs anchor (no other judged shot)"
+     ]
+    },
+    {
+     "shot": 2,
+     "media": [
+      {
+       "key": "f01s027-2",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-2--c1.png",
+       "sha256": "d42ee02619fff895c1f9617eb74566d4023dffaee0c6aa7d31ffbefc84f5892f",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s027-2",
+      "no face found"
+     ]
+    },
+    {
+     "shot": 7,
+     "media": [
+      {
+       "key": "f01s027-7",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-7--c1.png",
+       "sha256": "2f8a832c1e9dbb1acc74a2699622718b1d160ec38465a70d79a7783dd1cd38d6",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s027-7",
+      "no face found"
+     ]
+    }
+   ]
+  },
+  "narrator": {
+   "anchor": {
+    "path": "production/audiovisual/thakurda/stills/stills-8952ce07/anchor-narrator-1--c3.png",
+    "sha256": "5c754fa6cb44d3d8a42b2954f4f4198b5e2fc3c1d86660c9341c0ec828a91ad2",
+    "face_box": [
+     551,
+     91,
+     238,
+     323
+    ],
+    "face": [
+     551,
+     91,
+     238,
+     323
+    ],
+    "landmarks": [
+     [
+      614.5392,
+      214.324
+     ],
+     [
+      730.3441,
+      212.8676
+     ],
+     [
+      673.7114,
+      282.0052
+     ],
+     [
+      626.465,
+      329.6904
+     ],
+     [
+      727.8766,
+      327.0812
+     ]
+    ],
+    "measures": {
+     "ear_gold": 0.0426,
+     "torso_red": 0.0109,
+     "bindi_area": 0.0069,
+     "bindi_fill": 0.5532,
+     "torso_hue": [
+      0.0451,
+      0.9549,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face_ratio": 0.992,
+     "frontal": true
+    }
+   },
+   "shots": [
+    {
+     "shot": 3,
+     "media": [
+      {
+       "key": "f01s027-3",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-3--c1.png",
+       "sha256": "d5c58046ec6e29db67e8718e36dcba265f3a6149c28d97e86d2be1abe51a2f54",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": [
+      730,
+      577,
+      41,
+      48
+     ],
+     "landmarks": [
+      [
+       752.2383,
+       592.6251
+      ],
+      [
+       762.7743,
+       592.1287
+      ],
+      [
+       763.8444,
+       601.2274
+      ],
+      [
+       753.97,
+       611.8686
+      ],
+      [
+       760.7618,
+       610.3889
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-3",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.0,
+      "torso_red": 0.0,
+      "bindi_area": 0.0,
+      "bindi_fill": 0.0,
+      "torso_hue": [
+       0.5823,
+       0.4177,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "face_ratio": 1.7779,
+      "frontal": false
+     },
+     "vs_anchor": {
+      "ear_ratio": 14.2,
+      "torso_red_delta": 0.0109,
+      "identity_cos": -0.0663,
+      "bindi_fill_delta": 0.5532,
+      "torso_hue_dist": 0.4543,
+      "face_ratio_delta": null,
+      "off": [
+       "ear_ratio"
+      ]
+     },
+     "vs_shots": {
+      "4": {
+       "ear_ratio": 1.6,
+       "torso_red_delta": 0.0005,
+       "identity_cos": -0.0173,
+       "bindi_fill_delta": 0.75,
+       "torso_hue_dist": 0.5246,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "6": {
+       "ear_ratio": 4.3333,
+       "torso_red_delta": 0.006,
+       "identity_cos": 0.0686,
+       "bindi_fill_delta": 0.3502,
+       "torso_hue_dist": 0.1499,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "7": {
+       "ear_ratio": 71.0,
+       "torso_red_delta": 0.0716,
+       "identity_cos": -0.0759,
+       "bindi_fill_delta": 0.0,
+       "torso_hue_dist": 0.1422,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      },
+      "9": {
+       "ear_ratio": 1.0,
+       "torso_red_delta": 0.0137,
+       "identity_cos": 0.1105,
+       "bindi_fill_delta": 0.5729,
+       "torso_hue_dist": 0.1075,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "11": {
+       "ear_ratio": 1.0,
+       "torso_red_delta": 0.0122,
+       "identity_cos": 0.07,
+       "bindi_fill_delta": 0.6875,
+       "torso_hue_dist": 0.2897,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "14": {
+       "ear_ratio": 68.3667,
+       "torso_red_delta": 0.0069,
+       "identity_cos": 0.1051,
+       "bindi_fill_delta": 0.373,
+       "torso_hue_dist": 0.1209,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio vs anchor",
+      "torso_red_delta vs shot 7"
+     ]
+    },
+    {
+     "shot": 4,
+     "media": [
+      {
+       "key": "f01s027-4",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-4--c1.png",
+       "sha256": "d077a2cbff917b2767052405263be00f40402c65dc2c43cd0fbf4fd34e4de0fa",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": [
+      673,
+      210,
+      66,
+      86
+     ],
+     "landmarks": [
+      [
+       683.5607,
+       248.2571
+      ],
+      [
+       708.9443,
+       247.8104
+      ],
+      [
+       692.4424,
+       264.4524
+      ],
+      [
+       690.4846,
+       274.8901
+      ],
+      [
+       709.8015,
+       276.9252
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-4",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.0048,
+      "torso_red": 0.0005,
+      "bindi_area": 0.0007,
+      "bindi_fill": 0.75,
+      "torso_hue": [
+       0.0206,
+       0.9063,
+       0.0724,
+       0.0006,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "face_ratio": 1.1086,
+      "frontal": false
+     },
+     "vs_anchor": {
+      "ear_ratio": 8.875,
+      "torso_red_delta": 0.0104,
+      "identity_cos": 0.3804,
+      "bindi_fill_delta": 0.1968,
+      "torso_hue_dist": 0.198,
+      "face_ratio_delta": null,
+      "off": [
+       "ear_ratio"
+      ]
+     },
+     "vs_shots": {
+      "3": {
+       "ear_ratio": 1.6,
+       "torso_red_delta": 0.0005,
+       "identity_cos": -0.0173,
+       "bindi_fill_delta": 0.75,
+       "torso_hue_dist": 0.5246,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "6": {
+       "ear_ratio": 2.7083,
+       "torso_red_delta": 0.0055,
+       "identity_cos": 0.3469,
+       "bindi_fill_delta": 0.3998,
+       "torso_hue_dist": 0.3843,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "7": {
+       "ear_ratio": 44.375,
+       "torso_red_delta": 0.0711,
+       "identity_cos": 0.3819,
+       "bindi_fill_delta": 0.75,
+       "torso_hue_dist": 0.4037,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      },
+      "9": {
+       "ear_ratio": 1.6,
+       "torso_red_delta": 0.0132,
+       "identity_cos": 0.3216,
+       "bindi_fill_delta": 0.1771,
+       "torso_hue_dist": 0.5357,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "11": {
+       "ear_ratio": 1.6,
+       "torso_red_delta": 0.0117,
+       "identity_cos": 0.4119,
+       "bindi_fill_delta": 0.0625,
+       "torso_hue_dist": 0.7517,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "14": {
+       "ear_ratio": 42.7292,
+       "torso_red_delta": 0.0064,
+       "identity_cos": 0.3797,
+       "bindi_fill_delta": 0.377,
+       "torso_hue_dist": 0.627,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio vs anchor",
+      "torso_red_delta vs shot 7"
+     ]
+    },
+    {
+     "shot": 6,
+     "media": [
+      {
+       "key": "f01s027-6",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-6--c1.png",
+       "sha256": "c5a333cf6a6f362c1a36a8b9bead87506631cce1d2c55b96f9b3f08de98c21b3",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": [
+      617,
+      82,
+      219,
+      293
+     ],
+     "landmarks": [
+      [
+       646.8895,
+       198.5758
+      ],
+      [
+       733.7682,
+       184.9942
+      ],
+      [
+       673.4064,
+       254.5145
+      ],
+      [
+       673.8655,
+       307.7476
+      ],
+      [
+       743.6523,
+       296.2614
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-6",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.013,
+      "torso_red": 0.006,
+      "bindi_area": 0.003,
+      "bindi_fill": 0.3502,
+      "torso_hue": [
+       0.3774,
+       0.6196,
+       0.003,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "face_ratio": 1.2708,
+      "frontal": false
+     },
+     "vs_anchor": {
+      "ear_ratio": 3.2769,
+      "torso_red_delta": 0.0049,
+      "identity_cos": 0.6084,
+      "bindi_fill_delta": 0.203,
+      "torso_hue_dist": 0.3168,
+      "face_ratio_delta": null,
+      "off": []
+     },
+     "vs_shots": {
+      "3": {
+       "ear_ratio": 4.3333,
+       "torso_red_delta": 0.006,
+       "identity_cos": 0.0686,
+       "bindi_fill_delta": 0.3502,
+       "torso_hue_dist": 0.1499,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "4": {
+       "ear_ratio": 2.7083,
+       "torso_red_delta": 0.0055,
+       "identity_cos": 0.3469,
+       "bindi_fill_delta": 0.3998,
+       "torso_hue_dist": 0.3843,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "7": {
+       "ear_ratio": 16.3846,
+       "torso_red_delta": 0.0656,
+       "identity_cos": 0.2696,
+       "bindi_fill_delta": 0.3502,
+       "torso_hue_dist": 0.0388,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      },
+      "9": {
+       "ear_ratio": 4.3333,
+       "torso_red_delta": 0.0077,
+       "identity_cos": 0.2895,
+       "bindi_fill_delta": 0.2227,
+       "torso_hue_dist": 0.1926,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "11": {
+       "ear_ratio": 4.3333,
+       "torso_red_delta": 0.0062,
+       "identity_cos": 0.1701,
+       "bindi_fill_delta": 0.3373,
+       "torso_hue_dist": 0.4221,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "14": {
+       "ear_ratio": 15.7769,
+       "torso_red_delta": 0.0009,
+       "identity_cos": 0.3196,
+       "bindi_fill_delta": 0.0228,
+       "torso_hue_dist": 0.2669,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio vs shot 3",
+      "ear_ratio vs shot 7",
+      "torso_red_delta vs shot 7",
+      "ear_ratio vs shot 9",
+      "ear_ratio vs shot 11",
+      "ear_ratio vs shot 14"
+     ]
+    },
+    {
+     "shot": 7,
+     "media": [
+      {
+       "key": "f01s027-7",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-7--c1.png",
+       "sha256": "2f8a832c1e9dbb1acc74a2699622718b1d160ec38465a70d79a7783dd1cd38d6",
+       "frames": []
+      }
+     ],
+     "verdict": "fail",
+     "face": [
+      882,
+      523,
+      45,
+      51
+     ],
+     "landmarks": [
+      [
+       891.16,
+       542.046
+      ],
+      [
+       910.7598,
+       541.7491
+      ],
+      [
+       899.3953,
+       553.5811
+      ],
+      [
+       894.8735,
+       561.2258
+      ],
+      [
+       910.235,
+       561.5103
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-7",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.213,
+      "torso_red": 0.0716,
+      "bindi_area": 0.0,
+      "bindi_fill": 0.0,
+      "torso_hue": [
+       0.3823,
+       0.6177,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "face_ratio": 0.9966,
+      "frontal": true
+     },
+     "vs_anchor": {
+      "ear_ratio": 5.0,
+      "torso_red_delta": 0.0607,
+      "identity_cos": 0.3383,
+      "bindi_fill_delta": 0.5532,
+      "torso_hue_dist": 0.3173,
+      "face_ratio_delta": 0.0046,
+      "off": [
+       "ear_ratio",
+       "torso_red_delta"
+      ]
+     },
+     "vs_shots": {
+      "3": {
+       "ear_ratio": 71.0,
+       "torso_red_delta": 0.0716,
+       "identity_cos": -0.0759,
+       "bindi_fill_delta": 0.0,
+       "torso_hue_dist": 0.1422,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      },
+      "4": {
+       "ear_ratio": 44.375,
+       "torso_red_delta": 0.0711,
+       "identity_cos": 0.3819,
+       "bindi_fill_delta": 0.75,
+       "torso_hue_dist": 0.4037,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      },
+      "6": {
+       "ear_ratio": 16.3846,
+       "torso_red_delta": 0.0656,
+       "identity_cos": 0.2696,
+       "bindi_fill_delta": 0.3502,
+       "torso_hue_dist": 0.0388,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      },
+      "9": {
+       "ear_ratio": 71.0,
+       "torso_red_delta": 0.0579,
+       "identity_cos": 0.1729,
+       "bindi_fill_delta": 0.5729,
+       "torso_hue_dist": 0.1954,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "11": {
+       "ear_ratio": 71.0,
+       "torso_red_delta": 0.0594,
+       "identity_cos": 0.2746,
+       "bindi_fill_delta": 0.6875,
+       "torso_hue_dist": 0.4181,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "14": {
+       "ear_ratio": 1.0385,
+       "torso_red_delta": 0.0647,
+       "identity_cos": 0.2288,
+       "bindi_fill_delta": 0.373,
+       "torso_hue_dist": 0.2616,
+       "face_ratio_delta": null,
+       "off": [
+        "torso_red_delta"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio off vs anchor and vs 5 of 6 other shot(s)",
+      "torso_red_delta off vs anchor and vs 4 of 6 other shot(s)"
+     ]
+    },
+    {
+     "shot": 9,
+     "media": [
+      {
+       "key": "f01s027-9",
+       "kind": "still",
+       "path": "stills/stills-42efe319-c2of2/f01s027-9--c2.png",
+       "sha256": "a7874bb2f6f704225939024a566fd681e113612b951459592b77c9d9a46bd5cd",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": [
+      348,
+      87,
+      159,
+      228
+     ],
+     "landmarks": [
+      [
+       440.9886,
+       166.7596
+      ],
+      [
+       487.6402,
+       177.2997
+      ],
+      [
+       477.6782,
+       216.3022
+      ],
+      [
+       431.2764,
+       245.9233
+      ],
+      [
+       467.3619,
+       255.6858
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-9",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.0,
+      "torso_red": 0.0137,
+      "bindi_area": 0.0044,
+      "bindi_fill": 0.5729,
+      "torso_hue": [
+       0.6015,
+       0.3765,
+       0.0039,
+       0.0007,
+       0.0009,
+       0.0003,
+       0.0013,
+       0.0017,
+       0.0029,
+       0.0015,
+       0.0034,
+       0.0053
+      ],
+      "face_ratio": 1.6766,
+      "frontal": false
+     },
+     "vs_anchor": {
+      "ear_ratio": 14.2,
+      "torso_red_delta": 0.0028,
+      "identity_cos": 0.2335,
+      "bindi_fill_delta": 0.0197,
+      "torso_hue_dist": 0.4854,
+      "face_ratio_delta": null,
+      "off": [
+       "ear_ratio"
+      ]
+     },
+     "vs_shots": {
+      "3": {
+       "ear_ratio": 1.0,
+       "torso_red_delta": 0.0137,
+       "identity_cos": 0.1105,
+       "bindi_fill_delta": 0.5729,
+       "torso_hue_dist": 0.1075,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "4": {
+       "ear_ratio": 1.6,
+       "torso_red_delta": 0.0132,
+       "identity_cos": 0.3216,
+       "bindi_fill_delta": 0.1771,
+       "torso_hue_dist": 0.5357,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "6": {
+       "ear_ratio": 4.3333,
+       "torso_red_delta": 0.0077,
+       "identity_cos": 0.2895,
+       "bindi_fill_delta": 0.2227,
+       "torso_hue_dist": 0.1926,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "7": {
+       "ear_ratio": 71.0,
+       "torso_red_delta": 0.0579,
+       "identity_cos": 0.1729,
+       "bindi_fill_delta": 0.5729,
+       "torso_hue_dist": 0.1954,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "11": {
+       "ear_ratio": 1.0,
+       "torso_red_delta": 0.0015,
+       "identity_cos": 0.1625,
+       "bindi_fill_delta": 0.1146,
+       "torso_hue_dist": 0.2571,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "14": {
+       "ear_ratio": 68.3667,
+       "torso_red_delta": 0.0068,
+       "identity_cos": 0.4824,
+       "bindi_fill_delta": 0.1999,
+       "torso_hue_dist": 0.1384,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio vs anchor"
+     ]
+    },
+    {
+     "shot": 10,
+     "media": [
+      {
+       "key": "f01s027-10",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-10--c1.png",
+       "sha256": "2a9102d4c5e9245ba53c8ec35f32d2d6d8d92822fb0b68d04e0e5da613e1eb6d",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s027-10",
+      "no face found"
+     ]
+    },
+    {
+     "shot": 11,
+     "media": [
+      {
+       "key": "f01s027-11",
+       "kind": "still",
+       "path": "stills/stills-42efe319-c2of2/f01s027-11--c1.png",
+       "sha256": "4a66435656ab02ad357353a25870b2e94c60abf36461e3ca89a4c8d49288d6cb",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": [
+      847,
+      183,
+      113,
+      140
+     ],
+     "landmarks": [
+      [
+       865.7194,
+       242.6433
+      ],
+      [
+       909.4337,
+       243.0921
+      ],
+      [
+       873.2761,
+       271.0664
+      ],
+      [
+       871.2515,
+       289.8529
+      ],
+      [
+       903.8734,
+       290.2993
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-11",
+      "frame": null
+     },
+     "measures": {
+      "ear_gold": 0.0003,
+      "torso_red": 0.0122,
+      "bindi_area": 0.0139,
+      "bindi_fill": 0.6875,
+      "torso_hue": [
+       0.8698,
+       0.1,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0002,
+       0.0164,
+       0.0071,
+       0.0065
+      ],
+      "face_ratio": 1.0799,
+      "frontal": false
+     },
+     "vs_anchor": {
+      "ear_ratio": 14.2,
+      "torso_red_delta": 0.0013,
+      "identity_cos": 0.2268,
+      "bindi_fill_delta": 0.1343,
+      "torso_hue_dist": 0.7021,
+      "face_ratio_delta": null,
+      "off": [
+       "ear_ratio"
+      ]
+     },
+     "vs_shots": {
+      "3": {
+       "ear_ratio": 1.0,
+       "torso_red_delta": 0.0122,
+       "identity_cos": 0.07,
+       "bindi_fill_delta": 0.6875,
+       "torso_hue_dist": 0.2897,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "4": {
+       "ear_ratio": 1.6,
+       "torso_red_delta": 0.0117,
+       "identity_cos": 0.4119,
+       "bindi_fill_delta": 0.0625,
+       "torso_hue_dist": 0.7517,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "6": {
+       "ear_ratio": 4.3333,
+       "torso_red_delta": 0.0062,
+       "identity_cos": 0.1701,
+       "bindi_fill_delta": 0.3373,
+       "torso_hue_dist": 0.4221,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "7": {
+       "ear_ratio": 71.0,
+       "torso_red_delta": 0.0594,
+       "identity_cos": 0.2746,
+       "bindi_fill_delta": 0.6875,
+       "torso_hue_dist": 0.4181,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "9": {
+       "ear_ratio": 1.0,
+       "torso_red_delta": 0.0015,
+       "identity_cos": 0.1625,
+       "bindi_fill_delta": 0.1146,
+       "torso_hue_dist": 0.2571,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "14": {
+       "ear_ratio": 68.3667,
+       "torso_red_delta": 0.0053,
+       "identity_cos": 0.4329,
+       "bindi_fill_delta": 0.3145,
+       "torso_hue_dist": 0.1863,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio vs anchor"
+     ]
+    },
+    {
+     "shot": 13,
+     "media": [
+      {
+       "key": "f01s027-13",
+       "kind": "still",
+       "path": "stills/stills-ed96d9b7-c4of4/f01s027-13--c1.png",
+       "sha256": "3b077f3a3862e4cf51a1b919218dd74e6668a3614c5084bbdc12219aefe40fc9",
+       "frames": []
+      }
+     ],
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
+     "reasons": [
+      "no face found in f01s027-13",
+      "no face found"
+     ]
+    },
+    {
+     "shot": 14,
+     "media": [
+      {
+       "key": "f01s027-14-t3",
+       "kind": "clip",
+       "path": "film_clips/film-clips-fb50a909/clips/f01s027-14-t3.mp4",
+       "sha256": "c814fc13e9af6291cb4c5541a2d4c53c527fa2145e83da51ed50d57885cbb227",
+       "frames": [
+        12,
+        60,
+        108
+       ]
+      },
+      {
+       "key": "f01s027-14-t3-c1",
+       "kind": "clip",
+       "path": "film_clips/film-clips-fb50a909/clips/f01s027-14-t3-c1.mp4",
+       "sha256": "617d8b934329957b5f9221b2f2feae14217609917e67b29a12534c3c086bd15f",
+       "frames": [
+        12,
+        60,
+        108
+       ]
+      }
+     ],
+     "verdict": "fail",
+     "face": [
+      892,
+      179,
+      96,
+      124
+     ],
+     "landmarks": [
+      [
+       909.1795,
+       228.6743
+      ],
+      [
+       940.2247,
+       230.9944
+      ],
+      [
+       910.9579,
+       249.837
+      ],
+      [
+       913.266,
+       267.8092
+      ],
+      [
+       942.3187,
+       268.7045
+      ]
+     ],
+     "sample": {
+      "media": "f01s027-14-t3-c1",
+      "frame": 12
+     },
+     "measures": {
+      "ear_gold": 0.2051,
+      "torso_red": 0.0069,
+      "bindi_area": 0.0018,
+      "bindi_fill": 0.373,
+      "torso_hue": [
+       0.7417,
+       0.2575,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0003
+      ],
+      "face_ratio": 1.1934,
+      "frontal": false
+     },
+     "vs_anchor": {
+      "ear_ratio": 4.8146,
+      "torso_red_delta": 0.004,
+      "identity_cos": 0.2327,
+      "bindi_fill_delta": 0.1802,
+      "torso_hue_dist": 0.5666,
+      "face_ratio_delta": null,
+      "off": [
+       "ear_ratio"
+      ]
+     },
+     "vs_shots": {
+      "3": {
+       "ear_ratio": 68.3667,
+       "torso_red_delta": 0.0069,
+       "identity_cos": 0.1051,
+       "bindi_fill_delta": 0.373,
+       "torso_hue_dist": 0.1209,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "4": {
+       "ear_ratio": 42.7292,
+       "torso_red_delta": 0.0064,
+       "identity_cos": 0.3797,
+       "bindi_fill_delta": 0.377,
+       "torso_hue_dist": 0.627,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "6": {
+       "ear_ratio": 15.7769,
+       "torso_red_delta": 0.0009,
+       "identity_cos": 0.3196,
+       "bindi_fill_delta": 0.0228,
+       "torso_hue_dist": 0.2669,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "7": {
+       "ear_ratio": 1.0385,
+       "torso_red_delta": 0.0647,
+       "identity_cos": 0.2288,
+       "bindi_fill_delta": 0.373,
+       "torso_hue_dist": 0.2616,
+       "face_ratio_delta": null,
+       "off": [
+        "torso_red_delta"
+       ]
+      },
+      "9": {
+       "ear_ratio": 68.3667,
+       "torso_red_delta": 0.0068,
+       "identity_cos": 0.4824,
+       "bindi_fill_delta": 0.1999,
+       "torso_hue_dist": 0.1384,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
+      "11": {
+       "ear_ratio": 68.3667,
+       "torso_red_delta": 0.0053,
+       "identity_cos": 0.4329,
+       "bindi_fill_delta": 0.3145,
+       "torso_hue_dist": 0.1863,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      }
+     },
+     "reasons": [
+      "ear_ratio off vs anchor and vs 5 of 6 other shot(s)",
+      "torso_red_delta vs shot 7"
+     ]
+    }
+   ]
+  }
+ }
+}

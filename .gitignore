@@ -59,3 +59,16 @@ production/audiovisual/**/.make.lock
 production/audiovisual/**/.orchestrate.lock
 production/audiovisual/**/.record.lock
 production/audiovisual/**/.downloads/
+
+# eav derived render caches (regenerable from the committed picks, specs and sources; kept on disk, not versioned)
+production/audiovisual/*/film/film-01/stills-trimmed/
+production/audiovisual/*/film/film-01/stills-orig-bars/
+production/audiovisual/*/series-ch01/film/film-01/stills-trimmed/
+production/audiovisual/*/series-ch01/film/film-01/voice/**/*.wav
+production/audiovisual/*/series-ch01/film/film-01/voice/passages/takes/
+production/audiovisual/*/series-ch01/choose/
+production/audiovisual/*/qc/faces/
+production/audiovisual/*/series-ch01/qc/
+production/audiovisual/thakurda/sfx/*.wav
+production/audiovisual/thakurda/music/music-*-vcsl/*.wav
+production/audiovisual/thakurda/jobs/music-*-vcsl/outputs/*.wav

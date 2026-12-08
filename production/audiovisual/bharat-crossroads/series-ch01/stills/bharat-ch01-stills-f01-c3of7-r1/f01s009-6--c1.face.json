@@ -1,0 +1,1308 @@
+{
+ "key": "f01s009-6--c1",
+ "file": "f01s009-6--c1.png",
+ "kind": "still",
+ "sha256": "d4fceb2491df40dace2f8e36433e86a35a82af73ec58e1409f37f9c62411e193",
+ "fps": null,
+ "sampled": 1,
+ "frames": [
+  {
+   "frame": 0,
+   "eyes": [
+    {
+     "box": [
+      1295,
+      101,
+      41,
+      80
+     ],
+     "sclera_area": 3025,
+     "sclera_v": 253.0,
+     "ring_dark": 0.74,
+     "skin": 0.62,
+     "open": 1.95,
+     "closeup": false,
+     "dark_r": 5.8,
+     "pupil_r_min": 4.5,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1250,
+      104,
+      37,
+      83
+     ],
+     "sclera_area": 2542,
+     "sclera_v": 253.0,
+     "ring_dark": 0.87,
+     "skin": 0.68,
+     "open": 2.24,
+     "closeup": false,
+     "dark_r": 5.8,
+     "pupil_r_min": 4.1,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1194,
+      136,
+      30,
+      58
+     ],
+     "sclera_area": 1251,
+     "sclera_v": 252.0,
+     "ring_dark": 0.66,
+     "skin": 0.61,
+     "open": 1.93,
+     "closeup": false,
+     "dark_r": 4.0,
+     "pupil_r_min": 3.3,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      283,
+      162,
+      15,
+      50
+     ],
+     "sclera_area": 655,
+     "sclera_v": 251.0,
+     "ring_dark": 0.57,
+     "skin": 0.65,
+     "open": 3.33,
+     "closeup": false,
+     "dark_r": 2.8,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      300,
+      162,
+      13,
+      52
+     ],
+     "sclera_area": 559,
+     "sclera_v": 253.0,
+     "ring_dark": 0.91,
+     "skin": 0.57,
+     "open": 4.0,
+     "closeup": false,
+     "dark_r": 3.6,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1058,
+      162,
+      16,
+      50
+     ],
+     "sclera_area": 686,
+     "sclera_v": 251.0,
+     "ring_dark": 0.68,
+     "skin": 0.66,
+     "open": 3.12,
+     "closeup": false,
+     "dark_r": 3.2,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1041,
+      164,
+      14,
+      50
+     ],
+     "sclera_area": 580,
+     "sclera_v": 253.0,
+     "ring_dark": 0.93,
+     "skin": 0.55,
+     "open": 3.57,
+     "closeup": false,
+     "dark_r": 3.6,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1161,
+      169,
+      26,
+      29
+     ],
+     "sclera_area": 516,
+     "sclera_v": 251.0,
+     "ring_dark": 0.69,
+     "skin": 0.74,
+     "open": 1.12,
+     "closeup": false,
+     "dark_r": 2.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      322,
+      170,
+      13,
+      46
+     ],
+     "sclera_area": 547,
+     "sclera_v": 252.0,
+     "ring_dark": 0.94,
+     "skin": 0.61,
+     "open": 3.54,
+     "closeup": false,
+     "dark_r": 2.8,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      337,
+      171,
+      10,
+      47
+     ],
+     "sclera_area": 418,
+     "sclera_v": 253.0,
+     "ring_dark": 0.85,
+     "skin": 0.64,
+     "open": 4.7,
+     "closeup": false,
+     "dark_r": 3.6,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1021,
+      170,
+      12,
+      47
+     ],
+     "sclera_area": 496,
+     "sclera_v": 253.0,
+     "ring_dark": 0.81,
+     "skin": 0.6,
+     "open": 3.92,
+     "closeup": false,
+     "dark_r": 2.8,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1008,
+      172,
+      11,
+      46
+     ],
+     "sclera_area": 400,
+     "sclera_v": 253.0,
+     "ring_dark": 0.85,
+     "skin": 0.64,
+     "open": 4.18,
+     "closeup": false,
+     "dark_r": 3.2,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      954,
+      187,
+      8,
+      38
+     ],
+     "sclera_area": 274,
+     "sclera_v": 251.0,
+     "ring_dark": 0.86,
+     "skin": 0.48,
+     "open": 4.75,
+     "closeup": false,
+     "dark_r": 2.2,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1292,
+      186,
+      42,
+      74
+     ],
+     "sclera_area": 2854,
+     "sclera_v": 251.0,
+     "ring_dark": 0.67,
+     "skin": 0.55,
+     "open": 1.76,
+     "closeup": false,
+     "dark_r": 5.0,
+     "pupil_r_min": 4.6,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1248,
+      191,
+      37,
+      69
+     ],
+     "sclera_area": 2329,
+     "sclera_v": 251.0,
+     "ring_dark": 0.68,
+     "skin": 0.62,
+     "open": 1.86,
+     "closeup": false,
+     "dark_r": 5.0,
+     "pupil_r_min": 4.1,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      643,
+      196,
+      34,
+      34
+     ],
+     "sclera_area": 1155,
+     "sclera_v": 253.0,
+     "ring_dark": 1.0,
+     "skin": 0.68,
+     "open": 1.0,
+     "closeup": false,
+     "dark_r": 2.8,
+     "pupil_r_min": 3.7,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      680,
+      196,
+      36,
+      34
+     ],
+     "sclera_area": 1204,
+     "sclera_v": 253.0,
+     "ring_dark": 1.0,
+     "skin": 0.67,
+     "open": 0.94,
+     "closeup": false,
+     "dark_r": 2.8,
+     "pupil_r_min": 3.7,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1193,
+      198,
+      30,
+      62
+     ],
+     "sclera_area": 1762,
+     "sclera_v": 251.0,
+     "ring_dark": 0.71,
+     "skin": 0.63,
+     "open": 2.07,
+     "closeup": false,
+     "dark_r": 4.0,
+     "pupil_r_min": 3.3,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      1160,
+      202,
+      26,
+      58
+     ],
+     "sclera_area": 1438,
+     "sclera_v": 247.0,
+     "ring_dark": 0.75,
+     "skin": 0.66,
+     "open": 2.23,
+     "closeup": false,
+     "dark_r": 3.6,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      283,
+      216,
+      15,
+      45
+     ],
+     "sclera_area": 660,
+     "sclera_v": 251.0,
+     "ring_dark": 0.65,
+     "skin": 0.6,
+     "open": 3.0,
+     "closeup": false,
+     "dark_r": 2.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1057,
+      216,
+      16,
+      45
+     ],
+     "sclera_area": 652,
+     "sclera_v": 237.5,
+     "ring_dark": 0.53,
+     "skin": 0.64,
+     "open": 2.81,
+     "closeup": false,
+     "dark_r": 2.2,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      301,
+      218,
+      13,
+      43
+     ],
+     "sclera_area": 477,
+     "sclera_v": 251.0,
+     "ring_dark": 0.84,
+     "skin": 0.59,
+     "open": 3.31,
+     "closeup": false,
+     "dark_r": 2.8,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1040,
+      218,
+      14,
+      43
+     ],
+     "sclera_area": 550,
+     "sclera_v": 253.0,
+     "ring_dark": 0.89,
+     "skin": 0.55,
+     "open": 3.07,
+     "closeup": false,
+     "dark_r": 2.8,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      322,
+      220,
+      13,
+      41
+     ],
+     "sclera_area": 478,
+     "sclera_v": 251.0,
+     "ring_dark": 0.92,
+     "skin": 0.56,
+     "open": 3.15,
+     "closeup": false,
+     "dark_r": 2.2,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1021,
+      221,
+      11,
+      39
+     ],
+     "sclera_area": 426,
+     "sclera_v": 252.0,
+     "ring_dark": 0.68,
+     "skin": 0.61,
+     "open": 3.55,
+     "closeup": false,
+     "dark_r": 2.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      337,
+      222,
+      10,
+      39
+     ],
+     "sclera_area": 366,
+     "sclera_v": 249.0,
+     "ring_dark": 0.68,
+     "skin": 0.6,
+     "open": 3.9,
+     "closeup": false,
+     "dark_r": 2.2,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1008,
+      222,
+      10,
+      39
+     ],
+     "sclera_area": 380,
+     "sclera_v": 253.0,
+     "ring_dark": 0.78,
+     "skin": 0.59,
+     "open": 3.9,
+     "closeup": false,
+     "dark_r": 2.2,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      388,
+      227,
+      7,
+      34
+     ],
+     "sclera_area": 219,
+     "sclera_v": 250.0,
+     "ring_dark": 0.62,
+     "skin": 0.57,
+     "open": 4.86,
+     "closeup": false,
+     "dark_r": 2.2,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      408,
+      229,
+      7,
+      31
+     ],
+     "sclera_area": 197,
+     "sclera_v": 249.0,
+     "ring_dark": 0.72,
+     "skin": 0.47,
+     "open": 4.43,
+     "closeup": false,
+     "dark_r": 1.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      943,
+      229,
+      7,
+      31
+     ],
+     "sclera_area": 190,
+     "sclera_v": 247.0,
+     "ring_dark": 0.72,
+     "skin": 0.43,
+     "open": 4.43,
+     "closeup": false,
+     "dark_r": 1.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      954,
+      228,
+      8,
+      33
+     ],
+     "sclera_area": 253,
+     "sclera_v": 248.0,
+     "ring_dark": 0.86,
+     "skin": 0.44,
+     "open": 4.12,
+     "closeup": false,
+     "dark_r": 1.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      417,
+      230,
+      7,
+      30
+     ],
+     "sclera_area": 178,
+     "sclera_v": 251.0,
+     "ring_dark": 0.37,
+     "skin": 0.61,
+     "open": 4.29,
+     "closeup": false,
+     "dark_r": 1.4,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      643,
+      233,
+      34,
+      30
+     ],
+     "sclera_area": 1019,
+     "sclera_v": 253.0,
+     "ring_dark": 1.0,
+     "skin": 0.51,
+     "open": 0.88,
+     "closeup": false,
+     "dark_r": 2.2,
+     "pupil_r_min": 3.3,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      680,
+      233,
+      35,
+      30
+     ],
+     "sclera_area": 1021,
+     "sclera_v": 251.0,
+     "ring_dark": 0.89,
+     "skin": 0.53,
+     "open": 0.86,
+     "closeup": false,
+     "dark_r": 2.8,
+     "pupil_r_min": 3.3,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      323,
+      265,
+      12,
+      20
+     ],
+     "sclera_area": 180,
+     "sclera_v": 228.0,
+     "ring_dark": 0.36,
+     "skin": 0.81,
+     "open": 1.67,
+     "closeup": false,
+     "dark_r": 1.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      338,
+      265,
+      10,
+      36
+     ],
+     "sclera_area": 301,
+     "sclera_v": 230.0,
+     "ring_dark": 0.58,
+     "skin": 0.78,
+     "open": 3.6,
+     "closeup": false,
+     "dark_r": 2.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      388,
+      264,
+      7,
+      33
+     ],
+     "sclera_area": 194,
+     "sclera_v": 239.0,
+     "ring_dark": 0.73,
+     "skin": 0.65,
+     "open": 4.71,
+     "closeup": false,
+     "dark_r": 1.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      408,
+      264,
+      7,
+      30
+     ],
+     "sclera_area": 181,
+     "sclera_v": 233.0,
+     "ring_dark": 0.65,
+     "skin": 0.56,
+     "open": 4.29,
+     "closeup": false,
+     "dark_r": 1.4,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      417,
+      264,
+      7,
+      29
+     ],
+     "sclera_area": 175,
+     "sclera_v": 236.0,
+     "ring_dark": 0.64,
+     "skin": 0.72,
+     "open": 4.14,
+     "closeup": false,
+     "dark_r": 1.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      934,
+      264,
+      7,
+      29
+     ],
+     "sclera_area": 174,
+     "sclera_v": 228.0,
+     "ring_dark": 0.57,
+     "skin": 0.67,
+     "open": 4.14,
+     "closeup": false,
+     "dark_r": 1.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      954,
+      264,
+      7,
+      32
+     ],
+     "sclera_area": 221,
+     "sclera_v": 225.0,
+     "ring_dark": 0.63,
+     "skin": 0.58,
+     "open": 4.57,
+     "closeup": false,
+     "dark_r": 1.4,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      963,
+      264,
+      7,
+      32
+     ],
+     "sclera_area": 188,
+     "sclera_v": 239.0,
+     "ring_dark": 0.67,
+     "skin": 0.73,
+     "open": 4.57,
+     "closeup": false,
+     "dark_r": 1.4,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1008,
+      265,
+      9,
+      38
+     ],
+     "sclera_area": 313,
+     "sclera_v": 231.0,
+     "ring_dark": 0.37,
+     "skin": 0.68,
+     "open": 4.22,
+     "closeup": false,
+     "dark_r": 2.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1020,
+      265,
+      11,
+      32
+     ],
+     "sclera_area": 320,
+     "sclera_v": 229.5,
+     "ring_dark": 0.63,
+     "skin": 0.67,
+     "open": 2.91,
+     "closeup": false,
+     "dark_r": 1.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      284,
+      267,
+      14,
+      41
+     ],
+     "sclera_area": 394,
+     "sclera_v": 221.0,
+     "ring_dark": 0.56,
+     "skin": 0.62,
+     "open": 2.93,
+     "closeup": false,
+     "dark_r": 6.6,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": []
+    },
+    {
+     "box": [
+      302,
+      266,
+      12,
+      13
+     ],
+     "sclera_area": 134,
+     "sclera_v": 227.0,
+     "ring_dark": 0.85,
+     "skin": 0.63,
+     "open": 1.08,
+     "closeup": false,
+     "dark_r": 2.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      643,
+      266,
+      34,
+      33
+     ],
+     "sclera_area": 1118,
+     "sclera_v": 237.0,
+     "ring_dark": 0.94,
+     "skin": 0.69,
+     "open": 0.97,
+     "closeup": false,
+     "dark_r": 2.8,
+     "pupil_r_min": 3.6,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      680,
+      266,
+      35,
+      33
+     ],
+     "sclera_area": 1098,
+     "sclera_v": 233.5,
+     "ring_dark": 0.72,
+     "skin": 0.69,
+     "open": 0.94,
+     "closeup": false,
+     "dark_r": 2.2,
+     "pupil_r_min": 3.6,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1040,
+      266,
+      13,
+      33
+     ],
+     "sclera_area": 388,
+     "sclera_v": 223.0,
+     "ring_dark": 0.52,
+     "skin": 0.66,
+     "open": 2.54,
+     "closeup": false,
+     "dark_r": 1.0,
+     "pupil_r_min": 3.0,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      1247,
+      268,
+      35,
+      48
+     ],
+     "sclera_area": 1344,
+     "sclera_v": 222.0,
+     "ring_dark": 0.46,
+     "skin": 0.71,
+     "open": 1.37,
+     "closeup": false,
+     "dark_r": 2.0,
+     "pupil_r_min": 3.9,
+     "iris": false,
+     "pupils": []
+    },
+    {
+     "box": [
+      856,
+      461,
+      42,
+      19
+     ],
+     "sclera_area": 66,
+     "sclera_v": 229.5,
+     "ring_dark": 0.57,
+     "skin": 0.26,
+     "open": 0.45,
+     "closeup": false,
+     "dark_r": 3.0,
+     "pupil_r_min": 3.0,
+     "iris": true,
+     "pupils": []
+    }
+   ],
+   "pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     18
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     4,
+     19
+    ],
+    [
+     4,
+     23
+    ],
+    [
+     4,
+     25
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     5,
+     11
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     5,
+     22
+    ],
+    [
+     5,
+     24
+    ],
+    [
+     5,
+     26
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     6,
+     20
+    ],
+    [
+     6,
+     24
+    ],
+    [
+     6,
+     26
+    ],
+    [
+     7,
+     13
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     7,
+     17
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     9,
+     23
+    ],
+    [
+     9,
+     27
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     11,
+     22
+    ],
+    [
+     11,
+     24
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     13,
+     18
+    ],
+    [
+     13,
+     49
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     17,
+     49
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     18,
+     22
+    ],
+    [
+     18,
+     48
+    ],
+    [
+     18,
+     49
+    ],
+    [
+     21,
+     44
+    ],
+    [
+     23,
+     44
+    ],
+    [
+     25,
+     44
+    ],
+    [
+     34,
+     44
+    ],
+    [
+     35,
+     44
+    ],
+    [
+     44,
+     45
+    ]
+   ],
+   "findings": [],
+   "glows": [],
+   "lighting": "as is"
+  }
+ ],
+ "findings": [],
+ "pass": true,
+ "needs_review": false,
+ "notes": [],
+ "flagged_frames": [],
+ "face_frames": 1,
+ "judged_fraction": 1.0,
+ "not_judged": false,
+ "unjudged_frames": [],
+ "expect_face": false,
+ "expect_no_face": false,
+ "faces_found": 1,
+ "identity": "not measured: the DINOv2 anchor similarity needs torch, which this container lacks; identity, age, moles and marks are judged on the face close-up sheet",
+ "method": "classical OpenCV (sclera/pupil geometry on flat 2-D art), no model, no download; OpenCV is Apache-2.0 (references/model-licences.md)",
+ "version": 3,
+ "code_sha256": "740311f65e81526859e54a58b6b3a5d2e3bade50ff474b61a35c0b2c2e2216c6",
+ "thresholds": {
+  "step": 2,
+  "sclera_max_sat": 70,
+  "sclera_min_v": 110,
+  "sclera_local_contrast": 18,
+  "local_win_frac": 0.03,
+  "local_win_frac_large": 0.1,
+  "local_win_frac_huge": 0.3,
+  "eye_min_area": 60,
+  "eye_max_frac": 0.02,
+  "closeup_max_frac": 0.25,
+  "closeup_min_aspect": 0.9,
+  "closeup_max_aspect": 4.0,
+  "single_min_frac": 0.006,
+  "eye_min_aspect": 0.2,
+  "eye_max_aspect": 5.0,
+  "ring_dark_min": 0.35,
+  "dark_rel": 0.5,
+  "skin_hue_lo": 5,
+  "skin_hue_hi": 22,
+  "skin_min_sat": 90,
+  "skin_max_sat": 215,
+  "fair_hue_hi": 16,
+  "fair_min_sat": 40,
+  "fair_min_v": 140,
+  "skin_min": 0.45,
+  "off_face_skin_max": 0.3,
+  "off_face_ring_dark": 0.5,
+  "pupil_min_r_px": 3.0,
+  "pupil_min_r_rel": 0.11,
+  "pupil_min_cov": 0.3,
+  "pupil_core_max": 0.25,
+  "pupil_elong_max": 2.1,
+  "double_min_r_ratio": 0.5,
+  "double_min_sep": 1.15,
+  "double_between_sclera": 0.3,
+  "double_persist": 3,
+  "missing_persist": 4,
+  "missing_min_side": 18,
+  "missing_dark_rel": 0.8,
+  "open_min_ratio": 0.35,
+  "eye_max_open": 1.5,
+  "judged_min_frac": 0.5,
+  "pair_min_sep": 1.0,
+  "pair_max_sep": 5.0,
+  "pair_max_dy": 1.2,
+  "pair_max_area_ratio": 10.0,
+  "strict_ring_dark": 0.5,
+  "strict_max_dy": 0.8,
+  "strict_pupil_cov": 0.5,
+  "strict_pupil_core": 0.15,
+  "asym_area_ratio": 8.0,
+  "asym_pupil_ratio": 2.5,
+  "morph_area_ratio": 2.2,
+  "glow_hue_lo": 81,
+  "glow_hue_hi": 92,
+  "glow_min_sat": 40,
+  "glow_min_v": 200,
+  "glow_min_area": 40,
+  "glow_min_solidity": 0.8,
+  "glow_surround_rel": 0.6,
+  "glow_max_frac": 0.003,
+  "glow_persist": 3,
+  "off_face_persist": 3,
+  "sheet_every": 4,
+  "sheet_scale": 3.0,
+  "sheet_tile": 300,
+  "sheet_cols": 6
+ },
+ "thresholds_calibrated": true,
+ "calibrated_on": "7c04f42b8ed6100695538248f45ac7a38196d03b638e4eded6099c9fe6d075ab",
+ "calibration_basis": "carried_over",
+ "calibration": "28 Nov 2026, scene 14 v7: take f01s014-9p (the veiled mother, two pupils in her left eye) fails in 53 of 61 sampled frames (0-106, the owner's 0:51 is about frame 55); its start still pilot/v6/art/f01s014-9.png has the same double pupil (FLUX drew it, Wan kept it) and fails too; takes 12a, 13s, 13t, 14x and the scene's other picked stills raise nothing; the pale cyan LED of the original take 12a and of anchor-hem.png is a glow. False-positive sweep over 406 other stills and pilot takes of both titles (r9 candidates, pilot clips): see references/film-recipe.md. 28 Nov 2026 (hardening): the labelled scene 14 set references/calibration/scene14-labels.json (9p, 9q, start still 9 and Selfish Giant f01s002-2--c1 fail; the one-pupil still, 14y frames 66-70 and 9r frames 78-120 pass) is caught with no false alarm by these thresholds (eav calibrate, references/calibration/face-thresholds.json). Uncalibrated beyond that evidence.",
+ "sheet": "f01s009-6--c1.faces.png"
+}
