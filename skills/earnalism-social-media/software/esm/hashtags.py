@@ -41,21 +41,41 @@ BANK = {
                   "#ClassroomResources", "#CSR"],
     "science": ["#ScienceFacts", "#DidYouKnow", "#Science", "#LearnSomethingNew", "#CuriousFacts"],
     "campaign": ["#গল্পেশেখা", "#StoriesThatTeach"],
+    # Platform capabilities (owner request, 8 Dec 2026): the whole platform, not only the stories.
+    "cap_reading": ["#ReadOnline", "#FreeReading", "#DigitalLibrary", "#OnlineLibrary", "#ReadMore", "#ReadingIsFun"],
+    "cap_listening": ["#Audiobooks", "#ListenToStories", "#BengaliAudiobook", "#AudioStories", "#Podcast"],
+    "cap_visual": ["#VisualStorytelling", "#StoryFilm", "#AnimatedStory", "#IllustratedStory", "#ShortFilm"],
+    "cap_bilingual": ["#BilingualReading", "#ParallelText", "#BengaliEnglish", "#LearnBengali", "#Translation"],
+    "cap_learning": ["#OnlineLearning", "#LifelongLearning", "#Elearning", "#LearnOnline", "#QuizTime",
+                     "#Certificate", "#SelfLearning"],
+    "cap_knowledge": ["#ScienceFacts", "#DidYouKnow", "#GeneralKnowledge", "#Knowledge", "#CuriousFacts"],
+    "cap_classroom": ["#Teachers", "#ClassroomResources", "#TeachingResources", "#EdTech", "#Worksheets"],
 }
+
+# Capability groups a whole-platform (brand) post rotates through, so over a week every capability is
+# tagged. Content posts add only the capability that is really in that post.
+CAPABILITIES = ["cap_reading", "cap_learning", "cap_bilingual", "cap_knowledge", "cap_visual",
+                "cap_listening", "cap_classroom"]
 
 # Which clusters a post draws from, in priority order, by what the post is about.
 PROFILES = {
-    "bn": ["author_tagore", "bengali_lit_bn", "bengali_lit_en", "world_lit", "campaign", "community", "story"],
-    "en_translation": ["author_tagore", "bengali_lit_en", "translation", "learning", "world_lit", "campaign"],
-    "en": ["author_wilde", "world_lit", "story", "campaign", "learning"],
-    "audio": ["audio", "bengali_lit_bn", "bengali_lit_en", "campaign", "world_lit"],
-    "brand": ["campaign", "bengali_lit_en", "world_lit", "learning", "story", "bengali_lit_bn", "community"],
-    "educators": ["educators", "learning", "bengali_lit_en", "campaign"],
-    "science": ["science", "campaign", "learning"],
+    "bn": ["author_tagore", "bengali_lit_bn", "cap_reading", "bengali_lit_en", "world_lit", "campaign", "community",
+           "story"],
+    "en_translation": ["author_tagore", "cap_bilingual", "bengali_lit_en", "translation", "cap_reading", "world_lit",
+                       "campaign"],
+    "en": ["author_wilde", "world_lit", "cap_reading", "story", "campaign"],
+    "audio": ["cap_listening", "audio", "bengali_lit_bn", "bengali_lit_en", "campaign", "world_lit"],
+    "visual": ["cap_visual", "bengali_lit_en", "story", "campaign", "world_lit"],
+    "learning": ["cap_learning", "learning", "bengali_lit_en", "campaign"],
+    "brand": ["cap_reading", "cap_learning", "cap_bilingual", "cap_listening", "cap_visual", "cap_knowledge",
+              "cap_classroom", "campaign", "bengali_lit_en", "world_lit", "bengali_lit_bn"],
+    "educators": ["educators", "cap_classroom", "cap_learning", "bengali_lit_en", "campaign"],
+    "science": ["cap_knowledge", "science", "cap_learning", "campaign"],
 }
 
 # Threads allows a single topic tag: the most searchable one per profile.
 THREADS_TOPIC = {"bn": "#বাংলাগল্প", "en_translation": "#BengaliLiterature", "en": "#ClassicLiterature", "audio": "#BengaliAudiobook",
+                 "visual": "#VisualStorytelling", "learning": "#OnlineLearning",
                  "brand": "#BengaliLiterature", "educators": "#EdTech", "science": "#ScienceFacts"}
 
 
@@ -69,9 +89,15 @@ def select(profile: str, platform: str, seed: int = 0, author_cluster: str = Non
     """Brand tags for the platform, then `DISCOVERY[platform]` discovery tags drawn round-robin across the
     profile's clusters, starting at a seed-dependent position inside each cluster, so consecutive posts
     rotate through the bank instead of repeating one block."""
-    if platform == "threads":
-        return [THREADS_TOPIC[profile]]
     clusters = list(PROFILES[profile])
+    if profile == "brand":
+        # Whole-platform posts lead with a different capability each time, so a week of posts
+        # covers reading, learning, bilingual, listening, visual stories, facts and classroom.
+        caps = [c for c in clusters if c in CAPABILITIES]
+        k = seed % len(caps)
+        clusters = caps[k:] + caps[:k] + [c for c in clusters if c not in CAPABILITIES]
+    elif platform == "threads":
+        return [THREADS_TOPIC[profile]]
     if author_cluster and author_cluster in BANK:
         clusters = [author_cluster] + [c for c in clusters if not c.startswith("author_")]
     want, picked, round_ = DISCOVERY[platform], [], 0
