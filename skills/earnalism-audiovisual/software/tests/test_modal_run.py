@@ -520,6 +520,23 @@ class ModalRunTests(unittest.TestCase):
         self.assertEqual(fm.function_kwargs["gpu"], "L40S")
         self.assertAlmostEqual(result["usd"], result["seconds"] * 0.000542 * 1.25)
 
+    def test_narration_image_preinstalls_what_the_notebook_pip_cell_installs(self):
+        """8 Dec 2026, brand-trailer narration: the cell's own `pip install` of parler-tts and protobuf ran after
+        huggingface_hub was imported, so Modal mixed two huggingface_hub versions (ImportError
+        refresh_xet_connection_info). The image must carry the same two layers, in the same order, from the same pins."""
+        cell = (colab_jobs._TEMPLATES / "narration_cell.py.txt").read_text()
+        self.assertIn(modal_run.PARLER_TTS_PIN, cell)
+        for layer in modal_run.NARRATION_IMAGE_LAYERS:
+            for package in layer:
+                self.assertIn(f'"{package}"', cell)
+        self.assertEqual(modal_run.image_layers("narration"), modal_run.NARRATION_IMAGE_LAYERS)
+        self.assertEqual([package for layer in modal_run.NARRATION_IMAGE_LAYERS for package in layer],
+                         ["git+https://github.com/huggingface/parler-tts.git@d108732cd57788ec86bc857d99a6cabd66663d68",
+                          "soundfile", "protobuf>=5.26,<7"])
+        self.assertLess(cell.index(modal_run.PARLER_TTS_PIN), cell.index('"protobuf>=5.26,<7"'))
+        for kind in ("stills", "music", "film_clips"):  # other kinds keep their existing images
+            self.assertEqual(modal_run.image_layers(kind), ())
+
     def test_module_imports_without_modal(self):
         job = self.build()
         with mock.patch.dict(sys.modules, {"modal": None}):  # as if not installed

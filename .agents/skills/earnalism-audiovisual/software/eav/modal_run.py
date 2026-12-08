@@ -69,6 +69,19 @@ GPU_IMAGE_PACKAGES = ("torch", "torchvision", "torchaudio", "transformers", "acc
                       "imageio", "imageio-ffmpeg", "opencv-python-headless")   # what Colab has preinstalled
 
 
+# The narration notebook's own pip cell (templates/narration_cell.py.txt) installs these two layers after the Modal
+# function's process has imported huggingface_hub, so parler-tts' pins changed the library on disk under loaded modules
+# (ImportError: cannot import name 'refresh_xet_connection_info', brand-trailer narration, 8 Dec 2026). They go into the
+# image up front, in the same two steps and order, so that cell's pip install changes nothing.
+PARLER_TTS_PIN = "git+https://github.com/huggingface/parler-tts.git@d108732cd57788ec86bc857d99a6cabd66663d68"
+NARRATION_IMAGE_LAYERS = ((PARLER_TTS_PIN, "soundfile"), ("protobuf>=5.26,<7",))
+
+
+def image_layers(kind) -> tuple:
+    """The extra pip layers (each its own pip_install, in order) a kind's notebook would otherwise install itself."""
+    return NARRATION_IMAGE_LAYERS if kind == "narration" else ()
+
+
 def image_extras(build) -> tuple:
     """Packages a built job's notebook installs in its pip cell, put in the Modal image up front, in the same pip
     resolution as GPU_IMAGE_PACKAGES. The cells run inside the function's own process, which has already imported
@@ -555,8 +568,10 @@ def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
     app = modal.App(APP_NAME)
     image = (modal.Image.debian_slim(python_version=remote_python_version())
              .apt_install("git", "ffmpeg", "libsndfile1")  # git: the cells pip-install from GitHub
-             .pip_install(*(GPU_IMAGE_PACKAGES + image_extras(build) if built else ("torch", "soundfile", "huggingface_hub")))
-             .env({"HF_HOME": f"{VOLUME_MOUNT}/hf-cache"})
+             .pip_install(*(GPU_IMAGE_PACKAGES + image_extras(build) if built else ("torch", "soundfile", "huggingface_hub"))))
+    for layer in image_layers(config["KIND"]):  # a notebook's own pip steps, up front (see NARRATION_IMAGE_LAYERS)
+        image = image.pip_install(*layer)
+    image = (image.env({"HF_HOME": f"{VOLUME_MOUNT}/hf-cache"})
              .add_local_python_source("eav"))
     volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
     sized = {"cpu": CPU_CORES, "memory": MEMORY_GIB * 1024} if built else {}

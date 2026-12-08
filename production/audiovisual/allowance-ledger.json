@@ -3633,7 +3633,7 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-08T05:31:04+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 2
   },
   {
     "modal_spend": "2026-11",
@@ -4700,6 +4700,14 @@
         "at": "2026-12-08T05:31:04+00:00",
         "status": "failed",
         "settled_at": "2026-12-08T05:36:27.069118+00:00"
+      },
+      {
+        "run_id": "brand-trailer-narration-9af73d3b#2",
+        "job_id": "brand-trailer-narration-9af73d3b",
+        "usd": 0.5985675,
+        "seconds": 0.0,
+        "at": "2026-12-08T06:23:52+00:00",
+        "status": "pending"
       }
     ]
   }
