@@ -365,3 +365,6 @@ Verified this day (gate output, sheets and the full stills on disk):
 - **A Wan clip is made from `clip-sources/<key>.png`, not from the picked still.** Verified (8 Dec 2026): f01s025-8's defect-fix still was picked, but the take7 clip
   was generated from the old source (ochre sari, bun) and showed another Kusum than the plait and faded blue sari of the pick. Whenever a still is re-picked for a
   Wan shot, copy the pick into `clip-sources/` first and compare sha256 of the two before requesting the clip; look at the clip's first frame beside the pick.
+- **Do not write "smooths/lifts/holds" a cloth or sheet into a Wan prompt.** Verified (8 Dec 2026): "she smooths the folded white chadar flat" became Kusum
+  lifting it and hiding behind it for most of f01s025-8-t3. Tell Wan that hands and the cloth "stay still, folded and flat" and give the motion to head, eyes,
+  breath and the lamp flame. Look at the whole clip, not only the first frames, before accepting a take that passed the motion gate.

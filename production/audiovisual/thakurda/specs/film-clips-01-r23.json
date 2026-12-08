@@ -1,0 +1,30 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s025"
+ ],
+ "items": [
+  {
+   "key": "f01s025-8-t4",
+   "shot": 8,
+   "image": "f01s025-8.png",
+   "continue_from": null,
+   "seed": 75701,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum kneels beside the low wooden chouki. Her hands rest on the folded white chadar and do not move; the chadar stays folded and flat on the chouki. She breathes slowly, her head bows a little, then her eyes lift to the lamp, her lips tremble, and the lamp flames flicker. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
+   "key": "f01s025-8-t4-c1",
+   "shot": 8,
+   "image": null,
+   "continue_from": "f01s025-8-t4",
+   "seed": 75702,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum keeps her hands resting on the folded chadar, which stays folded and flat. She lifts her tearful eyes to the lamp beside her, her shoulders rise with a slow breath, and the flame sways. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}
