@@ -4704,10 +4704,11 @@
       {
         "run_id": "brand-trailer-narration-9af73d3b#2",
         "job_id": "brand-trailer-narration-9af73d3b",
-        "usd": 0.5985675,
-        "seconds": 0.0,
+        "usd": 0.031480663940272505,
+        "seconds": 113.44383401900001,
         "at": "2026-12-08T06:23:52+00:00",
-        "status": "pending"
+        "status": "failed",
+        "settled_at": "2026-12-08T06:29:00.994539+00:00"
       }
     ]
   }
