@@ -368,3 +368,6 @@ Verified this day (gate output, sheets and the full stills on disk):
 - **Do not write "smooths/lifts/holds" a cloth or sheet into a Wan prompt.** Verified (8 Dec 2026): "she smooths the folded white chadar flat" became Kusum
   lifting it and hiding behind it for most of f01s025-8-t3. Tell Wan that hands and the cloth "stay still, folded and flat" and give the motion to head, eyes,
   breath and the lamp flame. Look at the whole clip, not only the first frames, before accepting a take that passed the motion gate.
+- **A stills job is bound to the scenes in its spec's `scenes` list; copy a spec, then set `scenes`.** Verified (8 Dec 2026): `stills-thakurda-defects2` for f01s022-6/8
+  kept the copied list of the previous job (f01s019, 021, 023, 025), so its picks never reached scene f01s022, the gate judged the old stills and the run stopped on
+  defects already redone; a rebuild job cost another round. `job` should refuse an item whose key is not in `scenes` (queued for root).
