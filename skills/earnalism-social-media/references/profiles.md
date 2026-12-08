@@ -36,7 +36,7 @@ Owner request, 4 Dec 2026: present theearnalism as a premium, professional digit
 | Banner | `production/social/profile/youtube-banner-collage.png` (owner choice, 8 Dec 2026): a wall of the live covers under a burgundy veil, with the official Earnalism logo on an ivory card inside the 1546×423 safe area. The plainer `youtube-banner.png` is the fallback. |
 | Picture | `production/social/profile/square-icon.png` (1080×1080, the Earnalism emblem cropped from `static/maison/logo.png`, same mark as the site's app icon; it survives the circular crop) |
 | Watermark | the icon, "entire video" |
-| Description (channel About box) | the block below (799 of 1000, counted the way YouTube counts: emoji 2, line breaks 2). This is not the brand-intro video description, which goes in the video's own 5,000-character box |
+| Description (channel About box) | the block below (943 of 1000, counted the way YouTube counts: emoji 2, line breaks 2). This is not the brand-intro video description, which goes in the video's own 5,000-character box |
 | Links (in this order; the first shows on the banner) | 1. `Read free stories` → `https://theearnalism.com/en/?utm_source=youtube&utm_campaign=profile&utm_content=links` · 2. `Instagram` → https://www.instagram.com/theearnalism/ · 3. `Facebook` → https://www.facebook.com/theearnalism/ · 4. `X` → https://x.com/theearnalism · 5. `LinkedIn` → https://www.linkedin.com/company/theearnalism/ · 6. `Threads` → https://www.threads.com/@theearnalism |
 | Links on banner | first 1 link |
 | Contact info | the business email the owner already uses (not changed here) |
@@ -65,6 +65,8 @@ On theearnalism.com:
 • Classroom mode for teachers
 
 New videos every week. Subscribe, and start reading free at theearnalism.com
+
+#earnalism #learnalism #theearnalism #BengaliLiterature #বাংলাগল্প #RabindranathTagore #Audiobooks #ReadOnline #OnlineLearning #ScienceFacts
 ```
 
 Channel keywords (paste exactly, quotes included):
