@@ -1,79 +1,85 @@
 {
- "schema": "earnalism.trailer_narration.v1",
- "film": "brand trailer, 42 s, picture-locked (production/social/trailer/)",
- "route": "Modal through the integration line's modal-jobs workflow only (AGENTS.md, 29 Nov 2026): an `eav audition`-style custom-lines narration job requested by root on claude/wonderful-bardeen-s9k90x. This session cannot push there.",
- "voices": "owner voice bank: en_tisha (English stories), bn_riya (Bengali, female) so the trailer keeps one female narrator; dry delivery, warm and unhurried",
- "disclosure": "the voice is AI-generated: say so in every description",
- "budget": "a few US$ of the US$42.50 monthly Modal cap; needs owner approval of the forecast eav prints before the request",
- "lines": [
-  {
-   "start_s": 0.3,
-   "end_s": 4.0,
-   "language": "bn",
-   "voice": "bn_riya",
-   "text": "গল্পে শেখা, শেখায় গল্প।"
+  "schema": "earnalism.trailer_narration.v1",
+  "film": "brand trailer, 42 s, picture-locked (production/social/trailer/)",
+  "route": "Modal through the integration line's modal-jobs workflow only (AGENTS.md, 29 Nov 2026): an `eav audition`-style custom-lines narration job requested by root on claude/wonderful-bardeen-s9k90x. This session cannot push there.",
+  "voices": "owner voice bank: en_tisha (English stories), bn_riya (Bengali, female) so the trailer keeps one female narrator; dry delivery, warm and unhurried",
+  "disclosure": "the voice is AI-generated: say so in every description",
+  "budget": "a few US$ of the US$42.50 monthly Modal cap; needs owner approval of the forecast eav prints before the request",
+  "lines": [
+    {
+      "start_s": 0.3,
+      "end_s": 4.0,
+      "language": "bn",
+      "voice": "bn_riya",
+      "text": "গল্পে শেখা, শেখায় গল্প।"
+    },
+    {
+      "start_s": 4.3,
+      "end_s": 8.0,
+      "language": "en",
+      "voice": "en_tisha",
+      "text": "Stories that teach. Learning that stays."
+    },
+    {
+      "start_s": 8.3,
+      "end_s": 14.0,
+      "language": "en",
+      "voice": "en_tisha",
+      "text": "Classic Bengali and English stories, restored from their original editions."
+    },
+    {
+      "start_s": 14.3,
+      "end_s": 19.0,
+      "language": "en",
+      "voice": "en_tisha",
+      "text": "Free to read, in Bengali or English."
+    },
+    {
+      "start_s": 19.3,
+      "end_s": 24.0,
+      "language": "en",
+      "voice": "en_tisha",
+      "text": "Listen to narrated editions."
+    },
+    {
+      "start_s": 24.3,
+      "end_s": 29.0,
+      "language": "en",
+      "voice": "en_tisha",
+      "text": "Read Bengali and English, side by side."
+    },
+    {
+      "start_s": 29.3,
+      "end_s": 34.0,
+      "language": "en",
+      "voice": "en_tisha",
+      "text": "Learn with tracks, quizzes and certificates."
+    },
+    {
+      "start_s": 34.12,
+      "end_s": 38.0,
+      "language": "en",
+      "voice": "en_tisha",
+      "text": "A growing library, plus science and curious facts."
+    },
+    {
+      "start_s": 38.6,
+      "end_s": 42.0,
+      "language": "en",
+      "voice": "en_tisha",
+      "text": "theearnalism. Start reading free."
+    }
+  ],
+  "produced": {
+    "job": "brand-trailer-narration-9af73d3b",
+    "files": "production/social/trailer/narration/line-01.wav … line-09.wav on claude/wonderful-bardeen-s9k90x",
+    "modal_usd": 0.0906,
+    "mix": "each line loudness-normalised to -16 LUFS, placed at its start (line 8 at 34.12 s, line 9 at 38.60 s so neither overruns), summed, then -14 LUFS / -1.5 dBTP for the whole track"
   },
-  {
-   "start_s": 4.3,
-   "end_s": 8.0,
-   "language": "en",
-   "voice": "en_tisha",
-   "text": "Stories that teach. Learning that stays."
-  },
-  {
-   "start_s": 8.3,
-   "end_s": 14.0,
-   "language": "en",
-   "voice": "en_tisha",
-   "text": "Classic Bengali and English stories, restored from their original editions."
-  },
-  {
-   "start_s": 14.3,
-   "end_s": 19.0,
-   "language": "en",
-   "voice": "en_tisha",
-   "text": "Free to read, in Bengali or English."
-  },
-  {
-   "start_s": 19.3,
-   "end_s": 24.0,
-   "language": "en",
-   "voice": "en_tisha",
-   "text": "Listen to narrated editions."
-  },
-  {
-   "start_s": 24.3,
-   "end_s": 29.0,
-   "language": "en",
-   "voice": "en_tisha",
-   "text": "Read Bengali and English, side by side."
-  },
-  {
-   "start_s": 29.3,
-   "end_s": 34.0,
-   "language": "en",
-   "voice": "en_tisha",
-   "text": "Learn with tracks, quizzes and certificates."
-  },
-  {
-   "start_s": 34.12,
-   "end_s": 38.0,
-   "language": "en",
-   "voice": "en_tisha",
-   "text": "A growing library, plus science and curious facts."
-  },
-  {
-   "start_s": 38.6,
-   "end_s": 42.0,
-   "language": "en",
-   "voice": "en_tisha",
-   "text": "theearnalism. Start reading free."
+  "music": {
+    "source": "skills/earnalism-video/software/assets/music/vcsl-piano-harp-v1 (VCSL one-shots, CC0-1.0)",
+    "composition": "original progression in D, one chord per shot, harp answers in the speech gaps (esm/score.py)",
+    "mix": "bed -27 LUFS under the voice, ducked -6 dB per line; final -14 LUFS, -1.5 dBTP, 42.0 s",
+    "cost_usd": 0
   }
- ],
- "produced": {
-  "job": "brand-trailer-narration-9af73d3b",
-  "files": "production/social/trailer/narration/line-01.wav … line-09.wav on claude/wonderful-bardeen-s9k90x",
-  "modal_usd": 0.0906,
-  "mix": "each line loudness-normalised to -16 LUFS, placed at its start (line 8 at 34.12 s, line 9 at 38.60 s so neither overruns), summed, then -14 LUFS / -1.5 dBTP for the whole track"
- }
 }
