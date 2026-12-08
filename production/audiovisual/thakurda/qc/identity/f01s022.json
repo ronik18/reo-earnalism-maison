@@ -648,92 +648,21 @@
       {
        "key": "f01s022-5",
        "kind": "still",
-       "path": "stills/stills-ed96d9b7-c3of4/f01s022-5--c1.png",
-       "sha256": "44f970728e58eac29941074a45de90763957b5b822f9de9e78ae6be18e04892d",
+       "path": "stills/stills-thakurda-defects4/f01s022-5--c3.png",
+       "sha256": "c17b43990df2095d5bd8f2f02aeef0995ea92e716370c79bff97675e0cbba103",
        "frames": []
       }
      ],
-     "verdict": "fail",
-     "face": [
-      560,
-      135,
-      390,
-      427
-     ],
-     "landmarks": [
-      [
-       698.92,
-       288.9252
-      ],
-      [
-       865.9726,
-       273.0911
-      ],
-      [
-       814.2838,
-       380.0803
-      ],
-      [
-       727.2531,
-       461.4091
-      ],
-      [
-       866.5427,
-       448.4893
-      ]
-     ],
-     "sample": {
-      "media": "f01s022-5",
-      "frame": null
-     },
-     "measures": {
-      "ear_gold": 0.0,
-      "torso_red": 0.1081,
-      "bindi_area": 0.038,
-      "bindi_fill": 0.7998,
-      "torso_hue": [
-       0.6845,
-       0.3155,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0
-      ],
-      "face_ratio": 1.0402,
-      "frontal": false
-     },
-     "vs_anchor": {
-      "ear_ratio": 9.0333,
-      "torso_red_delta": 0.0545,
-      "identity_cos": 0.5053,
-      "bindi_fill_delta": 0.2452,
-      "torso_hue_dist": 0.2021,
-      "face_ratio_delta": null,
-      "off": [
-       "ear_ratio"
-      ]
-     },
-     "vs_shots": {
-      "12": {
-       "ear_ratio": 32.7333,
-       "torso_red_delta": 0.0452,
-       "identity_cos": 0.4771,
-       "bindi_fill_delta": 0.2998,
-       "torso_hue_dist": 0.1837,
-       "face_ratio_delta": null,
-       "off": [
-        "ear_ratio"
-       ]
-      }
-     },
+     "verdict": "review",
+     "face": null,
+     "landmarks": null,
+     "sample": null,
+     "measures": null,
+     "vs_anchor": null,
+     "vs_shots": {},
      "reasons": [
-      "ear_ratio off vs anchor and vs 1 of 1 other shot(s)"
+      "no face found in f01s022-5",
+      "no face found"
      ]
     },
     {
@@ -793,7 +722,7 @@
        "frames": []
       }
      ],
-     "verdict": "review",
+     "verdict": "fail",
      "face": [
       626,
       234,
@@ -859,22 +788,9 @@
        "torso_red_delta"
       ]
      },
-     "vs_shots": {
-      "5": {
-       "ear_ratio": 32.7333,
-       "torso_red_delta": 0.0452,
-       "identity_cos": 0.4771,
-       "bindi_fill_delta": 0.2998,
-       "torso_hue_dist": 0.1837,
-       "face_ratio_delta": null,
-       "off": [
-        "ear_ratio"
-       ]
-      }
-     },
+     "vs_shots": {},
      "reasons": [
-      "torso_red_delta vs anchor",
-      "ear_ratio vs shot 5"
+      "torso_red_delta off vs anchor (no other judged shot)"
      ]
     },
     {
