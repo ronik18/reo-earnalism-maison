@@ -1,13 +1,92 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 8620,
+      "path": "inputs.zip",
+      "sha256": "dea050ace0d72d3d3d33166fef77fcfbcb5ca6b3ac3deada1b009f66c8e1e09d"
+    },
+    {
+      "bytes": 1720,
+      "path": "manifest.json",
+      "sha256": "534e1a5d03398e0d1311acbca5488f1d9f9cc4e8384f277b8dbe6b842f2a57f7"
+    },
+    {
+      "bytes": 2004,
+      "path": "progress.jsonl",
+      "sha256": "83ba11ccf1393d473dbeb375c55cfe94ae690583ef02efe78e27cf51496ae7a7"
+    },
+    {
+      "bytes": 199724,
+      "path": "riya-line-01.wav",
+      "sha256": "ec91cc4531e16e17eba761bca4574ab4f5b368c5fd24806fec0b6b0ff532de6d"
+    },
+    {
+      "bytes": 928,
+      "path": "sessions.jsonl",
+      "sha256": "e19d102f7bb9f99dc4bb63939032dab6648fa1df4663395f687f6b33b862b362"
+    },
+    {
+      "bytes": 326700,
+      "path": "tisha-line-02.wav",
+      "sha256": "f3ec29630fad312c3950bb9874d4867f4a735d1250aea29bf79e4f5b8154d63c"
+    },
+    {
+      "bytes": 455724,
+      "path": "tisha-line-03.wav",
+      "sha256": "d69f27ae0a75e62bc4f79559a86e305df52e7cc2dd496f312de940dc205e468a"
+    },
+    {
+      "bytes": 232492,
+      "path": "tisha-line-04.wav",
+      "sha256": "6ada7e3d41dd8dfb2818d335132316a8bfa1bcda072e52a334bbd353d8322368"
+    },
+    {
+      "bytes": 223276,
+      "path": "tisha-line-05.wav",
+      "sha256": "9f33b709dc3cf3f267adc370e1beafce11263a9d3127a599ea8e751db1aafd7d"
+    },
+    {
+      "bytes": 315436,
+      "path": "tisha-line-06.wav",
+      "sha256": "da67900fdd4b629a12ca2d0b06d978f7cdd9d025d8eead3485442e4159de1427"
+    },
+    {
+      "bytes": 352300,
+      "path": "tisha-line-07.wav",
+      "sha256": "a76fb9a07adf3bb05ed1db357cfd8301a32989af8d719092b2c3fd2faebac150"
+    },
+    {
+      "bytes": 370732,
+      "path": "tisha-line-08.wav",
+      "sha256": "a4729ee82f7050576a7fdfe2491cfc0daad48bf3e6255067921801f06495812b"
+    },
+    {
+      "bytes": 223276,
+      "path": "tisha-line-09.wav",
+      "sha256": "02b35d7127b56c0003389d3210825ffb2d910534fb424c0afaa1615e5b1a3926"
+    }
+  ],
+  "finished_at": "2026-12-08T06:47:00+00:00",
   "gpu": "L4",
   "job_id": "brand-trailer-narration-9af73d3b",
+  "modal_contacted_at": "2026-12-08T06:44:32+00:00",
   "pending_run_id": "brand-trailer-narration-9af73d3b#3",
   "r2_prefix": "gpu-jobs/brand-trailer/brand-trailer-narration-9af73d3b/run-3/",
   "requested_at": "2026-12-08T06:41:41+00:00",
+  "run": {
+    "error": null,
+    "run_id": "brand-trailer-narration-9af73d3b#3",
+    "seconds": 125.48833244900004,
+    "status": "ok",
+    "usd": 0.03482301225459751
+  },
   "running_at": "2026-12-08T06:44:27+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 125.48833244900004,
+  "status": "done",
   "title_root": "production/audiovisual/brand-trailer",
+  "usd": 0.03482301225459751,
   "worst_case_usd": 0.598568
 }
