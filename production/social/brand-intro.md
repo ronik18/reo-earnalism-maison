@@ -165,3 +165,71 @@ Read every released story free at theearnalism.com: https://theearnalism.com/en/
 
 Subscribe so you don't miss a story.
 ```
+
+## YouTube (full set)
+
+### 1. The existing "Earnalism | Brand Introduction" video (update its details; the video itself is unchanged)
+
+Title (≤100 characters, keyword first):
+
+```
+theearnalism | Bengali & English Stories to Read, Hear and Learn | গল্পে শেখা, শেখায় গল্প
+```
+
+Description:
+
+```
+Stories that teach. Learning that stays. গল্পে শেখা, শেখায় গল্প।
+
+theearnalism is a digital library where stories and learning meet. We begin with the classics, Rabindranath Tagore's ক্ষুধিত পাষাণ, বিচারক, সমাপ্তি, অতিথি and more, alongside Oscar Wilde's The Selfish Giant. Every story is restored from its original edition and free to read.
+
+📖 Read free in Bengali or English: https://theearnalism.com/en/?utm_source=youtube&utm_campaign=brand-intro&utm_content=description
+🎧 Listen to narrated editions of selected stories
+🔁 Read Bengali and English side by side (AI translations are always labelled)
+🎓 Follow learning tracks with quizzes and earn a completion certificate
+🔬 Short videos on science and curious facts, right here on the channel
+🏫 Teachers: classroom mode and printable worksheets
+
+On this channel: curious facts in short videos, plus story Shorts and audiobook films of classic stories, added as each one is finished. Subscribe so you don't miss a story.
+
+Every quote we share is the book's own words.
+
+Bengali audiobook, Bangla golpo, Rabindranath Tagore stories, Tagore short stories, Bengali literature, learn Bengali through stories.
+
+#earnalism #learnalism #theearnalism
+```
+
+Tags:
+
+```
+theearnalism, earnalism, bengali audiobook, bangla golpo, rabindranath tagore stories, tagore short stories, bengali short stories, bengali literature, learn bengali, bengali english stories, classic stories, story audiobook, গল্প, রবীন্দ্রনাথ ঠাকুর
+```
+
+Category: **Education**. Pin this comment:
+
+```
+Start reading free, every released story: https://theearnalism.com/en/?utm_source=youtube&utm_campaign=brand-intro&utm_content=pinned-comment
+Which story should we narrate next? Tell us below 👇
+```
+
+### 2. Channel trailer: a new 42-second introduction video (script)
+
+Use it as the trailer for non-subscribers (Customization → Home tab), and cut a vertical version as a Short with the title `Stories that teach. Learning that stays. | theearnalism #Shorts`. Build it from existing assets: the banner art, the quote cards and screen recordings of the live site. There is no stock footage and nothing invented.
+
+| Time | Picture (on screen) | Voice (one voice; add a spoken AI-voice disclosure in the description if the voice is synthetic) | On-screen text |
+|---|---|---|---|
+| 0–3 s | The cover wall from the banner, slowly pushing in | «গল্পে শেখা, শেখায় গল্প।» | গল্পে শেখা, শেখায় গল্প |
+| 3–7 s | The ivory card with the Earnalism logo fades up | "Stories that teach. Learning that stays." | Stories that teach. Learning that stays. |
+| 7–14 s | ক্ষুধিত পাষাণ quote card «তফাৎ যাও, তফাৎ যাও…» | "Classic Bengali and English stories, by Tagore, Wilde and more, restored from their original editions." | Tagore · Wilde · and more |
+| 14–19 s | Screen recording: a story page on theearnalism.com | "Free to read, in Bengali or English." | Free to read |
+| 19–24 s | Screen recording: the audio player on বিচারক | "Listen to narrated editions." | Listen |
+| 24–29 s | Screen recording: The Hungry Stone side by side with ক্ষুধিত পাষাণ | "Read Bengali and English side by side." | Read side by side · AI translation labelled |
+| 29–34 s | Screen recording: a learning track quiz, then a certificate page | "Learn with quizzes, and earn a certificate." | Learn · Certificate |
+| 34–38 s | Clip of a science-and-facts Short from the channel | "And curious facts, every week." | Science & facts |
+| 38–42 s | The banner card with theearnalism.com | "theearnalism. Start reading free." | theearnalism.com · Subscribe |
+
+Make it with the `earnalism-audiovisual` / `earnalism-reels` skills (voice, captions, the approved logo outro). The film's description is the description in section 1. Burn in captions in the language spoken.
+
+### 3. Community post
+
+Use the YouTube Community post above, with the banner card image attached.
