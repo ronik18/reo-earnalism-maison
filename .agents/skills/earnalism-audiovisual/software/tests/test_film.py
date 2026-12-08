@@ -704,6 +704,23 @@ class ShotFilmTests(unittest.TestCase):
         finally:
             film.clip_pumps = real
 
+    def test_clip_with_baked_in_bars_is_cropped_and_keeps_a_distinct_cache_key(self):
+        barred, clean = self.d / "barred.mp4", self.d / "clean2.mp4"
+        # 1280x704 picture with 40 black rows on top and 50 at the bottom (a Wan take started from a barred still)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=1280x614:r=24:d=1",
+                        "-vf", "pad=1280:704:0:40:black,format=yuv420p", "-c:v", "libx264", "-crf", "12", str(barred)],
+                       check=True)
+        lavfi_clip(clean, 1, size="1280x704")
+        top, bottom = film.clip_bands(barred)
+        self.assertTrue(38 <= top <= 40 and 49 <= bottom <= 50, (top, bottom))
+        self.assertEqual(film.clip_bands(clean), (0, 0))
+        shot = {"n": 1, "scene_id": "s", "motion": "wan", "wan_res": "1280x704", "seconds": 0.5, "camera": {}}
+        self.assertNotEqual(film._shot_key(shot, {"clips": [barred]}, 24), film._shot_key(shot, {"clips": [clean]}, 24))
+        out = film.render_shot(shot, {"clips": [barred]}, self.d / "cache")
+        self.assertEqual((probe(out, "v:0", "width"), probe(out, "v:0", "height")), (1920, 1080))
+        from eav import qc
+        self.assertEqual(qc.black_bars(out), [])   # no bar survives in the rendered shot
+
     def test_remux_audio_borrows_the_other_renditions_audio_without_re_encoding(self):
         a, b, out = self.d / "a.mp4", self.d / "b.mp4", self.d / "out.mp4"
         for path, f in ((a, 220), (b, 880)):

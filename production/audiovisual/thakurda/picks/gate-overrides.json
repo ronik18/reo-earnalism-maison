@@ -31,5 +31,13 @@
  "identity:f01s023-13:kusum": "FIRST CUT ONLY: independent sheet review found a continuity defect - tight close-up reads as an older woman against the round anchor. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
  "identity:f01s025-8:kusum": "FIRST CUT ONLY: independent sheet review found a continuity defect - video frame: more mature face, bun and ochre sari where the bible says plait and faded blue. Redo pending; shown here so the first cut can assemble, not accepted as correct.",
  "identity:f01s012-16:narrator": "Root sheet review (8 Dec 2026, qc/identity/f01s012-narrator.jpg): stands - same man as the anchor (thick black moustache, heavy brows, side-swept dark hair, ochre and cream cloth); the head is turned three-quarters so the ear shows, which the frontal anchor cannot match: ear_ratio is a pose artefact. Recorded by root as a delegated call; the owner may reverse.",
- "identity:f01s023-14:kusum": "Root sheet review (8 Dec 2026, qc/identity/f01s023-kusum.jpg): stands - profile of the young woman with the dark braid and blue sari of the anchor, lamp-lit so the skin and torso read redder (torso_red_delta) and the ear is hidden by the turn. Recorded by root as a delegated call; the owner may reverse."
+ "identity:f01s023-14:kusum": "Root sheet review (8 Dec 2026, qc/identity/f01s023-kusum.jpg): stands - profile of the young woman with the dark braid and blue sari of the anchor, lamp-lit so the skin and torso read redder (torso_red_delta) and the ear is hidden by the turn. Recorded by root as a delegated call; the owner may reverse.",
+ "faces:f01s004-12": {
+  "reason": "Viewed qc/faces/f01s004/f01s004-12.faces.png: the still is a pile of embossed silver coins on a table with no person in it; the gate read two coins' relief as an eye with two pupils (false alarm). Recorded by root as a delegated call; the owner may reverse.",
+  "sha256": "dfc34fbb23c6e4d81c5dfe6c5ef3ff59eaaacb9bf68deac1a396b89a5fab5b2a"
+ },
+ "faces:f01s008-3": {
+  "reason": "Viewed the still and qc/faces/f01s008/f01s008-3.faces.png: all three men have open eyes with clear dark pupils; the gate's 'close-up eye with no pupil' fired on the left man's wide eye (false alarm, the pupil is there, with its highlight). Recorded by root as a delegated call; the owner may reverse.",
+  "sha256": "732df5e3e692265f97d313ca99a03690c6627db88111ed92379809646fc545bd"
+ }
 }

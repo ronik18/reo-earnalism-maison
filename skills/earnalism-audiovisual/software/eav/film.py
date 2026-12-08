@@ -650,7 +650,53 @@ def clip_pumps(path) -> bool:
     if len(x) < 3:
         return False
     d = np.abs(np.diff(x))
-    return bool(np.percentile(d, 95) > PUMP_P95 or d.max() > PUMP_MAX)
+    return bool(np.percentile(d, 95) > PUMP_P95 or d.max() > PUMP_MAX) or clip_hitches(path)
+
+
+def clip_hitches(path) -> bool:
+    """True when the clip, framed as the film shows it (scaled to CLIP_SCALE_W and centre-cropped to FRAME), has a
+    single-frame luma step inside a smooth run (qc's frame_hitches test): a generated clip's own flare or flutter the
+    film's `qc hitches` would fail although no dissolve is involved. deflicker removes it; a clean clip is untouched."""
+    import numpy as np
+    from . import qc
+    W, H = FRAME
+    p = probe_clip(path)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf",
+                          f"scale={CLIP_SCALE_W}:-2:flags=lanczos,crop={W}:{H},scale=64:36:flags=area+accurate_rnd,format=gray",
+                          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.uint8).reshape(-1, 36, 64).mean(axis=(1, 2))
+    return bool(len(x) >= 4 and qc.hitches_in_luma(x, p["fps"] or 24.0))
+
+
+def clip_bands(path, samples: int = 3) -> tuple:
+    """(top, bottom) rows of the flat black letterbox bands baked into a generated clip (the model kept the bands of the
+    still it was started from), or (0, 0) when there is none worth cropping. Judged on `samples` frames spread over the
+    clip with still_band's row test (mean under 6, no pixel over 48): a band counts only when every sampled frame has
+    it, at the smaller depth, is at least BAND_MIN_FRAC of the height and the pair stays under BAND_MAX_FRAC. A clean
+    clip returns (0, 0), so its render and cache key are unchanged."""
+    import numpy as np
+    p = probe_clip(path)
+    w, h = p["width"], p["height"]
+    tops, bottoms = [], []
+    for k in range(samples):
+        t = p["seconds"] * (k + 0.5) / samples
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(path), "-frames:v", "1",
+                            "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True)
+        if len(r.stdout) < w * h:
+            return 0, 0
+        g = np.frombuffer(r.stdout[:w * h], np.uint8).reshape(h, w)
+        for rows, acc in ((g, tops), (g[::-1], bottoms)):
+            n = 0
+            for row in rows:
+                if row.mean() < 6.0 and row.max() <= 48:
+                    n += 1
+                else:
+                    break
+            acc.append(n)
+    top, bottom = min(tops), min(bottoms)
+    if max(top, bottom) < BAND_MIN_FRAC * h or (top + bottom) > BAND_MAX_FRAC * h:
+        return 0, 0
+    return top, bottom
 
 
 def _shot_key(shot: dict, assets: dict, fps: int) -> str:
@@ -669,6 +715,10 @@ def _shot_key(shot: dict, assets: dict, fps: int) -> str:
         key["grade"] = grade
     if shot.get("motion") in ("wan", "hosted", "sketch") and any(clip_pumps(c) for c in assets.get("clips") or []):
         key["deflicker"] = DEFLICKER   # a clean clip keeps its earlier cache key
+    if shot.get("motion") in ("wan", "hosted", "sketch"):
+        bands = [clip_bands(c) for c in assets.get("clips") or []]
+        if any(b != (0, 0) for b in bands):
+            key["clip_bands"] = bands      # a clip with baked-in bars is cropped (see _encode_wan); a clean one is not
     blob = json.dumps(key,
                       sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
@@ -692,7 +742,14 @@ def _encode_wan(clips, n: int, out: Path, fps: int):
         args += ["-i", str(c)]
         trim = "trim=start_frame=1," if k else ""
         defl = DEFLICKER + "," if clip_pumps(c) else ""
-        chain.append(f"[{k}:v]{defl}{trim}setpts=PTS-STARTPTS,scale={CLIP_SCALE_W}:-2:flags=lanczos,crop={W}:{H},"
+        top, bottom = clip_bands(c)
+        if top or bottom:   # baked-in letterbox bars: crop them (plus BAND_MARGIN) and cover-fit, as trim_still_bands does
+            ch = probe_clip(c)["height"] - top - bottom - 2 * BAND_MARGIN
+            scale = (f"crop=iw:{ch}:0:{top + BAND_MARGIN},scale={CLIP_SCALE_W}:{round(CLIP_SCALE_W * H / W)}:"
+                     f"force_original_aspect_ratio=increase:flags=lanczos")
+        else:
+            scale = f"scale={CLIP_SCALE_W}:-2:flags=lanczos"
+        chain.append(f"[{k}:v]{defl}{trim}setpts=PTS-STARTPTS,{scale},crop={W}:{H},"
                      f"fps={fps},setsar=1,format=yuv420p[c{k}]")
     chain.append("".join(f"[c{k}]" for k in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[cat]")
     chain.append(f"[cat]trim=end_frame={n},setpts=PTS-STARTPTS[v]")

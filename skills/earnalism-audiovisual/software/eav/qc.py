@@ -350,6 +350,13 @@ def frame_hitches(video: Path) -> list:
     steps all moving the same way, each at least 0.3 luma levels): the picture jumps once within a smooth fade."""
     import numpy as np
     luma, fps = _luma_series(video)
+    return hitches_in_luma(luma, fps)
+
+
+def hitches_in_luma(luma, fps: float) -> list:
+    """The hitch test of frame_hitches on an already measured per-frame mean-luma series (so film.clip_hitches can run
+    it on a clip as the film will show it)."""
+    import numpy as np
     d = np.diff(luma)
     out = []
     for i in range(1, len(d) - 1):
