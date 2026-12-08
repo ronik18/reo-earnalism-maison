@@ -19,6 +19,7 @@ const result = await build({
     shell: "client/shell.ts",
     commerce: "client/commerce.tsx",
     classroom: "client/classroom.ts",
+    certificate: "client/certificate.ts",
   },
   outdir,
   bundle: true,

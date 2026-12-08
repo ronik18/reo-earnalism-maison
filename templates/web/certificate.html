@@ -1,1 +1,40 @@
-{% extends 'web/base.html' %}{% load static maison %}{% block scripts %}<link rel="stylesheet" href="{% static 'maison/bf/pages.css' %}?v={% asset_version 'maison/bf/pages.css' %}">{% endblock %}{% block content %}<div class="bfp bfp-certificate"><a href="{% url 'web:track' ui_locale certificate.track_id %}">{% ui 'back' %}</a><header class="collection-header"><p class="eyebrow">{% ui 'certificate' %}</p><h1>{{ certificate.display_name }}</h1><p class="lead">{% ui 'certificate_completed' %} <span lang="{{ certificate.track_locale }}">{{ certificate.track_title }}</span></p></header><p>{% ui 'certificate_lessons' %}: {{ certificate.lessons_completed }} · {% ui 'certificate_issued' %}: <time datetime="{{ certificate.issued_at|date:'c' }}">{{ certificate.issued_at|date:'j F Y' }}</time></p><p class="fine">{% ui 'certificate_verify' %} <span>{{ share_url }}</span></p>{% if own_certificate %}<div class="actions"><form method="post" action="{% url 'web:certificate-withdraw' ui_locale certificate.certificate_id %}">{% csrf_token %}<button class="button secondary" type="submit">{% ui 'certificate_withdraw' %}</button></form></div>{% endif %}</div>{% endblock %}
+{% extends 'web/base.html' %}{% load static maison %}{% block scripts %}<link rel="stylesheet" href="{% static 'maison/bf/pages.css' %}?v={% asset_version 'maison/bf/pages.css' %}">{% endblock %}{% block content %}<div class="bfp bfp-certificate">
+<a class="cert-back" href="{% url 'web:track' ui_locale certificate.track_id %}">{% ui 'back' %}</a>
+<div class="cert-wrap">
+<article class="cert-sheet" aria-labelledby="cert-name">
+  <div class="cert-spine" aria-hidden="true"><span>theearnalism.com</span></div>
+  <div class="cert-page">
+    <div class="cert-frame" aria-hidden="true"><svg class="cert-corner cert-corner-tl" viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M.6 39.4V.6h38.8" stroke-width="1.2"/><path d="M6.5 30V12a5.5 5.5 0 0 1 5.5-5.5h18" stroke-width=".7"/><path d="M12 12l2.6-2.6L17.2 12l-2.6 2.6z" fill="currentColor" stroke="none"/></svg><svg class="cert-corner cert-corner-tr" viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M.6 39.4V.6h38.8" stroke-width="1.2"/><path d="M6.5 30V12a5.5 5.5 0 0 1 5.5-5.5h18" stroke-width=".7"/><path d="M12 12l2.6-2.6L17.2 12l-2.6 2.6z" fill="currentColor" stroke="none"/></svg><svg class="cert-corner cert-corner-bl" viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M.6 39.4V.6h38.8" stroke-width="1.2"/><path d="M6.5 30V12a5.5 5.5 0 0 1 5.5-5.5h18" stroke-width=".7"/><path d="M12 12l2.6-2.6L17.2 12l-2.6 2.6z" fill="currentColor" stroke="none"/></svg><svg class="cert-corner cert-corner-br" viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M.6 39.4V.6h38.8" stroke-width="1.2"/><path d="M6.5 30V12a5.5 5.5 0 0 1 5.5-5.5h18" stroke-width=".7"/><path d="M12 12l2.6-2.6L17.2 12l-2.6 2.6z" fill="currentColor" stroke="none"/></svg></div>
+    <div class="cert-content">
+      <img class="cert-logo" src="{% static 'maison/logo.png' %}" alt="Earnalism" width="1400" height="500">
+      <p class="cert-eyebrow">{% ui 'certificate' %}</p>
+      <div class="cert-citation">
+        <p class="cert-lead">{% ui 'certificate_lead' %}</p>
+        <h1 class="cert-name{% if name_size %} cert-name-{{ name_size }}{% endif %}" id="cert-name"{% lang_attr certificate.display_name %}>{{ certificate.display_name }}</h1>
+        <div class="cert-rule" aria-hidden="true"></div>
+        {% if certificate_before %}<p class="cert-did">{{ certificate_before }}</p>{% endif %}
+        <p class="cert-track" lang="{{ certificate.track_locale }}">{{ certificate.track_title }}</p>
+        {% if certificate_after %}<p class="cert-did">{{ certificate_after }}</p>{% endif %}
+        <dl class="cert-facts">
+          <div><dt>{% ui 'certificate_lessons' %}</dt><dd>{{ certificate.lessons_completed }}</dd></div>
+          <div><dt>{% ui 'certificate_issued' %}</dt><dd><time datetime="{{ certificate.issued_at|date:'c' }}">{{ certificate.issued_at|date:'j F Y' }}</time></dd></div>
+          <div><dt>{% ui 'certificate_id' %}</dt><dd class="cert-code">{{ certificate.certificate_id }}</dd></div>
+        </dl>
+      </div>
+      <div class="cert-foot">
+        <div class="cert-issuer"><span class="cert-by">{% ui 'certificate_issued_by' %}</span><span class="cert-who">theearnalism.com</span><span class="cert-tag-bn" lang="bn">গল্পে শেখা, শেখায় গল্প</span><span class="cert-tag-en" lang="en">Stories that teach. Learning that stays.</span></div>
+        {% include 'web/certificate_seal.html' %}
+        <div class="cert-verify"><p>{% ui 'certificate_scan' %} <b>theearnalism.com</b></p><div class="cert-qr" data-certificate-qr data-url="{{ share_url }}" role="img" aria-label="{% ui 'certificate_qr_label' %}"></div></div>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="actions cert-actions">
+  <button class="button" type="button" data-certificate-print hidden>{% ui 'certificate_download' %}</button>
+  {% if linkedin %}<a class="button secondary" href="{{ linkedin.add }}" target="_blank" rel="noopener noreferrer">{% ui 'certificate_linkedin_add' %}</a><a class="button secondary" href="{{ linkedin.share }}" target="_blank" rel="noopener noreferrer">{% ui 'certificate_linkedin_share' %}</a>{% endif %}
+  <button class="button secondary" type="button" data-certificate-copy data-url="{{ share_url }}" data-copied="{% ui 'certificate_link_copied' %}" hidden>{% ui 'certificate_copy_link' %}</button>
+</div>
+<p class="fine cert-share">{% ui 'certificate_verify' %} <span>{{ share_url }}</span></p>
+{% if own_certificate %}<div class="actions"><form method="post" action="{% url 'web:certificate-withdraw' ui_locale certificate.certificate_id %}">{% csrf_token %}<button class="button secondary" type="submit">{% ui 'certificate_withdraw' %}</button></form></div>{% endif %}
+</div>{% endblock %}{% block bootstrap %}{% island_script 'certificate' %}{% endblock %}

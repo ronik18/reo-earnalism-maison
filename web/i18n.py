@@ -559,6 +559,18 @@ STRINGS.update({
     "certificate_view": ("View your certificate", "আপনার শংসাপত্র দেখুন"),
     "certificate_withdraw": ("Withdraw certificate", "শংসাপত্র প্রত্যাহার করুন"),
     "certificate_ready": ("You finished every lesson.", "আপনি সব পাঠ শেষ করেছেন।"),
+    "certificate_lead": ("This certifies that", "এই মর্মে প্রত্যয়ন করা হচ্ছে যে"),
+    "certificate_completed_track": ("has completed every lesson of the learning track {title}", "{title} শিক্ষাপথের সব পাঠ সম্পূর্ণ করেছেন"),
+    "certificate_id": ("Certificate ID", "শংসাপত্র নম্বর"),
+    "certificate_issued_by": ("Issued by", "প্রদানকারী"),
+    "certificate_scan": ("Scan the code to check this certificate online at", "কোডটি স্ক্যান করে শংসাপত্রটি অনলাইনে যাচাই করুন"),
+    "certificate_qr_label": ("QR code linking to this certificate's verification page", "এই শংসাপত্র যাচাইয়ের পাতার QR কোড"),
+    "certificate_seal_label": ("Earnalism seal: verified completion", "Earnalism সিল: যাচাইযোগ্য সমাপ্তি"),
+    "certificate_download": ("Download PDF", "PDF ডাউনলোড করুন"),
+    "certificate_linkedin_add": ("Add to LinkedIn profile", "LinkedIn প্রোফাইলে যোগ করুন"),
+    "certificate_linkedin_share": ("Share on LinkedIn", "LinkedIn-এ শেয়ার করুন"),
+    "certificate_copy_link": ("Copy link", "লিঙ্ক কপি করুন"),
+    "certificate_link_copied": ("Link copied", "লিঙ্ক কপি হয়েছে"),
 })
 
 STRINGS.update({

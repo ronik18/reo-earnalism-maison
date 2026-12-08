@@ -201,12 +201,8 @@ body[data-route=settings] .account-legal-links a{display:inline-flex;align-items
 .bfp-question section article{padding:14px 0;border-top:1px solid rgba(181,141,63,.45)}
 .bfp-question h1{font-size:clamp(2rem,4vw,3rem)}
 
-/* certificate: a framed slip */
-.bfp-certificate>header{max-width:760px;margin:24px auto 0;padding:56px clamp(20px,6vw,64px) 40px;text-align:center;background:var(--p-paper-deep);border:1px solid var(--p-line);outline:1px solid rgba(181,141,63,.5);outline-offset:-10px;box-shadow:var(--p-shadow);border-radius:2px}
-.bfp-certificate>header::after{display:none}
-.bfp-certificate>header .lead{margin-inline:auto}
-.bfp-certificate>p,.bfp-certificate>.actions{max-width:760px;margin-inline:auto;text-align:center;justify-content:center}
-.bfp-certificate>a:first-child{max-width:760px;display:flex;margin-inline:auto}
+/* certificate: the bound sheet and its actions are styled at the end of this file */
+.bfp-certificate>p,.bfp-certificate>.actions{max-width:none;margin-inline:auto;text-align:center;justify-content:center}
 
 /* ---------- legal and long-form (privacy, terms, contact, guardian): readable measure ---------- */
 .bfp-legal .narrow,.bfp-legal .ornamental-panel{max-width:720px;margin:0;background:none;border:0;box-shadow:none;padding:0;border-radius:0}
@@ -276,3 +272,98 @@ body.launch-unavailable{background:var(--bf-paper,#FBF6EC);color:var(--bf-ink,#2
   body[data-route=settings] .account-legal-links{margin-top:-32px}
 }
 @media (prefers-reduced-motion:reduce){.bfp *{transition:none!important;animation:none!important}}
+
+/* Certificate (production/design/certificate/DESIGN-SPEC.md, signed off 8 Dec 2026): one bound A4-landscape page.
+   Sizes are in --u, 1/1123 of the sheet's width, so the sheet scales as one object on screen and fills A4 in print.
+   Gold is only fine edges and the seal (the one sculpted mark); no text sits on foil. */
+.bfp.bfp-certificate{max-width:1240px}
+.bfp-certificate .cert-back{display:inline-block;margin:0 0 16px}
+.bfp-certificate .cert-wrap{container-type:inline-size}
+.bfp-certificate .cert-sheet{--u:calc(100cqw / 1123);position:relative;width:100%;aspect-ratio:1123/794;display:grid;grid-template-columns:calc(52*var(--u)) 1fr;
+  background:radial-gradient(120% 70% at 62% -18%,rgba(235,211,207,.55),transparent 60%),radial-gradient(90% 60% at 100% 110%,rgba(241,230,210,.9),transparent 55%),
+  repeating-linear-gradient(0deg,rgba(122,90,30,.045) 0 1px,transparent 1px 7px),var(--p-paper);
+  box-shadow:var(--p-shadow);border-radius:2px;overflow:hidden;color:var(--p-ink);text-align:center;line-height:1.2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bfp-certificate .cert-spine{position:relative;background:linear-gradient(90deg,var(--p-binding-deep),var(--p-binding) 70%);display:grid;place-items:center}
+.bfp-certificate .cert-spine::after{content:"";position:absolute;top:0;right:0;width:max(1px,calc(2*var(--u)));height:100%;background:linear-gradient(115deg,#8C6A2A,#E8CF8A 38%,#B58D3F 62%,#F3E2B0 80%,#9A7631)}
+.bfp-certificate .cert-spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 calc(11*var(--u))/1 var(--p-ui);letter-spacing:.32em;text-transform:uppercase;color:#E9D29A}
+.bfp-certificate .cert-page{position:relative;padding:calc(34*var(--u)) calc(40*var(--u)) calc(30*var(--u)) calc(34*var(--u))}
+.bfp-certificate .cert-frame{position:absolute;inset:calc(22*var(--u)) calc(22*var(--u)) calc(22*var(--u)) calc(20*var(--u));border:1px solid var(--p-line);pointer-events:none;color:var(--p-gold)}
+.bfp-certificate .cert-frame::before{content:"";position:absolute;inset:calc(5*var(--u));border:.5px solid rgba(181,141,63,.6)}
+.bfp-certificate .cert-corner{position:absolute;width:calc(40*var(--u));height:calc(40*var(--u))}
+.bfp-certificate .cert-corner-tl{top:-1px;left:-1px}.bfp-certificate .cert-corner-tr{top:-1px;right:-1px;transform:scaleX(-1)}
+.bfp-certificate .cert-corner-bl{bottom:-1px;left:-1px;transform:scaleY(-1)}.bfp-certificate .cert-corner-br{bottom:-1px;right:-1px;transform:scale(-1)}
+.bfp-certificate .cert-content{position:relative;height:100%;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;padding:calc(26*var(--u)) calc(56*var(--u)) calc(18*var(--u))}
+.bfp-certificate .cert-logo{display:block;height:calc(92*var(--u));width:auto}
+.bfp.bfp-certificate .cert-eyebrow{display:flex;align-items:center;gap:calc(14*var(--u));margin:calc(10*var(--u)) 0 0;font:600 calc(12*var(--u))/1 var(--p-ui);letter-spacing:.24em;text-transform:uppercase;color:var(--p-gold)}
+.bfp-certificate .cert-eyebrow::before,.bfp-certificate .cert-eyebrow::after{content:"";width:calc(48*var(--u));height:1px;background:var(--p-line)}
+.bfp-certificate .cert-citation{align-self:center;display:grid;justify-items:center}
+.bfp.bfp-certificate .cert-lead{margin:0;max-width:none;font:500 calc(23*var(--u))/1.3 var(--p-display);color:var(--p-soft)}
+.bfp.bfp-certificate h1.cert-name{margin:calc(8*var(--u)) 0 0;max-width:calc(880*var(--u));font:600 calc(76*var(--u))/1.04 var(--p-display);letter-spacing:-.01em;color:var(--p-ink);text-wrap:balance;overflow-wrap:anywhere}
+.bfp.bfp-certificate h1.cert-name-long{font-size:calc(56*var(--u))}
+.bfp.bfp-certificate h1.cert-name-xlong{font-size:calc(42*var(--u));line-height:1.12}
+.bfp.bfp-certificate h1.cert-name[lang=bn]{font-family:'Noto Serif Bengali',var(--p-display);font-size:calc(58*var(--u));line-height:1.25;letter-spacing:0}
+.bfp.bfp-certificate h1.cert-name-long[lang=bn]{font-size:calc(46*var(--u))}
+.bfp.bfp-certificate h1.cert-name-xlong[lang=bn]{font-size:calc(36*var(--u))}
+.bfp-certificate .cert-rule{width:calc(340*var(--u));height:1px;margin:calc(18*var(--u)) 0;background:linear-gradient(115deg,#8C6A2A,#E8CF8A 38%,#B58D3F 62%,#F3E2B0 80%,#9A7631)}
+.bfp.bfp-certificate .cert-did{margin:0;font:400 calc(16*var(--u))/1.5 var(--p-ui);color:var(--p-soft)}
+.bfp.bfp-certificate .cert-track{margin:calc(4*var(--u)) 0 calc(2*var(--u));max-width:calc(820*var(--u));font:600 calc(36*var(--u))/1.15 var(--p-display);color:var(--p-binding);text-wrap:balance}
+.bfp.bfp-certificate .cert-track[lang=bn]{font-family:'Noto Serif Bengali',var(--p-display);font-size:calc(30*var(--u));line-height:1.4}
+.bfp.bfp-certificate .cert-facts{display:grid;grid-template-columns:repeat(3,auto);margin:calc(26*var(--u)) 0 0;border-block:1px solid rgba(181,141,63,.45)}
+.bfp-certificate .cert-facts>div{display:grid;gap:calc(5*var(--u));padding:calc(10*var(--u)) calc(30*var(--u))}
+.bfp-certificate .cert-facts>div+div{border-left:1px solid rgba(181,141,63,.45)}
+.bfp.bfp-certificate .cert-facts dt{font:600 calc(10.5*var(--u))/1 var(--p-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--p-gold)}
+.bfp.bfp-certificate .cert-facts dd{margin:0;font:500 calc(15*var(--u))/1.2 var(--p-ui);color:var(--p-ink);font-variant-numeric:tabular-nums lining-nums}
+.bfp.bfp-certificate .cert-facts dd.cert-code{font-size:calc(12.5*var(--u));letter-spacing:.02em}
+.bfp-certificate .cert-foot{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:calc(24*var(--u))}
+.bfp-certificate .cert-issuer{justify-self:start;display:grid;gap:calc(4*var(--u));text-align:left}
+.bfp-certificate .cert-by{font:600 calc(10.5*var(--u))/1 var(--p-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--p-gold)}
+.bfp-certificate .cert-who{font:600 calc(22*var(--u))/1.1 var(--p-display);color:var(--p-ink)}
+.bfp-certificate .cert-tag-bn{font:500 calc(14*var(--u))/1.5 'Noto Serif Bengali',var(--p-display);color:var(--p-gold)}
+.bfp-certificate .cert-tag-en{font:500 calc(15*var(--u))/1.2 var(--p-display);color:var(--p-soft)}
+.bfp-certificate .cert-seal{display:block;width:calc(124*var(--u));height:calc(124*var(--u))}
+.bfp-certificate .cert-verify{justify-self:end;display:grid;grid-template-columns:auto auto;gap:calc(12*var(--u));align-items:end;text-align:right}
+.bfp.bfp-certificate .cert-verify p{margin:0;max-width:calc(190*var(--u));font:400 calc(12*var(--u))/1.45 var(--p-ui);color:var(--p-soft)}
+.bfp-certificate .cert-verify b{display:block;margin-top:2px;font:600 calc(13*var(--u))/1.3 'DM Sans',sans-serif;color:var(--p-ink)}
+.bfp-certificate .cert-qr{width:calc(84*var(--u));height:calc(84*var(--u));padding:calc(5*var(--u));background:var(--p-paper);border:1px solid rgba(181,141,63,.6)}
+.bfp-certificate .cert-qr:not(.is-ready){display:none}
+.bfp-certificate .cert-qr svg{display:block;width:100%;height:100%}
+.bfp-certificate .cert-qr path{fill:var(--p-ink)}
+.bfp-certificate .cert-actions{margin-top:24px}
+.bfp-certificate .cert-share span{overflow-wrap:anywhere}
+/* Phone: the same page reflowed; the spine becomes a top band and the QR code (unscannable on its own screen) is hidden. */
+@container (max-width:760px){
+  .bfp-certificate .cert-sheet{--u:1px;aspect-ratio:auto;grid-template-columns:1fr;grid-template-rows:14px auto;
+    background:radial-gradient(120% 40% at 62% -8%,rgba(235,211,207,.55),transparent 60%),repeating-linear-gradient(0deg,rgba(122,90,30,.045) 0 1px,transparent 1px 7px),var(--p-paper)}
+  .bfp.bfp-certificate .cert-eyebrow{font-size:11px;letter-spacing:.14em;gap:10px}
+  .bfp-certificate .cert-spine::after{top:auto;bottom:0;width:100%;height:2px}
+  .bfp-certificate .cert-spine span{display:none}
+  .bfp-certificate .cert-page{padding:18px 14px}
+  .bfp-certificate .cert-frame{inset:12px 10px 10px}
+  .bfp-certificate .cert-corner{width:22px;height:22px}
+  .bfp-certificate .cert-content{grid-template-rows:none;gap:6px;padding:30px 16px 22px}
+  .bfp-certificate .cert-logo{height:64px}
+  .bfp-certificate .cert-eyebrow::before,.bfp-certificate .cert-eyebrow::after{width:22px}
+  .bfp-certificate .cert-citation{margin:26px 0 30px}
+  .bfp.bfp-certificate .cert-lead{font-size:19px}
+  .bfp.bfp-certificate h1.cert-name{font-size:44px}.bfp.bfp-certificate h1.cert-name-long{font-size:36px}.bfp.bfp-certificate h1.cert-name-xlong{font-size:30px}
+  .bfp.bfp-certificate h1.cert-name[lang=bn]{font-size:36px}
+  .bfp-certificate .cert-rule{width:180px}
+  .bfp.bfp-certificate .cert-track{font-size:28px}.bfp.bfp-certificate .cert-track[lang=bn]{font-size:24px}
+  .bfp.bfp-certificate .cert-facts{grid-template-columns:1fr;width:100%;max-width:340px}
+  .bfp-certificate .cert-facts>div{padding:10px 0}.bfp-certificate .cert-facts>div+div{border-left:0;border-top:1px solid rgba(181,141,63,.35)}
+  .bfp-certificate .cert-foot{grid-template-columns:1fr;justify-items:center;gap:22px}
+  .bfp-certificate .cert-issuer{justify-self:center;text-align:center}
+  .bfp-certificate .cert-seal{order:-1;width:104px;height:104px}
+  .bfp-certificate .cert-verify{display:none}
+}
+/* Download PDF prints the sheet alone, filling one A4 landscape page. */
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{height:210mm;overflow:hidden;margin:0;padding:0}
+  body *{visibility:hidden}
+  .bfp-certificate .cert-sheet,.bfp-certificate .cert-sheet *{visibility:visible}
+  .bfp-certificate .cert-wrap{container-type:normal}
+  .bfp-certificate .cert-sheet{--u:calc(297mm / 1123);position:fixed;inset:0;width:297mm;height:210mm;box-shadow:none;border-radius:0}
+  .bfp-certificate .cert-verify{display:grid}
+  .bfp-certificate .cert-qr.is-ready{display:block}
+}
