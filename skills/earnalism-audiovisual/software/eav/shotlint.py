@@ -14,10 +14,14 @@ changes a hard rule. Each line is a measurable proxy; the reviewer still looks a
   L10 a still prompt FLUX draws badly: reflections or mirrors, or a hand put to a face
   L11 the light family flips and flips back inside one layer (morning, midday, afternoon, dusk, night, rain)
   L12 a face or a real person's likeness is requested (a face word, or any whole name token of 4+ letters of a named real person)
+  L13 a spoken clause of a shot that has a `depicts` list has no entry naming the visible element that shows it (eav/depicts.py;
+      opt-in: nothing is reported for a film in which no shot has `depicts`)
 L8-L11 (5 Dec 2026) come from the faults the 24 independent reviews of f01s006-f01s028 raised again and again; see
 references/lessons.md.
 """
 import re
+
+from . import depicts
 
 LETTERED = ("ledger", "ledgers", "petition", "letter", "letters", "sign", "signboard", "newspaper", "label", "inscription",
             "inscribed", "page", "pages", "book", "books", "cheque", "cheques", "document", "documents", "banner", "poster",
@@ -117,4 +121,5 @@ def lint(sp, names=()) -> list:
             out.append(("L4?", f"shot {s['n']}: the same camera move ({a}) three shots running"))
     if len(gl) >= MIN_GLIDES and len({m for m in moves if m}) < MIN_MOVES:
         out.append(("L4?", f"only {len({m for m in moves if m})} different camera moves in {len(gl)} glides (at least {MIN_MOVES})"))
+    out += depicts.advice(sp)   # L13?: opt-in, only where a shot has a `depicts` list; never raises
     return out

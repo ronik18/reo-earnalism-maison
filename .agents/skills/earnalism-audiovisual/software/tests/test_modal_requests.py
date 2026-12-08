@@ -706,6 +706,23 @@ class ModalRequestTests(unittest.TestCase):
                               timeout=60)
         self.assertEqual(json.loads(proc.stdout)["status"], "refused")
 
+    def test_title_root_pattern_takes_a_title_or_a_series_chapter_and_nothing_else(self):
+        ok = ["production/audiovisual/thakurda", "production/audiovisual/bharat-crossroads/series-ch01"]
+        bad = ["production/audiovisual", "production/audiovisual/", "production/audiovisual/a/b/c",
+               "production/audiovisual/../x", "production/audiovisual/a/..", "production/audiovisual/a/.b",
+               "production/audiovisual/A", "/production/audiovisual/a", "titles/x", "production/audiovisual/a b",
+               "production/audiovisual/a/-b"]
+        for r in ok:
+            self.assertTrue(modal_requests.TITLE_ROOT_RE.fullmatch(r), r)
+        for r in bad:
+            self.assertFalse(modal_requests.TITLE_ROOT_RE.fullmatch(r), r)
+
+    def test_a_series_chapter_root_files_its_request_beside_the_flat_titles(self):
+        flat = modal_requests.requests_dir("/w/production/audiovisual/thakurda")
+        chapter = modal_requests.requests_dir("/w/production/audiovisual/bharat-crossroads/series-ch01")
+        self.assertEqual(flat, Path("/w/production/audiovisual/modal-requests"))
+        self.assertEqual(chapter, flat)
+
     def test_an_invalid_request_is_refused_instead_of_blocking_the_queue(self):
         self.assertEqual(self.request()[0], 0)
         good = self.req()

@@ -210,7 +210,10 @@
                             (optional: else <scene>.timing.json of scene-timing, its length_s included),
                             "spine", "fidelity" (R7 note), "motifs": [...], "peak": {"shot": n, "at": s},
                             "shots": [{"beats": [first, last], "subject", "framing", "motion": wan|glide|static|hosted|sketch,
-                              "layer": present|memory|imagined, "transition_in": cut|dissolve|match,
+                              "layer": present|memory|imagined, "transition_in": cut|dissolve|match|slide,
+                              (slide, opt-in: a hard-edged 0.6 s xfade slideleft; "callouts", opt-in: [{"text","at","dur","pos"}],
+                              a rounded keyword label inside the shot, at/dur in seconds from its start, pos upper-left|
+                              upper-right|lower-left|lower-right; R14 keeps it in the safe area, see eav/callouts.py)
                               "bible_refs": [character keys], "camera": {"move","zoom","pan_x","ease"} (glide),
                               "wan_res": "1280x704"|"896x512" (wan), "actions": [one per 6 s] (a wan shot over 6 s),
                               "hosted_res": "1344x768"|"1280x720" (hosted: a vidIQ clip imported by import-hosted, never
@@ -356,7 +359,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
-from . import adopt, calibrate, cliptouch, compose, cue, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
+from . import adopt, calibrate, callouts, cliptouch, compose, cue, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
                narration_join, preview, quality, shotscore, social)
 from .record import Record, sha256_file
@@ -869,6 +872,44 @@ def _stale_narration(rec, target=None) -> list:
     """Imported film narration made from the text before the last text-changing rebase."""
     return [j for j in _logical(rec) if j["imported"] and not j["retired"] and _text_stale(rec, j)
             and (target is None or j["target"] == target) and not j.get("redo")]
+
+
+def _rebase_narration_state(rec) -> str:
+    """Status note: what a text-changing rebase left of film narration, per film, from the same rules
+    film uses (_latest_job ignores narration built before the rebase; _stale_narration lists it)."""
+    targets = []
+    try:
+        targets = [_film_target(i) for i in range(1, len(_json(rec.root / "plan.json")["plan"]["films"]) + 1)]
+    except (OSError, KeyError, TypeError, ValueError):
+        pass
+    after = _rebase_index(rec)
+    for j in _logical(rec):
+        if (j["kind"] == "narration" and str(j["target"] or "").startswith("film-") and not j.get("redo")
+                and j["target"] not in targets):
+            targets.append(j["target"])
+    cur, waiting, need = [], [], []
+    for t in sorted(targets):
+        job = _latest_job(rec, "narration", t)
+        if job:
+            cur.append(f"{t} ({job['job_id']})")
+            continue
+        newer = [j for j in _logical(rec) if j["kind"] == "narration" and j["target"] == t and not j.get("redo")
+                 and not _ended(j) and j["order"] > after and not j["imported"]]
+        (waiting if newer else need).append(f"{t} ({newer[-1]['job_id']})" if newer else t)
+    if not (waiting or need):
+        return ("is rebuilt from the corrected text and current"
+                + (f": {', '.join(cur)}" if cur else "") + "; ")
+    parts = []
+    if cur:
+        parts.append("rebuilt and current for " + ", ".join(cur))
+    if waiting:
+        parts.append("a newer narration job is built but not imported yet for " + ", ".join(waiting))
+    if need:
+        parts.append("NOT rebuilt yet for " + ", ".join(need)
+                     + (" (only the stale narration made from the old text exists)"
+                        if any(_stale_narration(rec, t) for t in need) else "")
+                     + ": needs another narration job (`job narration`)")
+    return "is " + "; ".join(parts) + "; "
 
 
 def _current_films(rec, target) -> list:
@@ -6940,6 +6981,7 @@ def _film_shots(args, rec, plan, t, scs):
     stills_dir, stills_info = _cinematic_stills(rec, t, scenes, film_dir)
     depth_maps, review = _depth_maps(rec, t), {}
     shots, assets, units, timing, mixes, at = [], [], [], [], [], 0.0
+    callout_items = []   # opt-in cartouches [(start, end, text, pos)] on the film timeline (shot plan "callouts")
     caption_top = []   # film-timeline spans of shots whose burned captions sit at the top (shot plan "caption")
     starts = [sum(scene_fr[:k]) / film.SHOT_FPS for k in range(len(scenes))]   # frame-aligned scene starts
     face_media, scene_picks = [], {}   # I3: the exact media of every shot, recorded for qc's face gate
@@ -6953,6 +6995,8 @@ def _film_shots(args, rec, plan, t, scs):
             shots.append({**shot, "scene_id": sid})
             if shot.get("caption") == "top":
                 caption_top.append((round(film.TITLE_S + at + shot["start"], 3), round(film.TITLE_S + at + shot["end"], 3)))
+            if shot.get("callouts"):   # C4, opt-in: the cartouches on the film timeline
+                callout_items += callouts.film_timeline([(shot, round(film.TITLE_S + at + shot["start"], 3))])
             shot_spans.append({"scene_id": sid, "n": shot["n"], "motion": shot["motion"],
                                "start": round(film.TITLE_S + at + shot["start"], 3),
                                "end": round(film.TITLE_S + at + shot["end"], 3),
@@ -6968,7 +7012,7 @@ def _film_shots(args, rec, plan, t, scs):
         mixes.append(scene_mix)
     _film_identity(rec, t, [sid for sid, _, _ in scenes], face_media)
     durations = [s["end"] - s["start"] for s in shots]
-    trans = [film.DISSOLVE_S if s["transition_in"] == "dissolve" else 0.0 for s in shots[1:]]
+    trans = [film.transition_seconds(s["transition_in"]) for s in shots[1:]]
     lens, overlaps = film.edit_lengths(durations, trans)
     cache = film_dir / "shots-cache"
     clips = []
@@ -6997,6 +7041,11 @@ def _film_shots(args, rec, plan, t, scs):
     common = dict(logo=Path(args.logo), end_card=Path(args.end_card), title_card=Path(card["cards"]["title"]),
                   credits_card=Path(card["cards"]["credits"]), captions_vtt=vtt, fonts_dir=fonts,
                   caption_top=caption_top, label=label, label_lang=lang)
+    if callout_items:   # only a plan that asks changes the assembly: every other film keeps its exact call and graph
+        common["callouts"] = callout_items
+    kinds = film.xfade_kinds([s["transition_in"] for s in shots[1:]])
+    if kinds:
+        common["kinds"] = kinds
     out = film_dir / f"{stem}.mp4"
     info = film.assemble_shots(clips, lens, overlaps, mixed, out, **common)
     burned = None
@@ -9149,7 +9198,7 @@ def cmd_status(args):
                   f"({len(d['changed_paragraphs'])} paragraph(s) changed: "
                   + (", ".join(f"¶{c['ordinal']}" for c in d["changed_paragraphs"]) or "none")
                   + "): film narration "
-                  + ("is rebuilt from the corrected text (`job narration`); " if d["narration_stale"]
+                  + (_rebase_narration_state(rec) if d["narration_stale"]
                      else "is unaffected (no narrated text changed); ")
                   + "stills and music are kept (text-independent: scene ids and still keys unchanged)")
         targets = list(dict.fromkeys(j["target"] for j in _jobs(rec) if j["kind"] == "stills"))
@@ -12675,5 +12724,19 @@ def _route_scene(args):
     return getattr(args, "scene", None) if args.command in SCENE_ROUTE else None
 
 
+def _detach_stdin() -> None:
+    """Point fd 0 at /dev/null. The CLI never reads stdin, but the ffmpeg children (most of them run
+    without -nostdin) inherit it and read it for interactive keys: fed from a script on a shell's
+    stdin (`bash -s`, `sh < chain.sh`, a detached chain), ffmpeg swallowed the lines after the
+    `film` command, so `film-score` and `qc` never started."""
+    try:
+        fd = os.open(os.devnull, os.O_RDONLY)
+        os.dup2(fd, 0)
+        os.close(fd)
+    except OSError:
+        pass
+
+
 if __name__ == "__main__":
+    _detach_stdin()
     sys.exit(main())

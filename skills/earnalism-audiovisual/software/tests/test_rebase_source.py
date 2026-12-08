@@ -184,6 +184,38 @@ class RebaseSourceTests(unittest.TestCase):
         self.assertEqual(cli._latest_job(Record.load(self.root), "narration", "film-01")["job_id"], new_id)
         self.assertIn("film --root", cli.next_action(self.root))
 
+    def test_status_note_tells_the_true_state_of_rebuilt_narration(self):
+        """The rebase note must not say narration "is rebuilt" while only stale narration exists."""
+        self.film_ready()
+        self.assertEqual(self.rebase()[0], 0)
+        note = lambda: next(ln for ln in run("status", "--root", self.root)[1].splitlines()
+                            if "source rebased from" in ln)
+        n = note()
+        self.assertIn("NOT rebuilt yet for film-01", n)
+        self.assertIn("only the stale narration made from the old text exists", n)
+        self.assertIn("needs another narration job", n)
+        self.assertNotIn("is rebuilt", n)
+        # a newer narration job built but not run/imported: still not current, and says so
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates)
+        self.assertEqual(code, 0, out)
+        n = note()
+        self.assertIn("a newer narration job is built but not imported yet for film-01", n)
+        self.assertNotIn("is rebuilt", n)
+        # imported after the rebase: rebuilt and current, the old wording holds
+        scenes = self.plan()["plan"]["films"][0]["scenes"]
+        from eav.voice import voice_units
+
+        def narr2(rec, job_id, job_dir, out):
+            for sc in scenes:
+                for u in voice_units(sc, {"description": ""}, None, "en"):
+                    self.wav(out / f"{u['unit_key']}.wav", 1)
+
+        new_id = self.fake_job("narration", "film-01", narr2)
+        n = note()
+        self.assertIn(f"is rebuilt from the corrected text and current: film-01 ({new_id})", n)
+        self.assertNotIn("NOT rebuilt", n)
+        self.assertIn("stills and music are kept", n)
+
     # --- refusals -----------------------------------------------------------------------------
     def assert_refused(self, src, needle):
         before = (self.root / "source.json").read_bytes(), self.plan(), len(self.events())

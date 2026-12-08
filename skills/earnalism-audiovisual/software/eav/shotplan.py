@@ -21,6 +21,11 @@ Input (`scene` dict, merged with the plan.json scene fields `scene_id` and `text
   shots[].caption  optional: "top" or "bottom" (the default), where the burned-in captions sit while the shot is on
            screen; "top" for a shot whose action fills the bottom of the frame (a falling object), so no caption
            crosses it. Only the position changes: the caption text is the narration's, word for word.
+  shots[].transition_in  cut | dissolve | match | slide. "slide" (C5) is opt-in: an ffmpeg xfade slideleft of
+           film.SLIDE_S (0.6 s, a hard vertical edge, the overlap laid out exactly as a dissolve's); never used unless asked.
+  shots[].callouts  optional (C4, opt-in): [{text, at, dur, pos}], a rounded keyword label (eav/callouts.py): text one line
+           of at most 24 characters, at/dur seconds from the shot's start inside the shot (dur at least 1 s), pos upper-left |
+           upper-right | lower-left | lower-right; kept inside the title-safe area and clear of the caption bands (R14).
   shots[].actions  optional, wan shots only: one performed action text per clip of the shot's chain (the take and
            each continuation). R1 holds a wan shot to one action per 6 s, as qc's new_info measures it.
 `timing` is the measured narration, one entry per clause: [{start, end, text}] in seconds of the
@@ -30,7 +35,7 @@ Shots tile the beats in order; a cut
 falls in the middle of the pause between two beats, the first shot starts at 0 and the last ends
 where the narration ends.
 
-Rule codes returned by `validate`: R1, R2, R3 (hard), R13 (hard, only when `check` is given `shared`, the source
+Rule codes returned by `validate`: R1, R2, R3 (hard), R14 (hard, only for a shot that carries opt-in `callouts`), R13 (hard, only when `check` is given `shared`, the source
 language's picked media: a derived language's plan-shots proves the media cover its own timing),  R12 (hard, only when `check`/`validate` is given a wan_limit:
 the cheap-film limit on `motion: "wan"` shots per scene; plan-shots always passes it, `require_approved` never does, so
 an approved plan is not re-judged) and R11 (only with for_job=True). R7 and R8 are
@@ -44,6 +49,8 @@ import math
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+
+from . import callouts as _callouts
 
 MOTIONS = ("wan", "glide", "static", "hosted", "sketch")
 WAN_RES = ("1280x704", "896x512")
@@ -61,7 +68,7 @@ SKETCH_LABEL_LINE = "pencil illustration"   # the second line of every sketch's 
 CLIP_MOTIONS = ("wan", "hosted", "sketch")   # shots whose picture is an imported clip (film, qc and the review read their clips)
 GATED_CLIP_MOTIONS = ("wan", "hosted")   # clip shots the motion, face and identity gates judge (never a sketch)
 LAYERS = ("present", "memory", "imagined")
-TRANSITIONS = ("cut", "dissolve", "match")
+TRANSITIONS = ("cut", "dissolve", "match", "slide")   # "slide" (C5): an opt-in hard-edged xfade slideleft, film.SLIDE_S
 CAPTION_POSITIONS = ("bottom", "top")   # film.CAP_POSITIONS: where a shot's burned-in captions sit
 GAP_S = 6.0          # R1/R2: never more than 6 s of narration per shot-or-beat
 SHOT_MAX_S = 8.0     # R2: longest shot without a Wan beat
@@ -78,6 +85,7 @@ _PIXELS = {"1280x704": 1280 * 704, "896x512": 896 * 512}
 # clip's last frame, which assembly drops, so a chain of k clips plays 120 k + 1 frames. A shot's render length is
 # its span plus the halves of its transitions (film.edit_lengths; a dissolve is film.DISSOLVE_S, a cut one frame).
 CLIP_FRAMES, FPS, DISSOLVE_S = 121, 24, 0.8
+SLIDE_S = 0.6        # a "slide" transition_in (film.SLIDE_S): the same overlap logic as a dissolve, a shorter one
 # N1: a planned chain covers its shot's render length plus this many frames, so frame rounding between the plan
 # (render_frames) and assembly (film.edit_lengths) can never leave a chain one frame short.
 CHAIN_MARGIN = 1
@@ -202,7 +210,8 @@ def render_frames(shots: list) -> dict:
     them out (a dissolve DISSOLVE_S, a cut a 1-frame xfade). The scene's own edges count its first shot's
     transition_in and, for the last shot, a dissolve into the next scene (the worst case; that is unknown here)."""
     shots = sorted(shots, key=lambda s: s["start"])
-    over = [(_f(DISSOLVE_S) if s.get("transition_in") == "dissolve" else 1) for s in shots] + [_f(DISSOLVE_S)]
+    over = [(_f(DISSOLVE_S) if s.get("transition_in") == "dissolve" else _f(SLIDE_S) if s.get("transition_in") == "slide"
+             else 1) for s in shots] + [_f(DISSOLVE_S)]
     out = {}
     for i, s in enumerate(shots):
         span = _f(s["end"]) - _f(s["start"])
@@ -253,7 +262,7 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
     if tails and (not _num(total) or total < bt[-1]["end"] + TAIL_CUT_S + 1e-9):
         raise ValueError(f"a \"tail\" shot needs the scene's length_s past its last word plus {TAIL_CUT_S:g} s "
                          f"(the R4 tail; last word ends {bt[-1]['end']:g} s, length_s {total!r})")
-    shots, nxt = [], 0
+    shots, nxt, depicts_in = [], 0, {}
     for i, si in enumerate(shots_in, 1):
         b = si.get("beats")
         if b == "tail":
@@ -333,6 +342,10 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
                 raise ValueError(f"shot {i} actions must be a list of action texts, and only on a wan shot (one "
                                  "performed action per clip of its chain: the take and each continuation)")
             shot["actions"] = [a.strip() for a in acts]
+        if si.get("callouts") is not None:   # C4, opt-in: only a shot that asks carries the key
+            shot["callouts"] = _callouts.clean(si["callouts"], i)
+        if isinstance(si.get("depicts"), list):   # advice data only (L13?): kept beside the shots, outside the plan hash and shot keys
+            depicts_in[str(i)] = list(si["depicts"])
         shots.append(shot)
     if nxt != len(bt):
         raise ValueError(f"shots end at beat {nxt - 1} but the narration has beats up to {len(bt) - 1}: beats must be covered")
@@ -342,12 +355,18 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
             raise ValueError(f"scene length_s {total!r} must be a number at least the last clause's end {seconds:g}")
         seconds = float(total)
         shots[-1]["end"] = seconds
+    for s in shots:   # the callouts' time and safe-area checks need each shot's final span
+        bad = _callouts.problems(s)
+        if bad:
+            raise ValueError(bad[0])
     wan = [s for s in shots if s["motion"] == "wan"]
     sp = {"scene_id": scene["scene_id"], "spine": scene.get("spine") or "",
           "seconds": seconds, "shots": shots, "peak": scene.get("peak"),
           "motifs": list(scene.get("motifs") or []), "fidelity": scene.get("fidelity") or ""}
     if bm is not None:
         sp["breath_min"] = {"seconds": float(bm["seconds"]), "reason": bm["reason"].strip()}
+    if depicts_in:   # only a plan whose input has `depicts` carries the key: every other plan keeps its exact shape
+        sp["depicts"] = depicts_in
     if total is not None:
         sp["speech_end"] = bt[-1]["end"]
     clips = wan_clips_needed(sp)   # continuations count (F15): each clip of a chain is generated
@@ -523,6 +542,8 @@ def check(sp: dict, for_job: bool = False, wan_limit: int = None, shared: dict =
         out.append(("R12", f"{len(wans)} wan shots (shots {', '.join(map(str, wans))}) exceed the film limit of {wan_limit} "
                            f"per scene; keep Wan for the key beat and make the other shots glide or static "
                            f"(cut to a new shot at least every {GAP_S:g} s so R1-R3 still hold)"))
+    for s in shots:   # R14 (C4): a shot's callouts are inside the shot, short, and inside the safe area
+        out += [("R14", m) for m in _callouts.problems(s)]
     if shared is not None:
         out += _r13(shots, shared)
     # soft: R7 needs the reviewer's fidelity note, R8 needs a declared motif
@@ -668,6 +689,8 @@ def av_markdown(shotplan: dict) -> str:
         w = appr["wan_over"]
         lines.append(f"Owner override of the Wan limit ({w['wan_shots']} wan shots over a limit of {w['limit']}, up to "
                      f"{w['allowed']} allowed), recorded by {w['by']}: {w['reason']}")
+    from . import depicts   # C6: word-to-prop pairs for the reviewer, only when some shot has `depicts` data
+    lines += depicts.markdown_section(sp)
     return "\n".join(lines) + "\n"
 
 

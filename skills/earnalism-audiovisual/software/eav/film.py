@@ -556,6 +556,21 @@ SHOT_FPS = 24
 CODE_VERSION = "film-shots-2"   # part of every render_shot cache key: bump it when rendering changes
 FADE_OUT_S = 1.6                # the film's last picture and sound fade (pilot spike); scene mixes have none
 DISSOLVE_S = 0.8                # a "dissolve" transition_in; "cut" and "match" are hard cuts
+SLIDE_S = 0.6                   # a "slide" transition_in (C5, opt-in): ffmpeg xfade slideleft, a hard vertical edge
+XFADE = {"slide": "slideleft"}  # transition_in -> the xfade type; every other overlap is the default "fade"
+
+
+def transition_seconds(kind) -> float:
+    """The overlap, in seconds, that a shot's transition_in asks for: a dissolve DISSOLVE_S, a slide SLIDE_S, a cut or
+    match 0 (a hard cut, laid out as a 1-frame xfade by edit_lengths)."""
+    return DISSOLVE_S if kind == "dissolve" else SLIDE_S if kind == "slide" else 0.0
+
+
+def xfade_kinds(transition_ins: list):
+    """The per-cut xfade types for assemble_shots(kinds=...), or None when no cut slides (the graph is then exactly
+    what it always was)."""
+    ks = [XFADE.get(t, "fade") for t in transition_ins]
+    return ks if any(k != "fade" for k in ks) else None
 TITLE_S, CREDITS_S = 4.0, 5.0
 FRAME = (1920, 1080)
 GLIDE_KEYS = ("zoom", "pan_x", "pan_y", "ease", "near_gain", "zoom0", "flat", "sweep", "drain")
@@ -975,7 +990,7 @@ STAGE_INPUTS = 100   # a join of more shot clips than this is staged: ffmpeg hol
                      # 411-shot film was OOM-killed at 13.7 GB), so it joins in segments and then joins the segments
 
 
-def _join_segment(clips: list, F: list, O: list, fps: int, out: Path) -> None:
+def _join_segment(clips: list, F: list, O: list, fps: int, out: Path, K: list = None) -> None:
     """One xfade chain over `clips` (F frames each, O[i] frames of overlap after clip i), kept near-lossless: it
     feeds the film's single final encode."""
     args, graph = [], []
@@ -985,7 +1000,7 @@ def _join_segment(clips: list, F: list, O: list, fps: int, out: Path) -> None:
                      f"setpts=PTS-STARTPTS[v{k}]")
     cur, length = "v0", F[0]
     for k in range(len(clips) - 1):
-        graph.append(f"[{cur}][v{k + 1}]xfade=transition=fade:duration={O[k] / fps:.6f}"
+        graph.append(f"[{cur}][v{k + 1}]xfade=transition={K[k] if K else 'fade'}:duration={O[k] / fps:.6f}"
                      f":offset={(length - O[k]) / fps:.6f}[x{k}]")
         cur, length = f"x{k}", length + F[k + 1] - O[k]
     graph.append(f"[{cur}]null[o]")
@@ -997,21 +1012,23 @@ def _join_segment(clips: list, F: list, O: list, fps: int, out: Path) -> None:
                  str(out)])
 
 
-def _stage_segments(shot_clips: list, F: list, O: list, fps: int, work: Path):
+def _stage_segments(shot_clips: list, F: list, O: list, fps: int, work: Path, K: list = None):
     """Join the clips in segments of at most STAGE_INPUTS and return (segments, F, O) for the final join: a
     segment's length is its clips' frames less its inner overlaps, and the overlaps between segments are the
     transitions at the cuts. The chain is a left fold either way (every clip keeps room for both of its
     overlaps), so the picture has the same frames as the unstaged join."""
-    n, segs, F2, O2 = len(shot_clips), [], [], []
+    n, segs, F2, O2, K2 = len(shot_clips), [], [], [], []   # K: the xfade type of each cut (None: all fade)
     for i, a in enumerate(range(0, n, STAGE_INPUTS)):
         b = min(a + STAGE_INPUTS, n)
         out = work / f"segment-{i:03d}.mkv"
-        _join_segment(shot_clips[a:b], F[a:b], O[a:b - 1], fps, out)
+        _join_segment(shot_clips[a:b], F[a:b], O[a:b - 1], fps, out, K[a:b - 1] if K else None)
         segs.append(out)
         F2.append(sum(F[a:b]) - sum(O[a:b - 1]))
         if b < n:
             O2.append(O[b - 1])
-    return segs, F2, O2
+            if K:
+                K2.append(K[b - 1])
+    return (segs, F2, O2, K2) if K else (segs, F2, O2)
 
 
 
@@ -1020,7 +1037,7 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
                    credits_card: Path = None, title_s: float = TITLE_S, credits_s: float = CREDITS_S,
                    captions_vtt: Path = None, burn: bool = False, fade_out_s: float = FADE_OUT_S,
                    fonts_dir: Path = None, caption_lang: str = "ben", caption_top: list = None,
-                   label=None, label_lang: str = None) -> dict:
+                   label=None, label_lang: str = None, kinds: list = None, callouts: list = None) -> dict:
     """Join rendered shots into the film at `fps`: one xfade per transition (a 1-frame xfade is a hard cut), so
     the picture has sum(frames of lens) - sum(overlap frames) frames exactly (edit_lengths builds both lists).
 
@@ -1034,10 +1051,17 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
     caption_top   [(start, end)] seconds of the film timeline whose burned cues sit at the top of the frame (shots
                 with "caption": "top" in their plan); the soft track carries no position.
     label / label_lang  a derived language's label and its language code: the END card carries one drawtext line
-                (the label and the language's name). None leaves the graph unchanged."""
+                (the label and the language's name). None leaves the graph unchanged.
+    kinds       opt-in (C5): the xfade type of each cut ("fade", or "slideleft" for a `slide` transition_in; see
+                xfade_kinds); None keeps every overlap the default fade, so the graph is exactly what it always was
+    callouts    opt-in (C4): [(start, end, text, pos)] on the film timeline (callouts.film_timeline), drawn as rounded
+                cartouches over the picture (callouts.py) before the captions are burned; None or [] leaves the graph
+                unchanged"""
     n = len(shot_clips)
     if n < 1 or len(lens) != n or len(transitions) != n - 1:
         raise ValueError("assemble_shots needs one length per clip and one transition between each pair")
+    if kinds is not None and (len(kinds) != n - 1 or any(k not in ("fade", *XFADE.values()) for k in kinds)):
+        raise ValueError("assemble_shots needs one xfade kind (fade or slideleft) per transition")
     F = [_frames(x, fps) for x in lens]
     O = [max(1, _frames(t, fps)) for t in transitions]
     if any(f < 1 for f in F):
@@ -1061,7 +1085,10 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
         raise ValueError("burn needs captions_vtt")
     work = Path(tempfile.mkdtemp())
     if n > STAGE_INPUTS:
-        shot_clips, F, O = _stage_segments(shot_clips, F, O, fps, work)
+        if kinds:
+            shot_clips, F, O, kinds = _stage_segments(shot_clips, F, O, fps, work, kinds)
+        else:
+            shot_clips, F, O = _stage_segments(shot_clips, F, O, fps, work)
         n = len(shot_clips)
     if burn:
         cap_list = _burn_track(Path(captions_vtt), (W, H), Path(fonts_dir) if fonts_dir else _default_fonts_dir(),
@@ -1076,7 +1103,7 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
                      f"setpts=PTS-STARTPTS[v{k}]")
     cur, length = "v0", F[0]
     for k in range(n - 1):
-        graph.append(f"[{cur}][v{k + 1}]xfade=transition=fade:duration={O[k] / fps:.6f}"
+        graph.append(f"[{cur}][v{k + 1}]xfade=transition={kinds[k] if kinds else 'fade'}:duration={O[k] / fps:.6f}"
                      f":offset={(length - O[k]) / fps:.6f}[x{k}]")
         cur, length = f"x{k}", length + F[k + 1] - O[k]
     nxt = n
@@ -1142,13 +1169,23 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
         graph.append("[body][end]concat=n=2:v=1:a=0[vv]")
     else:
         graph.append("[body]null[vv]")
+    vv = "vv"
+    if callouts:   # C4 (opt-in): the cartouches, drawn like the burned captions and under them
+        from . import callouts as _callouts
+        co_list = _callouts.track(callouts, (W, H), Path(fonts_dir) if fonts_dir else _default_fonts_dir(),
+                                  work / "callouts")
+        args += ["-f", "concat", "-safe", "0", "-i", str(co_list)]
+        graph.append(f"[{nxt}:v]fps={fps},format=rgba[co]")
+        nxt += 1
+        graph.append("[vv][co]overlay=format=auto:eof_action=pass[vc]")
+        vv = "vc"
     if burn:
         args += ["-f", "concat", "-safe", "0", "-i", str(cap_list)]
         graph.append(f"[{nxt}:v]fps={fps},format=rgba[cap]")
         nxt += 1
-        graph.append("[vv][cap]overlay=format=auto:eof_action=pass[v]")
+        graph.append(f"[{vv}][cap]overlay=format=auto:eof_action=pass[v]")
     else:
-        graph.append("[vv]null[v]")
+        graph.append(f"[{vv}]null[v]")
     full = total + end_s
     audio_idx = nxt
     args += ["-i", str(audio)]

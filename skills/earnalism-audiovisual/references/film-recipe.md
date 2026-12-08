@@ -75,7 +75,7 @@ scene; the owner approves the reference scene and each finished film (owner deci
    into the input's `timing`); nothing is guessed.
 2. Write the planner input `film/film-NN/shots/<scene>.input.json`: `spine` (one sentence),
    `fidelity` (the reviewer's R7 note), `motifs` (R8), `shots` (`beats: [first, last]`, `subject`, `framing`,
-   `motion` `wan|glide|static|hosted|sketch`, `layer` `present|memory|imagined`, `transition_in` `cut|dissolve|match`,
+   `motion` `wan|glide|static|hosted|sketch`, `layer` `present|memory|imagined`, `transition_in` `cut|dissolve|match` (`slide`, opt-in, below),
    `bible_refs`, `camera` for glides, `wan_res` `1280x704|896x512` for Wan, `actions` for a Wan shot over 6 s,
    `sound`, `plants`) and `peak {shot, at}`. Without its own `timing` the input uses the `scene-timing` file
    (its `length_s` too: the last shot runs into the tail, captions end with the words), and the approval
@@ -477,6 +477,23 @@ changes). Captions follow R5: a cue over 15 cps may start up to 0.3 s early and 
 to 1.0 s late, then merge with a neighbour if still too fast; **no merge crosses a chapter heading**
 (a fast unit before a heading may extend up to 1.5 s into the chapter-break pause). Master −16 LUFS,
 true peak ≤ **−1.5 dBTP**, 1.6 s end-of-picture fade.
+
+Two opt-in capabilities (C4, C5 of [sekalnama-study.md](sekalnama-study.md); a plan that uses neither keeps its exact
+shot cache keys and filter graph, pinned by `tests/test_callouts.py`):
+
+- **Slide.** `transition_in: "slide"` joins a shot to the one before it with ffmpeg `xfade=transition=slideleft` over
+  `film.SLIDE_S` = 0.6 s (a hard vertical edge; the new picture pushes the old one off to the left), laid out by
+  `edit_lengths` exactly as a dissolve is (centred on the planned cut, limited to half the shorter shot, 14 frames at 24
+  fps). Use it between sets; the advisory lint `L1?` still reads a layer change as wanting a dissolve. qc's hitch gate
+  was checked on slides over flat, blob and gradient pictures and passes them.
+- **Callouts.** A shot may carry `callouts: [{"text", "at", "dur", "pos"}]`: `text` one line of at most 24 characters,
+  `at` and `dur` seconds from the shot's start (the label must lie inside the shot; `dur` at least 1 s; at most 3 a
+  shot), `pos` `upper-left|upper-right|lower-left|lower-right`. The one default style: a rounded label with a dark red
+  fill, a gold border and white text, in the caption fonts (`eav/callouts.py`). Rule **R14** (hard) keeps the box inside
+  the 5 % title-safe area and clear of both caption bands and the logo, and refuses two labels that overlap in time and
+  place; the render re-measures the real text and refuses a label that would leave the area. `film --shots` draws them
+  with the picture (both the plain and the `--burn` rendition), under the burned captions. The callouts are part of
+  the shot's cache key (so a changed label re-renders that shot's clip) and of no other shot's.
 
 One scene alone (a reference scene): `status --scene <ID>` walks only that scene's route, and `film --shots
 --scene <ID>` assembles it into `film/film-NN/film-NN-<ID>.mp4` (its own `scene_film` artifact; `qc` checks it
