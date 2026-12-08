@@ -681,6 +681,29 @@ class ShotFilmTests(unittest.TestCase):
             film.render_shot({"n": 2, "scene_id": "s", "motion": "wan", "seconds": 1.0, "camera": {}},
                              {"clips": []}, self.d / "cache")
 
+    def test_pumping_clip_is_deflickered_and_a_clean_one_keeps_its_cache_key(self):
+        flick, steady = self.d / "flick.mp4", self.d / "steady.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x606060:s=128x72:r=24:d=3",
+                        "-vf", "eq=brightness='0.18*sin(n*2.3)':eval=frame,format=yuv420p", "-c:v", "libx264", str(flick)], check=True)
+        lavfi_clip(steady, 3, size="128x72")
+        self.assertTrue(film.clip_pumps(flick))
+        self.assertFalse(film.clip_pumps(steady))
+        shot = {"n": 1, "scene_id": "s", "motion": "wan", "seconds": 1.0, "camera": {}}
+        k_flick = film._shot_key(shot, {"clips": [flick]}, 24)
+        real = film.clip_pumps
+        try:
+            film.clip_pumps = lambda p: False
+            k_plain = film._shot_key(shot, {"clips": [flick]}, 24)
+        finally:
+            film.clip_pumps = real
+        self.assertNotEqual(k_flick, k_plain)   # a pumping clip renders again with deflicker
+        k_steady = film._shot_key(shot, {"clips": [steady]}, 24)
+        film.clip_pumps = lambda p: False
+        try:
+            self.assertEqual(k_steady, film._shot_key(shot, {"clips": [steady]}, 24))   # a clean clip: the earlier key
+        finally:
+            film.clip_pumps = real
+
     # ---------------------------------------------------------------- picking the Wan clip of a shot
     def test_pick_wan_clips_follows_continuations_and_refuses_ambiguity(self):
         items = [{"key": "s1-6", "shot": 6}, {"key": "s1-6x", "shot": 6, "continue_from": "s1-6"},

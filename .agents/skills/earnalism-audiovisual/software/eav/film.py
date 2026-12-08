@@ -539,6 +539,24 @@ def _check_pull_back(opts: dict) -> None:
                          f"< 1); raise zoom0 to at least {1 / (1 + min(0.0, zoom) * gain):.3f}")
 
 
+PUMP_P95, PUMP_MAX = 3.0, 4.0     # a clip whose mean luma steps (64x36 grey, per frame) exceed these p95 / max pumps
+DEFLICKER = "deflicker=size=7:mode=pm"   # smooths per-frame brightness pumping (generated clips) over 7 frames
+
+
+def clip_pumps(path) -> bool:
+    """True when a clip's own brightness pumps frame to frame: the 95th-percentile mean-luma step exceeds PUMP_P95 or one
+    step exceeds PUMP_MAX levels. A generated clip can flicker by 10+ levels; the film's `qc hitches` fails it, and
+    deflicker (DEFLICKER) removes the pumping without touching a slow lighting change. A clean clip is left untouched."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", "scale=64:36,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.uint8).reshape(-1, 36, 64).mean(axis=(1, 2))
+    if len(x) < 3:
+        return False
+    d = np.abs(np.diff(x))
+    return bool(np.percentile(d, 95) > PUMP_P95 or d.max() > PUMP_MAX)
+
+
 def _shot_key(shot: dict, assets: dict, fps: int) -> str:
     import hashlib
     files = {}
@@ -553,6 +571,8 @@ def _shot_key(shot: dict, assets: dict, fps: int) -> str:
     grade = layer_grades().get(shot.get("layer"), "")
     if grade:   # an ungraded (present) shot keeps its earlier cache key
         key["grade"] = grade
+    if shot.get("motion") in ("wan", "hosted", "sketch") and any(clip_pumps(c) for c in assets.get("clips") or []):
+        key["deflicker"] = DEFLICKER   # a clean clip keeps its earlier cache key
     blob = json.dumps(key,
                       sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
@@ -575,7 +595,8 @@ def _encode_wan(clips, n: int, out: Path, fps: int):
     for k, c in enumerate(clips):
         args += ["-i", str(c)]
         trim = "trim=start_frame=1," if k else ""
-        chain.append(f"[{k}:v]{trim}setpts=PTS-STARTPTS,scale={CLIP_SCALE_W}:-2:flags=lanczos,crop={W}:{H},"
+        defl = DEFLICKER + "," if clip_pumps(c) else ""
+        chain.append(f"[{k}:v]{defl}{trim}setpts=PTS-STARTPTS,scale={CLIP_SCALE_W}:-2:flags=lanczos,crop={W}:{H},"
                      f"fps={fps},setsar=1,format=yuv420p[c{k}]")
     chain.append("".join(f"[c{k}]" for k in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[cat]")
     chain.append(f"[cat]trim=end_frame={n},setpts=PTS-STARTPTS[v]")
