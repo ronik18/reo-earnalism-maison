@@ -22,6 +22,10 @@ Owner request, 4 Dec 2026: present theearnalism as a premium, professional digit
 - **Images:**
   - Banners are in `production/social/profile/`. They are drawn by `esm/banners.py` from the brand palette and fonts, with the icon pasted unchanged.
   - Upload them as they are. Don't let a platform's "enhance" or crop tool redraw the logo.
+- **Hashtags in profiles:**
+  - Bios on Instagram, X, Threads and Facebook carry the campaign tag `#গল্পেশেখা`; X and Threads also carry `#theearnalism`. The YouTube channel description ends with its 10-tag line.
+  - LinkedIn's tagline and overview carry none, because LinkedIn company pages don't link hashtags.
+  - Posts carry the full per-platform sets from `esm/hashtags.py`.
 - **Taglines (owner request, 8 Dec 2026), one Bengali and one English, always together on one line:**
   - Bengali: *গল্পে শেখা, শেখায় গল্প*
   - English: *Stories that teach. Learning that stays.*
@@ -82,7 +86,7 @@ Channel keywords (paste exactly, quotes included):
 | Name (search-weighted) | `theearnalism | Bengali stories & audiobooks` (43/64). The handle stays `theearnalism`. |
 | Username | `theearnalism` (unchanged) |
 | Pronouns | empty |
-| Bio | the block below (139/150) |
+| Bio | the block below (143/150) |
 | Links | 1. `Read free: <this week's title>` → that week's first featured title page, `https://theearnalism.com/en/titles/<edition_id>/?utm_source=instagram&utm_campaign=<slug>&utm_content=bio` (`edition_id` from `production/social/catalogue.json`) · 2. `theearnalism.com` → `https://theearnalism.com/en/?utm_source=instagram&utm_campaign=profile&utm_content=website` |
 | Category (Professional dashboard → Edit profile → Category) | **Education website** (if not offered: **Education**). Display category: on |
 | Contact options | email button on; no phone |
@@ -94,9 +98,9 @@ Channel keywords (paste exactly, quotes included):
 Bio:
 
 ```
-Classic Bengali & English stories, free to read
+Bengali & English classics, free to read
 Listen · read side by side · learn with quizzes
-গল্পে শেখা, শেখায় গল্প
+গল্পে শেখা, শেখায় গল্প #গল্পেশেখা
 ↓ This week's story
 ```
 
@@ -107,7 +111,7 @@ Listen · read side by side · learn with quizzes
 | Page name | **do not change before 11 Jan 2027** (locked). Then: `theearnalism` |
 | Username | `theearnalism` (unchanged) |
 | Categories (up to 3) | **Education website**, **Publisher**, **Book** |
-| Intro / Bio | `Classic Bengali & English stories, free to read. Listen, read side by side and learn.` (85/101) |
+| Intro / Bio | `Classic Bengali & English stories, free to read. Listen, read side by side and learn. #গল্পেশেখা` (96/101) |
 | Description / About | the block below (197/255) |
 | Website | `https://theearnalism.com/en/?utm_source=facebook&utm_campaign=profile&utm_content=website` |
 | Action button | **Learn more** → `https://theearnalism.com/en/?utm_source=facebook&utm_campaign=profile&utm_content=button` |
@@ -126,7 +130,7 @@ A storytelling library for learning: read classic Bengali & English stories free
 | Field | Value |
 |---|---|
 | Name | `theearnalism · Bengali & English stories` (40/50) |
-| Bio | the block below (158/160) |
+| Bio | the block below (159/160) |
 | Location | `India` |
 | Website | `https://theearnalism.com/en/?utm_source=x&utm_campaign=profile&utm_content=website` |
 | Header | `production/social/profile/x-header-collage.png` (1500×500; the card sits right of the avatar). Plain fallback: `x-header.png` |
@@ -136,21 +140,21 @@ A storytelling library for learning: read classic Bengali & English stories free
 Bio:
 
 ```
-A storytelling library: classic Bengali & English stories, free to read, with narration, side-by-side translation and learning tracks. গল্পে শেখা, শেখায় গল্প
+A storytelling library: classic Bengali & English stories, free to read, with narration, side-by-side translation and learning tracks. #গল্পেশেখা #theearnalism
 ```
 
 ## Threads: @theearnalism (Profile → Edit profile)
 
 | Field | Value |
 |---|---|
-| Bio | the block below (106/150) |
+| Bio | the block below (131/150) |
 | Link | `https://theearnalism.com/en/?utm_source=instagram&utm_campaign=profile&utm_content=threads-link` (Threads signups count under `instagram`; `utm_content` tells them apart) |
 
 Bio:
 
 ```
 Classic Bengali & English stories, free to read. Listen, read side by side, learn.
-গল্পে শেখা, শেখায় গল্প
+গল্পে শেখা, শেখায় গল্প #গল্পেশেখা #theearnalism
 ```
 
 ## LinkedIn company page: theearnalism (Admin view → Edit page)
