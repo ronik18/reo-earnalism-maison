@@ -1,0 +1,167 @@
+# Brand introduction posts
+
+The posts that introduce theearnalism on every platform, written 8 Dec 2026. They follow the honesty rules (`skills/earnalism-social-media/references/honesty.md`): every feature named is live on theearnalism.com, and accounts are for adults only, so nothing here is aimed at children. Links are tagged `utm_campaign=brand-intro`, so the funnel report shows which post brings signups. Treat this file as a batch: nothing is posted until the owner approves it.
+
+**Messaging hierarchy**:
+1. Promise: *গল্পে শেখা, শেখায় গল্প* / *Stories that teach. Learning that stays.*
+2. What it is: a digital library where stories and learning meet.
+3. Proof: Tagore and Wilde, restored from their original editions and free to read.
+4. Ways in: read, listen, side by side, learn with certificates, science and facts, classroom.
+5. Trust: exact words, labelled AI translations, edition and rights checks.
+6. One action: start reading free.
+
+**Pin it**: post on Facebook, Instagram, X, Threads and LinkedIn, then pin it to the top of each profile. Pair it with the matching cover art: the Facebook post with `facebook-cover-collage.png`, the Instagram post with a square crop of the YouTube banner card or the square icon.
+
+## Facebook Page (English)
+
+```
+গল্পে শেখা, শেখায় গল্প — Stories that teach. Learning that stays.
+
+Meet theearnalism: a digital library where stories and learning meet.
+
+We begin with the classics: Rabindranath Tagore's ক্ষুধিত পাষাণ, বিচারক, সমাপ্তি, অতিথি and more, alongside English favourites like Oscar Wilde's The Selfish Giant. Each is restored from its original edition, checked before release, and free to read.
+
+From there, you choose how to learn:
+📖 Read in Bengali or English
+🎧 Listen to narrated editions of selected stories
+🔁 Read Bengali and English side by side (AI translations are always labelled)
+🎓 Follow learning tracks with quizzes and earn a completion certificate
+🔬 Watch short videos on science and curious facts
+🏫 Teachers: project any story in classroom mode, with printable worksheets
+
+Every quote we share is the book's own words. Every story links to the full text, free.
+
+Start reading free: https://theearnalism.com/en/?utm_source=facebook&utm_campaign=brand-intro&utm_content=post
+
+#earnalism #learnalism #theearnalism #BengaliLiterature #Tagore
+```
+
+## Facebook Page (Bengali; post the day after the English one)
+
+```
+গল্পে শেখা, শেখায় গল্প।
+
+theearnalism — বাংলা ও ইংরেজি সাহিত্যের একটি ডিজিটাল গল্প-গ্রন্থাগার, যেখানে গল্প আর শেখা হাত ধরাধরি করে চলে।
+
+শুরু চিরকালের গল্প দিয়ে: রবীন্দ্রনাথ ঠাকুরের ক্ষুধিত পাষাণ, বিচারক, সমাপ্তি, অতিথি এবং আরও অনেক। প্রতিটি গল্প মূল সংস্করণ মিলিয়ে যত্নে প্রস্তুত, আর পড়া সম্পূর্ণ বিনামূল্যে।
+
+📖 বাংলায় বা ইংরেজিতে পড়ুন
+🎧 নির্বাচিত গল্পের পাঠ শুনুন
+🔁 বাংলা ও ইংরেজি পাশাপাশি পড়ুন (AI অনুবাদ সবসময় চিহ্নিত)
+🎓 কুইজসহ লার্নিং ট্র্যাক শেষ করে সার্টিফিকেট নিন
+🔬 বিজ্ঞান ও মজার তথ্যের ছোট ভিডিও দেখুন
+🏫 শিক্ষকদের জন্য ক্লাসরুম মোড ও ওয়ার্কশিট
+
+আজই বিনামূল্যে পড়া শুরু করুন: https://theearnalism.com/en/?utm_source=facebook&utm_campaign=brand-intro&utm_content=post-bn
+
+#earnalism #learnalism #theearnalism #বাংলাগল্প #রবীন্দ্রনাথ
+```
+
+## LinkedIn company page
+
+```
+Introducing theearnalism: a digital storytelling library built for learning.
+
+Stories that teach. Learning that stays. (গল্পে শেখা, শেখায় গল্প)
+
+Classic Bengali and English literature is loved and widely taught, yet hard to find in clean, trustworthy, freely readable editions, and even harder to use for structured learning. theearnalism closes that gap.
+
+What we publish:
+• Classic stories by Rabindranath Tagore, Oscar Wilde and more, restored from their original editions and free to read
+• Narrated editions of selected titles, and short visual stories
+• Bengali and English side by side on paired titles, with AI translations clearly labelled
+• Learning tracks with quizzes and verifiable completion certificates
+• Short explainers on science and curious facts
+
+For educators, tuition centres and CSR programmes:
+• Classroom mode: project any released story full screen, with large type and step-by-step reading
+• Printable worksheets and answer keys from each learning track
+• Teacher-led, with no student accounts needed
+
+Every title is checked for its exact edition and rights before release, and every quote we share is the book's own words.
+
+Explore the library: https://theearnalism.com/en/?utm_source=linkedin&utm_campaign=brand-intro&utm_content=post
+
+Teachers, schools and partners: we'd be glad to hear from you.
+
+#earnalism #learnalism #theearnalism #EdTech #DigitalLibrary #BengaliLiterature
+```
+
+## Instagram (caption; the bio link goes to the home page, tagged `utm_content=bio-intro`)
+
+```
+Stories that teach. Learning that stays. 📚
+গল্পে শেখা, শেখায় গল্প।
+
+theearnalism is a digital library of classic Bengali and English stories, free to read, with narration, side-by-side translation and learning tracks with certificates.
+
+Tagore's ক্ষুধিত পাষাণ, বিচারক, সমাপ্তি and more, restored from their original editions. Read, listen, learn.
+
+The library is free: link in bio 🔗
+
+#earnalism #learnalism #theearnalism #BengaliLiterature #Tagore
+```
+
+Bio link for intro week: `https://theearnalism.com/en/?utm_source=instagram&utm_campaign=brand-intro&utm_content=bio-intro`
+
+## X (post, then the link as the first reply)
+
+```
+Meet theearnalism 📚
+
+Classic Bengali & English stories, free to read, with narration, side-by-side translation and learning tracks with certificates.
+
+গল্পে শেখা, শেখায় গল্প
+Stories that teach. Learning that stays.
+
+#earnalism #learnalism #theearnalism #Tagore
+```
+
+First reply:
+
+```
+Start reading free: https://theearnalism.com/en/?utm_source=x&utm_campaign=brand-intro&utm_content=reply
+```
+
+## Threads (post, then the link as the first reply)
+
+```
+Meet theearnalism: a digital library where stories and learning meet.
+
+Tagore, Wilde and more, restored from their original editions and free to read. Listen to narrated editions, read Bengali and English side by side, and learn with quizzes and certificates.
+
+গল্পে শেখা, শেখায় গল্প
+Stories that teach. Learning that stays.
+
+#earnalism #learnalism #theearnalism #BengaliLiterature
+```
+
+First reply:
+
+```
+Start reading free: https://theearnalism.com/en/?utm_source=instagram&utm_campaign=brand-intro&utm_content=threads-reply
+```
+
+## WhatsApp Channel
+
+```
+গল্পে শেখা, শেখায় গল্প। Stories that teach. Learning that stays.
+
+theearnalism: classic Bengali & English stories, free to read, with narration, side-by-side translation and learning tracks.
+
+Read free: https://theearnalism.com/en/?utm_source=whatsapp&utm_campaign=brand-intro&utm_content=post
+```
+
+## YouTube (Community post, or the channel trailer description)
+
+```
+Welcome to theearnalism 📚
+
+গল্পে শেখা, শেখায় গল্প: Stories that teach. Learning that stays.
+
+On this channel: short videos on science and curious facts, with story Shorts and audiobook films of classic Bengali and English stories added as each one is finished.
+
+Read every released story free at theearnalism.com: https://theearnalism.com/en/?utm_source=youtube&utm_campaign=brand-intro&utm_content=community
+
+Subscribe so you don't miss a story.
+```
