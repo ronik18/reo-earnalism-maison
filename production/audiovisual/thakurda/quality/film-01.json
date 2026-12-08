@@ -14,7 +14,7 @@
         "points": 9.34,
         "value": {
           "flagged": 7,
-          "median_delta_e": 13.99,
+          "median_delta_e": 14.09,
           "pairs": 351
         }
       }
@@ -136,7 +136,7 @@
         "points": 2.76,
         "value": {
           "dark_smooth": 3,
-          "median": 73.5,
+          "median": 75.0,
           "soft": 17
         }
       }
@@ -163,9 +163,9 @@
   },
   "delivery": "youtube",
   "duration_s": 1670.333,
-  "elapsed_s": 238.2,
+  "elapsed_s": 255.5,
   "film_path": "film/film-01/film-01.mp4",
-  "film_sha256": "70d306fd835d6173e0fefe84771ce89db7ab4c72714f3c7fd7c533e717c32aa2",
+  "film_sha256": "9fe78705d8ac8149d413dd1aa231f12154a74308375cfeb7e944d12a61d7fa27",
   "findings": [
     {
       "at_s": 5.99,
@@ -176,7 +176,7 @@
     {
       "at_s": 20.62,
       "category": "picture",
-      "detail": "still f01s001-5 is soft (Laplacian variance 25, 0.35 x the film median)",
+      "detail": "still f01s001-5 is soft (Laplacian variance 25, 0.34 x the film median)",
       "fix": "regenerate_still:f01s001-5"
     },
     {
@@ -200,13 +200,13 @@
     {
       "at_s": 78.74,
       "category": "picture",
-      "detail": "still f01s002-4 is soft (Laplacian variance 18, 0.25 x the film median)",
+      "detail": "still f01s002-4 is soft (Laplacian variance 18, 0.24 x the film median)",
       "fix": "regenerate_still:f01s002-4"
     },
     {
       "at_s": 92.07,
       "category": "picture",
-      "detail": "still f01s002-8 is soft (Laplacian variance 23, 0.32 x the film median)",
+      "detail": "still f01s002-8 is soft (Laplacian variance 23, 0.31 x the film median)",
       "fix": "regenerate_still:f01s002-8"
     },
     {
@@ -248,13 +248,13 @@
     {
       "at_s": 189.04,
       "category": "picture",
-      "detail": "dark still f01s004-1 (mean luminance 0.08 < 0.18) is smooth (0.28 x the film median): look whether it is soft or a night shot",
+      "detail": "dark still f01s004-1 (mean luminance 0.08 < 0.18) is smooth (0.27 x the film median): look whether it is soft or a night shot",
       "fix": "listen"
     },
     {
       "at_s": 192.79,
       "category": "consistency",
-      "detail": "stills f01s004-1 -> f01s004-2 differ by 48.2 mean Lab (film median 14.0): possible look or character drift",
+      "detail": "stills f01s004-1 -> f01s004-2 differ by 48.2 mean Lab (film median 14.1): possible look or character drift",
       "fix": "listen"
     },
     {
@@ -266,7 +266,7 @@
     {
       "at_s": 224.23,
       "category": "picture",
-      "detail": "still f01s004-10 is soft (Laplacian variance 20, 0.28 x the film median)",
+      "detail": "still f01s004-10 is soft (Laplacian variance 20, 0.27 x the film median)",
       "fix": "regenerate_still:f01s004-10"
     },
     {
@@ -284,7 +284,7 @@
     {
       "at_s": 284.51,
       "category": "picture",
-      "detail": "still f01s005-9 is soft (Laplacian variance 24, 0.32 x the film median)",
+      "detail": "still f01s005-9 is soft (Laplacian variance 24, 0.31 x the film median)",
       "fix": "regenerate_still:f01s005-9"
     },
     {
@@ -464,13 +464,13 @@
     {
       "at_s": 741.35,
       "category": "picture",
-      "detail": "dark still f01s012-12 (mean luminance 0.16 < 0.18) is smooth (0.27 x the film median): look whether it is soft or a night shot",
+      "detail": "dark still f01s012-12 (mean luminance 0.16 < 0.18) is smooth (0.26 x the film median): look whether it is soft or a night shot",
       "fix": "listen"
     },
     {
       "at_s": 744.68,
       "category": "picture",
-      "detail": "still f01s012-13 is soft (Laplacian variance 25, 0.34 x the film median)",
+      "detail": "still f01s012-13 is soft (Laplacian variance 25, 0.33 x the film median)",
       "fix": "regenerate_still:f01s012-13"
     },
     {
@@ -608,7 +608,7 @@
     {
       "at_s": 1168.12,
       "category": "consistency",
-      "detail": "stills f01s020-8 -> f01s020-9 differ by 43.6 mean Lab (film median 14.0): possible look or character drift",
+      "detail": "stills f01s020-8 -> f01s020-9 differ by 43.6 mean Lab (film median 14.1): possible look or character drift",
       "fix": "listen"
     },
     {
@@ -630,15 +630,9 @@
       "fix": "remix"
     },
     {
-      "at_s": 1237.13,
-      "category": "consistency",
-      "detail": "stills f01s021-8 -> f01s021-9 differ by 42.2 mean Lab (film median 14.0): possible look or character drift",
-      "fix": "listen"
-    },
-    {
       "at_s": 1242.29,
       "category": "consistency",
-      "detail": "stills f01s021-9 -> f01s021-10 differ by 44.6 mean Lab (film median 14.0): possible look or character drift",
+      "detail": "stills f01s021-9 -> f01s021-10 differ by 44.6 mean Lab (film median 14.1): possible look or character drift",
       "fix": "listen"
     },
     {
@@ -656,7 +650,7 @@
     {
       "at_s": 1255.72,
       "category": "consistency",
-      "detail": "stills f01s022-1 -> f01s022-2 differ by 55.1 mean Lab (film median 14.0): possible look or character drift",
+      "detail": "stills f01s022-1 -> f01s022-2 differ by 55.1 mean Lab (film median 14.1): possible look or character drift",
       "fix": "listen"
     },
     {
@@ -664,6 +658,12 @@
       "category": "mix",
       "detail": "music within 4.2 dB of speech (1266.0-1268.0 s; needs 10)",
       "fix": "remix"
+    },
+    {
+      "at_s": 1281.38,
+      "category": "consistency",
+      "detail": "stills f01s022-8 -> f01s022-9 differ by 44.9 mean Lab (film median 14.1): possible look or character drift",
+      "fix": "listen"
     },
     {
       "at_s": 1324.85,
@@ -680,7 +680,7 @@
     {
       "at_s": 1374.49,
       "category": "consistency",
-      "detail": "stills f01s024-3 -> f01s024-4 differ by 49.4 mean Lab (film median 14.0): possible look or character drift",
+      "detail": "stills f01s024-3 -> f01s024-4 differ by 49.4 mean Lab (film median 14.1): possible look or character drift",
       "fix": "listen"
     },
     {
@@ -734,7 +734,7 @@
     {
       "at_s": 1512.63,
       "category": "picture",
-      "detail": "still f01s026-11 is soft (Laplacian variance 25, 0.35 x the film median)",
+      "detail": "still f01s026-11 is soft (Laplacian variance 25, 0.34 x the film median)",
       "fix": "regenerate_still:f01s026-11"
     },
     {
@@ -770,7 +770,7 @@
     {
       "at_s": 1579.74,
       "category": "consistency",
-      "detail": "stills f01s027-13 -> f01s027-15 differ by 43.9 mean Lab (film median 14.0): possible look or character drift",
+      "detail": "stills f01s027-13 -> f01s027-15 differ by 43.9 mean Lab (film median 14.1): possible look or character drift",
       "fix": "listen"
     },
     {
@@ -782,7 +782,7 @@
     {
       "at_s": 1621.86,
       "category": "picture",
-      "detail": "still f01s028-7 is soft (Laplacian variance 24, 0.32 x the film median)",
+      "detail": "still f01s028-7 is soft (Laplacian variance 24, 0.31 x the film median)",
       "fix": "regenerate_still:f01s028-7"
     },
     {
