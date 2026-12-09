@@ -7,10 +7,20 @@
  ],
  "items": [
   {
+   "key": "f01s001-12-t5",
+   "shot": 12,
+   "image": "f01s001-12.png",
+   "continue_from": null,
+   "seed": 75300,
+   "width": 896,
+   "height": 512,
+   "prompt": "Row after row of clay lamps flare into flame along the balconies and parapets, a wave of bright golden light climbs the pillars and the facade, the full moon glows above the roofline. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  },
+  {
    "key": "f01s001-12-t5-c1",
    "shot": 12,
    "image": null,
-   "continue_from": "f01s001-12-t4",
+   "continue_from": "f01s001-12-t5",
    "seed": 75301,
    "width": 896,
    "height": 512,

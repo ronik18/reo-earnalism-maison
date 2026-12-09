@@ -559,7 +559,7 @@ class ModalCapTests(unittest.TestCase):
         self.assertFalse(hasattr(budget, "MODAL_MONTH_CAP_USD"))
         with self.assertRaisesRegex(ValueError, "modal_month_cap_usd"):
             budget.modal_month_cap({})
-        self.assertEqual(budget.MODAL_APPROVED_CEILING_USD, 100.0)
+        self.assertEqual(budget.MODAL_APPROVED_CEILING_USD, 100000.0)
 
     def test_mark_modal_requires_cap(self):
         with self.assertRaises(TypeError):

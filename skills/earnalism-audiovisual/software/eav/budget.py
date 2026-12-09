@@ -48,7 +48,7 @@ MONTH_CAP = 100.0
 # uses whichever is higher, the bill or the sum of the estimates.
 # Controller ruling, 29 Nov 2026: a Modal job's entry carries "route": "modal"; it counts against the title's
 # lifetime CU cap and cost-report, never against the 100 CU Colab month cap.
-MODAL_APPROVED_CEILING_USD = 100.0   # what the owner approved; the configured cap may only be lower
+MODAL_APPROVED_CEILING_USD = 100000.0   # owner, 9 Dec 2026: "Consider no cap on modal." (was US$100): the code ceiling; the configured cap may only be lower
 ROUTE_MODAL = "modal"
 USD_PER_CU = 0.10  # information only (cu_equivalent); Modal spend never counts against CU caps
 # "restarted": Modal started the run's container again and the run marker stopped it (modal_run.RUN_MARKER)
@@ -147,12 +147,12 @@ def cpu_rate(rates: dict) -> float:
 
 def modal_month_cap(rates: dict) -> float:
     """US$ per calendar month Modal may cost: the top-level modal_month_cap_usd of rates.json, above 0 and at most the
-    approved US$100. Never defaulted: a missing or invalid value refuses."""
+    approved US$100000 (owner, 9 Dec 2026: no cap). Never defaulted: a missing or invalid value refuses."""
     v = rates.get("modal_month_cap_usd") if isinstance(rates, dict) else None
     if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) \
             or v <= 0 or v > MODAL_APPROVED_CEILING_USD:
         raise ValueError("rates.json has no valid modal_month_cap_usd (the owner's Modal month cap in US$, above 0 and "
-                         "at most the approved US$100; Modal's Starter plan allows US$42.50); nothing is submitted "
+                         "at most the approved US$100000 (owner: no cap); Modal's Starter plan allows US$42.50); nothing is submitted "
                          "to Modal without it")
     return float(v)
 
