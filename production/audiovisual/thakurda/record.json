@@ -260185,6 +260185,20 @@
       },
       "path": "picks/edit-slice-f01s021-3.pick-1.json",
       "sha256": "f5711b9b432af9dbb97b6446af0ba0e0e88996016f07dce537cf0ac6d4bedfe2"
+    },
+    {
+      "bytes": 38213,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 2.653125,
+        "inputs_zip": "jobs/film-clips-thakurda-take14/inputs.zip",
+        "job_id": "film-clips-thakurda-take14",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-thakurda-take14/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-thakurda-take14/film_clips.ipynb",
+      "sha256": "8d9f27c92f82e7ac445531bd1ffa365876b49f230a167ffc06d04ad1e4fc68eb"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -281215,6 +281229,29 @@
       },
       "result": "recorded",
       "stage": "pick"
+    },
+    {
+      "at": "2026-12-09T16:27:53.238789+00:00",
+      "detail": {
+        "forecast_units": 2.653125,
+        "job_id": "film-clips-thakurda-take14",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T16:27:53.506824+00:00",
+      "detail": {
+        "job_id": "film-clips-thakurda-take14",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s001"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
