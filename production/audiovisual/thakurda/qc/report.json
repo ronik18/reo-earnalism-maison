@@ -6471,7 +6471,7 @@
             "face_json": "qc/faces/f01s012/f01s012-10.face.json",
             "judged_fraction": 0.0,
             "kind": "still",
-            "sha256": "ed51bf025d850ad7dc35d0fac1cfe18eb5b8780eaae9e3255f29696ecbd7d53a",
+            "sha256": "841368ddf84810f811cfa5ae9ac267fd33a086991584f1bcbb1ce4dbae87ec5f",
             "sheet": "qc/faces/f01s012/f01s012-10.faces.png",
             "shot": 10,
             "verdict": "review"
@@ -7901,7 +7901,7 @@
             "face_json": "qc/faces/f01s021/f01s021-9.face.json",
             "judged_fraction": 1.0,
             "kind": "still",
-            "sha256": "8c8edcebcc6646a54b08292394c30218bc50b733f71a250a703d67419828779d",
+            "sha256": "070e22890794c310c310cc36d1c010d87f2379735130d0870ebdef9bd7a33256",
             "sheet": "qc/faces/f01s021/f01s021-9.faces.png",
             "shot": 9,
             "verdict": "pass"
@@ -9253,7 +9253,7 @@
       },
       "film_score": {
         "accepted": false,
-        "film_sha256": "9faeb54af86c319267b7ed16d9fa379e925916cc8d4f5239ec3025d4f683525b",
+        "film_sha256": "4eca35d8f21b2b1a008d2fa6cff1c8bc4ce83d345620d6683a955a9541853775",
         "score": 94.6
       },
       "gates": {
@@ -12515,7 +12515,7 @@
         }
       },
       "not_run": {},
-      "sha256": "9faeb54af86c319267b7ed16d9fa379e925916cc8d4f5239ec3025d4f683525b",
+      "sha256": "4eca35d8f21b2b1a008d2fa6cff1c8bc4ce83d345620d6683a955a9541853775",
       "true_peak": -2.2
     }
   },
