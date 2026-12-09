@@ -1,0 +1,26 @@
+{
+  "authority_created": false,
+  "checked_lexicon": {
+    "bible": "specs/world-bible.json",
+    "period": "india-1947-64",
+    "sha256": "9500919bd7f44b1292e9d576c6c83c848e7c0e21d1dc62c4a7cf90de70e35538"
+  },
+  "deadline_seconds": 1651,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-stills-f01-v5",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "l4"
+  },
+  "inputs_sha256": "4adb8651dc6f67b06dbcff3724fa4d8cebd626847053b8466d75dae3d670803e",
+  "job_id": "bharat-ch01-stills-f01-v5",
+  "kind": "stills",
+  "min_vram_gib": 0,
+  "model": {
+    "repo": "black-forest-labs/FLUX.1-schnell",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "a4d53d8999af712cc650d3f96948dfc7982921ce47652384dfc3c383f598350a",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "bharat-crossroads-ch01"
+}
