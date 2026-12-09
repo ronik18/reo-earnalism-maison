@@ -391,3 +391,5 @@ Root answered round 2 of the critique on the finished cut and it failed three ju
 - **Rule for every future round.** The critique report lists `lessons_owed`: the failing expectation ids no gated lesson covers. Root
   adds the entry (with a gate that resolves; `tests/test_lessons_registry.py` fails a gate that does not) before the next round.
   An open lesson is a promise, listed by `lessons_registry.open_lessons()`, never a gate.
+
+- **9 Dec 2026: `hitches` flagged a 16 -> 24 fps cadence as a hitch (Thakurda 50.417 s).** The dissolve into f01s001/12 stepped 0.76, 0.32, 0.97, 0.53, 0.73, 0.31, 0.94, 0.45 ...; one 0.93 step was 2.1x its 0.44 neighbours (limit 2.0). The cadence repeats every two frames, so it is not a jump the eye sees. `qc.hitches_in_luma` now skips a step when the steps two frames before and after are at least 0.7x as big and move the same way (`HITCH_CADENCE`); a lone step, such as a hand morph with 0.2-0.5 steps around it, is still flagged (tests/test_qc.py). Do not re-roll a clip for a cadence hitch.

@@ -176,6 +176,15 @@ class EditGateTests(unittest.TestCase):
         self.assertEqual(qc.frame_hitches(good), [])
         self.assertEqual(qc.frame_hitches(cut), [])
 
+    def test_hitch_ignores_a_frame_cadence_but_not_a_lone_step(self):
+        import numpy as np
+        # Measured on Thakurda 50.0-50.5 s: a dissolve into a 16 -> 24 fps clip steps 0.9, 0.45, 0.9, 0.45 ... (not a hitch).
+        cadence = np.concatenate([[0.0], np.cumsum([0.76, 0.32, 0.97, 0.53, 0.73, 0.31, 0.94, 0.45, 0.74, 0.44, 0.93, 0.44, 1.04])]) + 42.0
+        self.assertEqual(qc.hitches_in_luma(cadence, 24.0), [])
+        # The same ratio with quiet steps two frames either side is a real single-frame jump.
+        lone = np.concatenate([[0.0], np.cumsum([0.4, 0.45, 0.4, 0.45, 0.95, 0.45, 0.4, 0.45, 0.4])]) + 42.0
+        self.assertEqual(len(qc.hitches_in_luma(lone, 24.0)), 1)
+
     def test_hold_hashes_reports_scenes_reusing_a_still(self):
         film_dir = self.td / "film-01"
         (film_dir / "shots").mkdir(parents=True)

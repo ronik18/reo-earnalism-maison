@@ -160,6 +160,7 @@ FLASH_JUMP = 0.25        # R10: a luminance jump over 25% of full scale is a fla
 FLASH_MAX_PER_S = 3      # R10
 HITCH_RATIO = 2.0        # a luma step more than 2x both neighbours inside a dissolve
 HITCH_MIN_STEP = 0.3     # luma levels (0-255) a step must move to belong to a dissolve
+HITCH_CADENCE = 0.7      # a step whose steps two frames either side are this fraction as big is a frame cadence, not a hitch
 BAR_FRAC = 0.02          # a black band of at least 2% of the frame height/width from an edge
 BAR_BLACK, BAR_INTERIOR = 24, 40
 BAR_FLAT = 4             # a bar is flat: max - min of its pixels at most this (painted night walls vary, F11)
@@ -363,6 +364,12 @@ def hitches_in_luma(luma, fps: float) -> list:
         a, b, c = d[i - 1], d[i], d[i + 1]
         if min(abs(a), abs(b), abs(c)) >= HITCH_MIN_STEP and np.sign(a) == np.sign(b) == np.sign(c) \
                 and abs(b) > HITCH_RATIO * max(abs(a), abs(c)):
+            # A generated clip's 16 -> 24 fps conversion alternates big and small steps (0.9, 0.45, 0.9, 0.45 ...):
+            # the step two frames before and after is as big, so this is a cadence the eye does not see as a jump.
+            # A real hitch is alone: its steps two frames either side are small.
+            if 2 <= i < len(d) - 2 and abs(d[i - 2]) >= HITCH_CADENCE * abs(b) and abs(d[i + 2]) >= HITCH_CADENCE * abs(b) \
+                    and np.sign(d[i - 2]) == np.sign(b) == np.sign(d[i + 2]):
+                continue
             out.append(round((i + 1) / fps, 3))
     return out
 
