@@ -3472,9 +3472,14 @@ def _live_pick_retouch(rec, t, job_id, choice):
     this pick's sha256, <key>--c<n> named by its candidate), else None. A retouched file that is missing or no longer
     matches its recorded sha256 stops the film like any picked still that changed."""
     stem = Path(choice["file"]).stem
-    chain = [a for a in _retouches(rec, t, stem)
-             if not a["undone"] and a["meta"].get("source_job_id") == job_id
-             and a["meta"].get("source_sha256") == choice["sha256"]]
+    live = [a for a in _retouches(rec, t, stem) if not a["undone"] and a["meta"].get("source_job_id") == job_id]
+    chain, sha = [], choice["sha256"]
+    while True:   # a retouch made from a retouch (retouch n+1 starts from n) stands: follow the chain from the pick
+        nxt = [a for a in live if a["meta"].get("source_sha256") == sha and a not in chain]
+        if not nxt:
+            break
+        chain.append(nxt[-1])
+        sha = nxt[-1]["sha256"]
     if not chain:
         return None
     head = chain[-1]

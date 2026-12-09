@@ -59,3 +59,23 @@ def test_a_group_character_is_left_out_of_the_identity_gate_and_never_reads_as_n
             "kailas": {"anchor": "none yet", "anchor_file": None},
             "ganesh": {"anchor_file": {"path": "a.png", "sha256": "0" * 64, "face_box": [0, 0, 1, 1]}}}}))
         assert cli._group_characters(SimpleNamespace(root=root)) == {"neighbours", "crowd"}
+
+
+def test_a_retouch_of_a_retouch_stands_for_the_film():
+    """Retouch n+1 starts from n (film-recipe 13.2): the film must show the newest live link of the chain, not n."""
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        sha = hashlib.sha256(b"the pick").hexdigest()
+        choice = {"file": "stills/stills-aa/f01s001-2--c1.png", "sha256": sha}
+        rec = _rec_with_retouch(root, sha)
+        second = root / "stills" / "retouch" / "f01s001-2--c1-2.png"
+        second.write_bytes(b"retouched twice")
+        first_sha = rec.data["artifacts"][0]["sha256"]
+        rec.data["artifacts"].append({
+            "kind": "still_retouch", "path": "stills/retouch/f01s001-2--c1-2.png",
+            "sha256": hashlib.sha256(b"retouched twice").hexdigest(),
+            "meta": {"target": "film-01", "key": "f01s001-2--c1", "source_job_id": "stills-aa", "source_sha256": first_sha}})
+        got = cli._live_pick_retouch(rec, "film-01", "stills-aa", choice)
+        assert got[2] == "stills/retouch/f01s001-2--c1-2.png"
+        rec.data["events"].append({"stage": "retouch", "result": "undone", "detail": {"path": got[2]}})
+        assert cli._live_pick_retouch(rec, "film-01", "stills-aa", choice)[2] == "stills/retouch/f01s001-2--c1-1.png"
