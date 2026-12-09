@@ -1,13 +1,107 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 421,
+      "path": "f01s007-9--c1.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 865246,
+      "path": "f01s007-9--c1.png",
+      "sha256": "9833d5c487a4635977a31f7e60c426eceaf61f1a303068c056c1dac9a38fe7eb"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s007-9--c2.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 992272,
+      "path": "f01s007-9--c2.png",
+      "sha256": "75e3213a516f250e3c70e95ac572facc4cdcae8b040c1ce6a734b6c247d1eb55"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s007-9--c3.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1005490,
+      "path": "f01s007-9--c3.png",
+      "sha256": "ac9948735c4d4987f52c105f4e2d009a42e00f62ab9c091f4c8ddc25c490367a"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s012-10--c1.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1035583,
+      "path": "f01s012-10--c1.png",
+      "sha256": "ed51bf025d850ad7dc35d0fac1cfe18eb5b8780eaae9e3255f29696ecbd7d53a"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s012-10--c2.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 954222,
+      "path": "f01s012-10--c2.png",
+      "sha256": "4a4079b770f60ad440c974f8dc6d9dcfec02ac08de1e92444dbd142615466cc6"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s012-10--c3.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1095770,
+      "path": "f01s012-10--c3.png",
+      "sha256": "fcd50d2458fad9628c4b486517b3eeb6a9f877b4f4dbe637d3d223132bc592ca"
+    },
+    {
+      "bytes": 5966,
+      "path": "inputs.zip",
+      "sha256": "bc64a06fdf8995ddab5b010849e961e393584abcb327f4f57b2cef9fa88ba370"
+    },
+    {
+      "bytes": 3312,
+      "path": "manifest.json",
+      "sha256": "bddd4ee1b96adf8298f1f00021349d56ba79a8cc6d6d7c9bdeaa310e6f7e4939"
+    },
+    {
+      "bytes": 1338,
+      "path": "progress.jsonl",
+      "sha256": "536b734bca6fd81fe05593bb3a48324e5861f06dfcbd828e36044ae1867ba92a"
+    },
+    {
+      "bytes": 538,
+      "path": "sessions.jsonl",
+      "sha256": "95b95a10831854221754e2ab55f4904d534e95286c9defc1b8c3c5a52b46f6ad"
+    }
+  ],
+  "finished_at": "2026-12-09T05:08:52+00:00",
   "gpu": "L40S",
   "job_id": "stills-thakurda-defects6",
+  "modal_contacted_at": "2026-12-09T05:07:05+00:00",
   "pending_run_id": "stills-thakurda-defects6#1",
   "r2_prefix": "gpu-jobs/thakurda/stills-thakurda-defects6/run-1/",
   "requested_at": "2026-12-09T05:03:11+00:00",
+  "run": {
+    "error": null,
+    "run_id": "stills-thakurda-defects6#1",
+    "seconds": 75.70819143000003,
+    "status": "ok",
+    "usd": 0.05129229969382501
+  },
   "running_at": "2026-12-09T05:07:00+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 75.70819143000003,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.05129229969382501,
   "worst_case_usd": 1.687652
 }
