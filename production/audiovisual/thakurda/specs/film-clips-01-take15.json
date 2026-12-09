@@ -1,0 +1,30 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s001"
+ ],
+ "items": [
+  {
+   "key": "f01s001-12-t8",
+   "shot": 12,
+   "image": "f01s001-12.png",
+   "continue_from": null,
+   "seed": 77500,
+   "width": 896,
+   "height": 512,
+   "prompt": "The camera glides slowly forward and rises over the courtyard of the mansion at night while row after row of clay lamps flare into golden flame along the balconies and parapets, the carved pillars and arches shifting in perspective as it moves; eight or ten tiny dark pigeons, small and far away high above the roofline, lift together in a slow loose arc across the glowing full moon, every bird distant and small, none coming toward the camera. Slow, steady, smooth motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s001-12-t8-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s001-12-t8",
+   "seed": 77501,
+   "width": 896,
+   "height": 512,
+   "prompt": "The camera keeps gliding slowly forward and upward through the lamplit courtyard, the arches, pillars and balconies sliding past in perspective, while a wave of golden light climbs the pillars and the whole mansion glows like noon; the tiny distant pigeons glide on across the moon and away over the far roofline, staying small and far from the camera. Slow, steady, smooth motion that changes the picture clearly across the shot."
+  }
+ ]
+}

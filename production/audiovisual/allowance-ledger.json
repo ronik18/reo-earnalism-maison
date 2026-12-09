@@ -4615,6 +4615,21 @@
     "cu_equivalent": 8.92
   },
   {
+    "job_id": "film-clips-thakurda-take15",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 2.653125,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 2.653125,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-09T21:42:15+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -6212,6 +6227,14 @@
         "at": "2026-12-09T19:42:34+00:00",
         "status": "ok",
         "settled_at": "2026-12-09T20:09:21.971149+00:00"
+      },
+      {
+        "run_id": "film-clips-thakurda-take15#1",
+        "job_id": "film-clips-thakurda-take15",
+        "usd": 3.601877777777778,
+        "seconds": 0.0,
+        "at": "2026-12-09T21:42:15+00:00",
+        "status": "pending"
       }
     ]
   }
