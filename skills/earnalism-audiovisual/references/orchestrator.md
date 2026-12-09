@@ -28,6 +28,18 @@ planning and ffmpeg building; `tool-routing.json` holds the ranking. It spends n
 6. **Stitch.** `concat_list` and `stitch_cmd` join the clips under the narration and score mix, with
    the hook card first and the animated Earnalism outro last.
 
+## Canva: the whole toolset, used wherever it fits
+
+Canva is not limited to static cards. `tool-routing.json` (`canva`) lists each capability and where it is used:
+brand templates and autofill for the hook, title, credits and subscribe end card (a new title or a Bengali or
+English version is an autofill, so the start and end stay identical across films); thumbnails with live text and
+A/B variants, resized to Shorts, Reels and end-screen sizes; background removal and layer separation on a repaired
+still for a parallax push-in; Seedance and H3 Max video clips (`canva-video`, ranked last until a same-shot
+comparison lands); motion import; merge, folders and comments for assembly and review. Rules that hold in every
+use: the official lockup is an uploaded asset, never redrawn (Canva's generator redrew it on 9 Dec 2026, so read
+every design back); Canva's own audio is stripped at conform; Canva use is plan quota, not US$, and each video
+generation waits for the owner's approval.
+
 ## What stays with the owner
 
 Hosted and other-provider clips (vidIQ, ElevenLabs) enter a film only after the owner has recorded

@@ -112,7 +112,8 @@ def plan(shots: list, routing: dict, available=None, caps=None, exclude_by_shot=
         totals[cur] = totals.get(cur, 0) + cost
         rows.append({"shot": sid, "kind": kind_of(s), "tool": tool, "fallbacks": ranked[1:], "route": t["route"],
                      "model_id": t["model_id"], "still": str(still), "still_sha256": sha256_file(still),
-                     "needs_public_image_url": bool(t.get("needs_public_image_url")), "credits": cost, "currency": cur,
+                     "needs_public_image_url": bool(t.get("needs_public_image_url")),
+                     "needs_canva_asset": bool(t.get("needs_canva_asset")), "credits": cost, "currency": cur,
                      "characters": list(s.get("characters") or []), "prompt": s.get("prompt", "")})
     for cur, ceiling in (caps or {}).items():
         if totals.get(cur, 0) > ceiling:
