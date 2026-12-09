@@ -14,7 +14,7 @@
         "points": 9.34,
         "value": {
           "flagged": 7,
-          "median_delta_e": 14.09,
+          "median_delta_e": 14.1,
           "pairs": 351
         }
       }
@@ -136,7 +136,7 @@
         "points": 2.76,
         "value": {
           "dark_smooth": 3,
-          "median": 75.0,
+          "median": 75.3,
           "soft": 17
         }
       }
@@ -163,9 +163,9 @@
   },
   "delivery": "youtube",
   "duration_s": 1670.333,
-  "elapsed_s": 234.5,
+  "elapsed_s": 192.2,
   "film_path": "film/film-01/film-01.mp4",
-  "film_sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+  "film_sha256": "c969a22245255c5f35f857bccbbfebebbdbe491e459f367cb08414899d29cecc",
   "findings": [
     {
       "at_s": 5.99,
@@ -476,7 +476,7 @@
     {
       "at_s": 749.3,
       "category": "picture",
-      "detail": "still f01s012-14 is soft (Laplacian variance 23, 0.31 x the film median)",
+      "detail": "still f01s012-14 is soft (Laplacian variance 23, 0.30 x the film median)",
       "fix": "regenerate_still:f01s012-14"
     },
     {
@@ -572,7 +572,7 @@
     {
       "at_s": 1059.2,
       "category": "picture",
-      "detail": "still f01s018-17 is soft (Laplacian variance 17, 0.23 x the film median)",
+      "detail": "still f01s018-17 is soft (Laplacian variance 17, 0.22 x the film median)",
       "fix": "regenerate_still:f01s018-17"
     },
     {
