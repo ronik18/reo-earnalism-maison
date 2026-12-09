@@ -269670,6 +269670,223 @@
       },
       "path": "qc/report.json",
       "sha256": "0902573022ca164e9667e44af712f3f5dbfab97fa737918cff3bb393ba30f12d"
+    },
+    {
+      "bytes": 1158122,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s021-9--c1",
+        "method": {
+          "changed_pixels_max": 6284,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 148,
+          "masked_pixels": 5276,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10128275517307504293,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 2
+        },
+        "n": 1,
+        "output_sha256": "070e22890794c310c310cc36d1c010d87f2379735130d0870ebdef9bd7a33256",
+        "reason": "scrawled signature 'EarVe2iZ' at the lower left of the wall",
+        "regions": [
+          {
+            "h": 48,
+            "shape": "ellipse",
+            "w": 140,
+            "x": 205,
+            "y": 720
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s021-9--c1.png",
+        "source_retouch": null,
+        "source_sha256": "8c8edcebcc6646a54b08292394c30218bc50b733f71a250a703d67419828779d",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s021-9--c1-1.png",
+      "sha256": "070e22890794c310c310cc36d1c010d87f2379735130d0870ebdef9bd7a33256"
+    },
+    {
+      "bytes": 829,
+      "kind": "stills_pick",
+      "meta": {
+        "advisories": {
+          "f01s012-10": {
+            "candidate": 2,
+            "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+          }
+        },
+        "choices": {
+          "f01s007-9": {
+            "candidate": 1,
+            "file": "stills/stills-thakurda-defects6/f01s007-9--c1.png",
+            "sha256": "9833d5c487a4635977a31f7e60c426eceaf61f1a303068c056c1dac9a38fe7eb"
+          },
+          "f01s012-10": {
+            "candidate": 2,
+            "file": "stills/stills-thakurda-defects6/f01s012-10--c2.png",
+            "sha256": "4a4079b770f60ad440c974f8dc6d9dcfec02ac08de1e92444dbd142615466cc6"
+          }
+        },
+        "job_id": "stills-thakurda-defects6",
+        "version": 2
+      },
+      "path": "picks/stills-thakurda-defects6.pick-2.json",
+      "sha256": "bb6f5a2c237c68bf4ff0c7f8566f1e12b295ae41eac45253e15c423536ba314b"
+    },
+    {
+      "bytes": 953766,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s012-10--c2",
+        "method": {
+          "changed_pixels_max": 7176,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 143,
+          "masked_pixels": 6084,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5350410186097298132,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 2
+        },
+        "n": 1,
+        "output_sha256": "37f866e0bb2b81a78b779a9227193390513dacc142e9f25481860a020ef1b370",
+        "reason": "small detached twig fragment floating over the lower boulder surface",
+        "regions": [
+          {
+            "h": 92,
+            "shape": "ellipse",
+            "w": 84,
+            "x": 846,
+            "y": 396
+          }
+        ],
+        "source_job_id": "stills-thakurda-defects6",
+        "source_path": "stills/stills-thakurda-defects6/f01s012-10--c2.png",
+        "source_retouch": null,
+        "source_sha256": "4a4079b770f60ad440c974f8dc6d9dcfec02ac08de1e92444dbd142615466cc6",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s012-10--c2-1.png",
+      "sha256": "37f866e0bb2b81a78b779a9227193390513dacc142e9f25481860a020ef1b370"
+    },
+    {
+      "bytes": 953576,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s012-10--c2",
+        "method": {
+          "changed_pixels_max": 4900,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 93,
+          "masked_pixels": 4096,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5350410186097298132,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 2
+        },
+        "n": 2,
+        "output_sha256": "5c3c43eed82be03a59e93f5c2b1c60496a075d1b52642ca7bee5665e0d41d255",
+        "reason": "small detached twig fragment hanging in the sky under the boulder",
+        "regions": [
+          {
+            "h": 64,
+            "shape": "rect",
+            "w": 64,
+            "x": 857,
+            "y": 416
+          }
+        ],
+        "source_job_id": "stills-thakurda-defects6",
+        "source_path": "stills/stills-thakurda-defects6/f01s012-10--c2.png",
+        "source_retouch": null,
+        "source_sha256": "4a4079b770f60ad440c974f8dc6d9dcfec02ac08de1e92444dbd142615466cc6",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s012-10--c2-2.png",
+      "sha256": "5c3c43eed82be03a59e93f5c2b1c60496a075d1b52642ca7bee5665e0d41d255"
+    },
+    {
+      "bytes": 953535,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s012-10--c2",
+        "method": {
+          "changed_pixels_max": 1944,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 99,
+          "masked_pixels": 1248,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 6646261843200041018,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 2
+        },
+        "n": 3,
+        "output_sha256": "841368ddf84810f811cfa5ae9ac267fd33a086991584f1bcbb1ce4dbae87ec5f",
+        "reason": "remaining twig tip and base stub plus grey smear left by the first fill under the boulder",
+        "regions": [
+          {
+            "h": 20,
+            "shape": "rect",
+            "w": 40,
+            "x": 884,
+            "y": 400
+          },
+          {
+            "h": 28,
+            "shape": "rect",
+            "w": 16,
+            "x": 858,
+            "y": 418
+          }
+        ],
+        "source_job_id": "stills-thakurda-defects6",
+        "source_path": "stills/retouch/f01s012-10--c2-2.png",
+        "source_retouch": "stills/retouch/f01s012-10--c2-2.png",
+        "source_sha256": "5c3c43eed82be03a59e93f5c2b1c60496a075d1b52642ca7bee5665e0d41d255",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s012-10--c2-3.png",
+      "sha256": "841368ddf84810f811cfa5ae9ac267fd33a086991584f1bcbb1ce4dbae87ec5f"
+    },
+    {
+      "bytes": 38238,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.3975,
+        "inputs_zip": "jobs/film-clips-thakurda-depth-redo7/inputs.zip",
+        "job_id": "film-clips-thakurda-depth-redo7",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-thakurda-depth-redo7/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-thakurda-depth-redo7/film_clips.ipynb",
+      "sha256": "e55c9de0af2e48829d622b1e83580c92f4e8aaef5876c53b2f52a8297b2749df"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -290819,6 +291036,233 @@
       },
       "result": "fail",
       "stage": "qc"
+    },
+    {
+      "at": "2026-12-09T18:33:43.418318+00:00",
+      "detail": {
+        "key": "f01s021-9--c1",
+        "method": {
+          "changed_pixels_max": 6284,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 148,
+          "masked_pixels": 5276,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10128275517307504293,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 2
+        },
+        "n": 1,
+        "output_sha256": "070e22890794c310c310cc36d1c010d87f2379735130d0870ebdef9bd7a33256",
+        "path": "stills/retouch/f01s021-9--c1-1.png",
+        "reason": "scrawled signature 'EarVe2iZ' at the lower left of the wall",
+        "regions": [
+          {
+            "h": 48,
+            "shape": "ellipse",
+            "w": 140,
+            "x": 205,
+            "y": 720
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s021-9--c1.png",
+        "source_retouch": null,
+        "source_sha256": "8c8edcebcc6646a54b08292394c30218bc50b733f71a250a703d67419828779d",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-09T18:33:51.887950+00:00",
+      "detail": {
+        "advisories": {
+          "f01s012-10": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+        },
+        "choices": {
+          "f01s007-9": 1,
+          "f01s012-10": 2
+        },
+        "job_id": "stills-thakurda-defects6",
+        "version": 2
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-09T18:33:56.745980+00:00",
+      "detail": {
+        "key": "f01s012-10--c2",
+        "method": {
+          "changed_pixels_max": 7176,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 143,
+          "masked_pixels": 6084,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5350410186097298132,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 2
+        },
+        "n": 1,
+        "output_sha256": "37f866e0bb2b81a78b779a9227193390513dacc142e9f25481860a020ef1b370",
+        "path": "stills/retouch/f01s012-10--c2-1.png",
+        "reason": "small detached twig fragment floating over the lower boulder surface",
+        "regions": [
+          {
+            "h": 92,
+            "shape": "ellipse",
+            "w": 84,
+            "x": 846,
+            "y": 396
+          }
+        ],
+        "source_job_id": "stills-thakurda-defects6",
+        "source_path": "stills/stills-thakurda-defects6/f01s012-10--c2.png",
+        "source_retouch": null,
+        "source_sha256": "4a4079b770f60ad440c974f8dc6d9dcfec02ac08de1e92444dbd142615466cc6",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-09T18:34:05.352951+00:00",
+      "detail": {
+        "key": "f01s012-10--c2",
+        "n": 1,
+        "path": "stills/retouch/f01s012-10--c2-1.png",
+        "reason": "first fill smudged the boulder edge; redo with a tighter region",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-09T18:34:17.247904+00:00",
+      "detail": {
+        "key": "f01s012-10--c2",
+        "method": {
+          "changed_pixels_max": 4900,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 93,
+          "masked_pixels": 4096,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5350410186097298132,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 2
+        },
+        "n": 2,
+        "output_sha256": "5c3c43eed82be03a59e93f5c2b1c60496a075d1b52642ca7bee5665e0d41d255",
+        "path": "stills/retouch/f01s012-10--c2-2.png",
+        "reason": "small detached twig fragment hanging in the sky under the boulder",
+        "regions": [
+          {
+            "h": 64,
+            "shape": "rect",
+            "w": 64,
+            "x": 857,
+            "y": 416
+          }
+        ],
+        "source_job_id": "stills-thakurda-defects6",
+        "source_path": "stills/stills-thakurda-defects6/f01s012-10--c2.png",
+        "source_retouch": null,
+        "source_sha256": "4a4079b770f60ad440c974f8dc6d9dcfec02ac08de1e92444dbd142615466cc6",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-09T18:34:29.302079+00:00",
+      "detail": {
+        "key": "f01s012-10--c2",
+        "method": {
+          "changed_pixels_max": 1944,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 99,
+          "masked_pixels": 1248,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 6646261843200041018,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 2
+        },
+        "n": 3,
+        "output_sha256": "841368ddf84810f811cfa5ae9ac267fd33a086991584f1bcbb1ce4dbae87ec5f",
+        "path": "stills/retouch/f01s012-10--c2-3.png",
+        "reason": "remaining twig tip and base stub plus grey smear left by the first fill under the boulder",
+        "regions": [
+          {
+            "h": 20,
+            "shape": "rect",
+            "w": 40,
+            "x": 884,
+            "y": 400
+          },
+          {
+            "h": 28,
+            "shape": "rect",
+            "w": 16,
+            "x": 858,
+            "y": 418
+          }
+        ],
+        "source_job_id": "stills-thakurda-defects6",
+        "source_path": "stills/retouch/f01s012-10--c2-2.png",
+        "source_retouch": "stills/retouch/f01s012-10--c2-2.png",
+        "source_sha256": "5c3c43eed82be03a59e93f5c2b1c60496a075d1b52642ca7bee5665e0d41d255",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-09T18:34:42.118417+00:00",
+      "detail": {
+        "forecast_units": 1.3975,
+        "job_id": "film-clips-thakurda-depth-redo7",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T18:34:42.397538+00:00",
+      "detail": {
+        "job_id": "film-clips-thakurda-depth-redo7",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s012",
+          "f01s021"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
