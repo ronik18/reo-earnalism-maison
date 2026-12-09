@@ -269887,6 +269887,78 @@
       },
       "path": "jobs/film-clips-thakurda-depth-redo7/film_clips.ipynb",
       "sha256": "e55c9de0af2e48829d622b1e83580c92f4e8aaef5876c53b2f52a8297b2749df"
+    },
+    {
+      "bytes": 673129,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "323a79d4a3249da6a4a66b3648f2247ecf287a4f74477a9aaab88ec7a44d0fa1",
+        "job_id": "film-clips-thakurda-depth-redo7",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo7/depth/f01s012-10.depth.png",
+      "sha256": "d5d2c938cc93818ad941d4854e6ccc1ae5f7667276fe4c1a441cdf0fdb5ecb04"
+    },
+    {
+      "bytes": 803746,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "323a79d4a3249da6a4a66b3648f2247ecf287a4f74477a9aaab88ec7a44d0fa1",
+        "job_id": "film-clips-thakurda-depth-redo7",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo7/depth/f01s021-9.depth.png",
+      "sha256": "c494950f11ddc700a3ab266c4c58169d53f4ff6e9132129013ebf39fff11bc04"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -291263,6 +291335,46 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T18:47:58.297069+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "film_clips/film-clips-thakurda-depth-redo7/depth/f01s012-10.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo7/depth/f01s021-9.depth.png"
+        ],
+        "input_zip_sha256": "323a79d4a3249da6a4a66b3648f2247ecf287a4f74477a9aaab88ec7a44d0fa1",
+        "job_id": "film-clips-thakurda-depth-redo7",
+        "kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../allowance-ledger.json",
