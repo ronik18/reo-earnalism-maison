@@ -2,23 +2,23 @@
  "pass": null,
  "failures": [],
  "metrics": {
-  "duration_s": 28.976854166666666,
-  "speech_s": 25.71,
+  "duration_s": 26.581520833333332,
+  "speech_s": 23.72,
   "empty": false,
-  "pitch_median_hz": 118.13252510162228,
-  "pitch_spread_st": 12.607793484436808,
+  "pitch_median_hz": 118.7454093019072,
+  "pitch_spread_st": 12.889882079367077,
   "monotone_frac": 0.0,
   "monotone_windows": 1,
-  "max_run_s": 4.6289,
-  "rate": 5.173084402956048,
-  "tail_dbfs": -72.30088324125524,
-  "brightness_db": -23.33434963997504,
-  "jump_rate": 1.7891870867366784,
+  "max_run_s": 4.6975999999999996,
+  "rate": 5.016863406408095,
+  "tail_dbfs": -84.30380734812883,
+  "brightness_db": -23.048945843366145,
+  "jump_rate": 1.6863406408094437,
   "click_rate": 0.0,
-  "zero_run_s": 0.0003958333333333333,
-  "true_peak_dbfs": -2.286080431302478,
+  "zero_run_s": 0.0004375,
+  "true_peak_dbfs": -2.9915107409111212,
   "clipped_samples": 0,
-  "level_dbfs": -22.085269526437983,
+  "level_dbfs": -21.668654759747472,
   "words": {
    "run": false,
    "reason": "no Whisper transcript or no source text given"
@@ -32,8 +32,8 @@
   {
    "code": "pitch_median",
    "t_s": 10.0,
-   "value": 1.76
+   "value": 1.85
   }
  ],
- "expected_s": 28.643
+ "expected_s": 25.697
 }

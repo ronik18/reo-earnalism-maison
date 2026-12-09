@@ -2,23 +2,23 @@
  "pass": null,
  "failures": [],
  "metrics": {
-  "duration_s": 29.88329166666667,
-  "speech_s": 25.76,
+  "duration_s": 19.417520833333334,
+  "speech_s": 17.03,
   "empty": false,
-  "pitch_median_hz": 109.70297485693376,
-  "pitch_spread_st": 11.555340090538476,
+  "pitch_median_hz": 104.77000520975798,
+  "pitch_spread_st": 9.053913637072982,
   "monotone_frac": 0.0,
   "monotone_windows": 1,
-  "max_run_s": 6.237119999999999,
-  "rate": 4.930124223602484,
-  "tail_dbfs": -70.38692560652763,
-  "brightness_db": -26.773144291668153,
-  "jump_rate": 1.9798136645962732,
-  "click_rate": 0.6987577639751552,
-  "zero_run_s": 0.0001875,
-  "true_peak_dbfs": -3.0156373556280784,
+  "max_run_s": 6.199680000000001,
+  "rate": 4.873752201996476,
+  "tail_dbfs": -70.02323549523668,
+  "brightness_db": -27.17819697353068,
+  "jump_rate": 2.055196711685261,
+  "click_rate": 0.0,
+  "zero_run_s": 0.0004166666666666667,
+  "true_peak_dbfs": -2.3993268683265465,
   "clipped_samples": 0,
-  "level_dbfs": -22.247953195831528,
+  "level_dbfs": -21.24752445500615,
   "words": {
    "run": false,
    "reason": "no Whisper transcript or no source text given"
@@ -27,28 +27,18 @@
  "not_run": [
   "words"
  ],
- "warnings": [
-  "clicks"
- ],
- "warning_values": {
-  "clicks": {
-   "measured": 0.6988,
-   "limit": 0.2,
-   "calibrated": false
-  }
- },
  "engine": "elevenlabs",
  "flags": [
   {
    "code": "jumps",
-   "t_s": 1.19,
-   "value": 1.98
+   "t_s": 1.57,
+   "value": 2.055
   },
   {
    "code": "brightness",
-   "t_s": 1.5,
-   "value": -3.06
+   "t_s": 12.5,
+   "value": -3.46
   }
  ],
- "expected_s": 28.071
+ "expected_s": 19.183
 }

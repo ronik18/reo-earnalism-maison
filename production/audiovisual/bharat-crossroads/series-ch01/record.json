@@ -264712,6 +264712,16 @@
       },
       "path": "stills/bharat-ch01-stills-f01-v3-c3of3/f01s025-8--c3.png",
       "sha256": "c46dc0f5b936a53b749e9b69994d10b3f83836ed54a7993260bc3867b5dcef5e"
+    },
+    {
+      "bytes": 4249,
+      "kind": "scene_timing",
+      "meta": {
+        "scene": "f01s009",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s009.timing.json",
+      "sha256": "c02de76e25dc4f565dbad55265438632cf5b24b7eb7bec0ebc9d0d2e152ba24b"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",

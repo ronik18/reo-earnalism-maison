@@ -2,90 +2,89 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.087,
-      "expected_s": 1.404,
+      "error_s": 0.097,
+      "expected_s": 1.384,
       "kind": "comma",
-      "local_s_per_char": 0.0791,
+      "local_s_per_char": 0.0783,
       "passage": "f01s009-p01",
       "tol_s": 0.818
     },
     {
       "clause": 2,
-      "error_s": 0.196,
-      "expected_s": 5.837,
+      "error_s": 0.049,
+      "expected_s": 5.919,
       "kind": "sentence",
-      "local_s_per_char": 0.0738,
+      "local_s_per_char": 0.0755,
       "passage": "f01s009-p01",
       "tol_s": 0.6
     },
     {
       "clause": 3,
-      "error_s": -0.091,
-      "expected_s": 8.976,
+      "error_s": -0.004,
+      "expected_s": 9.034,
       "kind": "sentence",
-      "local_s_per_char": 0.0707,
+      "local_s_per_char": 0.0742,
       "passage": "f01s009-p01",
       "tol_s": 0.6
     },
     {
       "clause": 4,
-      "error_s": null,
-      "expected_s": 11.799,
+      "error_s": 0.215,
+      "expected_s": 11.782,
       "kind": "comma",
-      "local_s_per_char": 0.0716,
+      "local_s_per_char": 0.0676,
       "passage": "f01s009-p01",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.6
     },
     {
       "clause": 5,
-      "error_s": 0.526,
-      "expected_s": 15.93,
+      "error_s": 0.148,
+      "expected_s": 16.327,
       "kind": "comma",
-      "local_s_per_char": 0.0662,
+      "local_s_per_char": 0.062,
       "passage": "f01s009-p01",
-      "tol_s": 0.829
+      "tol_s": 0.828
     },
     {
       "clause": 6,
-      "error_s": -0.065,
-      "expected_s": 19.564,
+      "error_s": -0.055,
+      "expected_s": 19.752,
       "kind": "comma",
-      "local_s_per_char": 0.0564,
+      "local_s_per_char": 0.06,
       "passage": "f01s009-p01",
-      "tol_s": 0.774
+      "tol_s": 0.81
     },
     {
       "clause": 1,
-      "error_s": -0.065,
-      "expected_s": 26.499,
+      "error_s": -0.052,
+      "expected_s": 26.57,
       "kind": "comma",
-      "local_s_per_char": 0.0748,
+      "local_s_per_char": 0.0764,
       "passage": "f01s009-p02",
-      "tol_s": 0.826
+      "tol_s": 0.825
     },
     {
       "clause": 2,
-      "error_s": 0.054,
-      "expected_s": 28.242,
+      "error_s": 0.057,
+      "expected_s": 28.339,
       "kind": "comma",
-      "local_s_per_char": 0.0753,
+      "local_s_per_char": 0.0761,
       "passage": "f01s009-p02",
       "tol_s": 0.83
     },
     {
       "clause": 3,
-      "error_s": 0.087,
-      "expected_s": 30.423,
+      "error_s": -0.031,
+      "expected_s": 30.656,
       "kind": "sentence",
-      "local_s_per_char": 0.0695,
+      "local_s_per_char": 0.075,
       "passage": "f01s009-p02",
       "tol_s": 0.6
     },
     {
       "clause": 4,
-      "error_s": -0.117,
-      "expected_s": 33.375,
+      "error_s": 0.178,
+      "expected_s": 33.27,
       "kind": "comma",
       "local_s_per_char": 0.0704,
       "passage": "f01s009-p02",
@@ -94,78 +93,83 @@
   ],
   "breaths": [
     {
-      "end": 25.146,
-      "start": 24.673
+      "end": 25.143,
+      "start": 24.683
     }
   ],
-  "lead_in_s": 0.85,
+  "lead_in_s": 0.836,
   "length_s": 37.637,
-  "merge_unpaused": true,
-  "merged_boundaries": 1,
+  "merge_unpaused": false,
+  "merged_boundaries": 0,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
   "min_pause_s": 0.3,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s009",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 35.637,
-  "speech_start": 0.85,
-  "tail_s": 2.0,
+  "speech_end": 35.532,
+  "speech_start": 0.836,
+  "tail_s": 2.105,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 1.491,
-      "start": 0.85,
+      "end": 1.481,
+      "start": 0.836,
       "text": "Abroad,"
     },
     {
-      "end": 6.033,
-      "start": 1.927,
+      "end": 5.968,
+      "start": 1.917,
       "text": "Nehru sought room for India in a world that demanded alignment."
     },
     {
-      "end": 8.885,
-      "start": 6.572,
+      "end": 9.029,
+      "start": 6.512,
       "text": "The Korean War gave him one such opening."
     },
     {
-      "end": 16.455,
-      "start": 9.507,
-      "text": "India did not join combat operations, but it played a prominent diplomatic role in prisoner-of-war repatriation,"
+      "end": 11.997,
+      "start": 9.62,
+      "text": "India did not join combat operations,"
     },
     {
-      "end": 19.498,
-      "start": 16.912,
+      "end": 16.474,
+      "start": 12.298,
+      "text": "but it played a prominent diplomatic role in prisoner-of-war repatriation,"
+    },
+    {
+      "end": 19.697,
+      "start": 16.931,
       "text": "chaired the Neutral Nations Repatriation Commission,"
     },
     {
-      "end": 21.45,
-      "start": 19.919,
+      "end": 21.732,
+      "start": 20.117,
       "text": "and supplied guard personnel."
     },
     {
-      "end": 26.435,
-      "start": 21.989,
+      "end": 26.518,
+      "start": 21.987,
       "text": "This was the Nehruvian method at its best: present at the crisis,"
     },
     {
-      "end": 28.296,
-      "start": 26.886,
+      "end": 28.396,
+      "start": 26.969,
       "text": "useful to both sides,"
     },
     {
-      "end": 30.51,
-      "start": 28.756,
+      "end": 30.625,
+      "start": 28.856,
       "text": "not absorbed by either camp."
     },
     {
-      "end": 33.258,
-      "start": 31.122,
+      "end": 33.449,
+      "start": 31.018,
       "text": "India could not yet command the world,"
     },
     {
-      "end": 35.637,
-      "start": 33.689,
+      "end": 35.532,
+      "start": 33.88,
       "text": "but it could mediate within it."
     }
   ],

@@ -2,26 +2,26 @@
  "pass": null,
  "failures": [],
  "metrics": {
-  "duration_s": 16.157166666666665,
-  "speech_s": 14.13,
+  "duration_s": 24.831104166666666,
+  "speech_s": 21.64,
   "empty": false,
-  "pitch_median_hz": 110.54099927526767,
-  "pitch_spread_st": 11.792792912242728,
+  "pitch_median_hz": 107.59110835036854,
+  "pitch_spread_st": 8.746398210253654,
   "monotone_frac": 0.0,
   "monotone_windows": 1,
-  "max_run_s": 7.123150000000001,
-  "rate": 5.166312809624912,
-  "tail_dbfs": -67.33509676513674,
-  "brightness_db": -21.253501731496492,
-  "jump_rate": 1.981599433828733,
-  "click_rate": 0.6369426751592356,
-  "zero_run_s": 0.0003958333333333333,
-  "true_peak_dbfs": -4.5901591399406225,
+  "max_run_s": 7.044700000000002,
+  "rate": 5.406654343807763,
+  "tail_dbfs": -71.30423524934842,
+  "brightness_db": -23.18733806152646,
+  "jump_rate": 2.1719038817005543,
+  "click_rate": 0.04621072088724584,
+  "zero_run_s": 0.0004166666666666667,
+  "true_peak_dbfs": -3.025702421626746,
   "clipped_samples": 0,
-  "level_dbfs": -22.670095121057894,
+  "level_dbfs": -22.299996102393834,
   "join": {
-   "lu_diff": 5.282663697437954,
-   "st_diff": 1.1055505168522686
+   "lu_diff": 6.515808610347303,
+   "st_diff": -0.4503108991269722
   },
   "words": {
    "run": false,
@@ -31,33 +31,18 @@
  "not_run": [
   "words"
  ],
- "warnings": [
-  "clicks"
- ],
- "warning_values": {
-  "clicks": {
-   "measured": 0.6369,
-   "limit": 0.2,
-   "calibrated": false
-  }
- },
  "engine": "elevenlabs",
  "flags": [
   {
    "code": "join",
    "t_s": 0.0,
-   "value": 5.28
+   "value": 6.52
   },
   {
    "code": "jumps",
-   "t_s": 0.25,
-   "value": 1.982
-  },
-  {
-   "code": "brightness",
-   "t_s": 9.5,
-   "value": 2.46
+   "t_s": 0.21,
+   "value": 2.172
   }
  ],
- "expected_s": 17.5
+ "expected_s": 26.126
 }
