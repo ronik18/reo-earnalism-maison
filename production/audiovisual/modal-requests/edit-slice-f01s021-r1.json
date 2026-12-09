@@ -1,13 +1,87 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 926087,
+      "path": "f01s021-5--c1.png",
+      "sha256": "2136212f149361c8e4b153f4062ff28e41109cad363468f4d4d9c30735cf801d"
+    },
+    {
+      "bytes": 879107,
+      "path": "f01s021-5--c2.png",
+      "sha256": "be8a3a263b29431ba50df2a41469e45fdedd056320878264826d18697f648813"
+    },
+    {
+      "bytes": 1058483,
+      "path": "f01s021-5--c3.png",
+      "sha256": "acb64d6f3308ff34e8038629810ca27a949bb806fb78c539ee4ef0acf6c5cd8e"
+    },
+    {
+      "bytes": 1036349,
+      "path": "f01s021-6--c1.png",
+      "sha256": "84fbf54050036611f9a1d1dad030ecd898cba8dfff7a49f209af07cc08c07d7b"
+    },
+    {
+      "bytes": 1150411,
+      "path": "f01s021-6--c2.png",
+      "sha256": "7b0866b5617fe1731f6230fa401baee685258e23e99b8f9b52e615a487ebc0b6"
+    },
+    {
+      "bytes": 1107523,
+      "path": "f01s021-6--c3.png",
+      "sha256": "610bbae6a70c6cfa3138fba8785ab54676e6cf8e79d87df568a32d75d3e833e8"
+    },
+    {
+      "bytes": 841777,
+      "path": "f01s021-7--c1.png",
+      "sha256": "fcb5710181ec66843b7338361f71e22ddcdbc47648bb3cc61ed6b49f4ab314d8"
+    },
+    {
+      "bytes": 774140,
+      "path": "f01s021-7--c2.png",
+      "sha256": "f9008dcb23b72a307c7a2deb3c2c378478164ba66b683b6c62a7f82b6446b03b"
+    },
+    {
+      "bytes": 699388,
+      "path": "f01s021-7--c3.png",
+      "sha256": "72defa3b28dac6654bf5624dee6481b43acb1cac7f3bac9348911be03caf57f7"
+    },
+    {
+      "bytes": 3299125,
+      "path": "inputs.zip",
+      "sha256": "b2ccc3ca9a6221a0e1dea682baf17f78b46ad759d0987e1cffef4d6ab67d9aea"
+    },
+    {
+      "bytes": 2380,
+      "path": "manifest.json",
+      "sha256": "b53160580aabc89d0719ea09f74a06c2d9487120505a79b83f516e2c8011409d"
+    },
+    {
+      "bytes": 2346,
+      "path": "sessions.jsonl",
+      "sha256": "e8389cef87b0fd7865395bed94e7c0aa9c442fddf2f65eb1f10cb69153ea3311"
+    }
+  ],
+  "finished_at": "2026-12-09T12:57:34+00:00",
   "gpu": "A100-80GB",
   "job_id": "edit-slice-f01s021-r1",
+  "modal_contacted_at": "2026-12-09T12:40:56+00:00",
   "pending_run_id": "edit-slice-f01s021-r1#1",
   "r2_prefix": "gpu-jobs/thakurda/edit-slice-f01s021-r1/run-1/",
   "requested_at": "2026-12-09T12:36:00+00:00",
+  "run": {
+    "error": null,
+    "run_id": "edit-slice-f01s021-r1#1",
+    "seconds": 971.9893331780002,
+    "status": "ok",
+    "usd": 1.7815879109350672
+  },
   "running_at": "2026-12-09T12:40:50+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 971.9893331780002,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 1.7815879109350672,
   "worst_case_usd": 8.502267
 }
