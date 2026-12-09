@@ -1,0 +1,18 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s021-3",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s021-3--c1.png"
+   },
+   "instruction": "Make the standing old man on the left clean-shaven: remove the grey goatee, chin beard and moustache so his chin and upper lip are smooth bare skin; keep his white hair and white eyebrows, his warm smile and eyes, the sheet of paper in his hand with exactly five fingers, and keep the seated man in the top hat, the window, the red shawl and the room exactly as they are",
+   "negative": "beard, goatee, moustache, stubble, extra fingers, extra hands, third hand, fused fingers, missing fingers, text, watermark, changed top hat man",
+   "seed": 2401,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}
