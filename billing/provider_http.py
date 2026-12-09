@@ -31,12 +31,34 @@ def _provider_error_code(raw: bytes):
     return code if isinstance(code, str) and _ERROR_CODE.fullmatch(code) else None
 
 
+def _provider_error_detail(raw: bytes):
+    """Razorpay only: the short public reason it gave for a refusal (`error.description`, `.reason`, `.field`, `.source`, `.step`).
+
+    Operators need it to tell a rejected request from a bad configuration (owner request, 9 Dec 2026). Each value is a
+    printable string of at most 200 characters; nothing else in the body is kept and it is never put in an API response.
+    """
+    try:
+        error = json.loads(raw).get('error')
+    except (ValueError, AttributeError):
+        return None
+    if not isinstance(error, dict):
+        return None
+    found = {}
+    for key in ('description', 'reason', 'field', 'source', 'step'):
+        value = error.get(key)
+        if isinstance(value, str):
+            text = ''.join(ch for ch in value if ch.isprintable())[:200]
+            if text:
+                found[key] = text
+    return found or None
+
+
 def request_json(host, method, path, payload=None, headers=None):
     """POST/GET/... `path` on `host` and return the decoded JSON object.
 
     Non-2xx: `provider_request_failed` (503 for 5xx/429, else 422) carrying `provider_http_status` and
     `provider_error_code` (the provider's enumerated code or None, e.g. Paddle `subscription_locked_renewal`); the body
-    is never exposed. Transport error, timeout, oversize or non-object JSON: `provider_outcome_unknown` (503), because a
+    is never exposed, except Razorpay's short public reason as `provider_error_detail` (see `_provider_error_detail`). Transport error, timeout, oversize or non-object JSON: `provider_outcome_unknown` (503), because a
     mutation may or may not have happened and must be reconciled before any retry.
     """
     if method not in {'GET', 'POST', 'PUT', 'PATCH', 'DELETE'} or not path.startswith('/') or '\n' in path or '\r' in path:
@@ -69,6 +91,7 @@ def request_json(host, method, path, payload=None, headers=None):
                                 503 if response.status >= 500 or response.status == 429 else 422)
             error.provider_http_status = response.status
             error.provider_error_code = _provider_error_code(b''.join(parts))
+            error.provider_error_detail = _provider_error_detail(b''.join(parts)) if host == 'api.razorpay.com' else None
             raise error
         data = json.loads(b''.join(parts))
         if not isinstance(data, dict):
