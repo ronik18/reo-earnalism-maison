@@ -8,7 +8,8 @@ hand-off, never a call.
   period     15  clean 15, review 8, certain detection 0. A take inherits its start still's OWLv2 verdict and takes the
                  lower of it and the review's finding; no finding on a take is `review`.
   anatomy    15  facegate (`not_run:faces` is BLOCKED), hands (a still: the stills gate; a take: root's review, no finding
-                 is `review`) and, on a take only, the motion gate; split evenly, pass full, review half, fail 0.
+                 is `review`) and, on a take only, the motion gate and the outline gate (eav/edgegate.py: outline loss,
+                 flicker, smear, fade); split evenly, pass full, review half, fail 0.
   technical  15  sharpness, enlargement (not applicable to a take) and crop loss against film_quality's thresholds.
   sync       15  the in-cut sits in a narration pause (cut 10); its caption cues sit on their clauses (captions 5).
   adherence  20  match 20, partial 10, contradicts 0; only from root's review. Unreviewed is unmeasured.
@@ -123,6 +124,8 @@ def score_shot(inputs: dict) -> dict:
         anat["hands"] = "review"   # MediaPipe hands do not run on takes: no review finding counts as review
         flags.append("anatomy: no hands finding on this take (hands are judged by the review)")
     names = ("hands",) if illus else ANATOMY_CHECKS[kind]
+    if take and "edges" in anat and not illus:   # the outline gate (owner 9 Dec 2026); the pipeline always supplies it
+        names = names + ("edges",)
     comps["anatomy"] = _component(_checks(_split(15.0, names), anat))
     # technical (enlargement is not applicable to a take: the plan's approved wan_res decides it)
     names = TECHNICAL_CHECKS[kind]
@@ -635,6 +638,23 @@ def motion_state(rec, clip, overrides):
     return "review" if gate.get("needs_review") else "pass"
 
 
+EDGES_CAN_FAIL = False   # the outline gate is uncalibrated (survey of 60 Thakurda takes: 20% fail, mostly figures leaving
+#                          a grid cell): a gate fail is a review for a person until labelled clips calibrate it
+
+
+def edges_state(clip, overrides):
+    """The outline gate's verdict of one clip (its recorded edges.json when it names this clip, else gated now).
+    A gate `fail` only forces a redo once EDGES_CAN_FAIL is set; until then it is a `review`: the shot is not
+    passed, the sheet is looked at, nothing is regenerated on an uncalibrated measurement."""
+    from . import edgegate
+    try:
+        res = edgegate.gate_clip(clip)
+    except Exception:
+        return None
+    st = edgegate.state(res)
+    return "review" if (st == "fail" and (clip.stem in overrides or not EDGES_CAN_FAIL)) else st
+
+
 def still_gate(rec, entry, key, overrides) -> dict:
     """{owl, hands, advisory, sha256} of a still's stills gate.json: the OWLv2 period verdict and the hands check
     (None where the paid job never gated this still), the DINOv2 anchor cosine kept as advisory."""
@@ -900,13 +920,14 @@ def score_film(rec, film, only=None, size=None) -> dict:
                 faces = face_state(rec, sid, [{"key": k, "path": f} for k, f in zip(tk["chain"], tk["files"])],
                                    cli._expects_face(shot), face_dir)
                 motion = _worst_of([motion_state(rec, f, overrides) for f in tk["files"]])
+                edges = _worst_of([edges_state(f, overrides) for f in tk["files"]])
                 owl = start_still_owl(rec, t, tk["job_id"], tk["items"][0], index, overrides)
                 st = clip_stats.get(tk["sha256"])
                 parts = {"identity": ({"state": {"not_run": "not_run:identity"}.get(ident.get(1000 * n + j), ident.get(1000 * n + j))}
                                       if shot.get("bible_refs") else None),
                          "period": {"owl": owl, "review": rv["period"] if rv else None},
                          "anatomy": {"faces": "not_run:faces" if faces == "not_run" else faces, "motion": motion,
-                                     "hands": rv["hands"] if rv else None},
+                                     "edges": edges, "hands": rv["hands"] if rv else None},
                          "technical": technical(st, med_c, "film_clips"), "sync": _sync(shot, timing, length),
                          "adherence": _review_state(rv),
                          "inputs_sha256": {"media": tk["sha256"], "plan_line": plan_sha,

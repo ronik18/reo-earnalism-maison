@@ -297,6 +297,10 @@
                          3 (double) or 4 (missing) sampled frames of a take, fails unless picks/gate-overrides.json has
                          "faces:<key>": reason; a pick changed since the cut fails until film --shots rebuilds it; a
                          shot with a character but no face judged is listed as not judged)
+  python3 -m eav.cli edgegate <clip|folder> ... [--out <dir>] [--fresh] [--step N]
+                         (no --root: the outline gate: dark outline loss round a figure, flicker, smear, fade over a take;
+                         <key>.edges.json and the sheet <key>.edges.png; thresholds uncalibrated: a finding is a
+                         review unless the loss is large and persistent; media untouched)
   python3 -m eav.cli facegate <clip|still|folder> ... [--out <dir>] [--fresh] [--expect-face | --expect-no-face]
                          (no --root: double/missing pupils, eye asymmetry, eyes off the face (takes only), morphing
                          eyes, LED-like glows; <key>.face.json and the face close-up sheet <key>.faces.png; media
@@ -360,7 +364,7 @@ from pathlib import Path, PureWindowsPath
 from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import soundcues
-from . import adopt, calibrate, callouts, cliptouch, compose, cue, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
+from . import adopt, calibrate, callouts, cliptouch, compose, cue, edgegate, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
                narration_join, preview, quality, shotscore, social)
 from .record import Record, sha256_file
@@ -6687,6 +6691,40 @@ def cmd_fetch_models(args):
     return 0
 
 
+def cmd_edgegate(args):
+    if not edgegate.available():
+        raise Stop("OpenCV (opencv-python-headless) is not importable: the outline gate cannot run, so nothing passed",
+                   "pip install -r skills/earnalism-audiovisual/software/requirements-touchup.txt and rerun")
+    media = []
+    for a in args.media:
+        p = Path(a)
+        if p.is_dir():
+            media += sorted(x for x in p.iterdir() if x.suffix.lower() in facegate.CLIP_EXTS)
+        elif p.is_file():
+            media.append(p)
+        else:
+            raise Stop(f"{p} does not exist", "Fix the path and rerun")
+    if not media:
+        raise Stop("no clips given", "Pass clip files, or a folder of them")
+    out = Path(args.out) if args.out else None
+    if out:
+        out.mkdir(parents=True, exist_ok=True)
+    counts = {"pass": 0, "review": 0, "fail": 0}
+    for m in media:
+        r = edgegate.gate_clip(m, out, step=args.step, reuse=not args.fresh)
+        st = edgegate.state(r)
+        counts[st] += 1
+        notes = "; ".join(f"{f.get('kind')} ({f.get('detail')})" if isinstance(f, dict) else str(f)
+                          for f in (r.get("findings") or [])[:3])
+        print(f"{st.upper()} {m.name}" + (f": {notes}" if notes else "") + (f" Sheet: {r['sheet']}" if r.get("sheet") else ""))
+    print(f"{len(media)} clip(s): {counts['pass']} pass, {counts['review']} review, {counts['fail']} fail. Written beside each "
+          "clip (or in --out): <key>.edges.json and <key>.edges.png; the clips are untouched. Thresholds are uncalibrated: "
+          "open every sheet. Eyes, hands and identity are not measured here.")
+    if counts["fail"]:
+        raise Stop(f"{counts['fail']} clip(s) lost their outline", "Open the sheet at full size; redo the take, or record why it "
+                   "stands in picks/gate-overrides.json as {\"edges:<key>\": \"<reason>\"}", code=5)
+
+
 def cmd_facegate(args):
     if args.expect_face and args.expect_no_face:
         raise Stop("--expect-face and --expect-no-face contradict each other", "Pass at most one of them")
@@ -12047,7 +12085,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
             "lang-root": cmd_lang_root,
-            "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
+            "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "edgegate": cmd_edgegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "sound-cues": cmd_sound_cues, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
             "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm, "make-review": cmd_make_review, "promo": cmd_promo, "score-arc": cmd_score_arc,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
@@ -12387,6 +12425,12 @@ def _parser():
     s.add_argument("--expect-no-face", action="store_true",
                    help="every file is a faceless still (map, document, back of a head): a face found, or a file "
                    "that cannot be read, fails; a pass means no face was found, not that none exists")
+    s = sub.add_parser("edgegate", help="outline gate for clips: dark-outline loss round a figure, flicker, smear, fade "
+                       "(standalone: no record; clips untouched)")
+    s.add_argument("media", nargs="+", help="clip files, or folders of them")
+    s.add_argument("--out", help="folder for <key>.edges.json and <key>.edges.png (default: beside each clip)")
+    s.add_argument("--fresh", action="store_true", help="re-measure even when a matching edges.json exists")
+    s.add_argument("--step", type=int, default=2, help="sample every Nth frame (default 2)")
     s = sub.add_parser("calibrate", help="evaluate, propose or record a gate's thresholds on labelled evidence "
                        "(standalone: no record; media untouched)")
     s.add_argument("--gate", required=True, choices=calibrate.GATES)

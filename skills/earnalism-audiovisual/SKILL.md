@@ -40,7 +40,7 @@ Commands: `sound-cues` (a scene's word times and the licensed sound library to t
 `music`), `exchange-stage`, `exchange-collect`, `modal-reconcile` (the owner's monthly Modal bill on the shared ledger), `import`, `import-take` (`--accept PID=reason`, `--no-retime` for an
 already-retimed take), `split-passages`, `pick`, `adopt` (already-imported media bound to a scene's approved shots,
 verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: settles the actual CU; a Modal job's Modal rows are settled in USD by `modal-settle`), `glide`, `retime`, `voicecheck`,
-`motiongate`, `facegate`, `calibrate` (gate thresholds on labelled evidence, `references/calibration/`), `fetch-models` (the identity gate's pinned YuNet and SFace weights, sha256-verified; its only networked step), `lookbook-check`, `cost-report` (`--ledger L --title T [--scenes N]`: settled CU per job kind and scene, and an estimate), `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
+`motiongate`, `facegate`, `edgegate` (`<clip|folder>`: outline loss, flicker, smear, fade; uncalibrated, a finding is a review), `calibrate` (gate thresholds on labelled evidence, `references/calibration/`), `fetch-models` (the identity gate's pinned YuNet and SFace weights, sha256-verified; its only networked step), `lookbook-check`, `cost-report` (`--ledger L --title T [--scenes N]`: settled CU per job kind and scene, and an estimate), `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
 `bundle-audio` (`--profile audiobook|film`; `--narration-only`: the owner-approved Listen path without films, qc or score; see Narration-only release), `bundle-film`, plus the older `hold`, `touchup`, `clip-touchup`
 Coordinator: `make` (the front door for any source: a Maison export, a text file or folder, or `--series` outline, with the owner's rights evidence ([sources](references/sources.md)); init, plan, the whole-run quote, then film stages to the next wait, drives each language's narration loop to the owner's listen and reuses the pictures across `--langs` ([languages](references/languages.md)); one `Next:`, resumes, `--quote` prices only; the owner's `make-quote --record` decides the quote; proposes the style pack, cast and score arc for the owner's `make-confirm` ([style packs](references/style-packs.md)); attaches a quality rubric report before the owner's watch ([rubric](references/quality-rubric.md)) and drafts a trailer, reel and thumbnail for the owner's review ([promo](references/promo.md)); never approves, spends past a cap or publishes: [make](references/make.md)) and `orchestrate` (`--root R`: each scene's state, who it waits on, and the caps; `--run [--parallel N]`: advances every scene until it waits on someone; [runbook](references/new-title-runbook.md), Autonomous run); the owner's `review` (`--film N --scene S --verdict accept|changes --by <owner> --notes "..."`) is bound to the film sha256 and run only on the owner's stated verdict, as `pick` is.
 Also: `rebase-source` (a corrected revision of the same edition), `job` (`--replace-chunk`, `--redo-units`), `audition`, `modal-run`, `modal-request`, `modal-fetch`, `modal-settle`, `modal-replay`, `r2-probe`, `r2-upload` (the workflow Modal route), `supersede` (a chunk only with `--group`), `retire` (a job or chunk group a newer build replaced: kept on record, never used as current), `retouch` / `retouch-undo` (small local defects, $0), `film` (scores itself; `--shots` cuts run `film-score`), `film-score` (film quality score, gate ≥ 80), `episodes` (`--plan`, `--score` E1-E4 gate 80; the owner's one approval per title is `--approve --by <owner> --quote "..."`, withdrawn only by `--supersede`; never run by `orchestrate`), `score` (narration quality score, gate ≥ 80), `preview` (public ≤120 s preview clip of chapter 1),
@@ -97,7 +97,7 @@ with OpenCV (fill along a direction, or inpaint; no model, 0 CU) into a NEW clip
 reason and the sha256 of source and output, and the motion gate runs on the touched clip → look at
 `<key>.before/after/mask.png` → `adopt` with `"clips": {"<n>": {"job": "<ID>", "takes": ["<key>"]}}`.
 
-Recipes: [film](references/film-recipe.md) ([hosted clips](references/hosted-clips.md), [orchestrator: best tool per shot, one uniform film](references/orchestrator.md), [sketch shots](references/film-recipe.md#sketch-shots)), [bookends: hook, title, credits, subscribe card, official logo top-right, Canva templates](references/bookends.md), [sound cues: foley and ambience on the narrated word, `sound-cues`](references/sound-cues.md), [house visual style](references/visual-style.md), [reels](references/reel-recipe.md), [voice](references/earnalism-voice.md), [free stack](references/free-stack.md), [budget](references/compute-budget.md), [record](references/production-record.md), [publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [Colab operations playbook (bottlenecks of the manual run, A100 first, group builds, hand-over checklist)](references/colab-operations.md), [Modal route](references/modal-route.md), [new-title runbook](references/new-title-runbook.md), [pick judge `choose`](references/choose.md), [efficiency playbook](references/efficiency-playbook.md) (pilot one scene, parallel work, preflight `python3 -m eav.preflight --root R`), [gate triage](references/gate-triage.md) (a failed gate to its usual cause). Pressure scenarios this skill must pass: [references/pressure-tests.md](references/pressure-tests.md).
+Recipes: [film](references/film-recipe.md) ([hosted clips](references/hosted-clips.md), [orchestrator: best tool per shot, one uniform film](references/orchestrator.md), [sketch shots](references/film-recipe.md#sketch-shots)), [bookends: hook, title, credits, subscribe card, official logo top-right, Canva templates](references/bookends.md), [sound cues: foley and ambience on the narrated word, `sound-cues`](references/sound-cues.md), [strict anomaly review: eyes, pupils, hands, fingers, outline, identity; doubt is a defect](references/anomaly-review.md), [house visual style](references/visual-style.md), [reels](references/reel-recipe.md), [voice](references/earnalism-voice.md), [free stack](references/free-stack.md), [budget](references/compute-budget.md), [record](references/production-record.md), [publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [Colab operations playbook (bottlenecks of the manual run, A100 first, group builds, hand-over checklist)](references/colab-operations.md), [Modal route](references/modal-route.md), [new-title runbook](references/new-title-runbook.md), [pick judge `choose`](references/choose.md), [efficiency playbook](references/efficiency-playbook.md) (pilot one scene, parallel work, preflight `python3 -m eav.preflight --root R`), [gate triage](references/gate-triage.md) (a failed gate to its usual cause). Pressure scenarios this skill must pass: [references/pressure-tests.md](references/pressure-tests.md).
 
 ## Growth engine (plans and checks only; [growth engine](references/growth-engine.md))
 
@@ -106,6 +106,8 @@ Recipes: [film](references/film-recipe.md) ([hosted clips](references/hosted-cli
 Critique ([critique](references/critique.md)): `critique` (one round) and `critique-loop` (rounds to a named stop: met, round_limit, no_progress, over_reserve_or_cap, needs_owner/root/operator; `make/critique/report.json`). Machine checks plus judged items only root answers (`critique-review-NN.json`); fixes only from an allowlist inside the 25% reserve and the Modal/Colab/ElevenLabs caps. `met` is a proposal for the owner's G5 watch, never an approval; it never runs inside `make`; the rubric item `story.critique_expectations` is advisory.
 
 ## Minute anomaly review (before any cut is sent)
+
+Full protocol, layers, verdict meanings and fix table: [references/anomaly-review.md](references/anomaly-review.md).
 
 The owner found two pupils in one eye at 0:51 of scene 14 v7 (take f01s014-9p, and already in its start still);
 earlier, a mole that came and went on Hem, the mother's face gaunt in one take and childlike in another, and a cyan
@@ -118,7 +120,17 @@ sheet and the cut itself at full size, paused, shot by shot:
 - [ ] **Eyes**: two per face, one round pupil each, none missing, no extra eyeball; left and right match in size
   and shape; no eye off the face or melting between frames. `faces` fails a double or missing pupil (on a still,
   or held over a take); a shot with a character where no face was judged is listed NOT JUDGED: look at it yourself.
-- [ ] **Hands**: five fingers, attached to an arm, nothing fused or floating (the still gate checks attachment only).
+- [ ] **Pupils and gaze**: pupils centred in the iris, the same size and direction in both eyes (no one-eyed squint
+  unless the plan asks), a catch-light in the same place in both; step the take frame by frame through every blink,
+  turn and speech. `faces` measures count and size, never direction: look.
+- [ ] **Hands and fingers**: five fingers, a thumb on the right side, every finger with its joints, attached to an arm,
+  none fused, doubled, bent backwards or merged into a held object, a cloth or the other hand; the same hands in every
+  frame of the take (frames just before and after a gesture are where they melt). The still gate checks attachment only;
+  takes have no hand model, so the review's `hands` entry covers this whole item and `ok` means every finger was seen.
+- [ ] **Edges and outline**: the dark outline stays unbroken round every figure, hand, face and prop from the first
+  frame to the last: no thinning, doubling, halo, colour bleed into the background, or shimmer while the figure moves.
+  `edges` (eav/edgegate.py; part of the take's anatomy score) measures outline loss, flicker, smear and fade and writes
+  `<clip>.edges.png` (reference frame beside the weakest, the lost cell boxed in red): open it for every `review`.
 - [ ] **Faces**: the same person in every shot at the bible's age (not gaunt here and childlike there); moles and
   marks exactly as the bible says (Hem has none); no face change inside a take. Look at
   `qc/identity/<scene>-<character>.jpg`: earrings and blouse colour are measured; identity, age and marks are judged
@@ -130,6 +142,11 @@ sheet and the cut itself at full size, paused, shot by shot:
 - [ ] **Background**: no glows or LEDs (`faces` lists cyan glows), no text, numbers or letters, no wires, no modern
   objects.
 - [ ] **Objects**: nothing duplicated (two pots, a second hand), nothing melting or morphing.
+
+**Strict rule (owner, 9 Dec 2026): doubt is a defect.** A shot whose eyes, pupils, hands, fingers, edges or identity were
+not seen at full size is `unassessed`, never `ok`; a shot that is probably fine is `review`, and a `review` is looked
+at again or redone, never shipped as clean. A defect seen anywhere in a take fails the take, however short; a redo
+that fixes one defect is checked for all the others again.
 
 Fix the cause (redo the still or take, `touchup`, `clip-touchup`, `edit`); a fail stands only with the owner's
 reason in `picks/gate-overrides.json` as `"faces:<key>"` (an identity fail: `"identity:<scene>-<shot>:<character>"`). Say in the hand-off which items you checked; anything

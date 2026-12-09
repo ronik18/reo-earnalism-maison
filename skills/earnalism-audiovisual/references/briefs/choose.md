@@ -13,7 +13,7 @@ Score every label on every dimension with a WHOLE number 0 to 4: 0 unusable, 1 p
 | Dimension | Weight | Judge |
 | --- | --- | --- |
 | composition | 0.20 | focal point, balance, readability at film size |
-| anatomy | 0.25 | eyes, hands, limbs; no duplicated, melting or fused objects (the "minute anomaly" list in SKILL.md) |
+| anatomy | 0.25 | eyes and pupils (two eyes, one round pupil each, same gaze), hands and fingers (five, thumb, joints, none fused or merged into a held object), limbs, the dark outline round each figure unbroken; no duplicated, melting or fused objects (the "minute anomaly" list in SKILL.md and `references/anomaly-review.md`). Doubt is a defect: a hand or eye you could not see clearly scores at most 2 and the evidence says so |
 | period | 0.20 | the title's world: no modern objects, glows or stray lettering |
 | identity | 0.15 | age, face and costume against the shot's description and its neighbours |
 | motion | 0.10 | clips only: glide, no stutter or freeze, a clean join between segments (judge from the strips and the join frames) |

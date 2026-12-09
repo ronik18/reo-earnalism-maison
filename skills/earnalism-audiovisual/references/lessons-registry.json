@@ -112,6 +112,21 @@
       "covers": [],
       "gate": null,
       "status": "open"
+    },
+    {
+      "id": "LR-009",
+      "date": "2026-12-09",
+      "title": "Outline loss, pupils and fingers need a strict look, and the outline had no gate",
+      "what": "The owner rated the Thakurda cut 3/10 for hand and finger anomalies, identity drift and outlines that thinned while a figure moved. Gates covered pupils (facegate), still hand attachment and identity, but nothing measured a figure's dark outline over a take. eav/edgegate.py now measures outline density per 3x3 cell over a take (loss, flicker, smear, fade) and writes a reference-versus-weakest-frame sheet; shotscore counts it in the anatomy score as `edges`. It is uncalibrated (a survey of 60 Thakurda takes: 32 pass, 16 review, 12 fail, many from a figure leaving a cell), so a gate fail is a review, never an automatic redo (shotscore.EDGES_CAN_FAIL). The protocol (references/anomaly-review.md) makes doubt a defect: a hand, pupil, finger or outline not seen at full size is unassessed, never ok.",
+      "evidence": "Owner review 9 Dec 2026 (3/10); edgegate survey of 60 film_clips takes (scratchpad edge_survey); tests/test_edgegate.py",
+      "covers": [
+        "picture.quality"
+      ],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_edgegate.py::test_shotscore_edge_fail_is_review_until_calibrated"
+      },
+      "status": "gated"
     }
   ]
 }
