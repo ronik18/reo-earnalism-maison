@@ -1,0 +1,19 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s001",
+ "clips": [
+  {
+   "shot": 10,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "The soldier crouched in the trench stays turned away from camera, a white plume of breath rises and fades, fine snow drifts past, a faint wind moves the wool of his coat. Static locked-off camera, flat illustrated style kept exactly as the first frame.",
+   "start_still_sha256": "a0855b15ecca68e2e82db107a65cf5fbedee8b6469cf74759d214faa7cd75b9c",
+   "job_id": "job_e22a6a5f-2897-4c65-8227-03d7ec97458d",
+   "credits": 80,
+   "file": "f01s001-10.mp4",
+   "sha256": "5783c1f787627275411a506122d279757d1643ede61ef8bb36acd69425854ecc",
+   "retrieved_at": "2026-12-09T19:16:05Z"
+  }
+ ]
+}
