@@ -1,6 +1,7 @@
 {
   "advisory_only": [
     "contact sheets need a human/visual check",
+    "film-01 f01s001 shot 12: Wan take f01s001-12-t3-c1 needs a look (borderline isolated jump at frame 53: 5.2 = 5.4x the median, under the clear-fail level (6x and 3); film_clips/film-clips-thakurda-take3-1/clips/f01s001-12-t3-c1.contact.png)",
     "film-01 f01s004 shot 11: Wan take f01s004-11-t2 needs a look (difference spike at frame 15 looks like motion, not an outlier: 4.6x the median; difference spike at frame 17 looks like motion, not an outlier: 13.6x the median; difference spike at frame 27 looks like motion, not an outlier: 4.9x the median; difference spike at frame 32 looks like motion, not an outlier: 4.5x the median; difference spike at frame 36 looks like motion, not an outlier: 4.7x the median; film_clips/film-clips-8b4e5438/clips/f01s004-11-t2.contact.png)",
     "film-01 f01s004 shot 11: Wan take f01s004-11-t2-c1 needs a look (3 near-duplicate runs without a regular spacing; film_clips/film-clips-8b4e5438/clips/f01s004-11-t2-c1.contact.png)",
     "film-01 f01s005 shot 11: Wan take f01s005-11 needs a look (4 near-duplicate runs without a regular spacing; film_clips/film-clips-8b4e5438/clips/f01s005-11.contact.png)",
@@ -25,29 +26,6 @@
     "film-01 FACE REVIEW f01s001 shot 7 f01s001-7: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s001 shot 8 f01s001-8: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s001 shot 9 f01s001-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 18-64 (0.75-2.67 s of the take); an eye with a pupil outside the face of the eye pair, 12% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 42-64 (1.75-2.67 s of the take); an eye with a pupil outside the face of the eye pair, 8% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 42-58 (1.75-2.42 s of the take); an eye with a pupil outside the face of the eye pair, 18% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 50-56 (2.08-2.33 s of the take); an eye with a pupil outside the face of the eye pair, 19% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 56-76 (2.33-3.17 s of the take); an eye with a pupil outside the face of the eye pair, 16% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 62-88 (2.58-3.67 s of the take); an eye with a pupil outside the face of the eye pair, 13% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 62-94 (2.58-3.92 s of the take); an eye with a pupil outside the face of the eye pair, 14% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 64-76 (2.67-3.17 s of the take); an eye with a pupil outside the face of the eye pair, 26% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 70-94 (2.92-3.92 s of the take); an eye with a pupil outside the face of the eye pair, 19% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 72-78 (3.00-3.25 s of the take); an eye with a pupil outside the face of the eye pair, 20% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 76-94 (3.17-3.92 s of the take); an eye with a pupil outside the face of the eye pair, 12% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 76-80 (3.17-3.33 s of the take); an eye with a pupil outside the face of the eye pair, 7% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 76-86 (3.17-3.58 s of the take); an eye with a pupil outside the face of the eye pair, 16% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: double pupil, frames 82-82 (3.42-3.42 s of the take); two pupils in one eye: r 3.0 at (391,129) and r 3.0 at (381,150), 3.88x apart, sclera between 0.87",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: double pupil, frames 88-88 (3.67-3.67 s of the take); two pupils in one eye: r 3.6 at (440,85) and r 3.0 at (459,88), 2.91x apart, sclera between 0.31",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: double pupil, frames 98-98 (4.08-4.08 s of the take); two pupils in one eye: r 16.8 at (396,143) and r 9.8 at (443,133), 1.81x apart, sclera between 0.33",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 102-110 (4.25-4.58 s of the take); an eye with a pupil outside the face of the eye pair, 14% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 104-118 (4.33-4.92 s of the take); an eye with a pupil outside the face of the eye pair, 9% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: eye off face, frames 110-118 (4.58-4.92 s of the take); an eye with a pupil outside the face of the eye pair, 11% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4: double pupil, frames 120-120 (5.00-5.00 s of the take); two pupils in one eye: r 3.6 at (812,298) and r 3.2 at (823,284), 2.62x apart, sclera between 0.83",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4-c1: glow, frames 28-38 (1.17-1.58 s of the take); small cyan/blue-green light, 174 px (hue 91, LED-like?)",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4-c1: eye off face, frames 56-56 (2.33-2.33 s of the take); an eye with a pupil outside the face of the eye pair, 24% skin round it",
-    "film-01 FACE REVIEW f01s001 shot 12 f01s001-12-t4-c1: glow, frames 100-104 (4.17-4.33 s of the take); small cyan/blue-green light, 174 px (hue 91, LED-like?)",
     "film-01 IDENTITY FAIL f01s002 shot 5 kailas: ear_ratio off vs anchor (no other judged shot); torso_red_delta off vs anchor (no other judged shot); sheet qc/identity/f01s002-kailas.jpg (override: Independent sheet review (sonnet reviewer, 7 Dec 2026): stands - wide shot; same white-haired old man, larger moustache; ear/torso numbers come from a tiny face. Recorded by root as a delegated call; the owner may reverse.)",
     "film-01 FACE REVIEW f01s002 shot 1 f01s002-1: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s002 shot 3 f01s002-3: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
@@ -121,7 +99,6 @@
     "film-01 FACE REVIEW f01s007 shot 5 f01s007-5: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s007 shot 6 f01s007-6: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s007 shot 7 f01s007-7: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 FACE REVIEW f01s007 shot 9 f01s007-9: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s007 shot 11 f01s007-11: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 IDENTITY REVIEW f01s008 shot 1 kailas: torso_red_delta vs anchor; ear_ratio vs shot 4; ear_ratio vs shot 5; ear_ratio vs shot 7; sheet qc/identity/f01s008-kailas.jpg",
     "film-01 IDENTITY REVIEW f01s008 shot 4 kailas: ear_ratio vs anchor; torso_red_delta vs shot 1; torso_red_delta vs shot 5; torso_red_delta vs shot 7; sheet qc/identity/f01s008-kailas.jpg",
@@ -451,9 +428,12 @@
     "film-01 FACE REVIEW f01s028 shot 14 f01s028-14: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s028 shot 15 f01s028-15: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s028 shot 16 f01s028-16: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 faces NOT JUDGED (no eye on a face found): f01s001 shot 1 f01s001-1, f01s001 shot 2 f01s001-2, f01s001 shot 3 f01s001-3, f01s001 shot 5 f01s001-5, f01s001 shot 6 f01s001-6, f01s001 shot 7 f01s001-7, f01s001 shot 8 f01s001-8, f01s001 shot 9 f01s001-9, f01s001 shot 11 f01s001-11, f01s001 shot 13 f01s001-13, f01s001 shot 15 f01s001-15, f01s002 shot 1 f01s002-1, f01s002 shot 2 f01s002-2, f01s002 shot 3 f01s002-3, f01s002 shot 4 f01s002-4, f01s002 shot 6 f01s002-6, f01s002 shot 7 f01s002-7, f01s002 shot 8 f01s002-8, f01s002 shot 9 f01s002-9, f01s002 shot 9 f01s002-9-c1, f01s002 shot 10 f01s002-10, f01s002 shot 12 f01s002-12, f01s002 shot 13 f01s002-13, f01s003 shot 3 f01s003-3, f01s003 shot 4 f01s003-4, f01s003 shot 6 f01s003-6, f01s003 shot 7 f01s003-7, f01s003 shot 8 f01s003-8, f01s003 shot 9 f01s003-9, f01s003 shot 10 f01s003-10, f01s003 shot 13 f01s003-13, f01s003 shot 15 f01s003-15, f01s003 shot 16 f01s003-16, f01s003 shot 18 f01s003-18, f01s004 shot 1 f01s004-1, f01s004 shot 2 f01s004-2, f01s004 shot 7 f01s004-7, f01s004 shot 8 f01s004-8, f01s004 shot 9 f01s004-9, f01s004 shot 10 f01s004-10, f01s004 shot 11 f01s004-11-t2, f01s004 shot 11 f01s004-11-t2-c1, f01s004 shot 13 f01s004-13, f01s004 shot 14 f01s004-14, f01s004 shot 15 f01s004-15, f01s004 shot 16 f01s004-16, f01s005 shot 1 f01s005-1, f01s005 shot 2 f01s005-2, f01s005 shot 3 f01s005-3, f01s005 shot 5 f01s005-5, f01s005 shot 6 f01s005-6, f01s005 shot 7 f01s005-7, f01s005 shot 8 f01s005-8, f01s005 shot 9 f01s005-9, f01s005 shot 13 f01s005-13, f01s005 shot 17 f01s005-17, f01s005 shot 18 f01s005-18, f01s005 shot 21 f01s005-21, f01s006 shot 3 f01s006-3, f01s006 shot 4 f01s006-4, f01s006 shot 7 f01s006-7, f01s006 shot 10 f01s006-10, f01s006 shot 11 f01s006-11, f01s007 shot 2 f01s007-2, f01s007 shot 3 f01s007-3, f01s007 shot 4 f01s007-4, f01s007 shot 5 f01s007-5, f01s007 shot 6 f01s007-6, f01s007 shot 7 f01s007-7, f01s007 shot 9 f01s007-9, f01s007 shot 10 f01s007-10, f01s007 shot 11 f01s007-11, f01s008 shot 2 f01s008-2, f01s008 shot 6 f01s008-6, f01s008 shot 7 f01s008-7-t2-c1, f01s008 shot 9 f01s008-9, f01s009 shot 1 f01s009-1, f01s009 shot 6 f01s009-6, f01s009 shot 7 f01s009-7, f01s009 shot 9 f01s009-9, f01s009 shot 13 f01s009-13, f01s009 shot 14 f01s009-14, f01s010 shot 2 f01s010-2, f01s010 shot 5 f01s010-5, f01s010 shot 7 f01s010-7, f01s010 shot 8 f01s010-8, f01s010 shot 10 f01s010-10, f01s010 shot 12 f01s010-12, f01s010 shot 13 f01s010-13-t5, f01s010 shot 13 f01s010-13-t5-c1, f01s010 shot 14 f01s010-14, f01s010 shot 15 f01s010-15, f01s010 shot 16 f01s010-16, f01s010 shot 17 f01s010-17, f01s010 shot 18 f01s010-18, f01s011 shot 2 f01s011-2, f01s011 shot 8 f01s011-8, f01s011 shot 10 f01s011-10, f01s011 shot 12 f01s011-12, f01s011 shot 15 f01s011-15, f01s011 shot 18 f01s011-18, f01s011 shot 19 f01s011-19, f01s011 shot 20 f01s011-20, f01s012 shot 2 f01s012-2, f01s012 shot 4 f01s012-4, f01s012 shot 5 f01s012-5, f01s012 shot 6 f01s012-6, f01s012 shot 7 f01s012-7, f01s012 shot 8 f01s012-8, f01s012 shot 9 f01s012-9, f01s012 shot 10 f01s012-10, f01s012 shot 11 f01s012-11-t8, f01s012 shot 11 f01s012-11-t8-c1, f01s012 shot 12 f01s012-12, f01s012 shot 13 f01s012-13, f01s012 shot 14 f01s012-14, f01s012 shot 18 f01s012-18, f01s013 shot 1 f01s013-1, f01s013 shot 3 f01s013-3, f01s013 shot 7 f01s013-7, f01s013 shot 9 f01s013-9, f01s013 shot 11 f01s013-11, f01s014 shot 1 f01s014-1, f01s014 shot 4 f01s014-4, f01s014 shot 5 f01s014-5, f01s014 shot 6 f01s014-6, f01s014 shot 7 f01s014-7, f01s014 shot 8 f01s014-8, f01s014 shot 10 f01s014-10, f01s014 shot 11 f01s014-11, f01s015 shot 1 f01s015-1, f01s015 shot 2 f01s015-2, f01s015 shot 3 f01s015-3, f01s015 shot 5 f01s015-5-t2-c1, f01s015 shot 7 f01s015-7, f01s015 shot 9 f01s015-9, f01s015 shot 10 f01s015-10, f01s016 shot 7 f01s016-7, f01s016 shot 9 f01s016-9, f01s016 shot 12 f01s016-12, f01s017 shot 1 f01s017-1, f01s017 shot 2 f01s017-2, f01s017 shot 4 f01s017-4, f01s017 shot 5 f01s017-5-t2, f01s017 shot 5 f01s017-5-t2-c1, f01s017 shot 8 f01s017-8-t2-c1, f01s017 shot 8 f01s017-8-t2-c2, f01s018 shot 5 f01s018-5, f01s018 shot 6 f01s018-6, f01s018 shot 7 f01s018-7, f01s018 shot 11 f01s018-11, f01s018 shot 16 f01s018-16, f01s018 shot 17 f01s018-17, f01s019 shot 2 f01s019-2, f01s019 shot 3 f01s019-3, f01s019 shot 5 f01s019-5, f01s019 shot 7 f01s019-7, f01s019 shot 17 f01s019-17, f01s020 shot 3 f01s020-3, f01s020 shot 5 f01s020-5, f01s020 shot 7 f01s020-7, f01s020 shot 15 f01s020-15, f01s021 shot 1 f01s021-1, f01s021 shot 2 f01s021-2, f01s021 shot 3 f01s021-3-t3-c1, f01s021 shot 4 f01s021-4, f01s021 shot 8 f01s021-8, f01s021 shot 10 f01s021-10, f01s022 shot 2 f01s022-2, f01s022 shot 7 f01s022-7, f01s022 shot 9 f01s022-9, f01s022 shot 10 f01s022-10, f01s022 shot 11 f01s022-11, f01s022 shot 11 f01s022-11-c1, f01s022 shot 13 f01s022-13, f01s022 shot 15 f01s022-15, f01s023 shot 1 f01s023-1, f01s023 shot 2 f01s023-2, f01s023 shot 3 f01s023-3, f01s023 shot 10 f01s023-10-t3-c1, f01s023 shot 12 f01s023-12, f01s023 shot 15 f01s023-15, f01s024 shot 2 f01s024-2, f01s024 shot 4 f01s024-4, f01s024 shot 5 f01s024-5, f01s024 shot 6 f01s024-6, f01s024 shot 7 f01s024-7, f01s024 shot 8 f01s024-8, f01s024 shot 9 f01s024-9, f01s024 shot 12 f01s024-12, f01s025 shot 3 f01s025-3, f01s025 shot 4 f01s025-4, f01s025 shot 5 f01s025-5, f01s025 shot 6 f01s025-6, f01s025 shot 9 f01s025-9, f01s025 shot 10 f01s025-10, f01s025 shot 12 f01s025-12, f01s025 shot 13 f01s025-13, f01s026 shot 1 f01s026-1, f01s026 shot 4 f01s026-4, f01s026 shot 6 f01s026-6, f01s026 shot 7 f01s026-7, f01s026 shot 13 f01s026-13, f01s027 shot 4 f01s027-4, f01s027 shot 7 f01s027-7, f01s027 shot 8 f01s027-8, f01s027 shot 13 f01s027-13, f01s027 shot 17 f01s027-17, f01s028 shot 1 f01s028-1, f01s028 shot 2 f01s028-2, f01s028 shot 4 f01s028-4, f01s028 shot 5 f01s028-5-t4-c1, f01s028 shot 7 f01s028-7, f01s028 shot 12 f01s028-12, f01s028 shot 13 f01s028-13, f01s028 shot 14 f01s028-14, f01s028 shot 15 f01s028-15, f01s028 shot 16 f01s028-16; look at them on the face sheet"
+    "film-01 faces NOT JUDGED (no eye on a face found): f01s001 shot 1 f01s001-1, f01s001 shot 2 f01s001-2, f01s001 shot 3 f01s001-3, f01s001 shot 5 f01s001-5, f01s001 shot 6 f01s001-6, f01s001 shot 7 f01s001-7, f01s001 shot 8 f01s001-8, f01s001 shot 9 f01s001-9, f01s001 shot 11 f01s001-11, f01s001 shot 12 f01s001-12-t3, f01s001 shot 12 f01s001-12-t3-c1, f01s001 shot 13 f01s001-13, f01s001 shot 15 f01s001-15, f01s002 shot 1 f01s002-1, f01s002 shot 2 f01s002-2, f01s002 shot 3 f01s002-3, f01s002 shot 4 f01s002-4, f01s002 shot 6 f01s002-6, f01s002 shot 7 f01s002-7, f01s002 shot 8 f01s002-8, f01s002 shot 9 f01s002-9, f01s002 shot 9 f01s002-9-c1, f01s002 shot 10 f01s002-10, f01s002 shot 12 f01s002-12, f01s002 shot 13 f01s002-13, f01s003 shot 3 f01s003-3, f01s003 shot 4 f01s003-4, f01s003 shot 6 f01s003-6, f01s003 shot 7 f01s003-7, f01s003 shot 8 f01s003-8, f01s003 shot 9 f01s003-9, f01s003 shot 10 f01s003-10, f01s003 shot 13 f01s003-13, f01s003 shot 15 f01s003-15, f01s003 shot 16 f01s003-16, f01s003 shot 18 f01s003-18, f01s004 shot 1 f01s004-1, f01s004 shot 2 f01s004-2, f01s004 shot 7 f01s004-7, f01s004 shot 8 f01s004-8, f01s004 shot 9 f01s004-9, f01s004 shot 10 f01s004-10, f01s004 shot 11 f01s004-11-t2, f01s004 shot 11 f01s004-11-t2-c1, f01s004 shot 13 f01s004-13, f01s004 shot 14 f01s004-14, f01s004 shot 15 f01s004-15, f01s004 shot 16 f01s004-16, f01s005 shot 1 f01s005-1, f01s005 shot 2 f01s005-2, f01s005 shot 3 f01s005-3, f01s005 shot 5 f01s005-5, f01s005 shot 6 f01s005-6, f01s005 shot 7 f01s005-7, f01s005 shot 8 f01s005-8, f01s005 shot 9 f01s005-9, f01s005 shot 13 f01s005-13, f01s005 shot 17 f01s005-17, f01s005 shot 18 f01s005-18, f01s005 shot 21 f01s005-21, f01s006 shot 3 f01s006-3, f01s006 shot 4 f01s006-4, f01s006 shot 7 f01s006-7, f01s006 shot 10 f01s006-10, f01s006 shot 11 f01s006-11, f01s007 shot 2 f01s007-2, f01s007 shot 3 f01s007-3, f01s007 shot 4 f01s007-4, f01s007 shot 5 f01s007-5, f01s007 shot 6 f01s007-6, f01s007 shot 7 f01s007-7, f01s007 shot 10 f01s007-10, f01s007 shot 11 f01s007-11, f01s008 shot 2 f01s008-2, f01s008 shot 6 f01s008-6, f01s008 shot 7 f01s008-7-t2-c1, f01s008 shot 9 f01s008-9, f01s009 shot 1 f01s009-1, f01s009 shot 6 f01s009-6, f01s009 shot 7 f01s009-7, f01s009 shot 9 f01s009-9, f01s009 shot 13 f01s009-13, f01s009 shot 14 f01s009-14, f01s010 shot 2 f01s010-2, f01s010 shot 5 f01s010-5, f01s010 shot 7 f01s010-7, f01s010 shot 8 f01s010-8, f01s010 shot 10 f01s010-10, f01s010 shot 12 f01s010-12, f01s010 shot 13 f01s010-13-t5, f01s010 shot 13 f01s010-13-t5-c1, f01s010 shot 14 f01s010-14, f01s010 shot 15 f01s010-15, f01s010 shot 16 f01s010-16, f01s010 shot 17 f01s010-17, f01s010 shot 18 f01s010-18, f01s011 shot 2 f01s011-2, f01s011 shot 8 f01s011-8, f01s011 shot 10 f01s011-10, f01s011 shot 12 f01s011-12, f01s011 shot 15 f01s011-15, f01s011 shot 18 f01s011-18, f01s011 shot 19 f01s011-19, f01s011 shot 20 f01s011-20, f01s012 shot 2 f01s012-2, f01s012 shot 4 f01s012-4, f01s012 shot 5 f01s012-5, f01s012 shot 6 f01s012-6, f01s012 shot 7 f01s012-7, f01s012 shot 8 f01s012-8, f01s012 shot 9 f01s012-9, f01s012 shot 10 f01s012-10, f01s012 shot 11 f01s012-11-t8, f01s012 shot 11 f01s012-11-t8-c1, f01s012 shot 12 f01s012-12, f01s012 shot 13 f01s012-13, f01s012 shot 14 f01s012-14, f01s012 shot 18 f01s012-18, f01s013 shot 1 f01s013-1, f01s013 shot 3 f01s013-3, f01s013 shot 7 f01s013-7, f01s013 shot 9 f01s013-9, f01s013 shot 11 f01s013-11, f01s014 shot 1 f01s014-1, f01s014 shot 4 f01s014-4, f01s014 shot 5 f01s014-5, f01s014 shot 6 f01s014-6, f01s014 shot 7 f01s014-7, f01s014 shot 8 f01s014-8, f01s014 shot 10 f01s014-10, f01s014 shot 11 f01s014-11, f01s015 shot 1 f01s015-1, f01s015 shot 2 f01s015-2, f01s015 shot 3 f01s015-3, f01s015 shot 5 f01s015-5-t2-c1, f01s015 shot 7 f01s015-7, f01s015 shot 9 f01s015-9, f01s015 shot 10 f01s015-10, f01s016 shot 7 f01s016-7, f01s016 shot 9 f01s016-9, f01s016 shot 12 f01s016-12, f01s017 shot 1 f01s017-1, f01s017 shot 2 f01s017-2, f01s017 shot 4 f01s017-4, f01s017 shot 5 f01s017-5-t2, f01s017 shot 5 f01s017-5-t2-c1, f01s017 shot 8 f01s017-8-t2-c1, f01s017 shot 8 f01s017-8-t2-c2, f01s018 shot 5 f01s018-5, f01s018 shot 6 f01s018-6, f01s018 shot 7 f01s018-7, f01s018 shot 11 f01s018-11, f01s018 shot 16 f01s018-16, f01s018 shot 17 f01s018-17, f01s019 shot 2 f01s019-2, f01s019 shot 3 f01s019-3, f01s019 shot 5 f01s019-5, f01s019 shot 7 f01s019-7, f01s019 shot 17 f01s019-17, f01s020 shot 3 f01s020-3, f01s020 shot 5 f01s020-5, f01s020 shot 7 f01s020-7, f01s020 shot 15 f01s020-15, f01s021 shot 1 f01s021-1, f01s021 shot 2 f01s021-2, f01s021 shot 3 f01s021-3-t3-c1, f01s021 shot 4 f01s021-4, f01s021 shot 8 f01s021-8, f01s021 shot 10 f01s021-10, f01s022 shot 2 f01s022-2, f01s022 shot 7 f01s022-7, f01s022 shot 9 f01s022-9, f01s022 shot 10 f01s022-10, f01s022 shot 11 f01s022-11, f01s022 shot 11 f01s022-11-c1, f01s022 shot 13 f01s022-13, f01s022 shot 15 f01s022-15, f01s023 shot 1 f01s023-1, f01s023 shot 2 f01s023-2, f01s023 shot 3 f01s023-3, f01s023 shot 10 f01s023-10-t3-c1, f01s023 shot 12 f01s023-12, f01s023 shot 15 f01s023-15, f01s024 shot 2 f01s024-2, f01s024 shot 4 f01s024-4, f01s024 shot 5 f01s024-5, f01s024 shot 6 f01s024-6, f01s024 shot 7 f01s024-7, f01s024 shot 8 f01s024-8, f01s024 shot 9 f01s024-9, f01s024 shot 12 f01s024-12, f01s025 shot 3 f01s025-3, f01s025 shot 4 f01s025-4, f01s025 shot 5 f01s025-5, f01s025 shot 6 f01s025-6, f01s025 shot 9 f01s025-9, f01s025 shot 10 f01s025-10, f01s025 shot 12 f01s025-12, f01s025 shot 13 f01s025-13, f01s026 shot 1 f01s026-1, f01s026 shot 4 f01s026-4, f01s026 shot 6 f01s026-6, f01s026 shot 7 f01s026-7, f01s026 shot 13 f01s026-13, f01s027 shot 4 f01s027-4, f01s027 shot 7 f01s027-7, f01s027 shot 8 f01s027-8, f01s027 shot 13 f01s027-13, f01s027 shot 17 f01s027-17, f01s028 shot 1 f01s028-1, f01s028 shot 2 f01s028-2, f01s028 shot 4 f01s028-4, f01s028 shot 5 f01s028-5-t4-c1, f01s028 shot 7 f01s028-7, f01s028 shot 12 f01s028-12, f01s028 shot 13 f01s028-13, f01s028 shot 14 f01s028-14, f01s028 shot 15 f01s028-15, f01s028 shot 16 f01s028-16; look at them on the face sheet"
   ],
-  "failed": [],
+  "failed": [
+    "film-01:new_info",
+    "film-01:hitches"
+  ],
   "items": {
     "film-01": {
       "checks": {
@@ -462,12 +442,12 @@
         "digital_zero": "pass",
         "faces": "pass",
         "flashes": "pass",
-        "hitches": "pass",
+        "hitches": "fail",
         "holds": "pass",
         "identity": "pass",
         "loudness": "pass",
         "margin": "pass",
-        "new_info": "pass",
+        "new_info": "fail",
         "peak_silence": "pass",
         "sound_on_picture": "pass",
         "true_peak": "pass"
@@ -534,624 +514,6 @@
             "severity": "review",
             "shot": 9,
             "times": []
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 12% skin round it",
-            "frames": [
-              18,
-              20,
-              22,
-              26,
-              32,
-              34,
-              38,
-              38,
-              40,
-              40,
-              42,
-              44,
-              44,
-              46,
-              46,
-              46,
-              50,
-              50,
-              52,
-              54,
-              56,
-              58,
-              60,
-              60,
-              62,
-              62,
-              62,
-              64
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              0.75,
-              0.833,
-              0.917,
-              1.083,
-              1.333,
-              1.417,
-              1.583,
-              1.583,
-              1.667,
-              1.667,
-              1.75,
-              1.833,
-              1.833,
-              1.917,
-              1.917,
-              1.917,
-              2.083,
-              2.083,
-              2.167,
-              2.25,
-              2.333,
-              2.417,
-              2.5,
-              2.5,
-              2.583,
-              2.583,
-              2.583,
-              2.667
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 8% skin round it",
-            "frames": [
-              42,
-              44,
-              46,
-              50,
-              52,
-              52,
-              52,
-              54,
-              56,
-              56,
-              56,
-              58,
-              60,
-              60,
-              60,
-              60,
-              60,
-              60,
-              62,
-              64
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              1.75,
-              1.833,
-              1.917,
-              2.083,
-              2.167,
-              2.167,
-              2.167,
-              2.25,
-              2.333,
-              2.333,
-              2.333,
-              2.417,
-              2.5,
-              2.5,
-              2.5,
-              2.5,
-              2.5,
-              2.5,
-              2.583,
-              2.667
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 18% skin round it",
-            "frames": [
-              42,
-              44,
-              50,
-              52,
-              54,
-              56,
-              58
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              1.75,
-              1.833,
-              2.083,
-              2.167,
-              2.25,
-              2.333,
-              2.417
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 19% skin round it",
-            "frames": [
-              50,
-              52,
-              56
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              2.083,
-              2.167,
-              2.333
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 16% skin round it",
-            "frames": [
-              56,
-              56,
-              58,
-              64,
-              68,
-              70,
-              76
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              2.333,
-              2.333,
-              2.417,
-              2.667,
-              2.833,
-              2.917,
-              3.167
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 13% skin round it",
-            "frames": [
-              62,
-              62,
-              64,
-              64,
-              70,
-              70,
-              72,
-              74,
-              76,
-              76,
-              78,
-              78,
-              80,
-              82,
-              82,
-              82,
-              84,
-              86,
-              86,
-              86,
-              86,
-              86,
-              88
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              2.583,
-              2.583,
-              2.667,
-              2.667,
-              2.917,
-              2.917,
-              3.0,
-              3.083,
-              3.167,
-              3.167,
-              3.25,
-              3.25,
-              3.333,
-              3.417,
-              3.417,
-              3.417,
-              3.5,
-              3.583,
-              3.583,
-              3.583,
-              3.583,
-              3.583,
-              3.667
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 14% skin round it",
-            "frames": [
-              62,
-              68,
-              72,
-              72,
-              74,
-              74,
-              78,
-              80,
-              84,
-              88,
-              88,
-              88,
-              94
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              2.583,
-              2.833,
-              3.0,
-              3.0,
-              3.083,
-              3.083,
-              3.25,
-              3.333,
-              3.5,
-              3.667,
-              3.667,
-              3.667,
-              3.917
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 26% skin round it",
-            "frames": [
-              64,
-              70,
-              70,
-              76,
-              76
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              2.667,
-              2.917,
-              2.917,
-              3.167,
-              3.167
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 19% skin round it",
-            "frames": [
-              70,
-              70,
-              74,
-              74,
-              78,
-              78,
-              84,
-              84,
-              86,
-              86,
-              88,
-              94
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              2.917,
-              2.917,
-              3.083,
-              3.083,
-              3.25,
-              3.25,
-              3.5,
-              3.5,
-              3.583,
-              3.583,
-              3.667,
-              3.917
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 20% skin round it",
-            "frames": [
-              72,
-              74,
-              74,
-              78
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              3.0,
-              3.083,
-              3.083,
-              3.25
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 12% skin round it",
-            "frames": [
-              76,
-              80,
-              84,
-              84,
-              88,
-              94
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              3.167,
-              3.333,
-              3.5,
-              3.5,
-              3.667,
-              3.917
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 7% skin round it",
-            "frames": [
-              76,
-              78,
-              80
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              3.167,
-              3.25,
-              3.333
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 16% skin round it",
-            "frames": [
-              76,
-              78,
-              80,
-              82,
-              86
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              3.167,
-              3.25,
-              3.333,
-              3.417,
-              3.583
-            ]
-          },
-          {
-            "detail": "two pupils in one eye: r 3.0 at (391,129) and r 3.0 at (381,150), 3.88x apart, sclera between 0.87",
-            "frames": [
-              82
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "double_pupil",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              3.417
-            ]
-          },
-          {
-            "detail": "two pupils in one eye: r 3.6 at (440,85) and r 3.0 at (459,88), 2.91x apart, sclera between 0.31",
-            "frames": [
-              88
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "double_pupil",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              3.667
-            ]
-          },
-          {
-            "detail": "two pupils in one eye: r 16.8 at (396,143) and r 9.8 at (443,133), 1.81x apart, sclera between 0.33",
-            "frames": [
-              98
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "double_pupil",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              4.083
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 14% skin round it",
-            "frames": [
-              102,
-              102,
-              104,
-              110,
-              110
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              4.25,
-              4.25,
-              4.333,
-              4.583,
-              4.583
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 9% skin round it",
-            "frames": [
-              104,
-              104,
-              104,
-              110,
-              114,
-              114,
-              118,
-              118
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              4.333,
-              4.333,
-              4.333,
-              4.583,
-              4.75,
-              4.75,
-              4.917,
-              4.917
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 11% skin round it",
-            "frames": [
-              110,
-              110,
-              110,
-              114,
-              118
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              4.583,
-              4.583,
-              4.583,
-              4.75,
-              4.917
-            ]
-          },
-          {
-            "detail": "two pupils in one eye: r 3.6 at (812,298) and r 3.2 at (823,284), 2.62x apart, sclera between 0.83",
-            "frames": [
-              120
-            ],
-            "key": "f01s001-12-t4",
-            "kind": "double_pupil",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              5.0
-            ]
-          },
-          {
-            "detail": "small cyan/blue-green light, 174 px (hue 91, LED-like?)",
-            "frames": [
-              28,
-              30,
-              32,
-              34,
-              36,
-              38
-            ],
-            "key": "f01s001-12-t4-c1",
-            "kind": "glow",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              1.167,
-              1.25,
-              1.333,
-              1.417,
-              1.5,
-              1.583
-            ]
-          },
-          {
-            "detail": "an eye with a pupil outside the face of the eye pair, 24% skin round it",
-            "frames": [
-              56,
-              56,
-              56,
-              56
-            ],
-            "key": "f01s001-12-t4-c1",
-            "kind": "eye_off_face",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              2.333,
-              2.333,
-              2.333,
-              2.333
-            ]
-          },
-          {
-            "detail": "small cyan/blue-green light, 174 px (hue 91, LED-like?)",
-            "frames": [
-              100,
-              102,
-              104
-            ],
-            "key": "f01s001-12-t4-c1",
-            "kind": "glow",
-            "scene": "f01s001",
-            "severity": "review",
-            "shot": 12,
-            "times": [
-              4.167,
-              4.25,
-              4.333
-            ]
           },
           {
             "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
@@ -2046,18 +1408,6 @@
             "scene": "f01s007",
             "severity": "review",
             "shot": 7,
-            "times": []
-          },
-          {
-            "detail": "a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-            "frames": [
-              0
-            ],
-            "key": "f01s007-9",
-            "kind": "not_judged",
-            "scene": "f01s007",
-            "severity": "review",
-            "shot": 9,
             "times": []
           },
           {
@@ -5386,25 +4736,25 @@
             "shot": 11,
             "verdict": "not judged"
           },
-          "f01s001-12-t4": {
+          "f01s001-12-t3": {
             "expect_face": false,
-            "face_json": "qc/faces/f01s001/f01s001-12-t4.face.json",
-            "judged_fraction": 0.902,
+            "face_json": "qc/faces/f01s001/f01s001-12-t3.face.json",
+            "judged_fraction": 0.0,
             "kind": "clip",
-            "sha256": "a6a460123814e2c41cc8f7c3d506c1d6ca24a91242a908bebba5963204c38d46",
-            "sheet": "qc/faces/f01s001/f01s001-12-t4.faces.png",
+            "sha256": "c22cadbc74cefbf68fc44dfe09a7e2e1cd5a0cdb12e4f2085fd03c10a26a22d8",
+            "sheet": "qc/faces/f01s001/f01s001-12-t3.faces.png",
             "shot": 12,
-            "verdict": "review"
+            "verdict": "not judged"
           },
-          "f01s001-12-t4-c1": {
+          "f01s001-12-t3-c1": {
             "expect_face": false,
-            "face_json": "qc/faces/f01s001/f01s001-12-t4-c1.face.json",
-            "judged_fraction": 0.754,
+            "face_json": "qc/faces/f01s001/f01s001-12-t3-c1.face.json",
+            "judged_fraction": 0.0,
             "kind": "clip",
-            "sha256": "2fb1b6db1831fa78b3b40ca739ba0c9de33bd89b20712e2bde91e42c0bf74cab",
-            "sheet": "qc/faces/f01s001/f01s001-12-t4-c1.faces.png",
+            "sha256": "e32ba43252fdf3a79a9d67414a48b9be7a3e656e9a4a2095fbf0d50df38376a1",
+            "sheet": "qc/faces/f01s001/f01s001-12-t3-c1.faces.png",
             "shot": 12,
-            "verdict": "review"
+            "verdict": "not judged"
           },
           "f01s001-13": {
             "expect_face": false,
@@ -6450,12 +5800,12 @@
           "f01s007-9": {
             "expect_face": true,
             "face_json": "qc/faces/f01s007/f01s007-9.face.json",
-            "judged_fraction": 0.0,
+            "judged_fraction": 1.0,
             "kind": "still",
-            "sha256": "00421c8c1e70513eb117bd94de5c43860f442f5962f53f0ad9ae02199d5f2d9d",
+            "sha256": "9833d5c487a4635977a31f7e60c426eceaf61f1a303068c056c1dac9a38fe7eb",
             "sheet": "qc/faces/f01s007/f01s007-9.faces.png",
             "shot": 9,
-            "verdict": "review"
+            "verdict": "pass"
           },
           "f01s008-1": {
             "expect_face": true,
@@ -7122,7 +6472,7 @@
             "face_json": "qc/faces/f01s012/f01s012-10.face.json",
             "judged_fraction": 0.0,
             "kind": "still",
-            "sha256": "d13da1c7c3f05483f9c647dbae75c8f0b5bbca85a85ff2d67234d9dfc9d1c42a",
+            "sha256": "ed51bf025d850ad7dc35d0fac1cfe18eb5b8780eaae9e3255f29696ecbd7d53a",
             "sheet": "qc/faces/f01s012/f01s012-10.faces.png",
             "shot": 10,
             "verdict": "review"
@@ -9660,6 +9010,8 @@
           "f01s001 shot 8 f01s001-8",
           "f01s001 shot 9 f01s001-9",
           "f01s001 shot 11 f01s001-11",
+          "f01s001 shot 12 f01s001-12-t3",
+          "f01s001 shot 12 f01s001-12-t3-c1",
           "f01s001 shot 13 f01s001-13",
           "f01s001 shot 15 f01s001-15",
           "f01s002 shot 1 f01s002-1",
@@ -9720,7 +9072,6 @@
           "f01s007 shot 5 f01s007-5",
           "f01s007 shot 6 f01s007-6",
           "f01s007 shot 7 f01s007-7",
-          "f01s007 shot 9 f01s007-9",
           "f01s007 shot 10 f01s007-10",
           "f01s007 shot 11 f01s007-11",
           "f01s008 shot 2 f01s008-2",
@@ -9903,7 +9254,7 @@
       },
       "film_score": {
         "accepted": false,
-        "film_sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+        "film_sha256": "c969a22245255c5f35f857bccbbfebebbdbe491e459f367cb08414899d29cecc",
         "score": 94.6
       },
       "gates": {
@@ -9945,7 +9296,9 @@
           "max_per_s": 1,
           "unplanned": []
         },
-        "hitches": [],
+        "hitches": [
+          50.25
+        ],
         "holds": [],
         "margin": {
           "f01s001": {
@@ -10117,7 +9470,12 @@
             "residual_ok": true
           }
         },
-        "new_info_gaps": [],
+        "new_info_gaps": [
+          [
+            50.25,
+            56.75
+          ]
+        ],
         "peak_silence": {
           "f01s001": -200.0,
           "f01s002": -200.0,
@@ -13037,6 +12395,12 @@
       "lra": 4.9,
       "lufs": -15.9,
       "motion_review": {
+        "f01s001-12-t3-c1": {
+          "contact_sheet": "film_clips/film-clips-thakurda-take3-1/clips/f01s001-12-t3-c1.contact.png",
+          "notes": "borderline isolated jump at frame 53: 5.2 = 5.4x the median, under the clear-fail level (6x and 3)",
+          "scene": "f01s001",
+          "shot": 12
+        },
         "f01s004-11-t2": {
           "contact_sheet": "film_clips/film-clips-8b4e5438/clips/f01s004-11-t2.contact.png",
           "notes": "difference spike at frame 15 looks like motion, not an outlier: 4.6x the median; difference spike at frame 17 looks like motion, not an outlier: 13.6x the median; difference spike at frame 27 looks like motion, not an outlier: 4.9x the median; difference spike at frame 32 looks like motion, not an outlier: 4.5x the median; difference spike at frame 36 looks like motion, not an outlier: 4.7x the median",
@@ -13154,10 +12518,10 @@
         }
       },
       "not_run": {},
-      "sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+      "sha256": "c969a22245255c5f35f857bccbbfebebbdbe491e459f367cb08414899d29cecc",
       "true_peak": -2.2
     }
   },
   "listening": "unassessed until the owner reviews the package",
-  "result": "pass"
+  "result": "fail"
 }

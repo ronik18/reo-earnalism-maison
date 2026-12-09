@@ -250056,6 +250056,18 @@
       },
       "path": "film/film-01/film-01.mp4",
       "sha256": "c969a22245255c5f35f857bccbbfebebbdbe491e459f367cb08414899d29cecc"
+    },
+    {
+      "bytes": 544648,
+      "kind": "qc_report",
+      "meta": {
+        "failed": [
+          "film-01:new_info",
+          "film-01:hitches"
+        ]
+      },
+      "path": "qc/report.json",
+      "sha256": "81f431abc624e9f56cb26e715f45ff08b14fd44eb6ecc72b7e40804ab6370662"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -270768,6 +270780,17 @@
       },
       "result": "film_scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-09T07:47:46.901274+00:00",
+      "detail": {
+        "failed": [
+          "film-01:new_info",
+          "film-01:hitches"
+        ]
+      },
+      "result": "fail",
+      "stage": "qc"
     }
   ],
   "ledger": "../allowance-ledger.json",
