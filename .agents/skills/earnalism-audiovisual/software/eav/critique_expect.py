@@ -14,7 +14,7 @@ SCHEMA = "eav.critique-expectations/1"
 PATH = Path(__file__).resolve().parents[2] / "references" / "critique-expectations.json"
 DIMENSIONS = ("voice", "score", "transitions", "picture", "retention", "packaging", "continuity", "captions", "labels")
 HOW = ("machine", "judged")
-MACHINE_CHECKS = ("shot_length_band", "loop_reuse", "voice_music_margin", "transition_gaps", "caption_cps",
+MACHINE_CHECKS = ("shot_length_band", "loop_reuse", "voice_music_margin", "transition_gaps", "score_variety", "caption_cps",
                   "hook_first_30s", "ending_line", "rubric_report", "retention_plan", "benchmark_targets")
 JUDGED_PREFIX = "judged:"
 # gates a threshold may name besides rubric.REFS (module constants that gate the same checks)

@@ -1,0 +1,33 @@
+{
+  "schema": "eav.lessons-registry/1",
+  "lessons": [
+    {"id": "LR-001", "date": "2026-12-09", "title": "One motif and one key under every scene",
+     "what": "Thakurda's 28 scenes were all scored in E phrygian although the arc held per-mood palettes (19 calm D dorian, 4 happy C ionian, 2 sad A aeolian, 3 angry E phrygian). compose.render read only arc.motif and score-arc --write-specs wrote the home tonic into every cue spec.",
+     "evidence": "production/audiovisual/thakurda/specs/*.cue.json all {\"tonic\": \"E\"}; critique round 2 root review: score_theme_fit fail",
+     "covers": ["score.variety", "score.theme_fit"], "gate": {"kind": "check", "ref": "score_variety"}, "status": "gated"},
+    {"id": "LR-002", "date": "2026-12-09", "title": "Per-scene palette is rendered, not only proposed",
+     "what": "The arc's scene palettes (tonic, mode, tempo) were written by the proposal and then never used by the renderer.",
+     "evidence": "compose.py render used arc['motif'] for every scene",
+     "covers": ["score.theme_fit"], "gate": {"kind": "test", "ref": "tests/test_compose.py::test_scene_motif_takes_the_scene_palette_and_keeps_the_leitmotif"}, "status": "gated"},
+    {"id": "LR-003", "date": "2026-12-09", "title": "Timing files read as shot plans",
+     "what": "retention.load_shot_plans took every *.json in film/<film>/shots, including the scene-timing files, so the timeline raised KeyError and shot-length, loop-reuse and transition-gap checks stayed not_run.",
+     "evidence": "retention.py load_shot_plans; critique round 2 findings not_run for three machine checks",
+     "covers": ["picture.pacing", "transitions.picture"], "gate": {"kind": "policy", "ref": "retention.load_shot_plans"}, "status": "gated"},
+    {"id": "LR-004", "date": "2026-12-09", "title": "A flock of small things is drawn as torn glitch shapes",
+     "what": "A still asking for a flock of pigeons over a palace came out as torn white shapes (Thakurda f01s001, 56 s).",
+     "evidence": "film-01.mp4 56.4 s; zoom frame checked by eye",
+     "covers": ["picture.premium"], "gate": {"kind": "lint", "ref": "L14"}, "status": "gated"},
+    {"id": "LR-005", "date": "2026-12-09", "title": "Words that ask for two exposures fuse two pictures",
+     "what": "A translucent fish over the old man (Thakurda f01s021, 1242 s) reads as a double exposure; a dissolve is the cut's job, not the still's.",
+     "evidence": "film-01.mp4 1242.2 s; zoom frame checked by eye",
+     "covers": ["picture.premium"], "gate": {"kind": "lint", "ref": "L15"}, "status": "gated"},
+    {"id": "LR-006", "date": "2026-12-09", "title": "Writing on walls, maps and charts is drawn as pseudo-text",
+     "what": "Handwritten pseudo-text on the wall beside an open chest (Thakurda f01s007, 425 s); on Bharat maps and papers positive rewording did not stop FLUX lettering (51 of 69 v3 winners still lettered).",
+     "evidence": "film-01.mp4 425.6 s; Bharat v3 blind reviews",
+     "covers": ["picture.premium"], "gate": {"kind": "lint", "ref": "L3"}, "status": "gated"},
+    {"id": "LR-007", "date": "2026-12-09", "title": "Lettering on maps survives positive prompt rewrites",
+     "what": "FLUX.1-schnell draws labels on maps whatever the positive wording; the cure is not more words. Open: decide a map route (hand-drawn vector maps, blank-map plates with real lettering added in post, or accept garble) before the next map shot is requested.",
+     "evidence": "Bharat Ch1 v3 chunks 1-2: 51 of 69 winners flagged for lettering by 2+ reviewers",
+     "covers": [], "gate": null, "status": "open"}
+  ]
+}

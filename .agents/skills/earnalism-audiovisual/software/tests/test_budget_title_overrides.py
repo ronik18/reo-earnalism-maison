@@ -28,12 +28,12 @@ class OverrideCapTests(unittest.TestCase):
         rates = json.loads((av / "rates.json").read_text(encoding="utf-8"))
         # owner, 4 Dec 2026: title cap set to US$10; the three overrides were raised to equal it (an override
         # below the title cap refuses every request)
-        # owner, 7 Dec 2026: thakurda's title cap is US$39.70 (owner 7 Dec 2026: US$20, US$26, US$34, US$35.20, US$35.80; owner 8 Dec 2026: US$39.70; owner 8 Dec 2026 "choose the quicker approach even if it needs cap raise": US$42.00; owner 8 Dec 2026 "unblock take3-2": US$48.00), month cap lifted to US$100 -- was inside the US$42.50 month cap
-        self.assertEqual(rates["modal_title_cap_usd_overrides"], {**{slug: 10 for slug in OVERRIDES}, "thakurda": 48.0})
+        # owner, 7 Dec 2026: thakurda's title cap is US$39.70 (owner 7 Dec 2026: US$20, US$26, US$34, US$35.20, US$35.80; owner 8 Dec 2026: US$39.70; owner 8 Dec 2026 "choose the quicker approach even if it needs cap raise": US$42.00; owner 8 Dec 2026 "unblock take3-2": US$48.00; the owner later raised it to US$52.00), month cap lifted to US$100 -- was inside the US$42.50 month cap
+        self.assertEqual(rates["modal_title_cap_usd_overrides"], {**{slug: 10 for slug in OVERRIDES}, "thakurda": 52.0})
         known = budget.known_title_slugs(av)
         for slug in OVERRIDES:
             self.assertEqual(budget.modal_title_cap(rates, slug, known), 10.0)
-        self.assertEqual(budget.modal_title_cap(rates, "thakurda", known), 48.0)
+        self.assertEqual(budget.modal_title_cap(rates, "thakurda", known), 52.0)
         self.assertEqual(budget.modal_title_cap(rates, "apad", known), 10.0)
         self.assertNotIn("modal-requests", known)   # a folder without record.json is not a title
 

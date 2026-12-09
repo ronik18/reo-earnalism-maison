@@ -120,3 +120,27 @@ def test_lint_default_args_unchanged():
          shot(2, 5, 10, "a ledger on a teak desk", move="drift")]
     assert shotlint.lint({"shots": s, "seconds": 10}) == shotlint.lint({"shots": s, "seconds": 10}, names=())
     assert [c for c, _ in shotlint.lint({"shots": s, "seconds": 10})] == ["L3?"]
+
+
+def _lint_subject(subject):
+    from eav import shotlint
+    sp = {"seconds": 5, "shots": [{"n": 1, "start": 0, "end": 5, "subject": subject, "layer": "a"}]}
+    return {c for c, _ in shotlint.lint(sp)}
+
+
+def test_l14_flags_a_flock_of_small_things_and_not_two_large_birds():
+    assert "L14?" in _lint_subject("a flock of white pigeons rising over the palace roof")
+    assert "L14?" in _lint_subject("a school of tiny fish under the water")
+    assert "L14?" not in _lint_subject("two large pigeons on a palace parapet")
+
+
+def test_l15_flags_two_exposure_words():
+    assert "L15?" in _lint_subject("a translucent fish over the old man in the room")
+    assert "L15?" in _lint_subject("the old man's face, superimposed with a river")
+    assert "L15?" not in _lint_subject("an old man seated in a room, a fish bowl on the table")
+
+
+def test_l3_flags_writing_on_a_wall_and_maps():
+    assert "L3?" in _lint_subject("handwriting on the wall beside an open chest")
+    assert "L3?" in _lint_subject("a map spread on a table")
+    assert "L3?" not in _lint_subject("a plain unlettered map spread on a table")

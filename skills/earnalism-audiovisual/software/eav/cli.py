@@ -11846,7 +11846,7 @@ def cmd_score_arc(args):
             music = scorearc.music_spec(arc, sid, float(sc["seconds"]))   # the seconds the quote and build price
         else:
             music = {"scene": sid, "seconds": secs, **({"edges": mine} if mine else {})}
-        files = {f"{sid}.music.json": music, f"{sid}.cue.json": {"tonic": motif["tonic"]}}
+        files = {f"{sid}.music.json": music, f"{sid}.cue.json": {"tonic": compose.scene_motif(arc, sid)["tonic"]}}
         if mine and route == scorearc.ROUTE_LOCAL:   # the stings are composed by the local route into music/<job>/
             files[f"{sid}.fx.json"] = {"foley": [
                 {"path": f"../music/{job}/{compose.edge_key(sid, e['kind'])}.wav", "at": round(e["at_s"] - start_of[sid], 6),

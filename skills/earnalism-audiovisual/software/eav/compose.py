@@ -340,6 +340,23 @@ def check_arc(arc, sid, seconds):
         raise ValueError("the arc has no motif (seed and degrees)")
 
 
+PALETTE_KEYS = ("tonic", "mode", "tempo_bpm")
+
+
+def scene_motif(arc, sid) -> dict:
+    """The motif scene `sid` is rendered in: the arc's leitmotif (its seed and degrees: the same notes in every scene,
+    so the film keeps one theme) in the scene's own palette (tonic, mode, tempo_bpm from arc["scenes"][sid]["palette"],
+    which scorearc.propose set from the scene's narration mood). An arc whose scene names no palette keeps the home
+    palette. The old render read only arc["motif"], so every scene of a film sounded in the home key and mode
+    (Thakurda: 28 scenes in E phrygian although 19 were calm D dorian, 4 happy C ionian, 2 sad A aeolian)."""
+    motif = dict(arc["motif"])
+    pal = ((arc.get("scenes") or {}).get(sid) or {}).get("palette") or {}
+    for key in PALETTE_KEYS:
+        if pal.get(key) is not None:
+            motif[key] = pal[key]
+    return motif
+
+
 def render(arc, sid, seconds, out_dir, kit=KIT, *, edges=None, job_id=None, input_zip_sha256=None) -> dict:
     """Render scene `sid`'s three stems (drone: tonic and fifth sustained; solo: the motif at tempo_bpm; phrase: the
     motif's last bar) of `seconds`, plus any of `edges` (scorearc.edge_cues rows) that belong to the scene, into
@@ -358,7 +375,7 @@ def render(arc, sid, seconds, out_dir, kit=KIT, *, edges=None, job_id=None, inpu
     out = Path(out_dir)
     if (out / "manifest.json").exists():
         raise FileExistsError(f"{out} already holds a render")
-    motif = arc["motif"]
+    motif = scene_motif(arc, sid)
     scale, pc = _scale(motif)
     k = _Kit(kit, blobs)
     out.mkdir(parents=True, exist_ok=True)
@@ -373,7 +390,8 @@ def render(arc, sid, seconds, out_dir, kit=KIT, *, edges=None, job_id=None, inpu
     source = k.source()
     licences = {f"{key}.wav": {"title": f"{key}.wav", "licence": OWNED, "author": "Earnalism",
                                "basis": {"rule": "owned-composition", "samples": k.record(used), "source": source,
-                                         "composer": COMPOSER, "seed": int(motif["seed"])}}
+                                         "composer": COMPOSER, "seed": int(motif["seed"]),
+                                         "palette": {key: motif[key] for key in PALETTE_KEYS}}}
                 for key, (_, used) in made.items()}
     (out / "licences.json").write_text(json.dumps(licences, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     outputs = {f"{key}.wav": sha for key, (sha, _) in made.items()}

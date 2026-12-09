@@ -150,7 +150,7 @@ def test_stems_are_pickable(tmp_path):
     compose.render(arc, SID, 12.0, tmp_path / "o", edges=edges)
     keys = _keys(arc)
     roles = {k: r for r, k in keys.items()}
-    tonic = arc["motif"]["tonic"]
+    tonic = compose.scene_motif(arc, SID)["tonic"]      # the scene's own palette, not the home key
     pick = cue.pick_stems(tmp_path / "o", tonic, roles)
     assert pick == keys
     pc = cue._tonic_pc(tonic)
@@ -539,3 +539,26 @@ def test_compose_refuses_a_sample_whose_read_bytes_differ(tmp_path, monkeypatch)
     with pytest.raises(ValueError, match="sha256 differs"):
         compose.render(arc, SID, SECONDS, tmp_path / "o")
     assert not (tmp_path / "o").exists()
+
+
+def test_scene_motif_takes_the_scene_palette_and_keeps_the_leitmotif(tmp_path):
+    arc = _arc(tmp_path)
+    arc["scenes"][SID]["palette"] = {"tonic": "A", "mode": "aeolian", "tempo_bpm": 54.0, "instrumentation": "x"}
+    m = compose.scene_motif(arc, SID)
+    assert (m["tonic"], m["mode"], m["tempo_bpm"]) == ("A", "aeolian", 54.0)
+    assert m["degrees"] == arc["motif"]["degrees"] and m["seed"] == arc["motif"]["seed"]   # one theme, new colour
+    assert arc["motif"]["tonic"] != "A" or arc["motif"]["mode"] != "aeolian"               # the arc itself is untouched
+    del arc["scenes"][SID]["palette"]
+    assert compose.scene_motif(arc, SID) == arc["motif"]                                    # no palette: the home one
+
+
+def test_two_moods_render_different_stems_and_record_the_palette(tmp_path):
+    a, b = _arc(tmp_path / "a"), _arc(tmp_path / "b")
+    a["scenes"][SID]["palette"] = {"tonic": "D", "mode": "dorian", "tempo_bpm": 60.0}
+    b["scenes"][SID]["palette"] = {"tonic": "C", "mode": "ionian", "tempo_bpm": 88.0}
+    ra = compose.render(a, SID, 8.0, tmp_path / "oa")
+    rb = compose.render(b, SID, 8.0, tmp_path / "ob")
+    assert ra["files"] != rb["files"]                  # same seed and seconds, different colour: different bytes
+    lic = json.loads((tmp_path / "oa" / "licences.json").read_text(encoding="utf-8"))
+    pal = next(iter(lic.values()))["basis"]["palette"]
+    assert pal == {"tonic": "D", "mode": "dorian", "tempo_bpm": 60.0}

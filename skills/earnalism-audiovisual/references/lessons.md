@@ -371,3 +371,23 @@ Verified this day (gate output, sheets and the full stills on disk):
 - **A stills job is bound to the scenes in its spec's `scenes` list; copy a spec, then set `scenes`.** Verified (8 Dec 2026): `stills-thakurda-defects2` for f01s022-6/8
   kept the copied list of the previous job (f01s019, 021, 023, 025), so its picks never reached scene f01s022, the gate judged the old stills and the run stopped on
   defects already redone; a rebuild job cost another round. `job` should refuse an item whose key is not in `scenes` (queued for root).
+
+## 9 Dec 2026: the critique's first sign-off attempt on Thakurda, and the registry that follows from it
+Root answered round 2 of the critique on the finished cut and it failed three judged items. Each became a registry entry
+(`references/lessons-registry.json`, read by `eav/lessons_registry.py`), so the fault has a gate and not only a paragraph here.
+- **One key under every scene (LR-001, LR-002).** All 28 scenes were E phrygian although the arc held per-mood palettes (19 calm D
+  dorian, 4 happy C ionian, 2 sad A aeolian, 3 angry E phrygian). `compose.render` read only `arc["motif"]`; `score-arc --write-specs`
+  wrote the home tonic into every cue spec. Now `compose.scene_motif(arc, sid)` keeps the arc's leitmotif (seed, degrees: one theme
+  in every scene) and takes tonic, mode and tempo from the scene's palette; the spec's tonic is the scene's; the licence basis records
+  the palette; the critique check `score_variety` (expectation `score.variety`) fails a film whose cue tonics differ from the arc's
+  palettes, or a film of 8+ scenes with one key and no arc. Re-scoring a finished film needs the owner's confirmed arc
+  (`make-confirm --slot score_arc`), then `job music --local` per scene (0 CU, 0 US$), import, cue pick, remix.
+- **A loader that read the wrong files (LR-003).** `retention.load_shot_plans` took every `*.json` of `film/<film>/shots`, the
+  scene-timing files included, so the timeline raised KeyError and three machine checks stayed not_run. A check that is not_run
+  for an input that exists is a defect in the check: look at why before reading it as "nothing to measure".
+- **Pictures (LR-004, LR-005, LR-006).** A flock of pigeons draws torn white shapes (L14); words that ask for two exposures fuse two
+  pictures (L15); writing on walls, maps and charts draws pseudo-text (L3, words added). Open (LR-007): FLUX.1-schnell letters
+  maps whatever the positive wording says, so a map route is owed before the next map shot.
+- **Rule for every future round.** The critique report lists `lessons_owed`: the failing expectation ids no gated lesson covers. Root
+  adds the entry (with a gate that resolves; `tests/test_lessons_registry.py` fails a gate that does not) before the next round.
+  An open lesson is a promise, listed by `lessons_registry.open_lessons()`, never a gate.

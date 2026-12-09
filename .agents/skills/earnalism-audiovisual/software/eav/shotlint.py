@@ -16,6 +16,10 @@ changes a hard rule. Each line is a measurable proxy; the reviewer still looks a
   L12 a face or a real person's likeness is requested (a face word, or any whole name token of 4+ letters of a named real person)
   L13 a spoken clause of a shot that has a `depicts` list has no entry naming the visible element that shows it (eav/depicts.py;
       opt-in: nothing is reported for a film in which no shot has `depicts`)
+  L14 a flock, swarm, school or crowd of small things (pigeons, birds, fish, bees, coins, lamps) in a still: FLUX draws torn white
+      shapes, not birds (Thakurda f01s001, 56 s); draw two or three large ones, or the empty sky they left
+  L15 a word that asks for two exposures in one still (translucent, ghostly, superimposed, overlaid, double exposure, fading into,
+      dissolving into, see-through): FLUX draws both pictures fused (Thakurda f01s021, 1242 s); a dissolve between two shots is the cut's job
 L8-L11 (5 Dec 2026) come from the faults the 24 independent reviews of f01s006-f01s028 raised again and again; see
 references/lessons.md.
 """
@@ -25,7 +29,13 @@ from . import depicts
 
 LETTERED = ("ledger", "ledgers", "petition", "letter", "letters", "sign", "signboard", "newspaper", "label", "inscription",
             "inscribed", "page", "pages", "book", "books", "cheque", "cheques", "document", "documents", "banner", "poster",
-            "numerals", "figures", "deed", "deeds", "scroll", "receipt", "receipts")
+            "numerals", "figures", "deed", "deeds", "scroll", "receipt", "receipts",
+            "writing", "handwriting", "handwritten", "scribbles", "script", "map", "maps", "chart", "charts", "calendar")
+CROWDS = (r"(?:flock|flocks|swarm|swarms|school|schools|cloud|clouds|crowd|crowds|hundreds|dozens|scatter|scattered|"
+          r"many|rows) (?:of )?(?:small |tiny |white )?(?:pigeons?|birds?|doves?|crows?|fish|fishes|bees|insects|moths|sparrows|coins|"
+          r"lamps|diyas|petals|leaves)")
+TWO_EXPOSURES = ("translucent", "ghostly", "ghost", "superimposed", "overlaid", "overlay", "double exposure", "see-through",
+                 "fading into", "dissolving into", "transparent", "semi-transparent", "spectral")
 PLAIN = ("plain", "unlettered", "blank", "unmarked", "ruled", "no lettering", "cloth-bound", "red-lined", "illegible")
 FLAME = ("lamp", "lamps", "flame", "flames", "candle", "torch", "bonfire", "wick", "wicks")
 NO_FLAME = ("snuffed", "unlit", "dry", "extinguished", "out", "not yet lit", "dark")
@@ -95,6 +105,10 @@ def lint(sp, names=()) -> list:
             out.append(("L8?", f"shot {s['n']}: a negative word in the picture (say what is there, not what is not)"))
         if _has(subj, GARBLE) or HAND_FACE.search(re.sub(r"[^a-z ,.;-]", " ", subj.lower())):
             out.append(("L10?", f"shot {s['n']}: a reflection, mirror or hand to the face: the still will garble it"))
+        if re.search(CROWDS, re.sub(r"[^a-z ]", " ", subj.lower())):
+            out.append(("L14?", f"shot {s['n']}: a flock, swarm or crowd of small things: FLUX draws torn shapes, not birds or fish; draw two or three large ones, or the empty place they left"))
+        if _has(subj, TWO_EXPOSURES):
+            out.append(("L15?", f"shot {s['n']}: asks for two exposures in one still (translucent, ghostly, superimposed ...): FLUX fuses both pictures; use a dissolve between two shots"))
         if _has(subj, FACE_WORDS) or _has(subj, tokens):
             out.append(("L12?", f"shot {s['n']}: asks for a face or a real person's likeness (documentary craft draws maps, papers, objects and silhouettes)"))
         if 0 < i < len(shots) - 1:

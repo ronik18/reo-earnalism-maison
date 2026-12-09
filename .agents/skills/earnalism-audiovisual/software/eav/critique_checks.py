@@ -75,6 +75,18 @@ def load_facts(root, film) -> dict:
         facts["paths"]["vtt"] = rel(vtt)
     except OSError:
         pass
+    cues = {}
+    for p in sorted((root / "specs").glob("*.cue.json")):
+        doc = _json(p)
+        if isinstance(doc, dict) and isinstance(doc.get("tonic"), str):
+            cues[p.name[: -len(".cue.json")]] = doc["tonic"]
+    if cues:
+        facts["cue_tonics"] = cues
+        facts["paths"]["cue_tonics"] = "specs"
+        arc = _json(root / "make" / "inputs" / "score-arc.json")
+        if isinstance(arc, dict) and isinstance(arc.get("scenes"), dict):
+            facts["score_arc"] = arc
+            facts["paths"]["score_arc"] = "make/inputs/score-arc.json"
     rep, sha, side = rubric.read_report(root, target)
     if rep is not None:
         facts["rubric"] = rep
@@ -206,6 +218,38 @@ def transition_gaps(facts) -> Check:
     return _mk("transition_gaps", "transitions", PASS, f"{len(bounds)} scene boundary(ies) clean", thr, ev, note)
 
 
+# ---------------------------------------------------------------------------------------------- score
+SCORE_MIN_SCENES = 8       # a film shorter than this may keep one key
+
+
+def score_variety(facts) -> Check:
+    """The film's score changes with its scenes: each scene's cue tonic is its arc palette's tonic (so a calm D dorian
+    scene and an angry E phrygian one do not sound alike), and, with no arc, a film of SCORE_MIN_SCENES or more scenes
+    does not sit in one key throughout. Catches the Thakurda cut (28 scenes, one E phrygian motif, arc palettes
+    D/E/C/A never rendered). Reads specs/<scene>.cue.json and make/inputs/score-arc.json."""
+    thr = {"min_scenes_for_one_key": SCORE_MIN_SCENES}
+    cues = facts.get("cue_tonics")
+    if not cues:
+        return _no("score_variety", "score", thr, "specs/<scene>.cue.json files")
+    arc, ev = facts.get("score_arc"), _paths(facts, "cue_tonics", "score_arc")
+    if arc:
+        pal = {sid: (v.get("palette") or {}).get("tonic") for sid, v in arc["scenes"].items() if sid in cues}
+        bad = sorted(sid for sid, t in pal.items() if t and t != cues[sid])
+        want = {t for t in pal.values() if t}
+        if bad:
+            return _mk("score_variety", "score", FAIL,
+                       f"{len(bad)} of {len(pal)} scene(s) are scored in a key other than the arc palette's "
+                       f"(cue tonics {sorted(set(cues[s] for s in bad))}, arc {sorted(want)}); first: {', '.join(bad[:4])}",
+                       thr, ev, "render each scene in its palette (compose.scene_motif) and rewrite its cue spec")
+        return _mk("score_variety", "score", PASS, f"{len(pal)} scene(s) in their arc palette's key ({len(want)} key(s))",
+                   thr, ev)
+    keys = set(cues.values())
+    if len(cues) >= SCORE_MIN_SCENES and len(keys) == 1:
+        return _mk("score_variety", "score", FAIL, f"all {len(cues)} scene(s) are in one key ({next(iter(keys))})", thr, ev,
+                   "no score arc to compare: vary the key and mode with the scene mood")
+    return _mk("score_variety", "score", PASS, f"{len(keys)} key(s) over {len(cues)} scene(s)", thr, ev)
+
+
 # ---------------------------------------------------------------------------------------------- captions
 def caption_cps(facts) -> Check:
     lang = facts.get("lang") or ""
@@ -283,7 +327,7 @@ def benchmark_targets(facts) -> Check:
                "targets observed in the owner's references, proven: false; a pass predicts nothing")
 
 
-CHECKS = {f.__name__: f for f in (shot_length_band, loop_reuse, voice_music_margin, transition_gaps, caption_cps,
+CHECKS = {f.__name__: f for f in (shot_length_band, loop_reuse, voice_music_margin, transition_gaps, score_variety, caption_cps,
                                   hook_first_30s, ending_line, rubric_report, retention_plan, benchmark_targets)}
 
 
