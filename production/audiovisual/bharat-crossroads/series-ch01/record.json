@@ -264722,6 +264722,618 @@
       },
       "path": "film/film-01/shots/f01s009.timing.json",
       "sha256": "c02de76e25dc4f565dbad55265438632cf5b24b7eb7bec0ebc9d0d2e152ba24b"
+    },
+    {
+      "bytes": 3175,
+      "kind": "scene_timing",
+      "meta": {
+        "scene": "f01s024",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s024.timing.json",
+      "sha256": "8b1388a6350b5f546cbf7954e0d293f76773759807d154171aa95d962cfbd417"
+    },
+    {
+      "bytes": 7239580,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s001.wav",
+      "sha256": "bb2e73eec1787409472d306504932196bd5c719f03969c4c52befcee5472d10f"
+    },
+    {
+      "bytes": 3812,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s001.passages.json",
+      "sha256": "577189e5e6b2b8b7ec1d48707eb9086a97e805e8a483563cfa40424585b80feb"
+    },
+    {
+      "bytes": 4432456,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s002.wav",
+      "sha256": "648b202f6690346434bd5d40978b1d2c52bd87c40096aaa7eb592592fe9466c2"
+    },
+    {
+      "bytes": 2755,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s002.passages.json",
+      "sha256": "1da654b7b186cc536929a644228a351b65a992bfc3bf873824fd5f0e463e322f"
+    },
+    {
+      "bytes": 4995720,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s003.wav",
+      "sha256": "d41ec9d54e45ddc82829ce93cd0837b4a3fd3a692e9188c30dbeb5b5c16a348b"
+    },
+    {
+      "bytes": 2839,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s003.passages.json",
+      "sha256": "0d34b9e88cabb61c3df785a6fbfa0fb20d3a234a0c536384cdfbc81dc785cc73"
+    },
+    {
+      "bytes": 3502988,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s004.wav",
+      "sha256": "02cec4b57489bc9580d164f8c28934a68ab03a62b6ee6e5bf8b91c67d81f5cb7"
+    },
+    {
+      "bytes": 2628,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s004.passages.json",
+      "sha256": "000462914275aa862c91206dbc573340ae4f2733e70340f366064333fd9278fc"
+    },
+    {
+      "bytes": 5844048,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s005.wav",
+      "sha256": "4100179c27c04463796cd234e58fd9a150a74878b69fa555c7aa858f6b1ff206"
+    },
+    {
+      "bytes": 3695,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s005.passages.json",
+      "sha256": "77874a19f2821e4336f59e32f44fc97450315e99d925a2c2ce3a107c5536a06b"
+    },
+    {
+      "bytes": 5157942,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s006.wav",
+      "sha256": "d9587e4bc16902fb9114cedc176c29ea6c9143964ce254a24a4cea69d4af1bf0"
+    },
+    {
+      "bytes": 3594,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s006.passages.json",
+      "sha256": "95e739d0b71dd3e4ed40ede4276e6127e4416bf85acc358b063675d45fd70e38"
+    },
+    {
+      "bytes": 5360758,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s007.wav",
+      "sha256": "96a54b5e03315c8e9144a2ac35ff450faec44e75dc95f94156241ffafc51d025"
+    },
+    {
+      "bytes": 3613,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s007.passages.json",
+      "sha256": "eccf98a73ccb5050cdbff12127e3433991e7803ff9b0a7c6fcf739f80b338827"
+    },
+    {
+      "bytes": 4022522,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s008.wav",
+      "sha256": "06dd1678b440d3a0744cd6a8070eea6c0e805a298038e528418bb8a702a86b78"
+    },
+    {
+      "bytes": 2697,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s008.passages.json",
+      "sha256": "8747e0bf2ac6a879109e2511143cfee54143b8832f17bc9d0f57875d300e8e66"
+    },
+    {
+      "bytes": 3631590,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s009.wav",
+      "sha256": "c7e6a0040123c156dc37169856fb5321019a4c91f1c2126b9689fdec846da34f"
+    },
+    {
+      "bytes": 2651,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s009.passages.json",
+      "sha256": "a5e704d5ccd13c33333e92044e59b3272635300089f1d7ffbf5ab86776fddb7a"
+    },
+    {
+      "bytes": 4269186,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s010.wav",
+      "sha256": "647b294d6ae41bed8d42e41802e45c76325e9d09b2c0539792149a976c33b0ec"
+    },
+    {
+      "bytes": 2717,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s010.passages.json",
+      "sha256": "0492f072a4dcc6099e117d4dfa2777e3237387b908a63a11120ee893b73a87f4"
+    },
+    {
+      "bytes": 4138578,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s011.wav",
+      "sha256": "66c242f990e6d29f349b4e1437281130de4a7119a84becf67c148e3ddea8e20b"
+    },
+    {
+      "bytes": 2720,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s011.passages.json",
+      "sha256": "c133dc955d8688a30e3cebd0c421dc5b18ef3fcf5516b36905f8d1c33de4b9f3"
+    },
+    {
+      "bytes": 5440536,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s012.wav",
+      "sha256": "d0cf78407bc9d304c9bce26341c3cddd84e7ae1ef20ede2c20d3b4e92bef444c"
+    },
+    {
+      "bytes": 3666,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s012.passages.json",
+      "sha256": "c2ae8a4c8b260174bf9fc342a5b664041b190b580ecd1ee4d383b7525eefce7a"
+    },
+    {
+      "bytes": 5628676,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s013.wav",
+      "sha256": "df6aa905d98c1ae2d0d7f83ba60a35e64215533cdc0f1b640834da4ac414c715"
+    },
+    {
+      "bytes": 3656,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s013.passages.json",
+      "sha256": "27ac7707b8dd93e1a40e0f47e018497c32e8944ceb1de430c1bc1d5ffa71e59e"
+    },
+    {
+      "bytes": 6782862,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s014.wav",
+      "sha256": "ce5574f48cf4fb6f41a488698718cc11a1cdd44d6edadf0348ddbd2a7eae41aa"
+    },
+    {
+      "bytes": 3842,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s014.passages.json",
+      "sha256": "90661671b2f46a9fa64d6e825b62de1a373845e938c99d52833cda203c7d2ac1"
+    },
+    {
+      "bytes": 7304870,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s015.wav",
+      "sha256": "6bc1ec13c219f37266be892819fd0edd2cb938ce57f9562db1ca866b5f0c9ad1"
+    },
+    {
+      "bytes": 3901,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s015.passages.json",
+      "sha256": "8725be81ba584e2ee1ec93a55498c3ce65878ed1ba3a52e2fc8f1e82ef0e0afc"
+    },
+    {
+      "bytes": 3258810,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s016.wav",
+      "sha256": "b59c67affd435df907b6e08a2aeda5e80272d363ced4af3433585bfe90901c06"
+    },
+    {
+      "bytes": 2587,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s016.passages.json",
+      "sha256": "feb978ffa01ed5d0a97f4c52ffda52f494092e3afcf1c69e990a569f3e0ddab5"
+    },
+    {
+      "bytes": 4227848,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s017.wav",
+      "sha256": "8192f59a54ed3671bc54d3679920233c6249a6d7ef17b8a9d72bf597812c9492"
+    },
+    {
+      "bytes": 2716,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s017.passages.json",
+      "sha256": "465090588fe3cedb64a336ab94126121ba7d3e936ab42628d9839d5f9f34aef1"
+    },
+    {
+      "bytes": 4754320,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s018.wav",
+      "sha256": "3170d4aed401ba1874129875f908dff553f77d92200e554570de6454e3acd61e"
+    },
+    {
+      "bytes": 2814,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s018.passages.json",
+      "sha256": "e8481dada2c72928613c7cd75204629e34ce90674a10c6ec5511a240c4cb0ded"
+    },
+    {
+      "bytes": 6465772,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s019.wav",
+      "sha256": "64e504f988a86aab7ddbd5ed01160a008669093ba0de651fd486dbd67ac08955"
+    },
+    {
+      "bytes": 3767,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s019.passages.json",
+      "sha256": "d1f2711506c1da51a5291292989dbcdc119a97dccdeb6dfb0471ba9879055059"
+    },
+    {
+      "bytes": 3228574,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s020.wav",
+      "sha256": "1f6b52e55c592ba8a7e79e7bd639c9208e900e8e53c64af8cb980bea100e1253"
+    },
+    {
+      "bytes": 2563,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s020.passages.json",
+      "sha256": "a9289679a87f4971c7dbacd27681ba5b996e96fa3fe2e4efe5153f4da39a60ff"
+    },
+    {
+      "bytes": 4453994,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s021.wav",
+      "sha256": "90ebb83c0946408e3331ed5ed7e10c4b8e69e3a5103c125f3a058fdbb3e3e37c"
+    },
+    {
+      "bytes": 2748,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s021.passages.json",
+      "sha256": "2294eeb51f792cda9cbec49462ea91a710adb739794f694e0193d0d145068559"
+    },
+    {
+      "bytes": 4719446,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s022.wav",
+      "sha256": "3e4b98ccfa7c1ad728688475f3775769f24f31c72b4ac6199ff15e68fed9ca7b"
+    },
+    {
+      "bytes": 2787,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s022.passages.json",
+      "sha256": "122c93f1d73e4c3ea73a78ec83c1c620cb2d77fe9a4b5f830d8ad71fea86a086"
+    },
+    {
+      "bytes": 4690440,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s023.wav",
+      "sha256": "ac02cf747b9b183280777483a022c75b81b579c23561b75e4fd9cccaedd0c142"
+    },
+    {
+      "bytes": 3557,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 3,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s023.passages.json",
+      "sha256": "42909267f6393241f05b0e6815c7fbf7af5c29e824377c5c464c5ca5d587083d"
+    },
+    {
+      "bytes": 2685700,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 1,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s024.wav",
+      "sha256": "df665b68500fb70012329da0afc2b1182afd40432b8bf511455083a5367523c1"
+    },
+    {
+      "bytes": 1772,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 1,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s024.passages.json",
+      "sha256": "7f34ff80b8db2680a83feb7ef7b13110db7cb7620e288dd32ff6928605d50927"
+    },
+    {
+      "bytes": 3531164,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s025.wav",
+      "sha256": "e7fb3538ebb68a387e77f5ae5099a14167b6821f6eb059c179c67b141ef35b34"
+    },
+    {
+      "bytes": 2574,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s025.passages.json",
+      "sha256": "68a42a20a9de71049be1a7e30ca01db856139543429132eb2b379b6651046e9c"
+    },
+    {
+      "bytes": 3430372,
+      "kind": "scene_voice",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s026.wav",
+      "sha256": "ad637508e2b4361094ff2e55e9ea30afc1d42732f8b17a00dc9cf090c3cc13de"
+    },
+    {
+      "bytes": 2613,
+      "kind": "passage_manifest",
+      "meta": {
+        "model": "eleven_v4",
+        "passages": 2,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "path": "film/film-01/voice/f01s026.passages.json",
+      "sha256": "103bd9c430af700170bc81e7f956df7788c47bfde61950da889a961c9718f9fe"
+    },
+    {
+      "bytes": 6760,
+      "kind": "scene_timing",
+      "meta": {
+        "scene": "f01s001",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s001.timing.json",
+      "sha256": "babc80e6ac20de132db05903b0aa1d906c5846adbe509068e306a90dc9013d7f"
+    },
+    {
+      "bytes": 4211,
+      "kind": "scene_timing",
+      "meta": {
+        "scene": "f01s002",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s002.timing.json",
+      "sha256": "6ff98a053fa5c85fc69eeeb5c9b2bfb6da16f926437e769c42533257505f089d"
+    },
+    {
+      "bytes": 4996,
+      "kind": "scene_timing",
+      "meta": {
+        "scene": "f01s003",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s003.timing.json",
+      "sha256": "7cc37648370b78d883d2b357e9d5074f7cfe0b6b819f8066506700f27197029b"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -276158,6 +276770,182 @@
         }
       },
       "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-09T18:20:54.147095+00:00",
+      "detail": {
+        "accepted": {},
+        "credits": 16685.0,
+        "failed": {},
+        "failed_passages": [],
+        "joined": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "model": "eleven_v4",
+        "retime": true,
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "skipped_hand_placed": [],
+        "takes": {
+          "f01s001-p01": "58aaa210a020aba1addd1200858e4ed35d1da75b236867f653630e3fb197922d",
+          "f01s001-p02": "b7820c088f93bd202a43e69c11eee42f12da9717301b70db80fbbdb271f56b5d",
+          "f01s001-p03": "1e9a1ecd2becbad5511ebb4f58c6f390024448b1c2c7f69e1e380fbec633727e",
+          "f01s002-p01": "3735d702882f764941bcba3f5dc1026c68f3760cb19485bbfd4fb856eff86879",
+          "f01s002-p02": "edbd182a8318bc8efa5b761270c8bbf4e2e7e36e076e4da735aad46b2a27de6f",
+          "f01s003-p01": "2706c4567c8e15a84b8349bb060d7b60494797e360f87099fd40f0442bcac517",
+          "f01s003-p02": "582d4c5de86d51c3804c8fb8870da6d7ea7830409ea3ddaceba12d22d45db9cb",
+          "f01s004-p01": "22f17520ffb8f865a37bb4fb8e2215e02f2412734087722471905495d77a2761",
+          "f01s004-p02": "5f2aeb1743652e7eafd7d65646ad4f4a5b0845b94104c1162cfcec020cb25f9e",
+          "f01s005-p01": "9561836aad0e3610f8b80a95c6bb134f7e7a416c09c16e222fcde75d504bcbcd",
+          "f01s005-p02": "4740c34a516201c4e44ea943f58ae21abe610fe105fd0e10149d056059e1af4b",
+          "f01s005-p03": "be56e9115bfe5e19ec964734baceb4d08d31fcbe473c8c1c02482ca4342c5442",
+          "f01s006-p01": "5bc649b974bf4dfacf94b4fc823ac46614634d186837e885fdcb9fcad832e45d",
+          "f01s006-p02": "bb361b656bc58b7d8fc9ce9887a4b5edf5c3a1beab54df3df6472392a69025ae",
+          "f01s006-p03": "eff4bf58cf9c929fa936e66985b249c63f6c2afc404884f5042ce72299710a7d",
+          "f01s007-p01": "276a7a5ee3d4888eb101bff3e066f40395b3c646977ddefc045179fbe90739ee",
+          "f01s007-p02": "f8d0cde0bb0e04031ed9a48ec13ac2b16a4d86d705bdcbb6a61c246866130a92",
+          "f01s007-p03": "657169ba77ecf14fb10de152280998c116b8e5c90d683fedc7820cbf72683479",
+          "f01s008-p01": "5266f9ff3f995f6b02e7f4ef221e41cea9e384f0d8377e59c7d4169176cc4259",
+          "f01s008-p02": "255b66954cc0bb1c090ac58f2c3d002a5a6d04dc55bf6fac2751d93a545fe936",
+          "f01s009-p01": "03a0374b4921682b3d7b31d3273217f17373a063150c86390e483c71333ab5a1",
+          "f01s009-p02": "a942bc6054eedb7cfe406606abd8f218f168270ffe83cfb1bcd2ca9a597d2100",
+          "f01s010-p01": "0d541f086b9cb907cf09b83ac16e2de04fc132b0cc6b6de29150f1fde6768a95",
+          "f01s010-p02": "fc3d49743e50ef9edcaa99571fe526e90897244be1600146e9a1ef0628d82e67",
+          "f01s011-p01": "75571b435c6857b7a1a4de9135ab3410c489f3e2488401bf9258d9faee8e925e",
+          "f01s011-p02": "22fcc17f3ac546b8e3dd9bfdce04aa00ff68b3d2775c0051434023bc4545a476",
+          "f01s012-p01": "45d506732268ad81762a581d4333bb0f9c3f90b7ef4ccd83315174978e5b9445",
+          "f01s012-p02": "45c241f7be7f796de9f994c490e82231f3eb02a996e4224b7de181b8f11925f8",
+          "f01s012-p03": "1b0bb6c0d1a1632fdd5146d5c98352e72cd2a478f3f8f608ff8e4f4ba8e7bddd",
+          "f01s013-p01": "9034bf7a77b801487ff2e73dad1248b3c7cf15dbf7b11a7ea591bbceb0733460",
+          "f01s013-p02": "fd712e9187766af923f6ef5ccc09e83df27da74505163b8b34a1d71be15d33d9",
+          "f01s013-p03": "1cfd585334de3d9cfa51cdf68abd52021b17d627a48084f76d10c0bd4292889c",
+          "f01s014-p01": "431b937714d0ca83c6c5d284c7cbad29132fea217410215d11ed7d0ed2c1dc09",
+          "f01s014-p02": "77f1b80fa81740849a5aeb9221afd99c545f7e629bd3b0fc84b9fa0c46e08c3b",
+          "f01s014-p03": "3c1ebdf8d181f708f137420175fa30d2155bbbffc463b4f24b97fd7edc46cde0",
+          "f01s015-p01": "386284c484c63177baf996dd012e6c4471411752f0f0ad1eaef2acc1f0f2c327",
+          "f01s015-p02": "99dbcf84f57321845eab377c5ddfaa231fa91105a927d139617bb66a4ebbbfe2",
+          "f01s015-p03": "2afa2b9e31cad7fed7d46d593ec329f8a946c0e3934f964d81883f9bc422beec",
+          "f01s016-p01": "e0e57bbacc2ca76bfe58f0e35197315d30019d00eb9bca3523ae5cd2bd678fe8",
+          "f01s016-p02": "6177d05500f4f2ffe009d711d0561209b8b235dc5b627678fd51a7d16942bf35",
+          "f01s017-p01": "204e98b531c38e35a9af871a7e106c5eabaabcd08ae700082efe0e81a2750537",
+          "f01s017-p02": "8b7b5eb5f84316ae2be2868aa588bc46504e73ac561edc05cf64de43485b463b",
+          "f01s018-p01": "1d64b2db7221d1a6ce01adcb0910f6bae7eda0588b332e3771700aec3acc6b5a",
+          "f01s018-p02": "dae772dabf312a2021f06ce029dde7efa383b43cac57822d25a9fa014f63145e",
+          "f01s019-p01": "129dad461c41a1a2a007c122e7c5779b72cecc33f150c1ea1ce83aac1ae08db1",
+          "f01s019-p02": "7cdfc2b241bca17d703ff5d338041b0d3087e3970323263bbfb3552a7fa6a43a",
+          "f01s019-p03": "a7e65691d7847c5cbbe8b3b87a9a4fea09245f4d2ebcbdf83f0b27cca84a4f77",
+          "f01s020-p01": "b304a0c6f95387196283626191f5c32eee0562f76224bcbb307616252d83ab7c",
+          "f01s020-p02": "f4d244430c21e70f7d63d7a5db5d6cc85e1fcdaa2a00159cf333a17c5f8f04d5",
+          "f01s021-p01": "8403ac39901160e6fc997d3eb86d08eba375059103bc43ad27e83702868c66b6",
+          "f01s021-p02": "395e68205ab5ebee513df22f9c9f9585f4a3c8ce0d789abb3945288846188e3f",
+          "f01s022-p01": "5e666dd6a8cfe14902ae0f786239e30ed03ca7cc3705675b62557f7b3d7b6dd6",
+          "f01s022-p02": "c061345f89daf0448ac4f1cf078ddccc1654587b89ec54d51cd7453c7ae7b174",
+          "f01s023-p01": "3d3361b6d5f92e811e0335a131230e20136a55585f8ca8c193a3557c824da984",
+          "f01s023-p02": "25b0aa9f7cca9b0103854c27ddf34b4bfe58077c16b0745194b73c281b482b1c",
+          "f01s023-p03": "c296c9043eaf63da0fd45a9da2981c6a34bc144ec609e453da1b0d5cb7487977",
+          "f01s024-p01": "5a5739fcc96f497bdb199e410787046b50d522ffd2c666585d859849a5898983",
+          "f01s025-p01": "973760eec017b743776f01e17d780f8a90a99c7396cce3f5c72025366bf5ba4b",
+          "f01s025-p02": "084902e35fec04544ceb452c163d4515367457174d4d0e91905b5cd63c043140",
+          "f01s026-p01": "8a04559b6d30d9ee7409649e90cce5d4397aa16744b2f74cf5863d342212a1ab",
+          "f01s026-p02": "e76085fae9c0dfa71b443edaaef1abc64fe515bc3a53a5beeed3783cf9f981ef"
+        },
+        "target": "film-01",
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "result": "passages_checked",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-09T18:21:19.253419+00:00",
+      "detail": {
+        "engine": "elevenlabs",
+        "model": "eleven_v4",
+        "passages": 61,
+        "retime": true,
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "target": "film-01",
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "result": "passages_joined",
       "stage": "import"
     }
   ],

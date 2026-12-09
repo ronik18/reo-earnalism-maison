@@ -1,28 +1,28 @@
 {
-  "cps": 14.0,
-  "credits": 771.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 58.362,
+    "duration": 58.631,
     "lead_in_s": 0.85,
     "offsets": [
-      0.7967,
-      25.3556,
-      45.038
+      0.786,
+      24.9693,
+      45.2454
     ],
     "passages": 3,
     "seams": [
       {
-        "at": 25.11,
+        "at": 24.724,
         "length_s": 0.491
       },
       {
-        "at": 44.746,
+        "at": 44.953,
         "length_s": 0.584
       }
     ],
-    "speech_end": 56.362,
+    "speech_end": 56.631,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -33,11 +33,11 @@
       "plain": "The tragedy of 1962 was that many of these arguments became clear only after men had died. Before that humiliation, Nehru’s foreign policy had known moments of undeniable stature. During the Suez Crisis of 1956, India opposed the Anglo-French-Israeli intervention in Egypt, aligning its rhetoric with anti-colonial principle.",
       "retimed": "film/film-01/voice/passages/f01s013-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "0501262d72c91b6c77449acb94884aa330afda8f11262acaafb99118ceff7f8d",
+      "retimed_sha256": "761bef423225998aa759bba476bad267876fc1a1114522907369ead534990264",
       "script": "film/film-01/voice/passages/scripts/f01s013-p01.txt",
       "script_sha256": "4ea22e81982a6ec806a8585b2ceedd55ad5665a2425fd52a351184edfdced5dc",
       "take": "film/film-01/voice/passages/takes/f01s013-p01.mp3",
-      "take_sha256": "ae029b16052f6caecb3bb3ebf234776588058e82fd8c4494cd416acf4745b04b",
+      "take_sha256": "9034bf7a77b801487ff2e73dad1248b3c7cf15dbf7b11a7ea591bbceb0733460",
       "voicecheck": "film/film-01/voice/passages/f01s013-p01.voicecheck.json"
     },
     {
@@ -45,11 +45,11 @@
       "plain": "Yet the same year, India’s response to Soviet intervention in Hungary was more guarded, creating the charge that non-alignment was not always equidistance but sometimes selective caution. Nehru’s defenders saw the pressures of geography, military weakness, and Cold War dependence.",
       "retimed": "film/film-01/voice/passages/f01s013-p02.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "ccb1628d78b87dc3f9b1ffbf76599b498d933098008aab736ac56eba33364538",
+      "retimed_sha256": "ceb44444c000eeec8a37281a7080af486eb1e4a47aecf5453c1966b625d8adb3",
       "script": "film/film-01/voice/passages/scripts/f01s013-p02.txt",
       "script_sha256": "cff9433e07bcd7d1f4073ed61756ab67d50efa84100ce5dc42fbb300c52eaefe",
       "take": "film/film-01/voice/passages/takes/f01s013-p02.mp3",
-      "take_sha256": "34311571f0a397fc4b2246150e2151342ced73675a9312b96b465044c426db22",
+      "take_sha256": "fd712e9187766af923f6ef5ccc09e83df27da74505163b8b34a1d71be15d33d9",
       "voicecheck": "film/film-01/voice/passages/f01s013-p02.voicecheck.json"
     },
     {
@@ -57,11 +57,11 @@
       "plain": "His critics saw moral asymmetry. The charge would follow India’s foreign policy for decades: could a postcolonial state speak universally while calculating locally?",
       "retimed": "film/film-01/voice/passages/f01s013-p03.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "151fa1ff15462e1e5ecd4668471475e008a8b4fa8df1fefbeb0412892c66db50",
+      "retimed_sha256": "6d4819f0a7203f1d33948b4b810b8df269b78bb8c0645d320f0a143245b47e8d",
       "script": "film/film-01/voice/passages/scripts/f01s013-p03.txt",
       "script_sha256": "e018f00ca3878fa4c09c389bd89e72a31a5f3e59885547dbf24a02a1ac8baa33",
       "take": "film/film-01/voice/passages/takes/f01s013-p03.mp3",
-      "take_sha256": "47faac6035804880a0b8bceb571e8f4929cbf425c7450af401c5b240b26ad801",
+      "take_sha256": "1cfd585334de3d9cfa51cdf68abd52021b17d627a48084f76d10c0bd4292889c",
       "voicecheck": "film/film-01/voice/passages/f01s013-p03.voicecheck.json"
     }
   ],
@@ -72,5 +72,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "b1c20142a9c40387761a72d813d84de588922bc8452617d2a31559d1865fcd50"
+  "wav_sha256": "df6aa905d98c1ae2d0d7f83ba60a35e64215533cdc0f1b640834da4ac414c715"
 }

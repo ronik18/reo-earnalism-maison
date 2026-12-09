@@ -1,23 +1,28 @@
 {
-  "cps": 14.0,
-  "credits": 677.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 47.634,
+    "duration": 48.858,
     "lead_in_s": 0.85,
     "offsets": [
-      0.8182,
-      27.7631
+      0.8221,
+      16.6484,
+      36.1875
     ],
-    "passages": 2,
+    "passages": 3,
     "seams": [
       {
-        "at": 27.56,
+        "at": 16.445,
         "length_s": 0.407
+      },
+      {
+        "at": 35.943,
+        "length_s": 0.489
       }
     ],
-    "speech_end": 45.634,
+    "speech_end": 46.858,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -25,27 +30,39 @@
   "passages": [
     {
       "id": "f01s023-p01",
-      "plain": "The verdict of history remains divided because Nehru’s failures and achievements emerged from the same temperament. His faith in law gave India international standing; it also made him slow to recognise when law lacked enforcement. His anti-colonialism gave India moral authority; it also encouraged him to see some conflicts through the older lens of empire when new power realities had changed the field.",
+      "plain": "The verdict of history remains divided because Nehru’s failures and achievements emerged from the same temperament. His faith in law gave India international standing; it also made him slow to recognise when law lacked enforcement.",
       "retimed": "film/film-01/voice/passages/f01s023-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "80b488b24a68902315a510c7cd07ead2c576c138a19f3ee9c68237a4a52b4e30",
+      "retimed_sha256": "55342c09ef64ead814e379e331475eb04a9402711710e712c7d0f18aa19c0b04",
       "script": "film/film-01/voice/passages/scripts/f01s023-p01.txt",
-      "script_sha256": "9c30c94a9686f1deda479de4c8ccb2366f4bcc7fd5a83d7407b15f2b794ced14",
+      "script_sha256": "73b9ae501854a02bf3dd180c8673f6e3878852e96f9f3e0d54760841e2e71397",
       "take": "film/film-01/voice/passages/takes/f01s023-p01.mp3",
-      "take_sha256": "864b155958290762c6544237b58cf21966ad3b7a6090b8893de06b259875cde6",
+      "take_sha256": "3d3361b6d5f92e811e0335a131230e20136a55585f8ca8c193a3557c824da984",
       "voicecheck": "film/film-01/voice/passages/f01s023-p01.voicecheck.json"
     },
     {
       "id": "f01s023-p02",
-      "plain": "His centralisation of foreign policy gave coherence; it also reduced the friction that sometimes prevents error. His suspicion of militarism protected a fragile democracy from barracks politics; it also contributed to a dangerous underestimation of military preparedness.",
+      "plain": "His anti-colonialism gave India moral authority; it also encouraged him to see some conflicts through the older lens of empire when new power realities had changed the field. His centralisation of foreign policy gave coherence; it also reduced the friction that sometimes prevents error.",
       "retimed": "film/film-01/voice/passages/f01s023-p02.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "e3a014741513e07aa9aa2eb84587203d557ccdf0e58f5069905f34127caacab3",
+      "retimed_sha256": "c40c1ff5d979855f3813077354b2bbb2d237d550cead6934a4b018bcd9275f1c",
       "script": "film/film-01/voice/passages/scripts/f01s023-p02.txt",
-      "script_sha256": "270a1381adf98e0d468419fe0c27ff5d91381fc2b305afd732860012193dbd99",
+      "script_sha256": "08376a22b1cff051664294b9e1728fcbaed44f7f08917544433de7bd2b5a4fbe",
       "take": "film/film-01/voice/passages/takes/f01s023-p02.mp3",
-      "take_sha256": "ede637ca21f60ee98267831c4555959aed48033376c096b9897bd37613634d26",
+      "take_sha256": "25b0aa9f7cca9b0103854c27ddf34b4bfe58077c16b0745194b73c281b482b1c",
       "voicecheck": "film/film-01/voice/passages/f01s023-p02.voicecheck.json"
+    },
+    {
+      "id": "f01s023-p03",
+      "plain": "His suspicion of militarism protected a fragile democracy from barracks politics; it also contributed to a dangerous underestimation of military preparedness.",
+      "retimed": "film/film-01/voice/passages/f01s023-p03.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "419960dfb1a9d8e07b39eacecfa5099e1ad29a2dae51cdb1e738138120041460",
+      "script": "film/film-01/voice/passages/scripts/f01s023-p03.txt",
+      "script_sha256": "67850612b77db2e2a5ccae5d9ecbfa7de84b6de87d42ac0452da813675f5940a",
+      "take": "film/film-01/voice/passages/takes/f01s023-p03.mp3",
+      "take_sha256": "c296c9043eaf63da0fd45a9da2981c6a34bc144ec609e453da1b0d5cb7487977",
+      "voicecheck": "film/film-01/voice/passages/f01s023-p03.voicecheck.json"
     }
   ],
   "retime": "pauses matched to punctuation by position (retime.match_pauses)",
@@ -55,5 +72,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "99e1a0d431443e2a791b91f65974b7d46ec752b77b66f69aa356dc6e83e6065c"
+  "wav_sha256": "ac02cf747b9b183280777483a022c75b81b579c23561b75e4fd9cccaedd0c142"
 }

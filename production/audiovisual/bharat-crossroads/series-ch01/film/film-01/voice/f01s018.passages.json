@@ -1,23 +1,23 @@
 {
-  "cps": 14.0,
-  "credits": 649.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 49.323,
+    "duration": 49.523,
     "lead_in_s": 0.85,
     "offsets": [
-      0.8266,
-      31.3987
+      0.7979,
+      22.9084
     ],
     "passages": 2,
     "seams": [
       {
-        "at": 31.158,
+        "at": 22.668,
         "length_s": 0.481
       }
     ],
-    "speech_end": 47.323,
+    "speech_end": 47.523,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -25,26 +25,26 @@
   "passages": [
     {
       "id": "f01s018-p01",
-      "plain": "Nehru’s public voice after the defeat carried strain beneath formality. In the Lok Sabha on 10 December 1962, he remarked with dry weariness that since the war began there was “no lack of experts on military strategy” in the country. It was a defensive sentence, but also a human one. The prime minister who had once embodied national confidence was now surrounded by advice, anger, grief, and hindsight.",
+      "plain": "Nehru’s public voice after the defeat carried strain beneath formality. In the Lok Sabha on 10 December 1962, he remarked with dry weariness that since the war began there was “no lack of experts on military strategy” in the country. It was a defensive sentence, but also a human one.",
       "retimed": "film/film-01/voice/passages/f01s018-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "aa49976104fb176d359303981f9a77ea065ebc92421e54baa370da4a838e9f3f",
+      "retimed_sha256": "6a5832d758f954c7fa059b61c63c60b790666f002e4ebb3f5c5eedce08726ed2",
       "script": "film/film-01/voice/passages/scripts/f01s018-p01.txt",
-      "script_sha256": "046d113330ba33a7bb49baef7a9e5fa798bf7fbe3594a3bae2095a2a336199e9",
+      "script_sha256": "81408641a22da63157dfb319c3a8e92a886a65c3e4c10b79b1da6ca85b35659a",
       "take": "film/film-01/voice/passages/takes/f01s018-p01.mp3",
-      "take_sha256": "32095829f8ffed257b43181041ba24cafae01e09f3b7fb055d3b10f20fba5394",
+      "take_sha256": "1d64b2db7221d1a6ce01adcb0910f6bae7eda0588b332e3771700aec3acc6b5a",
       "voicecheck": "film/film-01/voice/passages/f01s018-p01.voicecheck.json"
     },
     {
       "id": "f01s018-p02",
-      "plain": "In private and diplomatic communication, the shift was starker. In a letter to President John F. Kennedy during the crisis, Nehru stressed that assistance sought from the United States would be used “entirely for resistance against the Chinese.”",
+      "plain": "The prime minister who had once embodied national confidence was now surrounded by advice, anger, grief, and hindsight. In private and diplomatic communication, the shift was starker. In a letter to President John F. Kennedy during the crisis, Nehru stressed that assistance sought from the United States would be used “entirely for resistance against the Chinese.”",
       "retimed": "film/film-01/voice/passages/f01s018-p02.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "a533446499e0c7fbcc9b578e70b40161320dc542ab4d5946ce7b6d2ef3ede995",
+      "retimed_sha256": "de45d53013cddcd6f1f0b8154a127e8ba1c8c15f0b804206cd64a608bec687fb",
       "script": "film/film-01/voice/passages/scripts/f01s018-p02.txt",
-      "script_sha256": "8fc854ecb2386e1fac252b66483d47e3dd11e76677113988e02ef8279be73dc1",
+      "script_sha256": "7d2b23d06436287fe2dd0047f726aae47abdf6d0f7db5554546e1fb69846aac5",
       "take": "film/film-01/voice/passages/takes/f01s018-p02.mp3",
-      "take_sha256": "d1128110c357da75b777fe536b01ceb0a3ae5e5251b154b382e5beb99c2fcf92",
+      "take_sha256": "dae772dabf312a2021f06ce029dde7efa383b43cac57822d25a9fa014f63145e",
       "voicecheck": "film/film-01/voice/passages/f01s018-p02.voicecheck.json"
     }
   ],
@@ -55,5 +55,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "a98901181d31d45fd11f5f99df63d2e0f50b5c3faf8712de42b5b077ab384b03"
+  "wav_sha256": "3170d4aed401ba1874129875f908dff553f77d92200e554570de6454e3acd61e"
 }

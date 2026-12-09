@@ -1,28 +1,28 @@
 {
-  "cps": 14.0,
-  "credits": 713.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 53.774,
+    "duration": 53.728,
     "lead_in_s": 0.85,
     "offsets": [
-      0.8329,
-      20.7031,
-      40.5353
+      0.8497,
+      20.9687,
+      40.4478
     ],
     "passages": 3,
     "seams": [
       {
-        "at": 20.477,
+        "at": 20.743,
         "length_s": 0.452
       },
       {
-        "at": 40.339,
+        "at": 40.252,
         "length_s": 0.392
       }
     ],
-    "speech_end": 51.774,
+    "speech_end": 51.728,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -33,11 +33,11 @@
       "plain": "For Nehru, the UN was not simply a courtroom. It was a stage on which a newly independent nation could insist that power must answer to principle. For critics, the reference to the UN became a strategic error: India had surrendered diplomatic initiative after gaining military traction.",
       "retimed": "film/film-01/voice/passages/f01s006-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "6bedceb0f1d8caac2ae396e81f944ad8cd3d2749e77535bbae9a8bdc58c91fc3",
+      "retimed_sha256": "9a138c63e8ea5767761fd40763a4b29b2131768e5a05cbda94418385102782d3",
       "script": "film/film-01/voice/passages/scripts/f01s006-p01.txt",
       "script_sha256": "9cffd77e3ec9e2caec21ac751dbd357edfbb2ba082fd083a1c282ac16546f4c4",
       "take": "film/film-01/voice/passages/takes/f01s006-p01.mp3",
-      "take_sha256": "5e794071bc8d53774ae7eb68f21363d49b9586005e373bd9762643c42d56b14d",
+      "take_sha256": "5bc649b974bf4dfacf94b4fc823ac46614634d186837e885fdcb9fcad832e45d",
       "voicecheck": "film/film-01/voice/passages/f01s006-p01.voicecheck.json"
     },
     {
@@ -45,11 +45,11 @@
       "plain": "For defenders, it reflected both the facts of a dangerous war and Nehru’s desire to prevent the dispute from consuming the fragile new state. The result contained both readings. As India and Pakistan each describe it, India retained the Kashmir Valley, Jammu, and Ladakh.",
       "retimed": "film/film-01/voice/passages/f01s006-p02.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "7391fdbcb61026d110519d807adeb64c8a42fae909faf32260a67b9ecce28cf5",
+      "retimed_sha256": "267d8d59ae31d2f318ee4b42c14856ebced197956ea93bae74772d8592ecdcad",
       "script": "film/film-01/voice/passages/scripts/f01s006-p02.txt",
       "script_sha256": "41d88119282a9a5ba74e70862708181e48f7c0920a3f444a514ee89b9266f773",
       "take": "film/film-01/voice/passages/takes/f01s006-p02.mp3",
-      "take_sha256": "8debfbc2a8d69e261f8f29eef2cb2ebb70ec6f62d89d67ff3f4e9afd536d208f",
+      "take_sha256": "bb361b656bc58b7d8fc9ce9887a4b5edf5c3a1beab54df3df6472392a69025ae",
       "voicecheck": "film/film-01/voice/passages/f01s006-p02.voicecheck.json"
     },
     {
@@ -57,11 +57,11 @@
       "plain": "Pakistan retained territory that would later be called Pakistan-administered Kashmir and Gilgit-Baltistan. The ceasefire line froze not peace, but argument.",
       "retimed": "film/film-01/voice/passages/f01s006-p03.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "ed0cc1ec1d453a6a80f03cec4694fb71c5efa2ffc5129e837ef6fbf4aa885884",
+      "retimed_sha256": "57d39c8f227435651ade7505dc7c9b412c8699df63eb0dd58cacf5fad6be8d27",
       "script": "film/film-01/voice/passages/scripts/f01s006-p03.txt",
       "script_sha256": "5b2c588e70fe006e058fdec1f0c6cd2a42861e6550c409d8ae8bed59ddb6dec1",
       "take": "film/film-01/voice/passages/takes/f01s006-p03.mp3",
-      "take_sha256": "39d00fde1fd69d51e6ca452dcecd9e6e37a2482253674d445e177844d90ce4f1",
+      "take_sha256": "eff4bf58cf9c929fa936e66985b249c63f6c2afc404884f5042ce72299710a7d",
       "voicecheck": "film/film-01/voice/passages/f01s006-p03.voicecheck.json"
     }
   ],
@@ -72,5 +72,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "5314da153b136b280de70fb7ea0020a5a77061d11c1f360a28f42ae5bfc74c59"
+  "wav_sha256": "d9587e4bc16902fb9114cedc176c29ea6c9143964ce254a24a4cea69d4af1bf0"
 }

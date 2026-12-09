@@ -1,28 +1,28 @@
 {
-  "cps": 14.0,
-  "credits": 0.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 75.215,
+    "duration": 75.411,
     "lead_in_s": 0.85,
     "offsets": [
-      0.8496,
-      25.0504,
-      48.7792
+      0.8176,
+      24.8341,
+      48.8056
     ],
     "passages": 3,
     "seams": [
       {
-        "at": 24.644,
+        "at": 24.428,
         "length_s": 0.813
       },
       {
-        "at": 48.6,
+        "at": 48.627,
         "length_s": 0.358
       }
     ],
-    "speech_end": 73.215,
+    "speech_end": 73.411,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -33,11 +33,11 @@
       "plain": "Jawaharlal Nehru: The Republic and the Ridge, 1947–1964 This is chapter one of Bharat at the Crossroads: Jawaharlal Nehru, from the midnight of 1947 to the cold ridges of 1962. How did a leader who trusted law and non-alignment meet a border that would not honour a map?",
       "retimed": "film/film-01/voice/passages/f01s001-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "9f52115ad0563aec723b877774128f395cfdb212f0ad2a3dea62f24db65b6f94",
+      "retimed_sha256": "e215abebc340af3efcf0637c4b4ab0d7747f9e2ea33882d7ec734e972c892e9f",
       "script": "film/film-01/voice/passages/scripts/f01s001-p01.txt",
       "script_sha256": "e23cbd4880aea40fe2f87e033d0b4fb9602cc65f5547a72329e1bef6723a6679",
       "take": "film/film-01/voice/passages/takes/f01s001-p01.mp3",
-      "take_sha256": "aab1cbb3e9f6286e334f711bac12eb4dce453f43413e3023e01b2b7e8b694001",
+      "take_sha256": "58aaa210a020aba1addd1200858e4ed35d1da75b236867f653630e3fb197922d",
       "voicecheck": "film/film-01/voice/passages/f01s001-p01.voicecheck.json"
     },
     {
@@ -45,11 +45,11 @@
       "plain": "Chapter One Jawaharlal Nehru: The Republic and the Ridge, 1947–1964 At three in the morning, on a Himalayan ridge where breath turned white before it left the mouth, an Indian soldier waited for a dawn he could not yet see. His rifle was cold against his palm. The wireless set coughed with static.",
       "retimed": "film/film-01/voice/passages/f01s001-p02.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "1b26eeb74f041890aef1317f719bbf056e7dbafd5871222556937cffa582a780",
+      "retimed_sha256": "aec4c622d2ac282fac15e962646d88a7024bf487acec28a0cf8b3783a436eb72",
       "script": "film/film-01/voice/passages/scripts/f01s001-p02.txt",
       "script_sha256": "01fc0749519f1537229c69b36b2e20e6bad8d43ecfaad4e0308599a70085ccf4",
       "take": "film/film-01/voice/passages/takes/f01s001-p02.mp3",
-      "take_sha256": "9e75686817c17c19ca2d14e8f853803a970afa3734d2fac6e82faf34bc5487a9",
+      "take_sha256": "b7820c088f93bd202a43e69c11eee42f12da9717301b70db80fbbdb271f56b5d",
       "voicecheck": "film/film-01/voice/passages/f01s001-p02.voicecheck.json"
     },
     {
@@ -57,11 +57,11 @@
       "plain": "Somewhere beyond the dark outline of the mountains, Chinese troops were moving with a discipline and preparation his own side had not imagined fully enough. In Delhi, files had passed from desk to desk, speeches had invoked peace, maps had carried lines that the terrain refused to honour. Here, on the frozen edge of the republic, those lines had become flesh.",
       "retimed": "film/film-01/voice/passages/f01s001-p03.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "0a5ecd2be1a8a4f10b21bbeafbcd5d4d49a4a5e655b0255382871c6b670d32b1",
+      "retimed_sha256": "ba9d2919876df59bb3d2e8d3ccb07e81e3a2a18c274e0bf1f60d0d6a6204b31a",
       "script": "film/film-01/voice/passages/scripts/f01s001-p03.txt",
       "script_sha256": "0e10abc62a25ba3e00dc147d60fd6d46b76145a01c2beaf6f543399b49f68056",
       "take": "film/film-01/voice/passages/takes/f01s001-p03.mp3",
-      "take_sha256": "6d8817d1868892980eb6c0d2b978eec1749d22a95e93368e0569e2cb87cd7ceb",
+      "take_sha256": "1e9a1ecd2becbad5511ebb4f58c6f390024448b1c2c7f69e1e380fbec633727e",
       "voicecheck": "film/film-01/voice/passages/f01s001-p03.voicecheck.json"
     }
   ],
@@ -72,5 +72,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "cc04dae51505d36f1d98411f5a6a9c95190827d5f4af9929b55e0e6a0103dc4a"
+  "wav_sha256": "bb2e73eec1787409472d306504932196bd5c719f03969c4c52befcee5472d10f"
 }

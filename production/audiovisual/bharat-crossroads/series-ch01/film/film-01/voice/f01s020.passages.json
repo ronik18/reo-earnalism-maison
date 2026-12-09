@@ -1,17 +1,23 @@
 {
-  "cps": 14.0,
-  "credits": 409.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 34.184,
+    "duration": 33.63,
     "lead_in_s": 0.85,
     "offsets": [
-      0.7819
+      0.8005,
+      19.9571
     ],
-    "passages": 1,
-    "seams": [],
-    "speech_end": 32.184,
+    "passages": 2,
+    "seams": [
+      {
+        "at": 19.734,
+        "length_s": 0.446
+      }
+    ],
+    "speech_end": 31.63,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -19,15 +25,27 @@
   "passages": [
     {
       "id": "f01s020-p01",
-      "plain": "The emotional cost was not only institutional. Nehru had tied much of his public life to the belief that newly free Asian nations could avoid the brutal habits of European power politics. China’s attack did not merely defeat Indian formations; it wounded an idea. That wound explains the lasting bitterness of 1962 in Indian memory. Military defeat alone can be studied. Betrayal, once felt, becomes folklore.",
+      "plain": "The emotional cost was not only institutional. Nehru had tied much of his public life to the belief that newly free Asian nations could avoid the brutal habits of European power politics. China’s attack did not merely defeat Indian formations; it wounded an idea.",
       "retimed": "film/film-01/voice/passages/f01s020-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "5a26e38bee55e8d28e860ba9285274a0efbf94f5011fec2fc17ce9de2c099f82",
+      "retimed_sha256": "b3df11de8068755ba53648f352a19cb3fb3c9adf4d97ec76856c3ebd5b145d75",
       "script": "film/film-01/voice/passages/scripts/f01s020-p01.txt",
-      "script_sha256": "6533fb42a6e11f42cfea3986d6886541eab066e44f43b47ed0f2bcb824fb27f5",
+      "script_sha256": "4767ef7add6138cb5f24c9a944f00bd73d1a548254a96dbbeb5af2968b047111",
       "take": "film/film-01/voice/passages/takes/f01s020-p01.mp3",
-      "take_sha256": "ebaf73ae49a0d508276d32f7ef018304cf7a96fe57b7d004d136426b912b6ed0",
+      "take_sha256": "b304a0c6f95387196283626191f5c32eee0562f76224bcbb307616252d83ab7c",
       "voicecheck": "film/film-01/voice/passages/f01s020-p01.voicecheck.json"
+    },
+    {
+      "id": "f01s020-p02",
+      "plain": "That wound explains the lasting bitterness of 1962 in Indian memory. Military defeat alone can be studied. Betrayal, once felt, becomes folklore.",
+      "retimed": "film/film-01/voice/passages/f01s020-p02.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "598e7072f3fc59e8f23fd49b28c248035b99d0d5fde04dccd585d88c78efa767",
+      "script": "film/film-01/voice/passages/scripts/f01s020-p02.txt",
+      "script_sha256": "7bdaf0d5b33e17d39f1dc8259d329447c71a70d2ee0ead16144a8c4d06ddf344",
+      "take": "film/film-01/voice/passages/takes/f01s020-p02.mp3",
+      "take_sha256": "f4d244430c21e70f7d63d7a5db5d6cc85e1fcdaa2a00159cf333a17c5f8f04d5",
+      "voicecheck": "film/film-01/voice/passages/f01s020-p02.voicecheck.json"
     }
   ],
   "retime": "pauses matched to punctuation by position (retime.match_pauses)",
@@ -37,5 +55,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "f5a7964dd79310e9597b2e779bda7700b27651de0a2a5b5b27b44dc406a9dd5c"
+  "wav_sha256": "1f6b52e55c592ba8a7e79e7bd639c9208e900e8e53c64af8cb980bea100e1253"
 }

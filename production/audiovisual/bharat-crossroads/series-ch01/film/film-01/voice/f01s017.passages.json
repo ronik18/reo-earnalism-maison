@@ -1,23 +1,23 @@
 {
-  "cps": 14.0,
-  "credits": 563.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 43.839,
+    "duration": 44.039,
     "lead_in_s": 0.85,
     "offsets": [
-      0.7858,
-      25.6816
+      0.7915,
+      25.7194
     ],
     "passages": 2,
     "seams": [
       {
-        "at": 25.437,
+        "at": 25.474,
         "length_s": 0.49
       }
     ],
-    "speech_end": 41.839,
+    "speech_end": 42.039,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -28,11 +28,11 @@
       "plain": "The terrain in 1962 was cruel. By October that year, the India-China dispute had moved beyond diplomatic notes. In India's account, Chinese forces attacked in both the western and eastern sectors. In the eastern theatre, then known to India as NEFA, the collapse was severe. In Ladakh, Indian positions also came under heavy pressure.",
       "retimed": "film/film-01/voice/passages/f01s017-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "be716c66177eb7da0954f345507ab8fb85afc795713409c2916fb2c29356ee24",
+      "retimed_sha256": "a648b38c37a564f385a355454d3bcf2ced6ee369822500732f92f4be31d81dc9",
       "script": "film/film-01/voice/passages/scripts/f01s017-p01.txt",
       "script_sha256": "756b8c5293542cdc4b0d0a4febf0bc889983ad69f3c2ce1a3023e51f844411ea",
       "take": "film/film-01/voice/passages/takes/f01s017-p01.mp3",
-      "take_sha256": "99ea568570119773ced4fc29d40c75611e9825e5273db289ae5f8946be0589cc",
+      "take_sha256": "204e98b531c38e35a9af871a7e106c5eabaabcd08ae700082efe0e81a2750537",
       "voicecheck": "film/film-01/voice/passages/f01s017-p01.voicecheck.json"
     },
     {
@@ -40,11 +40,11 @@
       "plain": "The war exposed failures in intelligence, logistics, equipment, mountain warfare preparation, and civil-military decision-making. After 1962, India could no longer treat defence planning as secondary to developmental aspiration.",
       "retimed": "film/film-01/voice/passages/f01s017-p02.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "30975a76ff05e5f3480e823e847edcdb1052159fac3426ac6268b4dea15ab1e4",
+      "retimed_sha256": "bc3545e77c435d439e7847d10055621e49b78906335f71052c8e4a1e38cf364f",
       "script": "film/film-01/voice/passages/scripts/f01s017-p02.txt",
       "script_sha256": "ec5ec4f228c1d0f0d24e199d0e79abe12d7af7015afb6960a82890ab7e7db298",
       "take": "film/film-01/voice/passages/takes/f01s017-p02.mp3",
-      "take_sha256": "1bbaaf6fd00b2424e6f6c2f828df3e8531b50a5a7db8c8264854eb579157af08",
+      "take_sha256": "8b7b5eb5f84316ae2be2868aa588bc46504e73ac561edc05cf64de43485b463b",
       "voicecheck": "film/film-01/voice/passages/f01s017-p02.voicecheck.json"
     }
   ],
@@ -55,5 +55,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "c825000c286c5d4e3912b99310781cf467f210dbbe44b4d1fe3d73dc952b6b7f"
+  "wav_sha256": "8192f59a54ed3671bc54d3679920233c6249a6d7ef17b8a9d72bf597812c9492"
 }

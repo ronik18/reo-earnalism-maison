@@ -1,23 +1,23 @@
 {
-  "cps": 14.0,
-  "credits": 458.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 36.31,
+    "duration": 35.732,
     "lead_in_s": 0.85,
     "offsets": [
-      0.7798,
-      16.9513
+      0.7945,
+      16.6074
     ],
     "passages": 2,
     "seams": [
       {
-        "at": 16.456,
+        "at": 16.112,
         "length_s": 0.991
       }
     ],
-    "speech_end": 34.31,
+    "speech_end": 33.732,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -28,11 +28,11 @@
       "plain": "And in the silence after the mourning, another question began to move through Delhi: could a smaller, quieter man named Lal Bahadur Shastri hold together a nation that had just discovered how cold the high ridges could be?",
       "retimed": "film/film-01/voice/passages/f01s026-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "74f78927cfe40f2d2724b872f4b79dc8087fa9680d608918c1266d6015c41e27",
+      "retimed_sha256": "4f8c119a5c6811df313c34edb1870174ecfb5ed17882bacc9020e43c92843c21",
       "script": "film/film-01/voice/passages/scripts/f01s026-p01.txt",
       "script_sha256": "2ac16fff3ff4ea5166ef045813070a142f96d7686ceec9f0011fc78c62ecaa88",
       "take": "film/film-01/voice/passages/takes/f01s026-p01.mp3",
-      "take_sha256": "bece2b3b3c1cbaa5ef91ad3a3fe747303ebafe92e31a98d2cdb01cfaf70dcc12",
+      "take_sha256": "8a04559b6d30d9ee7409649e90cce5d4397aa16744b2f74cf5863d342212a1ab",
       "voicecheck": "film/film-01/voice/passages/f01s026-p01.voicecheck.json"
     },
     {
@@ -40,11 +40,11 @@
       "plain": "That was chapter one of Bharat at the Crossroads. If it held you, like this film and subscribe to Earnalism, so the next crossroad finds you. Next film: Lal Bahadur Shastri, the smaller, quieter man who inherits the unfinished accounts.",
       "retimed": "film/film-01/voice/passages/f01s026-p02.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "1bb0523f29f6240ab7a2b6b3bfccd918a7756e86b50b794021866b0b2b2864f8",
+      "retimed_sha256": "92a4f2d77951b583a06443a88c9049af71b56d945da248a30b008689c87f1e0e",
       "script": "film/film-01/voice/passages/scripts/f01s026-p02.txt",
       "script_sha256": "2eadccd86a3cf129100dff7dd0faaab21eb63e6d6698927309870483d81db946",
       "take": "film/film-01/voice/passages/takes/f01s026-p02.mp3",
-      "take_sha256": "adf1a0fe05298ebf11197acc20e132a0bde106d7dfd2e66ee67f0949e1875bbd",
+      "take_sha256": "e76085fae9c0dfa71b443edaaef1abc64fe515bc3a53a5beeed3783cf9f981ef",
       "voicecheck": "film/film-01/voice/passages/f01s026-p02.voicecheck.json"
     }
   ],
@@ -55,5 +55,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "4ab10a4e7ee3926f22e6fdda8a51c40db39151763f97fe3302c6cc93264bfde1"
+  "wav_sha256": "ad637508e2b4361094ff2e55e9ea30afc1d42732f8b17a00dc9cf090c3cc13de"
 }

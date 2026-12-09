@@ -1,23 +1,28 @@
 {
-  "cps": 14.0,
-  "credits": 735.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 56.053,
+    "duration": 55.84,
     "lead_in_s": 0.85,
     "offsets": [
-      0.8283,
-      31.0656
+      0.7853,
+      20.6158,
+      48.4349
     ],
-    "passages": 2,
+    "passages": 3,
     "seams": [
       {
-        "at": 30.812,
+        "at": 20.362,
+        "length_s": 0.508
+      },
+      {
+        "at": 48.181,
         "length_s": 0.508
       }
     ],
-    "speech_end": 54.053,
+    "speech_end": 53.84,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -25,27 +30,39 @@
   "passages": [
     {
       "id": "f01s007-p01",
-      "plain": "Even as Kashmir burned, New Delhi moved on Junagadh and Hyderabad. Junagadh’s accession to Pakistan was rejected by India on grounds of geography and popular will. Hyderabad, ruled by the Nizam and surrounded by Indian territory, attempted to remain outside the Union. In September 1948, India launched what it called a police action, Operation Polo, and incorporated Hyderabad into the Union.",
+      "plain": "Even as Kashmir burned, New Delhi moved on Junagadh and Hyderabad. Junagadh’s accession to Pakistan was rejected by India on grounds of geography and popular will. Hyderabad, ruled by the Nizam and surrounded by Indian territory, attempted to remain outside the Union.",
       "retimed": "film/film-01/voice/passages/f01s007-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "9ee8c9b0c5f59c0800e7c55a7c5d0b5ca04f2758f2ca14f043cfc1d84eb12046",
+      "retimed_sha256": "d03e613772b0c54eb16c0c2748a6948da006807025e2a4145f3cefae483f1080",
       "script": "film/film-01/voice/passages/scripts/f01s007-p01.txt",
-      "script_sha256": "4e4f2432dae36f71ebd0345b6a25c0a09e06fc8d67cc12836e5cdb38784f9d18",
+      "script_sha256": "4562a81eed2ad0d1e56635c3bf82170c6be00dc9add22af1a5d1c8808b414f32",
       "take": "film/film-01/voice/passages/takes/f01s007-p01.mp3",
-      "take_sha256": "1900177f133dec33fa3ed28171c6832dcb7b5891bd26132d65f271923c513323",
+      "take_sha256": "276a7a5ee3d4888eb101bff3e066f40395b3c646977ddefc045179fbe90739ee",
       "voicecheck": "film/film-01/voice/passages/f01s007-p01.voicecheck.json"
     },
     {
       "id": "f01s007-p02",
-      "plain": "The official story of consolidation sat alongside darker aftermaths: communal violence after the operation remains one of the most contested and painful subjects of the period, with casualty estimates varying sharply and demanding care rather than rhetorical certainty. The state had asserted itself. The nation had not done so without scars.",
+      "plain": "In September 1948, India launched what it called a police action, Operation Polo, and incorporated Hyderabad into the Union. The official story of consolidation sat alongside darker aftermaths: communal violence after the operation remains one of the most contested and painful subjects of the period, with casualty estimates varying sharply and demanding care rather than rhetorical certainty.",
       "retimed": "film/film-01/voice/passages/f01s007-p02.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "a389de4cc8b5a2b2ae6cf6d020048426894cf2fa880b4c7908554908339df319",
+      "retimed_sha256": "332b7d76092ea8c8fc5898dcbe4007f01a352ec2b77b2ae79c8568aa46963a4b",
       "script": "film/film-01/voice/passages/scripts/f01s007-p02.txt",
-      "script_sha256": "9e9f6e5b49fe32f6428137e70ff22520b6f771d78b7c9b814a49b98c4588c58b",
+      "script_sha256": "709f9821b52adcc40e4e90a56757cedb9eb1e472f2cc32245f7c71370129d8e4",
       "take": "film/film-01/voice/passages/takes/f01s007-p02.mp3",
-      "take_sha256": "b6bc22ca8ea1bf01f3831be48e82983aa7b60db583aaa5bcdc73c07e87b9a489",
+      "take_sha256": "f8d0cde0bb0e04031ed9a48ec13ac2b16a4d86d705bdcbb6a61c246866130a92",
       "voicecheck": "film/film-01/voice/passages/f01s007-p02.voicecheck.json"
+    },
+    {
+      "id": "f01s007-p03",
+      "plain": "The state had asserted itself. The nation had not done so without scars.",
+      "retimed": "film/film-01/voice/passages/f01s007-p03.wav",
+      "retimed_by_import": true,
+      "retimed_sha256": "da45f610bcb4a706928cea809122f24e918ecb70d46ffed2014458f06663840e",
+      "script": "film/film-01/voice/passages/scripts/f01s007-p03.txt",
+      "script_sha256": "58892285e1913e3d44c284aeb8db9450d6f113df7dccd9d59274f582aa4c190a",
+      "take": "film/film-01/voice/passages/takes/f01s007-p03.mp3",
+      "take_sha256": "657169ba77ecf14fb10de152280998c116b8e5c90d683fedc7820cbf72683479",
+      "voicecheck": "film/film-01/voice/passages/f01s007-p03.voicecheck.json"
     }
   ],
   "retime": "pauses matched to punctuation by position (retime.match_pauses)",
@@ -55,5 +72,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "7db3f978ea94b918c3033a8de2b3ae2e4b3fb2558f0eeda760a452a3eb19714f"
+  "wav_sha256": "96a54b5e03315c8e9144a2ac35ff450faec44e75dc95f94156241ffafc51d025"
 }

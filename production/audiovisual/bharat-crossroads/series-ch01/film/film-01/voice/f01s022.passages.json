@@ -1,23 +1,23 @@
 {
-  "cps": 14.0,
-  "credits": 634.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 48.813,
+    "duration": 49.16,
     "lead_in_s": 0.85,
     "offsets": [
-      0.7982,
-      28.182
+      0.7826,
+      27.9541
     ],
     "passages": 2,
     "seams": [
       {
-        "at": 27.956,
+        "at": 27.729,
         "length_s": 0.451
       }
     ],
-    "speech_end": 46.813,
+    "speech_end": 47.16,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -28,11 +28,11 @@
       "plain": "His ledger is therefore neither hagiography nor indictment. On Kashmir, he achieved military stabilisation but accepted an international process that later governments would resist. On Hyderabad and Goa, he consolidated the Union but left historical controversies over force, legitimacy, and aftermath. On Korea and Congo, India gained diplomatic stature through UN roles.",
       "retimed": "film/film-01/voice/passages/f01s022-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "f526e005c300336cef546ed6eac77a6cb6878a25e65364e076eab15bae94361a",
+      "retimed_sha256": "b187e9a0f2f85fc54036634a3f28812e15ec2f431d7423d5f4654f69d4b1bcdc",
       "script": "film/film-01/voice/passages/scripts/f01s022-p01.txt",
       "script_sha256": "1dc7970ff6b1f7316e00358a665b6b2afd0e8388d50290402301fc49b3d495e9",
       "take": "film/film-01/voice/passages/takes/f01s022-p01.mp3",
-      "take_sha256": "701d4f5f4de8ff96c9ccac3257bdd912b856d64719640fe0f712bd6ba1a0f105",
+      "take_sha256": "5e666dd6a8cfe14902ae0f786239e30ed03ca7cc3705675b62557f7b3d7b6dd6",
       "voicecheck": "film/film-01/voice/passages/f01s022-p01.voicecheck.json"
     },
     {
@@ -40,11 +40,11 @@
       "plain": "On Suez and Hungary, non-alignment revealed both moral ambition and strategic inconsistency. On the Indus Waters Treaty, he accepted material compromise for durable risk reduction. On China, his policy ended in battlefield defeat and a deep strategic correction.",
       "retimed": "film/film-01/voice/passages/f01s022-p02.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "6048d3cb34341d02ed11dcb8890717f1104ef8aa835da0a190adfdf814fd7f1f",
+      "retimed_sha256": "5666461a07c075025e7e524248696a9569d504bd2edba82b6e1bc5f9c2d41f57",
       "script": "film/film-01/voice/passages/scripts/f01s022-p02.txt",
       "script_sha256": "133a6260bc348281db7ee75f86cb1021ecd69e8508034803adc0b791c873bba6",
       "take": "film/film-01/voice/passages/takes/f01s022-p02.mp3",
-      "take_sha256": "eee64d328cd0c1744bc1d0dd752feedb2eb9ed86b0e3ae95d67cee249273a7d5",
+      "take_sha256": "c061345f89daf0448ac4f1cf078ddccc1654587b89ec54d51cd7453c7ae7b174",
       "voicecheck": "film/film-01/voice/passages/f01s022-p02.voicecheck.json"
     }
   ],
@@ -55,5 +55,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "ceeaae7081e69a679ecfc2a768812182d6ecf0e47503f288e5e5611558e99f88"
+  "wav_sha256": "3e4b98ccfa7c1ad728688475f3775769f24f31c72b4ac6199ff15e68fed9ca7b"
 }

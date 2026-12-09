@@ -2,154 +2,170 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.187,
-      "expected_s": 5.355,
+      "error_s": 0.425,
+      "expected_s": 5.168,
       "kind": "sentence",
-      "local_s_per_char": 0.0901,
+      "local_s_per_char": 0.0863,
       "passage": "f01s002-p01",
-      "tol_s": 0.6
+      "tol_s": 0.947
     },
     {
       "clause": 2,
       "error_s": null,
-      "expected_s": 8.705,
+      "expected_s": 8.621,
       "kind": "comma",
-      "local_s_per_char": 0.0888,
+      "local_s_per_char": 0.0834,
       "passage": "f01s002-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 3,
-      "error_s": 0.046,
-      "expected_s": 19.566,
+      "error_s": -0.125,
+      "expected_s": 19.367,
       "kind": "comma",
-      "local_s_per_char": 0.0885,
+      "local_s_per_char": 0.0843,
       "passage": "f01s002-p01",
       "tol_s": 0.815
     },
     {
       "clause": 1,
-      "error_s": -0.306,
-      "expected_s": 26.551,
+      "error_s": -0.149,
+      "expected_s": 26.064,
       "kind": "comma",
-      "local_s_per_char": 0.0685,
+      "local_s_per_char": 0.0658,
       "passage": "f01s002-p02",
       "tol_s": 0.848
     },
     {
       "clause": 2,
-      "error_s": -0.085,
-      "expected_s": 34.622,
+      "error_s": -0.151,
+      "expected_s": 34.263,
       "kind": "sentence",
-      "local_s_per_char": 0.0724,
+      "local_s_per_char": 0.0688,
       "passage": "f01s002-p02",
       "tol_s": 0.6
     },
     {
       "clause": 3,
-      "error_s": null,
-      "expected_s": 35.506,
+      "error_s": 0.152,
+      "expected_s": 35.039,
       "kind": "comma",
-      "local_s_per_char": 0.0743,
+      "local_s_per_char": 0.0685,
       "passage": "f01s002-p02",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.771
     },
     {
       "clause": 4,
-      "error_s": -0.04,
-      "expected_s": 38.221,
+      "error_s": -0.104,
+      "expected_s": 37.951,
       "kind": "comma",
-      "local_s_per_char": 0.0752,
+      "local_s_per_char": 0.0672,
       "passage": "f01s002-p02",
       "tol_s": 0.887
     },
     {
       "clause": 5,
-      "error_s": null,
-      "expected_s": 41.344,
+      "error_s": -0.037,
+      "expected_s": 40.847,
       "kind": "comma",
-      "local_s_per_char": 0.0761,
+      "local_s_per_char": 0.0713,
       "passage": "f01s002-p02",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.87
     },
     {
       "clause": 6,
-      "error_s": 0.152,
-      "expected_s": 42.106,
+      "error_s": 0.035,
+      "expected_s": 42.209,
       "kind": "comma",
-      "local_s_per_char": 0.0728,
+      "local_s_per_char": 0.0715,
       "passage": "f01s002-p02",
-      "tol_s": 0.87
+      "tol_s": 0.795
     }
   ],
   "breaths": [
     {
-      "end": 17.562,
-      "start": 16.956
+      "end": 10.72,
+      "start": 10.348
     },
     {
-      "end": 30.703,
-      "start": 30.128
+      "end": 17.392,
+      "start": 16.817
+    },
+    {
+      "end": 30.34,
+      "start": 29.761
+    },
+    {
+      "end": 31.977,
+      "start": 31.646
     }
   ],
   "lead_in_s": 0.85,
-  "length_s": 46.248,
+  "length_s": 46.171,
   "merge_unpaused": true,
-  "merged_boundaries": 3,
+  "merged_boundaries": 1,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s002",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 44.248,
+  "speech_end": 44.171,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 5.542,
+      "end": 5.593,
       "start": 0.85,
       "text": "Jawaharlal Nehru’s India was born not in calm but in rupture."
     },
     {
-      "end": 19.612,
-      "start": 6.218,
+      "end": 19.242,
+      "start": 6.286,
       "text": "At midnight on 14–15 August 1947, he stood before the Constituent Assembly and gave a wounded civilisation its most memorable sentence: “At the stroke of the midnight hour,”"
     },
     {
-      "end": 22.828,
-      "start": 20.042,
+      "end": 22.493,
+      "start": 19.672,
       "text": "India would “awake to life and freedom.”"
     },
     {
-      "end": 26.244,
-      "start": 23.4,
+      "end": 25.915,
+      "start": 23.038,
       "text": "The phrase has often been remembered for its grandeur,"
     },
     {
-      "end": 34.538,
-      "start": 26.739,
+      "end": 34.112,
+      "start": 26.41,
       "text": "but the qualification that preceded it mattered just as much: the pledge would be redeemed “not wholly or in full measure.”"
     },
     {
-      "end": 38.181,
-      "start": 34.986,
-      "text": "He knew, even in the ceremonial light of that night,"
+      "end": 35.192,
+      "start": 34.56,
+      "text": "He knew,"
     },
     {
-      "end": 42.257,
-      "start": 38.756,
-      "text": "that freedom had arrived with absences, amputations,"
+      "end": 37.848,
+      "start": 35.533,
+      "text": "even in the ceremonial light of that night,"
     },
     {
-      "end": 44.248,
-      "start": 42.798,
+      "end": 40.811,
+      "start": 38.423,
+      "text": "that freedom had arrived with absences,"
+    },
+    {
+      "end": 42.244,
+      "start": 41.352,
+      "text": "amputations,"
+    },
+    {
+      "end": 44.171,
+      "start": 42.634,
       "text": "and unfinished business."
     }
   ],
-  "voice_sha256": "57cc065b04b17c4d578b5c04753b2edd8a6d8a2901f4d9da75f26cdf04c2a724"
+  "voice_sha256": "648b202f6690346434bd5d40978b1d2c52bd87c40096aaa7eb592592fe9466c2"
 }

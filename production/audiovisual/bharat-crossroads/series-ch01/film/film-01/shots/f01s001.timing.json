@@ -2,269 +2,293 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": null,
-      "expected_s": 5.466,
+      "error_s": -0.749,
+      "expected_s": 4.814,
       "kind": "comma",
-      "local_s_per_char": 0.0965,
+      "local_s_per_char": 0.0894,
+      "passage": "f01s001-p01",
+      "tol_s": 0.812
+    },
+    {
+      "clause": 2,
+      "error_s": null,
+      "expected_s": 11.441,
+      "kind": "comma",
+      "local_s_per_char": 0.0935,
       "passage": "f01s001-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
-      "clause": 2,
-      "error_s": 0.34,
-      "expected_s": 12.087,
-      "kind": "comma",
-      "local_s_per_char": 0.0932,
-      "passage": "f01s001-p01",
-      "tol_s": 0.814
-    },
-    {
       "clause": 3,
       "error_s": null,
-      "expected_s": 16.738,
+      "expected_s": 16.147,
       "kind": "sentence",
-      "local_s_per_char": 0.0903,
+      "local_s_per_char": 0.0935,
       "passage": "f01s001-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 1,
-      "error_s": -0.257,
-      "expected_s": 29.836,
+      "error_s": -0.244,
+      "expected_s": 29.664,
       "kind": "comma",
-      "local_s_per_char": 0.0789,
+      "local_s_per_char": 0.0794,
       "passage": "f01s001-p02",
-      "tol_s": 0.779
+      "tol_s": 0.781
     },
     {
       "clause": 2,
-      "error_s": -0.062,
-      "expected_s": 32.545,
+      "error_s": -0.008,
+      "expected_s": 32.336,
       "kind": "comma",
-      "local_s_per_char": 0.0899,
+      "local_s_per_char": 0.0881,
       "passage": "f01s001-p02",
       "tol_s": 0.897
     },
     {
       "clause": 3,
-      "error_s": 0.326,
-      "expected_s": 38.209,
+      "error_s": 0.256,
+      "expected_s": 38.24,
       "kind": "comma",
-      "local_s_per_char": 0.0855,
+      "local_s_per_char": 0.084,
       "passage": "f01s001-p02",
       "tol_s": 0.824
     },
     {
       "clause": 4,
-      "error_s": 0.065,
-      "expected_s": 42.525,
+      "error_s": 0.079,
+      "expected_s": 42.471,
       "kind": "sentence",
-      "local_s_per_char": 0.077,
+      "local_s_per_char": 0.0767,
       "passage": "f01s001-p02",
-      "tol_s": 0.968
+      "tol_s": 0.991
     },
     {
       "clause": 5,
-      "error_s": 0.076,
-      "expected_s": 45.496,
+      "error_s": 0.074,
+      "expected_s": 45.48,
       "kind": "sentence",
-      "local_s_per_char": 0.0723,
+      "local_s_per_char": 0.0716,
       "passage": "f01s001-p02",
       "tol_s": 0.6
     },
     {
       "clause": 1,
-      "error_s": -0.146,
-      "expected_s": 51.783,
+      "error_s": -0.13,
+      "expected_s": 51.809,
       "kind": "comma",
-      "local_s_per_char": 0.0678,
+      "local_s_per_char": 0.0676,
       "passage": "f01s001-p03",
       "tol_s": 0.837
     },
     {
       "clause": 2,
-      "error_s": -0.369,
-      "expected_s": 58.596,
+      "error_s": -0.128,
+      "expected_s": 58.359,
       "kind": "sentence",
-      "local_s_per_char": 0.0737,
+      "local_s_per_char": 0.0705,
       "passage": "f01s001-p03",
       "tol_s": 0.6
     },
     {
       "clause": 3,
-      "error_s": null,
-      "expected_s": 59.306,
+      "error_s": 0.048,
+      "expected_s": 59.284,
       "kind": "comma",
-      "local_s_per_char": 0.0837,
+      "local_s_per_char": 0.0805,
       "passage": "f01s001-p03",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.6
     },
     {
       "clause": 4,
-      "error_s": 0.159,
-      "expected_s": 61.574,
+      "error_s": 0.054,
+      "expected_s": 61.776,
       "kind": "comma",
-      "local_s_per_char": 0.0794,
+      "local_s_per_char": 0.077,
       "passage": "f01s001-p03",
-      "tol_s": 0.813
+      "tol_s": 0.819
     },
     {
       "clause": 5,
-      "error_s": 0.102,
-      "expected_s": 63.803,
+      "error_s": 0.104,
+      "expected_s": 63.957,
       "kind": "comma",
-      "local_s_per_char": 0.0685,
+      "local_s_per_char": 0.0704,
       "passage": "f01s001-p03",
       "tol_s": 0.796
     },
     {
       "clause": 6,
-      "error_s": -0.189,
-      "expected_s": 67.742,
+      "error_s": -0.127,
+      "expected_s": 67.927,
       "kind": "sentence",
-      "local_s_per_char": 0.0703,
+      "local_s_per_char": 0.0709,
       "passage": "f01s001-p03",
       "tol_s": 0.6
     },
     {
       "clause": 7,
-      "error_s": null,
-      "expected_s": 68.456,
+      "error_s": 0.133,
+      "expected_s": 68.672,
       "kind": "comma",
-      "local_s_per_char": 0.0759,
+      "local_s_per_char": 0.0695,
       "passage": "f01s001-p03",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.6
     },
     {
       "clause": 8,
-      "error_s": -0.091,
-      "expected_s": 70.747,
+      "error_s": -0.196,
+      "expected_s": 71.116,
       "kind": "comma",
-      "local_s_per_char": 0.0785,
+      "local_s_per_char": 0.0716,
       "passage": "f01s001-p03",
       "tol_s": 0.852
     }
   ],
   "breaths": [
     {
-      "end": 2.596,
-      "start": 2.167
+      "end": 2.508,
+      "start": 2.032
     },
     {
-      "end": 4.611,
-      "start": 4.186
+      "end": 7.668,
+      "start": 7.049
     },
     {
-      "end": 7.872,
-      "start": 7.181
+      "end": 11.215,
+      "start": 10.96
     },
     {
-      "end": 18.444,
-      "start": 17.889
+      "end": 12.81,
+      "start": 12.37
     },
     {
-      "end": 26.394,
-      "start": 25.914
+      "end": 15.119,
+      "start": 14.873
     },
     {
-      "end": 28.044,
-      "start": 27.629
+      "end": 18.079,
+      "start": 17.652
+    },
+    {
+      "end": 21.584,
+      "start": 21.321
+    },
+    {
+      "end": 26.223,
+      "start": 25.766
+    },
+    {
+      "end": 27.857,
+      "start": 27.431
+    },
+    {
+      "end": 34.435,
+      "start": 34.154
     }
   ],
   "lead_in_s": 0.85,
-  "length_s": 75.215,
+  "length_s": 75.411,
   "merge_unpaused": true,
-  "merged_boundaries": 4,
+  "merged_boundaries": 2,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s001",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 73.215,
+  "speech_end": 73.411,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 12.426,
+      "end": 4.065,
       "start": 0.85,
-      "text": "Jawaharlal Nehru: The Republic and the Ridge, 1947–1964 This is chapter one of Bharat at the Crossroads: Jawaharlal Nehru,"
+      "text": "Jawaharlal Nehru: The Republic and the Ridge,"
     },
     {
-      "end": 24.157,
-      "start": 12.854,
-      "text": "from the midnight of 1947 to the cold ridges of 1962. How did a leader who trusted law and non-alignment meet a border that would not honour a map?"
+      "end": 23.941,
+      "start": 4.489,
+      "text": "1947–1964 This is chapter one of Bharat at the Crossroads: Jawaharlal Nehru, from the midnight of 1947 to the cold ridges of 1962. How did a leader who trusted law and non-alignment meet a border that would not honour a map?"
     },
     {
-      "end": 29.579,
-      "start": 25.074,
+      "end": 29.42,
+      "start": 24.891,
       "text": "Chapter One Jawaharlal Nehru: The Republic and the Ridge,"
     },
     {
-      "end": 32.484,
-      "start": 29.938,
+      "end": 32.328,
+      "start": 29.781,
       "text": "1947–1964 At three in the morning,"
     },
     {
-      "end": 38.535,
-      "start": 33.079,
+      "end": 38.496,
+      "start": 32.922,
       "text": "on a Himalayan ridge where breath turned white before it left the mouth,"
     },
     {
-      "end": 42.59,
-      "start": 38.983,
+      "end": 42.55,
+      "start": 38.944,
       "text": "an Indian soldier waited for a dawn he could not yet see."
     },
     {
-      "end": 45.572,
-      "start": 43.327,
+      "end": 45.554,
+      "start": 43.333,
       "text": "His rifle was cold against his palm."
     },
     {
-      "end": 48.341,
-      "start": 46.103,
+      "end": 48.368,
+      "start": 46.152,
       "text": "The wireless set coughed with static."
     },
     {
-      "end": 51.637,
-      "start": 48.799,
+      "end": 51.678,
+      "start": 48.835,
       "text": "Somewhere beyond the dark outline of the mountains,"
     },
     {
-      "end": 58.227,
-      "start": 52.112,
+      "end": 58.23,
+      "start": 52.152,
       "text": "Chinese troops were moving with a discipline and preparation his own side had not imagined fully enough."
     },
     {
-      "end": 61.733,
-      "start": 58.637,
-      "text": "In Delhi, files had passed from desk to desk,"
+      "end": 59.332,
+      "start": 58.64,
+      "text": "In Delhi,"
     },
     {
-      "end": 63.905,
-      "start": 62.159,
+      "end": 61.83,
+      "start": 59.543,
+      "text": "files had passed from desk to desk,"
+    },
+    {
+      "end": 64.061,
+      "start": 62.267,
       "text": "speeches had invoked peace,"
     },
     {
-      "end": 67.553,
-      "start": 64.298,
+      "end": 67.8,
+      "start": 64.454,
       "text": "maps had carried lines that the terrain refused to honour."
     },
     {
-      "end": 70.657,
-      "start": 68.077,
-      "text": "Here, on the frozen edge of the republic,"
+      "end": 68.805,
+      "start": 68.324,
+      "text": "Here,"
     },
     {
-      "end": 73.215,
-      "start": 71.161,
+      "end": 70.919,
+      "start": 69.038,
+      "text": "on the frozen edge of the republic,"
+    },
+    {
+      "end": 73.411,
+      "start": 71.424,
       "text": "those lines had become flesh."
     }
   ],
-  "voice_sha256": "cc04dae51505d36f1d98411f5a6a9c95190827d5f4af9929b55e0e6a0103dc4a"
+  "voice_sha256": "bb2e73eec1787409472d306504932196bd5c719f03969c4c52befcee5472d10f"
 }

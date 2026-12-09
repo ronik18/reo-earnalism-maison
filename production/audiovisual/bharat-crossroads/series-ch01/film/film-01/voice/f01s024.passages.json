@@ -1,17 +1,17 @@
 {
-  "cps": 14.0,
-  "credits": 345.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 27.42,
+    "duration": 27.975,
     "lead_in_s": 0.85,
     "offsets": [
-      0.7781
+      0.7675
     ],
     "passages": 1,
     "seams": [],
-    "speech_end": 25.42,
+    "speech_end": 25.975,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -22,11 +22,11 @@
       "plain": "In the final years of his life, Nehru seemed older than his age. The China war had not removed him from office, but it had altered the light around him. The Parliament still heard his voice. Foreign visitors still called. Files still came. Yet the man who had spoken of India awakening to freedom had now seen the republic wake to vulnerability.",
       "retimed": "film/film-01/voice/passages/f01s024-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "c0adeb53feebfb67c3f9ebb9c72109a0119ee46918bc584f664bb4982f74a9e5",
+      "retimed_sha256": "dbb2169d16d25dd5824b6c8f6c83c5a6908c18a9ea7b0bff64df025d74bc54fa",
       "script": "film/film-01/voice/passages/scripts/f01s024-p01.txt",
       "script_sha256": "40de0380791ca70ebe908dbc9c106a2bf43163123ee27973d0ef6e7f80a5749d",
       "take": "film/film-01/voice/passages/takes/f01s024-p01.mp3",
-      "take_sha256": "b40c585d4f3f74ed498fe9db8d41a8b31db365e9cf2ca2242472d76141e2ac24",
+      "take_sha256": "5a5739fcc96f497bdb199e410787046b50d522ffd2c666585d859849a5898983",
       "voicecheck": "film/film-01/voice/passages/f01s024-p01.voicecheck.json"
     }
   ],
@@ -37,5 +37,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "e70574efc9768de01e30885dbf487c92fb8314102718b210e348cd9bede63603"
+  "wav_sha256": "df665b68500fb70012329da0afc2b1182afd40432b8bf511455083a5367523c1"
 }

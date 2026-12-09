@@ -2,72 +2,72 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": -0.154,
-      "expected_s": 2.761,
+      "error_s": -0.089,
+      "expected_s": 2.785,
       "kind": "comma",
-      "local_s_per_char": 0.0764,
+      "local_s_per_char": 0.077,
       "passage": "f01s024-p01",
       "tol_s": 0.913
     },
     {
       "clause": 2,
-      "error_s": 0.162,
-      "expected_s": 5.289,
+      "error_s": 0.11,
+      "expected_s": 5.38,
       "kind": "sentence",
-      "local_s_per_char": 0.0761,
+      "local_s_per_char": 0.0762,
       "passage": "f01s024-p01",
-      "tol_s": 0.6
+      "tol_s": 0.943
     },
     {
       "clause": 3,
-      "error_s": 0.139,
-      "expected_s": 8.652,
+      "error_s": 0.065,
+      "expected_s": 8.896,
       "kind": "comma",
-      "local_s_per_char": 0.0682,
+      "local_s_per_char": 0.0716,
       "passage": "f01s024-p01",
       "tol_s": 0.862
     },
     {
       "clause": 4,
-      "error_s": 0.027,
-      "expected_s": 11.4,
+      "error_s": 0.09,
+      "expected_s": 11.691,
       "kind": "sentence",
-      "local_s_per_char": 0.0632,
+      "local_s_per_char": 0.0669,
       "passage": "f01s024-p01",
-      "tol_s": 0.942
+      "tol_s": 0.964
     },
     {
       "clause": 5,
-      "error_s": -0.012,
-      "expected_s": 14.118,
+      "error_s": -0.027,
+      "expected_s": 14.585,
       "kind": "sentence",
-      "local_s_per_char": 0.0627,
+      "local_s_per_char": 0.0649,
       "passage": "f01s024-p01",
       "tol_s": 0.6
     },
     {
       "clause": 6,
-      "error_s": -0.291,
-      "expected_s": 16.431,
+      "error_s": -0.309,
+      "expected_s": 16.96,
       "kind": "sentence",
-      "local_s_per_char": 0.0739,
+      "local_s_per_char": 0.0774,
       "passage": "f01s024-p01",
       "tol_s": 0.6
     },
     {
       "clause": 7,
-      "error_s": 0.18,
-      "expected_s": 17.783,
+      "error_s": 0.234,
+      "expected_s": 18.321,
       "kind": "sentence",
-      "local_s_per_char": 0.0813,
+      "local_s_per_char": 0.0823,
       "passage": "f01s024-p01",
       "tol_s": 0.6
     }
   ],
   "breaths": [],
-  "lead_in_s": 0.85,
+  "lead_in_s": 0.861,
   "length_s": 27.42,
-  "merge_unpaused": true,
+  "merge_unpaused": false,
   "merged_boundaries": 0,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
   "min_pause_s": 0.3,
@@ -75,49 +75,49 @@
   "r9_lead_in_ok": true,
   "scene": "f01s024",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 25.42,
-  "speech_start": 0.85,
-  "tail_s": 2.0,
+  "speech_end": 25.986,
+  "speech_start": 0.861,
+  "tail_s": 1.434,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 2.607,
-      "start": 0.85,
+      "end": 2.696,
+      "start": 0.861,
       "text": "In the final years of his life,"
     },
     {
-      "end": 5.451,
-      "start": 3.234,
+      "end": 5.49,
+      "start": 3.323,
       "text": "Nehru seemed older than his age."
     },
     {
-      "end": 8.791,
-      "start": 6.061,
+      "end": 8.961,
+      "start": 6.176,
       "text": "The China war had not removed him from office,"
     },
     {
-      "end": 11.427,
-      "start": 9.315,
+      "end": 11.781,
+      "start": 9.485,
       "text": "but it had altered the light around him."
     },
     {
-      "end": 14.106,
-      "start": 12.111,
+      "end": 14.558,
+      "start": 12.508,
       "text": "The Parliament still heard his voice."
     },
     {
-      "end": 16.14,
-      "start": 14.435,
+      "end": 16.651,
+      "start": 14.871,
       "text": "Foreign visitors still called."
     },
     {
-      "end": 17.963,
-      "start": 16.563,
+      "end": 18.555,
+      "start": 17.086,
       "text": "Files still came."
     },
     {
-      "end": 25.42,
-      "start": 18.526,
+      "end": 25.986,
+      "start": 19.057,
       "text": "Yet the man who had spoken of India awakening to freedom had now seen the republic wake to vulnerability."
     }
   ],

@@ -1,28 +1,28 @@
 {
-  "cps": 14.0,
-  "credits": 883.0,
+  "cps": 13.0,
+  "credits": 16685.0,
   "engine": "elevenlabs",
   "join": {
     "crossfade_ms": 40,
-    "duration": 67.623,
+    "duration": 67.351,
     "lead_in_s": 0.85,
     "offsets": [
-      0.8125,
-      24.1656,
-      51.2848
+      0.8324,
+      24.076,
+      51.3536
     ],
     "passages": 3,
     "seams": [
       {
-        "at": 23.889,
+        "at": 23.799,
         "length_s": 0.554
       },
       {
-        "at": 51.027,
+        "at": 51.096,
         "length_s": 0.516
       }
     ],
-    "speech_end": 65.623,
+    "speech_end": 65.351,
     "speech_start": 0.85,
     "tail_s": 2.0
   },
@@ -33,11 +33,11 @@
       "plain": "For a leader who had built India’s international identity around non-alignment, the appeal carried an unmistakable humiliation. It did not mean non-alignment had ended. It meant non-alignment had encountered emergency. The border had done what critics had failed to do: it had forced Nehru to measure aspiration against capacity.",
       "retimed": "film/film-01/voice/passages/f01s019-p01.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "ab162d3d9fe281c68a9252c851f53d04439d7e9f35f9dc4d08ca1df7a21c66ad",
+      "retimed_sha256": "8a19bf44c95649946b4c469e5d63e16e8df7dd6eace550bcd53d58bfc06534e9",
       "script": "film/film-01/voice/passages/scripts/f01s019-p01.txt",
       "script_sha256": "f868cfb889df2b87c57e717eb26898113ce39668e87098bc8d75de7b2fc65a5c",
       "take": "film/film-01/voice/passages/takes/f01s019-p01.mp3",
-      "take_sha256": "2256c58bcc1f697667598c0273356936d0a9731c5a6024934c3846f5442adee1",
+      "take_sha256": "129dad461c41a1a2a007c122e7c5779b72cecc33f150c1ea1ce83aac1ae08db1",
       "voicecheck": "film/film-01/voice/passages/f01s019-p01.voicecheck.json"
     },
     {
@@ -45,11 +45,11 @@
       "plain": "The nation’s pulse changed after 1962. The press, Parliament, and public conversation turned harsher. The earlier moral confidence of anti-colonial diplomacy gave way to questions about maps, rifles, roads, air power, command, and ministerial responsibility. V. K. Krishna Menon, Nehru’s controversial defence minister and close ally, resigned.",
       "retimed": "film/film-01/voice/passages/f01s019-p02.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "8d969dd27e2974354dc33c1eddaab776c9e9161c97f08cd58416b8743881c005",
+      "retimed_sha256": "b62ea7223b81c3257723de76e531580de2a08df7f63535f553512c25f42b437a",
       "script": "film/film-01/voice/passages/scripts/f01s019-p02.txt",
       "script_sha256": "c8f7c25ecfcaaf6c5f8c8ac45d030f1fb497cbd756117b985b4f46026af02037",
       "take": "film/film-01/voice/passages/takes/f01s019-p02.mp3",
-      "take_sha256": "2089455be0da5d568c49dfea53eb0db6d3c57772dc537199431aa94e10a7daab",
+      "take_sha256": "7cdfc2b241bca17d703ff5d338041b0d3087e3970323263bbfb3552a7fa6a43a",
       "voicecheck": "film/film-01/voice/passages/f01s019-p02.voicecheck.json"
     },
     {
@@ -57,11 +57,11 @@
       "plain": "The armed forces entered a period of expansion and reform. Defence spending rose. A country that had imagined development and security as competing claims discovered that neglecting one could imperil the other.",
       "retimed": "film/film-01/voice/passages/f01s019-p03.wav",
       "retimed_by_import": true,
-      "retimed_sha256": "4f73550ab66e460a8a2612c31063b0fb559cfcd2aef824b32eeb678c933c0e3d",
+      "retimed_sha256": "ca906af3e8655d1a6f76686e21f163f3f25c08dafce81f1be552f9a6398dfd81",
       "script": "film/film-01/voice/passages/scripts/f01s019-p03.txt",
       "script_sha256": "6ebfff294a0351fe94c17fbb2de9df6cd7667e982d80a1c6097f25b133cf60dc",
       "take": "film/film-01/voice/passages/takes/f01s019-p03.mp3",
-      "take_sha256": "041b3df132b61faaec4385282d865e738554602b4771f1330be5d0f7ed1bdefa",
+      "take_sha256": "a7e65691d7847c5cbbe8b3b87a9a4fea09245f4d2ebcbdf83f0b27cca84a4f77",
       "voicecheck": "film/film-01/voice/passages/f01s019-p03.voicecheck.json"
     }
   ],
@@ -72,5 +72,5 @@
   "voice_id": "CJlEMfhTiz6ruIfdcWB8",
   "voice_json_sha256": "3b9f33ba1a7b130baf3db6729095a2db9e6621f40845bc9c713304d9e06d0e7e",
   "voice_name": "Magellan - Deep Documentary Narrator",
-  "wav_sha256": "547d7425c95621d0d9ab6829b03e2a163e5787c427eeddfe4fe8d3009abf7c28"
+  "wav_sha256": "64e504f988a86aab7ddbd5ed01160a008669093ba0de651fd486dbd67ac08955"
 }
