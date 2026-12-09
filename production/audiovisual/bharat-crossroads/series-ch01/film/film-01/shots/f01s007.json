@@ -394,19 +394,5 @@
     "cu": 0,
     "hosted_shots": 1,
     "sketch_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-07T21:09:01+00:00",
-    "reviewer": "independent-reviewer-1-7",
-    "plan_sha256": "98de66d13a4383e71e91bd0414e8cbe8e104c0b26fd0b9fd97ccd4210bed5ed5",
-    "input_sha256": "f7bb6a71c9c6fbc7ce397d81f7318fa1bdf6f6b3ad2730463f3a394b924d3b02",
-    "wan_shots": [],
-    "hosted_shots": [
-      7
-    ],
-    "sketch_shots": [
-      4
-    ]
   }
 }

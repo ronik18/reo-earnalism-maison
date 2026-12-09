@@ -2,152 +2,144 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.035,
-      "expected_s": 2.928,
+      "error_s": -0.219,
+      "expected_s": 3.179,
       "kind": "comma",
-      "local_s_per_char": 0.0649,
+      "local_s_per_char": 0.0728,
       "passage": "f01s026-p01",
       "tol_s": 0.868
     },
     {
       "clause": 2,
-      "error_s": -0.334,
-      "expected_s": 7.927,
+      "error_s": null,
+      "expected_s": 8.114,
       "kind": "comma",
-      "local_s_per_char": 0.0706,
+      "local_s_per_char": 0.0742,
       "passage": "f01s026-p01",
-      "tol_s": 0.868
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 1,
-      "error_s": 0.091,
-      "expected_s": 20.034,
+      "error_s": 0.155,
+      "expected_s": 19.627,
       "kind": "sentence",
-      "local_s_per_char": 0.0746,
+      "local_s_per_char": 0.0719,
       "passage": "f01s026-p02",
       "tol_s": 0.6
     },
     {
       "clause": 2,
-      "error_s": -0.032,
-      "expected_s": 21.373,
+      "error_s": -0.091,
+      "expected_s": 20.996,
       "kind": "comma",
-      "local_s_per_char": 0.0697,
+      "local_s_per_char": 0.0666,
       "passage": "f01s026-p02",
       "tol_s": 0.846
     },
     {
       "clause": 3,
-      "error_s": 0.483,
-      "expected_s": 23.894,
+      "error_s": 0.496,
+      "expected_s": 23.391,
       "kind": "comma",
-      "local_s_per_char": 0.0572,
+      "local_s_per_char": 0.0554,
       "passage": "f01s026-p02",
-      "tol_s": 0.801
+      "tol_s": 0.783
     },
     {
       "clause": 4,
       "error_s": null,
-      "expected_s": 26.138,
+      "expected_s": 25.591,
       "kind": "sentence",
-      "local_s_per_char": 0.0483,
+      "local_s_per_char": 0.0462,
       "passage": "f01s026-p02",
-      "tol_s": 0.483,
+      "tol_s": 0.462,
       "unpaused": true
     },
     {
       "clause": 5,
-      "error_s": -0.645,
-      "expected_s": 28.671,
+      "error_s": -0.721,
+      "expected_s": 28.173,
       "kind": "comma",
-      "local_s_per_char": 0.0602,
+      "local_s_per_char": 0.0595,
       "passage": "f01s026-p02",
-      "tol_s": 0.873
+      "tol_s": 0.869
     },
     {
       "clause": 6,
-      "error_s": 0.229,
-      "expected_s": 29.651,
+      "error_s": 0.298,
+      "expected_s": 29.077,
       "kind": "comma",
-      "local_s_per_char": 0.0981,
+      "local_s_per_char": 0.098,
       "passage": "f01s026-p02",
       "tol_s": 0.821
     }
   ],
   "breaths": [
     {
-      "end": 6.561,
-      "start": 5.874
+      "end": 6.606,
+      "start": 5.924
     },
     {
-      "end": 11.234,
-      "start": 10.876
-    },
-    {
-      "end": 27.396,
-      "start": 26.812
+      "end": 26.857,
+      "start": 26.243
     }
   ],
   "lead_in_s": 0.85,
-  "length_s": 36.31,
+  "length_s": 35.732,
   "merge_unpaused": true,
-  "merged_boundaries": 1,
+  "merged_boundaries": 2,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s026",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 34.31,
+  "speech_end": 33.732,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 2.963,
+      "end": 2.961,
       "start": 0.85,
       "text": "And in the silence after the mourning,"
     },
     {
-      "end": 7.592,
-      "start": 3.499,
-      "text": "another question began to move through Delhi: could a smaller,"
+      "end": 15.536,
+      "start": 3.497,
+      "text": "another question began to move through Delhi: could a smaller, quieter man named Lal Bahadur Shastri hold together a nation that had just discovered how cold the high ridges could be?"
     },
     {
-      "end": 15.88,
-      "start": 8.128,
-      "text": "quieter man named Lal Bahadur Shastri hold together a nation that had just discovered how cold the high ridges could be?"
-    },
-    {
-      "end": 20.126,
-      "start": 16.975,
+      "end": 19.783,
+      "start": 16.679,
       "text": "That was chapter one of Bharat at the Crossroads."
     },
     {
-      "end": 21.341,
-      "start": 20.536,
+      "end": 20.905,
+      "start": 20.197,
       "text": "If it held you,"
     },
     {
-      "end": 24.377,
-      "start": 21.834,
+      "end": 23.887,
+      "start": 21.397,
       "text": "like this film and subscribe to Earnalism,"
     },
     {
-      "end": 28.026,
-      "start": 24.834,
+      "end": 27.453,
+      "start": 24.345,
       "text": "so the next crossroad finds you. Next film: Lal Bahadur Shastri,"
     },
     {
-      "end": 29.881,
-      "start": 28.573,
+      "end": 29.376,
+      "start": 28.0,
       "text": "the smaller,"
     },
     {
-      "end": 34.31,
-      "start": 30.323,
+      "end": 33.732,
+      "start": 29.818,
       "text": "quieter man who inherits the unfinished accounts."
     }
   ],
-  "voice_sha256": "4ab10a4e7ee3926f22e6fdda8a51c40db39151763f97fe3302c6cc93264bfde1"
+  "voice_sha256": "ad637508e2b4361094ff2e55e9ea30afc1d42732f8b17a00dc9cf090c3cc13de"
 }

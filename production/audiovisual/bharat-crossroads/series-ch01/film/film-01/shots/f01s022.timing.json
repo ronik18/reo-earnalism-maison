@@ -2,47 +2,48 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.122,
-      "expected_s": 4.693,
+      "error_s": -0.036,
+      "expected_s": 4.93,
       "kind": "sentence",
-      "local_s_per_char": 0.0739,
+      "local_s_per_char": 0.0785,
       "passage": "f01s022-p01",
       "tol_s": 0.6
     },
     {
       "clause": 2,
-      "error_s": null,
-      "expected_s": 5.995,
+      "error_s": 0.085,
+      "expected_s": 6.081,
       "kind": "comma",
-      "local_s_per_char": 0.0728,
+      "local_s_per_char": 0.0736,
+      "passage": "f01s022-p01",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 3,
+      "error_s": null,
+      "expected_s": 14.118,
+      "kind": "sentence",
+      "local_s_per_char": 0.0731,
       "passage": "f01s022-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
-      "clause": 3,
-      "error_s": -0.235,
-      "expected_s": 13.215,
-      "kind": "sentence",
-      "local_s_per_char": 0.075,
-      "passage": "f01s022-p01",
-      "tol_s": 0.6
-    },
-    {
       "clause": 4,
-      "error_s": 0.184,
-      "expected_s": 14.833,
+      "error_s": null,
+      "expected_s": 15.435,
       "kind": "comma",
-      "local_s_per_char": 0.0779,
+      "local_s_per_char": 0.0731,
       "passage": "f01s022-p01",
-      "tol_s": 0.796
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 5,
       "error_s": null,
-      "expected_s": 20.103,
+      "expected_s": 19.969,
       "kind": "comma",
-      "local_s_per_char": 0.0757,
+      "local_s_per_char": 0.0731,
       "passage": "f01s022-p01",
       "tol_s": 0.6,
       "unpaused": true
@@ -50,149 +51,157 @@
     {
       "clause": 6,
       "error_s": null,
-      "expected_s": 20.936,
+      "expected_s": 20.773,
       "kind": "comma",
-      "local_s_per_char": 0.0757,
+      "local_s_per_char": 0.0731,
       "passage": "f01s022-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 7,
-      "error_s": -0.207,
-      "expected_s": 22.128,
+      "error_s": -0.359,
+      "expected_s": 22.083,
       "kind": "sentence",
-      "local_s_per_char": 0.0781,
+      "local_s_per_char": 0.0749,
       "passage": "f01s022-p01",
       "tol_s": 0.6
     },
     {
       "clause": 8,
-      "error_s": 0.166,
-      "expected_s": 23.703,
+      "error_s": 0.252,
+      "expected_s": 23.422,
       "kind": "comma",
-      "local_s_per_char": 0.0807,
+      "local_s_per_char": 0.0816,
       "passage": "f01s022-p01",
-      "tol_s": 0.838
+      "tol_s": 0.846
     },
     {
       "clause": 1,
-      "error_s": 0.187,
-      "expected_s": 29.489,
+      "error_s": 0.188,
+      "expected_s": 29.273,
       "kind": "comma",
-      "local_s_per_char": 0.0749,
+      "local_s_per_char": 0.0758,
       "passage": "f01s022-p02",
       "tol_s": 0.874
     },
     {
       "clause": 2,
-      "error_s": 0.067,
-      "expected_s": 34.761,
+      "error_s": 0.064,
+      "expected_s": 34.609,
       "kind": "sentence",
-      "local_s_per_char": 0.0709,
+      "local_s_per_char": 0.0719,
       "passage": "f01s022-p02",
       "tol_s": 0.6
     },
     {
       "clause": 3,
-      "error_s": 0.002,
-      "expected_s": 36.974,
+      "error_s": 0.016,
+      "expected_s": 36.857,
       "kind": "comma",
-      "local_s_per_char": 0.0679,
+      "local_s_per_char": 0.0684,
       "passage": "f01s022-p02",
       "tol_s": 0.865
     },
     {
       "clause": 4,
-      "error_s": -0.29,
-      "expected_s": 41.324,
+      "error_s": -0.156,
+      "expected_s": 41.098,
       "kind": "sentence",
-      "local_s_per_char": 0.0734,
+      "local_s_per_char": 0.0711,
       "passage": "f01s022-p02",
       "tol_s": 0.6
     },
     {
       "clause": 5,
-      "error_s": null,
-      "expected_s": 42.077,
+      "error_s": 0.123,
+      "expected_s": 42.153,
       "kind": "comma",
-      "local_s_per_char": 0.0776,
+      "local_s_per_char": 0.0752,
       "passage": "f01s022-p02",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.811
     }
   ],
-  "breaths": [],
+  "breaths": [
+    {
+      "end": 8.83,
+      "start": 8.614
+    },
+    {
+      "end": 13.391,
+      "start": 12.943
+    }
+  ],
   "lead_in_s": 0.85,
-  "length_s": 48.813,
+  "length_s": 49.16,
   "merge_unpaused": true,
   "merged_boundaries": 4,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s022",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 46.813,
+  "speech_end": 47.16,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 4.816,
+      "end": 4.894,
       "start": 0.85,
       "text": "His ledger is therefore neither hagiography nor indictment."
     },
     {
-      "end": 12.98,
-      "start": 5.267,
-      "text": "On Kashmir, he achieved military stabilisation but accepted an international process that later governments would resist."
+      "end": 6.166,
+      "start": 5.345,
+      "text": "On Kashmir,"
     },
     {
-      "end": 15.017,
-      "start": 13.432,
-      "text": "On Hyderabad and Goa,"
+      "end": 21.724,
+      "start": 6.432,
+      "text": "he achieved military stabilisation but accepted an international process that later governments would resist. On Hyderabad and Goa, he consolidated the Union but left historical controversies over force, legitimacy, and aftermath."
     },
     {
-      "end": 21.921,
-      "start": 15.408,
-      "text": "he consolidated the Union but left historical controversies over force, legitimacy, and aftermath."
-    },
-    {
-      "end": 23.869,
-      "start": 22.412,
+      "end": 23.673,
+      "start": 22.115,
       "text": "On Korea and Congo,"
     },
     {
-      "end": 27.651,
-      "start": 24.345,
+      "end": 27.423,
+      "start": 24.164,
       "text": "India gained diplomatic stature through UN roles."
     },
     {
-      "end": 29.676,
-      "start": 28.216,
+      "end": 29.461,
+      "start": 27.984,
       "text": "On Suez and Hungary,"
     },
     {
-      "end": 34.827,
-      "start": 30.223,
+      "end": 34.673,
+      "start": 30.008,
       "text": "non-alignment revealed both moral ambition and strategic inconsistency."
     },
     {
-      "end": 36.976,
-      "start": 35.412,
+      "end": 36.873,
+      "start": 35.285,
       "text": "On the Indus Waters Treaty,"
     },
     {
-      "end": 41.034,
-      "start": 37.506,
+      "end": 40.943,
+      "start": 37.403,
       "text": "he accepted material compromise for durable risk reduction."
     },
     {
-      "end": 46.813,
-      "start": 41.456,
-      "text": "On China, his policy ended in battlefield defeat and a deep strategic correction."
+      "end": 42.275,
+      "start": 41.551,
+      "text": "On China,"
+    },
+    {
+      "end": 47.16,
+      "start": 42.697,
+      "text": "his policy ended in battlefield defeat and a deep strategic correction."
     }
   ],
-  "voice_sha256": "ceeaae7081e69a679ecfc2a768812182d6ecf0e47503f288e5e5611558e99f88"
+  "voice_sha256": "3e4b98ccfa7c1ad728688475f3775769f24f31c72b4ac6199ff15e68fed9ca7b"
 }

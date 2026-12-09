@@ -3,84 +3,84 @@
     {
       "clause": 1,
       "error_s": null,
-      "expected_s": 2.633,
+      "expected_s": 2.568,
       "kind": "sentence",
-      "local_s_per_char": 0.0713,
+      "local_s_per_char": 0.0687,
       "passage": "f01s017-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 2,
-      "error_s": -0.083,
-      "expected_s": 3.999,
+      "error_s": -0.247,
+      "expected_s": 4.053,
       "kind": "comma",
-      "local_s_per_char": 0.0732,
+      "local_s_per_char": 0.0745,
       "passage": "f01s017-p01",
       "tol_s": 0.845
     },
     {
       "clause": 3,
       "error_s": null,
-      "expected_s": 8.204,
+      "expected_s": 8.282,
       "kind": "sentence",
-      "local_s_per_char": 0.0745,
+      "local_s_per_char": 0.0782,
       "passage": "f01s017-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 4,
-      "error_s": -0.697,
-      "expected_s": 10.092,
+      "error_s": -0.54,
+      "expected_s": 10.072,
       "kind": "comma",
-      "local_s_per_char": 0.0849,
+      "local_s_per_char": 0.0862,
       "passage": "f01s017-p01",
       "tol_s": 0.827
     },
     {
       "clause": 5,
-      "error_s": 0.509,
-      "expected_s": 14.706,
+      "error_s": 0.5,
+      "expected_s": 14.769,
       "kind": "sentence",
-      "local_s_per_char": 0.0883,
+      "local_s_per_char": 0.0869,
       "passage": "f01s017-p01",
       "tol_s": 0.6
     },
     {
       "clause": 6,
       "error_s": null,
-      "expected_s": 17.279,
+      "expected_s": 17.31,
       "kind": "comma",
-      "local_s_per_char": 0.0765,
+      "local_s_per_char": 0.0753,
       "passage": "f01s017-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 7,
-      "error_s": 0.084,
-      "expected_s": 18.953,
+      "error_s": 0.029,
+      "expected_s": 19.014,
       "kind": "comma",
-      "local_s_per_char": 0.0745,
+      "local_s_per_char": 0.0747,
       "passage": "f01s017-p01",
       "tol_s": 0.6
     },
     {
       "clause": 8,
-      "error_s": -0.089,
-      "expected_s": 20.911,
+      "error_s": -0.006,
+      "expected_s": 20.927,
       "kind": "sentence",
-      "local_s_per_char": 0.0748,
+      "local_s_per_char": 0.0736,
       "passage": "f01s017-p01",
       "tol_s": 0.6
     },
     {
       "clause": 9,
       "error_s": null,
-      "expected_s": 21.978,
+      "expected_s": 22.053,
       "kind": "comma",
-      "local_s_per_char": 0.0765,
+      "local_s_per_char": 0.0737,
       "passage": "f01s017-p01",
       "tol_s": 0.6,
       "unpaused": true
@@ -88,9 +88,9 @@
     {
       "clause": 1,
       "error_s": null,
-      "expected_s": 28.607,
+      "expected_s": 28.459,
       "kind": "comma",
-      "local_s_per_char": 0.0806,
+      "local_s_per_char": 0.0751,
       "passage": "f01s017-p02",
       "tol_s": 0.6,
       "unpaused": true
@@ -98,113 +98,114 @@
     {
       "clause": 2,
       "error_s": null,
-      "expected_s": 29.413,
+      "expected_s": 29.211,
       "kind": "comma",
-      "local_s_per_char": 0.0806,
+      "local_s_per_char": 0.0751,
       "passage": "f01s017-p02",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 3,
-      "error_s": 0.421,
-      "expected_s": 29.798,
+      "error_s": null,
+      "expected_s": 29.962,
       "kind": "comma",
-      "local_s_per_char": 0.073,
+      "local_s_per_char": 0.0751,
       "passage": "f01s017-p02",
-      "tol_s": 0.783
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 4,
       "error_s": null,
-      "expected_s": 32.367,
+      "expected_s": 31.991,
       "kind": "comma",
-      "local_s_per_char": 0.066,
+      "local_s_per_char": 0.0751,
       "passage": "f01s017-p02",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 5,
-      "error_s": -0.452,
-      "expected_s": 34.999,
+      "error_s": -0.238,
+      "expected_s": 34.709,
       "kind": "sentence",
-      "local_s_per_char": 0.0736,
+      "local_s_per_char": 0.0772,
       "passage": "f01s017-p02",
       "tol_s": 0.6
     },
     {
       "clause": 6,
       "error_s": null,
-      "expected_s": 35.922,
+      "expected_s": 35.791,
       "kind": "comma",
-      "local_s_per_char": 0.0789,
+      "local_s_per_char": 0.08,
       "passage": "f01s017-p02",
       "tol_s": 0.6,
       "unpaused": true
     }
   ],
-  "breaths": [],
+  "breaths": [
+    {
+      "end": 36.866,
+      "start": 36.618
+    }
+  ],
   "lead_in_s": 0.85,
-  "length_s": 43.839,
+  "length_s": 44.039,
   "merge_unpaused": true,
-  "merged_boundaries": 8,
+  "merged_boundaries": 9,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s017",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 41.839,
+  "speech_end": 42.039,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 3.917,
+      "end": 3.806,
       "start": 0.85,
       "text": "The terrain in 1962 was cruel. By October that year,"
     },
     {
-      "end": 9.395,
-      "start": 4.406,
+      "end": 9.533,
+      "start": 4.296,
       "text": "the India-China dispute had moved beyond diplomatic notes. In India's account,"
     },
     {
-      "end": 15.214,
-      "start": 9.849,
+      "end": 15.27,
+      "start": 9.987,
       "text": "Chinese forces attacked in both the western and eastern sectors."
     },
     {
-      "end": 19.037,
-      "start": 15.749,
+      "end": 19.043,
+      "start": 15.804,
       "text": "In the eastern theatre, then known to India as NEFA,"
     },
     {
-      "end": 20.821,
-      "start": 19.34,
+      "end": 20.921,
+      "start": 19.382,
       "text": "the collapse was severe."
     },
     {
-      "end": 25.192,
-      "start": 21.29,
+      "end": 25.149,
+      "start": 21.39,
       "text": "In Ladakh, Indian positions also came under heavy pressure."
     },
     {
-      "end": 30.218,
-      "start": 25.707,
-      "text": "The war exposed failures in intelligence, logistics, equipment,"
+      "end": 34.472,
+      "start": 25.755,
+      "text": "The war exposed failures in intelligence, logistics, equipment, mountain warfare preparation, and civil-military decision-making."
     },
     {
-      "end": 34.546,
-      "start": 30.584,
-      "text": "mountain warfare preparation, and civil-military decision-making."
-    },
-    {
-      "end": 41.839,
-      "start": 35.133,
+      "end": 42.039,
+      "start": 34.991,
       "text": "After 1962, India could no longer treat defence planning as secondary to developmental aspiration."
     }
   ],
-  "voice_sha256": "c825000c286c5d4e3912b99310781cf467f210dbbe44b4d1fe3d73dc952b6b7f"
+  "voice_sha256": "8192f59a54ed3671bc54d3679920233c6249a6d7ef17b8a9d72bf597812c9492"
 }

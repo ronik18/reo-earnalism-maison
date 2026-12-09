@@ -2,249 +2,257 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": null,
-      "expected_s": 1.995,
+      "error_s": 0.059,
+      "expected_s": 1.749,
       "kind": "comma",
-      "local_s_per_char": 0.0881,
+      "local_s_per_char": 0.0691,
       "passage": "f01s014-p01",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.844
     },
     {
       "clause": 2,
-      "error_s": -0.153,
-      "expected_s": 6.551,
+      "error_s": 0.442,
+      "expected_s": 5.25,
       "kind": "sentence",
-      "local_s_per_char": 0.0905,
+      "local_s_per_char": 0.0591,
       "passage": "f01s014-p01",
-      "tol_s": 0.6
+      "tol_s": 0.591
     },
     {
       "clause": 3,
-      "error_s": null,
-      "expected_s": 8.594,
+      "error_s": -0.646,
+      "expected_s": 7.433,
       "kind": "comma",
-      "local_s_per_char": 0.095,
+      "local_s_per_char": 0.0704,
       "passage": "f01s014-p01",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.84
     },
     {
       "clause": 4,
       "error_s": null,
-      "expected_s": 9.544,
+      "expected_s": 8.121,
       "kind": "comma",
-      "local_s_per_char": 0.095,
+      "local_s_per_char": 0.0855,
       "passage": "f01s014-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 5,
-      "error_s": 0.5,
-      "expected_s": 9.614,
+      "error_s": null,
+      "expected_s": 8.634,
       "kind": "comma",
-      "local_s_per_char": 0.0803,
+      "local_s_per_char": 0.0855,
       "passage": "f01s014-p01",
-      "tol_s": 0.814
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 6,
-      "error_s": null,
-      "expected_s": 13.022,
+      "error_s": 0.131,
+      "expected_s": 11.127,
       "kind": "comma",
-      "local_s_per_char": 0.0743,
+      "local_s_per_char": 0.0824,
       "passage": "f01s014-p01",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.6
     },
     {
       "clause": 7,
-      "error_s": 0.192,
-      "expected_s": 17.067,
+      "error_s": null,
+      "expected_s": 16.143,
       "kind": "sentence",
-      "local_s_per_char": 0.072,
+      "local_s_per_char": 0.0815,
       "passage": "f01s014-p01",
-      "tol_s": 0.6
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 8,
-      "error_s": -0.278,
-      "expected_s": 23.614,
+      "error_s": 0.039,
+      "expected_s": 23.067,
       "kind": "comma",
-      "local_s_per_char": 0.0731,
+      "local_s_per_char": 0.0812,
       "passage": "f01s014-p01",
-      "tol_s": 0.84
+      "tol_s": 0.813
     },
     {
       "clause": 1,
-      "error_s": 0.056,
-      "expected_s": 29.616,
+      "error_s": 0.032,
+      "expected_s": 29.28,
       "kind": "sentence",
-      "local_s_per_char": 0.0746,
+      "local_s_per_char": 0.0759,
       "passage": "f01s014-p02",
       "tol_s": 0.6
     },
     {
       "clause": 2,
-      "error_s": 0.069,
-      "expected_s": 31.62,
+      "error_s": 0.098,
+      "expected_s": 31.259,
       "kind": "sentence",
-      "local_s_per_char": 0.0686,
+      "local_s_per_char": 0.0697,
       "passage": "f01s014-p02",
       "tol_s": 0.6
     },
     {
       "clause": 3,
-      "error_s": -0.012,
-      "expected_s": 35.128,
+      "error_s": -0.135,
+      "expected_s": 35.002,
       "kind": "sentence",
-      "local_s_per_char": 0.0674,
+      "local_s_per_char": 0.0706,
       "passage": "f01s014-p02",
       "tol_s": 0.6
     },
     {
       "clause": 4,
-      "error_s": -0.445,
-      "expected_s": 41.937,
+      "error_s": -0.28,
+      "expected_s": 41.952,
       "kind": "sentence",
-      "local_s_per_char": 0.0726,
+      "local_s_per_char": 0.0753,
       "passage": "f01s014-p02",
       "tol_s": 0.6
     },
     {
       "clause": 1,
       "error_s": null,
-      "expected_s": 47.526,
+      "expected_s": 47.61,
       "kind": "comma",
-      "local_s_per_char": 0.0775,
+      "local_s_per_char": 0.0698,
       "passage": "f01s014-p03",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 2,
-      "error_s": 0.695,
-      "expected_s": 52.331,
+      "error_s": null,
+      "expected_s": 52.567,
       "kind": "comma",
-      "local_s_per_char": 0.0694,
+      "local_s_per_char": 0.0698,
       "passage": "f01s014-p03",
-      "tol_s": 0.836
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 3,
-      "error_s": -0.279,
-      "expected_s": 57.87,
+      "error_s": 0.301,
+      "expected_s": 57.369,
       "kind": "sentence",
-      "local_s_per_char": 0.0633,
+      "local_s_per_char": 0.0679,
       "passage": "f01s014-p03",
-      "tol_s": 0.942
+      "tol_s": 0.6
     },
     {
       "clause": 4,
-      "error_s": -0.046,
-      "expected_s": 64.867,
+      "error_s": -0.134,
+      "expected_s": 64.946,
       "kind": "comma",
-      "local_s_per_char": 0.067,
+      "local_s_per_char": 0.066,
       "passage": "f01s014-p03",
-      "tol_s": 0.82
+      "tol_s": 0.836
     }
   ],
   "breaths": [
     {
-      "end": 11.501,
-      "start": 11.028
+      "end": 10.789,
+      "start": 10.472
     },
     {
-      "end": 61.132,
-      "start": 60.503
+      "end": 17.616,
+      "start": 17.17
+    },
+    {
+      "end": 53.591,
+      "start": 53.305
+    },
+    {
+      "end": 61.312,
+      "start": 60.587
     }
   ],
   "lead_in_s": 0.85,
-  "length_s": 70.592,
+  "length_s": 70.654,
   "merge_unpaused": true,
   "merged_boundaries": 5,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s014",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 68.592,
+  "speech_end": 68.654,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 6.398,
+      "end": 1.807,
       "start": 0.85,
-      "text": "With Pakistan, Nehru’s most durable settlement was not over land but water."
+      "text": "With Pakistan,"
     },
     {
-      "end": 10.114,
-      "start": 6.885,
-      "text": "On 19 September 1960, in Karachi, Nehru,"
+      "end": 5.692,
+      "start": 2.295,
+      "text": "Nehru’s most durable settlement was not over land but water."
     },
     {
-      "end": 17.259,
-      "start": 10.542,
-      "text": "Pakistani President Ayub Khan, and the World Bank’s representative signed the Indus Waters Treaty."
+      "end": 6.787,
+      "start": 6.165,
+      "text": "On 19 September 1960,"
     },
     {
-      "end": 23.336,
-      "start": 17.765,
-      "text": "The treaty allocated the eastern rivers to India and the western rivers primarily to Pakistan,"
+      "end": 11.258,
+      "start": 7.266,
+      "text": "in Karachi, Nehru, Pakistani President Ayub Khan,"
     },
     {
-      "end": 26.213,
-      "start": 23.815,
+      "end": 23.106,
+      "start": 11.499,
+      "text": "and the World Bank’s representative signed the Indus Waters Treaty. The treaty allocated the eastern rivers to India and the western rivers primarily to Pakistan,"
+    },
+    {
+      "end": 25.846,
+      "start": 23.531,
       "text": "subject to specified Indian uses."
     },
     {
-      "end": 29.673,
-      "start": 26.855,
+      "end": 29.313,
+      "start": 26.473,
       "text": "The treaty was both practical and symbolic."
     },
     {
-      "end": 31.69,
-      "start": 30.179,
+      "end": 31.357,
+      "start": 29.796,
       "text": "It did not solve Kashmir."
     },
     {
-      "end": 35.116,
-      "start": 32.164,
+      "end": 34.867,
+      "start": 31.897,
       "text": "It did not produce trust between India and Pakistan."
     },
     {
-      "end": 41.492,
-      "start": 35.62,
+      "end": 41.672,
+      "start": 35.397,
       "text": "But it showed that even adversarial states could create a working mechanism around a shared necessity."
     },
     {
-      "end": 45.552,
-      "start": 42.057,
+      "end": 45.718,
+      "start": 42.274,
       "text": "Water forced a realism that territory had denied."
     },
     {
-      "end": 53.026,
-      "start": 46.365,
-      "text": "In later decades, the treaty would acquire an almost mythic reputation for surviving wars and crises,"
+      "end": 57.67,
+      "start": 46.563,
+      "text": "In later decades, the treaty would acquire an almost mythic reputation for surviving wars and crises, though its endurance would itself come under strain in the twenty-first century."
     },
     {
-      "end": 57.591,
-      "start": 53.499,
-      "text": "though its endurance would itself come under strain in the twenty-first century."
-    },
-    {
-      "end": 64.821,
-      "start": 58.275,
+      "end": 64.812,
+      "start": 58.347,
       "text": "The larger lesson was less sentimental: peace sometimes survives not because countries like each other,"
     },
     {
-      "end": 68.592,
-      "start": 65.262,
+      "end": 68.654,
+      "start": 65.285,
       "text": "but because institutions make hostility administrable."
     }
   ],
-  "voice_sha256": "819d343966fc015743201b5bcbff5d7c132888a553535d346fadfd9ab11ebb7f"
+  "voice_sha256": "ce5574f48cf4fb6f41a488698718cc11a1cdd44d6edadf0348ddbd2a7eae41aa"
 }

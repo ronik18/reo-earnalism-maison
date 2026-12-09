@@ -2,62 +2,62 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.112,
-      "expected_s": 2.123,
+      "error_s": 0.133,
+      "expected_s": 2.108,
       "kind": "comma",
-      "local_s_per_char": 0.0707,
+      "local_s_per_char": 0.0698,
       "passage": "f01s008-p01",
-      "tol_s": 0.796
+      "tol_s": 0.797
     },
     {
       "clause": 2,
-      "error_s": -0.083,
-      "expected_s": 9.315,
+      "error_s": -0.235,
+      "expected_s": 9.372,
       "kind": "sentence",
-      "local_s_per_char": 0.0704,
+      "local_s_per_char": 0.0709,
       "passage": "f01s008-p01",
-      "tol_s": 0.6
+      "tol_s": 0.971
     },
     {
       "clause": 3,
-      "error_s": -0.142,
-      "expected_s": 14.695,
+      "error_s": -0.067,
+      "expected_s": 14.791,
       "kind": "sentence",
-      "local_s_per_char": 0.0739,
+      "local_s_per_char": 0.0756,
       "passage": "f01s008-p01",
       "tol_s": 0.6
     },
     {
       "clause": 4,
-      "error_s": -0.114,
-      "expected_s": 19.286,
+      "error_s": -0.155,
+      "expected_s": 19.456,
       "kind": "sentence",
-      "local_s_per_char": 0.0788,
+      "local_s_per_char": 0.0798,
       "passage": "f01s008-p01",
       "tol_s": 0.6
     },
     {
       "clause": 5,
-      "error_s": 0.019,
-      "expected_s": 21.631,
+      "error_s": 0.017,
+      "expected_s": 21.845,
       "kind": "sentence",
-      "local_s_per_char": 0.0829,
+      "local_s_per_char": 0.0858,
       "passage": "f01s008-p01",
       "tol_s": 0.6
     },
     {
       "clause": 1,
-      "error_s": -0.004,
-      "expected_s": 26.328,
+      "error_s": 0.024,
+      "expected_s": 26.697,
       "kind": "sentence",
-      "local_s_per_char": 0.0792,
+      "local_s_per_char": 0.08,
       "passage": "f01s008-p02",
       "tol_s": 0.6
     },
     {
       "clause": 2,
-      "error_s": 0.214,
-      "expected_s": 29.755,
+      "error_s": 0.217,
+      "expected_s": 30.076,
       "kind": "sentence",
       "local_s_per_char": 0.0738,
       "passage": "f01s008-p02",
@@ -66,7 +66,7 @@
     {
       "clause": 3,
       "error_s": null,
-      "expected_s": 34.976,
+      "expected_s": 35.167,
       "kind": "comma",
       "local_s_per_char": 0.0709,
       "passage": "f01s008-p02",
@@ -75,80 +75,80 @@
     },
     {
       "clause": 4,
-      "error_s": 0.016,
-      "expected_s": 35.883,
+      "error_s": -0.043,
+      "expected_s": 36.132,
       "kind": "comma",
-      "local_s_per_char": 0.0707,
+      "local_s_per_char": 0.0715,
       "passage": "f01s008-p02",
       "tol_s": 0.805
     }
   ],
   "breaths": [],
   "lead_in_s": 0.85,
-  "length_s": 41.617,
+  "length_s": 41.9,
   "merge_unpaused": true,
   "merged_boundaries": 1,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s008",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 39.617,
+  "speech_end": 39.9,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 2.235,
+      "end": 2.24,
       "start": 0.85,
       "text": "In these early years,"
     },
     {
-      "end": 9.232,
-      "start": 2.628,
+      "end": 9.137,
+      "start": 2.634,
       "text": "Nehru’s political imagination was pulled between two imperatives that did not always sit comfortably together."
     },
     {
-      "end": 14.553,
-      "start": 9.895,
+      "end": 14.724,
+      "start": 9.879,
       "text": "He wished India to be a moral voice against colonialism and racial hierarchy."
     },
     {
-      "end": 19.173,
-      "start": 15.191,
+      "end": 19.301,
+      "start": 15.305,
       "text": "He also had to build a hard state capable of holding territory."
     },
     {
-      "end": 21.65,
-      "start": 19.724,
+      "end": 21.861,
+      "start": 19.87,
       "text": "Hyderabad required force."
     },
     {
-      "end": 23.846,
-      "start": 22.041,
+      "end": 24.201,
+      "start": 22.329,
       "text": "Kashmir required troops."
     },
     {
-      "end": 26.324,
-      "start": 24.348,
+      "end": 26.721,
+      "start": 24.697,
       "text": "Junagadh required pressure."
     },
     {
-      "end": 29.968,
-      "start": 26.876,
+      "end": 30.294,
+      "start": 27.199,
       "text": "Goa would later require a military operation."
     },
     {
-      "end": 35.898,
-      "start": 30.577,
+      "end": 36.089,
+      "start": 30.772,
       "text": "The prime minister of non-violence’s heir was learning that sovereignty, once achieved,"
     },
     {
-      "end": 39.617,
-      "start": 36.308,
+      "end": 39.9,
+      "start": 36.499,
       "text": "had to be guarded by instruments Gandhi had distrusted."
     }
   ],
-  "voice_sha256": "1ee08369ea2ad6041b94ba729f6f7a01a74c432c6c41c54ad830e8c8fb5ee459"
+  "voice_sha256": "06dd1678b440d3a0744cd6a8070eea6c0e805a298038e528418bb8a702a86b78"
 }

@@ -2,169 +2,177 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.165,
-      "expected_s": 6.419,
+      "error_s": 0.135,
+      "expected_s": 6.513,
       "kind": "sentence",
-      "local_s_per_char": 0.0723,
+      "local_s_per_char": 0.0735,
       "passage": "f01s012-p01",
       "tol_s": 0.6
     },
     {
       "clause": 2,
-      "error_s": -0.012,
-      "expected_s": 12.152,
+      "error_s": 0.014,
+      "expected_s": 12.281,
       "kind": "comma",
-      "local_s_per_char": 0.0702,
+      "local_s_per_char": 0.0714,
       "passage": "f01s012-p01",
       "tol_s": 0.837
     },
     {
       "clause": 3,
-      "error_s": 0.181,
-      "expected_s": 16.374,
+      "error_s": 0.099,
+      "expected_s": 16.656,
       "kind": "comma",
-      "local_s_per_char": 0.0672,
+      "local_s_per_char": 0.0694,
       "passage": "f01s012-p01",
       "tol_s": 0.841
     },
     {
       "clause": 1,
-      "error_s": 0.093,
-      "expected_s": 24.014,
-      "kind": "comma",
-      "local_s_per_char": 0.0731,
-      "passage": "f01s012-p02",
-      "tol_s": 0.853
-    },
-    {
-      "clause": 2,
-      "error_s": 0.06,
-      "expected_s": 26.435,
-      "kind": "comma",
-      "local_s_per_char": 0.0675,
-      "passage": "f01s012-p02",
-      "tol_s": 0.838
-    },
-    {
-      "clause": 3,
-      "error_s": -0.237,
-      "expected_s": 28.566,
-      "kind": "comma",
-      "local_s_per_char": 0.0759,
-      "passage": "f01s012-p02",
-      "tol_s": 0.847
-    },
-    {
-      "clause": 4,
       "error_s": null,
-      "expected_s": 30.511,
+      "expected_s": 24.428,
       "kind": "comma",
-      "local_s_per_char": 0.0804,
+      "local_s_per_char": 0.0752,
       "passage": "f01s012-p02",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
+      "clause": 2,
+      "error_s": 0.182,
+      "expected_s": 26.277,
+      "kind": "comma",
+      "local_s_per_char": 0.0729,
+      "passage": "f01s012-p02",
+      "tol_s": 0.853
+    },
+    {
+      "clause": 3,
+      "error_s": -0.083,
+      "expected_s": 28.397,
+      "kind": "comma",
+      "local_s_per_char": 0.0682,
+      "passage": "f01s012-p02",
+      "tol_s": 0.838
+    },
+    {
+      "clause": 4,
+      "error_s": -0.062,
+      "expected_s": 30.368,
+      "kind": "comma",
+      "local_s_per_char": 0.0751,
+      "passage": "f01s012-p02",
+      "tol_s": 0.847
+    },
+    {
       "clause": 5,
-      "error_s": 0.442,
-      "expected_s": 32.642,
+      "error_s": 0.237,
+      "expected_s": 33.027,
       "kind": "sentence",
-      "local_s_per_char": 0.0721,
+      "local_s_per_char": 0.0696,
       "passage": "f01s012-p02",
       "tol_s": 0.6
     },
     {
       "clause": 1,
-      "error_s": null,
-      "expected_s": 46.463,
+      "error_s": -0.139,
+      "expected_s": 46.454,
       "kind": "comma",
-      "local_s_per_char": 0.071,
+      "local_s_per_char": 0.0698,
       "passage": "f01s012-p03",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.834
     },
     {
       "clause": 2,
-      "error_s": null,
-      "expected_s": 48.876,
+      "error_s": 0.17,
+      "expected_s": 49.125,
       "kind": "comma",
-      "local_s_per_char": 0.071,
+      "local_s_per_char": 0.0688,
       "passage": "f01s012-p03",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.792
     }
   ],
   "breaths": [
     {
-      "end": 43.105,
-      "start": 42.557
+      "end": 43.237,
+      "start": 42.701
     }
   ],
   "lead_in_s": 0.85,
-  "length_s": 56.2,
+  "length_s": 56.671,
   "merge_unpaused": true,
-  "merged_boundaries": 3,
+  "merged_boundaries": 1,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s012",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 54.2,
+  "speech_end": 54.671,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 6.584,
+      "end": 6.648,
       "start": 0.85,
       "text": "Nehru’s China policy remains one of the most disputed legacies in Indian strategic history."
     },
     {
-      "end": 12.14,
-      "start": 7.17,
+      "end": 12.294,
+      "start": 7.209,
       "text": "Some historians and strategists argue that he underestimated Chinese intentions,"
     },
     {
-      "end": 16.555,
-      "start": 12.614,
+      "end": 16.755,
+      "start": 12.768,
       "text": "allowed slogans of Asian solidarity to cloud military judgement,"
     },
     {
-      "end": 19.678,
-      "start": 17.038,
+      "end": 20.054,
+      "start": 17.237,
       "text": "and neglected infrastructure and preparedness."
     },
     {
-      "end": 24.107,
-      "start": 20.284,
-      "text": "Others contend that the crisis grew from incompatible maps,"
+      "end": 26.459,
+      "start": 20.59,
+      "text": "Others contend that the crisis grew from incompatible maps, inherited imperial frontiers,"
     },
     {
-      "end": 26.494,
-      "start": 24.613,
-      "text": "inherited imperial frontiers,"
-    },
-    {
-      "end": 28.328,
-      "start": 26.971,
+      "end": 28.314,
+      "start": 26.965,
       "text": "Tibet’s transformation,"
     },
     {
-      "end": 33.084,
-      "start": 28.822,
-      "text": "Chinese consolidation, and a young state’s limited resources."
+      "end": 30.306,
+      "start": 28.79,
+      "text": "Chinese consolidation,"
     },
     {
-      "end": 39.641,
-      "start": 33.668,
+      "end": 33.264,
+      "start": 30.799,
+      "text": "and a young state’s limited resources."
+    },
+    {
+      "end": 39.751,
+      "start": 33.792,
       "text": "The still-classified Henderson Brooks–Bhagat report has become a symbol of this unresolved reckoning."
     },
     {
-      "end": 54.2,
-      "start": 40.307,
-      "text": "Its public status remains contested: the Government of India has not officially released it, though a leaked version has circulated, and scholars have debated its implications for military and political responsibility."
+      "end": 46.315,
+      "start": 40.408,
+      "text": "Its public status remains contested: the Government of India has not officially released it,"
+    },
+    {
+      "end": 49.294,
+      "start": 46.784,
+      "text": "though a leaked version has circulated,"
+    },
+    {
+      "end": 54.671,
+      "start": 49.678,
+      "text": "and scholars have debated its implications for military and political responsibility."
     }
   ],
-  "voice_sha256": "a3fb2853b14dfe924ffa9ef46560d4a9b4c9ac70fed6dbd04060784c27f5db6b"
+  "voice_sha256": "d0cf78407bc9d304c9bce26341c3cddd84e7ae1ef20ede2c20d3b4e92bef444c"
 }

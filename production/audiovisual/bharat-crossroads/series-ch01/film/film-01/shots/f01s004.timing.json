@@ -2,173 +2,173 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": 0.098,
-      "expected_s": 3.951,
+      "error_s": -0.037,
+      "expected_s": 4.013,
       "kind": "sentence",
-      "local_s_per_char": 0.0738,
+      "local_s_per_char": 0.0753,
       "passage": "f01s004-p01",
       "tol_s": 0.6
     },
     {
       "clause": 2,
-      "error_s": -0.019,
-      "expected_s": 8.574,
+      "error_s": null,
+      "expected_s": 8.68,
       "kind": "comma",
-      "local_s_per_char": 0.0724,
+      "local_s_per_char": 0.0757,
       "passage": "f01s004-p01",
-      "tol_s": 0.813
+      "tol_s": 0.6,
+      "unpaused": true
     },
     {
       "clause": 3,
-      "error_s": -0.001,
-      "expected_s": 12.912,
+      "error_s": -0.107,
+      "expected_s": 12.872,
       "kind": "sentence",
-      "local_s_per_char": 0.0728,
+      "local_s_per_char": 0.0766,
       "passage": "f01s004-p01",
       "tol_s": 0.6
     },
     {
       "clause": 4,
       "error_s": null,
-      "expected_s": 14.895,
+      "expected_s": 14.75,
       "kind": "comma",
-      "local_s_per_char": 0.0728,
+      "local_s_per_char": 0.0795,
       "passage": "f01s004-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 5,
-      "error_s": null,
-      "expected_s": 16.206,
+      "error_s": 0.346,
+      "expected_s": 15.835,
       "kind": "comma",
-      "local_s_per_char": 0.0728,
+      "local_s_per_char": 0.0702,
       "passage": "f01s004-p01",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.813
     },
     {
       "clause": 1,
-      "error_s": 0.003,
-      "expected_s": 20.761,
+      "error_s": 0.014,
+      "expected_s": 20.786,
       "kind": "comma",
-      "local_s_per_char": 0.0699,
+      "local_s_per_char": 0.0722,
       "passage": "f01s004-p02",
       "tol_s": 0.887
     },
     {
       "clause": 2,
-      "error_s": 0.084,
-      "expected_s": 22.229,
+      "error_s": 0.07,
+      "expected_s": 22.301,
       "kind": "comma",
-      "local_s_per_char": 0.0637,
+      "local_s_per_char": 0.0663,
       "passage": "f01s004-p02",
       "tol_s": 0.832
     },
     {
       "clause": 3,
-      "error_s": -0.173,
-      "expected_s": 24.33,
+      "error_s": -0.204,
+      "expected_s": 24.492,
       "kind": "comma",
-      "local_s_per_char": 0.0675,
+      "local_s_per_char": 0.0721,
       "passage": "f01s004-p02",
-      "tol_s": 0.803
+      "tol_s": 0.802
     },
     {
       "clause": 4,
-      "error_s": 0.017,
-      "expected_s": 25.8,
+      "error_s": 0.118,
+      "expected_s": 25.931,
       "kind": "comma",
-      "local_s_per_char": 0.0773,
+      "local_s_per_char": 0.0774,
       "passage": "f01s004-p02",
       "tol_s": 0.83
     },
     {
       "clause": 5,
       "error_s": null,
-      "expected_s": 27.741,
+      "expected_s": 27.951,
       "kind": "comma",
-      "local_s_per_char": 0.0771,
+      "local_s_per_char": 0.0759,
       "passage": "f01s004-p02",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 6,
-      "error_s": 0.301,
-      "expected_s": 32.066,
+      "error_s": 0.233,
+      "expected_s": 32.274,
       "kind": "sentence",
-      "local_s_per_char": 0.0733,
+      "local_s_per_char": 0.073,
       "passage": "f01s004-p02",
       "tol_s": 0.6
     }
   ],
   "breaths": [],
   "lead_in_s": 0.85,
-  "length_s": 36.266,
+  "length_s": 36.489,
   "merge_unpaused": true,
   "merged_boundaries": 3,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s004",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 34.266,
+  "speech_end": 34.489,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 4.048,
+      "end": 3.976,
       "start": 0.85,
       "text": "Nehru was not merely India’s first prime minister."
     },
     {
-      "end": 8.555,
-      "start": 4.519,
-      "text": "For much of his tenure he also held the External Affairs portfolio,"
+      "end": 12.765,
+      "start": 4.443,
+      "text": "For much of his tenure he also held the External Affairs portfolio, making foreign policy unusually concentrated in his own hands."
     },
     {
-      "end": 12.911,
-      "start": 8.982,
-      "text": "making foreign policy unusually concentrated in his own hands."
+      "end": 16.181,
+      "start": 13.239,
+      "text": "His worldview became, to an unusual degree,"
     },
     {
-      "end": 19.045,
-      "start": 13.512,
-      "text": "His worldview became, to an unusual degree, the young republic’s diplomatic temperament."
+      "end": 18.997,
+      "start": 16.607,
+      "text": "the young republic’s diplomatic temperament."
     },
     {
-      "end": 20.764,
-      "start": 19.572,
+      "end": 20.8,
+      "start": 19.558,
       "text": "Anti-colonialism,"
     },
     {
-      "end": 22.313,
-      "start": 21.337,
+      "end": 22.371,
+      "start": 21.373,
       "text": "non-alignment,"
     },
     {
-      "end": 24.156,
-      "start": 22.776,
+      "end": 24.288,
+      "start": 22.834,
       "text": "Commonwealth pragmatism,"
     },
     {
-      "end": 25.817,
-      "start": 24.563,
+      "end": 26.049,
+      "start": 24.692,
       "text": "Asian solidarity,"
     },
     {
-      "end": 32.367,
-      "start": 26.276,
+      "end": 32.508,
+      "start": 26.509,
       "text": "United Nations faith, and suspicion of military blocs were not ornaments to Nehru’s politics."
     },
     {
-      "end": 34.266,
-      "start": 32.808,
+      "end": 34.489,
+      "start": 32.97,
       "text": "They were its architecture."
     }
   ],
-  "voice_sha256": "f240298abd781208a2b6846d6083a47d0a7059da381ff4671b2b76150298c7ce"
+  "voice_sha256": "02cec4b57489bc9580d164f8c28934a68ab03a62b6ee6e5bf8b91c67d81f5cb7"
 }

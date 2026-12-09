@@ -2,17 +2,17 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": -0.068,
-      "expected_s": 2.838,
+      "error_s": -0.01,
+      "expected_s": 2.856,
       "kind": "sentence",
-      "local_s_per_char": 0.0736,
+      "local_s_per_char": 0.0743,
       "passage": "f01s015-p01",
       "tol_s": 0.6
     },
     {
       "clause": 2,
-      "error_s": 0.171,
-      "expected_s": 4.843,
+      "error_s": 0.13,
+      "expected_s": 4.915,
       "kind": "sentence",
       "local_s_per_char": 0.0691,
       "passage": "f01s015-p01",
@@ -20,258 +20,262 @@
     },
     {
       "clause": 3,
-      "error_s": -0.173,
-      "expected_s": 12.347,
+      "error_s": -0.051,
+      "expected_s": 12.341,
       "kind": "sentence",
-      "local_s_per_char": 0.0691,
+      "local_s_per_char": 0.0683,
       "passage": "f01s015-p01",
       "tol_s": 0.6
     },
     {
       "clause": 4,
-      "error_s": -0.102,
-      "expected_s": 14.619,
+      "error_s": -0.172,
+      "expected_s": 14.668,
       "kind": "sentence",
-      "local_s_per_char": 0.0806,
+      "local_s_per_char": 0.0776,
       "passage": "f01s015-p01",
       "tol_s": 0.6
     },
     {
       "clause": 5,
-      "error_s": 0.14,
-      "expected_s": 16.819,
+      "error_s": 0.158,
+      "expected_s": 16.806,
       "kind": "sentence",
-      "local_s_per_char": 0.0789,
+      "local_s_per_char": 0.0782,
       "passage": "f01s015-p01",
       "tol_s": 0.6
     },
     {
       "clause": 6,
-      "error_s": 0.012,
-      "expected_s": 19.025,
+      "error_s": -0.008,
+      "expected_s": 19.035,
       "kind": "sentence",
-      "local_s_per_char": 0.0723,
+      "local_s_per_char": 0.0717,
       "passage": "f01s015-p01",
       "tol_s": 0.6
     },
     {
       "clause": 7,
       "error_s": null,
-      "expected_s": 20.165,
+      "expected_s": 20.152,
       "kind": "comma",
-      "local_s_per_char": 0.072,
+      "local_s_per_char": 0.0718,
       "passage": "f01s015-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 8,
-      "error_s": 0.169,
-      "expected_s": 23.526,
+      "error_s": 0.106,
+      "expected_s": 23.567,
       "kind": "comma",
-      "local_s_per_char": 0.0691,
+      "local_s_per_char": 0.07,
       "passage": "f01s015-p01",
       "tol_s": 0.852
     },
     {
       "clause": 9,
-      "error_s": -0.014,
-      "expected_s": 25.771,
+      "error_s": -0.004,
+      "expected_s": 25.824,
       "kind": "comma",
-      "local_s_per_char": 0.0629,
+      "local_s_per_char": 0.0659,
       "passage": "f01s015-p01",
       "tol_s": 0.863
     },
     {
-      "clause": 10,
-      "error_s": -0.323,
-      "expected_s": 28.381,
-      "kind": "sentence",
-      "local_s_per_char": 0.0749,
-      "passage": "f01s015-p01",
-      "tol_s": 0.6
-    },
-    {
       "clause": 1,
-      "error_s": -0.292,
-      "expected_s": 34.019,
+      "error_s": 0.088,
+      "expected_s": 30.585,
       "kind": "sentence",
-      "local_s_per_char": 0.0799,
+      "local_s_per_char": 0.0736,
       "passage": "f01s015-p02",
       "tol_s": 0.6
     },
     {
       "clause": 2,
-      "error_s": 0.373,
-      "expected_s": 39.811,
+      "error_s": -0.239,
+      "expected_s": 34.115,
       "kind": "sentence",
-      "local_s_per_char": 0.0788,
+      "local_s_per_char": 0.0778,
       "passage": "f01s015-p02",
       "tol_s": 0.6
     },
     {
       "clause": 3,
-      "error_s": 0.324,
-      "expected_s": 46.279,
+      "error_s": 0.318,
+      "expected_s": 39.744,
       "kind": "sentence",
-      "local_s_per_char": 0.0701,
+      "local_s_per_char": 0.0767,
       "passage": "f01s015-p02",
       "tol_s": 0.6
     },
     {
       "clause": 4,
-      "error_s": -0.579,
-      "expected_s": 52.001,
+      "error_s": 0.073,
+      "expected_s": 46.319,
       "kind": "sentence",
-      "local_s_per_char": 0.0739,
+      "local_s_per_char": 0.0718,
       "passage": "f01s015-p02",
       "tol_s": 0.6
     },
     {
       "clause": 1,
       "error_s": null,
-      "expected_s": 61.265,
-      "kind": "comma",
-      "local_s_per_char": 0.0728,
+      "expected_s": 58.594,
+      "kind": "sentence",
+      "local_s_per_char": 0.0703,
       "passage": "f01s015-p03",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 2,
-      "error_s": null,
-      "expected_s": 63.595,
+      "error_s": -0.703,
+      "expected_s": 60.633,
       "kind": "comma",
-      "local_s_per_char": 0.0728,
+      "local_s_per_char": 0.077,
       "passage": "f01s015-p03",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.792
     },
     {
       "clause": 3,
-      "error_s": -0.045,
-      "expected_s": 64.878,
-      "kind": "sentence",
-      "local_s_per_char": 0.0735,
+      "error_s": 0.417,
+      "expected_s": 63.065,
+      "kind": "comma",
+      "local_s_per_char": 0.086,
       "passage": "f01s015-p03",
       "tol_s": 0.6
     },
     {
       "clause": 4,
-      "error_s": 0.069,
-      "expected_s": 66.562,
+      "error_s": -0.19,
+      "expected_s": 65.028,
       "kind": "sentence",
-      "local_s_per_char": 0.072,
+      "local_s_per_char": 0.0726,
+      "passage": "f01s015-p03",
+      "tol_s": 0.6
+    },
+    {
+      "clause": 5,
+      "error_s": 0.209,
+      "expected_s": 66.529,
+      "kind": "sentence",
+      "local_s_per_char": 0.0714,
       "passage": "f01s015-p03",
       "tol_s": 0.6
     }
   ],
   "breaths": [],
   "lead_in_s": 0.85,
-  "length_s": 76.131,
+  "length_s": 76.092,
   "merge_unpaused": true,
-  "merged_boundaries": 3,
+  "merged_boundaries": 2,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s015",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 74.131,
+  "speech_end": 74.092,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 2.77,
+      "end": 2.847,
       "start": 0.85,
       "text": "Goa posed the opposite problem."
     },
     {
-      "end": 5.014,
-      "start": 3.253,
+      "end": 5.045,
+      "start": 3.326,
       "text": "Portugal refused to leave."
     },
     {
-      "end": 12.174,
-      "start": 5.571,
+      "end": 12.29,
+      "start": 5.646,
       "text": "India argued that European colonial possession on the subcontinent had become an anachronism after independence."
     },
     {
-      "end": 14.517,
-      "start": 12.685,
+      "end": 14.496,
+      "start": 12.806,
       "text": "Diplomatic efforts failed."
     },
     {
-      "end": 16.959,
-      "start": 15.005,
+      "end": 16.964,
+      "start": 15.007,
       "text": "Operation Vijay was swift."
     },
     {
-      "end": 19.036,
-      "start": 17.362,
+      "end": 19.027,
+      "start": 17.386,
       "text": "Portugal’s rule collapsed."
     },
     {
-      "end": 23.694,
-      "start": 19.588,
+      "end": 23.672,
+      "start": 19.578,
       "text": "At the UN, a Western-backed draft resolution called for ceasefire,"
     },
     {
-      "end": 25.757,
-      "start": 24.199,
+      "end": 25.82,
+      "start": 24.177,
       "text": "withdrawal of Indian forces,"
     },
     {
-      "end": 28.058,
-      "start": 26.284,
+      "end": 28.195,
+      "start": 26.346,
       "text": "and resumption of negotiations."
     },
     {
-      "end": 30.568,
-      "start": 28.523,
+      "end": 30.672,
+      "start": 28.891,
       "text": "The Soviet Union vetoed it."
     },
     {
-      "end": 33.726,
-      "start": 31.141,
+      "end": 33.876,
+      "start": 31.313,
       "text": "Here was Nehru in apparent contradiction."
     },
     {
-      "end": 40.184,
-      "start": 34.216,
+      "end": 40.061,
+      "start": 34.297,
       "text": "The man who invoked the UN over Kashmir accepted Soviet protection at the UN over Goa."
     },
     {
-      "end": 46.603,
-      "start": 40.672,
+      "end": 46.391,
+      "start": 40.572,
       "text": "The leader of non-alignment used great-power veto when it suited India’s anti-colonial claim."
     },
     {
-      "end": 51.422,
-      "start": 47.121,
+      "end": 51.575,
+      "start": 46.907,
       "text": "But statesmen often live inside contradictions that pamphleteers can avoid."
     },
     {
-      "end": 58.908,
-      "start": 51.969,
-      "text": "Nehru’s argument was that Goa was not an ordinary territorial dispute but unfinished decolonisation."
+      "end": 59.931,
+      "start": 52.546,
+      "text": "Nehru’s argument was that Goa was not an ordinary territorial dispute but unfinished decolonisation. Western governments,"
     },
     {
-      "end": 64.833,
-      "start": 59.88,
-      "text": "Western governments, especially those allied to Portugal, were not persuaded."
+      "end": 63.483,
+      "start": 60.314,
+      "text": "especially those allied to Portugal,"
     },
     {
-      "end": 66.63,
-      "start": 65.41,
+      "end": 64.838,
+      "start": 63.794,
+      "text": "were not persuaded."
+    },
+    {
+      "end": 66.739,
+      "start": 65.387,
       "text": "Many Indians were."
     },
     {
-      "end": 74.131,
-      "start": 67.219,
+      "end": 74.092,
+      "start": 67.373,
       "text": "The liberation of Goa gave the country an emotional satisfaction that legal caution alone could not have supplied."
     }
   ],
-  "voice_sha256": "7fc7a9a97f138c0faa324a43fe7fb19cdd9cf20199c267305eec60fdb2f86c1f"
+  "voice_sha256": "6bc1ec13c219f37266be892819fd0edd2cb938ce57f9562db1ca866b5f0c9ad1"
 }

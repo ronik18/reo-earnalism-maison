@@ -2,163 +2,167 @@
   "boundaries": [
     {
       "clause": 1,
-      "error_s": null,
-      "expected_s": 1.292,
+      "error_s": 0.146,
+      "expected_s": 1.238,
       "kind": "comma",
-      "local_s_per_char": 0.0737,
+      "local_s_per_char": 0.0647,
       "passage": "f01s016-p01",
-      "tol_s": 0.6,
-      "unpaused": true
+      "tol_s": 0.822
     },
     {
       "clause": 2,
-      "error_s": -0.144,
-      "expected_s": 3.574,
+      "error_s": -0.293,
+      "expected_s": 3.853,
       "kind": "sentence",
-      "local_s_per_char": 0.0778,
+      "local_s_per_char": 0.0698,
       "passage": "f01s016-p01",
       "tol_s": 0.6
     },
     {
       "clause": 3,
-      "error_s": 0.081,
-      "expected_s": 5.222,
+      "error_s": 0.077,
+      "expected_s": 5.402,
       "kind": "comma",
-      "local_s_per_char": 0.0817,
+      "local_s_per_char": 0.0833,
       "passage": "f01s016-p01",
-      "tol_s": 0.822
+      "tol_s": 0.864
     },
     {
       "clause": 4,
-      "error_s": 0.138,
-      "expected_s": 8.063,
+      "error_s": 0.165,
+      "expected_s": 8.346,
       "kind": "sentence",
-      "local_s_per_char": 0.0747,
+      "local_s_per_char": 0.0755,
       "passage": "f01s016-p01",
       "tol_s": 0.6
     },
     {
       "clause": 5,
       "error_s": null,
-      "expected_s": 10.482,
+      "expected_s": 10.807,
       "kind": "comma",
-      "local_s_per_char": 0.0725,
+      "local_s_per_char": 0.0729,
       "passage": "f01s016-p01",
       "tol_s": 0.6,
       "unpaused": true
     },
     {
       "clause": 6,
-      "error_s": 0.082,
-      "expected_s": 13.081,
+      "error_s": 0.073,
+      "expected_s": 13.429,
       "kind": "sentence",
-      "local_s_per_char": 0.0712,
+      "local_s_per_char": 0.0717,
       "passage": "f01s016-p01",
       "tol_s": 0.6
     },
     {
       "clause": 7,
-      "error_s": -0.168,
-      "expected_s": 15.705,
+      "error_s": -0.134,
+      "expected_s": 16.038,
       "kind": "comma",
-      "local_s_per_char": 0.0743,
+      "local_s_per_char": 0.0739,
       "passage": "f01s016-p01",
-      "tol_s": 0.864
+      "tol_s": 0.887
     },
     {
       "clause": 1,
-      "error_s": -0.036,
-      "expected_s": 21.552,
+      "error_s": -0.069,
+      "expected_s": 21.905,
       "kind": "comma",
-      "local_s_per_char": 0.0728,
+      "local_s_per_char": 0.0725,
       "passage": "f01s016-p02",
       "tol_s": 0.796
     },
     {
       "clause": 2,
-      "error_s": 0.149,
-      "expected_s": 24.49,
+      "error_s": 0.219,
+      "expected_s": 24.76,
       "kind": "sentence",
-      "local_s_per_char": 0.0698,
+      "local_s_per_char": 0.0684,
       "passage": "f01s016-p02",
       "tol_s": 0.6
     },
     {
       "clause": 3,
-      "error_s": -0.103,
-      "expected_s": 28.312,
+      "error_s": -0.132,
+      "expected_s": 28.536,
       "kind": "sentence",
-      "local_s_per_char": 0.0688,
+      "local_s_per_char": 0.0665,
       "passage": "f01s016-p02",
       "tol_s": 0.6
     }
   ],
   "breaths": [],
   "lead_in_s": 0.85,
-  "length_s": 33.785,
+  "length_s": 33.945,
   "merge_unpaused": true,
-  "merged_boundaries": 2,
+  "merged_boundaries": 1,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
-  "min_pause_s": 0.3,
+  "min_pause_s": 0.2,
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
   "r9_lead_in_ok": true,
   "scene": "f01s016",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 31.785,
+  "speech_end": 31.945,
   "speech_start": 0.85,
   "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 3.43,
+      "end": 1.384,
       "start": 0.85,
-      "text": "Still, the pattern was becoming visible."
+      "text": "Still,"
     },
     {
-      "end": 5.304,
-      "start": 3.915,
+      "end": 3.559,
+      "start": 1.829,
+      "text": "the pattern was becoming visible."
+    },
+    {
+      "end": 5.479,
+      "start": 4.069,
       "text": "Nehru trusted law,"
     },
     {
-      "end": 8.201,
-      "start": 5.748,
+      "end": 8.511,
+      "start": 6.007,
       "text": "but not always enough to forgo force."
     },
     {
-      "end": 13.163,
-      "start": 8.597,
+      "end": 13.503,
+      "start": 8.912,
       "text": "He distrusted military blocs, but accepted Soviet diplomatic shielding."
     },
     {
-      "end": 15.536,
-      "start": 13.625,
+      "end": 15.904,
+      "start": 13.97,
       "text": "He believed in Asian fraternity,"
     },
     {
-      "end": 17.792,
-      "start": 16.064,
+      "end": 18.163,
+      "start": 16.477,
       "text": "but faced war with China."
     },
     {
-      "end": 21.515,
-      "start": 18.348,
+      "end": 21.836,
+      "start": 18.716,
       "text": "He wanted Kashmir’s future to be morally defensible,"
     },
     {
-      "end": 24.638,
-      "start": 21.908,
+      "end": 24.979,
+      "start": 22.229,
       "text": "but the UN process hardened into stalemate."
     },
     {
-      "end": 28.21,
-      "start": 25.218,
+      "end": 28.404,
+      "start": 25.545,
       "text": "His career did not fail because it lacked principles."
     },
     {
-      "end": 31.785,
-      "start": 28.588,
+      "end": 31.945,
+      "start": 28.822,
       "text": "It suffered because principles had to cross terrain."
     }
   ],
-  "voice_sha256": "8747c9d6360e7151abca9b0e20ac6f2b277fab1dae29e5136f64f87e44cc5e2c"
+  "voice_sha256": "b59c67affd435df907b6e08a2aeda5e80272d363ced4af3433585bfe90901c06"
 }
