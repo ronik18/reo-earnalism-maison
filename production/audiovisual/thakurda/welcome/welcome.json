@@ -1,0 +1,227 @@
+{
+ "purpose": "Opening welcome voice-over for the Thakurda film (not part of the source text; plan.json untouched)",
+ "status": "draft take for owner listening; not approved, not mixed into any film",
+ "text_bn": "নমস্কার, এই অনুষ্ঠানে আপনাদের স্বাগত। আজকের গল্প \"ঠাকুর্দ্দা\" — রবীন্দ্রনাথ ঠাকুরের রচনা, আঠারোশো পঁচানব্বই সালের। নয়নজোড়ের এক ঋণগ্রস্ত জমিদার-বংশের কথা, কলকাতার এক প্রতিবেশীর চোখে। চলুন তাহলে দেখি, সেই প্রতিবেশীর অভিজ্ঞতা আমাদের চোখ দিয়ে।",
+ "text_en": "Welcome to the programme. Today's story is \"Thakurda,\" written by Rabindranath Tagore in 1895: the account of an indebted landlord family of Nayanjore, seen through the eyes of a Calcutta neighbour. Let us now see that neighbour's experience through our own eyes.",
+ "facts_to_verify": {
+  "year_1895": "single source (Wikipedia list of works); check Visva-Bharati granthaparichay for year, magazine and month"
+ },
+ "voice": {
+  "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+  "name": "Subhajit – Grounded Bengali Storyteller (the title's narration voice)",
+  "model": "eleven_v3"
+ },
+ "take": {
+  "file": "welcome-bn-t01.mp3",
+  "sha256": "08589095c0fd35a7b8a46e1f91ee196034d7f7651f909b8b704c568b0c4cd4d8",
+  "measured_seconds": 20.19,
+  "generation_id": "HdRiIyL2e1G1iC3zQbsk",
+  "flow_id": "AmkFFdkBZLQ0xiiXhxkZ",
+  "credits": 242,
+  "tags": "none"
+ },
+ "timing": {
+  "sentence_seconds": {
+   "1_welcome_title_author_year": [
+    0,
+    9.84
+   ],
+   "2_background": [
+    10.72,
+    16.08
+   ],
+   "3_invitation": [
+    16.24,
+    20.16
+   ]
+  },
+  "leading_silence": 0.0,
+  "pauses_over_0.5s_s": [
+   [
+    3.2,
+    3.52
+   ],
+   [
+    5.36,
+    5.84
+   ],
+   [
+    9.84,
+    10.72
+   ]
+  ]
+ },
+ "words": [
+  {
+   "t": "নমস্কার,",
+   "start": 0,
+   "end": 1.12
+  },
+  {
+   "t": "এই",
+   "start": 1.2,
+   "end": 1.32
+  },
+  {
+   "t": "অনুষ্ঠানে",
+   "start": 1.36,
+   "end": 1.733
+  },
+  {
+   "t": "আপনাদের",
+   "start": 1.76,
+   "end": 2
+  },
+  {
+   "t": "স্বাগত।",
+   "start": 2.08,
+   "end": 3.2
+  },
+  {
+   "t": "আজকের",
+   "start": 3.52,
+   "end": 3.84
+  },
+  {
+   "t": "গল্প",
+   "start": 3.92,
+   "end": 4.48
+  },
+  {
+   "t": "\"ঠাকুর্দ্দা\"",
+   "start": 4.6,
+   "end": 5.36
+  },
+  {
+   "t": "—",
+   "start": 5.84,
+   "end": 6.32
+  },
+  {
+   "t": "রবীন্দ্রনাথ",
+   "start": 6.48,
+   "end": 6.96
+  },
+  {
+   "t": "ঠাকুরের",
+   "start": 7.04,
+   "end": 7.36
+  },
+  {
+   "t": "রচনা,",
+   "start": 7.44,
+   "end": 8.16
+  },
+  {
+   "t": "আঠারোশো",
+   "start": 8.32,
+   "end": 8.82
+  },
+  {
+   "t": "পঁচানব্বই",
+   "start": 8.88,
+   "end": 9.4
+  },
+  {
+   "t": "সালের।",
+   "start": 9.44,
+   "end": 9.84
+  },
+  {
+   "t": "নয়নজোড়ের",
+   "start": 10.72,
+   "end": 11.24
+  },
+  {
+   "t": "এক",
+   "start": 11.28,
+   "end": 11.44
+  },
+  {
+   "t": "ঋণগ্রস্ত",
+   "start": 11.52,
+   "end": 12.08
+  },
+  {
+   "t": "জমিদার-বংশের",
+   "start": 12.16,
+   "end": 12.8
+  },
+  {
+   "t": "কথা,",
+   "start": 12.88,
+   "end": 13.68
+  },
+  {
+   "t": "কলকাতার",
+   "start": 13.84,
+   "end": 14.2
+  },
+  {
+   "t": "এক",
+   "start": 14.24,
+   "end": 14.3
+  },
+  {
+   "t": "প্রতিবেশীর",
+   "start": 14.32,
+   "end": 14.88
+  },
+  {
+   "t": "চোখে।",
+   "start": 15.04,
+   "end": 16.08
+  },
+  {
+   "t": "চলুন",
+   "start": 16.24,
+   "end": 16.373
+  },
+  {
+   "t": "তাহলে",
+   "start": 16.4,
+   "end": 16.64
+  },
+  {
+   "t": "দেখি,",
+   "start": 16.719,
+   "end": 17.361
+  },
+  {
+   "t": "সেই",
+   "start": 17.521,
+   "end": 17.721
+  },
+  {
+   "t": "প্রতিবেশীর",
+   "start": 17.761,
+   "end": 18.241
+  },
+  {
+   "t": "অভিজ্ঞতা",
+   "start": 18.321,
+   "end": 18.801
+  },
+  {
+   "t": "আমাদের",
+   "start": 19.281,
+   "end": 19.521
+  },
+  {
+   "t": "চোখ",
+   "start": 19.681,
+   "end": 19.841
+  },
+  {
+   "t": "দিয়ে।",
+   "start": 19.921,
+   "end": 20.161
+  }
+ ],
+ "cuts": {
+  "to_9.8s": "sentence 1 only",
+  "to_16.1s": "sentences 1-2",
+  "five_second_idea": "স্বাগতম। \"ঠাকুর্দ্দা\" — রবীন্দ্রনাথের রচনা, আঠারোশো পঁচানব্বই — needs a new take; ~5 s by this take's pace"
+ },
+ "note": "Earlier estimate of 11-12 s was wrong; the measured take is 20.19 s at the narrator's calm pace. Pronunciation not yet heard by the owner."
+}
