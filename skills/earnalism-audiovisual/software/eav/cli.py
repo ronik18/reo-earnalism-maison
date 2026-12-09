@@ -359,6 +359,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
+from . import soundcues
 from . import adopt, calibrate, callouts, cliptouch, compose, cue, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
                narration_join, preview, quality, shotscore, social)
@@ -12026,7 +12027,19 @@ def cmd_series_scaffold(args):
           "re-checks them against the book")
 
 
-SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
+def cmd_sound_cues(args):
+    """Narration-timed foley, ambience and the peak rest for one scene: writes the fx.json that `cue --fx` takes."""
+    argv = ["--words", args.words, "--library", args.library, "--seconds", str(args.seconds), "--out", args.out]
+    for flag, val in (("--lang", args.lang), ("--lexicon", args.lexicon), ("--base-bed", args.base_bed)):
+        if val:
+            argv += [flag, val]
+    rc = soundcues.main(argv)
+    print(f"Next: {PROG} cue --root <title root> --film <n> --scene <scene id> --stems <music job id> --fx {args.out} "
+          "(read the report: every sound is the owner's licensed library, each lands on its word's onset)")
+    return rc
+
+
+SELF_NEXT = ("sound-cues", "make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
              "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
@@ -12035,7 +12048,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
             "lang-root": cmd_lang_root,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
-            "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
+            "cue": cmd_cue, "sound-cues": cmd_sound_cues, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
             "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm, "make-review": cmd_make_review, "promo": cmd_promo, "score-arc": cmd_score_arc,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-reconcile": cmd_modal_reconcile, "plan-month": cmd_plan_month,
@@ -12085,6 +12098,15 @@ def _parser():
     s.add_argument("--title-caps", help="the owner's title-caps.json to pin (default: the one beside the ledger, "
                                         "else the nearest one above it)")
     add("plan").add_argument("--wpm", type=float, default=120)
+    s = sub.add_parser("sound-cues", help="propose narration-timed foley, ambience and the peak rest for one scene from its "
+                                          "word timings and the licensed sound library (writes the fx.json `cue --fx` takes)")
+    s.add_argument("--words", required=True, help="the scene's word timings: JSON list of {t,start,end}")
+    s.add_argument("--library", required=True, help="the sound directory (with licences.json)")
+    s.add_argument("--seconds", type=float, required=True, help="the scene's length")
+    s.add_argument("--lang", choices=("en", "bn"))
+    s.add_argument("--lexicon")
+    s.add_argument("--base-bed", help="library file for a quiet bed under the whole scene")
+    s.add_argument("--out", required=True)
     s = sub.add_parser("lang-root", help="a derived language's labelled child title root <root>/langs/<lang>/ from the "
                                          "export's translations[lang] text; never translates, never overwrites")
     s.add_argument("--root", required=True)
