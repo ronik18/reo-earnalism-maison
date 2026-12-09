@@ -1,0 +1,263 @@
+{
+  "cost": {
+    "est_cu": 0.0,
+    "est_usd": 0.0
+  },
+  "film": {
+    "mp4_sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+    "path": "film/film-01/film-01.mp4"
+  },
+  "note": "met is a proposal for the owner's G5 watch, never an approval; the critique never waives, posts, spends past a cap or edits a creative input",
+  "remaining": [
+    {
+      "fix": {
+        "action": "judge",
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "voice.expressive:judged:voice_expressiveness",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "judge",
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "score.theme_fit:judged:score_theme_fit",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "rerun",
+        "command": "refresh the rubric report of film-01 (rubric.evaluate and rubric.write, in process, as make writes it)",
+        "kind": "auto",
+        "within_reserve": true
+      },
+      "id": "score.loudness:rubric_report",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "rerun",
+        "command": "qc --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "kind": "auto",
+        "within_reserve": true
+      },
+      "id": "transitions.picture:transition_gaps",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "judge",
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "transitions.audio:judged:transition_smoothness",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "replan",
+        "command": "re-plan the flagged shots (the reviewer approves the plan): python3 -m eav.cli plan-shots --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda ..., then python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "picture.pacing:shot_length_band",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "replan",
+        "command": "re-plan the flagged shots (the reviewer approves the plan): python3 -m eav.cli plan-shots --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda ..., then python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "picture.pacing:loop_reuse",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "rerun",
+        "command": "refresh the rubric report of film-01 (rubric.evaluate and rubric.write, in process, as make writes it)",
+        "kind": "auto",
+        "within_reserve": true
+      },
+      "id": "picture.quality:rubric_report",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "benchmark",
+        "command": "advice only (observed, not proven): python3 -m eav.cli benchmark --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1; fix the off target in the retention input or the shot plan",
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "picture.quality:benchmark_targets",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "judge",
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "picture.premium:judged:premium_picture",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "retention",
+        "command": "revise or write the retention plan (a creative input): python3 -m eav.cli retention --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --input <retention input>",
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "retention.cold_open:hook_first_30s",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "retention",
+        "command": "revise or write the retention plan (a creative input): python3 -m eav.cli retention --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --input <retention input>",
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "retention.rehooks_chapters:retention_plan",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "retention",
+        "command": "revise or write the retention plan (a creative input): python3 -m eav.cli retention --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda --film 1 --input <retention input>",
+        "kind": "operator",
+        "within_reserve": false
+      },
+      "id": "retention.end_line:ending_line",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "rerun",
+        "command": "refresh the rubric report of film-01 (rubric.evaluate and rubric.write, in process, as make writes it)",
+        "kind": "auto",
+        "within_reserve": true
+      },
+      "id": "packaging.titles_thumbnails:rubric_report",
+      "severity": "minor",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "judge",
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "packaging.click_appeal:judged:title_thumbnail_appeal",
+      "severity": "minor",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "rerun",
+        "command": "refresh the rubric report of film-01 (rubric.evaluate and rubric.write, in process, as make writes it)",
+        "kind": "auto",
+        "within_reserve": true
+      },
+      "id": "continuity.season:rubric_report",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "judge",
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "continuity.shorts_close_loop:judged:shorts_close_loop",
+      "severity": "minor",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "judge",
+        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "captions.bengali_glyphs:judged:bengali_glyph_rendering",
+      "severity": "major",
+      "status": "not_run"
+    },
+    {
+      "fix": {
+        "action": "rerun",
+        "command": "a label item is never fixed automatically; root fixes the cause: refresh the rubric report of film-01 (rubric.evaluate and rubric.write, in process, as make writes it)",
+        "kind": "root",
+        "within_reserve": false
+      },
+      "id": "labels.ai_licence:rubric_report",
+      "severity": "blocker",
+      "status": "not_run"
+    }
+  ],
+  "rounds": [
+    {
+      "cost": {
+        "est_cu": 0.0,
+        "est_usd": 0.0
+      },
+      "findings": [
+        "voice.expressive:judged:voice_expressiveness",
+        "score.theme_fit:judged:score_theme_fit",
+        "score.loudness:rubric_report",
+        "transitions.picture:transition_gaps",
+        "transitions.audio:judged:transition_smoothness",
+        "picture.pacing:shot_length_band",
+        "picture.pacing:loop_reuse",
+        "picture.quality:rubric_report",
+        "picture.quality:benchmark_targets",
+        "picture.premium:judged:premium_picture",
+        "retention.cold_open:hook_first_30s",
+        "retention.rehooks_chapters:retention_plan",
+        "retention.end_line:ending_line",
+        "packaging.titles_thumbnails:rubric_report",
+        "packaging.click_appeal:judged:title_thumbnail_appeal",
+        "continuity.season:rubric_report",
+        "continuity.shorts_close_loop:judged:shorts_close_loop",
+        "captions.bengali_glyphs:judged:bengali_glyph_rendering",
+        "labels.ai_licence:rubric_report"
+      ],
+      "findings_path": "make/critique/round-01/findings.json",
+      "findings_sha256": "49079f2d2505a2f395d22a985533503bb4c41eb027264f45bd6de2456a659023",
+      "fixes": [],
+      "round": 1,
+      "verdict": "open"
+    }
+  ],
+  "schema": "eav.critique-report/1",
+  "stop": {
+    "detail": "1 round(s) run; 19 finding(s) remain",
+    "reason": "round_limit"
+  },
+  "target": "film-01",
+  "verdict": "open"
+}

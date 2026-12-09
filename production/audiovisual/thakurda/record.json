@@ -259845,6 +259845,35 @@
       },
       "result": "pass",
       "stage": "qc"
+    },
+    {
+      "at": "2026-12-09T04:10:07.684534+00:00",
+      "detail": {
+        "counts": {
+          "fail": 0,
+          "not_run": 17,
+          "pass": 2
+        },
+        "findings_sha256": "49079f2d2505a2f395d22a985533503bb4c41eb027264f45bd6de2456a659023",
+        "mp4_sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+        "round": 1,
+        "target": "film-01",
+        "verdict": "open"
+      },
+      "result": "round",
+      "stage": "critique"
+    },
+    {
+      "at": "2026-12-09T04:10:07.948913+00:00",
+      "detail": {
+        "reason": "round_limit",
+        "rounds": [
+          1
+        ],
+        "target": "film-01"
+      },
+      "result": "stopped",
+      "stage": "critique"
     }
   ],
   "ledger": "../allowance-ledger.json",
