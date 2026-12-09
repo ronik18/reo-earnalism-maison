@@ -1,0 +1,42 @@
+# Sound cues: foley and ambience on the word that asks for them
+
+The score (`cue`) answers the story's emotion; sound cues answer its *nouns and verbs*. When the narrator says
+"coins", "thunder", "tore the cloth", the matching sound lands on that word's onset, not near it, and the music
+leaves room for it. `eav/soundcues.py` proposes the cues; the `cue --fx` stage mixes them.
+
+## The contract
+
+1. **Word times in.** The scene's words as `{t, start, end}` seconds, from the narration as heard (the re-timed
+   scene wav). Exact: a forced alignment or a transcription with word timestamps (ElevenLabs
+   `creative_transcribe_audio`, Whisper-style). Estimated: spoken units `{start, end, text}` (what
+   `scene-voice` and `timing.json` keep), whose words share each unit's span by character weight; good to about
+   ±0.15 s, which is audible on a sharp foley hit. Prefer alignment for any scene with a hard sound (a slam,
+   a shot, thunder); the estimate is enough for a bed or a long ambience.
+2. **Lexicon.** `references/soundcue-lexicon.json` maps stems (English and Bengali, with case endings:
+   "জল", "জলে", "জলের") to library sound names, a role (foley, ambience, peak), a gain and fades. Stems shorter
+   than 3 letters never match; look-alike words are listed so they do not.
+3. **Onset alignment.** Each sound's own transient is measured (`transient_s`) and the sound is placed so its
+   hit, not its file start, lands on the word's onset (`ONSET_FRACTION` of the way into the word for a stop
+   consonant, 0 for a vowel start). Foley is spaced (minimum gap), thinned in dense passages and skipped when a
+   sound has no licence record.
+4. **Peak rest.** A word marked `peak` (for instance a death, a verdict) sets `peak_at`: the score drops out
+   there (`cue`'s silence rule); foley around it is held back.
+5. **Ambience as bed, not wallpaper.** `--base-bed` names a quiet bed under the whole scene; word-triggered
+   ambience swells in on its word and out after it, never above the narration.
+
+## Run it
+
+```sh
+python3 -m eav.cli sound-cues --words <scene words or units .json> --library <title>/sfx \
+    --seconds <scene length> --lang bn --base-bed day-room-tone.wav --out specs/<scene>.fx.json
+python3 -m eav.cli cue --root <title root> --film 1 --scene <scene id> --stems <music job> --fx specs/<scene>.fx.json
+```
+
+The printed report lists `time  sound <- word`; read it, listen to the cue mix, then record the decision in
+`decisions.jsonl` (sound names are root's call under autonomy; a sound not in `licences.json` is never placed).
+
+## What it will not do
+
+It does not choose or buy sounds (the library and its licences are the owner's), does not invent a sound for a
+word the lexicon lacks (add the stem and a licensed file), and does not replace the owner's listen: a cue that
+fights the voice is cut, and the lesson goes to `lessons.md`.

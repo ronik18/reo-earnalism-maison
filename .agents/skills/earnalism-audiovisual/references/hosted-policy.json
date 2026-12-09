@@ -1,5 +1,10 @@
 {
   "schema": "eav.hosted-policy/1",
-  "note": "usd_per_credit is the owner's vidIQ credit-to-dollar rate counted against the US$10 per-title cap. The owner has not given one (7 Dec 2026), so it is null and the import reports the dollar check as unchecked. The credit caps (900 per film, 3,600 per month) are hard refusals in code, not settings here.",
-  "usd_per_credit": null
+  "note": "usd_per_credit is the owner's vidIQ credit-to-dollar rate counted against the US$10 per-title cap (vidIQ rows only). The owner has not given one (7 Dec 2026), so it is null and the import reports the dollar check as unchecked. The vidIQ credit caps (2,640 per film, 3,600 per month) are hard refusals in code, not settings here. provider_caps holds the owner's credit caps for every other accepted provider: null means the owner has given no number, so that provider's credits are counted per provider and reported in the receipt and decisions.jsonl but never refused; a number is given as {\"film\": N|null, \"month\": N|null} and is then a hard refusal. No number has been given for any of them (9 Dec 2026); none is invented.",
+  "usd_per_credit": null,
+  "provider_caps": {
+    "ElevenLabs": null,
+    "Canva": null,
+    "Blender (local)": null
+  }
 }

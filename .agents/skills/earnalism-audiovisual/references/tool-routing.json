@@ -1,0 +1,247 @@
+{
+  "schema": "eav.tool-routing/1",
+  "updated": "2026-12-09",
+  "basis": "Thakurda f01s021 four-hardest-shots comparison (9 Dec 2026): the same shots on Seedance 2.5, Veo 3.1, Kling 4 and Runway Gen-4.5, then Seedance 2.5, Kling 4 and Veo 3.1 Lite again from repaired start frames. Re-rank when a new comparison lands; every change is logged in the title's decisions.jsonl.",
+  "rules": {
+    "identity_anchor": "Every shot with a recurring character is animated from a repaired, picked still of that shot (hands, face, outline and the bible's marks checked). A video model animates exactly what its start frame holds, so a start frame with a wrong beard or a floating prop gives a wrong clip.",
+    "one_tool_per_shot": "A shot is made by one tool; a retake may change the tool, never the still.",
+    "uniform_look": "Every clip is conformed to the film's geometry (1280x720, 24 fps) and look-matched to the film's reference frames before it is cut in; a clip whose measured look will not match is retaken, not graded harder.",
+    "provider_terms": "Hosted and other-provider clips enter the film only after the owner has recorded the provider's terms (references/hosted-terms.json); until then they are comparison spikes and the film keeps its Wan and glide shots.",
+    "spend": "Plan first, then spend: the plan prices every shot, refuses a shot that would pass a recorded cap, and the owner's word covers any spend the caps do not already allow."
+  },
+  "shot_kinds": {
+    "acting_face": {
+      "what": "a close or medium close shot of one character's face acting (regret, pride, fear), with at most one hand in frame",
+      "ranked": [
+        "veo-3.1-lite",
+        "veo-3.1",
+        "seedance-2.5",
+        "kling-4",
+        "canva-video"
+      ],
+      "why": "Veo reads the emotion beat best and holds the face; the Lite tier is about 60 vidIQ credits for 6 s against 480 for full Veo with the same look on this art style."
+    },
+    "hands_prop": {
+      "what": "hands holding, offering or passing a prop (plate of coins, perfume box, sprinkler, paper)",
+      "ranked": [
+        "kling-4",
+        "seedance-2.5",
+        "veo-3.1-lite",
+        "canva-video"
+      ],
+      "why": "Kling keeps hands attached and props seated best in the comparison; Seedance is the cheaper second and can still float a prop; check every hand frame."
+    },
+    "two_character": {
+      "what": "two or more characters in one frame with an exchange between them",
+      "ranked": [
+        "kling-4",
+        "veo-3.1",
+        "seedance-2.5",
+        "canva-video"
+      ],
+      "why": "Kling holds two identities apart; both start-frame faces must be repaired first."
+    },
+    "environment_wide": {
+      "what": "a wide establishing or atmosphere shot with no acting",
+      "ranked": [
+        "seedance-2.5",
+        "wan-2.2-local",
+        "veo-3.1-lite",
+        "canva-video"
+      ],
+      "why": "Cheap and steady; Seedance gives the richest camera move for the price. The film's own Wan shots stay the default where the terms are not recorded."
+    },
+    "action_motion": {
+      "what": "large body motion, a run, a chase, birds or crowds",
+      "ranked": [
+        "kling-4",
+        "veo-3.1",
+        "seedance-2.5",
+        "canva-video"
+      ],
+      "why": "Kling's human motion is the strongest; always retake on the first outline loss."
+    },
+    "insert_object": {
+      "what": "a close on an object (coins, a letter, a lamp) with no character",
+      "ranked": [
+        "seedance-2.5",
+        "veo-3.1-lite",
+        "kling-4",
+        "canva-video"
+      ],
+      "why": "No identity risk, so the cheapest tool wins."
+    }
+  },
+  "tools": {
+    "kling-4": {
+      "route": "elevenlabs",
+      "model_id": "kling-4",
+      "needs_public_image_url": true,
+      "credits_per_clip": 7120,
+      "currency": "elevenlabs credits",
+      "clip_seconds": 5,
+      "native": "1920x1080",
+      "audio": false
+    },
+    "veo-3.1": {
+      "route": "elevenlabs",
+      "model_id": "veo-3.1-generate-001",
+      "needs_public_image_url": true,
+      "credits_per_clip": 19390,
+      "currency": "elevenlabs credits",
+      "clip_seconds": 8,
+      "native": "1280x720",
+      "audio": true
+    },
+    "veo-3.1-lite": {
+      "route": "vidiq",
+      "model_id": "veo-3.1-lite",
+      "needs_public_image_url": false,
+      "credits_per_clip": 60,
+      "currency": "vidiq credits",
+      "clip_seconds": 6,
+      "native": "1280x720",
+      "audio": true
+    },
+    "seedance-2.5": {
+      "route": "vidiq",
+      "model_id": "seedance-2.5",
+      "needs_public_image_url": false,
+      "credits_per_clip": 220,
+      "currency": "vidiq credits",
+      "clip_seconds": 5,
+      "native": "1280x720",
+      "audio": true
+    },
+    "runway-gen4.5": {
+      "route": "elevenlabs",
+      "model_id": "runway-gen4-5",
+      "needs_public_image_url": true,
+      "credits_per_clip": 3636,
+      "currency": "elevenlabs credits",
+      "clip_seconds": 5,
+      "native": "1280x720",
+      "audio": false
+    },
+    "wan-2.2-local": {
+      "route": "modal",
+      "model_id": "wan",
+      "needs_public_image_url": false,
+      "credits_per_clip": 0,
+      "currency": "modal usd, see rates.json",
+      "clip_seconds": 5,
+      "native": "1280x704",
+      "audio": false
+    },
+    "canva-video": {
+      "route": "canva",
+      "model_id": "canva-create-video",
+      "engines": [
+        "seedance",
+        "h3max"
+      ],
+      "needs_public_image_url": false,
+      "needs_canva_asset": true,
+      "credits_per_clip": 0,
+      "currency": "canva AI limit (plan quota; eav does not price it)",
+      "clip_seconds": 30,
+      "native": "720p, 16:9 or 9:16, up to 12 storyboard beats, 5-30 s",
+      "audio": true,
+      "note": "Canva generates its own speech, music and sound; the conform step strips it so the Maison narration and score stay the film's only audio. Needs the picked still uploaded to Canva as an asset. Unranked until a same-shot comparison lands (it is the last fallback, never first). Each video needs the owner's explicit approval in the conversation and uses the plan's monthly AI limit."
+    }
+  },
+  "canva": {
+    "principle": "Canva is a full production tool, not only a card maker: use each capability wherever it does the job better or faster than the film's own code, and keep the official logo pixels unaltered in every use.",
+    "roles": {
+      "bookend_templates": {
+        "tools": [
+          "create-design",
+          "create-brand-template-draft",
+          "publish-brand-template",
+          "autofill-design",
+          "create-design-from-brand-template"
+        ],
+        "use": "Hook card, title card, credits and subscribe end card built once as brand templates with named fields (title, author, language, appeal line); a new title or a Bengali or English version is an autofill, so the start and end stay identical across films. Export each as mp4 (export-design) or PNG, then conform."
+      },
+      "thumbnails_and_variants": {
+        "tools": [
+          "create-design",
+          "edit-design",
+          "bulk create",
+          "resize-design",
+          "export-design"
+        ],
+        "use": "Thumbnail with live Bengali or English text, logo top-right as in the film, plus A/B variants; resize to Shorts 9:16, Reels and end-screen sizes from the one design."
+      },
+      "stills_prep": {
+        "tools": [
+          "remove-background",
+          "separate-image-layers",
+          "generate-image"
+        ],
+        "use": "Cut a character out of a repaired still, split a still into foreground, mid and background layers for a parallax push-in (a hands-safe 2.5D shot with no video model), and make backdrops or textures. generate-image never draws a recurring character (identity anchor rule)."
+      },
+      "video_clips": {
+        "tools": [
+          "get-video-production-guide",
+          "create-video"
+        ],
+        "use": "Seedance or H3 Max clips of up to 30 s from a timecoded storyboard and reference images (the logo, a presenter, a scene), as one more tool in the ranking; compare on the same shot before it is trusted. Uses the AI limit; every video needs the owner's request or approval."
+      },
+      "motion_import": {
+        "tools": [
+          "import-claude-motion-from-url",
+          "get-motion-import-job-status"
+        ],
+        "use": "Bring a Claude Motion video into Canva to finish it with the brand kit, then export mp4."
+      },
+      "assembly_and_review": {
+        "tools": [
+          "merge-designs",
+          "copy-design",
+          "comment-on-design",
+          "list-comments",
+          "search-designs",
+          "create-folder",
+          "move-item-to-folder"
+        ],
+        "use": "Merge card pages into one deck, keep one folder per title, and use comments as the owner's review thread."
+      },
+      "brand": {
+        "tools": [
+          "list-brand-kits",
+          "upload-asset-from-url",
+          "create-upload-url"
+        ],
+        "use": "Brand kit for colours and fonts (Canva fonts differ slightly from the Maison fonts: check Bengali shaping); upload the official lockup and glow as locked assets, never redrawn."
+      }
+    },
+    "rules": [
+      "Never accept a redrawn logo: Canva's generator rebuilt the Earnalism mark on 9 Dec 2026; the official lockup is placed as an uploaded asset and checked in the saved design.",
+      "Read the design back after create-design: the generator may split or re-type what it was given.",
+      "Canva video audio is stripped at conform; narration and score come from the film's own mix.",
+      "Canva spending is plan quota, not US$: eav does not price it, and each video generation waits for the owner."
+    ],
+    "bookend_templates": {
+      "brand_template_id": "EAHdP6V5474",
+      "source_design_id": "DAHdP8v1J38",
+      "pages": [
+        "hook",
+        "title",
+        "credits",
+        "subscribe_end_card"
+      ],
+      "fields": [
+        "hook_line",
+        "title",
+        "author",
+        "appeal_heading",
+        "appeal_line"
+      ],
+      "size": "1280x720",
+      "logo_asset_id": "MAHdP9Nd7JE",
+      "glow_asset_id": "MAHdP8VqY70",
+      "use": "autofill-design with the title's fields, read the result back, export PNGs, bring in as stills"
+    }
+  }
+}

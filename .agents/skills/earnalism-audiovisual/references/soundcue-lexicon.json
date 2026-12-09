@@ -1,0 +1,47 @@
+{
+  "schema": "eav.soundcue-lexicon/1",
+  "note": "Which spoken words call for which sound. A word matches when, after punctuation is stripped and Unicode is normalised, it equals a stem or starts with one (a stem has at least 3 characters (spaces left out; a phrase stem such as চোখের জল matches consecutive words), so Bengali case endings such as ঘোড়ায় and ঘোড়ার both match ঘোড়া). One-shot sounds (kind foley) are placed so the sound's own first strong hit lands on the word's onset; beds (kind ambience) start at the start of the sentence that holds the word. Sound names are files in the title's sfx library and each must carry a licence record there. Add stems from real scripts only; a stem that fires on the wrong word is a defect to remove.",
+  "defaults": {
+    "foley": {"gain_db": -28.0, "lead_s": -0.04, "min_gap_s": 6.0},
+    "ambience": {"gain_db": -34.0, "fin": 1.2, "fout": 1.5, "hold_s": 6.0},
+    "max_foley_per_10s": 3,
+    "base_bed_gain_db": -40.0,
+    "ambience_min_share": 0.8
+  },
+  "entries": [
+    {"sound": "coins-clinking.wav", "kind": "foley", "en": ["coin", "gold", "mohur", "rupee", "silver"], "bn": ["মোহর", "সোনা", "টাকা", "মুদ্রা", "রুপো", "রূপো"]},
+    {"sound": "footsteps-on-brick.wav", "kind": "foley", "en": ["footstep", "walked", "stepped", "strode", "approach"], "bn": ["পায়ের", "হাঁটল", "হেঁটে", "পদশব্দ"]},
+    {"sound": "hurried-footsteps-on-bare-floor.wav", "kind": "foley", "en": ["hurried", "rushed", "ran"], "bn": ["ছুটে", "দৌড়", "তাড়াতাড়ি"]},
+    {"sound": "horse-stamp-and-harness.wav", "kind": "foley", "en": ["horse", "stallion", "harness"], "bn": ["ঘোড়া", "ঘোড়ায়"]},
+    {"sound": "carriage-wheels.wav", "kind": "foley", "en": ["carriage", "cart", "palanquin"], "bn": ["গাড়ি", "পালকি"]},
+    {"sound": "temple-bell.wav", "kind": "foley", "en": ["bell", "temple", "worship"], "bn": ["ঘণ্টা", "মন্দির", "পূজা"]},
+    {"sound": "cloth-tearing.wav", "kind": "foley", "en": ["tore", "torn", "ripped"], "bn": ["ছিঁড়", "ছিড়"]},
+    {"sound": "paper-rustle.wav", "kind": "foley", "en": ["letter", "paper", "document", "deed"], "bn": ["চিঠি", "কাগজ", "দলিল", "খাতা"]},
+    {"sound": "pen-scratching.wav", "kind": "foley", "en": ["wrote", "signed", "ledger"], "bn": ["লিখ", "হিসাব"]},
+    {"sound": "soft-hand-claps.wav", "kind": "foley", "en": ["clapped", "applause"], "bn": ["হাততালি", "তালি"]},
+    {"sound": "fingers-tapping-wood.wav", "kind": "foley", "en": ["knocked", "tapped", "rapped"], "bn": ["কড়া", "টোকা", "ঠকঠক"]},
+    {"sound": "lamps-catching.wav", "kind": "foley", "en": ["lamp", "lit", "lantern", "candle"], "bn": ["প্রদীপ", "বাতি", "আলো জ্বাল"]},
+    {"sound": "lamp-snuffed.wav", "kind": "foley", "en": ["snuffed", "extinguished", "blew out"], "bn": ["নিভ"]},
+    {"sound": "distant-thunder.wav", "kind": "foley", "en": ["thunder"], "bn": ["বজ্র", "মেঘ ডাক", "বাজ পড়"]},
+    {"sound": "cannon-fire.wav", "kind": "foley", "en": ["cannon", "gunshot"], "bn": ["কামান", "বন্দুক"]},
+    {"sound": "pigeons-cooing.wav", "kind": "foley", "en": ["pigeon", "dove"], "bn": ["পায়রা", "কবুতর"]},
+    {"sound": "sparrow-chirping.wav", "kind": "foley", "en": ["sparrow"], "bn": ["চড়ুই"]},
+    {"sound": "rain-and-wind.wav", "kind": "ambience", "en": ["rain", "storm", "downpour"], "bn": ["বৃষ্টি", "ঝড়", "বর্ষা"]},
+    {"sound": "light-rain-drip.wav", "kind": "ambience", "en": ["drizzle", "dripping"], "bn": ["টপটপ", "ফোঁটা"]},
+    {"sound": "night-crickets.wav", "kind": "ambience", "en": ["night", "dusk", "midnight"], "bn": ["রাত", "সন্ধ্যা", "গোধূলি"]},
+    {"sound": "distant-morning-birds-quiet-lane.wav", "kind": "ambience", "en": ["morning", "dawn", "sunrise"], "bn": ["সকাল", "ভোর", "প্রভাত"]},
+    {"sound": "noon-hush-distant-crow-cicada.wav", "kind": "ambience", "en": ["noon", "midday", "afternoon"], "bn": ["দুপুর", "মধ্যাহ্ন", "অপরাহ্ন"]},
+    {"sound": "crowd-murmur.wav", "kind": "ambience", "en": ["crowd", "guests", "gathering", "feast"], "bn": ["ভিড়", "অতিথি", "নিমন্ত্রিত", "জনতা"]},
+    {"sound": "shehnai.wav", "kind": "ambience", "en": ["wedding", "shehnai", "festival"], "bn": ["বিয়ে", "বিবাহ", "সানাই", "উৎসব"]},
+    {"sound": "hookah-bubbling.wav", "kind": "ambience", "en": ["hookah", "smoked"], "bn": ["হুঁকো", "তামাক"]},
+    {"sound": "water-lapping.wav", "kind": "ambience", "en": ["river", "pond", "ghat", "boat"], "bn": ["নদী", "পুকুর", "ঘাট", "নৌকা"]},
+    {"sound": "soft-sobbing.wav", "kind": "ambience", "en": ["wept", "sobbed", "wailed"], "bn": ["কাঁদ", "কান্না", "ফুঁপিয়ে"]},
+    {"sound": "low-mens-chuckles.wav", "kind": "ambience", "en": ["laughed", "chuckled", "jested"], "bn": ["হাসি", "হেসে", "হাসল"]},
+    {"sound": "lane-ambience.wav", "kind": "ambience", "en": ["lane", "alley", "village", "courtyard"], "bn": ["গলি", "গ্রাম", "উঠান", "আঙিনা"]}
+  ],
+  "peaks": {
+    "note": "Words that mark the scene's emotional peak. The music should rest in the pause that follows the sentence holding one (the house 'silence at peaks' rule), so peak_at is that sentence's end.",
+    "en": ["wept", "tears", "sigh", "silence", "farewell", "alas"],
+    "bn": ["কাঁদ", "চোখের জল", "দীর্ঘনিঃশ্বাস", "দীর্ঘনিশ্বাস", "নিস্তব্ধ", "বিদায়", "হায়"]
+  }
+}

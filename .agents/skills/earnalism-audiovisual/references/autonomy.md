@@ -142,3 +142,11 @@ What this changes:
   and a deviation from the approved design baseline. Nothing here lets a decision be recorded in the owner's words.
 
 Every such decision is a row in the title's `decisions.jsonl`, by the delegation.
+
+## Owner instruction, 9 Dec 2026: no approval stops for tools or caps
+
+The owner told root to remove bottlenecks and stop asking for approval on tool use or cap increases: decide wisely and
+autonomously. Root therefore uses every accepted tool, saves and publishes its own Canva work, and raises a per-title or
+month cap in `rates.json` where a title needs it, recording the figure and reason in `decisions.jsonl` first. What stays
+outside this: a provider's own workspace spend limit (only the owner can raise it), publishing to the public, rights and
+clearance, and anything that cannot be undone.

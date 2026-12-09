@@ -1,21 +1,29 @@
-"""The hosted-clip route (owner approval 7 Dec 2026, references/hosted-clips.md): clips made on vidIQ with MiniMax H3 768p or
-Veo 3.1 Lite/Fast 720p, imported by hash for the shots whose approved plan motion is `hosted`.
+"""The hosted-clip route (owner approval 7 Dec 2026, widened 9 Dec 2026; references/hosted-clips.md): clips made on a hosted
+or local tool the owner has accepted (vidIQ, ElevenLabs' video models, Canva, a local Blender render; see MODELS), imported by
+hash for the shots whose approved plan motion is `hosted`.
 
-eav never calls a provider and spends nothing: root runs the vidIQ call and writes a spec (`eav import-hosted --spec
-hosted.json`, schema eav.hosted-clips/1). This module verifies the spec's clips and holds the rules the import enforces:
+eav never calls a provider, never renders and spends nothing: root runs the call (or the Blender render) and writes a spec
+(`eav import-hosted --spec hosted.json`, schema eav.hosted-clips/1) naming the clip file, its hash and the job. This module
+verifies the spec's clips and holds the rules the import enforces:
 
-  models  only the three allowed models, each at its one resolution; any other hosted model is refused.
+  models  only the models in MODELS, each at its one resolution and each from its one provider (MODEL_PROVIDER): a spec that
+          claims another provider for a model (kling-4 as vidIQ) or any unlisted model or resolution is refused.
   terms   references/hosted-terms.json (eav.hosted-terms/1): a model is imported only when the owner has recorded the
-          terms version, the date read, who read them and that commercial use of the outputs is allowed. The shipped file
-          leaves them null: nothing hosted is imported until the owner fills them. eav states no provider terms.
-  sizes   the clip's size must be the plan shot's hosted_res (1344x768 or 1280x720); the encoder scales to
-          film.CLIP_SCALE_W and crops only that overscan; the receipt records source size, scale factor and crop.
+          terms version, the date read, who read them and that commercial use of the outputs is allowed. A null entry
+          (minimax-h3 still) refuses the model. eav states no provider terms and never fills the file.
+  sizes   the clip's size must be the plan shot's hosted_res and the model's own size (1344x768, 1280x720 or 1920x1080); the
+          encoder scales to film.CLIP_SCALE_W and crops only that overscan; the receipt records source size, scale factor
+          and crop.
   length  one clip covers its shot alone plus shotplan.CHAIN_MARGIN frames at the film rate (24 fps), by the clip's
           measured fps; never frozen, looped or slowed.
-  caps    2,640 credits per film and 3,600 per month (the UTC month of the import, from the clock here, never from the
-          spec) are hard refusals, counted from a credit ledger kept beside the
-          allowance ledger (<ledger>.hosted-credits.json). The dollar cap needs the owner's usd_per_credit
-          (references/hosted-policy.json); without it that check is reported as unchecked.
+  caps    vidIQ credits only: 2,640 per film and 3,600 per month (the UTC month of the import, from the clock here, never
+          from the spec) are hard refusals, counted from a credit ledger kept beside the allowance ledger
+          (<ledger>.hosted-credits.json); the dollar cap needs the owner's usd_per_credit (references/hosted-policy.json;
+          without it that check is reported as unchecked) and is a vidIQ rate. Every ledger row carries its provider (a row
+          without one is read from its model, so old rows count as vidIQ). Other providers' credits (ElevenLabs credits, Canva
+          AI limit, 0 for a local render) are counted per provider and reported in the adoption totals and the decision
+          row; their cap is read from hosted-policy.json `provider_caps`: a number is a hard refusal, null is unchecked and
+          reported (the owner has given no number, so none is invented).
   drift   the clip's first and last frame against its start still (the owner's picked still of that shot).
 """
 import hashlib
@@ -39,10 +47,26 @@ SPEC_SCHEMA = "eav.hosted-clips/1"
 TERMS_SCHEMA = "eav.hosted-terms/1"
 POLICY_SCHEMA = "eav.hosted-policy/1"
 LEDGER_SCHEMA = "eav.hosted-credits/1"
-PROVIDER = "vidIQ"
-# model -> (resolution label, source size). Owner approval, 7 Dec 2026: these three and no other hosted model.
-MODELS = {"minimax-h3": ("768p", "1344x768"), "veo-3.1-lite": ("720p", "1280x720"), "veo-3.1-fast": ("720p", "1280x720")}
-FILM_CREDIT_CAP = 2640     # vidIQ credits per film: a hard refusal. 900 until 7 Dec 2026, raised for the Bharat Chapter 1 hybrid film (22 Veo 3.1 Lite clips = 1,760 credits, plus one retake of half = 2,640) on the owner's words "Raise the month or title cap as much as needed. Do not compromise on quality."
+PROVIDER = "vidIQ"   # the original route and the only provider whose credits the code caps (kept: cli.py reads it)
+ELEVENLABS, CANVA, BLENDER = "ElevenLabs", "Canva", "Blender (local)"
+# model (spec `model`, the tool-routing.json key) -> the one provider that makes it. Owner acceptance 9 Dec 2026 (chat,
+# quoted in references/hosted-terms.json) added every model below the three of 7 Dec 2026 and seedance-2.5.
+MODEL_PROVIDER = {"minimax-h3": PROVIDER, "veo-3.1-lite": PROVIDER, "veo-3.1-fast": PROVIDER, "seedance-2.5": PROVIDER,
+                  "kling-4": ELEVENLABS, "veo-3.1": ELEVENLABS, "runway-gen4.5": ELEVENLABS,
+                  "canva-create-video": CANVA, "blender-local": BLENDER}
+PROVIDERS = tuple(dict.fromkeys(MODEL_PROVIDER.values()))
+# model -> (resolution label, source size): native sizes of references/tool-routing.json. A model is accepted at that one
+# resolution only; Blender is a local render by root at the film's own 720p geometry.
+MODELS = {"minimax-h3": ("768p", "1344x768"), "veo-3.1-lite": ("720p", "1280x720"), "veo-3.1-fast": ("720p", "1280x720"),
+          "seedance-2.5": ("720p", "1280x720"), "kling-4": ("1080p", "1920x1080"), "veo-3.1": ("720p", "1280x720"),
+          "runway-gen4.5": ("720p", "1280x720"), "canva-create-video": ("720p", "1280x720"),
+          "blender-local": ("720p", "1280x720")}
+# Providers whose credits are metered and so must be a whole number above 0; Canva (plan AI limit, which eav does not price)
+# and a local Blender render may record 0 (unmetered).
+METERED = (PROVIDER, ELEVENLABS)
+CREDIT_UNIT = {PROVIDER: "vidIQ credits", ELEVENLABS: "ElevenLabs credits", CANVA: "Canva AI limit (plan quota, not priced by eav)",
+               BLENDER: "none (local render)"}
+FILM_CREDIT_CAP = 2640     # vidIQ credits per film (vidIQ rows only: other providers have provider_caps in hosted-policy.json): a hard refusal. 900 until 7 Dec 2026, raised for the Bharat Chapter 1 hybrid film (22 Veo 3.1 Lite clips = 1,760 credits, plus one retake of half = 2,640) on the owner's words "Raise the month or title cap as much as needed. Do not compromise on quality."
 MONTH_CREDIT_CAP = 3600    # vidIQ credits per calendar month (UTC month of the import clock), all titles: a hard refusal
 TITLE_USD_CAP = 10.0       # US$ per title: checked only with the owner's usd_per_credit
 MIN_FPS, MAX_FPS = 23.5, 60.5   # below the film rate a clip would repeat frames; above, frames are dropped, never interpolated
@@ -51,7 +75,8 @@ MIN_FPS, MAX_FPS = 23.5, 60.5   # below the film rate a clip would repeat frames
 FIRST_FRAME_MAD_MAX = 0.10      # mean |difference| of 64x36 greyscale, 0..1
 LAST_FRAME_HIST_MAX = 0.45      # mean per-channel Bhattacharyya distance of 16-bin histograms, 0..1
 DECISION_KIND = "hosted"   # listed in scripts/decide.py
-APPROVAL = "route approved by the owner in chat 7 Dec 2026 (design note hosted-clip route)"
+APPROVAL = "route approved by the owner in chat 7 Dec 2026 (design note hosted-clip route)"   # unchanged: tests and decisions.jsonl read it
+APPROVAL_TOOLS = "tool terms accepted by the owner in chat 9 Dec 2026 (references/hosted-terms.json)"
 _MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 ENTRY_FIELDS = ("shot", "provider", "model", "resolution", "prompt", "start_still_sha256", "job_id", "credits", "file",
                 "sha256", "retrieved_at")
@@ -120,6 +145,43 @@ def usd_per_credit(path=None):
     return float(v)
 
 
+def provider_caps(path=None) -> dict:
+    """The owner's credit caps of the non-vidIQ providers from hosted-policy.json `provider_caps`:
+    {provider: {"film": int|None, "month": int|None}}. A provider whose value is null (or that is absent, or a file without
+    the key) has no cap: its credits are counted and reported, never checked. A number is given as
+    {"film": N, "month": M} (either may be null) and is a hard refusal. vidIQ's caps are in code, so vidIQ here is refused."""
+    doc = _load_json(path or POLICY_PATH, POLICY_SCHEMA, "the hosted policy")
+    raw = doc.get("provider_caps")
+    if raw is None:
+        raw = {}
+    if not isinstance(raw, dict):
+        raise Refused(f"{path or POLICY_PATH}: provider_caps must be an object of provider -> null or {{film, month}}")
+    out = {}
+    for prov, v in raw.items():
+        if prov not in PROVIDERS or prov == PROVIDER:
+            raise Refused(f"{path or POLICY_PATH}: provider_caps names {prov!r}; allowed: "
+                          f"{', '.join(p for p in PROVIDERS if p != PROVIDER)} (vidIQ's caps are in code)")
+        if v is None:
+            out[prov] = {"film": None, "month": None}
+            continue
+        if not isinstance(v, dict) or set(v) - {"film", "month"}:
+            raise Refused(f"{path or POLICY_PATH}: provider_caps[{prov}] must be null or {{\"film\": N|null, \"month\": N|null}}")
+        row = {}
+        for k in ("film", "month"):
+            n = v.get(k)
+            if n is not None and (isinstance(n, bool) or not isinstance(n, int) or n <= 0):
+                raise Refused(f"{path or POLICY_PATH}: provider_caps[{prov}].{k} must be a whole number above 0, or null")
+            row[k] = n
+        out[prov] = row
+    return out
+
+
+def row_provider(row) -> str:
+    """The provider of a ledger row or a new row: its `provider`, else the one its model belongs to, else vidIQ (a row
+    written before the provider field existed has a vidIQ model, so it counts as vidIQ)."""
+    return row.get("provider") or MODEL_PROVIDER.get(row.get("model"), PROVIDER)
+
+
 def retrieved_utc(text) -> datetime:
     try:
         when = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
@@ -179,11 +241,13 @@ def vet_entry(entry, base: Path, n: int, shot: dict, need_frames: int, terms_pat
     missing = [k for k in ENTRY_FIELDS if entry.get(k) in (None, "")]
     if missing:
         raise Refused(f"shot {n}: the clip entry lacks {', '.join(missing)} (needs {', '.join(ENTRY_FIELDS)})")
-    if str(entry["provider"]).strip().lower() != PROVIDER.lower():
-        raise Refused(f"shot {n}: provider {entry['provider']!r} is not {PROVIDER}; no other hosted provider is allowed")
     model = str(entry["model"]).strip().lower()
     if model not in MODELS:
         raise Refused(f"shot {n}: hosted model {entry['model']!r} is not allowed (only {', '.join(sorted(MODELS))})")
+    provider = MODEL_PROVIDER[model]
+    if str(entry["provider"]).strip().lower() != provider.lower():
+        raise Refused(f"shot {n}: provider {entry['provider']!r} is not {provider!r}, the provider of {model}; each model is "
+                      "imported only as made by its own provider")
     res_label, size = MODELS[model]
     if str(entry["resolution"]).strip().lower() != res_label:
         raise Refused(f"shot {n}: {model} is allowed only at {res_label}, not {entry['resolution']!r}")
@@ -194,8 +258,10 @@ def vet_entry(entry, base: Path, n: int, shot: dict, need_frames: int, terms_pat
     if shot.get("hosted_res") != size:
         raise Refused(f"shot {n}: the approved plan wants hosted_res {shot.get('hosted_res')} but {model} makes {size}")
     credits = entry["credits"]
-    if isinstance(credits, bool) or not isinstance(credits, int) or credits <= 0:
-        raise Refused(f"shot {n}: credits must be a whole number above 0, not {credits!r}")
+    floor = 1 if provider in METERED else 0
+    if isinstance(credits, bool) or not isinstance(credits, int) or credits < floor:
+        raise Refused(f"shot {n}: credits must be a whole number " + ("above 0" if floor else "(0 when unmetered)")
+                      + f" for {provider}, not {credits!r}")
     for k in ("job_id", "prompt", "start_still_sha256", "sha256", "file"):
         if not isinstance(entry[k], str) or not entry[k].strip():
             raise Refused(f"shot {n}: {k} must be a non-empty string")
@@ -226,8 +292,9 @@ def vet_entry(entry, base: Path, n: int, shot: dict, need_frames: int, terms_pat
                       f"{cover} at {film.SHOT_FPS} fps ({p['frames']} frames at {p['fps']:g} fps, {p['seconds']:.2f} s): a "
                       "hosted clip covers its shot alone and is never frozen, looped or slowed; re-plan the shot shorter "
                       "or make a longer clip")
-    receipt = {"provider": PROVIDER, "model": model, "resolution": res_label, "vidiq_job_id": entry["job_id"],
-               "credits": credits, "prompt": entry["prompt"], "start_still_sha256": entry["start_still_sha256"],
+    receipt = {"provider": provider, "model": model, "resolution": res_label, "job_id": entry["job_id"],
+               **({"vidiq_job_id": entry["job_id"]} if provider == PROVIDER else {}),
+               "credits": credits, "credit_unit": CREDIT_UNIT[provider], "prompt": entry["prompt"], "start_still_sha256": entry["start_still_sha256"],
                "retrieved_at": entry["retrieved_at"], "file": path.name, "sha256": got,
                "source": {"size": size, "frames": p["frames"], "fps": round(p["fps"], 4), "seconds": p["seconds"]},
                "film_frames_covered": cover, "needs_frames": need_frames + shotplan.CHAIN_MARGIN,
@@ -238,7 +305,9 @@ def vet_entry(entry, base: Path, n: int, shot: dict, need_frames: int, terms_pat
 # ----------------------------------------------------------------------------------------------- credit ledger
 class Credits:
     """The hosted credit ledger, a file beside the pinned allowance ledger (<stem>.hosted-credits.json), shared by every title
-    so the monthly cap is one cap. Reads and writes happen under the allowance ledger's lock."""
+    so the monthly cap is one cap. Reads and writes happen under the allowance ledger's lock. Every row has a provider (see
+    row_provider; a row on file without one is read as the provider of its model, so old rows are vidIQ). The film and month
+    hard caps are vidIQ's; other providers are counted per provider against policy `provider_caps`."""
 
     def __init__(self, ledger):
         self.ledger = ledger
@@ -267,36 +336,51 @@ class Credits:
         for k in ("job_id", "title", "film"):
             if not isinstance(r.get(k), str) or not r[k].strip():
                 return f"{k} is not a non-empty string"
-        if isinstance(r.get("credits"), bool) or not isinstance(r.get("credits"), int) or r["credits"] <= 0:
-            return "credits is not a whole number above 0"
+        if "provider" in r:
+            if r["provider"] not in PROVIDERS:
+                return f"provider {r['provider']!r} is not one of {', '.join(PROVIDERS)}"
+            if r.get("model") in MODEL_PROVIDER and MODEL_PROVIDER[r["model"]] != r["provider"]:
+                return f"provider {r['provider']!r} is not the provider of {r['model']}"
+        floor = 1 if row_provider(r) in METERED else 0
+        if isinstance(r.get("credits"), bool) or not isinstance(r.get("credits"), int) or r["credits"] < floor:
+            return "credits is not a whole number" + (" above 0" if floor else " (0 or more)")
         if not isinstance(r.get("month"), str) or not _MONTH.match(r["month"]):
             return "month is not YYYY-MM"
         return None
 
     @staticmethod
+    def _stamp(r) -> dict:
+        """`r` with its provider written in (the row as it is stored)."""
+        return r if r.get("provider") else {**r, "provider": row_provider(r)}
+
+    @staticmethod
     def _same(old, new) -> bool:
         """`old` on the ledger is the very row `new` would add (a retry after a crash), so it is counted once."""
-        return all(old.get(k) == new.get(k) for k in ("title", "film", "scene", "shot", "key", "clip_sha256", "credits",
-                                                      "model"))
+        return row_provider(old) == row_provider(new) and all(
+            old.get(k) == new.get(k) for k in ("title", "film", "scene", "shot", "key", "clip_sha256", "credits", "model"))
 
-    def check(self, new: list, title: str, film_target: str, rate=None) -> dict:
-        """Refuse when `new` ([{"job_id", "credits", "month"}]) would push the film past FILM_CREDIT_CAP, a month past
-        MONTH_CREDIT_CAP, reuse a vidIQ job already counted for another clip, or (with the owner's rate) the title past
-        TITLE_USD_CAP. A row already on the ledger for the same job and the same clip (the leftover of a crashed import) is
-        counted once, not refused and not added again. Returns the totals after the import; `fresh()` says what to append."""
+    def check(self, new: list, title: str, film_target: str, rate=None, caps=None) -> dict:
+        """Refuse when `new` ([{"job_id", "credits", "month", "model"|"provider"}]) would push the film past FILM_CREDIT_CAP or
+        a month past MONTH_CREDIT_CAP (vidIQ rows only), exceed a number the owner set in `provider_caps` for another
+        provider, reuse a job already counted for another clip (per provider), or (with the owner's rate, vidIQ rows only)
+        push the title past TITLE_USD_CAP. A row already on the ledger for the same job and the same clip (the leftover of a
+        crashed import) is counted once, not refused and not added again. Returns the totals after the import (vidIQ's under
+        the original keys; `providers`: every other provider in `new`, counted and reported, with its cap or the note that it
+        is unchecked; `import_credits`: this import's credits per provider); `fresh()` says what to append."""
         rows = self.rows()
+        new = [self._stamp(r) for r in new]
         fresh = self.fresh(new, rows)
         counted = [r for r in new if r not in fresh]   # already on the ledger, equal to what `new` says
-        film_now = sum(r["credits"] for r in rows if r["title"] == title and r["film"] == film_target)
-        title_now = sum(r["credits"] for r in rows if r["title"] == title)
-        add = sum(r["credits"] for r in fresh)
-        new = fresh
+        vq = lambda xs: [r for r in xs if row_provider(r) == PROVIDER]
+        film_now = sum(r["credits"] for r in vq(rows) if r["title"] == title and r["film"] == film_target)
+        title_now = sum(r["credits"] for r in vq(rows) if r["title"] == title)
+        add = sum(r["credits"] for r in vq(fresh))
         if film_now + add > FILM_CREDIT_CAP:
             raise Refused(f"{film_target} would hold {film_now + add} hosted credits ({film_now} on the ledger + {add}), over "
                           f"the {FILM_CREDIT_CAP} per film; nothing is imported")
-        for month in sorted({r["month"] for r in new}):
-            now = sum(r["credits"] for r in rows if r["month"] == month)
-            more = sum(r["credits"] for r in new if r["month"] == month)
+        for month in sorted({r["month"] for r in vq(fresh)}):
+            now = sum(r["credits"] for r in vq(rows) if r["month"] == month)
+            more = sum(r["credits"] for r in vq(fresh) if r["month"] == month)
             if now + more > MONTH_CREDIT_CAP:
                 raise Refused(f"{month} would hold {now + more} hosted credits across all titles ({now} on the ledger + "
                               f"{more}), over the {MONTH_CREDIT_CAP} per month; nothing is imported")
@@ -308,32 +392,62 @@ class Credits:
                 raise Refused(f"{title} would hold {title_now + add} hosted credits = US${total:g} at US${rate:g} a credit, "
                               f"over the US${TITLE_USD_CAP:g} per title; nothing is imported")
             usd = {"checked": True, "usd_per_credit": rate, "title_usd_after": total, "cap_usd": TITLE_USD_CAP}
-        months = sorted({r["month"] for r in fresh} | {r["month"] for r in counted})
+        others = sorted({row_provider(r) for r in new} - {PROVIDER})
+        pcaps = (provider_caps() if caps is None else caps) if others else {}
+        providers = {}
+        for prov in others:
+            pr = lambda xs: [r for r in xs if row_provider(r) == prov]
+            cap = pcaps.get(prov) or {"film": None, "month": None}
+            p_film_now = sum(r["credits"] for r in pr(rows) if r["title"] == title and r["film"] == film_target)
+            p_add = sum(r["credits"] for r in pr(fresh))
+            if cap["film"] is not None and p_film_now + p_add > cap["film"]:
+                raise Refused(f"{film_target} would hold {p_film_now + p_add} {prov} credits ({p_film_now} on the ledger + "
+                              f"{p_add}), over the owner's {cap['film']} per film (hosted-policy.json provider_caps); "
+                              "nothing is imported")
+            months = sorted({r["month"] for r in pr(fresh)} | {r["month"] for r in pr(counted)})
+            p_month = {m: sum(r["credits"] for r in pr(rows) if r["month"] == m)
+                       + sum(r["credits"] for r in pr(fresh) if r["month"] == m) for m in months}
+            for m, total in p_month.items():
+                if cap["month"] is not None and total > cap["month"]:
+                    raise Refused(f"{m} would hold {total} {prov} credits across all titles, over the owner's {cap['month']} "
+                                  "per month (hosted-policy.json provider_caps); nothing is imported")
+            checked = cap["film"] is not None or cap["month"] is not None
+            providers[prov] = {"unit": CREDIT_UNIT[prov], "film_credits_after": p_film_now + p_add,
+                               "month_credits_after": p_month, "cap": dict(cap), "checked": checked,
+                               **({} if checked else {"reason": "unchecked: the owner has given no cap for this provider "
+                                                                "(references/hosted-policy.json provider_caps is null)"})}
+        imported = {}
+        for r in new:
+            imported[row_provider(r)] = imported.get(row_provider(r), 0) + r["credits"]
+        months = sorted({r["month"] for r in vq(fresh)} | {r["month"] for r in vq(counted)})
         return {"film_credits_after": film_now + add, "film_cap": FILM_CREDIT_CAP,
-                "month_credits_after": {m: sum(r["credits"] for r in rows if r["month"] == m)
-                                        + sum(r["credits"] for r in fresh if r["month"] == m) for m in months},
-                "month_cap": MONTH_CREDIT_CAP, "usd": usd}
+                "month_credits_after": {m: sum(r["credits"] for r in vq(rows) if r["month"] == m)
+                                        + sum(r["credits"] for r in vq(fresh) if r["month"] == m) for m in months},
+                "month_cap": MONTH_CREDIT_CAP, "usd": usd, "providers": providers, "import_credits": imported}
 
     def fresh(self, new: list, rows: list = None) -> list:
-        """The rows of `new` not yet on the ledger. Refuses a vidIQ job already counted for a different clip, or twice
-        in `new`."""
+        """The rows of `new` not yet on the ledger (stamped with their provider). Refuses a job already counted for a
+        different clip by the same provider, or twice in `new`."""
         rows = self.rows() if rows is None else rows
-        by_id = {r["job_id"]: r for r in rows}
+        by_id = {(row_provider(r), r["job_id"]): r for r in rows}
         out, ids = [], set()
         for r in new:
-            old = by_id.get(r["job_id"])
-            if r["job_id"] in ids or (old is not None and not self._same(old, r)):
-                raise Refused(f"vidIQ job {r['job_id']} is already on the hosted credit ledger for a different clip (its "
+            r = self._stamp(r)
+            k = (row_provider(r), r["job_id"])
+            old = by_id.get(k)
+            if k in ids or (old is not None and not self._same(old, r)):
+                raise Refused(f"{k[0]} job {r['job_id']} is already on the hosted credit ledger for a different clip (its "
                               "credits are counted once)")
-            ids.add(r["job_id"])
+            ids.add(k)
             if old is None:
                 out.append(r)
         return out
 
     def remove(self, job_ids) -> None:
-        """Take back rows whose import failed after they were counted."""
+        """Take back rows whose import failed after they were counted. An item is a job id (any provider) or a
+        (provider, job id) pair."""
         gone = set(job_ids)
-        self._write([r for r in self.rows() if r["job_id"] not in gone])
+        self._write([r for r in self.rows() if r["job_id"] not in gone and (row_provider(r), r["job_id"]) not in gone])
 
     def append(self, new: list) -> None:
         """Add the rows not yet on the ledger (a leftover row of the same clip is kept as it is, never doubled)."""
@@ -399,14 +513,24 @@ def drift(clip, still, work: Path = None) -> dict:
 
 def decision_row(sid, film_target, keys, credits, evidence, totals, facts=None) -> dict:
     """The decisions.jsonl row of one import, in the row shape of scripts/decide.py: facts only (what was imported, from
-    which job and terms, against which caps) and the authority string of the route approval, never a quoted sentence."""
+    which job and terms, against which caps) and the authority string of the route approval, never a quoted sentence. Credits
+    are named per provider (`totals["import_credits"]`; without it all are vidIQ's, as before 9 Dec 2026), the film and
+    month totals are vidIQ's, and every other provider's count and cap (or that it is unchecked) follows."""
+    per = totals.get("import_credits") or {PROVIDER: credits}
+    spent = ", ".join(f"{n} {p} credits" for p, n in per.items())
+    others = "".join(
+        f"; {p}: film {t['film_credits_after']}, month {json.dumps(t['month_credits_after'])}, "
+        + ("cap " + json.dumps(t["cap"]) if t["checked"] else "cap unchecked (no owner number)")
+        for p, t in (totals.get("providers") or {}).items())
+    legacy = {"minimax-h3", "veo-3.1-lite", "veo-3.1-fast"}   # accepted 7 Dec 2026; the rest 9 Dec 2026
+    widened = bool(facts) and any(c.get("model") not in legacy for c in facts.get("clips", []))
     return {"at": _now().isoformat(timespec="seconds"), "kind": DECISION_KIND, "scene": sid,
-            "what": f"Imported {len(keys)} hosted clip(s) ({', '.join(keys)}) for {film_target}: {credits} vidIQ credits, "
+            "what": f"Imported {len(keys)} hosted clip(s) ({', '.join(keys)}) for {film_target}: {spent}, "
                     f"film total {totals['film_credits_after']}/{totals['film_cap']}, month "
-                    f"{json.dumps(totals['month_credits_after'])}/{totals['month_cap']}; dollar check: "
-                    + ("US$" + str(totals['usd']['title_usd_after']) if totals["usd"]["checked"] else "unchecked"),
+                    f"{json.dumps(totals['month_credits_after'])}/{totals['month_cap']} (vidIQ caps); dollar check: "
+                    + ("US$" + str(totals['usd']['title_usd_after']) if totals["usd"]["checked"] else "unchecked") + others,
             "evidence": evidence if not facts else f"{evidence}; {json.dumps(facts, sort_keys=True, ensure_ascii=False)}",
-            "authority": APPROVAL}
+            "authority": APPROVAL + (f"; {APPROVAL_TOOLS}" if widened else "")}
 
 
 def log_decision(title_root, row: dict) -> None:

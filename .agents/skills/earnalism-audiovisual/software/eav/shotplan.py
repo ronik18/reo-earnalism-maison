@@ -12,7 +12,7 @@ Input (`scene` dict, merged with the plan.json scene fields `scene_id` and `text
   shots    [{beats: [first, last] (or "tail": the last shot only, the R4 tail after the words; the shot before it then
              ends TAIL_CUT_S after the last word, and its vo is empty), subject, framing, motion: wan|glide|static|hosted|sketch,
              layer, transition_in, bible_refs, camera: {move, zoom, pan_x, ease} (required for glide), wan_res (required for
-             wan), hosted_res (required for hosted: 1344x768 or 1280x720), sketch: {person, label} (required for sketch: a
+             wan), hosted_res (required for hosted: 1344x768, 1280x720 or 1920x1080), sketch: {person, label} (required for sketch: a
              pencil portrait drawn on screen from a rights-clear photograph, label "NAME|pencil illustration"; no picked
              still, camera, wan_res or hosted_res), sound: {sfx, music}, plants: [earlier shot numbers] (the peak shot)}]
   peak     {shot, at}: the shot that carries the peak and the second it lands on
@@ -56,9 +56,10 @@ MOTIONS = ("wan", "glide", "static", "hosted", "sketch")
 WAN_RES = ("1280x704", "896x512")
 # `hosted` (owner, 7 Dec 2026, references/hosted-clips.md): a clip made on the vidIQ hosted route and imported by
 # `import-hosted`, from a picked still. It is NOT a Wan shot: never a Colab/Modal job item, never counted by R12 or priced
-# in CU. HOSTED_RES are the two source sizes of the allowed models (MiniMax H3 768p, Veo 3.1 Lite/Fast 720p), kept apart
-# from WAN_RES; a hosted shot names its own in `hosted_res`.
-HOSTED_RES = ("1344x768", "1280x720")
+# in CU. HOSTED_RES are the source sizes of the accepted hosted models (hosted.MODELS: MiniMax H3 768p 1344x768; Veo 3.1,
+# Veo 3.1 Lite/Fast, Seedance 2.5, Runway Gen-4.5, Canva and the local Blender render 720p 1280x720; Kling 4 1080p 1920x1080),
+# kept apart from WAN_RES; a hosted shot names its own in `hosted_res`, and hosted.vet_entry checks it against the model's.
+HOSTED_RES = ("1344x768", "1280x720", "1920x1080")
 # `sketch` (owner decision 7 Dec 2026, "3D real face sketch", references/film-recipe.md "Sketch shots"): a pencil portrait
 # drawn on screen, made LOCALLY by scripts/sketch_reveal.py --photo from a CC0/public-domain photograph and imported by
 # `import-sketch`. No picked still, no camera, never a Wan/Colab/Modal job item, never counted by R12, 0 CU, 0 credits,

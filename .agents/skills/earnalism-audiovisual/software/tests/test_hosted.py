@@ -17,6 +17,7 @@ from tests import test_adopt, test_cli
 run = test_cli.run
 MODEL = "minimax-h3"
 NOW = datetime(2026, 12, 7, 6, 0, tzinfo=timezone.utc)       # the injected import clock (hosted._now)
+NOW9 = datetime(2026, 12, 9, 6, 0, tzinfo=timezone.utc)      # ... for the 9 Dec 2026 acceptances (read_on 2026-12-09)
 APPROVAL = "route approved by the owner in chat 7 Dec 2026 (design note hosted-clip route)"
 
 
@@ -34,10 +35,11 @@ def first_frame(clip, out):
     return Path(out).read_bytes()
 
 
-def filled_terms(path, models=("minimax-h3", "veo-3.1-lite", "veo-3.1-fast"), **over):
-    """A tmp copy of the shipped terms record with the named models filled in (the shipped file is never touched)."""
+def filled_terms(path, models=None, **over):
+    """A tmp copy of the shipped terms record with the named models (default: every model in hosted.MODELS) filled in
+    (the shipped file is never touched)."""
     doc = json.loads(hosted.TERMS_PATH.read_text(encoding="utf-8"))
-    for m in models:
+    for m in (models or tuple(hosted.MODELS)):
         doc["models"][m].update(terms_version="TEST-terms-v1", read_on="2026-12-07", read_by="test owner",
                                 commercial_use=True, **over)
     Path(path).write_text(json.dumps(doc), encoding="utf-8")
@@ -68,8 +70,9 @@ class HostedTests(unittest.TestCase):
         self.spec = self.d / "hosted.json"
 
     # ------------------------------------------------------------------ fixtures
-    def approve(self, hosted_shot=True):
-        """Scene 1: shot 1 a hosted shot (1344x768) and shot 2 a glide; approved through the ordinary plan approval."""
+    def approve(self, hosted_shot=True, res="1344x768"):
+        """Scene 1: shot 1 a hosted shot (`res`, default 1344x768) and shot 2 a glide; approved through the ordinary plan
+        approval."""
         plan = json.loads((self.root / "plan.json").read_text())
         sc = plan["plan"]["films"][0]["scenes"][0]
         clauses = [c.strip() for c in re.split(r"(?<=[.])\s+|\n\n", sc["text"]) if c.strip()]
@@ -79,7 +82,7 @@ class HostedTests(unittest.TestCase):
         shot = lambda b, tr, **kw: {"beats": b, "subject": "a room", "framing": "wide", "layer": "present",
                                     "transition_in": tr, "bible_refs": [], "sound": {"sfx": [], "music": None}, **kw}
         cam = {"move": "push", "zoom": 0.08, "pan_x": 0, "ease": "both"}
-        first = shot([0, k - 2], "cut", motion="hosted", hosted_res="1344x768") if hosted_shot else \
+        first = shot([0, k - 2], "cut", motion="hosted", hosted_res=res) if hosted_shot else \
             shot([0, k - 2], "cut", motion="glide", camera=cam)
         inp = {"spine": "s", "fidelity": "f", "motifs": ["m"], "timing": timing, "peak": {"shot": 2, "at": 9.0},
                "shots": [first, shot([k - 1, k - 1], "dissolve", motion="glide", camera=cam, plants=[1])]}
@@ -124,15 +127,16 @@ class HostedTests(unittest.TestCase):
     def test_shipped_terms_are_null_and_nothing_hosted_imports(self):
         doc = json.loads(hosted.TERMS_PATH.read_text(encoding="utf-8"))
         self.assertEqual(doc["schema"], "eav.hosted-terms/1")
-        self.assertEqual(sorted(doc["models"]), ["minimax-h3", "veo-3.1-fast", "veo-3.1-lite"])
-        # the owner accepted the Veo terms in chat on 7 Dec 2026 (recorded); MiniMax H3's stay null until the owner reads them
+        self.assertEqual(sorted(doc["models"]), sorted(hosted.MODELS))
+        # the owner accepted the Veo terms in chat on 7 Dec 2026 and every other listed tool on 9 Dec 2026 (recorded);
+        # MiniMax H3's stay null: neither acceptance names it
         for m, row in doc["models"].items():
-            if m.startswith("veo-"):
-                self.assertIs(row["commercial_use"], True, m)
-                self.assertFalse(hosted.terms_problems(m), m)
-            else:
+            if m == "minimax-h3":
                 self.assertEqual([row[k] for k in ("terms_version", "read_on", "read_by", "commercial_use")], [None] * 4, m)
                 self.assertTrue(hosted.terms_problems(m))
+            else:
+                self.assertIs(row["commercial_use"], True, m)
+                self.assertFalse(hosted.terms_problems(m), m)
         self.write_spec()
         code, out = self.go(terms=False)
         self.assertEqual(code, 2, out)
@@ -160,7 +164,7 @@ class HostedTests(unittest.TestCase):
         self.untouched()
 
     def test_a_model_off_the_allowed_list_or_at_the_wrong_resolution_is_refused(self):
-        for over, why in (({"model": "veo-3.1"}, "not allowed"), ({"model": "kling-2"}, "not allowed"),
+        for over, why in (({"model": "seedance-2-fast"}, "not allowed"), ({"model": "kling-2"}, "not allowed"),
                           ({"provider": "runway"}, "provider"), ({"resolution": "1080p"}, "allowed only at 768p"),
                           ({"model": "veo-3.1-fast", "resolution": "720p"}, "wants hosted_res 1344x768")):
             self.write_spec(self.entry(**over))
@@ -222,6 +226,26 @@ class HostedTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("Already imported", out)
         self.assertEqual(self.credits.read_bytes(), before)
+
+    def test_a_new_vidiq_model_imports_end_to_end_at_its_own_size_and_leaves_the_old_receipt_keys(self):
+        """seedance-2.5 (vidIQ, 720p, 1280x720; accepted 9 Dec 2026) through the whole command. The non-vidIQ tools are
+        covered at unit level in HostedToolsTests: cmd_import_hosted still reads r["vidiq_job_id"] and hosted.PROVIDER."""
+        self.approve(res="1280x720")
+        clip = self.d / "clips" / "seed.mp4"
+        lavfi(clip, size="1280x720")
+        self.write_spec(self.entry(model="seedance-2.5", resolution="720p", file="clips/seed.mp4", sha256=sha(clip),
+                                   job_id="job_seed-0001", credits=220))
+        code, out = self.go(now=datetime(2026, 12, 9, 6, 0, tzinfo=timezone.utc))
+        self.assertEqual(code, 0, out)
+        job = next(j for j in cli._jobs(Record.load(self.root)) if j["adopted"] and j["kind"] == "film_clips")
+        r = json.loads(job["adoption"].read_text())["binding"]["hosted"]["1"]
+        self.assertEqual((r["provider"], r["model"], r["resolution"], r["job_id"], r["vidiq_job_id"], r["credits"]),
+                         ("vidIQ", "seedance-2.5", "720p", "job_seed-0001", "job_seed-0001", 220))
+        self.assertEqual(r["source"]["size"], "1280x720")
+        rows = json.loads(self.credits.read_text())["rows"]
+        self.assertEqual([(x["provider"], x["model"], x["credits"], x["month"]) for x in rows],
+                         [("vidIQ", "seedance-2.5", 220, "2026-12")])
+        self.assertIn("220 vidIQ credits", (self.root / "decisions.jsonl").read_text())
 
     def test_hosted_clip_is_not_adoptable_by_the_adopt_command_and_not_a_derived_language_media(self):
         (self.d / "adopt2.json").write_text(json.dumps({"scene": self.sid, "sources": {}, "clips": {
@@ -585,6 +609,15 @@ class HostedTests(unittest.TestCase):
         self.untouched()
 
 
+# model -> (provider, resolution label, source size): the owner's accepted tools (7 and 9 Dec 2026), native sizes of
+# references/tool-routing.json
+ALL_MODELS = {"minimax-h3": ("vidIQ", "768p", "1344x768"), "veo-3.1-lite": ("vidIQ", "720p", "1280x720"),
+              "veo-3.1-fast": ("vidIQ", "720p", "1280x720"), "seedance-2.5": ("vidIQ", "720p", "1280x720"),
+              "kling-4": ("ElevenLabs", "1080p", "1920x1080"), "veo-3.1": ("ElevenLabs", "720p", "1280x720"),
+              "runway-gen4.5": ("ElevenLabs", "720p", "1280x720"), "canva-create-video": ("Canva", "720p", "1280x720"),
+              "blender-local": ("Blender (local)", "720p", "1280x720")}
+
+
 class HostedUnits(unittest.TestCase):
     def test_geometry_is_a_pure_scale_then_only_the_overscan_crop(self):
         g = hosted.geometry(1280, 720)
@@ -593,12 +626,302 @@ class HostedUnits(unittest.TestCase):
             hosted.geometry(2400, 1000)
 
     def test_allowed_models_and_caps_are_the_owners(self):
-        self.assertEqual(sorted(hosted.MODELS), ["minimax-h3", "veo-3.1-fast", "veo-3.1-lite"])
+        self.assertEqual(sorted(hosted.MODELS), sorted(ALL_MODELS))
         self.assertEqual((hosted.FILM_CREDIT_CAP, hosted.MONTH_CREDIT_CAP, hosted.TITLE_USD_CAP), (2640, 3600, 10.0))
         self.assertEqual({v[1] for v in hosted.MODELS.values()}, set(shotplan.HOSTED_RES))
 
     def test_the_shipped_policy_has_no_invented_rate(self):
         self.assertIsNone(hosted.usd_per_credit())
+
+
+class HostedToolsTests(unittest.TestCase):
+    """The multi-provider route (owner acceptance 9 Dec 2026): every accepted tool at its own resolution and provider, the
+    terms, and the per-provider credit counting. Unit level (hosted.vet_entry / hosted.Credits): no provider call, no cli."""
+
+    NEED = 120   # a 5 s shot at 24 fps; every synthetic clip below runs 8 s
+
+    def setUp(self):
+        import tempfile
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.d = Path(self._tmp.name)
+        self.terms = filled_terms(self.d / "terms.json")
+        self.clips = {}
+        p = mock.patch.object(hosted, "_now", lambda: NOW9)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def clip(self, size):
+        if size not in self.clips:
+            path = self.d / f"clip-{size}.mp4"
+            lavfi(path, size=size)
+            self.clips[size] = path
+        return self.clips[size]
+
+    def entry(self, model, **over):
+        provider, res, size = ALL_MODELS[model]
+        path = self.clip(size)
+        e = {"shot": 1, "provider": provider, "model": model, "resolution": res, "prompt": "the room, a slow push",
+             "start_still_sha256": "a" * 64, "job_id": f"job-{model}", "credits": 20, "file": path.name,
+             "sha256": sha(path), "retrieved_at": "2026-12-09T05:00:00Z"}
+        return {**e, **over}
+
+    def vet(self, model, shot_res=None, **over):
+        shot_res = shot_res or ALL_MODELS[model][2]
+        return hosted.vet_entry(self.entry(model, **over), self.d, 1, {"hosted_res": shot_res}, self.NEED, self.terms)
+
+    # ------------------------------------------------------------------ the table
+    def test_the_model_provider_table_is_the_owners_nine_tools(self):
+        self.assertEqual({m: (hosted.MODEL_PROVIDER[m],) + hosted.MODELS[m] for m in hosted.MODELS}, ALL_MODELS)
+        self.assertEqual(set(hosted.MODELS), set(hosted.MODEL_PROVIDER))
+        self.assertEqual({v[1] for v in hosted.MODELS.values()}, set(shotplan.HOSTED_RES))
+        self.assertIn("1920x1080", shotplan.HOSTED_RES)
+        routing = json.loads((hosted.REFS / "tool-routing.json").read_text())["tools"]      # read only: native sizes match
+        for model, native in (("kling-4", "1920x1080"), ("veo-3.1", "1280x720"), ("seedance-2.5", "1280x720"),
+                              ("runway-gen4.5", "1280x720"), ("veo-3.1-lite", "1280x720")):
+            self.assertEqual((routing[model]["native"], hosted.MODELS[model][1]), (native, native), model)
+
+    def test_the_shipped_terms_agree_with_the_model_table_and_quote_the_owner(self):
+        doc = json.loads(hosted.TERMS_PATH.read_text(encoding="utf-8"))["models"]
+        for model, (provider, res, size) in ALL_MODELS.items():
+            self.assertEqual((doc[model]["provider"], doc[model]["resolution"], doc[model]["source_size"]),
+                             (provider, res, size), model)
+        quote = ("Record all possible tools as accepted like Kling 4, Seedance 2.5 and Runway, Canva, Veo, Blender etc. and "
+                 "put each one of them in hosted-terms.json, so they are really used.")
+        for model in ("kling-4", "veo-3.1", "seedance-2.5", "runway-gen4.5", "canva-create-video", "blender-local"):
+            row = doc[model]
+            self.assertEqual((row["read_on"], row["read_by"], row["commercial_use"]),
+                             ("2026-12-09", "Owner (accepted in chat, 9 Dec 2026)", True), model)
+            self.assertIn(quote, row["recorded_by_owner"], model)
+            self.assertIn("Root did not independently verify", row["recorded_by_owner"], model)
+            self.assertFalse(hosted.terms_problems(model), model)
+        self.assertIsNone(doc["minimax-h3"]["commercial_use"])        # the quote does not name MiniMax H3
+
+    # ------------------------------------------------------------------ models, providers, sizes, terms
+    def test_every_accepted_tool_vets_at_its_own_resolution_size_and_provider(self):
+        for model, (provider, res, size) in ALL_MODELS.items():
+            with self.subTest(model=model):
+                v = self.vet(model)
+                r = v["receipt"]
+                self.assertEqual((r["provider"], r["model"], r["resolution"], r["job_id"]), (provider, model, res, f"job-{model}"))
+                self.assertEqual(r["source"]["size"], size)
+                self.assertEqual(r["geometry"]["source_size"], size)
+                self.assertEqual(r["terms"]["terms_version"], "TEST-terms-v1")
+                self.assertEqual(r["credit_unit"], hosted.CREDIT_UNIT[provider])
+                self.assertEqual("vidiq_job_id" in r, provider == "vidIQ")      # the old key only for vidIQ clips
+                if provider == "vidIQ":
+                    self.assertEqual(r["vidiq_job_id"], r["job_id"])
+        g = self.vet("kling-4")["receipt"]["geometry"]                          # 1080p: scale x1.05, overscan crop only
+        self.assertEqual((g["scale_factor"], g["scaled_size"], g["crop_px_each_side"]), (1.05, [2016, 1134], {"x": 48, "y": 27}))
+
+    def test_a_tool_is_refused_at_the_wrong_resolution_or_clip_size(self):
+        for model, (provider, res, size) in ALL_MODELS.items():
+            other = next(r for r in ("480p", "720p", "768p", "1080p", "2k") if r != res)
+            with self.subTest(model=model):
+                with self.assertRaisesRegex(hosted.Refused, f"allowed only at {res}"):
+                    self.vet(model, resolution=other)
+        with self.assertRaisesRegex(hosted.Refused, "is 1280x720, not the 1920x1080 of kling-4 1080p"):
+            self.vet("kling-4", file=self.clip("1280x720").name, sha256=sha(self.clip("1280x720")))
+        with self.assertRaisesRegex(hosted.Refused, "is 1920x1080, not the 1280x720 of runway-gen4.5"):
+            self.vet("runway-gen4.5", file=self.clip("1920x1080").name, sha256=sha(self.clip("1920x1080")))
+        with self.assertRaisesRegex(hosted.Refused, "wants hosted_res 1280x720 but kling-4 makes 1920x1080"):
+            self.vet("kling-4", shot_res="1280x720")
+        with self.assertRaisesRegex(hosted.Refused, "wants hosted_res 1920x1080 but seedance-2.5 makes 1280x720"):
+            self.vet("seedance-2.5", shot_res="1920x1080")
+        with self.assertRaisesRegex(hosted.Refused, "not allowed"):
+            hosted.vet_entry({**self.entry("seedance-2.5"), "model": "seedance-2-fast"}, self.d, 1,
+                             {"hosted_res": "1280x720"}, self.NEED, self.terms)
+
+    def test_a_provider_mismatch_is_refused(self):
+        for model, claimed in (("kling-4", "vidIQ"), ("veo-3.1", "vidIQ"), ("runway-gen4.5", "Canva"),
+                               ("seedance-2.5", "ElevenLabs"), ("veo-3.1-lite", "ElevenLabs"),
+                               ("canva-create-video", "vidIQ"), ("blender-local", "vidIQ"), ("kling-4", "Kling")):
+            with self.subTest(model=model, claimed=claimed):
+                with self.assertRaisesRegex(hosted.Refused, "provider"):
+                    self.vet(model, provider=claimed)
+        self.assertEqual(self.vet("kling-4", provider=" elevenlabs ")["receipt"]["provider"], "ElevenLabs")   # case/space only
+
+    def test_terms_still_refuse_a_null_or_missing_entry_for_every_tool(self):
+        doc = json.loads(self.terms.read_text())
+        for model in ("kling-4", "seedance-2.5", "canva-create-video", "blender-local"):
+            for field in ("terms_version", "read_on", "read_by", "commercial_use"):
+                bad = json.loads(json.dumps(doc))
+                bad["models"][model][field] = None
+                path = self.d / "nullterms.json"
+                path.write_text(json.dumps(bad))
+                with self.subTest(model=model, field=field):
+                    with self.assertRaisesRegex(hosted.Refused, f"terms of {model} are not recorded"):
+                        hosted.vet_entry(self.entry(model), self.d, 1, {"hosted_res": ALL_MODELS[model][2]}, self.NEED, path)
+        gone = json.loads(json.dumps(doc))
+        del gone["models"]["kling-4"]
+        path = self.d / "gone.json"
+        path.write_text(json.dumps(gone))
+        with self.assertRaisesRegex(hosted.Refused, "has no entry for kling-4"):
+            hosted.vet_entry(self.entry("kling-4"), self.d, 1, {"hosted_res": "1920x1080"}, self.NEED, path)
+        with self.assertRaisesRegex(hosted.Refused, "terms of minimax-h3 are not recorded"):     # the shipped null stays null
+            hosted.vet_entry(self.entry("minimax-h3"), self.d, 1, {"hosted_res": "1344x768"}, self.NEED)
+
+    def test_credits_are_whole_numbers_above_0_for_metered_providers_and_may_be_0_when_unmetered(self):
+        for model in ("kling-4", "veo-3.1", "seedance-2.5"):
+            for bad in (0, -1, 1.5, True, "7"):
+                with self.subTest(model=model, credits=bad):
+                    with self.assertRaisesRegex(hosted.Refused, "credits must be a whole number"):
+                        self.vet(model, credits=bad)
+        for model in ("canva-create-video", "blender-local"):
+            self.assertEqual(self.vet(model, credits=0)["receipt"]["credits"], 0)
+            with self.assertRaisesRegex(hosted.Refused, "credits must be a whole number"):
+                self.vet(model, credits=-1)
+
+    # ------------------------------------------------------------------ the credit ledger
+    def ledger(self):
+        return hosted.Credits(mock.Mock(path=self.d / "allowance.json"))
+
+    @staticmethod
+    def row(model, job, credits, title="t", film_t="film-01", month="2026-12", **over):
+        return {"at": "2026-12-09T00:00:00+00:00", "month": month, "title": title, "film": film_t, "scene": "x", "shot": 1,
+                "key": f"k-{job}", "job_id": job, "credits": credits, "model": model, "clip_sha256": "0" * 64, **over}
+
+    NO_CAPS = {}
+
+    def test_vidiq_caps_are_unchanged_and_not_applied_to_elevenlabs_credits(self):
+        led = self.ledger()
+        led.append([self.row("veo-3.1-lite", "v1", hosted.FILM_CREDIT_CAP - 20)])      # vidIQ film at cap - 20
+        tot = led.check([self.row("veo-3.1-lite", "v2", 20)], "t", "film-01", caps=self.NO_CAPS)
+        self.assertEqual((tot["film_credits_after"], tot["film_cap"], tot["month_cap"]), (hosted.FILM_CREDIT_CAP, 2640, 3600))
+        with self.assertRaisesRegex(hosted.Refused, f"over the {hosted.FILM_CREDIT_CAP} per film"):
+            led.check([self.row("seedance-2.5", "v3", 21)], "t", "film-01", caps=self.NO_CAPS)   # vidIQ Seedance: capped
+        # ElevenLabs credits are 7,120 a clip and far past both vidIQ caps: they are not checked against them
+        big = [self.row("kling-4", f"e{i}", 7120) for i in range(3)]
+        tot = led.check(big, "t", "film-01", caps=self.NO_CAPS)
+        self.assertEqual(tot["film_credits_after"], hosted.FILM_CREDIT_CAP - 20)         # vidIQ's total is untouched
+        self.assertEqual(tot["providers"]["ElevenLabs"]["film_credits_after"], 21360)
+        self.assertEqual(tot["import_credits"], {"ElevenLabs": 21360})
+        self.assertEqual(led.check([self.row("veo-3.1", "e9", 19390, month="2027-01")], "t", "film-02",
+                                   caps=self.NO_CAPS)["month_credits_after"], {})
+        led.append(big)
+        self.assertEqual(len(led.rows()), 4)
+        self.assertEqual({r["provider"] for r in led.rows()}, {"vidIQ", "ElevenLabs"})       # every stored row has a provider
+        with self.assertRaisesRegex(hosted.Refused, "per film"):                         # ... and vidIQ is still capped after
+            led.check([self.row("veo-3.1-lite", "v4", 21)], "t", "film-01", caps=self.NO_CAPS)
+
+    def test_the_vidiq_month_cap_and_dollar_cap_count_vidiq_rows_only(self):
+        led = self.ledger()
+        led.append([self.row("kling-4", f"e{i}", 7120, title=f"o{i}") for i in range(4)])        # 28,480 ElevenLabs in Dec
+        led.append([self.row("veo-3.1-lite", f"v{i}", 900, title=f"p{i}") for i in range(3)]
+                   + [self.row("veo-3.1-lite", "v9", 890, title="p4")])                           # 3,590 vidIQ in Dec
+        tot = led.check([self.row("veo-3.1-lite", "n1", 10)], "t", "film-01", caps=self.NO_CAPS)
+        self.assertEqual(tot["month_credits_after"], {"2026-12": 3600})                           # vidIQ's own 3,600, no more
+        with self.assertRaisesRegex(hosted.Refused, "2026-12 would hold 3610 hosted credits across all titles"):
+            led.check([self.row("veo-3.1-lite", "n2", 20)], "t", "film-01", caps=self.NO_CAPS)
+        usd = led.check([self.row("kling-4", "e9", 700000)], "t", "film-01", rate=0.01, caps=self.NO_CAPS)["usd"]
+        self.assertEqual((usd["checked"], usd["title_usd_after"]), (True, 0.0))                   # the vidIQ rate is not applied to it
+
+    def test_other_providers_credits_are_counted_per_provider(self):
+        led = self.ledger()
+        led.append([self.row("kling-4", "e1", 7120), self.row("canva-create-video", "c1", 0),
+                    self.row("runway-gen4.5", "e2", 3636, film_t="film-02"), self.row("blender-local", "b1", 0, month="2026-11")])
+        tot = led.check([self.row("veo-3.1", "e3", 19390), self.row("canva-create-video", "c2", 0),
+                         self.row("kling-4", "e4", 7120, month="2027-01")], "t", "film-01", caps=self.NO_CAPS)
+        el, cv = tot["providers"]["ElevenLabs"], tot["providers"]["Canva"]
+        self.assertEqual(el["film_credits_after"], 7120 + 19390 + 7120)                     # film-01 only
+        self.assertEqual(el["month_credits_after"], {"2026-12": 7120 + 3636 + 19390, "2027-01": 7120})
+        self.assertEqual((cv["film_credits_after"], cv["month_credits_after"]), (0, {"2026-12": 0}))
+        self.assertNotIn("Blender (local)", tot["providers"])                                # not in this import
+        self.assertEqual(tot["import_credits"], {"ElevenLabs": 19390 + 7120, "Canva": 0})
+        self.assertEqual(tot["film_credits_after"], 0)                                       # vidIQ's own count: none
+        self.assertEqual(tot["month_credits_after"], {})
+        self.assertEqual(el["unit"], "ElevenLabs credits")
+
+    def test_a_job_id_is_counted_once_per_provider(self):
+        led = self.ledger()
+        led.append([self.row("kling-4", "same", 7120)])
+        led.append([self.row("veo-3.1-lite", "same", 20)])                                   # another provider's job: its own count
+        with self.assertRaisesRegex(hosted.Refused, "ElevenLabs job same is already on the hosted credit ledger"):
+            led.append([self.row("veo-3.1", "same", 19390, key="other")])
+        led.append([self.row("kling-4", "same", 7120)])                                      # the identical retry: counted once
+        self.assertEqual(len(led.rows()), 2)
+        led.remove([("ElevenLabs", "same")])
+        self.assertEqual([r["provider"] for r in led.rows()], ["vidIQ"])
+
+    def test_rows_without_a_provider_count_as_vidiq(self):
+        led = self.ledger()
+        old = self.row("veo-3.1-lite", "old", hosted.FILM_CREDIT_CAP - 5)                    # written before the field existed
+        led.path.write_text(json.dumps({"schema": hosted.LEDGER_SCHEMA, "rows": [old]}))
+        self.assertNotIn("provider", led.rows()[0])
+        with self.assertRaisesRegex(hosted.Refused, "per film"):
+            led.check([self.row("veo-3.1-lite", "n1", 6)], "t", "film-01", caps=self.NO_CAPS)
+        led.check([self.row("kling-4", "n2", 999999)], "t", "film-01", caps=self.NO_CAPS)    # ElevenLabs: not counted against it
+        led.append([self.row("veo-3.1-lite", "n3", 5)])                                      # the old row stays as it was
+        self.assertNotIn("provider", led.rows()[0])
+        self.assertEqual(led.rows()[1]["provider"], "vidIQ")
+
+    def test_a_ledger_row_with_a_wrong_provider_is_unreadable(self):
+        led = self.ledger()
+        for bad in (self.row("kling-4", "b1", 5, provider="vidIQ"), self.row("kling-4", "b2", 5, provider="Nobody"),
+                    self.row("kling-4", "b3", 0), self.row("veo-3.1-lite", "b4", 0)):
+            led.path.write_text(json.dumps({"schema": hosted.LEDGER_SCHEMA, "rows": [bad]}))
+            with self.assertRaisesRegex(hosted.Refused, "hosted credit ledger"):
+                led.rows()
+
+    # ------------------------------------------------------------------ provider caps (hosted-policy.json)
+    def test_a_provider_cap_the_owner_sets_is_a_hard_refusal_and_null_is_unchecked_and_reported(self):
+        led = self.ledger()
+        led.append([self.row("kling-4", "e1", 7120)])
+        tot = led.check([self.row("kling-4", "e2", 7120)], "t", "film-01", caps={"ElevenLabs": None})
+        self.assertEqual(tot["providers"]["ElevenLabs"]["checked"], False)
+        self.assertIn("unchecked", tot["providers"]["ElevenLabs"]["reason"])
+        self.assertEqual(tot["providers"]["ElevenLabs"]["cap"], {"film": None, "month": None})
+        caps = {"ElevenLabs": {"film": 14240, "month": 20000}}
+        led.check([self.row("kling-4", "e2", 7120)], "t", "film-01", caps=caps)                 # exactly at the film cap: fine
+        with self.assertRaisesRegex(hosted.Refused, "ElevenLabs credits .* over the owner's 14240 per film"):
+            led.check([self.row("kling-4", "e2", 7121)], "t", "film-01", caps=caps)
+        with self.assertRaisesRegex(hosted.Refused, "2026-12 would hold 20001 ElevenLabs credits.*20000 per month"):
+            led.check([self.row("runway-gen4.5", "e3", 12881, film_t="film-02")], "t", "film-02", caps=caps)
+        tot = led.check([self.row("kling-4", "e2", 7120)], "t", "film-01", caps=caps)
+        self.assertEqual((tot["providers"]["ElevenLabs"]["checked"], tot["providers"]["ElevenLabs"]["cap"]),
+                         (True, {"film": 14240, "month": 20000}))
+        led.check([self.row("canva-create-video", "c1", 0)], "t", "film-01", caps=caps)         # a cap names its own provider only
+
+    def test_the_policy_file_has_no_invented_provider_cap(self):
+        doc = json.loads(hosted.POLICY_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(doc["provider_caps"], {"ElevenLabs": None, "Canva": None, "Blender (local)": None})
+        self.assertEqual(hosted.provider_caps(), {p: {"film": None, "month": None} for p in doc["provider_caps"]})
+        self.assertIsNone(hosted.usd_per_credit())
+        led = self.ledger()                                                                      # check() reads it when caps=None
+        tot = led.check([self.row("kling-4", "e1", 7120)], "t", "film-01")
+        self.assertFalse(tot["providers"]["ElevenLabs"]["checked"])
+
+    def test_the_policy_loader_reads_numbers_and_refuses_nonsense(self):
+        def policy(caps):
+            path = self.d / "policy.json"
+            path.write_text(json.dumps({"schema": hosted.POLICY_SCHEMA, "usd_per_credit": None, "provider_caps": caps}))
+            return path
+        self.assertEqual(hosted.provider_caps(policy({"ElevenLabs": {"film": 5, "month": None}, "Canva": None})),
+                         {"ElevenLabs": {"film": 5, "month": None}, "Canva": {"film": None, "month": None}})
+        old = self.d / "old.json"
+        old.write_text(json.dumps({"schema": hosted.POLICY_SCHEMA, "usd_per_credit": None}))       # no key: nothing capped
+        self.assertEqual(hosted.provider_caps(old), {})
+        for bad in ({"vidIQ": None}, {"Nobody": None}, {"ElevenLabs": 5}, {"ElevenLabs": {"film": 0}},
+                    {"ElevenLabs": {"film": -3}}, {"ElevenLabs": {"film": True}}, {"ElevenLabs": {"week": 3}}, [1]):
+            with self.subTest(bad=bad):
+                with self.assertRaises(hosted.Refused):
+                    hosted.provider_caps(policy(bad))
+
+    # ------------------------------------------------------------------ the decision row
+    def test_the_decision_row_reports_each_provider_and_the_added_authority(self):
+        led = self.ledger()
+        rows = [self.row("veo-3.1-lite", "v1", 20), self.row("kling-4", "e1", 7120)]
+        tot = led.check(rows, "t", "film-01", caps={"ElevenLabs": None})
+        facts = {"clips": [{"key": "k-v1", "model": "veo-3.1-lite"}, {"key": "k-e1", "model": "kling-4"}]}
+        row = hosted.decision_row("s1", "film-01", ["k-v1", "k-e1"], 7140, "ev", tot, facts)
+        for text in ("20 vidIQ credits", "7120 ElevenLabs credits", "film total 20/2640", "ElevenLabs: film 7120",
+                     "cap unchecked", "(vidIQ caps)"):
+            self.assertIn(text, row["what"])
+        self.assertEqual(row["authority"], f"{APPROVAL}; {hosted.APPROVAL_TOOLS}")
+        only = hosted.decision_row("s1", "film-01", ["k-v1"], 20, "ev", led.check(rows[:1], "t", "film-01"),
+                                   {"clips": [{"key": "k-v1", "model": "veo-3.1-lite"}]})
+        self.assertEqual(only["authority"], APPROVAL)                                            # the 7 Dec import is unchanged
+        self.assertNotIn("ElevenLabs", only["what"])
 
 
 if __name__ == "__main__":
