@@ -276945,6 +276945,20 @@
       },
       "path": "jobs/bharat-ch01-stills-f01-v5/stills.ipynb",
       "sha256": "a4d53d8999af712cc650d3f96948dfc7982921ce47652384dfc3c383f598350a"
+    },
+    {
+      "bytes": 58405,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.4677333333333333,
+        "inputs_zip": "jobs/bharat-ch01-stills-f01-v6/inputs.zip",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "manifest": "jobs/bharat-ch01-stills-f01-v6/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-stills-f01-v6/stills.ipynb",
+      "sha256": "629d7e261ada9de4159ee474eef5cd49fb653c1ded4a87651bffd3ef2224d80d"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -288991,6 +289005,31 @@
           "f01s015",
           "f01s016",
           "f01s018"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T19:10:54.085546+00:00",
+      "detail": {
+        "forecast_units": 1.4677333333333333,
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T19:10:54.316516+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "kind": "stills",
+        "scenes": [
+          "f01s015",
+          "f01s024",
+          "f01s025"
         ],
         "target": "film-01"
       },
