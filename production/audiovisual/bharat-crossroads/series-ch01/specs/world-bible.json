@@ -1,4 +1,17 @@
 {
-  "characters": {},
-  "period": "india-1947-64"
+ "characters": {
+  "crowd_far": {
+   "kind": "group",
+   "description": "a far-off mass of tiny dark figures seen only from behind, white caps and coats, no faces, never nearer than a wide shot",
+   "appearance": "a far-off mass of tiny dark figures seen only from behind, white caps and coats, no faces, never nearer than a wide shot",
+   "faceless": true
+  },
+  "hill_storyteller": {
+   "kind": "group",
+   "description": "an old Himalayan-foothill storyteller seen only from behind, seated on a stone ledge, with two listeners beside him, no faces",
+   "appearance": "an old storyteller in a plain woollen shawl and pale cap seen only from behind, seated on a stone ledge, two listeners beside him, no faces",
+   "faceless": true
+  }
+ },
+ "period": "india-1947-64"
 }

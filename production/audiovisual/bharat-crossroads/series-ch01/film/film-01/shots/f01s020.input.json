@@ -174,7 +174,7 @@
     7,
     9
    ],
-   "subject": "villagers seen from behind sitting in a circle around a lantern on a stone ledge at dusk in a Himalayan foothill village, an old storyteller seen from the back, warm lantern glow against a blue evening",
+   "subject": "an old storyteller seen from behind seated on a stone ledge beside a lantern in a Himalayan foothill village at dusk, two listeners beside him, warm lantern glow against a blue evening",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -185,7 +185,9 @@
    },
    "layer": "present",
    "transition_in": "cut",
-   "bible_refs": [],
+   "bible_refs": [
+    "hill_storyteller"
+   ],
    "sound": {
     "sfx": [
      "lantern flame"

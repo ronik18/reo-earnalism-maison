@@ -45,7 +45,9 @@
    },
    "layer": "present",
    "transition_in": "cut",
-   "bible_refs": [],
+   "bible_refs": [
+    "crowd_far"
+   ],
    "sound": {
     "sfx": [
      "hushed crowd"
@@ -177,7 +179,7 @@
     13,
     13
    ],
-   "subject": "an empty square before a colonnaded building at midnight, strings of small lights still hanging between the columns, the tricolour high on its staff against the night sky, a memory of an old night",
+   "subject": "an empty square before a colonnaded building at midnight, strings of small lights still hanging between the columns, the tricolour high on its staff against the night sky",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -199,7 +201,7 @@
     14,
     15
    ],
-   "subject": "one forearm in a white cotton sleeve pushing an open blank-ruled plain ledger across a wooden desk under a brass desk light toward a second pair of hands resting flat and still at the desk edge",
+   "subject": "an open plain blank-ruled ledger on a wooden desk under a brass desk light between two empty chairs, one drawn in and one pushed back, a folded white cotton cap on the near chair",
    "framing": "close-up",
    "motion": "hosted",
    "hosted_res": "1280x720",
@@ -219,7 +221,7 @@
   },
   {
    "beats": "tail",
-   "subject": "the open plain ledger under the brass desk light, the second pair of hands resting beside it, the desk otherwise empty, warm light in a dark room",
+   "subject": "the open plain ledger under the brass desk light, a folded white cotton cap beside it, the desk otherwise empty, warm light in a dark room",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {

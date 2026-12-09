@@ -12,7 +12,7 @@
     0,
     1
    ],
-   "subject": "A hand-inked map on warm cream paper, ridge hachures, river lines and coast washes only, its edges fading into blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, torn roughly in two across its middle, the two pieces lying a finger's width apart on a wooden table under warm lamplight",
+   "subject": "A hand-inked map on warm cream paper, ridge hachures, river lines and coast washes only, its edges ending in blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, torn roughly in two across its middle, the two pieces lying a finger's width apart on a wooden table under warm lamplight",
    "framing": "top-down",
    "motion": "glide",
    "camera": {
@@ -46,7 +46,9 @@
    },
    "layer": "present",
    "transition_in": "cut",
-   "bible_refs": [],
+   "bible_refs": [
+    "crowd_far"
+   ],
    "sound": {
     "sfx": [
      "distant crowd murmur"
@@ -70,7 +72,9 @@
    },
    "layer": "present",
    "transition_in": "cut",
-   "bible_refs": [],
+   "bible_refs": [
+    "crowd_far"
+   ],
    "sound": {
     "sfx": [],
     "music": "midnight theme"
@@ -131,7 +135,9 @@
    "hosted_res": "1280x720",
    "layer": "present",
    "transition_in": "cut",
-   "bible_refs": [],
+   "bible_refs": [
+    "crowd_far"
+   ],
    "sound": {
     "sfx": [
      "flag cloth in wind",
@@ -241,7 +247,7 @@
     13,
     14
    ],
-   "subject": "A half-finished fragment of hand-inked map on warm cream paper, river and ridge hachures, edges fading into blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, a single ink-blue line drawn only part of the way along the river, a steel dip pen resting at the line's open end beside an ink bottle, warm electric light",
+   "subject": "A half-finished fragment of hand-inked map on warm cream paper, river and ridge hachures, edges ending in blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, a single ink-blue line drawn only part of the way along the river, a steel dip pen resting at the line's open end beside an ink bottle, warm electric light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {

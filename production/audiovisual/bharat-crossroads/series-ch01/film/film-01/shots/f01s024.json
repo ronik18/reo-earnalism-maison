@@ -70,7 +70,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a large desk in the prime minister's office in South Block with an open plain file and an uncapped fountain pen on the blotter, the high-backed chair drawn out at an angle, a red rose in a small vase, the sun gone, long cold blue shadows lying across the desk and the rose, grey window light",
+      "subject": "a close-up of a red rose in its small vase and an uncapped fountain pen on the blotter of a large desk, long cold blue shadows, grey window light",
       "bible_refs": [],
       "sound": {
         "vo": "but it had altered the light around him.",
@@ -143,7 +143,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a wooden desk tray stacked high with plain buff files tied with red tape, a hand in a white sleeve resting flat on the stack, warm light from a desk light",
+      "subject": "a wooden desk tray stacked high with plain buff files tied with red tape, a folded white cotton cap resting on top of the stack, warm light from a desk light",
       "bible_refs": [],
       "sound": {
         "vo": "Files still came.",
@@ -167,7 +167,9 @@
       "motion": "hosted",
       "wan_res": null,
       "subject": "a large night crowd far from the camera, backs to us, before a floodlit sandstone colonnade, tricolours held aloft on poles, strings of small lights, tricolour pennants stirring in the wind",
-      "bible_refs": [],
+      "bible_refs": [
+        "crowd_far"
+      ],
       "sound": {
         "vo": "Yet the man who had spoken of India awakening to freedom",
         "sfx": [
@@ -197,7 +199,9 @@
       "motion": "glide",
       "wan_res": null,
       "subject": "the domes of the Secretariat buildings on Raisina Hill at a cold grey dawn, thin mist, a lone sentry seen from far behind, cold blue-grey light",
-      "bible_refs": [],
+      "bible_refs": [
+        "crowd_far"
+      ],
       "sound": {
         "vo": "had now seen the republic wake to vulnerability.",
         "sfx": [

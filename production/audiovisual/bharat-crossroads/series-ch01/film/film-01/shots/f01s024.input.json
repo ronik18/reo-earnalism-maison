@@ -56,7 +56,7 @@
     3,
     4
    ],
-   "subject": "a large desk in the prime minister's office in South Block with an open plain file and an uncapped fountain pen on the blotter, the high-backed chair drawn out at an angle, a red rose in a small vase, the sun gone, long cold blue shadows lying across the desk and the rose, grey window light",
+   "subject": "a close-up of a red rose in its small vase and an uncapped fountain pen on the blotter of a large desk, long cold blue shadows, grey window light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -128,7 +128,7 @@
     7,
     7
    ],
-   "subject": "a wooden desk tray stacked high with plain buff files tied with red tape, a hand in a white sleeve resting flat on the stack, warm light from a desk light",
+   "subject": "a wooden desk tray stacked high with plain buff files tied with red tape, a folded white cotton cap resting on top of the stack, warm light from a desk light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -156,7 +156,9 @@
    "hosted_res": "1280x720",
    "layer": "memory",
    "transition_in": "dissolve",
-   "bible_refs": [],
+   "bible_refs": [
+    "crowd_far"
+   ],
    "sound": {
     "sfx": [
      "distant crowd cheering"
@@ -184,7 +186,9 @@
    },
    "layer": "present",
    "transition_in": "dissolve",
-   "bible_refs": [],
+   "bible_refs": [
+    "crowd_far"
+   ],
    "sound": {
     "sfx": [
      "morning wind"
