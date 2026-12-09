@@ -1,0 +1,20 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s001"
+ ],
+ "items": [
+  {
+   "key": "f01s001-12-t5-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s001-12-t4",
+   "seed": 75301,
+   "width": 896,
+   "height": 512,
+   "prompt": "A tall plume of pale smoke rises slowly past the moon while a second wave of golden flame lights the upper arches and the roof edge, the whole mansion blazing like noon. Slow, steady motion that changes the picture clearly across the shot. Static locked-off camera."
+  }
+ ]
+}
