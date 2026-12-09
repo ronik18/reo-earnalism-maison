@@ -259919,6 +259919,35 @@
       },
       "result": "step_started",
       "stage": "orchestrate"
+    },
+    {
+      "at": "2026-12-09T04:46:04.791650+00:00",
+      "detail": {
+        "counts": {
+          "fail": 8,
+          "not_run": 7,
+          "pass": 4
+        },
+        "findings_sha256": "bc7d90536956e0bd4c27b77cfe0c9ba8a929469030353d16be7d6756c9a24c27",
+        "mp4_sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+        "round": 3,
+        "target": "film-01",
+        "verdict": "open"
+      },
+      "result": "round",
+      "stage": "critique"
+    },
+    {
+      "at": "2026-12-09T04:46:05.043493+00:00",
+      "detail": {
+        "reason": "round_limit",
+        "rounds": [
+          3
+        ],
+        "target": "film-01"
+      },
+      "result": "stopped",
+      "stage": "critique"
     }
   ],
   "ledger": "../allowance-ledger.json",

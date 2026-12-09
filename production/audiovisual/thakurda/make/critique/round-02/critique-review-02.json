@@ -1,0 +1,26 @@
+{
+ "schema": "eav.critique-review/1",
+ "reviewer": "claude-root-session",
+ "film_sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+ "request_sha256": "c696d99eb22abb80d3eb2e91f0536b776548aba3f1bc55316879b0343204b0b7",
+ "items": [
+  {
+   "check": "judged:score_theme_fit",
+   "ask_sha256": "b88788fd9ab51e57d37ec0f22ab1329f7ce421e37ead192c12484cccbad2651a",
+   "verdict": "fail",
+   "notes": "All 28 scene cue specs carry tonic E (one E-phrygian motif); the planned per-scene palettes were never rendered (compose builds each scene from arc['motif']); score arc is still status proposal. Verified from specs/f01s*.cue.json and compose.py."
+  },
+  {
+   "check": "judged:premium_picture",
+   "ask_sha256": "1b7eba2376413647fc4606751d65a999e037d52cbc930f0625b356f80ef7d257",
+   "verdict": "fail",
+   "notes": "Frames checked by eye: f01s001 56.4 s pigeons render as torn white glitch shapes; f01s007 425.6 s pseudo-text on the wall; f01s021 1242 s fish double exposure over the old man; f01s012 731 s dark unreadable blob. Plus Kailas character drift across scenes (subagent contact sheets)."
+  },
+  {
+   "check": "judged:transition_smoothness",
+   "ask_sha256": "d987641681fb82ff5a9ba730723d957bfce2751bc85939fd797afad021c20410",
+   "verdict": "fail",
+   "notes": "Provisional: ffmpeg ebur128 measured 6 bed-level steps over 6 LU at cuts and uniform 2.85 s voice-free gaps; score restarts at each cut. Measured, not heard; an owner listen should confirm."
+  }
+ ]
+}

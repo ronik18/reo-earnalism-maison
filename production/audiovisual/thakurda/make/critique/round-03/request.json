@@ -1,0 +1,840 @@
+{
+  "answer": {
+    "fields": "film_sha256, request_sha256 (of this file), items [{check, ask_sha256, verdict pass|fail, notes}]",
+    "path": "make/critique/round-03/critique-review-03.json",
+    "reviewer": "claude-root-session",
+    "schema": "eav.critique-review/1",
+    "writer": "root only"
+  },
+  "checklist": [
+    {
+      "ask": "Listen to the opening, the closing and every scene change: is the storyteller voiceover expressive and textured (varied pace, pauses that serve the meaning, emotion that follows the text), never flat, rushed or sing-song?",
+      "ask_sha256": "b121ff0b564b9710b239647cc9c3900119a5583372f70258fbddb6667a9d7911",
+      "check": "judged:voice_expressiveness",
+      "dimension": "voice",
+      "expectation": "voice.expressive"
+    },
+    {
+      "ask": "Does the background score fit the content theme and the mood of each scene, and does it change with the story rather than loop one bed?",
+      "ask_sha256": "b88788fd9ab51e57d37ec0f22ab1329f7ce421e37ead192c12484cccbad2651a",
+      "check": "judged:score_theme_fit",
+      "dimension": "score",
+      "expectation": "score.theme_fit"
+    },
+    {
+      "ask": "At each scene change, do the picture, the score and the voiceover move together smoothly (no cut-off words, no score jump, no dead air or abrupt level change)?",
+      "ask_sha256": "d987641681fb82ff5a9ba730723d957bfce2751bc85939fd797afad021c20410",
+      "check": "judged:transition_smoothness",
+      "dimension": "transitions",
+      "expectation": "transitions.audio"
+    },
+    {
+      "ask": "Judged against the benchmark, does the picture read as a premium professional production (consistent style, no artefacts, intentional framing and motion)?",
+      "ask_sha256": "1b7eba2376413647fc4606751d65a999e037d52cbc930f0625b356f80ef7d257",
+      "check": "judged:premium_picture",
+      "dimension": "picture",
+      "expectation": "picture.premium"
+    },
+    {
+      "ask": "Are the title and thumbnail optimised together: a clear promise, legible at phone size, honest to the film?",
+      "ask_sha256": "60d9ee57ebdbe22b91995552df97b49df69249ce7069cae840c9f8852c185c7d",
+      "check": "judged:title_thumbnail_appeal",
+      "dimension": "packaging",
+      "expectation": "packaging.click_appeal"
+    },
+    {
+      "ask": "Do the Shorts close the loop back to the long form, and does the season plan carry the viewer from this film to the next?",
+      "ask_sha256": "e7498224fb7039a086f6e227012b10b4ff63ffd3be567e86a2d6485fcaced037",
+      "check": "judged:shorts_close_loop",
+      "dimension": "continuity",
+      "expectation": "continuity.shorts_close_loop"
+    },
+    {
+      "ask": "In the rendered captions, are Bengali conjuncts, vowel signs and reph shaped correctly (no broken glyphs, no tofu boxes)?",
+      "ask_sha256": "c269d60e59c79e6869fe67848a2aeb566b68caffda135f3a2738bf0e7b1ec05b",
+      "check": "judged:bengali_glyph_rendering",
+      "dimension": "captions",
+      "expectation": "captions.bengali_glyphs"
+    }
+  ],
+  "contact_sheets": [
+    "qc/f01s001-faces.jpg",
+    "qc/f01s002-faces.jpg",
+    "qc/f01s003-faces.jpg",
+    "qc/f01s004-faces.jpg",
+    "qc/f01s005-faces.jpg",
+    "qc/f01s006-faces.jpg",
+    "qc/f01s007-faces.jpg",
+    "qc/f01s008-faces.jpg",
+    "qc/f01s009-faces.jpg",
+    "qc/f01s010-faces.jpg",
+    "qc/f01s011-faces.jpg",
+    "qc/f01s012-faces.jpg",
+    "qc/f01s013-faces.jpg",
+    "qc/f01s014-faces.jpg",
+    "qc/f01s015-faces.jpg",
+    "qc/f01s016-faces.jpg",
+    "qc/f01s017-faces.jpg",
+    "qc/f01s018-faces.jpg",
+    "qc/f01s019-faces.jpg",
+    "qc/f01s020-faces.jpg",
+    "qc/f01s021-faces.jpg",
+    "qc/f01s022-faces.jpg",
+    "qc/f01s023-faces.jpg",
+    "qc/f01s024-faces.jpg",
+    "qc/f01s025-faces.jpg",
+    "qc/f01s026-faces.jpg",
+    "qc/f01s027-faces.jpg",
+    "qc/f01s028-faces.jpg",
+    "qc/film-01-contact.jpg",
+    "qc/identity/f01s002-kailas.jpg",
+    "qc/identity/f01s003-kailas.jpg",
+    "qc/identity/f01s003-narrator.jpg",
+    "qc/identity/f01s004-kailas.jpg",
+    "qc/identity/f01s004-narrator.jpg",
+    "qc/identity/f01s005-kailas.jpg",
+    "qc/identity/f01s005-narrator.jpg",
+    "qc/identity/f01s006-kailas.jpg",
+    "qc/identity/f01s007-kailas.jpg",
+    "qc/identity/f01s008-kailas.jpg",
+    "qc/identity/f01s009-ganesh.jpg",
+    "qc/identity/f01s009-kailas.jpg",
+    "qc/identity/f01s010-kailas.jpg",
+    "qc/identity/f01s011-kailas.jpg",
+    "qc/identity/f01s011-narrator.jpg",
+    "qc/identity/f01s012-kailas.jpg",
+    "qc/identity/f01s012-narrator.jpg",
+    "qc/identity/f01s013-kailas.jpg",
+    "qc/identity/f01s013-narrator.jpg",
+    "qc/identity/f01s014-narrator.jpg",
+    "qc/identity/f01s015-narrator.jpg",
+    "qc/identity/f01s016-kailas.jpg",
+    "qc/identity/f01s016-kusum.jpg",
+    "qc/identity/f01s016-narrator.jpg",
+    "qc/identity/f01s017-kailas.jpg",
+    "qc/identity/f01s017-narrator.jpg",
+    "qc/identity/f01s018-deputy.jpg",
+    "qc/identity/f01s018-kailas.jpg",
+    "qc/identity/f01s019-kailas.jpg",
+    "qc/identity/f01s019-narrator.jpg",
+    "qc/identity/f01s020-friend.jpg",
+    "qc/identity/f01s020-ganesh.jpg",
+    "qc/identity/f01s020-kailas.jpg",
+    "qc/identity/f01s020-narrator.jpg",
+    "qc/identity/f01s021-friend.jpg",
+    "qc/identity/f01s021-ganesh.jpg",
+    "qc/identity/f01s021-kailas.jpg",
+    "qc/identity/f01s022-friend.jpg",
+    "qc/identity/f01s022-ganesh.jpg",
+    "qc/identity/f01s022-kailas.jpg",
+    "qc/identity/f01s022-narrator.jpg",
+    "qc/identity/f01s023-kailas.jpg",
+    "qc/identity/f01s023-kusum.jpg",
+    "qc/identity/f01s023-narrator.jpg",
+    "qc/identity/f01s024-kailas.jpg",
+    "qc/identity/f01s024-kusum.jpg",
+    "qc/identity/f01s024-narrator.jpg",
+    "qc/identity/f01s025-kusum.jpg",
+    "qc/identity/f01s025-narrator.jpg",
+    "qc/identity/f01s026-kailas.jpg",
+    "qc/identity/f01s026-kusum.jpg",
+    "qc/identity/f01s026-narrator.jpg",
+    "qc/identity/f01s027-kailas.jpg",
+    "qc/identity/f01s027-kusum.jpg",
+    "qc/identity/f01s027-narrator.jpg",
+    "qc/identity/f01s028-kailas.jpg",
+    "qc/identity/f01s028-narrator.jpg"
+  ],
+  "film": {
+    "mp4_sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+    "path": "film/film-01/film-01.mp4"
+  },
+  "round": 3,
+  "schema": "eav.critique-request/1",
+  "target": "film-01",
+  "transcript": {
+    "closing": [
+      [
+        1651.076,
+        1654.75,
+        "অপদস্থ করিবার জন্য চক্রান্ত করিতেছিলাম তখন"
+      ],
+      [
+        1655.297,
+        1658.037,
+        "বৃদ্ধ আমাকে পরম সৎপাত্র জানিয়া"
+      ],
+      [
+        1658.48,
+        1660.351,
+        "একান্তমনে কামনা করিতেছিলেন।"
+      ]
+    ],
+    "opening": [
+      [
+        4.85,
+        6.391,
+        "প্রথম পরিচ্ছেদ।"
+      ],
+      [
+        6.391,
+        8.433,
+        "নয়নজোড়ের জমিদারের এককালে"
+      ],
+      [
+        8.897,
+        12.346,
+        "বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন।"
+      ],
+      [
+        12.346,
+        16.481,
+        "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না।"
+      ],
+      [
+        16.481,
+        20.58,
+        "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে অনেককে"
+      ],
+      [
+        20.662,
+        25.012,
+        "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ করিতে হয়,"
+      ],
+      [
+        25.354,
+        29.217,
+        "তখনও সাধারণের নিকট হইতে বাবু উপাধি লাভ করিতে"
+      ],
+      [
+        29.323,
+        32.346,
+        "বিস্তর দুঃসাধ্য তপশ্চরণ করিতে হইত।"
+      ]
+    ],
+    "transitions": [
+      {
+        "at_s": 65.625,
+        "cues": [
+          [
+            57.182,
+            61.766,
+            "সূর্য্যকিরণের অনুকরণে তাঁহারা সাঁচ্চা রূপার জরি উপর হইতে"
+          ],
+          [
+            62.076,
+            63.642,
+            "বর্ষণ করাইয়াছিলেন।"
+          ],
+          [
+            66.475,
+            68.929,
+            "ইহা হইতেই সকলে বুঝিবেন"
+          ],
+          [
+            69.132,
+            72.056,
+            "সেকালে বাবুদের বাবুয়ানা বংশানুক্রমে স্থায়ী"
+          ]
+        ],
+        "into": "f01s002"
+      },
+      {
+        "at_s": 119.375,
+        "cues": [
+          [
+            113.751,
+            115.507,
+            "পূর্ব্বপুরুষের খ্যাতি"
+          ],
+          [
+            115.753,
+            117.377,
+            "রক্ষা করা অসম্ভব।"
+          ],
+          [
+            120.225,
+            122.213,
+            "সেই জন্য নয়নজোড় ত্যাগ করিয়া"
+          ],
+          [
+            122.473,
+            124.343,
+            "পুত্রকে সঙ্গে লইয়া কৈলাস"
+          ]
+        ],
+        "into": "f01s003"
+      },
+      {
+        "at_s": 189.042,
+        "cues": [
+          [
+            183.676,
+            187.023,
+            "নিকট অনেক বেশী মূল্যবান বলিয়া মনে হয়।"
+          ],
+          [
+            189.892,
+            191.575,
+            "বোধ করি সেই কারণেই,"
+          ],
+          [
+            191.753,
+            192.753,
+            "কৈলাসবাবু"
+          ],
+          [
+            192.852,
+            197.499,
+            "তাঁহাদের পূর্ব্বগৌরবের ফেল্‌-করা ব্যাঙ্কের উপর যখন দেদার লম্বাচৌড়া চেক্"
+          ]
+        ],
+        "into": "f01s004"
+      },
+      {
+        "at_s": 252.792,
+        "cues": [
+          [
+            245.794,
+            248.365,
+            "একাকী স্বহস্তে নির্মাণ করিয়া গিয়াছেন,"
+          ],
+          [
+            248.742,
+            251.542,
+            "তিনি হাঁটুর নীচে কাপড় পরিতেন না বলিয়া যে কম লোক ছিলেন তাহা নয়!"
+          ],
+          [
+            253.642,
+            255.232,
+            "তখন বয়স অল্প ছিল সেই"
+          ],
+          [
+            255.583,
+            258.335,
+            "জন্য এইরূপ তর্ক করিতাম রাগ করিতাম—"
+          ]
+        ],
+        "into": "f01s005"
+      },
+      {
+        "at_s": 343.375,
+        "cues": [
+          [
+            338.981,
+            341.381,
+            "ইত্যাদি।"
+          ],
+          [
+            344.225,
+            346.65,
+            "লোকটি ভারি পরিষ্কার পরিচ্ছন্ন।"
+          ],
+          [
+            346.65,
+            348.473,
+            "কাপড় চোপড় অধিক ছিল না,"
+          ]
+        ],
+        "into": "f01s006"
+      },
+      {
+        "at_s": 385.208,
+        "cues": [
+          [
+            379.565,
+            383.185,
+            "মনে হইত যেন তাঁহার আরও অনেক আছে।"
+          ],
+          [
+            386.058,
+            392.675,
+            "ভৃত্যাভাবে অনেক সময় ঘরের দ্বার রুদ্ধ করিয়া তিনি নিজের হস্তে অতিশয় পরিপাটি"
+          ]
+        ],
+        "into": "f01s007"
+      },
+      {
+        "at_s": 432.792,
+        "cues": [
+          [
+            426.56,
+            430.797,
+            "এবং নয়নজোড়ের জগদ্বিখ্যাত বাবুদের গৌরব রক্ষা হইত।"
+          ],
+          [
+            433.642,
+            437.143,
+            "এদিকে কৈলাসবাবু মাটির মানুষ হইলেও কথায় যে"
+          ],
+          [
+            437.299,
+            440.108,
+            "অহঙ্কার করিতেন সেটা যেন পূর্ব্বপুরুষদের"
+          ]
+        ],
+        "into": "f01s008"
+      },
+      {
+        "at_s": 476.208,
+        "cues": [
+          [
+            469.404,
+            474.204,
+            "ঠাকুর্দ্দামশায় একবার পরীক্ষা করিয়া দেখ দেখি, ভাল গয়ার তামাক পাওয়া গেছে।"
+          ],
+          [
+            477.058,
+            479.772,
+            "ঠাকুর্দ্দামশায় দুই এক টান টানিয়া বলিতেন,"
+          ],
+          [
+            480.37,
+            481.792,
+            "বেশ ভাই,"
+          ]
+        ],
+        "into": "f01s009"
+      },
+      {
+        "at_s": 528.833,
+        "cues": [
+          [
+            522.345,
+            524.307,
+            "সে তামাক আমাদের সহ্য হবে না,"
+          ],
+          [
+            524.67,
+            526.83,
+            "আমাদের এই ভাল।"
+          ],
+          [
+            529.683,
+            534.558,
+            "শুনিয়া ঠাকুর্দ্দা দ্বিরুক্তি না করিয়া ঈষৎ হাস্য করিতেন।"
+          ]
+        ],
+        "into": "f01s010"
+      },
+      {
+        "at_s": 611.792,
+        "cues": [
+          [
+            605.613,
+            607.72,
+            "নয়নজোড়ে বড় বাড়ি ত পড়েই আছে"
+          ],
+          [
+            608.336,
+            609.815,
+            "কিন্তু সেখানে কি মন টেঁকে?”"
+          ],
+          [
+            612.642,
+            617.658,
+            "আমার বিশ্বাস, ঠাকুর্দ্দাও জানিতেন যে, সকলে তাঁহার অবস্থা জানে,"
+          ]
+        ],
+        "into": "f01s011"
+      },
+      {
+        "at_s": 696.25,
+        "cues": [
+          [
+            689.95,
+            694.247,
+            "অন্য কেহ এ সকল কথা লেশমাত্র অবিশ্বাস করিতে পারে।"
+          ],
+          [
+            697.1,
+            698.68,
+            "আমার এক এক সময় ইচ্ছা করিত,"
+          ],
+          [
+            699.199,
+            702.63,
+            "বৃদ্ধ এই যে মিথ্যা দুর্গ অবলম্বন করিয়া বাস করিতেছে"
+          ]
+        ],
+        "into": "f01s012"
+      },
+      {
+        "at_s": 766.708,
+        "cues": [
+          [
+            759.576,
+            764.7,
+            "সর্ব্বজনসম্মত প্রথার অনুসরণ করিয়া সে কার্য্যে হস্তক্ষেপ করিতাম না।"
+          ],
+          [
+            767.558,
+            769.395,
+            "দ্বিতীয় পরিচ্ছেদ।"
+          ],
+          [
+            769.395,
+            772.15,
+            "নিজের অতীত মনোভাব বিশ্লেষণ করিয়া"
+          ]
+        ],
+        "into": "f01s013"
+      },
+      {
+        "at_s": 812.25,
+        "cues": [
+          [
+            804.396,
+            808.296,
+            "তাহাকে আমি নিজ মুখে সুশ্রী বলিলে অহঙ্কার হইতে পারে কিন্তু"
+          ],
+          [
+            808.88,
+            810.249,
+            "মিথ্যাবাদ হয় না।"
+          ],
+          [
+            813.1,
+            817.794,
+            "অতএব বাঙ্গলা দেশে ঘট্‌কালির হাটে আমার দাম যে অত্যন্ত বেশী"
+          ]
+        ],
+        "into": "f01s014"
+      },
+      {
+        "at_s": 859.458,
+        "cues": [
+          [
+            852.456,
+            857.456,
+            "অবশেষে ভবভূতির ন্যায় আমার ধারণা হইয়াছিল যে,—"
+          ],
+          [
+            860.308,
+            862.743,
+            "কি জানি জন্মিতে পারে মম সমতুল,"
+          ],
+          [
+            862.98,
+            864.55,
+            "অসীম সময় আছে,"
+          ]
+        ],
+        "into": "f01s015"
+      },
+      {
+        "at_s": 911.75,
+        "cues": [
+          [
+            904.026,
+            907.829,
+            "নিয়মিত পূজা পাইয়া আমারও মনে সেইরূপ অত্যুচ্চ"
+          ],
+          [
+            907.981,
+            909.751,
+            "দেবভাব জন্মিয়াছিল।"
+          ],
+          [
+            912.6,
+            914.17,
+            "পূর্ব্বেই বলিয়াছিলাম,"
+          ],
+          [
+            914.334,
+            916.244,
+            "ঠাকুর্দ্দা মশায়ের একটি পৌত্রী"
+          ],
+          [
+            916.58,
+            918.226,
+            "ছিল। তাহাকে অনেকবার"
+          ]
+        ],
+        "into": "f01s016"
+      },
+      {
+        "at_s": 960.375,
+        "cues": [
+          [
+            955.064,
+            958.384,
+            "তথাপি সে কুলপ্রথা তিনি ভঙ্গ করিতে পারিবেন না।"
+          ],
+          [
+            961.225,
+            963.995,
+            "শুনিয়া আমার বড় রাগ হইল।"
+          ],
+          [
+            963.995,
+            968.055,
+            "সে রাগ অনেক দিন পর্যন্ত আমার মনের মধ্যে ছিল— কেবল ভাল ছেলে"
+          ]
+        ],
+        "into": "f01s017"
+      },
+      {
+        "at_s": 997.625,
+        "cues": [
+          [
+            992.302,
+            995.625,
+            "খাটাইবার প্রলোভন সম্বরণ করিতে পারিলাম না।"
+          ],
+          [
+            998.475,
+            999.719,
+            "পূর্ব্বেই বলিয়াছি,"
+          ],
+          [
+            999.972,
+            1003.715,
+            "বৃদ্ধকে সন্তুষ্ট করিবার জন্য নানা লোকে নানা মিথ্যা"
+          ]
+        ],
+        "into": "f01s018"
+      },
+      {
+        "at_s": 1063.792,
+        "cues": [
+          [
+            1055.306,
+            1059.042,
+            "প্রস্তুত হইয়া দ্বারে আসিতে আসিতে বিস্তর ছোট লাট"
+          ],
+          [
+            1059.365,
+            1060.365,
+            "এবং বড় লাট বদল"
+          ],
+          [
+            1060.642,
+            1061.807,
+            "হইয়া যাইবে!"
+          ],
+          [
+            1064.642,
+            1068.861,
+            "আমি একদিন প্রাতঃকালে গিয়া কৈলাস বাবুকে আড়ালে ডাকিয়া লইয়া চুপি চুপি"
+          ]
+        ],
+        "into": "f01s019"
+      },
+      {
+        "at_s": 1135.125,
+        "cues": [
+          [
+            1129.927,
+            1131.726,
+            "কথা চালাইবেন কি করিয়া"
+          ],
+          [
+            1131.93,
+            1133.101,
+            "সেও এক সমস্যা।"
+          ],
+          [
+            1135.975,
+            1138.557,
+            "আমি বলিলাম সে জন্য ভাবনা নাই,"
+          ],
+          [
+            1138.814,
+            1142.349,
+            "তাঁহার সঙ্গে এক জন করিয়া দোভাষী থাকে;"
+          ]
+        ],
+        "into": "f01s020"
+      },
+      {
+        "at_s": 1199.458,
+        "cues": [
+          [
+            1193.755,
+            1196.199,
+            "আমার এক প্রিয়বয়স্যকে ঘরে"
+          ],
+          [
+            1196.362,
+            1197.461,
+            "লইয়া গেলেন।"
+          ],
+          [
+            1200.308,
+            1201.888,
+            "সেখানে চৌকির উপরে তাঁহার"
+          ],
+          [
+            1202.101,
+            1205.527,
+            "একমাত্র বহুমূল্য শালটি পাতিয়া রাখিয়াছিলেন"
+          ]
+        ],
+        "into": "f01s021"
+      },
+      {
+        "at_s": 1249.75,
+        "cues": [
+          [
+            1242.667,
+            1246.546,
+            "এখানে তিনি জলহীন মীনের ন্যায় সর্ব্ব বিষয়েই অক্ষম—"
+          ],
+          [
+            1247.258,
+            1248.258,
+            "ইত্যাদি।"
+          ],
+          [
+            1250.6,
+            1255.442,
+            "আমার বন্ধু দীর্ঘ হ্যাট্‌ সমেত অত্যন্ত গম্ভীরভাবে মাথা নাড়িতে"
+          ]
+        ],
+        "into": "f01s022"
+      },
+      {
+        "at_s": 1310.708,
+        "cues": [
+          [
+            1303.225,
+            1308.713,
+            "এবং রুদ্ধ হাস্যবেগে আমার পঞ্জর বিদীর্ণ হইবার উপক্রম হইতেছিল।"
+          ],
+          [
+            1311.558,
+            1313.738,
+            "অবশেষে কিছুতে আর থাকিতে না পারিয়া"
+          ],
+          [
+            1313.948,
+            1318.398,
+            "ছুটিয়া কিঞ্চিৎদূরবর্ত্তী এক ঘরের মধ্যে গিয়া প্রকাশ করিলাম—"
+          ]
+        ],
+        "into": "f01s023"
+      },
+      {
+        "at_s": 1363.125,
+        "cues": [
+          [
+            1357.273,
+            1358.791,
+            "বাক্‌রুদ্ধ হইয়া মুখে"
+          ],
+          [
+            1359.303,
+            1361.152,
+            "কাপড় দিয়া কঁদিয়া উঠিল।"
+          ],
+          [
+            1363.975,
+            1366.282,
+            "কোথায় গেল আমার হাস্যাবেগ!"
+          ],
+          [
+            1366.282,
+            1368.368,
+            "আমি যে কাজটি করিয়াছি তাহার"
+          ]
+        ],
+        "into": "f01s024"
+      },
+      {
+        "at_s": 1409.708,
+        "cues": [
+          [
+            1403.697,
+            1407.697,
+            "আমার অহঙ্কার কেন এমন হিংস্রমুর্ত্তি ধারণ করিল?"
+          ],
+          [
+            1410.558,
+            1411.61,
+            "তাহা ছাড়া আর"
+          ],
+          [
+            1411.77,
+            1413.94,
+            "একটি বিষয়ে আজ হঠাৎ দৃষ্টি"
+          ],
+          [
+            1414.681,
+            1417.324,
+            "খুলিয়া গেল। এতদিন আমি কুসুমমণিকে,"
+          ]
+        ],
+        "into": "f01s025"
+      },
+      {
+        "at_s": 1465.583,
+        "cues": [
+          [
+            1458.242,
+            1463.565,
+            "পণের টাকা এবং নাক চোখের পরিমাণ মাপিয়া পছন্দ করিয়া লইবার যোগ্য?"
+          ],
+          [
+            1466.433,
+            1468.833,
+            "সমস্ত রাত্রি নিদ্রা হইল না।"
+          ],
+          [
+            1468.833,
+            1474.213,
+            "পরদিন প্রত্যুষে বৃদ্ধের সমস্ত অপহৃত বহুমূল্য দ্রব্যগুলি লইয়া"
+          ]
+        ],
+        "into": "f01s026"
+      },
+      {
+        "at_s": 1521.167,
+        "cues": [
+          [
+            1514.841,
+            1519.186,
+            "বালিকা তাহাই শুনিয়া মহোৎসাহ প্রকাশ করিতেছিল।"
+          ],
+          [
+            1522.017,
+            1524.973,
+            "বৃদ্ধ অভিভাবকের প্রতি মাতৃহৃদয়া"
+          ],
+          [
+            1525.482,
+            1528.112,
+            "এই ক্ষুদ্র বালিকার সকরুণ ছলনায়"
+          ]
+        ],
+        "into": "f01s027"
+      },
+      {
+        "at_s": 1592.75,
+        "cues": [
+          [
+            1586.579,
+            1589.673,
+            "এবং সকৌতুকে বৃদ্ধের সহিত সকল কথায় সায়"
+          ],
+          [
+            1589.848,
+            1590.848,
+            "দিয়া গেল।"
+          ],
+          [
+            1593.6,
+            1595.42,
+            "সকলে উঠিয়া গেলে"
+          ],
+          [
+            1595.69,
+            1599.092,
+            "আমি অত্যন্ত সলজ্জ মুখে দীনভাবে বৃদ্ধের নিকট একটি"
+          ]
+        ],
+        "into": "f01s028"
+      }
+    ]
+  }
+}

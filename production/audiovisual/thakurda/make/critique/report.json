@@ -22,80 +22,47 @@
     },
     {
       "fix": {
-        "action": "judge",
-        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
-        "kind": "root",
+        "action": "judged",
+        "command": "a new cue for the named scenes (music job, then cue --pick): python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "kind": "operator",
         "within_reserve": false
       },
       "id": "score.theme_fit:judged:score_theme_fit",
-      "severity": "major",
-      "status": "not_run"
+      "severity": "blocker",
+      "status": "fail"
     },
     {
       "fix": {
-        "action": "rerun",
-        "command": "refresh the rubric report of film-01 (rubric.evaluate and rubric.write, in process, as make writes it)",
-        "kind": "auto",
-        "within_reserve": true
-      },
-      "id": "score.loudness:rubric_report",
-      "severity": "major",
-      "status": "not_run"
-    },
-    {
-      "fix": {
-        "action": "rerun",
-        "command": "qc --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
-        "kind": "auto",
-        "within_reserve": true
-      },
-      "id": "transitions.picture:transition_gaps",
-      "severity": "major",
-      "status": "not_run"
-    },
-    {
-      "fix": {
-        "action": "judge",
-        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
+        "action": "rubric",
+        "command": "fix the rubric's blocking items (picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc): each names its command in make/review/rubric-film-01.json",
         "kind": "root",
         "within_reserve": false
       },
+      "id": "score.loudness:rubric_report",
+      "severity": "blocker",
+      "status": "fail"
+    },
+    {
+      "fix": {
+        "action": "judged",
+        "command": "re-time or re-mix the named transitions (cue, then film --shots)",
+        "kind": "operator",
+        "within_reserve": false
+      },
       "id": "transitions.audio:judged:transition_smoothness",
-      "severity": "major",
-      "status": "not_run"
+      "severity": "blocker",
+      "status": "fail"
     },
     {
       "fix": {
-        "action": "replan",
-        "command": "re-plan the flagged shots (the reviewer approves the plan): python3 -m eav.cli plan-shots --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda ..., then python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
-        "kind": "operator",
+        "action": "rubric",
+        "command": "fix the rubric's blocking items (picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc): each names its command in make/review/rubric-film-01.json",
+        "kind": "root",
         "within_reserve": false
-      },
-      "id": "picture.pacing:shot_length_band",
-      "severity": "major",
-      "status": "not_run"
-    },
-    {
-      "fix": {
-        "action": "replan",
-        "command": "re-plan the flagged shots (the reviewer approves the plan): python3 -m eav.cli plan-shots --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda ..., then python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
-        "kind": "operator",
-        "within_reserve": false
-      },
-      "id": "picture.pacing:loop_reuse",
-      "severity": "major",
-      "status": "not_run"
-    },
-    {
-      "fix": {
-        "action": "rerun",
-        "command": "refresh the rubric report of film-01 (rubric.evaluate and rubric.write, in process, as make writes it)",
-        "kind": "auto",
-        "within_reserve": true
       },
       "id": "picture.quality:rubric_report",
-      "severity": "major",
-      "status": "not_run"
+      "severity": "blocker",
+      "status": "fail"
     },
     {
       "fix": {
@@ -110,14 +77,14 @@
     },
     {
       "fix": {
-        "action": "judge",
-        "command": "root answers the checklist of round-NN/request.json in critique-review-NN.json (rerun the round with --judge if there is no request)",
-        "kind": "root",
+        "action": "judged",
+        "command": "the named shots are regenerated as a fix id the owner names, or retouched: python3 -m eav.cli orchestrate --root /home/user/reo-earnalism-maison/production/audiovisual/thakurda",
+        "kind": "owner",
         "within_reserve": false
       },
       "id": "picture.premium:judged:premium_picture",
-      "severity": "major",
-      "status": "not_run"
+      "severity": "blocker",
+      "status": "fail"
     },
     {
       "fix": {
@@ -154,14 +121,14 @@
     },
     {
       "fix": {
-        "action": "rerun",
-        "command": "refresh the rubric report of film-01 (rubric.evaluate and rubric.write, in process, as make writes it)",
-        "kind": "auto",
-        "within_reserve": true
+        "action": "rubric",
+        "command": "fix the rubric's blocking items (picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc): each names its command in make/review/rubric-film-01.json",
+        "kind": "root",
+        "within_reserve": false
       },
       "id": "packaging.titles_thumbnails:rubric_report",
       "severity": "minor",
-      "status": "not_run"
+      "status": "fail"
     },
     {
       "fix": {
@@ -176,14 +143,14 @@
     },
     {
       "fix": {
-        "action": "rerun",
-        "command": "refresh the rubric report of film-01 (rubric.evaluate and rubric.write, in process, as make writes it)",
-        "kind": "auto",
-        "within_reserve": true
+        "action": "rubric",
+        "command": "fix the rubric's blocking items (picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc): each names its command in make/review/rubric-film-01.json",
+        "kind": "root",
+        "within_reserve": false
       },
       "id": "continuity.season:rubric_report",
-      "severity": "major",
-      "status": "not_run"
+      "severity": "blocker",
+      "status": "fail"
     },
     {
       "fix": {
@@ -209,14 +176,14 @@
     },
     {
       "fix": {
-        "action": "rerun",
-        "command": "a label item is never fixed automatically; root fixes the cause: refresh the rubric report of film-01 (rubric.evaluate and rubric.write, in process, as make writes it)",
+        "action": "rubric",
+        "command": "fix the rubric's blocking items (picture.shot_scores, motion.clips_gate, story.episodes, story.hook_recap, story.score_arc): each names its command in make/review/rubric-film-01.json",
         "kind": "root",
         "within_reserve": false
       },
       "id": "labels.ai_licence:rubric_report",
       "severity": "blocker",
-      "status": "not_run"
+      "status": "fail"
     }
   ],
   "rounds": [
@@ -229,10 +196,7 @@
         "voice.expressive:judged:voice_expressiveness",
         "score.theme_fit:judged:score_theme_fit",
         "score.loudness:rubric_report",
-        "transitions.picture:transition_gaps",
         "transitions.audio:judged:transition_smoothness",
-        "picture.pacing:shot_length_band",
-        "picture.pacing:loop_reuse",
         "picture.quality:rubric_report",
         "picture.quality:benchmark_targets",
         "picture.premium:judged:premium_picture",
@@ -246,16 +210,16 @@
         "captions.bengali_glyphs:judged:bengali_glyph_rendering",
         "labels.ai_licence:rubric_report"
       ],
-      "findings_path": "make/critique/round-01/findings.json",
-      "findings_sha256": "49079f2d2505a2f395d22a985533503bb4c41eb027264f45bd6de2456a659023",
+      "findings_path": "make/critique/round-03/findings.json",
+      "findings_sha256": "bc7d90536956e0bd4c27b77cfe0c9ba8a929469030353d16be7d6756c9a24c27",
       "fixes": [],
-      "round": 1,
+      "round": 3,
       "verdict": "open"
     }
   ],
   "schema": "eav.critique-report/1",
   "stop": {
-    "detail": "1 round(s) run; 19 finding(s) remain",
+    "detail": "1 round(s) run; 16 finding(s) remain",
     "reason": "round_limit"
   },
   "target": "film-01",

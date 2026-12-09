@@ -59,7 +59,7 @@ def timeline(shot_plans) -> list:
 def load_shot_plans(shots_dir) -> list:
     """The scene shot plans of one film (`<scene>.json`, not the planner inputs), in scene-id order."""
     d = Path(shots_dir)
-    files = sorted(p for p in d.glob("*.json") if not p.name.endswith(".input.json")) if d.is_dir() else []
+    files = sorted(p for p in d.glob("*.json") if not p.name.endswith((".input.json", ".timing.json"))) if d.is_dir() else []
     return [json.loads(p.read_text(encoding="utf-8")) for p in files]
 
 
