@@ -1053,7 +1053,7 @@ def _hosted_scene(res="1344x768", shot_idx=0):
 
 def test_hosted_is_a_plan_motion_with_its_own_resolution_and_never_a_wan_shot():
     assert "hosted" in shotplan.MOTIONS and shotplan.WAN_RES == ("1280x704", "896x512")
-    assert shotplan.HOSTED_RES == ("1344x768", "1280x720")
+    assert shotplan.HOSTED_RES == ("1344x768", "1280x720", "1920x1080")
     base = shotplan.plan(_scene(), FIX["timing"], FIX["bible"])
     sp = shotplan.plan(_hosted_scene(), FIX["timing"], FIX["bible"])
     assert sp["shots"][0]["motion"] == "hosted" and sp["shots"][0]["hosted_res"] == "1344x768"
@@ -1064,12 +1064,18 @@ def test_hosted_is_a_plan_motion_with_its_own_resolution_and_never_a_wan_shot():
     assert shotplan.wan_clips_needed(sp) == shotplan.wan_clips_needed(base)
 
 
-@pytest.mark.parametrize("res", [None, "1920x1080", "1280x704", "1024x768"])
+@pytest.mark.parametrize("res", [None, "1920x1088", "1280x704", "1024x768", "2560x1440"])
 def test_a_hosted_shot_needs_a_hosted_res_of_an_allowed_aspect(res):
     sc = _hosted_scene()
     sc["shots"][0]["hosted_res"] = res
     with pytest.raises(ValueError, match="hosted_res"):
         shotplan.plan(sc, FIX["timing"], FIX["bible"])
+
+
+@pytest.mark.parametrize("res", ["1344x768", "1280x720", "1920x1080"])
+def test_a_hosted_shot_may_name_every_accepted_tool_size(res):
+    sp = shotplan.plan(_hosted_scene(res), FIX["timing"], FIX["bible"])
+    assert sp["shots"][0]["hosted_res"] == res and shotplan.hosted_shots(sp) == [1]
 
 
 def test_hosted_res_and_wan_res_belong_to_their_own_motion():
