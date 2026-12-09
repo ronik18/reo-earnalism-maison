@@ -221,6 +221,27 @@
       "Read the design back after create-design: the generator may split or re-type what it was given.",
       "Canva video audio is stripped at conform; narration and score come from the film's own mix.",
       "Canva spending is plan quota, not US$: eav does not price it, and each video generation waits for the owner."
-    ]
+    ],
+    "bookend_templates": {
+      "brand_template_id": "EAHdP6V5474",
+      "source_design_id": "DAHdP8v1J38",
+      "pages": [
+        "hook",
+        "title",
+        "credits",
+        "subscribe_end_card"
+      ],
+      "fields": [
+        "hook_line",
+        "title",
+        "author",
+        "appeal_heading",
+        "appeal_line"
+      ],
+      "size": "1280x720",
+      "logo_asset_id": "MAHdP9Nd7JE",
+      "glow_asset_id": "MAHdP8VqY70",
+      "use": "autofill-design with the title's fields, read the result back, export PNGs, bring in as stills"
+    }
   }
 }

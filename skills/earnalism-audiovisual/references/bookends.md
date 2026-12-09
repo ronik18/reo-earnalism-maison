@@ -23,3 +23,7 @@ IDs are in `tool-routing.json` → `canva.bookend_templates`.
 
 **Language.** English titles get the English appeal line; Bengali titles the Bengali one. The hook line is the
 language of the narration.
+
+**Published.** Brand template `EAHdP6V5474` (source design `DAHdP8v1J38`), fields `hook_line`, `title`, `author`,
+`appeal_heading`, `appeal_line`. Autofill it per title, read the design back (official lockup top-right, Bengali shaped),
+export PNGs at 1280x720.
