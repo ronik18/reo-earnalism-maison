@@ -1,6 +1,7 @@
 {
  "scenes": [
   "f01s001",
+  "f01s012",
   "f01s014",
   "f01s015",
   "f01s016",
@@ -172,6 +173,13 @@
    "key": "f01s026-9",
    "prompt": "An open blank-ruled ledger on a wooden desk, a folded white cotton cap beside it and a fountain pen across the page, warm desk light, ledger and cap at the left of frame, right third soft empty shadow, close-up. Atlas Table documentary look, mid-century. Brass and teal accents.",
    "seed": 40022,
+   "width": 1344,
+   "height": 768
+  },
+  {
+   "key": "f01s012-12",
+   "prompt": "A seminar room table strewn with open plain unlettered folders, two teacups and pencils, rows of empty chairs beyond, late-afternoon grey light, wide. Atlas Table documentary look, mid-century. Brass and teal accents.",
+   "seed": 40023,
    "width": 1344,
    "height": 768
   }
