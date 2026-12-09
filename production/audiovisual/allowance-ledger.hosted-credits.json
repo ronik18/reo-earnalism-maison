@@ -270,6 +270,21 @@
    "clip_sha256": "b319f2e65de7553b2400a7560cbd165cfc7dff705b2b165a9b053633f5afce90",
    "adoption_job": "adopt-f01s009-hosted-cbfcd7d4f9",
    "provider": "vidIQ"
+  },
+  {
+   "at": "2026-12-09T19:28:03+00:00",
+   "month": "2026-12",
+   "title": "bharat-crossroads-ch01",
+   "film": "film-01",
+   "scene": "f01s020",
+   "shot": 6,
+   "key": "f01s020-6h",
+   "job_id": "job_915ade8c-afd7-4e66-b647-82f6e4853b26",
+   "credits": 80,
+   "model": "veo-3.1-lite",
+   "clip_sha256": "d969c0227fd546fe1c5fbf7d59f8da1258d5a7335487db37b6dd86ad1eb0426b",
+   "adoption_job": "adopt-f01s020-hosted-3e93454ea3",
+   "provider": "vidIQ"
   }
  ]
 }
