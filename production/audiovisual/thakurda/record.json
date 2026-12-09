@@ -259874,6 +259874,51 @@
       },
       "result": "stopped",
       "stage": "critique"
+    },
+    {
+      "at": "2026-12-09T04:18:38.331615+00:00",
+      "detail": {
+        "counts": {
+          "fail": 0,
+          "not_run": 17,
+          "pass": 2
+        },
+        "findings_sha256": "82323823d5480c32f30ad5c540db41c82d78ae19ec84b031156d15688a09c3e1",
+        "mp4_sha256": "fbb33fe8370e5f85b7d20553d2d7dc423f123cc849504a8d4f9a0fb08bbfb150",
+        "round": 2,
+        "target": "film-01",
+        "verdict": "open"
+      },
+      "result": "round",
+      "stage": "critique"
+    },
+    {
+      "at": "2026-12-09T04:18:47.337447+00:00",
+      "detail": {
+        "argv": [
+          "rubric",
+          "film-01"
+        ],
+        "exit": 0,
+        "round": 2
+      },
+      "result": "fix",
+      "stage": "critique"
+    },
+    {
+      "at": "2026-12-09T04:18:47.650313+00:00",
+      "detail": {
+        "argv": [
+          "qc",
+          "--root",
+          "/home/user/reo-earnalism-maison/production/audiovisual/thakurda"
+        ],
+        "run_id": "critique-02-892f5a4c",
+        "scene": null,
+        "state": "critique_fix"
+      },
+      "result": "step_started",
+      "stage": "orchestrate"
     }
   ],
   "ledger": "../allowance-ledger.json",
