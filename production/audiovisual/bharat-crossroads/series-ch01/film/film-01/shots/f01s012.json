@@ -284,7 +284,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a seminar room table strewn with open plain unlettered folders, a pair of reading spectacles, two teacups and pencils, rows of empty chairs, late-afternoon grey light",
+      "subject": "a seminar room table strewn with open plain unlettered folders, two teacups and pencils, rows of empty chairs, late-afternoon grey light",
       "bible_refs": [],
       "sound": {
         "vo": "and scholars have debated its implications for military and political responsibility.",
@@ -340,5 +340,13 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-09T18:39:10+00:00",
+    "reviewer": "plan-reviewer a7b4c821",
+    "plan_sha256": "e298319f80e226a973554a195c4df1a539111dbc90ea016dba0a2d0b3277ab1f",
+    "input_sha256": "af4ba5fb4f545b4b065aaedcf7d50ae8344050725724059f82cb4570c09d6cd6",
+    "wan_shots": []
   }
 }

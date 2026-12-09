@@ -344,5 +344,17 @@
     "wan_clips": 0,
     "cu": 0,
     "hosted_shots": 2
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-09T18:39:13+00:00",
+    "reviewer": "plan-reviewer a7b4c821",
+    "plan_sha256": "df532f83e1c1867dd888111fec2a1d64716e3edccf0aa432026380e386da3e64",
+    "input_sha256": "0986dc52dcc562cc7c9e77df8bbfc0a8882a095d8e37ce0a1088c3241443ce52",
+    "wan_shots": [],
+    "hosted_shots": [
+      9,
+      11
+    ]
   }
 }

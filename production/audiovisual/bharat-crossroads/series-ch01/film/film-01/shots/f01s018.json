@@ -115,7 +115,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a closed plain notebook, a pair of folded reading spectacles and a white khadi cap on the green leather bench, soft cold light",
+      "subject": "a closed plain notebook, a fountain pen and a white khadi cap on the green leather bench, soft cold light",
       "bible_refs": [],
       "sound": {
         "vo": "country. It was a defensive sentence, but also a human one. The prime",
@@ -371,5 +371,16 @@
     "wan_clips": 0,
     "cu": 0,
     "sketch_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-09T18:39:12+00:00",
+    "reviewer": "plan-reviewer a7b4c821",
+    "plan_sha256": "1d8efbfb0d8bfd1c49a3ad59f149874f08e679ed3b3fc3bf60e57045cd551997",
+    "input_sha256": "afc80f8f41d7d7b7953c900e8285073f941002837169fcfe848760b3b7251dc3",
+    "wan_shots": [],
+    "sketch_shots": [
+      11
+    ]
   }
 }

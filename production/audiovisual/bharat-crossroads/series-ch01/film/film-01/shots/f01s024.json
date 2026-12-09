@@ -199,9 +199,7 @@
       "motion": "glide",
       "wan_res": null,
       "subject": "the domes of the Secretariat buildings on Raisina Hill at a cold grey dawn, thin mist, a lone sentry seen from far behind, cold blue-grey light",
-      "bible_refs": [
-        "crowd_far"
-      ],
+      "bible_refs": [],
       "sound": {
         "vo": "had now seen the republic wake to vulnerability.",
         "sfx": [
@@ -258,5 +256,19 @@
     "cu": 0,
     "hosted_shots": 1,
     "sketch_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-09T18:39:15+00:00",
+    "reviewer": "plan-reviewer a7b4c821",
+    "plan_sha256": "cdbeb9e18488f7dbbc1e57db7c1087e293ff8962e32f9ae8cf7ed0a2b74710cb",
+    "input_sha256": "2bf0ff5e409f9d3b4549395b7da0c69341bac28600250c74b390c26d2849aa3d",
+    "wan_shots": [],
+    "hosted_shots": [
+      7
+    ],
+    "sketch_shots": [
+      1
+    ]
   }
 }
