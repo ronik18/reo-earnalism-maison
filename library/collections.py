@@ -70,6 +70,25 @@ def collection_detail(request,identifier,locale,territory,*,series_only=False):
     return {'collection_id':str(collection.id),'kind':collection.kind,'title':collection.title_en,'description':collection.description_en,'items':[card_from_edition(row) for row in result['items']],'next_cursor':result['next_cursor']}
 
 
+def shelf_cards(collections,locale,territory,*,limit=12):
+    """{collection_id: first `limit` eligible cards} for many collections with ONE catalog query.
+
+    Same rows, order and eligibility as collection_detail(limit=limit).items for each collection: the catalog
+    queryset is the single authority; a window rank keeps the first `limit` eligible items per collection."""
+    from django.db.models import F,Window
+    from django.db.models.functions import RowNumber
+    from .catalog_query import catalog_queryset,card_from_edition
+    locale=_context(locale,territory)
+    ids=[c.id for c in collections];result={i:[] for i in ids}
+    if not ids:return result
+    rows=(catalog_queryset(locale,territory).filter(catalog_items__collection_id__in=ids)
+        .annotate(catalog_item_order=F('catalog_items__sort_order'),shelf_id=F('catalog_items__collection_id'))
+        .annotate(shelf_rank=Window(RowNumber(),partition_by=[F('catalog_items__collection_id')],order_by=[F('catalog_items__sort_order').asc(),F('pk').asc()]))
+        .filter(shelf_rank__lte=limit).order_by('shelf_id','catalog_item_order','pk'))
+    for row in rows:result[row.shelf_id].append(card_from_edition(row))
+    return result
+
+
 def series_member_state(user,collection,locale,territory,*,cards=None):
     """Private projection only; never include this in public Collection JSON/cache."""
     if not getattr(user,'is_authenticated',False):return None

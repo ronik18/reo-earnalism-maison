@@ -12,7 +12,7 @@ from django.utils import timezone
 from django.views.decorators.csrf import ensure_csrf_cookie
 from core.api import json_endpoint,json_body,api_response,DomainError,expected_version,operation_key,public_uuid
 from core.models import OutboxJob
-from core.services import apply_operation,audit,locked_actor
+from core.services import apply_operation,audit,locked_actor,current_actor
 from .models import User,Preferences,Device,Consent,EmailActionToken
 from . import services
 from .password_consent import PASSWORD_PURPOSE_FIELDS,validate_password_purpose_consent,record_password_purpose_consent
@@ -23,9 +23,13 @@ def acknowledgement(request):
             'message':'If the request is eligible, it will be processed shortly.'}
 
 
-@transaction.atomic
-def profile_data(user):
-    locked_actor(user)
+def profile_data(user,lock=True):
+    if lock:
+        with transaction.atomic():return _profile_data(locked_actor(user),user,True)
+    return _profile_data(current_actor(user),user,False)
+
+
+def _profile_data(actor,user,lock):
     p,_=Preferences.objects.get_or_create(user=user)
     return {'member_id':str(user.public_id),'display_name':user.display_name,'email':user.email,
         'email_verified':user.is_verified,'locale':p.locale,'created_at':services.iso(user.date_joined),'version':user.version}
@@ -44,7 +48,7 @@ def session_view(request):
     if request.method=='DELETE':
         if not request.user.is_authenticated:raise DomainError('authentication_required','Sign in to continue.',401)
         services.logout_member(request);return api_response({},204)
-    return api_response(services.session_data(request))
+    return api_response(services.session_data(request,lock=False))
 
 
 @json_endpoint(('POST',),auth=False)
@@ -100,7 +104,7 @@ def provider_disabled(request,**kwargs):
 
 @json_endpoint(('GET','PATCH'))
 def profile(request):
-    if request.method=='GET':return api_response(profile_data(request.user),version=request.user.version)
+    if request.method=='GET':return api_response(profile_data(request.user,lock=False),version=request.user.version)
     data=json_body(request,{'display_name','locale'});base=expected_version(request)
     if not data:raise DomainError('validation_error','Provide a profile change.',422)
     with transaction.atomic():
@@ -119,9 +123,8 @@ def profile(request):
 @json_endpoint(('GET','PATCH'))
 def preferences(request):
     if request.method=='GET':
-        with transaction.atomic():
-            locked_actor(request.user)
-            p,_=Preferences.objects.get_or_create(user=request.user)
+        current_actor(request.user)
+        p,_=Preferences.objects.get_or_create(user=request.user)
         return api_response(services.preferences_data(p),version=p.version)
     data=json_body(request);base=expected_version(request)
     with transaction.atomic():
@@ -134,9 +137,8 @@ def preferences(request):
 def consents(request):
     def serialize(c):return {k:getattr(c,k) for k in ['necessary_notice_version','analytics_opt_in','marketing_email_opt_in','version']}|{'updated_at':services.iso(c.updated_at)}
     if request.method=='GET':
-        with transaction.atomic():
-            locked_actor(request.user)
-            c,_=Consent.objects.get_or_create(user=request.user)
+        current_actor(request.user)
+        c,_=Consent.objects.get_or_create(user=request.user)
         return api_response(serialize(c),version=c.version)
     data=json_body(request,{'necessary_notice_version','analytics_opt_in','marketing_email_opt_in'},['necessary_notice_version','analytics_opt_in','marketing_email_opt_in']);base=expected_version(request)
     if not isinstance(data['necessary_notice_version'],str) or not 1<=len(data['necessary_notice_version'])<=64 or any(type(data[k])!=bool for k in ['analytics_opt_in','marketing_email_opt_in']):raise DomainError('validation_error','Invalid consent value.',422)

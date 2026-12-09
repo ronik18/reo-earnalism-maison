@@ -24,7 +24,19 @@ def locked_actor(user):
     Internal callers without a middleware snapshot still require an active actor.
     Preserve the original request user and its non-persistent context attributes.
     """
-    actor=get_user_model().objects.select_for_update().get(pk=user.pk)
+    return _check_actor(get_user_model().objects.select_for_update().get(pk=user.pk),user)
+
+
+def current_actor(user):
+    """Read-path variant of locked_actor: same authority checks, no row lock, no transaction.
+
+    Reads the user row once (plain SELECT) and applies identical active/guardian/session-epoch/device
+    checks. Writes must keep using locked_actor.
+    """
+    return _check_actor(get_user_model().objects.get(pk=user.pk),user)
+
+
+def _check_actor(actor,user):
     if not actor.is_active:
         raise DomainError('authentication_required','Sign in to continue.',401)
     if getattr(actor,'guardian_managed',False):
