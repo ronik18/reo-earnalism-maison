@@ -4243,6 +4243,46 @@
     "cu_equivalent": 10.84
   },
   {
+    "job_id": "bharat-ch01-stills-f01-v3-c1of3",
+    "title": "bharat-crossroads-ch01",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 3.122133333333333,
+    "edition_id": "x-series-bharat-crossroads-ch01",
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 3.122133333333333,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-09T03:51:57+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "bharat-ch01-stills-f01-v3-c2of3",
+    "title": "bharat-crossroads-ch01",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 3.122133333333333,
+    "edition_id": "x-series-bharat-crossroads-ch01",
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 3.122133333333333,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-09T03:51:57+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "bharat-ch01-stills-f01-v3-c3of3",
+    "title": "bharat-crossroads-ch01",
+    "month": "2026-12",
+    "units": 3.122133333333333,
+    "state": "reserved",
+    "forecast_units": 3.122133333333333,
+    "edition_id": "x-series-bharat-crossroads-ch01",
+    "root": "bharat-crossroads/series-ch01"
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -5640,6 +5680,22 @@
         "at": "2026-12-08T19:47:18+00:00",
         "status": "ok",
         "settled_at": "2026-12-08T19:56:54.782288+00:00"
+      },
+      {
+        "run_id": "bharat-ch01-stills-f01-v3-c1of3#1",
+        "job_id": "bharat-ch01-stills-f01-v3-c1of3",
+        "usd": 2.98913,
+        "seconds": 0.0,
+        "at": "2026-12-09T03:51:57+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "bharat-ch01-stills-f01-v3-c2of3#1",
+        "job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "usd": 2.98913,
+        "seconds": 0.0,
+        "at": "2026-12-09T03:51:57+00:00",
+        "status": "pending"
       }
     ]
   }
