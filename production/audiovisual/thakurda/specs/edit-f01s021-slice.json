@@ -1,0 +1,18 @@
+{"min_vram_gib": 30,
+ "items": [
+  {"key": "f01s021-5",
+   "source": {"job": "stills-ed96d9b7-c3of4", "file": "f01s021-5--c1.png"},
+   "instruction": "Make the old man's chin smooth and clean-shaven (remove the grey goatee and stubble from his chin and jaw); keep his white eyebrows, white hair, warm eyes and smile, and keep both hands holding the gold plate with exactly five fingers on each hand",
+   "negative": "beard, goatee, stubble, extra fingers, extra hands, third hand, fused fingers, missing fingers, text, watermark",
+   "seed": 2101, "candidates": 3, "steps": 40, "true_cfg_scale": 4.0},
+  {"key": "f01s021-6",
+   "source": {"job": "stills-ed96d9b7-c3of4", "file": "f01s021-6--c1.png"},
+   "instruction": "The small silver perfume box must rest flat on his open left palm, held out at waist height, with the hand clearly attached to his left arm and five fingers visible; his right hand holds a cut-glass and silver rose-water sprinkler against his chest; he has exactly two arms and two hands and nothing floats in the air",
+   "negative": "floating bottle, floating object, extra hands, third hand, extra arms, detached hand, extra fingers, missing fingers, text, watermark",
+   "seed": 2201, "candidates": 3, "steps": 40, "true_cfg_scale": 4.0},
+  {"key": "f01s021-7",
+   "source": {"job": "stills-ed96d9b7-c3of4", "file": "f01s021-7--c1.png"},
+   "instruction": "Make the old man's chin smooth and clean-shaven (remove the grey goatee and stubble from his chin and jaw); keep his white pagri, thick brows, lined face, eyes and expression",
+   "negative": "beard, goatee, stubble, extra eyes, text, watermark",
+   "seed": 2301, "candidates": 3, "steps": 40, "true_cfg_scale": 4.0}
+ ]}
