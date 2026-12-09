@@ -259570,6 +259570,20 @@
       },
       "path": "jobs/edit-slice-f01s021/edit.ipynb",
       "sha256": "f439e74f123a63ba91088b35536d5343b12ad44fe7c2cf53092b6b56ecfb7279"
+    },
+    {
+      "bytes": 37508,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 7.503749999999999,
+        "inputs_zip": "jobs/edit-slice-f01s021-r1/inputs.zip",
+        "job_id": "edit-slice-f01s021-r1",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-slice-f01s021-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-slice-f01s021-r1/edit.ipynb",
+      "sha256": "a2c3dbd455c381e9a6d635331e4046b64cff091c8da140b1ec9cccb3e5e8d05c"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -280435,6 +280449,26 @@
       "at": "2026-12-09T12:23:48.394227+00:00",
       "detail": {
         "job_id": "edit-slice-f01s021",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T12:35:52.945415+00:00",
+      "detail": {
+        "forecast_units": 7.503749999999999,
+        "job_id": "edit-slice-f01s021-r1",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T12:35:53.205831+00:00",
+      "detail": {
+        "job_id": "edit-slice-f01s021-r1",
         "kind": "edit",
         "target": "film-01"
       },
