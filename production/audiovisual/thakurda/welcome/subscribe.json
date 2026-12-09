@@ -1,0 +1,129 @@
+{
+ "purpose": "Bengali subscribe appeal spoken over the end card (after the 3 s brand intro, with the pointer animation)",
+ "status": "draft take for owner listening; not approved",
+ "text_bn": "গল্পের এই যাত্রায় আমাদের সঙ্গে থাকুন। আগামী গল্পগুলোর জন্য সাবস্ক্রাইব করুন, আর ঘণ্টাটি বাজিয়ে রাখুন। আবার দেখা হবে — আরেকটি গল্পে।",
+ "text_en": "Stay with us on this journey of stories. Subscribe for the stories to come, and keep the bell ringing. We will meet again, in another story.",
+ "promises": "none about specific titles or dates ('upcoming stories' only)",
+ "voice": {
+  "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+  "model": "eleven_v3"
+ },
+ "take": {
+  "file": "subscribe-bn-t01.mp3",
+  "sha256": "bf140d34d1afe25c80491296c500208d05f25e7d0484dae422d732ad582630c9",
+  "file_seconds": 13.87,
+  "speech_seconds": 10.9,
+  "trailing_silence_trimmed": "after 11.2 s",
+  "generation_id": "y48X0dJTFbNpvOAuVI5j",
+  "credits": 133
+ },
+ "placement": "speech starts 0.15 s after the intro's end (3.15 s into the end card); tap lands at 'করুন' (8.4 s), bell at 'ঘণ্টাটি' (9.2 s); end card 14.8 s",
+ "words": [
+  {
+   "t": "গল্পের",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "t": "এই",
+   "start": 0.347,
+   "end": 0.48
+  },
+  {
+   "t": "যাত্রায়",
+   "start": 0.56,
+   "end": 1.16
+  },
+  {
+   "t": "আমাদের",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "t": "সঙ্গে",
+   "start": 1.76,
+   "end": 1.947
+  },
+  {
+   "t": "থাকুন।",
+   "start": 2,
+   "end": 2.32
+  },
+  {
+   "t": "আগামী",
+   "start": 3.199,
+   "end": 3.56
+  },
+  {
+   "t": "গল্পগুলোর",
+   "start": 3.6,
+   "end": 4
+  },
+  {
+   "t": "জন্য",
+   "start": 4.08,
+   "end": 4.4
+  },
+  {
+   "t": "সাবস্ক্রাইব",
+   "start": 4.48,
+   "end": 5
+  },
+  {
+   "t": "করুন,",
+   "start": 5.04,
+   "end": 5.36
+  },
+  {
+   "t": "আর",
+   "start": 5.76,
+   "end": 5.84
+  },
+  {
+   "t": "ঘণ্টাটি",
+   "start": 6,
+   "end": 6.48
+  },
+  {
+   "t": "বাজিয়ে",
+   "start": 6.88,
+   "end": 7.248
+  },
+  {
+   "t": "রাখুন।",
+   "start": 7.28,
+   "end": 8.12
+  },
+  {
+   "t": "আবার",
+   "start": 8.56,
+   "end": 8.76
+  },
+  {
+   "t": "দেখা",
+   "start": 8.8,
+   "end": 8.96
+  },
+  {
+   "t": "হবে",
+   "start": 9.12,
+   "end": 9.36
+  },
+  {
+   "t": "—",
+   "start": 9.4,
+   "end": 9.44
+  },
+  {
+   "t": "আরেকটি",
+   "start": 10.08,
+   "end": 10.4
+  },
+  {
+   "t": "গল্পে।",
+   "start": 10.48,
+   "end": 10.9
+  }
+ ],
+ "note": "The word 'গল্পে' was reported as ending at 13.84 s; measured energy shows speech ending near 10.9 s and silence after. Avoided the word 'ভালো' (owner-reported 'Bhalo' to 'Bhal' pronunciation issue); pronunciation not yet heard by the owner."
+}
