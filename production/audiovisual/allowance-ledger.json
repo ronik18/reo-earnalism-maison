@@ -6183,10 +6183,11 @@
       {
         "run_id": "bharat-ch01-depth-f01-c4#1",
         "job_id": "bharat-ch01-depth-f01-c4",
-        "usd": 1.5151250000000003,
-        "seconds": 0.0,
+        "usd": 0.35517157807982364,
+        "seconds": 54.02438930300002,
         "at": "2026-12-09T19:32:50+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-09T19:48:52.315500+00:00"
       },
       {
         "run_id": "bharat-ch01-depth-f01-c5#1",
