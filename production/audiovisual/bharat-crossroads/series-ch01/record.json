@@ -279063,6 +279063,1450 @@
       },
       "path": "film_clips/adopt-f01s020-hosted-3e93454ea3/clips/f01s020-6h.motion.json",
       "sha256": "b48bc394ed6d625652a8581b604132a530705f9ad1d1407ab2b301625e3dbef6"
+    },
+    {
+      "bytes": 421,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s015-2--c1.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1059544,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s015-2--c1.png",
+      "sha256": "7156a5f189d7db5cc5f1b8190ff45c8e543c8250e09a041a3f84767d0aee4a74"
+    },
+    {
+      "bytes": 421,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s015-2--c2.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 856109,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s015-2--c2.png",
+      "sha256": "89e4e8665d86456d66e1c7fcfb5c06c49400d40190115234b4259a4d69dd9b88"
+    },
+    {
+      "bytes": 421,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s015-2--c3.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 738837,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s015-2--c3.png",
+      "sha256": "9dc2f89abcac6c33bad12d8a1e62c48b5672ed904bd54d589c746392544fffd7"
+    },
+    {
+      "bytes": 421,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s024-7--c1.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1490496,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s024-7--c1.png",
+      "sha256": "8dd55a3ba6321ed5f341ecbdc486e5fd56db0f981b351161b0867c0b7f45fdd0"
+    },
+    {
+      "bytes": 421,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s024-7--c2.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1421314,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s024-7--c2.png",
+      "sha256": "30941b769807ded53daabd330ab904498f436c4818fbccfda99ec6ccf617692e"
+    },
+    {
+      "bytes": 421,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s024-7--c3.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1181608,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s024-7--c3.png",
+      "sha256": "9dbb91a106bab238f616117dd380208c327d192d313c5023254cd6bd2f9dd5ff"
+    },
+    {
+      "bytes": 421,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s025-9--c1.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1160972,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s025-9--c1.png",
+      "sha256": "345b26b934fb6bdb809f753d275a4ed0ec0d0f5181a5ce454dbd6547c8e5a138"
+    },
+    {
+      "bytes": 421,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s025-9--c2.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1064082,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s025-9--c2.png",
+      "sha256": "e93d63b3a515efc93738c40864abd6b6dbd975749143a7d4d7a8af1d6b9eee61"
+    },
+    {
+      "bytes": 421,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s025-9--c3.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1051290,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "path": "stills/bharat-ch01-stills-f01-v6/f01s025-9--c3.png",
+      "sha256": "b35ce10975f12028cbc860a2b19e94aa9e818b27884352d0e2bef48a582162e8"
+    },
+    {
+      "bytes": 1720,
+      "kind": "stills_pick",
+      "meta": {
+        "advisories": {
+          "f01s015-2": {
+            "candidate": 3,
+            "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+          },
+          "f01s024-7": {
+            "candidate": 1,
+            "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+          },
+          "f01s025-9": {
+            "candidate": 2,
+            "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+          }
+        },
+        "choices": {
+          "f01s015-2": {
+            "candidate": 3,
+            "file": "stills/bharat-ch01-stills-f01-v6/f01s015-2--c3.png",
+            "sha256": "9dc2f89abcac6c33bad12d8a1e62c48b5672ed904bd54d589c746392544fffd7"
+          },
+          "f01s024-7": {
+            "candidate": 1,
+            "file": "stills/bharat-ch01-stills-f01-v6/f01s024-7--c1.png",
+            "sha256": "8dd55a3ba6321ed5f341ecbdc486e5fd56db0f981b351161b0867c0b7f45fdd0"
+          },
+          "f01s025-9": {
+            "candidate": 2,
+            "file": "stills/bharat-ch01-stills-f01-v6/f01s025-9--c2.png",
+            "sha256": "e93d63b3a515efc93738c40864abd6b6dbd975749143a7d4d7a8af1d6b9eee61"
+          }
+        },
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "version": 1
+      },
+      "path": "picks/bharat-ch01-stills-f01-v6.pick-1.json",
+      "sha256": "7e0a9006175d4687a2cee6e05e3fc66ffb69a9b3445cb844303770042b731966"
+    },
+    {
+      "bytes": 4920,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s015-hosted-28ca0c5dc9",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s015-hosted-28ca0c5dc9/adoption.json",
+        "scene": "f01s015"
+      },
+      "path": "jobs/adopt-f01s015-hosted-28ca0c5dc9/adoption.json",
+      "sha256": "80043ac33d5424c9d031ba81aef2e344f5b5de31f188a8989b4e4adef51f0a42"
+    },
+    {
+      "bytes": 2632793,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/hosted/f01s015/f01s015-6.mp4",
+        "job_id": "adopt-f01s015-hosted-28ca0c5dc9",
+        "job_kind": "film_clips",
+        "key": "f01s015-6h"
+      },
+      "path": "film_clips/adopt-f01s015-hosted-28ca0c5dc9/clips/f01s015-6h.mp4",
+      "sha256": "e8b3d13a140e00ed26843eb79fb2b20566eeebea8d70267f39297bdbcd0c76df"
+    },
+    {
+      "bytes": 934,
+      "kind": "motion_gate",
+      "meta": {
+        "adopted": true,
+        "clip": "f01s015-6h.mp4",
+        "job_id": "adopt-f01s015-hosted-28ca0c5dc9",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/adopt-f01s015-hosted-28ca0c5dc9/clips/f01s015-6h.motion.json",
+      "sha256": "3af42eb0422fcef994d4a3918f18d034e88b0c4df05853a401350a354e77751d"
+    },
+    {
+      "bytes": 38228,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.8613333333333335,
+        "inputs_zip": "jobs/bharat-ch01-depth-f01/inputs.zip",
+        "job_id": "bharat-ch01-depth-f01",
+        "job_kind": "film_clips",
+        "manifest": "jobs/bharat-ch01-depth-f01/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-depth-f01/film_clips.ipynb",
+      "sha256": "c8d0a964adfa6773e7f2cfa8e43d7030626fb95f6cbb8c9dc6d5e1dcafb085b6"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -291714,6 +293158,220 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-09T19:29:21.656436+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "stills/bharat-ch01-stills-f01-v6/f01s015-2--c1.gate.json",
+          "stills/bharat-ch01-stills-f01-v6/f01s015-2--c1.png",
+          "stills/bharat-ch01-stills-f01-v6/f01s015-2--c2.gate.json",
+          "stills/bharat-ch01-stills-f01-v6/f01s015-2--c2.png",
+          "stills/bharat-ch01-stills-f01-v6/f01s015-2--c3.gate.json",
+          "stills/bharat-ch01-stills-f01-v6/f01s015-2--c3.png",
+          "stills/bharat-ch01-stills-f01-v6/f01s024-7--c1.gate.json",
+          "stills/bharat-ch01-stills-f01-v6/f01s024-7--c1.png",
+          "stills/bharat-ch01-stills-f01-v6/f01s024-7--c2.gate.json",
+          "stills/bharat-ch01-stills-f01-v6/f01s024-7--c2.png",
+          "stills/bharat-ch01-stills-f01-v6/f01s024-7--c3.gate.json",
+          "stills/bharat-ch01-stills-f01-v6/f01s024-7--c3.png",
+          "stills/bharat-ch01-stills-f01-v6/f01s025-9--c1.gate.json",
+          "stills/bharat-ch01-stills-f01-v6/f01s025-9--c1.png",
+          "stills/bharat-ch01-stills-f01-v6/f01s025-9--c2.gate.json",
+          "stills/bharat-ch01-stills-f01-v6/f01s025-9--c2.png",
+          "stills/bharat-ch01-stills-f01-v6/f01s025-9--c3.gate.json",
+          "stills/bharat-ch01-stills-f01-v6/f01s025-9--c3.png"
+        ],
+        "input_zip_sha256": "05db4c8c5f579af5bc2dfb6c1de14df9e63aac7614a2109cd9661aa01c5f068b",
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 9.6,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA L40S",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.50.2",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.3.0",
+          "protobuf": "7.36.2",
+          "sentencepiece": "0.2.3",
+          "torch": "2.15.0",
+          "transformers": "5.27.0"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-09T19:29:47.298768+00:00",
+      "detail": {
+        "advisories": {
+          "f01s015-2": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip",
+          "f01s024-7": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip",
+          "f01s025-9": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+        },
+        "choices": {
+          "f01s015-2": 3,
+          "f01s024-7": 1,
+          "f01s025-9": 2
+        },
+        "job_id": "bharat-ch01-stills-f01-v6",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-09T19:30:39.909141+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s015-hosted-28ca0c5dc9",
+        "kind": "film_clips",
+        "scene": "f01s015",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T19:30:40.635812+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "80043ac33d5424c9d031ba81aef2e344f5b5de31f188a8989b4e4adef51f0a42",
+        "files": [
+          "film_clips/adopt-f01s015-hosted-28ca0c5dc9/clips/f01s015-6h.mp4"
+        ],
+        "job_id": "adopt-f01s015-hosted-28ca0c5dc9",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-09T19:30:48.715191+00:00",
+      "detail": {
+        "forecast_units": 1.8613333333333335,
+        "job_id": "bharat-ch01-depth-f01",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T19:30:48.960567+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-depth-f01",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T19:32:14.796926+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-depth-f01",
+        "reason": "never pushed or run: inputs.zip (all 247 depth stills) is 300 MB, over GitHub's 100 MB push limit; rebuilt as smaller chunk jobs",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T19:32:15.059703+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "bharat-ch01-depth-f01",
+        "ran": true,
+        "reason": "never pushed or run: inputs.zip (all 247 depth stills) is 300 MB, over GitHub's 100 MB push limit; rebuilt as smaller chunk jobs",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
     }
   ],
   "ledger": "../../allowance-ledger.json",
