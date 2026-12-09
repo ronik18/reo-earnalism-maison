@@ -215,6 +215,9 @@ SECURE_SSL_REDIRECT = not LOCAL
 SECURE_HSTS_SECONDS = 0 if LOCAL else 31536000
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+# Razorpay's checkout opens provider windows (bank/UPI/3-D Secure) and talks back to this page; 'same-origin' severs that link
+# and leaves a blank window, so popups we open keep their opener while other origins still cannot reach us.
+SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin-allow-popups'
 CSRF_FAILURE_VIEW = 'operations.views.csrf_failure'
 DATA_UPLOAD_MAX_MEMORY_SIZE = 1048576
 FILE_UPLOAD_MAX_MEMORY_SIZE = 262144
