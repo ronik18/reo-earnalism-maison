@@ -280577,6 +280577,84 @@
       },
       "path": "jobs/bharat-ch01-depth-f01-c5/film_clips.ipynb",
       "sha256": "a03ab46e116a0066b99608b7598ca3266d80e991518c34b1ab5ed8f642cb31d4"
+    },
+    {
+      "bytes": 4987,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s024-hosted-6fdfc01ed2",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s024-hosted-6fdfc01ed2/adoption.json",
+        "scene": "f01s024"
+      },
+      "path": "jobs/adopt-f01s024-hosted-6fdfc01ed2/adoption.json",
+      "sha256": "6360e3f90a97eed1e01bc0676fa0c943ee21b4a8873c16d6d7383a5a6e975476"
+    },
+    {
+      "bytes": 2007725,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/hosted/f01s024/f01s024-7.mp4",
+        "job_id": "adopt-f01s024-hosted-6fdfc01ed2",
+        "job_kind": "film_clips",
+        "key": "f01s024-7h"
+      },
+      "path": "film_clips/adopt-f01s024-hosted-6fdfc01ed2/clips/f01s024-7h.mp4",
+      "sha256": "a9d7de30dd8e7eddc4930eb079018675f9628336de9c5670d4263942e9fd1579"
+    },
+    {
+      "bytes": 937,
+      "kind": "motion_gate",
+      "meta": {
+        "adopted": true,
+        "clip": "f01s024-7h.mp4",
+        "job_id": "adopt-f01s024-hosted-6fdfc01ed2",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/adopt-f01s024-hosted-6fdfc01ed2/clips/f01s024-7h.motion.json",
+      "sha256": "a0936b54ff97cc2600dba52a3e21c17f37489ca1c680e0e16bc54ab14ecd839b"
+    },
+    {
+      "bytes": 4987,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s025-hosted-5295334b06",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s025-hosted-5295334b06/adoption.json",
+        "scene": "f01s025"
+      },
+      "path": "jobs/adopt-f01s025-hosted-5295334b06/adoption.json",
+      "sha256": "60c52dff9ab60e80a25a59e861306eeda15c45f8d65956c67dc869faf3f182af"
+    },
+    {
+      "bytes": 952751,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/hosted/f01s025/f01s025-9.mp4",
+        "job_id": "adopt-f01s025-hosted-5295334b06",
+        "job_kind": "film_clips",
+        "key": "f01s025-9h"
+      },
+      "path": "film_clips/adopt-f01s025-hosted-5295334b06/clips/f01s025-9h.mp4",
+      "sha256": "7106dfeb0df0fa0cbe08a8dd5e41ebcf0dd1e8d26980ce75c2cc2fa3f114cca4"
+    },
+    {
+      "bytes": 937,
+      "kind": "motion_gate",
+      "meta": {
+        "adopted": true,
+        "clip": "f01s025-9h.mp4",
+        "job_id": "adopt-f01s025-hosted-5295334b06",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/adopt-f01s025-hosted-5295334b06/clips/f01s025-9h.motion.json",
+      "sha256": "1a8c01af55291a0282655f11202837fb2d92f9ee83ec964da568427b7423aabd"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -293578,6 +293656,60 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T19:34:07.876546+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s024-hosted-6fdfc01ed2",
+        "kind": "film_clips",
+        "scene": "f01s024",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T19:34:08.563183+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "6360e3f90a97eed1e01bc0676fa0c943ee21b4a8873c16d6d7383a5a6e975476",
+        "files": [
+          "film_clips/adopt-f01s024-hosted-6fdfc01ed2/clips/f01s024-7h.mp4"
+        ],
+        "job_id": "adopt-f01s024-hosted-6fdfc01ed2",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-09T19:34:29.458857+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s025-hosted-5295334b06",
+        "kind": "film_clips",
+        "scene": "f01s025",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T19:34:30.149727+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "60c52dff9ab60e80a25a59e861306eeda15c45f8d65956c67dc869faf3f182af",
+        "files": [
+          "film_clips/adopt-f01s025-hosted-5295334b06/clips/f01s025-9h.mp4"
+        ],
+        "job_id": "adopt-f01s025-hosted-5295334b06",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../../allowance-ledger.json",

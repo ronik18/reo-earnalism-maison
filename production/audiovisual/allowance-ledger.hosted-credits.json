@@ -300,6 +300,36 @@
    "clip_sha256": "e8b3d13a140e00ed26843eb79fb2b20566eeebea8d70267f39297bdbcd0c76df",
    "adoption_job": "adopt-f01s015-hosted-28ca0c5dc9",
    "provider": "vidIQ"
+  },
+  {
+   "at": "2026-12-09T19:33:50+00:00",
+   "month": "2026-12",
+   "title": "bharat-crossroads-ch01",
+   "film": "film-01",
+   "scene": "f01s024",
+   "shot": 7,
+   "key": "f01s024-7h",
+   "job_id": "job_08086c90-4cc1-4c82-b60b-83d068c166b1",
+   "credits": 60,
+   "model": "veo-3.1-lite",
+   "clip_sha256": "a9d7de30dd8e7eddc4930eb079018675f9628336de9c5670d4263942e9fd1579",
+   "adoption_job": "adopt-f01s024-hosted-6fdfc01ed2",
+   "provider": "vidIQ"
+  },
+  {
+   "at": "2026-12-09T19:34:09+00:00",
+   "month": "2026-12",
+   "title": "bharat-crossroads-ch01",
+   "film": "film-01",
+   "scene": "f01s025",
+   "shot": 9,
+   "key": "f01s025-9h",
+   "job_id": "job_34f6c45a-92ee-440f-9579-c38e34fa162f",
+   "credits": 60,
+   "model": "veo-3.1-lite",
+   "clip_sha256": "7106dfeb0df0fa0cbe08a8dd5e41ebcf0dd1e8d26980ce75c2cc2fa3f114cca4",
+   "adoption_job": "adopt-f01s025-hosted-5295334b06",
+   "provider": "vidIQ"
   }
  ]
 }
