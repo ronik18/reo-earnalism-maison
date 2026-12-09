@@ -99,15 +99,6 @@ reason and the sha256 of source and output, and the motion gate runs on the touc
 
 Recipes: [film](references/film-recipe.md) ([hosted clips](references/hosted-clips.md), [orchestrator: best tool per shot, one uniform film](references/orchestrator.md), [sketch shots](references/film-recipe.md#sketch-shots)), [house visual style](references/visual-style.md), [reels](references/reel-recipe.md), [voice](references/earnalism-voice.md), [free stack](references/free-stack.md), [budget](references/compute-budget.md), [record](references/production-record.md), [publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [Colab operations playbook (bottlenecks of the manual run, A100 first, group builds, hand-over checklist)](references/colab-operations.md), [Modal route](references/modal-route.md), [new-title runbook](references/new-title-runbook.md), [pick judge `choose`](references/choose.md), [efficiency playbook](references/efficiency-playbook.md) (pilot one scene, parallel work, preflight `python3 -m eav.preflight --root R`), [gate triage](references/gate-triage.md) (a failed gate to its usual cause). Pressure scenarios this skill must pass: [references/pressure-tests.md](references/pressure-tests.md).
 
-## Orchestrator (best tool per shot, one uniform film; [orchestrator](references/orchestrator.md))
-When shots come from different video models, route each to the tool that performs best on its kind
-(`references/tool-routing.json`: Veo for acting beats, Kling for hands, props, two characters and body motion,
-Seedance for wide and insert shots, Wan and glide as the film's default), always from a repaired, picked still (the
-identity anchor), then conform every clip to 1280x720 at 24 fps, match its look to the film's reference frames and
-stitch under the narration mix. `software/eav/orchestra.py` plans, prices and builds the ffmpeg; it spends nothing. Hosted
-and other-provider clips enter a film only after the owner records the provider's terms; until then they are comparison
-spikes. A retake changes the tool or the seed, never the still.
-
 ## Growth engine (plans and checks only; [growth engine](references/growth-engine.md))
 
 `packaging` (3 titles and 3 thumbnails with reasons; checks: title length, one subject, ≤ 4 words, legible at 168 px, Bengali conjuncts and no tofu, no logo; `make/packaging/<film>/options.json`) and `packaging-pick` (OWNER ONLY, bound to the options sha256; `make` never picks), `retention` (cold open ≤ 30 s, a re-hook before any 180 s stretch, chapter cards every 3-6 min, the loop-reuse limit, an end line naming the next episode; `make/retention/<film>.json`), `benchmark` (the design's observed reference targets, `references/reference-benchmark.json`, each `proven: false`: pass, fail or not_run),
