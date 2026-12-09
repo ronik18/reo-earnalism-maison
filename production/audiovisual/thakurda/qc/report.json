@@ -1,7 +1,6 @@
 {
   "advisory_only": [
     "contact sheets need a human/visual check",
-    "film-01 f01s001 shot 12: Wan take f01s001-12-t3-c1 needs a look (borderline isolated jump at frame 53: 5.2 = 5.4x the median, under the clear-fail level (6x and 3); film_clips/film-clips-thakurda-take3-1/clips/f01s001-12-t3-c1.contact.png)",
     "film-01 f01s004 shot 11: Wan take f01s004-11-t2 needs a look (difference spike at frame 15 looks like motion, not an outlier: 4.6x the median; difference spike at frame 17 looks like motion, not an outlier: 13.6x the median; difference spike at frame 27 looks like motion, not an outlier: 4.9x the median; difference spike at frame 32 looks like motion, not an outlier: 4.5x the median; difference spike at frame 36 looks like motion, not an outlier: 4.7x the median; film_clips/film-clips-8b4e5438/clips/f01s004-11-t2.contact.png)",
     "film-01 f01s004 shot 11: Wan take f01s004-11-t2-c1 needs a look (3 near-duplicate runs without a regular spacing; film_clips/film-clips-8b4e5438/clips/f01s004-11-t2-c1.contact.png)",
     "film-01 f01s005 shot 11: Wan take f01s005-11 needs a look (4 near-duplicate runs without a regular spacing; film_clips/film-clips-8b4e5438/clips/f01s005-11.contact.png)",
@@ -428,12 +427,9 @@
     "film-01 FACE REVIEW f01s028 shot 14 f01s028-14: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s028 shot 15 f01s028-15: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
     "film-01 FACE REVIEW f01s028 shot 16 f01s028-16: not judged, still; a character is expected (shot plan) but no eye on a face was judged in 1 of 1 sampled frame(s): look at them on the sheet",
-    "film-01 faces NOT JUDGED (no eye on a face found): f01s001 shot 1 f01s001-1, f01s001 shot 2 f01s001-2, f01s001 shot 3 f01s001-3, f01s001 shot 5 f01s001-5, f01s001 shot 6 f01s001-6, f01s001 shot 7 f01s001-7, f01s001 shot 8 f01s001-8, f01s001 shot 9 f01s001-9, f01s001 shot 11 f01s001-11, f01s001 shot 12 f01s001-12-t3, f01s001 shot 12 f01s001-12-t3-c1, f01s001 shot 13 f01s001-13, f01s001 shot 15 f01s001-15, f01s002 shot 1 f01s002-1, f01s002 shot 2 f01s002-2, f01s002 shot 3 f01s002-3, f01s002 shot 4 f01s002-4, f01s002 shot 6 f01s002-6, f01s002 shot 7 f01s002-7, f01s002 shot 8 f01s002-8, f01s002 shot 9 f01s002-9, f01s002 shot 9 f01s002-9-c1, f01s002 shot 10 f01s002-10, f01s002 shot 12 f01s002-12, f01s002 shot 13 f01s002-13, f01s003 shot 3 f01s003-3, f01s003 shot 4 f01s003-4, f01s003 shot 6 f01s003-6, f01s003 shot 7 f01s003-7, f01s003 shot 8 f01s003-8, f01s003 shot 9 f01s003-9, f01s003 shot 10 f01s003-10, f01s003 shot 13 f01s003-13, f01s003 shot 15 f01s003-15, f01s003 shot 16 f01s003-16, f01s003 shot 18 f01s003-18, f01s004 shot 1 f01s004-1, f01s004 shot 2 f01s004-2, f01s004 shot 7 f01s004-7, f01s004 shot 8 f01s004-8, f01s004 shot 9 f01s004-9, f01s004 shot 10 f01s004-10, f01s004 shot 11 f01s004-11-t2, f01s004 shot 11 f01s004-11-t2-c1, f01s004 shot 13 f01s004-13, f01s004 shot 14 f01s004-14, f01s004 shot 15 f01s004-15, f01s004 shot 16 f01s004-16, f01s005 shot 1 f01s005-1, f01s005 shot 2 f01s005-2, f01s005 shot 3 f01s005-3, f01s005 shot 5 f01s005-5, f01s005 shot 6 f01s005-6, f01s005 shot 7 f01s005-7, f01s005 shot 8 f01s005-8, f01s005 shot 9 f01s005-9, f01s005 shot 13 f01s005-13, f01s005 shot 17 f01s005-17, f01s005 shot 18 f01s005-18, f01s005 shot 21 f01s005-21, f01s006 shot 3 f01s006-3, f01s006 shot 4 f01s006-4, f01s006 shot 7 f01s006-7, f01s006 shot 10 f01s006-10, f01s006 shot 11 f01s006-11, f01s007 shot 2 f01s007-2, f01s007 shot 3 f01s007-3, f01s007 shot 4 f01s007-4, f01s007 shot 5 f01s007-5, f01s007 shot 6 f01s007-6, f01s007 shot 7 f01s007-7, f01s007 shot 10 f01s007-10, f01s007 shot 11 f01s007-11, f01s008 shot 2 f01s008-2, f01s008 shot 6 f01s008-6, f01s008 shot 7 f01s008-7-t2-c1, f01s008 shot 9 f01s008-9, f01s009 shot 1 f01s009-1, f01s009 shot 6 f01s009-6, f01s009 shot 7 f01s009-7, f01s009 shot 9 f01s009-9, f01s009 shot 13 f01s009-13, f01s009 shot 14 f01s009-14, f01s010 shot 2 f01s010-2, f01s010 shot 5 f01s010-5, f01s010 shot 7 f01s010-7, f01s010 shot 8 f01s010-8, f01s010 shot 10 f01s010-10, f01s010 shot 12 f01s010-12, f01s010 shot 13 f01s010-13-t5, f01s010 shot 13 f01s010-13-t5-c1, f01s010 shot 14 f01s010-14, f01s010 shot 15 f01s010-15, f01s010 shot 16 f01s010-16, f01s010 shot 17 f01s010-17, f01s010 shot 18 f01s010-18, f01s011 shot 2 f01s011-2, f01s011 shot 8 f01s011-8, f01s011 shot 10 f01s011-10, f01s011 shot 12 f01s011-12, f01s011 shot 15 f01s011-15, f01s011 shot 18 f01s011-18, f01s011 shot 19 f01s011-19, f01s011 shot 20 f01s011-20, f01s012 shot 2 f01s012-2, f01s012 shot 4 f01s012-4, f01s012 shot 5 f01s012-5, f01s012 shot 6 f01s012-6, f01s012 shot 7 f01s012-7, f01s012 shot 8 f01s012-8, f01s012 shot 9 f01s012-9, f01s012 shot 10 f01s012-10, f01s012 shot 11 f01s012-11-t8, f01s012 shot 11 f01s012-11-t8-c1, f01s012 shot 12 f01s012-12, f01s012 shot 13 f01s012-13, f01s012 shot 14 f01s012-14, f01s012 shot 18 f01s012-18, f01s013 shot 1 f01s013-1, f01s013 shot 3 f01s013-3, f01s013 shot 7 f01s013-7, f01s013 shot 9 f01s013-9, f01s013 shot 11 f01s013-11, f01s014 shot 1 f01s014-1, f01s014 shot 4 f01s014-4, f01s014 shot 5 f01s014-5, f01s014 shot 6 f01s014-6, f01s014 shot 7 f01s014-7, f01s014 shot 8 f01s014-8, f01s014 shot 10 f01s014-10, f01s014 shot 11 f01s014-11, f01s015 shot 1 f01s015-1, f01s015 shot 2 f01s015-2, f01s015 shot 3 f01s015-3, f01s015 shot 5 f01s015-5-t2-c1, f01s015 shot 7 f01s015-7, f01s015 shot 9 f01s015-9, f01s015 shot 10 f01s015-10, f01s016 shot 7 f01s016-7, f01s016 shot 9 f01s016-9, f01s016 shot 12 f01s016-12, f01s017 shot 1 f01s017-1, f01s017 shot 2 f01s017-2, f01s017 shot 4 f01s017-4, f01s017 shot 5 f01s017-5-t2, f01s017 shot 5 f01s017-5-t2-c1, f01s017 shot 8 f01s017-8-t2-c1, f01s017 shot 8 f01s017-8-t2-c2, f01s018 shot 5 f01s018-5, f01s018 shot 6 f01s018-6, f01s018 shot 7 f01s018-7, f01s018 shot 11 f01s018-11, f01s018 shot 16 f01s018-16, f01s018 shot 17 f01s018-17, f01s019 shot 2 f01s019-2, f01s019 shot 3 f01s019-3, f01s019 shot 5 f01s019-5, f01s019 shot 7 f01s019-7, f01s019 shot 17 f01s019-17, f01s020 shot 3 f01s020-3, f01s020 shot 5 f01s020-5, f01s020 shot 7 f01s020-7, f01s020 shot 15 f01s020-15, f01s021 shot 1 f01s021-1, f01s021 shot 2 f01s021-2, f01s021 shot 3 f01s021-3-t3-c1, f01s021 shot 4 f01s021-4, f01s021 shot 8 f01s021-8, f01s021 shot 10 f01s021-10, f01s022 shot 2 f01s022-2, f01s022 shot 7 f01s022-7, f01s022 shot 9 f01s022-9, f01s022 shot 10 f01s022-10, f01s022 shot 11 f01s022-11, f01s022 shot 11 f01s022-11-c1, f01s022 shot 13 f01s022-13, f01s022 shot 15 f01s022-15, f01s023 shot 1 f01s023-1, f01s023 shot 2 f01s023-2, f01s023 shot 3 f01s023-3, f01s023 shot 10 f01s023-10-t3-c1, f01s023 shot 12 f01s023-12, f01s023 shot 15 f01s023-15, f01s024 shot 2 f01s024-2, f01s024 shot 4 f01s024-4, f01s024 shot 5 f01s024-5, f01s024 shot 6 f01s024-6, f01s024 shot 7 f01s024-7, f01s024 shot 8 f01s024-8, f01s024 shot 9 f01s024-9, f01s024 shot 12 f01s024-12, f01s025 shot 3 f01s025-3, f01s025 shot 4 f01s025-4, f01s025 shot 5 f01s025-5, f01s025 shot 6 f01s025-6, f01s025 shot 9 f01s025-9, f01s025 shot 10 f01s025-10, f01s025 shot 12 f01s025-12, f01s025 shot 13 f01s025-13, f01s026 shot 1 f01s026-1, f01s026 shot 4 f01s026-4, f01s026 shot 6 f01s026-6, f01s026 shot 7 f01s026-7, f01s026 shot 13 f01s026-13, f01s027 shot 4 f01s027-4, f01s027 shot 7 f01s027-7, f01s027 shot 8 f01s027-8, f01s027 shot 13 f01s027-13, f01s027 shot 17 f01s027-17, f01s028 shot 1 f01s028-1, f01s028 shot 2 f01s028-2, f01s028 shot 4 f01s028-4, f01s028 shot 5 f01s028-5-t4-c1, f01s028 shot 7 f01s028-7, f01s028 shot 12 f01s028-12, f01s028 shot 13 f01s028-13, f01s028 shot 14 f01s028-14, f01s028 shot 15 f01s028-15, f01s028 shot 16 f01s028-16; look at them on the face sheet"
+    "film-01 faces NOT JUDGED (no eye on a face found): f01s001 shot 1 f01s001-1, f01s001 shot 2 f01s001-2, f01s001 shot 3 f01s001-3, f01s001 shot 5 f01s001-5, f01s001 shot 6 f01s001-6, f01s001 shot 7 f01s001-7, f01s001 shot 8 f01s001-8, f01s001 shot 9 f01s001-9, f01s001 shot 11 f01s001-11, f01s001 shot 12 f01s001-12-t5, f01s001 shot 12 f01s001-12-t5-c1, f01s001 shot 13 f01s001-13, f01s001 shot 15 f01s001-15, f01s002 shot 1 f01s002-1, f01s002 shot 2 f01s002-2, f01s002 shot 3 f01s002-3, f01s002 shot 4 f01s002-4, f01s002 shot 6 f01s002-6, f01s002 shot 7 f01s002-7, f01s002 shot 8 f01s002-8, f01s002 shot 9 f01s002-9, f01s002 shot 9 f01s002-9-c1, f01s002 shot 10 f01s002-10, f01s002 shot 12 f01s002-12, f01s002 shot 13 f01s002-13, f01s003 shot 3 f01s003-3, f01s003 shot 4 f01s003-4, f01s003 shot 6 f01s003-6, f01s003 shot 7 f01s003-7, f01s003 shot 8 f01s003-8, f01s003 shot 9 f01s003-9, f01s003 shot 10 f01s003-10, f01s003 shot 13 f01s003-13, f01s003 shot 15 f01s003-15, f01s003 shot 16 f01s003-16, f01s003 shot 18 f01s003-18, f01s004 shot 1 f01s004-1, f01s004 shot 2 f01s004-2, f01s004 shot 7 f01s004-7, f01s004 shot 8 f01s004-8, f01s004 shot 9 f01s004-9, f01s004 shot 10 f01s004-10, f01s004 shot 11 f01s004-11-t2, f01s004 shot 11 f01s004-11-t2-c1, f01s004 shot 13 f01s004-13, f01s004 shot 14 f01s004-14, f01s004 shot 15 f01s004-15, f01s004 shot 16 f01s004-16, f01s005 shot 1 f01s005-1, f01s005 shot 2 f01s005-2, f01s005 shot 3 f01s005-3, f01s005 shot 5 f01s005-5, f01s005 shot 6 f01s005-6, f01s005 shot 7 f01s005-7, f01s005 shot 8 f01s005-8, f01s005 shot 9 f01s005-9, f01s005 shot 13 f01s005-13, f01s005 shot 17 f01s005-17, f01s005 shot 18 f01s005-18, f01s005 shot 21 f01s005-21, f01s006 shot 3 f01s006-3, f01s006 shot 4 f01s006-4, f01s006 shot 7 f01s006-7, f01s006 shot 10 f01s006-10, f01s006 shot 11 f01s006-11, f01s007 shot 2 f01s007-2, f01s007 shot 3 f01s007-3, f01s007 shot 4 f01s007-4, f01s007 shot 5 f01s007-5, f01s007 shot 6 f01s007-6, f01s007 shot 7 f01s007-7, f01s007 shot 10 f01s007-10, f01s007 shot 11 f01s007-11, f01s008 shot 2 f01s008-2, f01s008 shot 6 f01s008-6, f01s008 shot 7 f01s008-7-t2-c1, f01s008 shot 9 f01s008-9, f01s009 shot 1 f01s009-1, f01s009 shot 6 f01s009-6, f01s009 shot 7 f01s009-7, f01s009 shot 9 f01s009-9, f01s009 shot 13 f01s009-13, f01s009 shot 14 f01s009-14, f01s010 shot 2 f01s010-2, f01s010 shot 5 f01s010-5, f01s010 shot 7 f01s010-7, f01s010 shot 8 f01s010-8, f01s010 shot 10 f01s010-10, f01s010 shot 12 f01s010-12, f01s010 shot 13 f01s010-13-t5, f01s010 shot 13 f01s010-13-t5-c1, f01s010 shot 14 f01s010-14, f01s010 shot 15 f01s010-15, f01s010 shot 16 f01s010-16, f01s010 shot 17 f01s010-17, f01s010 shot 18 f01s010-18, f01s011 shot 2 f01s011-2, f01s011 shot 8 f01s011-8, f01s011 shot 10 f01s011-10, f01s011 shot 12 f01s011-12, f01s011 shot 15 f01s011-15, f01s011 shot 18 f01s011-18, f01s011 shot 19 f01s011-19, f01s011 shot 20 f01s011-20, f01s012 shot 2 f01s012-2, f01s012 shot 4 f01s012-4, f01s012 shot 5 f01s012-5, f01s012 shot 6 f01s012-6, f01s012 shot 7 f01s012-7, f01s012 shot 8 f01s012-8, f01s012 shot 9 f01s012-9, f01s012 shot 10 f01s012-10, f01s012 shot 11 f01s012-11-t8, f01s012 shot 11 f01s012-11-t8-c1, f01s012 shot 12 f01s012-12, f01s012 shot 13 f01s012-13, f01s012 shot 14 f01s012-14, f01s012 shot 18 f01s012-18, f01s013 shot 1 f01s013-1, f01s013 shot 3 f01s013-3, f01s013 shot 7 f01s013-7, f01s013 shot 9 f01s013-9, f01s013 shot 11 f01s013-11, f01s014 shot 1 f01s014-1, f01s014 shot 4 f01s014-4, f01s014 shot 5 f01s014-5, f01s014 shot 6 f01s014-6, f01s014 shot 7 f01s014-7, f01s014 shot 8 f01s014-8, f01s014 shot 10 f01s014-10, f01s014 shot 11 f01s014-11, f01s015 shot 1 f01s015-1, f01s015 shot 2 f01s015-2, f01s015 shot 3 f01s015-3, f01s015 shot 5 f01s015-5-t2-c1, f01s015 shot 7 f01s015-7, f01s015 shot 9 f01s015-9, f01s015 shot 10 f01s015-10, f01s016 shot 7 f01s016-7, f01s016 shot 9 f01s016-9, f01s016 shot 12 f01s016-12, f01s017 shot 1 f01s017-1, f01s017 shot 2 f01s017-2, f01s017 shot 4 f01s017-4, f01s017 shot 5 f01s017-5-t2, f01s017 shot 5 f01s017-5-t2-c1, f01s017 shot 8 f01s017-8-t2-c1, f01s017 shot 8 f01s017-8-t2-c2, f01s018 shot 5 f01s018-5, f01s018 shot 6 f01s018-6, f01s018 shot 7 f01s018-7, f01s018 shot 11 f01s018-11, f01s018 shot 16 f01s018-16, f01s018 shot 17 f01s018-17, f01s019 shot 2 f01s019-2, f01s019 shot 3 f01s019-3, f01s019 shot 5 f01s019-5, f01s019 shot 7 f01s019-7, f01s019 shot 17 f01s019-17, f01s020 shot 3 f01s020-3, f01s020 shot 5 f01s020-5, f01s020 shot 7 f01s020-7, f01s020 shot 15 f01s020-15, f01s021 shot 1 f01s021-1, f01s021 shot 2 f01s021-2, f01s021 shot 3 f01s021-3-t3-c1, f01s021 shot 4 f01s021-4, f01s021 shot 8 f01s021-8, f01s021 shot 10 f01s021-10, f01s022 shot 2 f01s022-2, f01s022 shot 7 f01s022-7, f01s022 shot 9 f01s022-9, f01s022 shot 10 f01s022-10, f01s022 shot 11 f01s022-11, f01s022 shot 11 f01s022-11-c1, f01s022 shot 13 f01s022-13, f01s022 shot 15 f01s022-15, f01s023 shot 1 f01s023-1, f01s023 shot 2 f01s023-2, f01s023 shot 3 f01s023-3, f01s023 shot 10 f01s023-10-t3-c1, f01s023 shot 12 f01s023-12, f01s023 shot 15 f01s023-15, f01s024 shot 2 f01s024-2, f01s024 shot 4 f01s024-4, f01s024 shot 5 f01s024-5, f01s024 shot 6 f01s024-6, f01s024 shot 7 f01s024-7, f01s024 shot 8 f01s024-8, f01s024 shot 9 f01s024-9, f01s024 shot 12 f01s024-12, f01s025 shot 3 f01s025-3, f01s025 shot 4 f01s025-4, f01s025 shot 5 f01s025-5, f01s025 shot 6 f01s025-6, f01s025 shot 9 f01s025-9, f01s025 shot 10 f01s025-10, f01s025 shot 12 f01s025-12, f01s025 shot 13 f01s025-13, f01s026 shot 1 f01s026-1, f01s026 shot 4 f01s026-4, f01s026 shot 6 f01s026-6, f01s026 shot 7 f01s026-7, f01s026 shot 13 f01s026-13, f01s027 shot 4 f01s027-4, f01s027 shot 7 f01s027-7, f01s027 shot 8 f01s027-8, f01s027 shot 13 f01s027-13, f01s027 shot 17 f01s027-17, f01s028 shot 1 f01s028-1, f01s028 shot 2 f01s028-2, f01s028 shot 4 f01s028-4, f01s028 shot 5 f01s028-5-t4-c1, f01s028 shot 7 f01s028-7, f01s028 shot 12 f01s028-12, f01s028 shot 13 f01s028-13, f01s028 shot 14 f01s028-14, f01s028 shot 15 f01s028-15, f01s028 shot 16 f01s028-16; look at them on the face sheet"
   ],
-  "failed": [
-    "film-01:new_info",
-    "film-01:hitches"
-  ],
+  "failed": [],
   "items": {
     "film-01": {
       "checks": {
@@ -442,12 +438,12 @@
         "digital_zero": "pass",
         "faces": "pass",
         "flashes": "pass",
-        "hitches": "fail",
+        "hitches": "pass",
         "holds": "pass",
         "identity": "pass",
         "loudness": "pass",
         "margin": "pass",
-        "new_info": "fail",
+        "new_info": "pass",
         "peak_silence": "pass",
         "sound_on_picture": "pass",
         "true_peak": "pass"
@@ -4736,23 +4732,23 @@
             "shot": 11,
             "verdict": "not judged"
           },
-          "f01s001-12-t3": {
+          "f01s001-12-t5": {
             "expect_face": false,
-            "face_json": "qc/faces/f01s001/f01s001-12-t3.face.json",
+            "face_json": "qc/faces/f01s001/f01s001-12-t5.face.json",
             "judged_fraction": 0.0,
             "kind": "clip",
-            "sha256": "c22cadbc74cefbf68fc44dfe09a7e2e1cd5a0cdb12e4f2085fd03c10a26a22d8",
-            "sheet": "qc/faces/f01s001/f01s001-12-t3.faces.png",
+            "sha256": "2cd62821954b73629442220475de7a4d4fc2d01771060aca2addb99122775677",
+            "sheet": "qc/faces/f01s001/f01s001-12-t5.faces.png",
             "shot": 12,
             "verdict": "not judged"
           },
-          "f01s001-12-t3-c1": {
+          "f01s001-12-t5-c1": {
             "expect_face": false,
-            "face_json": "qc/faces/f01s001/f01s001-12-t3-c1.face.json",
+            "face_json": "qc/faces/f01s001/f01s001-12-t5-c1.face.json",
             "judged_fraction": 0.0,
             "kind": "clip",
-            "sha256": "e32ba43252fdf3a79a9d67414a48b9be7a3e656e9a4a2095fbf0d50df38376a1",
-            "sheet": "qc/faces/f01s001/f01s001-12-t3-c1.faces.png",
+            "sha256": "0766f3614163cb654fe37186284d302736685a8cae5c77dfaf5ad7c4ef073bf3",
+            "sheet": "qc/faces/f01s001/f01s001-12-t5-c1.faces.png",
             "shot": 12,
             "verdict": "not judged"
           },
@@ -9010,8 +9006,8 @@
           "f01s001 shot 8 f01s001-8",
           "f01s001 shot 9 f01s001-9",
           "f01s001 shot 11 f01s001-11",
-          "f01s001 shot 12 f01s001-12-t3",
-          "f01s001 shot 12 f01s001-12-t3-c1",
+          "f01s001 shot 12 f01s001-12-t5",
+          "f01s001 shot 12 f01s001-12-t5-c1",
           "f01s001 shot 13 f01s001-13",
           "f01s001 shot 15 f01s001-15",
           "f01s002 shot 1 f01s002-1",
@@ -9254,7 +9250,7 @@
       },
       "film_score": {
         "accepted": false,
-        "film_sha256": "c969a22245255c5f35f857bccbbfebebbdbe491e459f367cb08414899d29cecc",
+        "film_sha256": "f2fecfec1dbdf5eeb20c99323156142807a66c15a50fda1ab929a308d5e07460",
         "score": 94.6
       },
       "gates": {
@@ -9296,9 +9292,7 @@
           "max_per_s": 1,
           "unplanned": []
         },
-        "hitches": [
-          50.25
-        ],
+        "hitches": [],
         "holds": [],
         "margin": {
           "f01s001": {
@@ -9470,12 +9464,7 @@
             "residual_ok": true
           }
         },
-        "new_info_gaps": [
-          [
-            50.25,
-            56.75
-          ]
-        ],
+        "new_info_gaps": [],
         "peak_silence": {
           "f01s001": -200.0,
           "f01s002": -200.0,
@@ -12395,12 +12384,6 @@
       "lra": 4.9,
       "lufs": -15.9,
       "motion_review": {
-        "f01s001-12-t3-c1": {
-          "contact_sheet": "film_clips/film-clips-thakurda-take3-1/clips/f01s001-12-t3-c1.contact.png",
-          "notes": "borderline isolated jump at frame 53: 5.2 = 5.4x the median, under the clear-fail level (6x and 3)",
-          "scene": "f01s001",
-          "shot": 12
-        },
         "f01s004-11-t2": {
           "contact_sheet": "film_clips/film-clips-8b4e5438/clips/f01s004-11-t2.contact.png",
           "notes": "difference spike at frame 15 looks like motion, not an outlier: 4.6x the median; difference spike at frame 17 looks like motion, not an outlier: 13.6x the median; difference spike at frame 27 looks like motion, not an outlier: 4.9x the median; difference spike at frame 32 looks like motion, not an outlier: 4.5x the median; difference spike at frame 36 looks like motion, not an outlier: 4.7x the median",
@@ -12518,10 +12501,10 @@
         }
       },
       "not_run": {},
-      "sha256": "c969a22245255c5f35f857bccbbfebebbdbe491e459f367cb08414899d29cecc",
+      "sha256": "f2fecfec1dbdf5eeb20c99323156142807a66c15a50fda1ab929a308d5e07460",
       "true_peak": -2.2
     }
   },
   "listening": "unassessed until the owner reviews the package",
-  "result": "fail"
+  "result": "pass"
 }

@@ -259227,6 +259227,26 @@
       },
       "path": "film/film-01/film-01.mp4",
       "sha256": "f2fecfec1dbdf5eeb20c99323156142807a66c15a50fda1ab929a308d5e07460"
+    },
+    {
+      "bytes": 543991,
+      "kind": "qc_report",
+      "meta": {
+        "failed": [
+          "film-01:hitches"
+        ]
+      },
+      "path": "qc/report.json",
+      "sha256": "4cadf6f8d736cf8494efb99979fde6a0ea87e982b6ae74ce20915bd81cfc36a0"
+    },
+    {
+      "bytes": 543940,
+      "kind": "qc_report",
+      "meta": {
+        "failed": []
+      },
+      "path": "qc/report.json",
+      "sha256": "f08dd142c14039b6dbbe4377e3e07bc0ecaa01b228dc612e7a2dd08f73a83a7c"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -279988,6 +280008,24 @@
       },
       "result": "film_scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-09T08:54:17.803013+00:00",
+      "detail": {
+        "failed": [
+          "film-01:hitches"
+        ]
+      },
+      "result": "fail",
+      "stage": "qc"
+    },
+    {
+      "at": "2026-12-09T09:09:12.910114+00:00",
+      "detail": {
+        "failed": []
+      },
+      "result": "pass",
+      "stage": "qc"
     }
   ],
   "ledger": "../allowance-ledger.json",
