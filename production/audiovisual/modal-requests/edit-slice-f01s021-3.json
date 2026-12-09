@@ -1,13 +1,57 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 949632,
+      "path": "f01s021-3--c1.png",
+      "sha256": "decc0d6363713d04853202854b308636d5cff9fd6ce78b6b34778d900fbb0ed3"
+    },
+    {
+      "bytes": 951047,
+      "path": "f01s021-3--c2.png",
+      "sha256": "521d8f0f9f50ac5cf84df498b666cff82791d589e46211f3601de666a6087670"
+    },
+    {
+      "bytes": 793574,
+      "path": "f01s021-3--c3.png",
+      "sha256": "1c641e6b8e9a12c3c89c3cc7c36c73b59f078a7f6894faf32609091a72096daa"
+    },
+    {
+      "bytes": 1054291,
+      "path": "inputs.zip",
+      "sha256": "85459625402c4ecf8ba92585a899fde4413ab3b7e4ea73498f9cc95247c4d575"
+    },
+    {
+      "bytes": 1645,
+      "path": "manifest.json",
+      "sha256": "3cf03d9327fe31f8faf68948add059020f8f5b40c8f194461573c88431aaf0f7"
+    },
+    {
+      "bytes": 1072,
+      "path": "sessions.jsonl",
+      "sha256": "7cd3b873a6f9082a708300b18990b0974976d89e447d067e72dc4c805d79408e"
+    }
+  ],
+  "finished_at": "2026-12-09T13:26:44+00:00",
   "gpu": "A100-80GB",
   "job_id": "edit-slice-f01s021-3",
+  "modal_contacted_at": "2026-12-09T13:19:07+00:00",
   "pending_run_id": "edit-slice-f01s021-3#1",
   "r2_prefix": "gpu-jobs/thakurda/edit-slice-f01s021-3/run-1/",
   "requested_at": "2026-12-09T13:15:19+00:00",
+  "run": {
+    "error": null,
+    "run_id": "edit-slice-f01s021-3#1",
+    "seconds": 442.64573077700004,
+    "status": "ok",
+    "usd": 1.1816651615472669
+  },
   "running_at": "2026-12-09T13:18:59+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 442.64573077700004,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 1.1816651615472669,
   "worst_case_usd": 5.374267
 }
