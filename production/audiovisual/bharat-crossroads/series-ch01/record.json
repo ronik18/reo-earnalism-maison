@@ -280507,6 +280507,76 @@
       },
       "path": "jobs/bharat-ch01-depth-f01/film_clips.ipynb",
       "sha256": "c8d0a964adfa6773e7f2cfa8e43d7030626fb95f6cbb8c9dc6d5e1dcafb085b6"
+    },
+    {
+      "bytes": 38243,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.1608888888888889,
+        "inputs_zip": "jobs/bharat-ch01-depth-f01-c1/inputs.zip",
+        "job_id": "bharat-ch01-depth-f01-c1",
+        "job_kind": "film_clips",
+        "manifest": "jobs/bharat-ch01-depth-f01-c1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-depth-f01-c1/film_clips.ipynb",
+      "sha256": "33931a97bbb9168d0316cde7c4adbabfca4c79a5db084824fa375b73d152a5aa"
+    },
+    {
+      "bytes": 38243,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.1395555555555557,
+        "inputs_zip": "jobs/bharat-ch01-depth-f01-c2/inputs.zip",
+        "job_id": "bharat-ch01-depth-f01-c2",
+        "job_kind": "film_clips",
+        "manifest": "jobs/bharat-ch01-depth-f01-c2/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-depth-f01-c2/film_clips.ipynb",
+      "sha256": "270cd4a6b94f5d9f8edf5f277efab53015121528acf874f770fd0f1842bafc49"
+    },
+    {
+      "bytes": 38243,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.1928888888888889,
+        "inputs_zip": "jobs/bharat-ch01-depth-f01-c3/inputs.zip",
+        "job_id": "bharat-ch01-depth-f01-c3",
+        "job_kind": "film_clips",
+        "manifest": "jobs/bharat-ch01-depth-f01-c3/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-depth-f01-c3/film_clips.ipynb",
+      "sha256": "263f0a83c7a74b944a1137035670e03f3199aea4e336960158cf5e8fb785dbd5"
+    },
+    {
+      "bytes": 38243,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.1466666666666667,
+        "inputs_zip": "jobs/bharat-ch01-depth-f01-c4/inputs.zip",
+        "job_id": "bharat-ch01-depth-f01-c4",
+        "job_kind": "film_clips",
+        "manifest": "jobs/bharat-ch01-depth-f01-c4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-depth-f01-c4/film_clips.ipynb",
+      "sha256": "3d920853aa3c7465094d0848cd41347784df41352e3e40d5dde49b0878c26b3a"
+    },
+    {
+      "bytes": 38243,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.168,
+        "inputs_zip": "jobs/bharat-ch01-depth-f01-c5/inputs.zip",
+        "job_id": "bharat-ch01-depth-f01-c5",
+        "job_kind": "film_clips",
+        "manifest": "jobs/bharat-ch01-depth-f01-c5/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-depth-f01-c5/film_clips.ipynb",
+      "sha256": "a03ab46e116a0066b99608b7598ca3266d80e991518c34b1ab5ed8f642cb31d4"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -293372,6 +293442,142 @@
       },
       "result": "closed",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-09T19:32:33.872609+00:00",
+      "detail": {
+        "forecast_units": 1.1608888888888889,
+        "job_id": "bharat-ch01-depth-f01-c1",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T19:32:34.111946+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-depth-f01-c1",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T19:32:38.479237+00:00",
+      "detail": {
+        "forecast_units": 1.1395555555555557,
+        "job_id": "bharat-ch01-depth-f01-c2",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T19:32:38.716591+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-depth-f01-c2",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T19:32:40.320461+00:00",
+      "detail": {
+        "forecast_units": 1.1928888888888889,
+        "job_id": "bharat-ch01-depth-f01-c3",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T19:32:40.557262+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-depth-f01-c3",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T19:32:41.983033+00:00",
+      "detail": {
+        "forecast_units": 1.1466666666666667,
+        "job_id": "bharat-ch01-depth-f01-c4",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T19:32:42.220132+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-depth-f01-c4",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-09T19:32:43.785179+00:00",
+      "detail": {
+        "forecast_units": 1.168,
+        "job_id": "bharat-ch01-depth-f01-c5",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-09T19:32:44.017591+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-depth-f01-c5",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../../allowance-ledger.json",
