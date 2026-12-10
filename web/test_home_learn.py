@@ -94,3 +94,111 @@ class HomeLearnCardsTests(TestCase):
         user = get_user_model().objects.create_user('member@example.test', 'Learn-Home-Passphrase-2026', is_verified=True)
         self.client.force_login(user)
         self.assertEqual([card['title'] for card in self.cards()], ['Shown'])
+
+    def test_interview_tracks_are_not_shown_even_when_they_sort_first(self):
+        for number in range(7):
+            self.track(f'A interview {number}', kind='sde_interview')
+        self.track('Zeta reading')
+        self.assertEqual([card['title'] for card in self.cards()], ['Zeta reading'])
+
+
+@override_settings(LOCAL=True, MAISON_LOCAL_FIXTURES=True, FREE_ACCESS_ENABLED=True)
+class HomeLearnShelfTests(TestCase):
+    """The rendered home page carries the learning shelf, honestly: reading guides, no video claims."""
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory(); self.addCleanup(directory.cleanup)
+        media = override_settings(MEDIA_ROOT=directory.name); media.enable(); self.addCleanup(media.disable)
+        call_command('seed_local_pilot', stdout=io.StringIO())
+        Track.objects.update(published=False)
+
+    def track(self, title, **extra):
+        values = dict(locale='en', kind='learning', description='Fixture', access='free', published=True)
+        values.update(extra)
+        return Track.objects.create(title=title, **values)
+
+    def html(self):
+        response = self.client.get('/en/')
+        self.assertEqual(response.status_code, 200)
+        return response.content.decode()
+
+    def section(self, html):
+        start = html.index('id="h-learn"')
+        return html[html.rindex('<section', 0, start):html.index('</section>', start)]
+
+    def test_the_shelf_sits_between_the_ways_and_the_steps(self):
+        html = self.html()
+        self.assertLess(html.index('id="h-ways"'), html.index('id="h-learn"'))
+        self.assertLess(html.index('id="h-learn"'), html.index('id="h-steps"'))
+        section = self.section(html)
+        self.assertIn('class="bfh-band bfh-learn"', section)
+        self.assertIn('aria-labelledby="h-learn"', section)
+        self.assertIn('Learning series', section)
+        self.assertIn('Learn one idea at a time.', section)
+
+    def test_each_card_links_to_its_track_with_count_free_tag_and_language(self):
+        english = self.track('Reading with covers', edition=Edition.objects.get(pk=EN))
+        Lesson.objects.create(track=english, title='One', ordinal=1)
+        Lesson.objects.create(track=english, title='Two', ordinal=2)
+        bengali = self.track('বাংলা পাঠ', locale='bn')
+        Lesson.objects.create(track=bengali, title='এক', ordinal=1)
+        section = self.section(self.html())
+        self.assertIn(f'href="{reverse("web:track", args=["en", english.pk])}"', section)
+        self.assertIn(f'href="{reverse("web:track", args=["en", bengali.pk])}"', section)
+        self.assertIn('2 lessons', section)
+        self.assertIn('1 lesson<', section)
+        self.assertIn('Free', section)
+        self.assertIn('Bengali', section)
+        self.assertIn('English', section)
+        self.assertIn('lang="bn"', section)
+        self.assertIn('<ul class="bfh-learn-row" tabindex="0" aria-label="Learning series, scrolls sideways on small screens">', section)
+
+    def test_a_cover_uses_the_reserved_two_by_three_box(self):
+        self.track('Reading with covers', edition=Edition.objects.get(pk=EN))
+        section = self.section(self.html())
+        self.assertIn('width="320" height="480" loading="lazy" decoding="async"', section)
+        self.assertNotIn('bfh-ph', section)
+
+    def test_a_track_without_a_cover_gets_the_typographic_placeholder(self):
+        self.track('No cover yet')
+        section = self.section(self.html())
+        self.assertIn('bfh-ph', section)
+        self.assertIn('No cover yet', section)
+        self.assertNotIn('<img', section)
+
+    def test_the_shelf_makes_no_video_claims(self):
+        self.track('Reading with covers', edition=Edition.objects.get(pk=EN))
+        section = self.section(self.html()).lower()
+        for word in ('play', 'video', 'watch', 'minutes', 'rating'):
+            self.assertNotIn(word, section)
+
+    def test_the_see_every_series_link_goes_to_the_learn_page(self):
+        self.track('Shown')
+        section = self.section(self.html())
+        self.assertIn(f'href="{reverse("web:learn", args=["en"])}"', section)
+        self.assertIn('See every series', section)
+
+    def test_more_than_six_tracks_show_six_cards(self):
+        for number in range(8):
+            self.track(f'Series {number}')
+        section = self.section(self.html())
+        self.assertEqual(section.count('class="bfh-learn-card"'), 6)
+
+    def test_no_tracks_shows_the_arriving_soon_state_with_two_placeholders(self):
+        section = self.section(self.html())
+        self.assertIn('bfh-learn-soon', section)
+        self.assertIn('Learning series · Arriving soon', section)
+        self.assertEqual(section.count('class="bfh-learn-card"'), 0)
+        self.assertEqual(section.count('bfh-learn-ghost'), 2)
+        self.assertIn(f'href="{reverse("web:learn", args=["en"])}"', section)
+
+    def test_interview_tracks_alone_leave_the_arriving_soon_state(self):
+        self.track('Interview prep', kind='sde_interview')
+        section = self.section(self.html())
+        self.assertIn('Arriving soon', section)
+        self.assertNotIn('Interview prep', section)
+
+    def test_the_steps_eyebrow_names_video_lessons_not_the_series_above(self):
+        html = self.html()
+        self.assertIn('Video lessons · Coming soon', html)
+        self.assertNotIn('Knowledge series · Coming soon', html)

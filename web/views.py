@@ -186,13 +186,14 @@ LEARN_CARD_LIMIT = 6
 
 
 def _learn_cards(request, locale):
-    """Up to six published learning tracks for the home shelf, each with its edition cover when the edition has a live catalog card."""
+    """Up to six published learning-kind tracks for the home shelf, each with its edition cover when the edition has a live catalog card."""
     from learning.models import Track
     from learning.services import list_tracks
     from library.services import catalog_cards_for
     territory = trusted_territory(request)
     request.user.request_territory = territory
-    items = list_tracks(request.user)[:LEARN_CARD_LIMIT]
+    # Owner ruling: the shelf is for learning series only; interview-practice tracks stay on their own pages. Filter before the cap.
+    items = [item for item in list_tracks(request.user) if item.get("kind") == "learning"][:LEARN_CARD_LIMIT]
     if not items:
         return []
     editions = {str(track.pk): track.edition for track in Track.objects.filter(pk__in=[item["track_id"] for item in items]).select_related("edition")}
