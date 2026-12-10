@@ -1,0 +1,168 @@
+{
+  "binding": {
+    "clips": {
+      "12": {
+        "frames": 144,
+        "licence": {
+          "licence": "hosted-terms",
+          "model": "vidIQ/veo-3.1-lite",
+          "terms": {
+            "commercial_use": true,
+            "read_by": "Owner (accepted in chat, 7 Dec 2026)",
+            "read_on": "2026-12-07",
+            "terms_version": "Provider terms as in force on 2026-12-07 (no version label supplied; owner accepted them in chat)"
+          }
+        },
+        "needs_frames": 108,
+        "source": {
+          "job_id": "job_f39f3be0-e860-4a1e-8e42-6c52aa43597e",
+          "kind": "hosted_clips",
+          "model": "veo-3.1-lite",
+          "origin": "hosted",
+          "provider": "vidIQ",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s010-12h.mp4",
+            "frames": 144,
+            "key": "f01s010-12h",
+            "motion_gate": "gated on adoption",
+            "sha256": "47f072fd14e6a155ffddcc006e96bb833a1ab59972f92bb0c75f1873c2e7d769"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "hosted": {
+      "12": {
+        "credit_unit": "vidIQ credits",
+        "credits": 60,
+        "file": "f01s010-12.mp4",
+        "film_frames_covered": 144,
+        "gates": {
+          "drift": {
+            "first_mad": 0.0124,
+            "last_hist": 0.0495,
+            "notes": [],
+            "pass": true,
+            "thresholds": {
+              "calibrated": false,
+              "first_mad_max": 0.1,
+              "last_hist_max": 0.45
+            }
+          },
+          "face": {
+            "expect_face": false,
+            "expect_no_face": false,
+            "faces_found": 0,
+            "needs_review": false,
+            "notes": [
+              "NOT JUDGED: no eye on a face found (look at the sheet; with a character expected this is a review finding)"
+            ],
+            "pass": true
+          }
+        },
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "job_id": "job_f39f3be0-e860-4a1e-8e42-6c52aa43597e",
+        "key": "f01s010-12h",
+        "model": "veo-3.1-lite",
+        "needs_frames": 108,
+        "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. The long white snow plume streaming off the peak's summit drifts and curls slowly downwind in a steady high-altitude wind, its tail thinning and reforming; the dusk glow on the horizon deepens very slightly. The mountain, the ridgelines and the sky stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no people, no faces, no new objects.",
+        "provider": "vidIQ",
+        "resolution": "720p",
+        "retrieved_at": "2026-12-10T06:31:55Z",
+        "sha256": "47f072fd14e6a155ffddcc006e96bb833a1ab59972f92bb0c75f1873c2e7d769",
+        "source": {
+          "fps": 24.0,
+          "frames": 144,
+          "seconds": 6.0,
+          "size": "1280x720"
+        },
+        "start_still_sha256": "89f7b4cd99d9e5128ae510658162fae14b02903fe3f728cf426d0dc21087fa68",
+        "terms": {
+          "commercial_use": true,
+          "read_by": "Owner (accepted in chat, 7 Dec 2026)",
+          "read_on": "2026-12-07",
+          "terms_version": "Provider terms as in force on 2026-12-07 (no version label supplied; owner accepted them in chat)"
+        },
+        "vidiq_job_id": "job_f39f3be0-e860-4a1e-8e42-6c52aa43597e"
+      }
+    }
+  },
+  "files": {
+    "clips/f01s010-12h.mp4": "47f072fd14e6a155ffddcc006e96bb833a1ab59972f92bb0c75f1873c2e7d769"
+  },
+  "hosted": {
+    "caps": {
+      "film_cap": 2640,
+      "film_credits_after": 1580,
+      "import_credits": {
+        "vidIQ": 60
+      },
+      "month_cap": 3600,
+      "month_credits_after": {
+        "2026-12": 1580
+      },
+      "providers": {},
+      "usd": {
+        "checked": false,
+        "reason": "unchecked: the owner has not given a credit-to-dollar rate (references/hosted-policy.json usd_per_credit)"
+      }
+    },
+    "credits": 60
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "hosted": true,
+        "key": "f01s010-12h",
+        "model": "veo-3.1-lite",
+        "shot": 12,
+        "source_job": "job_f39f3be0-e860-4a1e-8e42-6c52aa43597e",
+        "width": 1280
+      }
+    ],
+    "scene": "f01s010"
+  },
+  "job_id": "adopt-f01s010-hosted-82849af23e",
+  "kind": "film_clips",
+  "motion_gates": {
+    "f01s010-12h": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    }
+  },
+  "plan_sha256": "65948a30f4158e09a92a331a802e732d5c6b375be4349127023b7dffbc68b8bd",
+  "scene": "f01s010",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "hosted/f01s010/hosted-cinema.json",
+    "sha256": "ae3a2b7fb20a399e816c19130f7e2df00b8eb8ce034f41bf80388dba183f98db"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}
