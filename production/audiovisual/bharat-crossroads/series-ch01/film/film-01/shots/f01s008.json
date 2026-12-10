@@ -46,7 +46,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the Atlas Table seen from above: a large hand-inked map of the subcontinent drawn only as coastlines, rivers and colour washes on warm cream paper, on its left edge an ink-blue fountain pen on a stack of plain blank conference papers, on its right edge a khaki webbing army belt with a brass buckle and a closed leather holster flap, soft morning light, warm paper, ink-blue lines, brass, muted teal and ochre",
+      "subject": "the Atlas Table seen from above: a fragment of hand-inked map, a stretch of coast, a river and ochre and teal washes, its edges ending in blank warm cream paper, on its left edge an ink-blue fountain pen on a stack of plain blank conference papers, on its right edge a khaki webbing army belt with a brass buckle and a closed leather holster flap, soft morning light, warm paper, ink-blue lines, brass, muted teal and ochre",
       "bible_refs": [],
       "sound": {
         "vo": "between two imperatives that did not always sit comfortably together.",
@@ -59,7 +59,7 @@
     {
       "n": 3,
       "start": 9.508,
-      "end": 14.515,
+      "end": 15.014,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -72,7 +72,7 @@
       "subject": "a mid-century assembly hall seen from the back rows: rows of delegates seen from behind in dark suits, far away a lone speaker at a wooden rostrum with two microphones, tall windows with pale daylight, teal walls and ochre wood panelling",
       "bible_refs": [],
       "sound": {
-        "vo": "He wished India to be a moral voice against colonialism and",
+        "vo": "He wished India to be a moral voice against colonialism and racial hierarchy.",
         "sfx": [
           "hall ambience"
         ],
@@ -83,7 +83,7 @@
     },
     {
       "n": 4,
-      "start": 14.515,
+      "start": 15.014,
       "end": 18.272,
       "framing": "extreme wide",
       "camera": {
@@ -98,7 +98,7 @@
       "subject": "a cantonment depot at early morning seen from a low rise: long rows of khaki army trucks and canvas tents on a dusty plain, a tall flagpole, haze over the low hills, ochre dust and teal shadows",
       "bible_refs": [],
       "sound": {
-        "vo": "racial hierarchy. He also had to build a hard state capable of",
+        "vo": "He also had to build a hard state capable of",
         "sfx": [],
         "music": "low drone"
       },
@@ -261,14 +261,14 @@
     "at": 35.16
   },
   "motifs": [
-    "the Atlas Table: the hand-inked map of the subcontinent on warm paper, drawn as coastlines, rivers and washes only (the series spine), now marked with brass pins for force and pressure",
+    "the Atlas Table: the hand-inked map on warm paper, only ever a fragment of coast, river and wash ending in blank paper, never an outline or frontier (the series spine), now marked with brass pins for force and pressure",
     "Gandhi's spinning wheel (a Gandhi object, never his face), now with stacked rifles beyond the door",
     "soldiers seen only from behind or far away (Kashmir, Hyderabad scenes), now a file walking away from a Dakota on a grass airfield"
   ],
-  "fidelity": "Checked against the f01s008 text and the neighbouring f01s007 (Junagadh, Hyderabad, Operation Polo, aftermath with scars) and f01s009 (abroad, Korea): Nehru appears only as the labelled pencil sketch (shot 1); no generated face anywhere (delegates and soldiers from behind or far away, the Delhi rooms empty); Hyderabad, Kashmir, Junagadh and Goa are each shown only as the book words them: a pin in a coastline-and-wash map (no frontier lines, no state outlines) for force, a Dakota on a grass airfield with soldiers seen from behind walking away from it for troops landed, a paperweight on a stack of blank pale-yellow paper slips for pressure, a coastal fort with a distant ship for the later military operation (no combat, no casualties, no claim beyond the text); Gandhi is never drawn (his spinning wheel stands for him, shot 9); no lettering or numerals in any still. TIMING: the rows were split by grant_breath.py by position at measured pauses, so several sentence-final words sit one row late (shot 3 opens on \"together.\", shot 4 on \"racial hierarchy.\", shot 6 on \"force.\", shot 8 on \"would later...\"): the pictures may sit up to about 1 s off their words. Peak at 34.85 s (84%), on the 0.13 s pause at \"sovereignty, | once achieved\", music silence; planted by shot 2 (the pen against the army belt) and shot 8 (the coastal fort, the instruments of the later operation).",
+  "fidelity": "Checked against the f01s008 text and the neighbouring f01s007 (Junagadh, Hyderabad, Operation Polo, aftermath with scars) and f01s009 (abroad, Korea): Nehru appears only as the labelled pencil sketch (shot 1); no generated face anywhere (delegates and soldiers from behind or far away, the Delhi rooms empty); Hyderabad, Kashmir, Junagadh and Goa are each shown only as the book words them: a pin in a fragment of coast-river-and-wash map ending in blank paper (no outline of India, no frontier lines, no state outlines) for force, a Dakota on a grass airfield with soldiers seen from behind walking away from it for troops landed, a paperweight on a stack of blank pale-yellow paper slips for pressure, a coastal fort with a distant ship for the later military operation (no combat, no casualties, no claim beyond the text); Gandhi is never drawn (his spinning wheel stands for him, shot 9); no lettering or numerals in any still. TIMING: the rows were split by grant_breath.py by position at measured pauses, so several sentence-final words sit one row late (shot 3 opens on \"together.\", shot 6 on \"force.\", shot 8 on \"would later...\"): the pictures may sit up to about 1 s off their words. Peak at 35.16 s (84%), on the 0.13 s pause at \"sovereignty, | once achieved\", music silence; planted by shot 2 (the pen against the army belt) and shot 8 (the coastal fort, the instruments of the later operation).",
   "breath_min": {
     "seconds": 0.08,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 4.7425-4.8579 s, 14.4727-14.5571 s, 18.2299-18.314 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 4.7425-4.8579 s, 18.2299-18.314 s; the standard stays 0.15 s at -38 dBFS for every other scene. 10 Dec 2026 paper edit: the 14.4727-14.5571 s split (inside \"colonialism and | racial hierarchy.\") was removed, the audio shows the sentence ends before it; the shot 3/4 cut now sits in the sentence pause 14.724-15.305 s. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
   "speech_end": 39.9,
   "compute": {

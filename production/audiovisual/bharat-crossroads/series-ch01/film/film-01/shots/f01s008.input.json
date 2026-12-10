@@ -1,14 +1,14 @@
 {
  "spine": "Nehru learns that the moral voice he wanted for India must share the table with a hard state that holds territory by force, troops and pressure, guarded by instruments Gandhi had distrusted.",
- "fidelity": "Checked against the f01s008 text and the neighbouring f01s007 (Junagadh, Hyderabad, Operation Polo, aftermath with scars) and f01s009 (abroad, Korea): Nehru appears only as the labelled pencil sketch (shot 1); no generated face anywhere (delegates and soldiers from behind or far away, the Delhi rooms empty); Hyderabad, Kashmir, Junagadh and Goa are each shown only as the book words them: a pin in a coastline-and-wash map (no frontier lines, no state outlines) for force, a Dakota on a grass airfield with soldiers seen from behind walking away from it for troops landed, a paperweight on a stack of blank pale-yellow paper slips for pressure, a coastal fort with a distant ship for the later military operation (no combat, no casualties, no claim beyond the text); Gandhi is never drawn (his spinning wheel stands for him, shot 9); no lettering or numerals in any still. TIMING: the rows were split by grant_breath.py by position at measured pauses, so several sentence-final words sit one row late (shot 3 opens on \"together.\", shot 4 on \"racial hierarchy.\", shot 6 on \"force.\", shot 8 on \"would later...\"): the pictures may sit up to about 1 s off their words. Peak at 34.85 s (84%), on the 0.13 s pause at \"sovereignty, | once achieved\", music silence; planted by shot 2 (the pen against the army belt) and shot 8 (the coastal fort, the instruments of the later operation).",
+ "fidelity": "Checked against the f01s008 text and the neighbouring f01s007 (Junagadh, Hyderabad, Operation Polo, aftermath with scars) and f01s009 (abroad, Korea): Nehru appears only as the labelled pencil sketch (shot 1); no generated face anywhere (delegates and soldiers from behind or far away, the Delhi rooms empty); Hyderabad, Kashmir, Junagadh and Goa are each shown only as the book words them: a pin in a fragment of coast-river-and-wash map ending in blank paper (no outline of India, no frontier lines, no state outlines) for force, a Dakota on a grass airfield with soldiers seen from behind walking away from it for troops landed, a paperweight on a stack of blank pale-yellow paper slips for pressure, a coastal fort with a distant ship for the later military operation (no combat, no casualties, no claim beyond the text); Gandhi is never drawn (his spinning wheel stands for him, shot 9); no lettering or numerals in any still. TIMING: the rows were split by grant_breath.py by position at measured pauses, so several sentence-final words sit one row late (shot 3 opens on \"together.\", shot 6 on \"force.\", shot 8 on \"would later...\"): the pictures may sit up to about 1 s off their words. Peak at 35.16 s (84%), on the 0.13 s pause at \"sovereignty, | once achieved\", music silence; planted by shot 2 (the pen against the army belt) and shot 8 (the coastal fort, the instruments of the later operation).",
  "motifs": [
-  "the Atlas Table: the hand-inked map of the subcontinent on warm paper, drawn as coastlines, rivers and washes only (the series spine), now marked with brass pins for force and pressure",
+  "the Atlas Table: the hand-inked map on warm paper, only ever a fragment of coast, river and wash ending in blank paper, never an outline or frontier (the series spine), now marked with brass pins for force and pressure",
   "Gandhi's spinning wheel (a Gandhi object, never his face), now with stacked rifles beyond the door",
   "soldiers seen only from behind or far away (Kashmir, Hyderabad scenes), now a file walking away from a Dakota on a grass airfield"
  ],
  "breath_min": {
   "seconds": 0.08,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 4.7425-4.8579 s, 14.4727-14.5571 s, 18.2299-18.314 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 4.7425-4.8579 s, 18.2299-18.314 s; the standard stays 0.15 s at -38 dBFS for every other scene. 10 Dec 2026 paper edit: the 14.4727-14.5571 s split (inside \"colonialism and | racial hierarchy.\") was removed, the audio shows the sentence ends before it; the shot 3/4 cut now sits in the sentence pause 14.724-15.305 s. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  },
  "shots": [
   {
@@ -38,7 +38,7 @@
     2,
     2
    ],
-   "subject": "the Atlas Table seen from above: a large hand-inked map of the subcontinent drawn only as coastlines, rivers and colour washes on warm cream paper, on its left edge an ink-blue fountain pen on a stack of plain blank conference papers, on its right edge a khaki webbing army belt with a brass buckle and a closed leather holster flap, soft morning light, warm paper, ink-blue lines, brass, muted teal and ochre",
+   "subject": "the Atlas Table seen from above: a fragment of hand-inked map, a stretch of coast, a river and ochre and teal washes, its edges ending in blank warm cream paper, on its left edge an ink-blue fountain pen on a stack of plain blank conference papers, on its right edge a khaki webbing army belt with a brass buckle and a closed leather holster flap, soft morning light, warm paper, ink-blue lines, brass, muted teal and ochre",
    "framing": "top-down insert",
    "motion": "glide",
    "camera": {
@@ -83,7 +83,7 @@
   {
    "beats": [
     4,
-    5
+    4
    ],
    "subject": "a cantonment depot at early morning seen from a low rise: long rows of khaki army trucks and canvas tents on a dusty plain, a tall flagpole, haze over the low hills, ochre dust and teal shadows",
    "framing": "extreme wide",
@@ -105,8 +105,8 @@
   },
   {
    "beats": [
-    6,
-    7
+    5,
+    6
    ],
    "subject": "top-down close view of a plain unlettered hand-inked map on warm cream paper: the Deccan plateau as an ochre wash with ink-blue rivers, on open plain paper, a single round-headed brass pin pressed into its centre",
    "framing": "insert",
@@ -128,8 +128,8 @@
   },
   {
    "beats": [
-    8,
-    8
+    7,
+    7
    ],
    "subject": "a twin-engine Dakota transport aircraft standing on a grass airfield in a mountain valley, a file of soldiers in greatcoats with slung rifles walking away from the aircraft across the grass toward the far hills, seen from behind, snow on the far peaks, cold clear morning",
    "framing": "wide",
@@ -152,8 +152,8 @@
   },
   {
    "beats": [
-    9,
-    9
+    8,
+    8
    ],
    "subject": "a heavy round brass paperweight pressing down a stack of plain pale-yellow blank paper slips on the Atlas Table, the edge of a hand-inked coastline beneath, warm morning light",
    "framing": "close-up",
@@ -174,8 +174,8 @@
   },
   {
    "beats": [
-    10,
-    10
+    9,
+    9
    ],
    "subject": "a whitewashed sea fort wall above palm trees on a calm Arabian Sea coast, a small grey naval vessel far out on the horizon, hot hazy afternoon light, ochre laterite stone",
    "framing": "wide",
@@ -198,8 +198,8 @@
   },
   {
    "beats": [
-    11,
-    11
+    10,
+    10
    ],
    "subject": "a wooden spinning wheel resting on a mat in a bare whitewashed room, through the open doorway beyond it a sunlit courtyard where rifles stand stacked in a neat pyramid, warm afternoon light falling across the floor",
    "framing": "medium wide",
@@ -224,8 +224,8 @@
   },
   {
    "beats": [
-    12,
-    12
+    11,
+    11
    ],
    "subject": "a row of field guns under canvas covers lined up on a wide parade ground at dusk, long shadows, the sky fading to cold blue over low hills",
    "framing": "extreme wide",
@@ -272,16 +272,9 @@
    "unit_key": null
   },
   {
-   "end": 14.473,
    "start": 9.879,
-   "text": "He wished India to be a moral voice against colonialism and"
-  },
-  {
-   "start": 14.557,
    "end": 14.724,
-   "text": "racial hierarchy.",
-   "split": "position",
-   "unit_key": null
+   "text": "He wished India to be a moral voice against colonialism and racial hierarchy."
   },
   {
    "end": 18.23,
