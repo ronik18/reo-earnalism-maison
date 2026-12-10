@@ -27,3 +27,32 @@ language of the narration.
 **Published.** Brand template `EAHdP6V5474` (source design `DAHdP8v1J38`), fields `hook_line`, `title`, `author`,
 `appeal_heading`, `appeal_line`. Autofill it per title, read the design back (official lockup top-right, Bengali shaped),
 export PNGs at 1280x720.
+
+
+## No plain black or dark opening or closing (owner rule, 10 Dec 2026)
+
+A film never opens or closes on a plain black, dark or empty colour card. Wherever a film shows a title or credits
+card (the title right after the welcome, the credits before the subscribe end card), the card sits over a **moving
+collage of the film's own approved stills**: the important characters on one row, the important places on the
+other, the two rows drifting in opposite directions, dimmed under a soft dark panel so the text reads. The title
+drifts left and the credits drift right, and the credits use a different mix of tiles, so the two do not repeat.
+The cream hook card and the cream subscribe end card are not plain dark cards and stay as they are.
+
+- Build with `python3 software/scripts/bookend_collage.py` (stills dir, two rows of still names, title, optional
+  author, seconds, direction, optional `--audio film.mp4 --audio-ss S` to keep the score under the card). Nothing is
+  generated; every tile is an approved film still, chosen by the producer (no still with a gate failure).
+- Fade only the text in (0.3 s to 1.0 s). The first frame already shows the collage; never fade up from black.
+- The card replaces the old card second for second, so burned-in captions and the score stay in sync.
+- Every Bengali string is shaped with raqm (Pillow) or a browser; an ffmpeg `drawtext` or `subtitles` filter breaks
+  the vowel signs.
+- Check on a contact sheet at three instants per card (start, middle, end) before the film is sent. A first
+  frame that is mostly black is a fail.
+
+## Opening and closing order (Thakurda, as built 10 Dec 2026)
+
+hook card 3.5 s (a short verbatim line of the author, no invented plot) -> welcome voice-over 20 s over slow moves
+on the film's stills, captions burned -> title over the collage -> story -> credits over the collage -> 3 s
+standard logo video with the tap-to-subscribe hand and the Bengali appeal (captions at the top, because the
+hand passes the bottom). Join the segments with a stream copy only when every segment has the same codec, profile,
+frame rate, time base and audio rate; cut the story on key frames (the cards are scene cuts, so they are).
+Pad each segment's audio to its video length first or the audio drifts at the seam.
