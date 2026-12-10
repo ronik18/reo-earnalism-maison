@@ -321871,6 +321871,45 @@
       },
       "path": "stills/retouch/f01s015-17--c3-2.png",
       "sha256": "43f34c2ec0a8f0226cd6d31da84e5a7d201f47d4d2824313d17ef4ce76e21546"
+    },
+    {
+      "bytes": 5755,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s015-hosted-d7242eee9e",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s015-hosted-d7242eee9e/adoption.json",
+        "scene": "f01s015"
+      },
+      "path": "jobs/adopt-f01s015-hosted-d7242eee9e/adoption.json",
+      "sha256": "9ee499b82cccb96cc55aa4c1d5a27af4d9641969b58325fa9cce3fe8792d934b"
+    },
+    {
+      "bytes": 6251499,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/hosted/f01s015/f01s015-17-el2c.mp4",
+        "job_id": "adopt-f01s015-hosted-d7242eee9e",
+        "job_kind": "film_clips",
+        "key": "f01s015-17h2"
+      },
+      "path": "film_clips/adopt-f01s015-hosted-d7242eee9e/clips/f01s015-17h2.mp4",
+      "sha256": "c11e2b055e6b05c410f82662f46ceb92ccf19ffaab915581f575afd716ce1c57"
+    },
+    {
+      "bytes": 939,
+      "kind": "motion_gate",
+      "meta": {
+        "adopted": true,
+        "clip": "f01s015-17h2.mp4",
+        "job_id": "adopt-f01s015-hosted-d7242eee9e",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/adopt-f01s015-hosted-d7242eee9e/clips/f01s015-17h2.motion.json",
+      "sha256": "41f677d533fe72ba9e80afabf322c3c07e9fd66b482615d665ccdd094e9332ed"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -360552,6 +360591,33 @@
       },
       "result": "applied",
       "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T18:41:59.109197+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s015-hosted-d7242eee9e",
+        "kind": "film_clips",
+        "scene": "f01s015",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T18:42:00.123120+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "9ee499b82cccb96cc55aa4c1d5a27af4d9641969b58325fa9cce3fe8792d934b",
+        "files": [
+          "film_clips/adopt-f01s015-hosted-d7242eee9e/clips/f01s015-17h2.mp4"
+        ],
+        "job_id": "adopt-f01s015-hosted-d7242eee9e",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../../allowance-ledger.json",

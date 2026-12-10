@@ -1,0 +1,22 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s015",
+ "clips": [
+  {
+   "shot": 17,
+   "provider": "ElevenLabs",
+   "model": "kling-4",
+   "resolution": "1080p",
+   "prompt": "Image-to-video of the given still, top-down locked-off camera. The sable brush keeps laying the band of warm ochre wash: it drags slowly and steadily to the right along the coast, extending the band and leaving fresh wet ochre behind it, and stays in frame for the whole clip. Only the brush and the wash move. The cream paper, the thin coast lines, the paper edges and every blank area stay exactly as they are. No text, no letters, no numerals, no labels appear anywhere. No hands, no people, no new objects. (Kling 4, 5 s, 1080p)",
+   "start_still_sha256": "43f34c2ec0a8f0226cd6d31da84e5a7d201f47d4d2824313d17ef4ce76e21546",
+   "job_id": "9T3lgz9v4atCCf5PCGvW",
+   "credits": 7120,
+   "file": "f01s015-17-el2c.mp4",
+   "sha256": "c11e2b055e6b05c410f82662f46ceb92ccf19ffaab915581f575afd716ce1c57",
+   "retrieved_at": "2026-12-10T18:39:30Z",
+   "provider_file_sha256": "abd2bd5343f3524d62769194fcb0286d0d06f4056b9ad0d12ddcb1eb6bfc314a",
+   "conform": "provider file 1904x1088 (1.75 aspect from the 1344x768 still), centre-cropped to 16:9 and scaled to 1920x1080 by ffmpeg (lanczos, crf 12, audio dropped); provider_file_sha256 names the untouched download",
+   "key": "f01s015-17h2"
+  }
+ ]
+}
