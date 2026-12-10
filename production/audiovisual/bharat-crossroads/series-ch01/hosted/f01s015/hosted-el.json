@@ -7,15 +7,15 @@
    "provider": "ElevenLabs",
    "model": "kling-4",
    "resolution": "1080p",
-   "prompt": "Image-to-video of the picked still, top-down locked-off: a band of warm ochre wash spreads and darkens along the edge of the hand-inked map as if laid by an unseen sable brush; no hand, no lettering changes, no faces.",
-   "start_still_sha256": "ffec6d71ecb855866c3e08ff1c511282709062bffb78135ab4e4d92c7b1a5fc1",
-   "job_id": "XqEQD2wHX03w4v0Li28X",
+   "prompt": "Image-to-video of the given still, top-down locked-off: the sable brush finishes its stroke and lifts away out of frame, then the band of warm ochre wash along the map's edge spreads and darkens slowly; no lettering changes, no new objects, no faces. (Kling 4, 5 s, 1080p)",
+   "start_still_sha256": "33a4e29906b5c3a598f061ffd048d738a984a32ddd5bcb67700874f7052acd28",
+   "job_id": "lq8JIHF6SuCoDeJZ3AxW",
    "credits": 7120,
    "file": "f01s015-17-el.mp4",
-   "sha256": "9683be6b79cdc7a6c5d88e1c08a313407456bc4c0a6f5da966f91957fb008dfd",
-   "retrieved_at": "2026-12-10T13:30:00Z",
-   "provider_file_sha256": "b7d915e681fb09a3b7df19d48bdfb688ba51a662221653eb3921ce3eee41a848",
-   "conform": "provider file 1904x1088 (1.75 aspect from the 1344x768 still), centre-cropped to 16:9 and scaled to 1920x1080 by ffmpeg (lanczos, crf 12); provider_file_sha256 names the untouched download"
+   "sha256": "dc44ddb23e19965080e78969919dff81d51967b9293da97613c0b5b34d744037",
+   "retrieved_at": "2026-12-10T15:28:16Z",
+   "provider_file_sha256": "6c76a4e73d286ccd39b54598d4971a051d8c9fc00452d48377395739c8dfcab2",
+   "conform": "provider file 1904x1088 (1.75 aspect from the 1344x768 still), centre-cropped to 16:9 and scaled to 1920x1080 by ffmpeg (lanczos, crf 12, audio dropped); provider_file_sha256 names the untouched download"
   }
  ]
 }
