@@ -1,0 +1,29 @@
+{
+  "scene": "f01s004",
+  "items": [
+    {
+      "key": "f01s004-drone-3522401050",
+      "role": "drone",
+      "prompt": "D minor, D drone, sustained warm harmonium and low bowed strings, calm, reflective, slow, ambient, no melody, original instrumental",
+      "seed": 3522401050,
+      "duration_s": 36.489,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s004-solo-3522401051",
+      "role": "solo",
+      "prompt": "D minor, 54 bpm, fingerpicked acoustic guitar melody over harmonium and soft strings, raga-inspired, patriotic, calm, reflective, original instrumental",
+      "seed": 3522401051,
+      "duration_s": 36.489,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s004-phrase-3522401052",
+      "role": "phrase",
+      "prompt": "D minor, 54 bpm, slow dignified phrase for soft strings and harmonium, sustained, calm, reflective, original instrumental",
+      "seed": 3522401052,
+      "duration_s": 36.489,
+      "lyrics": "[instrumental]"
+    }
+  ]
+}

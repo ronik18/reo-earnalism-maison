@@ -291018,6 +291018,1062 @@
       },
       "path": "film_clips/adopt-f01s026-hosted-8fc6c07a3d/clips/f01s026-4h.motion.json",
       "sha256": "3103af1c9f200fc2522a7f8cff7021c57c59602a08c61bbf617b47600e484841"
+    },
+    {
+      "bytes": 14462582,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "403184e56573b7dcf1d74739a8604d6512f7072c50bd961122386ae738652b9d",
+        "job_id": "music-f01s001",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s001/f01s001-drone-3522400010.wav",
+      "sha256": "2cf45c19660c7fb574996b9455861800cf02a1da5e881698ab67ce2d0038d7ef"
+    },
+    {
+      "bytes": 1418,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "403184e56573b7dcf1d74739a8604d6512f7072c50bd961122386ae738652b9d",
+        "job_id": "music-f01s001",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s001/f01s001-drone-3522400010_input_params.json",
+      "sha256": "d62a39a8a7cad041bee2429ac88d00a9478722cee53c619bd28da68246877a4e"
+    },
+    {
+      "bytes": 14462582,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "403184e56573b7dcf1d74739a8604d6512f7072c50bd961122386ae738652b9d",
+        "job_id": "music-f01s001",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s001/f01s001-phrase-3522400012.wav",
+      "sha256": "96e5fe7af58bbf0b18f7c161e17d25d053384edf57a12d6193df4c17d843e631"
+    },
+    {
+      "bytes": 1417,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "403184e56573b7dcf1d74739a8604d6512f7072c50bd961122386ae738652b9d",
+        "job_id": "music-f01s001",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s001/f01s001-phrase-3522400012_input_params.json",
+      "sha256": "492e9e9026b56a320461c0925d880db2776d2a5bddf8677497c93548789c5576"
+    },
+    {
+      "bytes": 14462582,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "403184e56573b7dcf1d74739a8604d6512f7072c50bd961122386ae738652b9d",
+        "job_id": "music-f01s001",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s001/f01s001-solo-3522400011.wav",
+      "sha256": "04d8caa0d68f4a5de964e2ce399a90fec25477c2587f46ed73e064b4b52281de"
+    },
+    {
+      "bytes": 1427,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "403184e56573b7dcf1d74739a8604d6512f7072c50bd961122386ae738652b9d",
+        "job_id": "music-f01s001",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s001/f01s001-solo-3522400011_input_params.json",
+      "sha256": "79aaa0180aafd3ac74f77ae55edded454a96c8e869e88c5a4eff8bcde1519059"
+    },
+    {
+      "bytes": 8863042,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bd7eebda8a9b6440756587a47f25f934893ec2d5cb1bef3d4d735c02dbdd0794",
+        "job_id": "music-f01s002",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s002/f01s002-drone-3522400020.wav",
+      "sha256": "599a7b60c72baf23f1fba20fadcf4ede62d5005206d89af436e6233978e419f8"
+    },
+    {
+      "bytes": 1421,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bd7eebda8a9b6440756587a47f25f934893ec2d5cb1bef3d4d735c02dbdd0794",
+        "job_id": "music-f01s002",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s002/f01s002-drone-3522400020_input_params.json",
+      "sha256": "d037101a214380b3635abbda9ccc1345d54d1d7d32be682bf1d73b4376649c0c"
+    },
+    {
+      "bytes": 8863042,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bd7eebda8a9b6440756587a47f25f934893ec2d5cb1bef3d4d735c02dbdd0794",
+        "job_id": "music-f01s002",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s002/f01s002-phrase-3522400022.wav",
+      "sha256": "774f278c0e5233418dd9afa71c48647299b0a793872582eae3a00d162263a3b5"
+    },
+    {
+      "bytes": 1419,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bd7eebda8a9b6440756587a47f25f934893ec2d5cb1bef3d4d735c02dbdd0794",
+        "job_id": "music-f01s002",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s002/f01s002-phrase-3522400022_input_params.json",
+      "sha256": "a17ff2455f7c421dd33d34b11dd38ab01e94139863f19fa26a6f56fa549abe1b"
+    },
+    {
+      "bytes": 8863042,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bd7eebda8a9b6440756587a47f25f934893ec2d5cb1bef3d4d735c02dbdd0794",
+        "job_id": "music-f01s002",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s002/f01s002-solo-3522400021.wav",
+      "sha256": "e7de66faaf1769efeb11ce10f66f78f4ee26bcbfb7cabae3bbd10f683e36fd87"
+    },
+    {
+      "bytes": 1443,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bd7eebda8a9b6440756587a47f25f934893ec2d5cb1bef3d4d735c02dbdd0794",
+        "job_id": "music-f01s002",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s002/f01s002-solo-3522400021_input_params.json",
+      "sha256": "0ae4c406e59870280da05545c17b373c8e5f221fe6a3e7dd637b8bac3ff0e723"
+    },
+    {
+      "bytes": 9986518,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e652cfdaecc0b00de7ba81198643c02b3c9a071a7737eea68d8bd93aa73cf4e8",
+        "job_id": "music-f01s003",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s003/f01s003-drone-3522400030.wav",
+      "sha256": "21631c8c6b8a5516ae95c47f16188a4bf958a5092244b6f1671aad7f85ff2060"
+    },
+    {
+      "bytes": 1415,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e652cfdaecc0b00de7ba81198643c02b3c9a071a7737eea68d8bd93aa73cf4e8",
+        "job_id": "music-f01s003",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s003/f01s003-drone-3522400030_input_params.json",
+      "sha256": "7d8e39f76c516cdac9bc88ba0f34dfce614ba2fc1c6c095ac1fbd699d52743fa"
+    },
+    {
+      "bytes": 9986518,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e652cfdaecc0b00de7ba81198643c02b3c9a071a7737eea68d8bd93aa73cf4e8",
+        "job_id": "music-f01s003",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s003/f01s003-phrase-3522400032.wav",
+      "sha256": "19126107e37550663ef12372c08078da72f21aaa5295d4f8a79994fbcc2c8b71"
+    },
+    {
+      "bytes": 1415,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e652cfdaecc0b00de7ba81198643c02b3c9a071a7737eea68d8bd93aa73cf4e8",
+        "job_id": "music-f01s003",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s003/f01s003-phrase-3522400032_input_params.json",
+      "sha256": "ae5c8c76d541385decd81df98da51896b516ec35a087f189e1ace6352fb345d9"
+    },
+    {
+      "bytes": 9986518,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e652cfdaecc0b00de7ba81198643c02b3c9a071a7737eea68d8bd93aa73cf4e8",
+        "job_id": "music-f01s003",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s003/f01s003-solo-3522400031.wav",
+      "sha256": "428cefd889e7711669464b92ee35a12de055e565fda84f05b1c0e2825029322b"
+    },
+    {
+      "bytes": 1440,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e652cfdaecc0b00de7ba81198643c02b3c9a071a7737eea68d8bd93aa73cf4e8",
+        "job_id": "music-f01s003",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s003/f01s003-solo-3522400031_input_params.json",
+      "sha256": "830fe63894e7c0f26219c4c840c9c83ddb49f925416f5f8949f8fbbc7f909aa0"
+    },
+    {
+      "bytes": 6990586,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "381adeb1ae897760ee4bad4e7800d334286923beca1d7c8614387b92632681d3",
+        "job_id": "music-f01s004",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s004/f01s004-drone-3522400040.wav",
+      "sha256": "1f0258e489832060198cf84d5fd56d7d6a275465b08429bea84d1e1831985e41"
+    },
+    {
+      "bytes": 1418,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "381adeb1ae897760ee4bad4e7800d334286923beca1d7c8614387b92632681d3",
+        "job_id": "music-f01s004",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s004/f01s004-drone-3522400040_input_params.json",
+      "sha256": "f22ec02e7a27494a8c049cbc0e8839205b06796cdc711ea820221da098fa1693"
+    },
+    {
+      "bytes": 6990586,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "381adeb1ae897760ee4bad4e7800d334286923beca1d7c8614387b92632681d3",
+        "job_id": "music-f01s004",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s004/f01s004-phrase-3522400042.wav",
+      "sha256": "c06780abd47f33daa893c90442e29f77a0d034103424b2970d4b650e37acd915"
+    },
+    {
+      "bytes": 1416,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "381adeb1ae897760ee4bad4e7800d334286923beca1d7c8614387b92632681d3",
+        "job_id": "music-f01s004",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s004/f01s004-phrase-3522400042_input_params.json",
+      "sha256": "8a1c4bcc796bdcdd5593605f6418adc5d2f623e096bbdf05aec5859744b6cea3"
+    },
+    {
+      "bytes": 6990586,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "381adeb1ae897760ee4bad4e7800d334286923beca1d7c8614387b92632681d3",
+        "job_id": "music-f01s004",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s004/f01s004-solo-3522400041.wav",
+      "sha256": "c6d61588c60325cb69a9034a67319b987bc28551aa4c554b152832127ff0164a"
+    },
+    {
+      "bytes": 1431,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "381adeb1ae897760ee4bad4e7800d334286923beca1d7c8614387b92632681d3",
+        "job_id": "music-f01s004",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s004/f01s004-solo-3522400041_input_params.json",
+      "sha256": "7b70d973023ea8656ef612a2ac0b53fb876590e806d0adeedc467d9e855b19d8"
+    },
+    {
+      "bytes": 11680646,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "b90087eb518db9a02eb99f1909532abd9365d2a0cdd44b79c064597f23fe625b",
+        "job_id": "music-f01s005",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s005/f01s005-drone-3522400050.wav",
+      "sha256": "d479e6419fbecb8fc604a94388abb478527ef7d71598f30cce0275dc3196b21c"
+    },
+    {
+      "bytes": 1417,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "b90087eb518db9a02eb99f1909532abd9365d2a0cdd44b79c064597f23fe625b",
+        "job_id": "music-f01s005",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s005/f01s005-drone-3522400050_input_params.json",
+      "sha256": "67960708e7903f7aa27eceec5ba744e039d7f17b815261137a8579f7c3f02052"
+    },
+    {
+      "bytes": 11680646,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "b90087eb518db9a02eb99f1909532abd9365d2a0cdd44b79c064597f23fe625b",
+        "job_id": "music-f01s005",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s005/f01s005-phrase-3522400052.wav",
+      "sha256": "d99c337598a506687fdd3f49d61a51dcc0085fc074ea79406f4d1771783f4315"
+    },
+    {
+      "bytes": 1417,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "b90087eb518db9a02eb99f1909532abd9365d2a0cdd44b79c064597f23fe625b",
+        "job_id": "music-f01s005",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s005/f01s005-phrase-3522400052_input_params.json",
+      "sha256": "aed37ba4de6ede86031f4bea89e82643ae7c06b56719bd2277e30147bef0dbd9"
+    },
+    {
+      "bytes": 11680646,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "b90087eb518db9a02eb99f1909532abd9365d2a0cdd44b79c064597f23fe625b",
+        "job_id": "music-f01s005",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s005/f01s005-solo-3522400051.wav",
+      "sha256": "fc11caf45e20703c06ec046155faf915679b39e27446d1aa94785281f2bc6f07"
+    },
+    {
+      "bytes": 1443,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "b90087eb518db9a02eb99f1909532abd9365d2a0cdd44b79c064597f23fe625b",
+        "job_id": "music-f01s005",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-f01s005/f01s005-solo-3522400051_input_params.json",
+      "sha256": "3adb02959b4d5c2fb7c0b8e022f0f49c93cdd724f41cff30bab26db7f5e48526"
+    },
+    {
+      "bytes": 29883,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s004-r1/inputs.zip",
+        "job_id": "music-f01s004-r1",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s004-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s004-r1/music.ipynb",
+      "sha256": "14d0265383c8020758233c36e147224d9ac5b316105f03dafb1399a4e2487fb1"
+    },
+    {
+      "bytes": 29883,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s005-r1/inputs.zip",
+        "job_id": "music-f01s005-r1",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s005-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s005-r1/music.ipynb",
+      "sha256": "2fbe2dfbf66e9ada2e5bcaf74a894612b5e10ea38b09c139c35f13777dc6b38e"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s007/inputs.zip",
+        "job_id": "music-f01s007",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s007/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s007/music.ipynb",
+      "sha256": "7ad7fe0286780ffce307c78a633c6260f3c2628d60895697690e9b87f11be5b0"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s008/inputs.zip",
+        "job_id": "music-f01s008",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s008/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s008/music.ipynb",
+      "sha256": "c783d00f4fd0e0cd0c6e9b2b16db7f14eae8d961e570c6f9fcfdce2cad323d72"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s009/inputs.zip",
+        "job_id": "music-f01s009",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s009/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s009/music.ipynb",
+      "sha256": "ef6a47a5d17e443e4fbe00b7aac8d4e2a47d3627967e228f01ed88151ef67be1"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s010/inputs.zip",
+        "job_id": "music-f01s010",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s010/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s010/music.ipynb",
+      "sha256": "89176c4506b03fecd95ab18d7baab10f005b6094a93d9d5724ec934e7cd478fc"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s011/inputs.zip",
+        "job_id": "music-f01s011",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s011/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s011/music.ipynb",
+      "sha256": "50c8adc1f6d9594c190c5ab8174e2d25b86ebef462de1b5aff033341cc5089cd"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s012/inputs.zip",
+        "job_id": "music-f01s012",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s012/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s012/music.ipynb",
+      "sha256": "f17b038bfbb690b75fde36114714b1b69f3730c1a38e84f34bb79a321f8f3450"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s013/inputs.zip",
+        "job_id": "music-f01s013",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s013/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s013/music.ipynb",
+      "sha256": "09b996a3d8957f2e6c72c61faa7145443ca8c78a6f8b671356c498190fd18ee4"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -305121,6 +306177,390 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-10T07:22:10.100208+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s001/f01s001-drone-3522400010.wav",
+          "music/music-f01s001/f01s001-drone-3522400010_input_params.json",
+          "music/music-f01s001/f01s001-phrase-3522400012.wav",
+          "music/music-f01s001/f01s001-phrase-3522400012_input_params.json",
+          "music/music-f01s001/f01s001-solo-3522400011.wav",
+          "music/music-f01s001/f01s001-solo-3522400011_input_params.json"
+        ],
+        "input_zip_sha256": "403184e56573b7dcf1d74739a8604d6512f7072c50bd961122386ae738652b9d",
+        "job_id": "music-f01s001",
+        "kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-10T07:22:12.140331+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s002/f01s002-drone-3522400020.wav",
+          "music/music-f01s002/f01s002-drone-3522400020_input_params.json",
+          "music/music-f01s002/f01s002-phrase-3522400022.wav",
+          "music/music-f01s002/f01s002-phrase-3522400022_input_params.json",
+          "music/music-f01s002/f01s002-solo-3522400021.wav",
+          "music/music-f01s002/f01s002-solo-3522400021_input_params.json"
+        ],
+        "input_zip_sha256": "bd7eebda8a9b6440756587a47f25f934893ec2d5cb1bef3d4d735c02dbdd0794",
+        "job_id": "music-f01s002",
+        "kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-10T07:22:14.182246+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s003/f01s003-drone-3522400030.wav",
+          "music/music-f01s003/f01s003-drone-3522400030_input_params.json",
+          "music/music-f01s003/f01s003-phrase-3522400032.wav",
+          "music/music-f01s003/f01s003-phrase-3522400032_input_params.json",
+          "music/music-f01s003/f01s003-solo-3522400031.wav",
+          "music/music-f01s003/f01s003-solo-3522400031_input_params.json"
+        ],
+        "input_zip_sha256": "e652cfdaecc0b00de7ba81198643c02b3c9a071a7737eea68d8bd93aa73cf4e8",
+        "job_id": "music-f01s003",
+        "kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-10T07:22:16.190668+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s004/f01s004-drone-3522400040.wav",
+          "music/music-f01s004/f01s004-drone-3522400040_input_params.json",
+          "music/music-f01s004/f01s004-phrase-3522400042.wav",
+          "music/music-f01s004/f01s004-phrase-3522400042_input_params.json",
+          "music/music-f01s004/f01s004-solo-3522400041.wav",
+          "music/music-f01s004/f01s004-solo-3522400041_input_params.json"
+        ],
+        "input_zip_sha256": "381adeb1ae897760ee4bad4e7800d334286923beca1d7c8614387b92632681d3",
+        "job_id": "music-f01s004",
+        "kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-10T07:22:18.263114+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s005/f01s005-drone-3522400050.wav",
+          "music/music-f01s005/f01s005-drone-3522400050_input_params.json",
+          "music/music-f01s005/f01s005-phrase-3522400052.wav",
+          "music/music-f01s005/f01s005-phrase-3522400052_input_params.json",
+          "music/music-f01s005/f01s005-solo-3522400051.wav",
+          "music/music-f01s005/f01s005-solo-3522400051_input_params.json"
+        ],
+        "input_zip_sha256": "b90087eb518db9a02eb99f1909532abd9365d2a0cdd44b79c064597f23fe625b",
+        "job_id": "music-f01s005",
+        "kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.15.0",
+          "torchaudio": "2.11.1",
+          "torchcodec": "1.0.0",
+          "transformers": "4.50.0"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-10T07:23:03.712191+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s004-r1",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T07:23:03.978082+00:00",
+      "detail": {
+        "job_id": "music-f01s004-r1",
+        "kind": "music",
+        "scene": "f01s004",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T07:23:04.741895+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s005-r1",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T07:23:04.979516+00:00",
+      "detail": {
+        "job_id": "music-f01s005-r1",
+        "kind": "music",
+        "scene": "f01s005",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T07:23:09.345342+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s007",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T07:23:09.573125+00:00",
+      "detail": {
+        "job_id": "music-f01s007",
+        "kind": "music",
+        "scene": "f01s007",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T07:23:10.334589+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s008",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T07:23:10.561039+00:00",
+      "detail": {
+        "job_id": "music-f01s008",
+        "kind": "music",
+        "scene": "f01s008",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T07:23:11.326146+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s009",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T07:23:11.564566+00:00",
+      "detail": {
+        "job_id": "music-f01s009",
+        "kind": "music",
+        "scene": "f01s009",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T07:23:12.396279+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s010",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T07:23:12.626556+00:00",
+      "detail": {
+        "job_id": "music-f01s010",
+        "kind": "music",
+        "scene": "f01s010",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T07:23:13.360420+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s011",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T07:23:13.589868+00:00",
+      "detail": {
+        "job_id": "music-f01s011",
+        "kind": "music",
+        "scene": "f01s011",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T07:23:14.382767+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s012",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T07:23:14.611343+00:00",
+      "detail": {
+        "job_id": "music-f01s012",
+        "kind": "music",
+        "scene": "f01s012",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T07:23:15.379329+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s013",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T07:23:15.603093+00:00",
+      "detail": {
+        "job_id": "music-f01s013",
+        "kind": "music",
+        "scene": "f01s013",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../../allowance-ledger.json",
