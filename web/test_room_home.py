@@ -99,7 +99,7 @@ class RoomHomeTests(TestCase):
     def test_every_data_hook_and_destination_survives(self):
         page = self.html()
         main = page.split("<main", 1)[1].split("</main>", 1)[0]
-        for url in ("/en/explore/", "/en/series/"):
+        for url in ("/en/explore/", "/en/learn/"):
             self.assertIn(f'href="{url}"', main)
         self.assertRegex(main, r'href="/en/titles/[0-9a-f-]{36}/"')
         self.assertIn('lang="bn"', main)  # Bengali text is marked

@@ -1,5 +1,6 @@
 """The home page context carries up to six published learning tracks with their edition covers."""
 import io
+import re
 import tempfile
 
 from django.core.management import call_command
@@ -22,10 +23,13 @@ class HomeLearnCardsTests(TestCase):
         # The pilot seeds two interview tracks; these tests control the whole set.
         Track.objects.update(published=False)
 
-    def track(self, title, **extra):
+    def track(self, title, lessons=1, **extra):
         values = dict(locale='en', kind='learning', description='Fixture', access='free', published=True)
         values.update(extra)
-        return Track.objects.create(title=title, **values)
+        track = Track.objects.create(title=title, **values)
+        for ordinal in range(1, lessons + 1):
+            Lesson.objects.create(track=track, title=f'Lesson {ordinal}', ordinal=ordinal)
+        return track
 
     def cards(self):
         response = self.client.get('/en/')
@@ -33,9 +37,7 @@ class HomeLearnCardsTests(TestCase):
         return response.context['learn_cards']
 
     def test_a_published_free_track_carries_its_edition_cover(self):
-        track = self.track('Reading with covers', edition=Edition.objects.get(pk=EN))
-        Lesson.objects.create(track=track, title='One', ordinal=1)
-        Lesson.objects.create(track=track, title='Two', ordinal=2)
+        track = self.track('Reading with covers', lessons=2, edition=Edition.objects.get(pk=EN))
         [card] = self.cards()
         self.assertEqual((card['track_id'], card['title'], card['locale'], card['lesson_count'], card['free']),
                          (str(track.pk), 'Reading with covers', 'en', 2, True))
@@ -95,6 +97,20 @@ class HomeLearnCardsTests(TestCase):
         self.client.force_login(user)
         self.assertEqual([card['title'] for card in self.cards()], ['Shown'])
 
+    def test_a_paid_track_and_a_track_without_lessons_are_left_out(self):
+        self.track('Shown')
+        self.track('Paid series', access='paid')
+        self.track('Empty series', lessons=0)
+        self.assertEqual([card['title'] for card in self.cards()], ['Shown'])
+
+    def test_paid_and_empty_tracks_do_not_use_up_the_six_places(self):
+        for number in range(6):
+            self.track(f'A paid {number}', access='paid')
+        for number in range(6):
+            self.track(f'B empty {number}', lessons=0)
+        self.track('Z free')
+        self.assertEqual([card['title'] for card in self.cards()], ['Z free'])
+
     def test_interview_tracks_are_not_shown_even_when_they_sort_first(self):
         for number in range(7):
             self.track(f'A interview {number}', kind='sde_interview')
@@ -112,10 +128,13 @@ class HomeLearnShelfTests(TestCase):
         call_command('seed_local_pilot', stdout=io.StringIO())
         Track.objects.update(published=False)
 
-    def track(self, title, **extra):
+    def track(self, title, lessons=1, **extra):
         values = dict(locale='en', kind='learning', description='Fixture', access='free', published=True)
         values.update(extra)
-        return Track.objects.create(title=title, **values)
+        track = Track.objects.create(title=title, **values)
+        for ordinal in range(1, lessons + 1):
+            Lesson.objects.create(track=track, title=f'Lesson {ordinal}', ordinal=ordinal)
+        return track
 
     def html(self):
         response = self.client.get('/en/')
@@ -137,11 +156,8 @@ class HomeLearnShelfTests(TestCase):
         self.assertIn('Learn one idea at a time.', section)
 
     def test_each_card_links_to_its_track_with_count_free_tag_and_language(self):
-        english = self.track('Reading with covers', edition=Edition.objects.get(pk=EN))
-        Lesson.objects.create(track=english, title='One', ordinal=1)
-        Lesson.objects.create(track=english, title='Two', ordinal=2)
+        english = self.track('Reading with covers', lessons=2, edition=Edition.objects.get(pk=EN))
         bengali = self.track('বাংলা পাঠ', locale='bn')
-        Lesson.objects.create(track=bengali, title='এক', ordinal=1)
         section = self.section(self.html())
         self.assertIn(f'href="{reverse("web:track", args=["en", english.pk])}"', section)
         self.assertIn(f'href="{reverse("web:track", args=["en", bengali.pk])}"', section)
@@ -150,7 +166,7 @@ class HomeLearnShelfTests(TestCase):
         self.assertIn('Free', section)
         self.assertIn('Bengali', section)
         self.assertIn('English', section)
-        self.assertIn('lang="bn"', section)
+        self.assertIn('<span class="t" lang="bn">বাংলা পাঠ</span>', section)
         self.assertIn('<ul class="bfh-learn-row" tabindex="0" aria-label="Learning series, scrolls sideways on small screens">', section)
 
     def test_a_cover_uses_the_reserved_two_by_three_box(self):
@@ -168,9 +184,25 @@ class HomeLearnShelfTests(TestCase):
 
     def test_the_shelf_makes_no_video_claims(self):
         self.track('Reading with covers', edition=Edition.objects.get(pk=EN))
-        section = self.section(self.html()).lower()
+        text = re.sub(r'<[^>]+>', ' ', self.section(self.html())).lower()
         for word in ('play', 'video', 'watch', 'minutes', 'rating'):
-            self.assertNotIn(word, section)
+            self.assertNotIn(word, text)
+
+    def test_a_title_with_markup_is_escaped(self):
+        self.track('<script>alert(1)</script> & more')
+        section = self.section(self.html())
+        self.assertNotIn('<script>alert(1)</script>', section)
+        self.assertIn('&lt;script&gt;alert(1)&lt;/script&gt; &amp; more', section)
+
+    def test_the_intro_and_the_learn_way_do_not_overclaim(self):
+        html = self.html()
+        self.assertIn('Free reading guides. Pick a series and take it one lesson at a time.', html)
+        self.assertNotIn('free to start', html)
+        self.assertIn('Reading guides that take you through a classic one lesson at a time, with notes and a quick check. Video lessons are on the way.', html)
+        self.assertNotIn('Knowledge series of short video lessons', html)
+        way = html[html.index('<small>03</small>'):]
+        way = way[:way.index('</div>')]
+        self.assertIn(f'href="{reverse("web:learn", args=["en"])}">See the learning series</a>', way)
 
     def test_the_see_every_series_link_goes_to_the_learn_page(self):
         self.track('Shown')
