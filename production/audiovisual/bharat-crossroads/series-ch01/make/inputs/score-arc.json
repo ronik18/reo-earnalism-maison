@@ -13,18 +13,22 @@
   "motif": {
     "degrees": [
       1,
+      2,
       4,
-      7,
       5,
+      7,
       6,
+      5,
+      4,
+      3,
       2
     ],
-    "mode": "lydian",
+    "mode": "dorian",
     "seed": 3522336242,
-    "tempo_bpm": 86,
-    "tonic": "F"
+    "tempo_bpm": 54,
+    "tonic": "D"
   },
-  "prompt_anchor": "slow piano and low drone, grave and measured, one recurring motif",
+  "prompt_anchor": "slow piano and harp over a low drone, grave and measured; the leitmotif is a raga-Desh contour (an original theme, not a quoted song)",
   "route": "vcsl",
   "scenes": {
     "f01s001": {
@@ -37,21 +41,21 @@
       }
     },
     "f01s002": {
-      "mood": "calm",
+      "mood": "happy",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
+        "instrumentation": "piano and harp, rising, the raga-Desh colour",
+        "mode": "mixolydian",
+        "tempo_bpm": 66,
         "tonic": "D"
       }
     },
     "f01s003": {
-      "mood": "calm",
+      "mood": "sad",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
-        "tonic": "D"
+        "instrumentation": "low piano, sparse, held drone",
+        "mode": "phrygian",
+        "tempo_bpm": 48,
+        "tonic": "A"
       }
     },
     "f01s004": {
@@ -64,102 +68,102 @@
       }
     },
     "f01s005": {
-      "mood": "calm",
+      "mood": "fear",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
-        "tonic": "D"
+        "instrumentation": "low piano, tense pulse, held drone",
+        "mode": "phrygian",
+        "tempo_bpm": 60,
+        "tonic": "A"
       }
     },
     "f01s006": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone",
+        "instrumentation": "piano with soft harp",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"
       }
     },
     "f01s007": {
-      "mood": "calm",
+      "mood": "fear",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
-        "tonic": "D"
+        "instrumentation": "low piano, tense pulse, held drone",
+        "mode": "phrygian",
+        "tempo_bpm": 58,
+        "tonic": "A"
       }
     },
     "f01s008": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone",
+        "instrumentation": "piano with soft harp",
         "mode": "dorian",
-        "tempo_bpm": 54,
+        "tempo_bpm": 52,
         "tonic": "D"
       }
     },
     "f01s009": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
-        "tonic": "D"
+        "instrumentation": "piano and harp, open",
+        "mode": "mixolydian",
+        "tempo_bpm": 60,
+        "tonic": "G"
       }
     },
     "f01s010": {
-      "mood": "calm",
+      "mood": "fear",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
-        "tonic": "D"
+        "instrumentation": "low piano, thin, held drone",
+        "mode": "phrygian",
+        "tempo_bpm": 52,
+        "tonic": "A"
       }
     },
     "f01s011": {
-      "mood": "calm",
+      "mood": "sad",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
+        "instrumentation": "low piano, sparse, held drone",
+        "mode": "aeolian",
+        "tempo_bpm": 48,
         "tonic": "D"
       }
     },
     "f01s012": {
-      "mood": "calm",
+      "mood": "fear",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
-        "tonic": "D"
+        "instrumentation": "low piano, thin, held drone",
+        "mode": "phrygian",
+        "tempo_bpm": 52,
+        "tonic": "A"
       }
     },
     "f01s013": {
-      "mood": "calm",
+      "mood": "sad",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
+        "instrumentation": "low piano, sparse, held drone",
+        "mode": "aeolian",
+        "tempo_bpm": 50,
         "tonic": "D"
       }
     },
     "f01s014": {
-      "mood": "calm",
+      "mood": "happy",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
-        "tonic": "D"
+        "instrumentation": "piano and harp, flowing",
+        "mode": "ionian",
+        "tempo_bpm": 60,
+        "tonic": "G"
       }
     },
     "f01s015": {
-      "mood": "calm",
+      "mood": "surprise",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
-        "tonic": "D"
+        "instrumentation": "piano and harp, decisive",
+        "mode": "mixolydian",
+        "tempo_bpm": 66,
+        "tonic": "G"
       }
     },
     "f01s016": {
@@ -172,45 +176,45 @@
       }
     },
     "f01s017": {
-      "mood": "calm",
+      "mood": "fear",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
-        "tonic": "D"
+        "instrumentation": "low piano, cold, held drone",
+        "mode": "phrygian",
+        "tempo_bpm": 56,
+        "tonic": "A"
       }
     },
     "f01s018": {
-      "mood": "calm",
+      "mood": "sad",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
+        "instrumentation": "low piano, slow, held drone",
+        "mode": "aeolian",
+        "tempo_bpm": 46,
         "tonic": "D"
       }
     },
     "f01s019": {
-      "mood": "calm",
+      "mood": "sad",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
+        "instrumentation": "low piano, very slow, held drone",
+        "mode": "aeolian",
+        "tempo_bpm": 44,
         "tonic": "D"
       }
     },
     "f01s020": {
-      "mood": "calm",
+      "mood": "sad",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
+        "instrumentation": "low piano, slow, held drone",
+        "mode": "aeolian",
+        "tempo_bpm": 46,
         "tonic": "D"
       }
     },
     "f01s021": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone",
+        "instrumentation": "piano with soft harp",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"
@@ -219,7 +223,7 @@
     "f01s022": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone",
+        "instrumentation": "piano with soft harp",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"
@@ -228,34 +232,34 @@
     "f01s023": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
-        "tonic": "D"
+        "instrumentation": "piano and harp, open",
+        "mode": "mixolydian",
+        "tempo_bpm": 58,
+        "tonic": "G"
       }
     },
     "f01s024": {
-      "mood": "calm",
+      "mood": "sad",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
+        "instrumentation": "low piano, slow, held drone",
+        "mode": "aeolian",
+        "tempo_bpm": 46,
         "tonic": "D"
       }
     },
     "f01s025": {
-      "mood": "calm",
+      "mood": "sad",
       "palette": {
-        "instrumentation": "low piano with held drone",
-        "mode": "dorian",
-        "tempo_bpm": 54,
+        "instrumentation": "low piano, very slow, held drone",
+        "mode": "aeolian",
+        "tempo_bpm": 44,
         "tonic": "D"
       }
     },
     "f01s026": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone",
+        "instrumentation": "low piano with held drone, unresolved",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"

@@ -281,6 +281,71 @@ def _phrase(kit, motif, n_s, scale, pc):
                  period_beats=len(bar) * 2.0 + 5.0, cadence_beats=4.5, gain=0.9, pos=-0.35, landing=2.0)
 
 
+# -------------------------------------------------------------------------------------- a quoted tune (optional)
+TUNE_MAX_NOTES = 400
+_TUNE_TEXT = ("id", "title", "source", "pd_basis")
+
+
+def check_tune(tune):
+    """Why a scene's `tune` may not be rendered (ValueError). A tune is a melody the arc QUOTES, so it fails closed: it
+    must name its id, title, the notation sources it was transcribed from (`source`) and why the composition is free to
+    use (`pd_basis`), carry a tonic, a tempo and [semitones above the tonic or null for a rest, beats] notes. Nothing is
+    ever invented here: a tune with no recorded source and basis is refused, not guessed."""
+    if not isinstance(tune, dict):
+        raise ValueError("a scene's tune must be an object")
+    for key in _TUNE_TEXT:
+        if not isinstance(tune.get(key), str) or not tune[key].strip():
+            raise ValueError(f"the tune names no {key}: a quoted tune records its title, notation sources and public-domain basis")
+    cue._tonic_pc(tune.get("tonic"))
+    tempo = tune.get("tempo_bpm")
+    if isinstance(tempo, bool) or not isinstance(tempo, (int, float)) or not 20 <= tempo <= 240:
+        raise ValueError(f"tune {tune['id']}: tempo_bpm must be 20..240, not {tempo!r}")
+    if tune.get("mode") is not None and str(tune["mode"]).lower() not in MODES:
+        raise ValueError(f"tune {tune['id']}: mode {tune['mode']!r} is not one of {', '.join(sorted(MODES))}")
+    notes = tune.get("notes")
+    if not isinstance(notes, list) or not 4 <= len(notes) <= TUNE_MAX_NOTES:
+        raise ValueError(f"tune {tune['id']}: notes must be a list of 4..{TUNE_MAX_NOTES} [semitones, beats] pairs")
+    for n in notes:
+        if (not isinstance(n, (list, tuple)) or len(n) != 2 or isinstance(n[1], bool)
+                or not isinstance(n[1], (int, float)) or not 0 < n[1] <= 16
+                or not (n[0] is None or (isinstance(n[0], int) and not isinstance(n[0], bool) and -24 <= n[0] <= 24))):
+            raise ValueError(f"tune {tune['id']}: note {n!r} is not [semitones (int -24..24, or null for a rest), beats (0..16)]")
+    if all(n[0] is None for n in notes):
+        raise ValueError(f"tune {tune['id']}: every note is a rest")
+
+
+def _tune_line(kit, notes, beat_s, n_s, top, *, gain, pos, rel, gap_beats):
+    """The tune's notes in order (a rest advances time), then `gap_beats` of silence, repeated until the end. A note
+    sounds for its beats, slightly overlapped (legato) so the line sings; the sample is the nearest of the kit's."""
+    bus = _bus(int(round(n_s * SR)))
+    total = sum(float(b) for _, b in notes) + gap_beats
+    t = 0.0
+    while t < n_s:
+        at = t
+        for semis, beats in notes:
+            dur = float(beats) * beat_s
+            if semis is not None and at < n_s:
+                _add(bus, _pan(_note(kit, top + int(semis), min(dur * 1.08, n_s - at), rel=rel, gain=gain), pos), at)
+            at += dur
+        t += total * beat_s
+    return bus
+
+
+def _tune_solo(kit, tune, motif, n_s, scale, pc):
+    top = 60 + (pc if pc <= 6 else pc - 12)
+    return _tune_line(kit, tune["notes"], 60.0 / float(motif["tempo_bpm"]), n_s, top, gain=1.0, pos=0.35, rel=0.25,
+                      gap_beats=4.0)
+
+
+def _tune_phrase(kit, tune, motif, n_s, scale, pc):
+    """The tune's closing phrase (its last quarter, at least 4 notes), an octave lower and twice as slow."""
+    notes = tune["notes"]
+    close = notes[-max(4, len(notes) // 4):]
+    top = 48 + (pc if pc <= 6 else pc - 12)
+    return _tune_line(kit, close, 2.0 * 60.0 / float(motif["tempo_bpm"]), n_s, top, gain=0.9, pos=-0.35, rel=0.5,
+                      gap_beats=6.0)
+
+
 def _edge(kit, kind, motif, n_s, scale, pc):
     """A short cue for an episode edge: a quiet recap bed on the tonic and fifth, a cliffhanger chord left on the
     dominant, an end chord resolved on the tonic."""
@@ -338,6 +403,13 @@ def check_arc(arc, sid, seconds):
     motif = arc.get("motif") or {}
     if not motif.get("degrees") or not isinstance(motif.get("seed"), int):
         raise ValueError("the arc has no motif (seed and degrees)")
+    tune = ((arc.get("scenes") or {}).get(sid) or {}).get("tune")
+    if tune is not None:
+        check_tune(tune)
+        pal = ((arc.get("scenes") or {}).get(sid) or {}).get("palette") or {}
+        if pal.get("tonic") is not None and pal["tonic"] != tune["tonic"]:
+            raise ValueError(f"scene {sid}: the palette's tonic {pal['tonic']!r} is not the tune's ({tune['tonic']!r}); the cue "
+                             "tonic is read from the palette (score_variety), so set the palette to the tune's key")
 
 
 PALETTE_KEYS = ("tonic", "mode", "tempo_bpm")
@@ -355,6 +427,11 @@ def scene_motif(arc, sid) -> dict:
         if pal.get(key) is not None:
             motif[key] = pal[key]
     return motif
+
+
+def scene_tune(arc, sid):
+    """The tune scene `sid` quotes ({"id", "title", "tonic", "tempo_bpm", "notes", "source", "pd_basis"}), or None."""
+    return ((arc.get("scenes") or {}).get(sid) or {}).get("tune")
 
 
 def render(arc, sid, seconds, out_dir, kit=KIT, *, edges=None, job_id=None, input_zip_sha256=None) -> dict:
@@ -376,6 +453,11 @@ def render(arc, sid, seconds, out_dir, kit=KIT, *, edges=None, job_id=None, inpu
     if (out / "manifest.json").exists():
         raise FileExistsError(f"{out} already holds a render")
     motif = scene_motif(arc, sid)
+    tune = scene_tune(arc, sid)
+    if tune is not None:       # the quoted tune sets the scene's key and tempo, so the drone sits under it
+        motif = dict(motif, tonic=tune["tonic"], tempo_bpm=tune["tempo_bpm"])
+        if tune.get("mode") is not None:
+            motif["mode"] = tune["mode"]
     scale, pc = _scale(motif)
     k = _Kit(kit, blobs)
     out.mkdir(parents=True, exist_ok=True)
@@ -383,6 +465,9 @@ def render(arc, sid, seconds, out_dir, kit=KIT, *, edges=None, job_id=None, inpu
     work = [(key, role, seconds) for role, key in stem_keys(arc, sid).items()]
     work += [(edge_key(sid, e["kind"]), e["kind"], float(e["dur_s"])) for e in mine]
     fns = {"drone": _drone, "solo": _solo, "phrase": _phrase}
+    if tune is not None:
+        fns["solo"] = lambda kit_, m, n, sc, p: _tune_solo(kit_, tune, m, n, sc, p)
+        fns["phrase"] = lambda kit_, m, n, sc, p: _tune_phrase(kit_, tune, m, n, sc, p)
     for key, what, n_s in work:
         k.used = set()
         bus = fns[what](k, motif, n_s, scale, pc) if what in fns else _edge(k, what, motif, n_s, scale, pc)
@@ -391,7 +476,10 @@ def render(arc, sid, seconds, out_dir, kit=KIT, *, edges=None, job_id=None, inpu
     licences = {f"{key}.wav": {"title": f"{key}.wav", "licence": OWNED, "author": "Earnalism",
                                "basis": {"rule": "owned-composition", "samples": k.record(used), "source": source,
                                          "composer": COMPOSER, "seed": int(motif["seed"]),
-                                         "palette": {key: motif[key] for key in PALETTE_KEYS}}}
+                                         "palette": {key: motif[key] for key in PALETTE_KEYS},
+                                         **({"tune": {"id": tune["id"], "title": tune["title"],
+                                                      "source": tune["source"], "pd_basis": tune["pd_basis"]}}
+                                            if tune is not None else {})}}
                 for key, (_, used) in made.items()}
     (out / "licences.json").write_text(json.dumps(licences, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     outputs = {f"{key}.wav": sha for key, (sha, _) in made.items()}
