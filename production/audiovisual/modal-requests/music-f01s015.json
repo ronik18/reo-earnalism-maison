@@ -1,13 +1,77 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 14605246,
+      "path": "f01s015-drone-3522400150.wav",
+      "sha256": "9d65c6abf131de3c2990cd88000f14a7ca7a764d66557501b7dfceae577c1e8e"
+    },
+    {
+      "bytes": 1421,
+      "path": "f01s015-drone-3522400150_input_params.json",
+      "sha256": "26d80ef1268d727815900506b54e58577daffd120e2be69b9c6599b522b47cff"
+    },
+    {
+      "bytes": 14605246,
+      "path": "f01s015-phrase-3522400152.wav",
+      "sha256": "9201575129f20582b76c1b657b9307eed4806784123c4374460443d0bd6cdcfe"
+    },
+    {
+      "bytes": 1420,
+      "path": "f01s015-phrase-3522400152_input_params.json",
+      "sha256": "d0b569a5ba7070fbc49c873b48ec5652bfcc3fce623479bdfbbb9158f6229407"
+    },
+    {
+      "bytes": 14605246,
+      "path": "f01s015-solo-3522400151.wav",
+      "sha256": "d21f78db38b85c3f7284d64e86906b6628da96cba3123e277c7e2a4477fbafa0"
+    },
+    {
+      "bytes": 1442,
+      "path": "f01s015-solo-3522400151_input_params.json",
+      "sha256": "c393b670369928f6519b1503c2f54cd1d7cf82fd563ee03fff8dfb097e28ff96"
+    },
+    {
+      "bytes": 1486,
+      "path": "inputs.zip",
+      "sha256": "809dc6e0732968fb24b6a161ff9fa2b25a06b433a8392ca86e201cf45f03a5e7"
+    },
+    {
+      "bytes": 2018,
+      "path": "manifest.json",
+      "sha256": "046f2ec31d701e45109385ac7d7b751c275f6137a67f791cebe8143abff174c7"
+    },
+    {
+      "bytes": 735,
+      "path": "progress.jsonl",
+      "sha256": "b7e8499f6f7a5e3c81dd739fbb18809ca6f058f7c4aa117c5143965fa9a4ac05"
+    },
+    {
+      "bytes": 744,
+      "path": "sessions.jsonl",
+      "sha256": "2f7a41518869e14d1f1b2975a9446f745cc2148855be3dba7a6ad69c49bdea05"
+    }
+  ],
+  "finished_at": "2026-12-10T08:14:57+00:00",
   "gpu": "L4",
   "job_id": "music-f01s015",
+  "modal_contacted_at": "2026-12-10T08:10:47+00:00",
   "pending_run_id": "music-f01s015#1",
   "r2_prefix": "gpu-jobs/bharat-crossroads-ch01/music-f01s015/run-1/",
   "requested_at": "2026-12-10T08:02:53+00:00",
+  "run": {
+    "error": null,
+    "run_id": "music-f01s015#1",
+    "seconds": 224.227008142,
+    "status": "ok",
+    "usd": 0.062222994759404994
+  },
   "running_at": "2026-12-10T08:10:31+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 224.227008142,
+  "status": "done",
   "title_root": "production/audiovisual/bharat-crossroads/series-ch01",
+  "usd": 0.062222994759404994,
   "worst_case_usd": 0.72816
 }
