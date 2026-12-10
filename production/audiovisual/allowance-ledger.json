@@ -4792,7 +4792,7 @@
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5333333333333332,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -4800,7 +4800,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T06:50:38+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.052444,
+    "cu_equivalent": 0.52
   },
   {
     "job_id": "bharat-ch01-stills-f01-v7",
@@ -4830,7 +4832,7 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T07:23:21+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 2
   },
   {
     "job_id": "music-f01s005-r1",
@@ -4845,14 +4847,14 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T07:23:21+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 2
   },
   {
     "job_id": "music-f01s007",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5333333333333332,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -4860,7 +4862,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T07:23:21+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.055048,
+    "cu_equivalent": 0.55
   },
   {
     "job_id": "music-f01s008",
@@ -6731,6 +6735,22 @@
         "usd": 1.7283024999999999,
         "seconds": 0.0,
         "at": "2026-12-10T07:26:17+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "music-f01s004-r1#2",
+        "job_id": "music-f01s004-r1",
+        "usd": 0.72816,
+        "seconds": 0.0,
+        "at": "2026-12-10T07:34:42+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "music-f01s005-r1#2",
+        "job_id": "music-f01s005-r1",
+        "usd": 0.72816,
+        "seconds": 0.0,
+        "at": "2026-12-10T07:34:43+00:00",
         "status": "pending"
       }
     ]

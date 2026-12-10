@@ -1,52 +1,12 @@
 {
   "colab_units": 0.0,
-  "error": "Modal restarted the run's container after it started; the run marker stopped it, so it was never run twice (the first attempt's files stay on the volume)",
-  "files": [
-    {
-      "bytes": 6990586,
-      "path": "f01s004-drone-3522401050.wav",
-      "sha256": "e929027a287db9fd3e3accc066c5548d2ec98d7af2f12076a09d187b55f65e09"
-    },
-    {
-      "bytes": 1359,
-      "path": "f01s004-drone-3522401050_input_params.json",
-      "sha256": "4704bfd4b26f839655d09463a565ddf04b58d083e3de4181b973b52aa2a84c1e"
-    },
-    {
-      "bytes": 1283,
-      "path": "inputs.zip",
-      "sha256": "7926e00e0d2529f05f2a0cdb88211c105219dd85a6d48a6216ced055532f2bd9"
-    },
-    {
-      "bytes": 245,
-      "path": "progress.jsonl",
-      "sha256": "398dd0808b189f21c517908268600174297e8f552b5fc3752cd0f8afbee4d66c"
-    },
-    {
-      "bytes": 444,
-      "path": "sessions.jsonl",
-      "sha256": "3040c677dcb619a869506eeb4fa4451be0628ac19aad7103407d7f9cdbe086a8"
-    }
-  ],
-  "finished_at": "2026-12-10T07:32:45+00:00",
   "gpu": "L4",
   "job_id": "music-f01s004-r1",
-  "modal_contacted_at": "2026-12-10T07:29:26+00:00",
-  "pending_run_id": "music-f01s004-r1#1",
-  "r2_prefix": "gpu-jobs/bharat-crossroads-ch01/music-f01s004-r1/run-1/",
-  "requested_at": "2026-12-10T07:23:21+00:00",
-  "run": {
-    "error": "Modal restarted the run's container after it started; the run marker stopped it, so it was never run twice (the first attempt's files stay on the volume)",
-    "run_id": "music-f01s004-r1#1",
-    "seconds": 189.222313206,
-    "status": "restarted",
-    "usd": 0.05250919191466499
-  },
-  "running_at": "2026-12-10T07:29:09+00:00",
+  "pending_run_id": "music-f01s004-r1#2",
+  "r2_prefix": "gpu-jobs/bharat-crossroads-ch01/music-f01s004-r1/run-2/",
+  "requested_at": "2026-12-10T07:34:42+00:00",
   "schema": "earnalism.modal-request.v1",
-  "seconds": 189.222313206,
-  "status": "failed",
+  "status": "requested",
   "title_root": "production/audiovisual/bharat-crossroads/series-ch01",
-  "usd": 0.05250919191466499,
   "worst_case_usd": 0.72816
 }
