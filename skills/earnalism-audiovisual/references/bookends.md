@@ -50,9 +50,17 @@ The cream hook card and the cream subscribe end card are not plain dark cards an
 
 ## Opening and closing order (Thakurda, as built 10 Dec 2026)
 
-hook card 3.5 s (a short verbatim line of the author, no invented plot) -> welcome voice-over 20 s over slow moves
+hook card 3.5 s (a short verbatim line of the author, no invented plot, shown in quotation marks with the real title and author as the byline underneath, so it can never be read as a different title) -> welcome voice-over 20 s over slow moves
 on the film's stills, captions burned -> title over the collage -> story -> credits over the collage -> 3 s
 standard logo video with the tap-to-subscribe hand and the Bengali appeal (captions at the top, because the
 hand passes the bottom). Join the segments with a stream copy only when every segment has the same codec, profile,
 frame rate, time base and audio rate; cut the story on key frames (the cards are scene cuts, so they are).
 Pad each segment's audio to its video length first or the audio drifts at the seam.
+
+## The hook card never contradicts the title (owner check, 10 Dec 2026)
+
+The hook line is a quotation, never the title. Show it in quotation marks and put the exact book title and author
+beneath it as the byline ("ঠাকুর্দ্দা — রবীন্দ্রনাথ ঠাকুর"). The first build showed the phrase large with only the author
+beneath, which reads as a rival title. Before a hook card is sent, compare its title text, the title card, the welcome
+voice-over, the thumbnail and the YouTube title: one title everywhere, and the quoted phrase checked word for word
+against the source text.
