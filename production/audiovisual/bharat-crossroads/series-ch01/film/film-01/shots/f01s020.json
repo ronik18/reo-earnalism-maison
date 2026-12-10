@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s020",
   "spine": "After 1962 the loss was felt as more than a military defeat: China's attack wounded Nehru's idea that free Asian nations could escape European power politics, and that felt betrayal outlived the battlefield as folklore.",
-  "seconds": 34.184,
+  "seconds": 33.63,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 4.06,
+      "end": 4.145,
       "framing": "medium shot",
       "camera": {
         "move": "pull_out",
@@ -29,8 +29,8 @@
     },
     {
       "n": 2,
-      "start": 4.06,
-      "end": 9.864,
+      "start": 4.145,
+      "end": 9.768,
       "framing": "close-up",
       "camera": {
         "move": "none",
@@ -58,8 +58,8 @@
     },
     {
       "n": 3,
-      "start": 9.864,
-      "end": 13.8,
+      "start": 9.768,
+      "end": 13.588,
       "framing": "insert",
       "camera": {
         "move": "drift",
@@ -82,8 +82,8 @@
     },
     {
       "n": 4,
-      "start": 13.8,
-      "end": 17.829,
+      "start": 13.588,
+      "end": 17.577,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -107,8 +107,8 @@
     },
     {
       "n": 5,
-      "start": 17.829,
-      "end": 19.841,
+      "start": 17.577,
+      "end": 19.749,
       "framing": "insert",
       "camera": {
         "move": "drift",
@@ -134,8 +134,8 @@
     },
     {
       "n": 6,
-      "start": 19.841,
-      "end": 25.651,
+      "start": 19.749,
+      "end": 25.581,
       "framing": "wide",
       "camera": {
         "move": "none",
@@ -163,8 +163,8 @@
     },
     {
       "n": 7,
-      "start": 25.651,
-      "end": 28.492,
+      "start": 25.581,
+      "end": 29.377,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -186,8 +186,8 @@
     },
     {
       "n": 8,
-      "start": 28.492,
-      "end": 32.484,
+      "start": 29.377,
+      "end": 31.93,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -213,8 +213,8 @@
     },
     {
       "n": 9,
-      "start": 32.484,
-      "end": 34.184,
+      "start": 31.93,
+      "end": 33.63,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -239,7 +239,7 @@
   ],
   "peak": {
     "shot": 6,
-    "at": 24.9
+    "at": 24.82
   },
   "motifs": [
     "the Atlas Table (warm paper, ink-blue lines, brass lamp), the film's spine, now carrying a hand-inked map fragment of Asia (ridges, rivers, no frontier line) and then a changed, torn fragment",
@@ -248,10 +248,10 @@
   ],
   "fidelity": "Checked against f01s020's text and the neighbouring scenes f01s019 (the nation's pulse changes after 1962, Krishna Menon resigns, defence spending rises) and f01s021 (a fair verdict cannot reduce Nehru to 1962): no frame claims more than the book says; the war is shown only as a distant column walking (shot 4) and an empty post (shot 6), no combat, no casualties, no Chinese soldiers; Nehru appears only as the pencil sketch (shot 2); the 'idea' is a hand-inked map fragment of Asia (shot 3: ridges, rivers, coast washes, no frontier line) and a CHANGED, torn fragment in shot 5 ('it wounded an idea'), never claimed to be the same sheet; 'Military defeat alone can be studied' is a sand table, 'Betrayal ... becomes folklore' villagers round a storyteller seen from behind (no faces); no lettering or numerals anywhere (maps unlettered, files plain). Light: flat grey ministry hall (1) and warm map (3) (shot 2 is the sketch), cold blue-grey ridge (4-7), warm lantern dusk (8-tail) handing to f01s021's warm Atlas Table. Timing: rows split under breath_min 0.15 (grant_breath.py, the timing file's own measured breaths); split-row words are placed at an even rate, so pictures may sit up to about 1 s off their words. Peak at 24.9 s (73%) on 'in Indian memory' inside the hosted ridge shot, planted by the torn map (shot 5); the music drops to silence there and only the wind remains (music mood words per shot: low drone, cold drone on the ridge, lament for the village).",
   "breath_min": {
-    "seconds": 0.15,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.774-4.346 s, 9.782-9.946 s, 13.468-14.131 s, 19.503-20.18 s, 25.329-25.974 s, 29.423-29.738 s inside unpunctuated clauses, measured on voice/f01s020.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.08,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 9.72565-9.80881 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 32.184,
+  "speech_end": 31.63,
   "compute": {
     "stills": 8,
     "wan_shots": 0,
@@ -259,19 +259,5 @@
     "cu": 0,
     "hosted_shots": 1,
     "sketch_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:13+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "3ca8c566eedb78cf1fbba15405d802fab8c73a4b95e22cddc1784c1974fcd697",
-    "input_sha256": "18aba241adda3bde24bbde086887ee49f831aafc88c6c62f5f60a7e991b7a24c",
-    "wan_shots": [],
-    "hosted_shots": [
-      6
-    ],
-    "sketch_shots": [
-      2
-    ]
   }
 }

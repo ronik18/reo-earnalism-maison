@@ -289,78 +289,72 @@
  ],
  "peak": {
   "shot": 10,
-  "at": 37.6
+  "at": 38.35
  },
  "timing": [
   {
-   "end": 3.302,
+   "end": 3.322,
    "start": 0.85,
    "text": "The verdict of history remains divided"
   },
   {
-   "start": 3.537,
-   "end": 7.69,
+   "start": 3.5,
+   "end": 7.862,
    "text": "because Nehru’s failures and achievements emerged from the same temperament.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 8.311,
-   "end": 11.515,
-   "text": "His faith in law gave India international standing;",
-   "split": "position",
-   "unit_key": null
+   "end": 11.621,
+   "start": 8.427,
+   "text": "His faith in law gave India international standing;"
   },
   {
-   "end": 15.864,
-   "start": 11.922,
+   "end": 16.161,
+   "start": 12.075,
    "text": "it also made him slow to recognise when law lacked enforcement."
   },
   {
-   "start": 16.539,
-   "end": 19.684,
-   "text": "His anti-colonialism gave India moral authority;",
-   "split": "position",
-   "unit_key": null
+   "end": 20.232,
+   "start": 16.704,
+   "text": "His anti-colonialism gave India moral authority;"
   },
   {
-   "end": 24.392,
-   "start": 20.109,
+   "end": 25.054,
+   "start": 20.721,
    "text": "it also encouraged him to see some conflicts through the older lens of empire"
   },
   {
-   "start": 24.741,
-   "end": 27.276,
+   "start": 25.202,
+   "end": 27.794,
    "text": "when new power realities had changed the field.",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 31.116,
-   "start": 27.817,
+   "end": 31.765,
+   "start": 28.455,
    "text": "His centralisation of foreign policy gave coherence;"
   },
   {
-   "end": 34.976,
-   "start": 31.605,
+   "end": 35.619,
+   "start": 32.177,
    "text": "it also reduced the friction that sometimes prevents error."
   },
   {
-   "start": 35.562,
-   "end": 40.528,
-   "text": "His suspicion of militarism protected a fragile democracy from barracks politics;",
-   "split": "position",
-   "unit_key": null
+   "end": 41.398,
+   "start": 36.233,
+   "text": "His suspicion of militarism protected a fragile democracy from barracks politics;"
   },
   {
-   "end": 45.634,
-   "start": 40.939,
+   "end": 46.858,
+   "start": 41.937,
    "text": "it also contributed to a dangerous underestimation of military preparedness."
   }
  ],
- "length_s": 47.634,
+ "length_s": 48.858,
  "breath_min": {
-  "seconds": 0.15,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.302-3.537 s, 7.69-8.311 s, 15.864-16.539 s, 24.392-24.741 s, 34.976-35.562 s inside unpunctuated clauses, measured on voice/f01s023.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.14,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 3.32202-3.49952 s, 25.0537-25.2017 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

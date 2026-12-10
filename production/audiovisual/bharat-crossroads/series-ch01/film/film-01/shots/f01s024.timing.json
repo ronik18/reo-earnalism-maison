@@ -3,7 +3,7 @@
     {
       "clause": 1,
       "error_s": -0.089,
-      "expected_s": 2.785,
+      "expected_s": 2.775,
       "kind": "comma",
       "local_s_per_char": 0.077,
       "passage": "f01s024-p01",
@@ -12,7 +12,7 @@
     {
       "clause": 2,
       "error_s": 0.11,
-      "expected_s": 5.38,
+      "expected_s": 5.37,
       "kind": "sentence",
       "local_s_per_char": 0.0762,
       "passage": "f01s024-p01",
@@ -21,7 +21,7 @@
     {
       "clause": 3,
       "error_s": 0.065,
-      "expected_s": 8.896,
+      "expected_s": 8.886,
       "kind": "comma",
       "local_s_per_char": 0.0716,
       "passage": "f01s024-p01",
@@ -30,7 +30,7 @@
     {
       "clause": 4,
       "error_s": 0.09,
-      "expected_s": 11.691,
+      "expected_s": 11.681,
       "kind": "sentence",
       "local_s_per_char": 0.0669,
       "passage": "f01s024-p01",
@@ -39,7 +39,7 @@
     {
       "clause": 5,
       "error_s": -0.027,
-      "expected_s": 14.585,
+      "expected_s": 14.575,
       "kind": "sentence",
       "local_s_per_char": 0.0649,
       "passage": "f01s024-p01",
@@ -48,7 +48,7 @@
     {
       "clause": 6,
       "error_s": -0.309,
-      "expected_s": 16.96,
+      "expected_s": 16.949,
       "kind": "sentence",
       "local_s_per_char": 0.0774,
       "passage": "f01s024-p01",
@@ -57,7 +57,7 @@
     {
       "clause": 7,
       "error_s": 0.234,
-      "expected_s": 18.321,
+      "expected_s": 18.31,
       "kind": "sentence",
       "local_s_per_char": 0.0823,
       "passage": "f01s024-p01",
@@ -65,8 +65,8 @@
     }
   ],
   "breaths": [],
-  "lead_in_s": 0.861,
-  "length_s": 27.42,
+  "lead_in_s": 0.85,
+  "length_s": 27.975,
   "merge_unpaused": false,
   "merged_boundaries": 0,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
@@ -75,51 +75,51 @@
   "r9_lead_in_ok": true,
   "scene": "f01s024",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 25.986,
-  "speech_start": 0.861,
-  "tail_s": 1.434,
+  "speech_end": 25.975,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 2.696,
-      "start": 0.861,
+      "end": 2.685,
+      "start": 0.85,
       "text": "In the final years of his life,"
     },
     {
-      "end": 5.49,
-      "start": 3.323,
+      "end": 5.479,
+      "start": 3.312,
       "text": "Nehru seemed older than his age."
     },
     {
-      "end": 8.961,
-      "start": 6.176,
+      "end": 8.951,
+      "start": 6.166,
       "text": "The China war had not removed him from office,"
     },
     {
-      "end": 11.781,
-      "start": 9.485,
+      "end": 11.771,
+      "start": 9.475,
       "text": "but it had altered the light around him."
     },
     {
-      "end": 14.558,
-      "start": 12.508,
+      "end": 14.548,
+      "start": 12.498,
       "text": "The Parliament still heard his voice."
     },
     {
-      "end": 16.651,
-      "start": 14.871,
+      "end": 16.64,
+      "start": 14.861,
       "text": "Foreign visitors still called."
     },
     {
-      "end": 18.555,
-      "start": 17.086,
+      "end": 18.545,
+      "start": 17.076,
       "text": "Files still came."
     },
     {
-      "end": 25.986,
-      "start": 19.057,
+      "end": 25.975,
+      "start": 19.047,
       "text": "Yet the man who had spoken of India awakening to freedom had now seen the republic wake to vulnerability."
     }
   ],
-  "voice_sha256": "e70574efc9768de01e30885dbf487c92fb8314102718b210e348cd9bede63603"
+  "voice_sha256": "df665b68500fb70012329da0afc2b1182afd40432b8bf511455083a5367523c1"
 }

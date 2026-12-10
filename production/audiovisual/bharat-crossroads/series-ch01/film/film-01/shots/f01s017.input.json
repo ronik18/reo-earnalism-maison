@@ -80,7 +80,7 @@
   {
    "beats": [
     3,
-    3
+    4
    ],
    "subject": "a steep forested ridge of the eastern Himalaya under rain cloud, a narrow muddy mule track switchbacking up, abandoned wooden supply crates and a fallen tarpaulin beside it, rain streaking across the slope, cold grey light",
    "framing": "wide",
@@ -103,8 +103,8 @@
   },
   {
    "beats": [
-    4,
-    4
+    5,
+    6
    ],
    "subject": "the barren brown-grey plateau of Ladakh, a frozen lake under hard winter light, vast and empty, cold blue-grey light, slate and frost-white palette",
    "framing": "extreme wide",
@@ -127,8 +127,8 @@
   },
   {
    "beats": [
-    5,
-    5
+    7,
+    7
    ],
    "subject": "a long column of pack mules with supply loads climbing a narrow snow track along a high ridge in a hard wind, seen from far behind, cold blue-grey dusk",
    "framing": "wide",
@@ -146,8 +146,8 @@
   },
   {
    "beats": [
-    6,
-    6
+    8,
+    8
    ],
    "subject": "a row of bolt-action rifles leaning against a dry-stone wall in snow, a thin canvas tent sagging under the snow beside them, cold blue-grey light, slate and frost-white palette",
    "framing": "medium",
@@ -170,8 +170,8 @@
   },
   {
    "beats": [
-    7,
-    8
+    9,
+    9
    ],
    "subject": "an empty war-room table with a plain unlettered relief map of mountains, red-headed brass pins scattered across it, chairs pushed back, a black telephone receiver lying off its hook, cold grey light from a high window",
    "framing": "medium wide",
@@ -198,8 +198,8 @@
   },
   {
    "beats": [
-    9,
-    9
+    10,
+    10
    ],
    "subject": "a pale winter dawn over the domes and long avenues of New Delhi seen from a height, thin cold mist, cold blue-grey light, slate and frost-white palette",
    "framing": "extreme wide",
@@ -220,8 +220,8 @@
   },
   {
    "beats": [
-    10,
-    10
+    11,
+    11
    ],
    "subject": "a concrete dam wall rising across a plains river, steel reinforcing rods standing from its crest, tower cranes at the crest, the concrete wall filling most of the frame",
    "framing": "wide",
@@ -264,74 +264,81 @@
  ],
  "peak": {
   "shot": 8,
-  "at": 32.5
+  "at": 32.29
  },
  "timing": [
   {
-   "end": 3.917,
+   "end": 3.806,
    "start": 0.85,
    "text": "The terrain in 1962 was cruel. By October that year,"
   },
   {
-   "end": 9.395,
-   "start": 4.406,
+   "end": 9.533,
+   "start": 4.296,
    "text": "the India-China dispute had moved beyond diplomatic notes. In India's account,"
   },
   {
-   "end": 15.214,
-   "start": 9.849,
-   "text": "Chinese forces attacked in both the western and eastern sectors. In the eastern theatre,"
+   "end": 15.27,
+   "start": 9.987,
+   "text": "Chinese forces attacked in both the western and eastern sectors."
   },
   {
-   "end": 18.9091,
-   "start": 15.749,
-   "text": "then known to India as NEFA, the collapse"
+   "end": 19.043,
+   "start": 15.804,
+   "text": "In the eastern theatre, then known to India as NEFA,"
   },
   {
-   "start": 19.3405,
-   "end": 20.821,
-   "text": "was severe. In Ladakh,",
+   "end": 20.511,
+   "start": 19.382,
+   "text": "the collapse"
+  },
+  {
+   "start": 20.618,
+   "end": 20.921,
+   "text": "was severe.",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 25.192,
-   "start": 21.29,
-   "text": "Indian positions also came under heavy pressure."
+   "end": 22.131,
+   "start": 21.39,
+   "text": "In Ladakh,"
   },
   {
-   "end": 30.218,
-   "start": 25.707,
+   "start": 22.355,
+   "end": 25.149,
+   "text": "Indian positions also came under heavy pressure.",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "end": 30.23,
+   "start": 25.755,
    "text": "The war exposed failures in intelligence, logistics, equipment,"
   },
   {
-   "end": 32.355,
-   "start": 30.584,
-   "text": "mountain warfare preparation,"
-  },
-  {
-   "end": 34.4707,
-   "start": 32.527,
-   "text": "and civil-military decision-making."
-  },
-  {
-   "start": 35.1327,
-   "end": 36.7353,
-   "text": "After 1962, India could no",
+   "start": 30.407,
+   "end": 34.472,
+   "text": "mountain warfare preparation, and civil-military decision-making.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 36.944,
-   "end": 41.839,
+   "end": 36.583,
+   "start": 34.991,
+   "text": "After 1962, India could no"
+  },
+  {
+   "start": 36.876,
+   "end": 42.039,
    "text": "longer treat defence planning as secondary to developmental aspiration.",
    "split": "position",
    "unit_key": null
   }
  ],
- "length_s": 43.839,
+ "length_s": 44.039,
  "breath_min": {
-  "seconds": 0.15,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 18.9091-19.3405 s, 34.4707-35.1327 s, 36.7353-36.944 s inside unpunctuated clauses, measured on voice/f01s017.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.1,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 20.5107-20.6178 s, 36.5833-36.876 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

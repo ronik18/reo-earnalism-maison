@@ -33,7 +33,7 @@
   {
    "beats": [
     2,
-    2
+    3
    ],
    "subject": "the harbour of Karachi of the early nineteen-sixties seen from the water, wooden dhows at anchor before a row of sandstone colonial buildings, hazy warm light",
    "framing": "extreme wide",
@@ -56,8 +56,8 @@
   },
   {
    "beats": [
-    3,
-    3
+    4,
+    4
    ],
    "subject": "a realistic graphite pencil portrait drawn on screen on warm aged paper from a public-domain photograph, labelled as a pencil illustration",
    "framing": "portrait, head and shoulders",
@@ -78,8 +78,8 @@
   },
   {
    "beats": [
-    4,
-    4
+    5,
+    5
    ],
    "subject": "a long polished mahogany table in a high-ceilinged state room of the early nineteen-sixties in Karachi, three high-backed chairs, three plain leather folders laid open with blank cream sheets, afternoon light through tall shuttered windows, warm ochre walls",
    "framing": "wide",
@@ -100,8 +100,8 @@
   },
   {
    "beats": [
-    5,
-    5
+    6,
+    6
    ],
    "subject": "the gold nib and barrel of a fountain pen resting on cream treaty paper, a dark sleeve cuff at the frame edge, warm afternoon light",
    "framing": "close-up insert",
@@ -124,8 +124,8 @@
   },
   {
    "beats": [
-    6,
-    6
+    7,
+    7
    ],
    "subject": "close view of the plain unlettered hand-inked river map, the three right-hand rivers washed deep ink-blue, the three left-hand rivers pale teal, the points of brass dividers resting on the blue rivers, warm aged paper, ink-blue linework, muted teal and ochre washes, brass, soft north daylight",
    "framing": "top-down close",
@@ -147,8 +147,8 @@
   },
   {
    "beats": [
-    7,
-    7
+    8,
+    8
    ],
    "subject": "a wide braided river winding through barren brown mountains under a hazy sky seen from high above, teal water, ochre gravel banks",
    "framing": "aerial wide",
@@ -170,8 +170,8 @@
   },
   {
    "beats": [
-    8,
-    8
+    9,
+    9
    ],
    "subject": "a stone canal headworks on the Punjab plains, a row of iron sluice gates letting water into a narrow irrigation canal between green wheat fields, morning light",
    "framing": "wide",
@@ -194,8 +194,8 @@
   },
   {
    "beats": [
-    9,
-    9
+    10,
+    10
    ],
    "subject": "two identical cloth-bound treaty volumes lying side by side on green baize, each tied with plain ribbon, a brass inkstand between them, soft daylight",
    "framing": "medium close",
@@ -216,8 +216,8 @@
   },
   {
    "beats": [
-    10,
-    10
+    11,
+    11
    ],
    "subject": "the snow-dusted ridgeline of the Kashmir mountains above a valley of pine, low cloud on the peaks, cold blue-grey light, slate and frost-white palette",
    "framing": "extreme wide",
@@ -240,8 +240,8 @@
   },
   {
    "beats": [
-    11,
-    11
+    12,
+    12
    ],
    "subject": "a striped wooden barrier pole lowered across an empty frontier road at dusk, two plain sentry boxes facing each other across it, dry scrub plain, long shadows",
    "framing": "wide",
@@ -263,8 +263,8 @@
   },
   {
    "beats": [
-    12,
-    12
+    13,
+    13
    ],
    "subject": "a draughtsman's table with an engineering drawing of a row of sluice gates in ink-blue linework on cream paper, brass compass and celluloid set squares lying on it, plain unlettered drawing, warm window daylight",
    "framing": "top-down medium",
@@ -286,7 +286,7 @@
   },
   {
    "beats": [
-    13,
+    14,
     14
    ],
    "subject": "a broad stone barrage across a wide plains river, brown monsoon water surging through a long row of raised iron sluice gates in white spray, early morning haze, muted teal and ochre light",
@@ -448,140 +448,128 @@
  ],
  "peak": {
   "shot": 16,
-  "at": 56.1
+  "at": 55.96
  },
  "timing": [
   {
-   "end": 1.841,
+   "end": 1.807,
    "start": 0.85,
    "text": "With Pakistan,"
   },
   {
-   "end": 5.53,
-   "start": 1.998,
-   "text": "Nehru’s most durable settlement was not over land but water. On 19 September 1960,"
+   "end": 5.692,
+   "start": 2.295,
+   "text": "Nehru’s most durable settlement was not over land but water."
   },
   {
-   "end": 6.398,
-   "start": 5.689,
+   "end": 6.787,
+   "start": 6.165,
+   "text": "On 19 September 1960,"
+  },
+  {
+   "end": 8.46,
+   "start": 7.266,
    "text": "in Karachi,"
   },
   {
-   "end": 11.028,
-   "start": 6.885,
-   "text": "Nehru, Pakistani President Ayub Khan,"
+   "start": 8.586,
+   "end": 11.258,
+   "text": "Nehru, Pakistani President Ayub Khan,",
+   "split": "position",
+   "unit_key": null
   },
   {
-   "end": 13.3928,
-   "start": 11.501,
+   "end": 13.371,
+   "start": 11.499,
    "text": "and the World Bank’s"
   },
   {
-   "start": 13.5497,
-   "end": 17.2186,
+   "start": 13.546,
+   "end": 17.095,
    "text": "representative signed the Indus Waters Treaty. The treaty",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 17.773,
-   "end": 20.5301,
+   "start": 17.624,
+   "end": 20.364,
    "text": "allocated the eastern rivers to India and",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 20.6765,
-   "end": 23.336,
+   "start": 20.525,
+   "end": 23.106,
    "text": "the western rivers primarily to Pakistan,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 26.213,
-   "start": 23.815,
+   "end": 25.846,
+   "start": 23.531,
    "text": "subject to specified Indian uses."
   },
   {
-   "end": 29.6432,
-   "start": 26.855,
-   "text": "The treaty was both practical and symbolic. It"
+   "end": 29.313,
+   "start": 26.473,
+   "text": "The treaty was both practical and symbolic."
   },
   {
-   "start": 30.1892,
-   "end": 31.6702,
-   "text": "did not solve Kashmir. It",
-   "split": "position",
-   "unit_key": null
+   "end": 31.357,
+   "start": 29.796,
+   "text": "It did not solve Kashmir."
   },
   {
-   "start": 32.1668,
-   "end": 35.0698,
-   "text": "did not produce trust between India and Pakistan.",
-   "split": "position",
-   "unit_key": null
+   "end": 34.867,
+   "start": 31.897,
+   "text": "It did not produce trust between India and Pakistan."
   },
   {
-   "start": 35.6201,
-   "end": 40.7339,
-   "text": "But it showed that even adversarial states could create a working mechanism around",
-   "split": "position",
-   "unit_key": null
+   "end": 41.672,
+   "start": 35.397,
+   "text": "But it showed that even adversarial states could create a working mechanism around a shared necessity."
   },
   {
-   "start": 40.8204,
-   "end": 41.4593,
-   "text": "a shared necessity.",
-   "split": "position",
-   "unit_key": null
+   "end": 45.718,
+   "start": 42.274,
+   "text": "Water forced a realism that territory had denied."
   },
   {
-   "start": 42.085,
-   "end": 45.552,
-   "text": "Water forced a realism that territory had denied.",
-   "split": "position",
-   "unit_key": null
-  },
-  {
-   "end": 47.5494,
-   "start": 46.365,
+   "end": 47.71,
+   "start": 46.563,
    "text": "In later decades, the"
   },
   {
-   "start": 47.7115,
-   "end": 53.026,
+   "start": 47.912,
+   "end": 53.091,
    "text": "treaty would acquire an almost mythic reputation for surviving wars and crises,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 57.5169,
-   "start": 53.499,
-   "text": "though its endurance would itself come under strain in the twenty-first"
-  },
-  {
-   "start": 58.3046,
-   "end": 60.4796,
-   "text": "century. The larger lesson was less sentimental:",
+   "start": 53.593,
+   "end": 57.67,
+   "text": "though its endurance would itself come under strain in the twenty-first century.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 61.1323,
-   "end": 64.821,
+   "end": 60.548,
+   "start": 58.347,
+   "text": "The larger lesson was less sentimental:"
+  },
+  {
+   "start": 61.312,
+   "end": 64.812,
    "text": "peace sometimes survives not because countries like each other,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 68.592,
-   "start": 65.262,
+   "end": 68.654,
+   "start": 65.285,
    "text": "but because institutions make hostility administrable."
   }
  ],
- "length_s": 70.592,
- "breath_min": {
-  "seconds": 0.08,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 13.3928-13.5497 s, 17.2186-17.773 s, 20.5301-20.6765 s, 29.6432-30.1892 s, 31.6702-32.1668 s, 35.0698-35.6201 s, 40.7339-40.8204 s, 41.4593-42.085 s, 47.5494-47.7115 s, 57.5169-58.3046 s, 60.4796-61.1323 s inside unpunctuated clauses, measured on voice/f01s014.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
- }
+ "length_s": 70.654
 }

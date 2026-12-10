@@ -50,7 +50,8 @@
    "sound": {
     "sfx": [],
     "music": "low drone"
-   }
+   },
+   "cut_at": 5.998
   },
   {
    "beats": [
@@ -214,7 +215,7 @@
   {
    "beats": [
     11,
-    12
+    11
    ],
    "subject": "A whitewashed Portuguese colonial church facade with red-tiled roofs above a sunlit Goan street of laterite walls and coconut palms of the mid-century",
    "framing": "wide",
@@ -237,8 +238,8 @@
   },
   {
    "beats": [
-    13,
-    13
+    12,
+    12
    ],
    "subject": "On the atlas table, loose torn pieces of a hand-inked map scattered beside a nearly assembled sheet, brass dividers, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm late light",
    "framing": "top-down",
@@ -281,92 +282,84 @@
  ],
  "peak": {
   "shot": 9,
-  "at": 38.3
+  "at": 39.16
  },
  "timing": [
   {
-   "end": 5.713,
+   "end": 5.857,
    "start": 0.85,
    "text": "The India Nehru inherited was not yet the India printed in school atlases."
   },
   {
-   "start": 6.249,
-   "end": 9.324,
-   "text": "Partition had torn Punjab and Bengal open.",
-   "split": "position"
+   "end": 9.593,
+   "start": 6.489,
+   "text": "Partition had torn Punjab and Bengal open."
   },
   {
-   "start": 9.874,
-   "end": 13.6,
-   "text": "Refugee columns moved across roads that only weeks earlier had been",
-   "split": "position"
+   "end": 13.734,
+   "start": 10.242,
+   "text": "Refugee columns moved across roads that only weeks earlier had been"
   },
   {
-   "start": 13.739,
-   "end": 16.575,
+   "start": 13.81,
+   "end": 16.639,
    "text": "ordinary routes of commerce and family travel.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 17.117,
-   "end": 21.23,
-   "text": "The British Indian Army had been divided between two new dominions.",
-   "split": "position"
+   "end": 21.444,
+   "start": 17.293,
+   "text": "The British Indian Army had been divided between two new dominions."
   },
   {
-   "start": 21.693,
-   "end": 25.436,
-   "text": "Princely states still stood in varying degrees of uncertainty,",
-   "split": "position"
+   "end": 26.393,
+   "start": 22.399,
+   "text": "Princely states still stood in varying degrees of uncertainty,"
   },
   {
-   "end": 26.29,
-   "start": 25.608,
+   "end": 27.574,
+   "start": 26.856,
    "text": "ambition,"
   },
   {
-   "end": 28.014,
-   "start": 26.475,
-   "text": "fear, and defiance."
+   "start": 27.744,
+   "end": 29.328,
+   "text": "fear, and defiance.",
+   "split": "position",
+   "unit_key": null
   },
   {
-   "start": 28.553,
-   "end": 30.197,
-   "text": "Kashmir was undecided.",
-   "split": "position"
+   "end": 31.567,
+   "start": 29.844,
+   "text": "Kashmir was undecided."
   },
   {
-   "end": 35.265,
-   "start": 30.759,
+   "end": 36.278,
+   "start": 32.104,
    "text": "Junagadh had chosen Pakistan despite geography and demography."
   },
   {
-   "start": 35.845,
-   "end": 40.465,
-   "text": "Hyderabad imagined a sovereignty of its own in the middle of the Indian Union. Goa,",
-   "split": "position"
+   "end": 41.248,
+   "start": 36.793,
+   "text": "Hyderabad imagined a sovereignty of its own in the middle of the Indian Union. Goa,"
   },
   {
-   "end": 41.436,
-   "start": 40.927,
-   "text": "Daman,"
+   "end": 45.353,
+   "start": 41.666,
+   "text": "Daman, and Diu remained under Portuguese rule. The republic"
   },
   {
-   "end": 44.727,
-   "start": 41.595,
-   "text": "and Diu remained under Portuguese rule."
-  },
-  {
-   "start": 45.244,
-   "end": 49.465,
-   "text": "The republic had been proclaimed before the state had fully gathered itself.",
-   "split": "position"
+   "start": 45.93,
+   "end": 50.038,
+   "text": "had been proclaimed before the state had fully gathered itself.",
+   "split": "position",
+   "unit_key": null
   }
  ],
- "length_s": 51.465,
+ "length_s": 52.038,
  "breath_min": {
-  "seconds": 0.13,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 13.6-13.739 s inside unpunctuated clauses, measured on voice/f01s003.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.07,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 13.7339-13.8104 s, 45.3532-45.9303 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

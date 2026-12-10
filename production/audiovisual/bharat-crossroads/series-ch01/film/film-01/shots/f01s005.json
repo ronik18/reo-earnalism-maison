@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s005",
   "spine": "The first storm is Kashmir: in India's account raiders entered, Hari Singh signed the Instrument of Accession, troops were flown in, war began, and India's reference to the UN placed Kashmir inside an international frame that Resolution 47 shaped.",
-  "seconds": 59.741,
+  "seconds": 60.875,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 4.149,
+      "end": 5.65,
       "framing": "top-down",
       "camera": {
         "move": "push_in",
@@ -31,8 +31,8 @@
     },
     {
       "n": 2,
-      "start": 4.149,
-      "end": 9.32,
+      "start": 5.65,
+      "end": 10.866,
       "framing": "extreme wide",
       "camera": {
         "move": "none",
@@ -57,8 +57,8 @@
     },
     {
       "n": 3,
-      "start": 9.32,
-      "end": 10.772,
+      "start": 10.866,
+      "end": 13.065,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -80,8 +80,8 @@
     },
     {
       "n": 4,
-      "start": 10.772,
-      "end": 12.982,
+      "start": 13.065,
+      "end": 14.415,
       "framing": "extreme wide",
       "camera": {
         "move": "pull_out",
@@ -104,8 +104,8 @@
     },
     {
       "n": 5,
-      "start": 12.982,
-      "end": 17.965,
+      "start": 14.415,
+      "end": 19.519,
       "framing": "top-down",
       "camera": {
         "move": "push_in",
@@ -128,8 +128,8 @@
     },
     {
       "n": 6,
-      "start": 17.965,
-      "end": 20.995,
+      "start": 19.519,
+      "end": 22.167,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -151,8 +151,8 @@
     },
     {
       "n": 7,
-      "start": 20.995,
-      "end": 26.95,
+      "start": 22.167,
+      "end": 27.523,
       "framing": "head-and-shoulders portrait",
       "camera": {
         "move": "none",
@@ -180,8 +180,8 @@
     },
     {
       "n": 8,
-      "start": 26.95,
-      "end": 29.865,
+      "start": 27.523,
+      "end": 30.348,
       "framing": "wide",
       "camera": {
         "move": "none",
@@ -206,8 +206,8 @@
     },
     {
       "n": 9,
-      "start": 29.865,
-      "end": 34.969,
+      "start": 30.348,
+      "end": 35.445,
       "framing": "wide from behind",
       "camera": {
         "move": "push_in",
@@ -229,8 +229,8 @@
     },
     {
       "n": 10,
-      "start": 34.969,
-      "end": 38.479,
+      "start": 35.445,
+      "end": 38.934,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -253,8 +253,8 @@
     },
     {
       "n": 11,
-      "start": 38.479,
-      "end": 43.857,
+      "start": 38.934,
+      "end": 44.718,
       "framing": "top-down",
       "camera": {
         "move": "push_in",
@@ -280,8 +280,8 @@
     },
     {
       "n": 12,
-      "start": 43.857,
-      "end": 47.926,
+      "start": 44.718,
+      "end": 49.262,
       "framing": "close-up insert",
       "camera": {
         "move": "drift",
@@ -303,8 +303,8 @@
     },
     {
       "n": 13,
-      "start": 47.926,
-      "end": 53.838,
+      "start": 49.262,
+      "end": 55.186,
       "framing": "extreme wide",
       "camera": {
         "move": "pull_out",
@@ -329,8 +329,8 @@
     },
     {
       "n": 14,
-      "start": 53.838,
-      "end": 58.041,
+      "start": 55.186,
+      "end": 59.175,
       "framing": "medium",
       "camera": {
         "move": "push_in",
@@ -352,8 +352,8 @@
     },
     {
       "n": 15,
-      "start": 58.041,
-      "end": 59.741,
+      "start": 59.175,
+      "end": 60.875,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -376,7 +376,7 @@
   ],
   "peak": {
     "shot": 11,
-    "at": 43.3
+    "at": 43.85
   },
   "motifs": [
     "the architect's drawing from f01s004, now rained on ('tested not by drawings but by storms')",
@@ -385,10 +385,10 @@
   ],
   "fidelity": "Checked against f01s005's text, f01s004's end (storm shadow over the drawing) and f01s006's opening (the UN, 'not simply a courtroom'). Sensitivity: every contested statement stays in the narration's attributed words ('In India's account'); the pictures add no claim: raiders only as distant trucks and figures from behind, the advance as unlabelled ink arrows on an Atlas Table map (the book's 'entered'), no flags or insignia, no casualties, no gore. Hari Singh appears only as his pencil sketch (shots 7, beats 'choosing between India and Pakistan, signed the Instrument of Accession to India') after his palace on his name; the Instrument is not shown as a legible document. Hosted shots: the storm over the valley (2) and the Dakota landing (8, 'flown into the Valley'). UN at Lake Success 1948 (shots 10-14), the peak (shot 11, 43.3 s) a Kashmir map inside a brass frame for 'an international frame', planted by the council table (shot 10). Resolution 47 as a blank-faced document; withdrawal as tracks leading away (no army named); plebiscite as empty ballot boxes. Autumn 1947 to winter 1948 light. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 38.331-38.627 and 47.762-48.090; the split 'the United Nations | placed' was moved one word from the even-rate guess; pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; shots 5 and 11 draw no Kashmir outline (hand-inked ridge-and-valley fragment with edges fading to blank paper; a brass frame around a blank cream patch with hachures); shot 12 is a closed folder and pen (no lettering); shot 13 shows tracks and an empty road, so withdrawal is only recommended, not shown as done. Tail dusk and f01s006's opener: now dusk (see f01s006).",
   "breath_min": {
-    "seconds": 0.15,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 38.331-38.627 s, 47.762-48.09 s inside unpunctuated clauses, measured on voice/f01s005.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.05,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 14.3691-14.4604 s, 22.1391-22.195 s, 38.8707-38.996 s, 49.0888-49.4352 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 57.741,
+  "speech_end": 58.875,
   "compute": {
     "stills": 14,
     "wan_shots": 0,
@@ -396,20 +396,5 @@
     "cu": 0,
     "hosted_shots": 2,
     "sketch_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:07+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "5579a25d555e6587651c790514646edccb3098b7ad6f9b930769c83b550dee28",
-    "input_sha256": "c24c325401325ce8f7ccd8fa204317a3f39a4e73cea4c84d3c650a40d668ec37",
-    "wan_shots": [],
-    "hosted_shots": [
-      2,
-      8
-    ],
-    "sketch_shots": [
-      7
-    ]
   }
 }

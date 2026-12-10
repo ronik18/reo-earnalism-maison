@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s026",
   "spine": "After the mourning, Delhi asks whether a smaller, quieter man, Lal Bahadur Shastri, can hold a nation that has learnt how cold the high ridges are; the chapter closes with the series sign-off and points to Chapter 2.",
-  "seconds": 36.31,
+  "seconds": 35.732,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 3.231,
+      "end": 3.229,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -29,8 +29,8 @@
     },
     {
       "n": 2,
-      "start": 3.231,
-      "end": 6.217,
+      "start": 3.229,
+      "end": 6.24,
       "framing": "medium shot",
       "camera": {
         "move": "none",
@@ -55,8 +55,8 @@
     },
     {
       "n": 3,
-      "start": 6.217,
-      "end": 11.055,
+      "start": 6.24,
+      "end": 10.747,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -80,8 +80,8 @@
     },
     {
       "n": 4,
-      "start": 11.055,
-      "end": 16.428,
+      "start": 10.747,
+      "end": 16.107,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -105,8 +105,8 @@
     },
     {
       "n": 5,
-      "start": 16.428,
-      "end": 20.331,
+      "start": 16.107,
+      "end": 19.99,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -129,8 +129,8 @@
     },
     {
       "n": 6,
-      "start": 20.331,
-      "end": 24.605,
+      "start": 19.99,
+      "end": 24.116,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -152,8 +152,8 @@
     },
     {
       "n": 7,
-      "start": 24.605,
-      "end": 27.104,
+      "start": 24.116,
+      "end": 25.586,
       "framing": "insert",
       "camera": {
         "move": "drift",
@@ -176,8 +176,8 @@
     },
     {
       "n": 8,
-      "start": 27.104,
-      "end": 31.13,
+      "start": 25.586,
+      "end": 29.597,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -203,8 +203,8 @@
     },
     {
       "n": 9,
-      "start": 31.13,
-      "end": 34.61,
+      "start": 29.597,
+      "end": 34.032,
       "framing": "close-up",
       "camera": {
         "move": "drift",
@@ -226,8 +226,8 @@
     },
     {
       "n": 10,
-      "start": 34.61,
-      "end": 36.31,
+      "start": 34.032,
+      "end": 35.732,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -250,7 +250,7 @@
   ],
   "peak": {
     "shot": 8,
-    "at": 28.6
+    "at": 26.26
   },
   "motifs": [
     "the Atlas Table gathered for the last time: a hand-inked map fragment, scale, compass, ledger under the lamp, then the lamp turned low (the chapter's sign-off); the window-ledge lamp (shot 6) is a different picture",
@@ -259,27 +259,12 @@
     "the prime minister's empty chair (f01s024), now at first light with the white cotton cap on the desk"
   ],
   "fidelity": "Checked against f01s026's text (the book's last paragraph, then the series sign-off block as recorded), the neighbour f01s025 (Nehru's death, the unfinished accounts) and docs/BHARAT_CH1_CLOSING_SEQUENCE.md: Shastri is never a generated figure: objects stand for him (a white cotton cap, worn sandals, a small chair) and he is never sketched (no rights-clear photograph: coordinator's roster of 7 Dec 2026); at the peak, on 'Next film: Lal Bahadur Shastri', the prime minister's empty chair from f01s024 waits at first light with his white cotton cap on the desk, and the hook is carried by the narration and its captions; 'move through Delhi' is a wind through a verandah (hosted, motion is the point); 'how cold the high ridges could be' is the empty ridge at nightfall, no soldier; the sign-off (shots 5-7, tail) is calm and uncluttered with open shadow on the right so YouTube end-screen elements can sit over it (shots 6 and 10, and now the right third of shots 8 and 9 too) (no buttons baked in, no lettering, no numerals, no countdown); the crossroads is two inked roads; 'inherits the unfinished accounts' is two hands (no face, unidentified) resting flat either side of the open ledger beside the cap, no action claimed. The end card (Earnalism logo video) is added by the film command after the tail and is not a shot here. Timing: breath_min 0.15 by grant_breath.py on the timing file's measured breaths; even-rate placement, up to about 1 s. Peak at 28.6 s (79%) on 'Lal Bahadur Shastri', planted by the cap and sandals (shot 3) and the two inked roads (shot 7); the music falls silent on the empty chair.",
-  "breath_min": {
-    "seconds": 0.15,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 5.874-6.561 s, 10.876-11.234 s, 20.126-20.536 s, 26.812-27.396 s, 28.026-28.573 s inside unpunctuated clauses, measured on voice/f01s026.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
-  },
-  "speech_end": 34.31,
+  "speech_end": 33.732,
   "compute": {
     "stills": 10,
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
     "hosted_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:15+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "b691fb69c44d2afda7d912a720d0fdb24032cbaf76f2f7fc82ff5c987aa9cd76",
-    "input_sha256": "c1c5a9e120721def9e3d752f19730938f8a4ef5e7046ce4710ebd62f96d649fb",
-    "wan_shots": [],
-    "hosted_shots": [
-      2
-    ]
   }
 }

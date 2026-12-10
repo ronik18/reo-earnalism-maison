@@ -8,8 +8,8 @@
   "soldiers seen only from behind or far away (f01s008-f01s009), now sentries at the post"
  ],
  "breath_min": {
-  "seconds": 0.105,
-  "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 2.736-3.653 s, 9.821-10.478 s, 13.672-13.778 s, 17.012-17.567 s, 20.279-20.556 s, 31.072-31.631 s, 34.865-35.109 s inside unpunctuated clauses, measured on voice/f01s011.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.1,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 13.919-14.0267 s, 17.0645-17.6955 s, 20.3239-20.6198 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  },
  "shots": [
   {
@@ -199,7 +199,7 @@
     "sfx": [],
     "music": "tense drone"
    },
-   "cut_at": 25.13
+   "cut_at": 25.119
   },
   {
    "beats": [
@@ -219,10 +219,10 @@
     ],
     "music": "tense drone, silence at the peak"
    },
-   "cut_at": 31.075,
    "plants": [
     8
-   ]
+   ],
+   "cut_at": 31.118
   },
   {
    "beats": [
@@ -246,8 +246,7 @@
      "high mountain wind"
     ],
     "music": "tense drone"
-   },
-   "cut_at": 35.1
+   }
   },
   {
    "beats": [
@@ -277,78 +276,72 @@
  ],
  "peak": {
   "shot": 9,
-  "at": 32.6
+  "at": 32.14
  },
- "length_s": 43.151,
+ "length_s": 43.109,
  "timing": [
   {
-   "end": 2.736,
+   "end": 2.917,
    "start": 0.85,
-   "text": "This omission would grow teeth. When"
+   "text": "This omission would grow teeth."
   },
   {
-   "start": 3.653,
-   "end": 7.247,
-   "text": "Tibet’s political position changed under Chinese control,",
-   "split": "position",
-   "unit_key": null
+   "end": 7.251,
+   "start": 3.621,
+   "text": "When Tibet’s political position changed under Chinese control,"
   },
   {
-   "end": 9.821,
-   "start": 7.758,
+   "end": 9.806,
+   "start": 7.763,
    "text": "India’s assumptions began to fray."
   },
   {
-   "start": 10.478,
-   "end": 13.672,
-   "text": "The Dalai Lama’s flight to India in 1959 deepened",
+   "end": 13.919,
+   "start": 10.529,
+   "text": "The Dalai Lama’s flight to India in 1959 deepened"
+  },
+  {
+   "start": 14.027,
+   "end": 17.064,
+   "text": "Chinese suspicion and Indian unease. Border",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 13.778,
-   "end": 17.012,
-   "text": "Chinese suspicion and Indian unease. Border incidents",
+   "start": 17.695,
+   "end": 20.324,
+   "text": "incidents at Longju and Kongka Pass revealed that",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 17.567,
-   "end": 20.279,
-   "text": "at Longju and Kongka Pass revealed that",
-   "split": "position",
-   "unit_key": null
-  },
-  {
-   "start": 20.556,
-   "end": 24.486,
+   "start": 20.62,
+   "end": 24.507,
    "text": "the frontier was no longer a cartographic abstraction.",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 31.072,
-   "start": 25.131,
-   "text": "In Delhi, the Forward Policy would eventually place small Indian posts in disputed"
+   "end": 31.115,
+   "start": 25.136,
+   "text": "In Delhi, the Forward Policy would eventually place small Indian posts in disputed areas."
   },
   {
-   "start": 31.631,
-   "end": 34.865,
-   "text": "areas. In the mountains, those posts were sometimes",
+   "end": 35.894,
+   "start": 31.577,
+   "text": "In the mountains, those posts were sometimes isolated, under-supplied,"
+  },
+  {
+   "start": 36.13,
+   "end": 36.926,
+   "text": "and vulnerable.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 35.109,
-   "end": 36.944,
-   "text": "isolated, under-supplied,",
-   "split": "position",
-   "unit_key": null
-  },
-  {
-   "end": 41.151,
-   "start": 37.492,
-   "text": "and vulnerable. A policy conceived as assertion could become exposure."
+   "end": 41.109,
+   "start": 37.418,
+   "text": "A policy conceived as assertion could become exposure."
   }
  ]
 }

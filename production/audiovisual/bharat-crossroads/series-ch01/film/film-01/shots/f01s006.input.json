@@ -11,7 +11,7 @@
   {
    "beats": [
     0,
-    0
+    1
    ],
    "subject": "The horseshoe council table at Lake Success seen from the public gallery above, empty chairs and small microphones, pale dusk light",
    "framing": "high wide",
@@ -32,8 +32,8 @@
   },
   {
    "beats": [
-    1,
-    1
+    2,
+    2
    ],
    "subject": "A tall assembly hall seen from the back of the gallery, rows of delegates from behind facing a high rostrum lit by a single pool of light",
    "framing": "wide from behind",
@@ -54,8 +54,8 @@
   },
   {
    "beats": [
-    2,
-    2
+    3,
+    3
    ],
    "subject": "A heavy leather-bound law book lying open on a lectern under a hanging light, its pages only soft unlettered grey lines",
    "framing": "close-up",
@@ -77,8 +77,8 @@
   },
   {
    "beats": [
-    3,
-    3
+    4,
+    4
    ],
    "subject": "A chessboard on a ministry table with a few carved wooden pieces, one piece lying on its side at the edge of the board, grey afternoon light",
    "framing": "close-up",
@@ -99,8 +99,8 @@
   },
   {
    "beats": [
-    4,
-    4
+    5,
+    5
    ],
    "subject": "Soldiers seen from behind on a snowy Kashmir ridge, halted beside a stone cairn with rifles grounded, looking down at a wide valley, grey winter light",
    "framing": "wide from behind",
@@ -119,11 +119,12 @@
      "wind"
     ],
     "music": "low drone"
-   }
+   },
+   "cut_at": 14.627
   },
   {
    "beats": [
-    5,
+    6,
     6
    ],
    "subject": "A battered mid-century field telephone and a leather map case lying on a rock above a snowy valley, a thin column of smoke rising far below",
@@ -144,7 +145,8 @@
      "wind"
     ],
     "music": "low drone"
-   }
+   },
+   "cut_at": 20.626
   },
   {
    "beats": [
@@ -197,7 +199,7 @@
   {
    "beats": [
     10,
-    12
+    11
    ],
    "subject": "The Kashmir Valley seen from high above in clear light, a lake and poplar-lined fields on the green valley floor, ringed by snow mountains, and beyond the green valley and snow ring, bare brown high-desert ridges to one side",
    "framing": "extreme wide",
@@ -222,8 +224,8 @@
   },
   {
    "beats": [
-    13,
-    13
+    12,
+    12
    ],
    "subject": "A grey river in a rock gorge seen from the rim, spray, brown slopes, cold clear light",
    "framing": "extreme wide",
@@ -244,8 +246,8 @@
   },
   {
    "beats": [
-    14,
-    14
+    13,
+    13
    ],
    "subject": "The great snow peaks of the Karakoram above a high valley with stone-walled terraces and poplars far below, late golden light",
    "framing": "extreme wide",
@@ -266,8 +268,8 @@
   },
   {
    "beats": [
-    15,
-    15
+    14,
+    14
    ],
    "subject": "A single ink-blue line drawn across a fragment of hand-inked mountain map on warm cream paper, ridge hachures, edges ending in blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, frost crystals forming along the line on the paper, cold blue light",
    "framing": "top-down",
@@ -290,8 +292,8 @@
   },
   {
    "beats": [
-    16,
-    17
+    15,
+    16
    ],
    "subject": "Two empty wooden chairs facing each other across a bare table in a cold grey room",
    "framing": "medium",
@@ -333,115 +335,108 @@
  ],
  "peak": {
   "shot": 9,
-  "at": 38.345
+  "at": 38.31
  },
  "timing": [
   {
-   "end": 4.109,
+   "end": 1.643,
    "start": 0.85,
-   "text": "For Nehru, the UN was not simply a courtroom."
+   "text": "For Nehru,"
   },
   {
-   "start": 4.645,
-   "end": 8.684,
-   "text": "It was a stage on which a newly independent nation could insist that power",
-   "split": "position"
+   "end": 4.407,
+   "start": 2.095,
+   "text": "the UN was not simply a courtroom."
   },
   {
-   "start": 8.824,
-   "end": 10.946,
+   "end": 8.78,
+   "start": 4.924,
+   "text": "It was a stage on which a newly independent nation could insist that power"
+  },
+  {
+   "start": 8.944,
+   "end": 11.233,
    "text": "must answer to principle. For critics,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 15.219,
-   "start": 11.405,
+   "end": 14.539,
+   "start": 11.623,
    "text": "the reference to the UN became a strategic error:"
   },
   {
-   "start": 15.792,
-   "end": 20.171,
+   "start": 14.63,
+   "end": 20.437,
    "text": "India had surrendered diplomatic initiative after gaining military traction.",
-   "split": "position"
+   "split": "position",
+   "unit_key": null
   },
   {
-   "end": 21.707,
-   "start": 20.732,
-   "text": "For defenders,"
+   "end": 25.105,
+   "start": 21.006,
+   "text": "For defenders, it reflected both the facts of a dangerous war"
   },
   {
-   "end": 24.945,
-   "start": 22.099,
-   "text": "it reflected both the facts of a dangerous war"
-  },
-  {
-   "start": 25.137,
-   "end": 30.006,
+   "start": 25.219,
+   "end": 30.092,
    "text": "and Nehru’s desire to prevent the dispute from consuming the fragile new state.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 30.618,
-   "end": 32.744,
-   "text": "The result contained both readings.",
-   "split": "position"
+   "end": 32.863,
+   "start": 30.717,
+   "text": "The result contained both readings."
   },
   {
-   "start": 33.235,
-   "end": 35.687,
-   "text": "As India and Pakistan each describe it,",
-   "split": "position"
+   "end": 35.723,
+   "start": 33.302,
+   "text": "As India and Pakistan each describe it,"
   },
   {
-   "end": 38.087,
-   "start": 36.218,
+   "end": 38.046,
+   "start": 36.115,
    "text": "India retained the Kashmir Valley,"
   },
   {
-   "end": 39.14,
-   "start": 38.604,
-   "text": "Jammu,"
+   "end": 39.976,
+   "start": 38.577,
+   "text": "Jammu, and Ladakh."
   },
   {
-   "end": 40.063,
-   "start": 39.319,
-   "text": "and Ladakh."
-  },
-  {
-   "end": 43.609,
-   "start": 40.558,
+   "end": 43.566,
+   "start": 40.511,
    "text": "Pakistan retained territory that would later be"
   },
   {
-   "start": 43.77,
-   "end": 47.227,
+   "start": 43.718,
+   "end": 47.33,
    "text": "called Pakistan-administered Kashmir and Gilgit-Baltistan.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 47.904,
-   "end": 49.691,
-   "text": "The ceasefire line froze",
-   "split": "position"
+   "end": 49.624,
+   "start": 47.9,
+   "text": "The ceasefire line froze"
   },
   {
-   "start": 49.842,
-   "end": 50.43,
+   "start": 49.809,
+   "end": 50.346,
    "text": "not peace,",
-   "split": "position"
+   "split": "position",
+   "unit_key": null
   },
   {
-   "end": 51.774,
-   "start": 50.9,
+   "end": 51.728,
+   "start": 50.815,
    "text": "but argument."
   }
  ],
- "length_s": 53.774,
+ "length_s": 53.728,
  "breath_min": {
-  "seconds": 0.14,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 8.684-8.824 s, 24.945-25.137 s, 43.609-43.77 s inside unpunctuated clauses, measured on voice/f01s006.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.11,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 8.7799-8.94381 s, 25.1046-25.2191 s, 43.5657-43.7184 s, 49.624-49.8087 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

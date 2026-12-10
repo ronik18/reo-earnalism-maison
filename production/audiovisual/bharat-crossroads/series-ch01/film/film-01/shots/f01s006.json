@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s006",
   "spine": "For Nehru the UN was a stage where power must answer to principle; critics call the reference an error, defenders a prudent choice, and the ceasefire line that left each side holding territory froze not peace but argument.",
-  "seconds": 53.774,
+  "seconds": 53.728,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 4.377,
+      "end": 4.665,
       "framing": "high wide",
       "camera": {
         "move": "push_in",
@@ -28,8 +28,8 @@
     },
     {
       "n": 2,
-      "start": 4.377,
-      "end": 8.754,
+      "start": 4.665,
+      "end": 8.862,
       "framing": "wide from behind",
       "camera": {
         "move": "drift",
@@ -51,8 +51,8 @@
     },
     {
       "n": 3,
-      "start": 8.754,
-      "end": 11.175,
+      "start": 8.862,
+      "end": 11.428,
       "framing": "close-up",
       "camera": {
         "move": "pull_out",
@@ -75,8 +75,8 @@
     },
     {
       "n": 4,
-      "start": 11.175,
-      "end": 15.505,
+      "start": 11.428,
+      "end": 14.627,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -98,8 +98,8 @@
     },
     {
       "n": 5,
-      "start": 15.505,
-      "end": 20.451,
+      "start": 14.627,
+      "end": 20.626,
       "framing": "wide from behind",
       "camera": {
         "move": "drift",
@@ -123,8 +123,8 @@
     },
     {
       "n": 6,
-      "start": 20.451,
-      "end": 25.041,
+      "start": 20.626,
+      "end": 25.162,
       "framing": "medium close-up",
       "camera": {
         "move": "pull_out",
@@ -149,8 +149,8 @@
     },
     {
       "n": 7,
-      "start": 25.041,
-      "end": 30.312,
+      "start": 25.162,
+      "end": 30.404,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -175,8 +175,8 @@
     },
     {
       "n": 8,
-      "start": 30.312,
-      "end": 35.953,
+      "start": 30.404,
+      "end": 35.919,
       "framing": "top-down",
       "camera": {
         "move": "drift",
@@ -199,8 +199,8 @@
     },
     {
       "n": 9,
-      "start": 35.953,
-      "end": 40.311,
+      "start": 35.919,
+      "end": 40.243,
       "framing": "extreme wide",
       "camera": {
         "move": "pull_out",
@@ -226,8 +226,8 @@
     },
     {
       "n": 10,
-      "start": 40.311,
-      "end": 43.69,
+      "start": 40.243,
+      "end": 43.642,
       "framing": "extreme wide",
       "camera": {
         "move": "drift",
@@ -249,8 +249,8 @@
     },
     {
       "n": 11,
-      "start": 43.69,
-      "end": 47.566,
+      "start": 43.642,
+      "end": 47.615,
       "framing": "extreme wide",
       "camera": {
         "move": "push_in",
@@ -272,8 +272,8 @@
     },
     {
       "n": 12,
-      "start": 47.566,
-      "end": 49.767,
+      "start": 47.615,
+      "end": 49.716,
       "framing": "top-down",
       "camera": {
         "move": "pull_out",
@@ -297,8 +297,8 @@
     },
     {
       "n": 13,
-      "start": 49.767,
-      "end": 52.074,
+      "start": 49.716,
+      "end": 52.028,
       "framing": "medium",
       "camera": {
         "move": "drift",
@@ -320,8 +320,8 @@
     },
     {
       "n": 14,
-      "start": 52.074,
-      "end": 53.774,
+      "start": 52.028,
+      "end": 53.728,
       "framing": "extreme wide",
       "camera": {
         "move": "pull_out",
@@ -345,7 +345,7 @@
   ],
   "peak": {
     "shot": 9,
-    "at": 38.345
+    "at": 38.31
   },
   "motifs": [
     "the ink line, now drawn two ways on two maps, then frosted into the ceasefire line (from f01s001-f01s005)",
@@ -355,22 +355,14 @@
   ],
   "fidelity": "Checked against f01s006's text, f01s005's end (the empty Lake Success hall at dusk) and f01s007's opening ('Even as Kashmir burned'). Each reading is pictured only as the narration attributes it: 'courtroom' and 'stage' as the council table and a hall seen from behind; the critics' view as a toppled chess piece (a metaphor, no claim); the defenders' 'dangerous war' as soldiers from behind and objects, no fighting; Nehru's desire as a small lamp in a storm (no sketch here, he was drawn in f01s001-f01s002). 'As India and Pakistan each describe it' is two maps with differently drawn lines (no names, no lettering, no coloured claim). The peak (shot 9, 38.35 s, in the pause after 'the Kashmir Valley') is the valley from above, planted by the two maps (shot 8); the territories Pakistan retained are landscapes only (a north-western gorge, the Karakoram above Gilgit), without boundaries drawn on them. The ceasefire line is a frosted ink line, then two empty chairs for 'argument'. Light: grey UN daylight, winter ridge, storm, lamplit table, clear valley, cold dusk in the tail. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 8.684-8.824, 24.945-25.137 and 43.609-43.770 (breath_min 0.14); pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; shot 8 shows two hachure-and-river sheets with no outline; shot 9 adds the high-desert ridges beyond the Valley for 'Jammu, and Ladakh'; shot 10 is a river gorge from the rim so shots 9-11 are not three snow-mountain wides; shot 1 opens in pale dusk light to continue f01s005's dusk tail (X4). Tail cold dusk then f01s007's warm lamplit table: deliberate, a cut from the cold ridge to the Atlas Table's light.",
   "breath_min": {
-    "seconds": 0.14,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 8.684-8.824 s, 24.945-25.137 s, 43.609-43.77 s inside unpunctuated clauses, measured on voice/f01s006.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.11,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 8.7799-8.94381 s, 25.1046-25.2191 s, 43.5657-43.7184 s, 49.624-49.8087 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 51.774,
+  "speech_end": 51.728,
   "compute": {
     "stills": 14,
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:08+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "5750d2edd836fa22b92e17f95d8fdd02d61627f15605e8333c42bf8e7293d8aa",
-    "input_sha256": "b55a62bb33efd67b78e41a0d54a8373e41ac23c4240104a4da11b053ece6f065",
-    "wan_shots": []
   }
 }

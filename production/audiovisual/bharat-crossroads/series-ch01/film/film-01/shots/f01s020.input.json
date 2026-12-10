@@ -150,7 +150,7 @@
   {
    "beats": [
     6,
-    6
+    7
    ],
    "subject": "a staff-college sand table seen from above, a carved model of a mountain ridge with small plain wooden blocks for units, a wooden pointer laid across it, flat window daylight",
    "framing": "medium shot",
@@ -171,7 +171,7 @@
   },
   {
    "beats": [
-    7,
+    8,
     9
    ],
    "subject": "an old storyteller seen from behind seated on a stone ledge beside a lantern in a Himalayan foothill village at dusk, two listeners beside him, warm lantern glow against a blue evening",
@@ -219,75 +219,65 @@
  ],
  "peak": {
   "shot": 6,
-  "at": 24.9
+  "at": 24.82
  },
  "timing": [
   {
-   "end": 3.774,
+   "end": 3.844,
    "start": 0.85,
    "text": "The emotional cost was not only institutional."
   },
   {
-   "start": 4.346,
-   "end": 9.782,
-   "text": "Nehru had tied much of his public life to the belief that newly free Asian nations",
-   "split": "position",
-   "unit_key": null
+   "end": 9.726,
+   "start": 4.446,
+   "text": "Nehru had tied much of his public life to the belief that newly free Asian nations"
   },
   {
-   "start": 9.946,
-   "end": 13.468,
+   "start": 9.809,
+   "end": 13.303,
    "text": "could avoid the brutal habits of European power politics.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 14.131,
-   "end": 17.606,
-   "text": "China’s attack did not merely defeat Indian formations;",
-   "split": "position",
-   "unit_key": null
+   "end": 17.353,
+   "start": 13.873,
+   "text": "China’s attack did not merely defeat Indian formations;"
   },
   {
-   "end": 19.503,
-   "start": 18.052,
+   "end": 19.511,
+   "start": 17.8,
    "text": "it wounded an idea."
   },
   {
-   "start": 20.18,
-   "end": 25.329,
-   "text": "That wound explains the lasting bitterness of 1962 in Indian memory.",
-   "split": "position",
-   "unit_key": null
+   "end": 25.264,
+   "start": 19.987,
+   "text": "That wound explains the lasting bitterness of 1962 in Indian memory."
   },
   {
-   "start": 25.974,
-   "end": 28.192,
-   "text": "Military defeat alone can be studied. Betrayal,",
-   "split": "position",
-   "unit_key": null
+   "end": 28.148,
+   "start": 25.897,
+   "text": "Military defeat alone can be studied."
   },
   {
-   "end": 29.423,
-   "start": 28.792,
-   "text": "once"
+   "end": 29.246,
+   "start": 28.592,
+   "text": "Betrayal,"
   },
   {
-   "start": 29.738,
-   "end": 30.53,
-   "text": "felt,",
-   "split": "position",
-   "unit_key": null
+   "end": 30.245,
+   "start": 29.508,
+   "text": "once felt,"
   },
   {
-   "end": 32.184,
-   "start": 31.151,
+   "end": 31.63,
+   "start": 30.623,
    "text": "becomes folklore."
   }
  ],
- "length_s": 34.184,
+ "length_s": 33.63,
  "breath_min": {
-  "seconds": 0.15,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.774-4.346 s, 9.782-9.946 s, 13.468-14.131 s, 19.503-20.18 s, 25.329-25.974 s, 29.423-29.738 s inside unpunctuated clauses, measured on voice/f01s020.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.08,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 9.72565-9.80881 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

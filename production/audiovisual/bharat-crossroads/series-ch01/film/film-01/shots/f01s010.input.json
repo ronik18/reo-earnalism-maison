@@ -6,10 +6,6 @@
   "brass objects on the table (f01s008 pins, f01s009 balance), now five discs for five principles",
   "the northern mountain arc in shadow that closed f01s009, now the cold blue-grey ridgeline"
  ],
- "breath_min": {
-  "seconds": 0.15,
-  "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 4.692-4.95 s, 10.459-10.959 s, 15.101-15.736 s, 28.929-29.579 s, 34.262-34.843 s, 36.547-37.048 s inside unpunctuated clauses, measured on voice/f01s010.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
- },
  "shots": [
   {
    "beats": [
@@ -73,7 +69,8 @@
      "yak bells"
     ],
     "music": "cold drone"
-   }
+   },
+   "cut_at": 4.869
   },
   {
    "beats": [
@@ -96,7 +93,8 @@
    "sound": {
     "sfx": [],
     "music": "cold drone"
-   }
+   },
+   "cut_at": 10.868
   },
   {
    "beats": [
@@ -169,7 +167,7 @@
   {
    "beats": [
     9,
-    10
+    9
    ],
    "subject": "pencil illustration drawn line by line on warm cream paper from a public-domain photograph of the named person (a sketch shot drawn from the photograph itself), labelled on screen",
    "framing": "medium close",
@@ -190,8 +188,8 @@
   },
   {
    "beats": [
-    11,
-    12
+    10,
+    10
    ],
    "subject": "a stack of plain cloth-bound law volumes with blank spines and a brass inkwell on a writing desk beside a tall window, early sunlight on the snow-blue sill",
    "framing": "close-up",
@@ -212,8 +210,8 @@
   },
   {
    "beats": [
-    13,
-    13
+    11,
+    11
    ],
    "subject": "a weathered colonial boundary cairn of stacked grey stones on a bare snowy ridge, prayer-flag tatters on a wooden pole, cold blue-grey light",
    "framing": "medium wide",
@@ -236,8 +234,8 @@
   },
   {
    "beats": [
-    14,
-    15
+    12,
+    13
    ],
    "subject": "top-down view of a hand-inked unlettered Himalayan map on the Atlas Table: an ink-blue trade route drawn cleanly through a mountain pass, while along the crest only faint pencil hachures that thin out and break off into bare paper, an open brass divider compass resting beside the gap, cold blue-grey light",
    "framing": "top-down close",
@@ -263,8 +261,8 @@
   },
   {
    "beats": [
-    16,
-    16
+    14,
+    14
    ],
    "subject": "a high bare ridgeline at dusk, a long snow plume blowing off the crest into a darkening sky, the crest bare and smooth from end to end, cold blue-grey light",
    "framing": "extreme wide",
@@ -289,105 +287,91 @@
  ],
  "peak": {
   "shot": 11,
-  "at": 36.8
+  "at": 37.25
  },
- "length_s": 44.73,
+ "length_s": 44.47,
  "timing": [
   {
-   "end": 2.843,
+   "end": 2.872,
    "start": 0.85,
-   "text": "The harder test came from China. In 1954,"
+   "text": "The harder test came from China."
   },
   {
-   "end": 4.692,
-   "start": 3.315,
-   "text": "India and China signed"
+   "end": 4.742,
+   "start": 3.344,
+   "text": "In 1954, India and China signed"
   },
   {
-   "start": 4.95,
-   "end": 10.459,
+   "start": 4.983,
+   "end": 10.617,
    "text": "the Agreement on Trade and Intercourse with the Tibet Region of China. The preamble",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 10.959,
-   "end": 15.101,
+   "start": 11.132,
+   "end": 15.308,
    "text": "carried the five principles that came to be known as Panchsheel:",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 15.736,
-   "end": 18.519,
+   "start": 15.984,
+   "end": 18.872,
    "text": "respect for territorial integrity and sovereignty,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 19.877,
-   "start": 19.022,
+   "end": 20.271,
+   "start": 19.375,
    "text": "non-aggression,"
   },
   {
-   "end": 21.475,
-   "start": 20.363,
+   "end": 21.89,
+   "start": 20.756,
    "text": "non-interference,"
   },
   {
-   "end": 23.804,
-   "start": 21.983,
+   "end": 24.242,
+   "start": 22.397,
    "text": "equality and mutual benefit,"
   },
   {
-   "end": 25.937,
-   "start": 24.274,
+   "end": 26.467,
+   "start": 24.71,
    "text": "and peaceful coexistence."
   },
   {
-   "end": 28.929,
-   "start": 26.551,
-   "text": "The language seemed made for Nehru’s"
+   "end": 31.084,
+   "start": 27.055,
+   "text": "The language seemed made for Nehru’s mind: civilisational,"
   },
   {
-   "start": 29.579,
-   "end": 30.673,
-   "text": "mind: civilisational,",
+   "start": 31.291,
+   "end": 32.969,
+   "text": "legalistic, hopeful,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 31.705,
-   "start": 30.844,
-   "text": "legalistic,"
+   "end": 34.445,
+   "start": 33.44,
+   "text": "anti-imperial."
   },
   {
-   "end": 32.803,
-   "start": 32.194,
-   "text": "hopeful,"
+   "end": 36.567,
+   "start": 34.935,
+   "text": "It was also incomplete."
   },
   {
-   "end": 34.262,
-   "start": 33.294,
-   "text": "anti-imperial. It"
+   "end": 40.149,
+   "start": 37.06,
+   "text": "The agreement dealt with trade and intercourse with Tibet;"
   },
   {
-   "start": 34.843,
-   "end": 36.547,
-   "text": "was also incomplete. The",
-   "split": "position",
-   "unit_key": null
-  },
-  {
-   "start": 37.048,
-   "end": 40.209,
-   "text": "agreement dealt with trade and intercourse with Tibet;",
-   "split": "position",
-   "unit_key": null
-  },
-  {
-   "end": 42.73,
-   "start": 40.769,
+   "end": 42.47,
+   "start": 40.71,
    "text": "it did not settle the boundary."
   }
  ]

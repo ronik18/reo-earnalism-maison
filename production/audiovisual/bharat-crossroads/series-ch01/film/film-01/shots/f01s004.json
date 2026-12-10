@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s004",
   "spine": "Nehru held External Affairs too, so the young republic's diplomacy became his worldview: anti-colonialism, non-alignment, Commonwealth pragmatism, Asian solidarity, faith in the UN and suspicion of blocs were the architecture of his politics.",
-  "seconds": 36.266,
+  "seconds": 36.489,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 4.284,
+      "end": 4.21,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -28,8 +28,8 @@
     },
     {
       "n": 2,
-      "start": 4.284,
-      "end": 8.768,
+      "start": 4.21,
+      "end": 8.592,
       "framing": "medium wide",
       "camera": {
         "move": "push_in",
@@ -51,8 +51,8 @@
     },
     {
       "n": 3,
-      "start": 8.768,
-      "end": 13.212,
+      "start": 8.592,
+      "end": 13.002,
       "framing": "medium close-up",
       "camera": {
         "move": "pull_out",
@@ -75,8 +75,8 @@
     },
     {
       "n": 4,
-      "start": 13.212,
-      "end": 16.558,
+      "start": 13.002,
+      "end": 16.394,
       "framing": "medium",
       "camera": {
         "move": "push_in",
@@ -98,8 +98,8 @@
     },
     {
       "n": 5,
-      "start": 16.558,
-      "end": 19.309,
+      "start": 16.394,
+      "end": 19.277,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -121,8 +121,8 @@
     },
     {
       "n": 6,
-      "start": 19.309,
-      "end": 22.544,
+      "start": 19.277,
+      "end": 22.602,
       "framing": "medium close-up",
       "camera": {
         "move": "push_in",
@@ -144,8 +144,8 @@
     },
     {
       "n": 7,
-      "start": 22.544,
-      "end": 24.359,
+      "start": 22.602,
+      "end": 24.49,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -168,8 +168,8 @@
     },
     {
       "n": 8,
-      "start": 24.359,
-      "end": 29.993,
+      "start": 24.49,
+      "end": 30.111,
       "framing": "top-down",
       "camera": {
         "move": "drift",
@@ -195,8 +195,8 @@
     },
     {
       "n": 9,
-      "start": 29.993,
-      "end": 32.587,
+      "start": 30.111,
+      "end": 32.739,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -218,8 +218,8 @@
     },
     {
       "n": 10,
-      "start": 32.587,
-      "end": 34.566,
+      "start": 32.739,
+      "end": 34.789,
       "framing": "top-down",
       "camera": {
         "move": "drift",
@@ -242,8 +242,8 @@
     },
     {
       "n": 11,
-      "start": 34.566,
-      "end": 36.266,
+      "start": 34.789,
+      "end": 36.489,
       "framing": "top-down",
       "camera": {
         "move": "pull_out",
@@ -268,7 +268,7 @@
   ],
   "peak": {
     "shot": 8,
-    "at": 29.9
+    "at": 30.11
   },
   "motifs": [
     "the file from f01s001, now two portfolios drawn into one stack on one desk",
@@ -276,23 +276,11 @@
     "the Parliament House sandstone from f01s001-f01s002, now South Block and a load-bearing column"
   ],
   "fidelity": "Checked against f01s004's text, f01s003's end (dusk Atlas Table) and f01s005's opening ('architecture is tested not by drawings but by storms'). No sketch here: Nehru is named, but his portrait was drawn in f01s001 and f01s002, so the office and its objects stand for him (no person on screen). South Block and the office are 1950s daylight; the two file stacks are the two portfolios, drawn into one stack for 'concentrated in his own hands'. The list of principles is objects: flags, a Commonwealth room with small flags, and at the peak (shot 8, 26.05 s, in the pause before 'United Nations faith') a world map with two grey blocs and a cream non-aligned band, planted by the globe (shot 4). 'Architecture' is a plain load-bearing column and an architect's drawing; the tail's storm shadow hands to f01s005. No lettering, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pause 29.834-30.152 (0.32 s, breath_min left at the 0.15 s standard); pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; shot 8 is a washed world map in three bands (cold grey left and right thirds, warm cream middle, brass compass) with no country-level claim; shot 4 is a plain smooth globe; the peak moves to 29.9 s in the pause before 'not ornaments' where the blocs payoff lands. Tail storm shadow and f01s005's dark storm opener match.",
-  "breath_min": {
-    "seconds": 0.15,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 29.834-30.152 s inside unpunctuated clauses, measured on voice/f01s004.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
-  },
-  "speech_end": 34.266,
+  "speech_end": 34.489,
   "compute": {
     "stills": 11,
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:07+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "5b3e1ca712de4055320ba7a0e11bb392014ba6cfda701a622d05f3d06ee1b60a",
-    "input_sha256": "5d92fe51d928b6a77e4a14d17b261671a83d443c70b3bd36e37205467ccff067",
-    "wan_shots": []
   }
 }

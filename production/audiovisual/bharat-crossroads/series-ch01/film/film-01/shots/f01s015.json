@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s015",
   "spine": "Goa posed the opposite problem: Portugal refused to leave, Operation Vijay ended its rule, a Soviet veto shielded India at the UN, and Nehru, the man of law and non-alignment, lived inside a contradiction that gave the country an emotional satisfaction.",
-  "seconds": 76.131,
+  "seconds": 76.092,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 2.969,
+      "end": 3.087,
       "framing": "extreme wide",
       "camera": {
         "move": "drift",
@@ -30,8 +30,8 @@
     },
     {
       "n": 2,
-      "start": 2.969,
-      "end": 5.208,
+      "start": 3.087,
+      "end": 5.345,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -56,8 +56,8 @@
     },
     {
       "n": 3,
-      "start": 5.208,
-      "end": 9.545,
+      "start": 5.345,
+      "end": 9.523,
       "framing": "top-down wide",
       "camera": {
         "move": "pull_out",
@@ -81,8 +81,8 @@
     },
     {
       "n": 4,
-      "start": 9.545,
-      "end": 12.431,
+      "start": 9.523,
+      "end": 12.548,
       "framing": "medium",
       "camera": {
         "move": "drift",
@@ -104,8 +104,8 @@
     },
     {
       "n": 5,
-      "start": 12.431,
-      "end": 14.736,
+      "start": 12.548,
+      "end": 14.752,
       "framing": "medium close",
       "camera": {
         "move": "push_in",
@@ -127,8 +127,8 @@
     },
     {
       "n": 6,
-      "start": 14.736,
-      "end": 17.164,
+      "start": 14.752,
+      "end": 18.292,
       "framing": "wide",
       "camera": {
         "move": "none",
@@ -153,8 +153,8 @@
     },
     {
       "n": 7,
-      "start": 17.164,
-      "end": 19.312,
+      "start": 18.292,
+      "end": 20.47,
       "framing": "medium wide",
       "camera": {
         "move": "pull_out",
@@ -179,8 +179,8 @@
     },
     {
       "n": 8,
-      "start": 19.312,
-      "end": 23.947,
+      "start": 20.47,
+      "end": 23.925,
       "framing": "extreme wide",
       "camera": {
         "move": "drift",
@@ -204,8 +204,8 @@
     },
     {
       "n": 9,
-      "start": 23.947,
-      "end": 26.02,
+      "start": 23.925,
+      "end": 26.083,
       "framing": "close-up insert",
       "camera": {
         "move": "push_in",
@@ -229,8 +229,8 @@
     },
     {
       "n": 10,
-      "start": 26.02,
-      "end": 28.29,
+      "start": 26.083,
+      "end": 28.543,
       "framing": "medium",
       "camera": {
         "move": "drift",
@@ -254,8 +254,8 @@
     },
     {
       "n": 11,
-      "start": 28.29,
-      "end": 30.855,
+      "start": 28.543,
+      "end": 30.992,
       "framing": "medium close",
       "camera": {
         "move": "push_in",
@@ -279,8 +279,8 @@
     },
     {
       "n": 12,
-      "start": 30.855,
-      "end": 36.85,
+      "start": 30.992,
+      "end": 36.923,
       "framing": "portrait, head and shoulders",
       "camera": {
         "move": "none",
@@ -308,8 +308,8 @@
     },
     {
       "n": 13,
-      "start": 36.85,
-      "end": 40.426,
+      "start": 36.923,
+      "end": 40.317,
       "framing": "medium",
       "camera": {
         "move": "pull_out",
@@ -323,7 +323,7 @@
       "subject": "a wide black umbrella opened over a small wooden desk with a closed plain folder, its handle hooked on the desk edge, a stone terrace, hard grey light",
       "bible_refs": [],
       "sound": {
-        "vo": "accepted Soviet protection at the UN over Goa. The",
+        "vo": "accepted Soviet protection at the UN over Goa.",
         "sfx": [
           "light wind on stone"
         ],
@@ -334,8 +334,8 @@
     },
     {
       "n": 14,
-      "start": 40.426,
-      "end": 42.969,
+      "start": 40.317,
+      "end": 42.851,
       "framing": "medium close",
       "camera": {
         "move": "drift",
@@ -348,7 +348,7 @@
       "subject": "a large antique globe on a brass stand in a dim office, turned to the Indian Ocean, cold window light on its varnished surface",
       "bible_refs": [],
       "sound": {
-        "vo": "leader of non-alignment used",
+        "vo": "The leader of non-alignment used",
         "sfx": [],
         "music": "cold drone"
       },
@@ -357,8 +357,8 @@
     },
     {
       "n": 15,
-      "start": 42.969,
-      "end": 46.841,
+      "start": 42.851,
+      "end": 46.649,
       "framing": "close-up insert",
       "camera": {
         "move": "push_in",
@@ -382,8 +382,8 @@
     },
     {
       "n": 16,
-      "start": 46.841,
-      "end": 51.661,
+      "start": 46.649,
+      "end": 51.965,
       "framing": "top-down medium",
       "camera": {
         "move": "drift",
@@ -397,7 +397,7 @@
       "subject": "a statesman's desk from above, a fountain pen, a closed plain dossier and a cup of tea, and at its edge a bundle of plain blank pale pamphlets tied with string",
       "bible_refs": [],
       "sound": {
-        "vo": "But statesmen often live inside contradictions that pamphleteers can",
+        "vo": "But statesmen often live inside contradictions that pamphleteers can avoid.",
         "sfx": [],
         "music": "cold drone"
       },
@@ -406,8 +406,8 @@
     },
     {
       "n": 17,
-      "start": 51.661,
-      "end": 56.593,
+      "start": 51.965,
+      "end": 55.968,
       "framing": "top-down close",
       "camera": {
         "move": "push_in",
@@ -421,7 +421,7 @@
       "subject": "a sable brush laying the first band of warm ochre wash along the edge of a small cold-grey coastal enclave on the plain unlettered hand-inked map of the subcontinent, warm aged paper, ink-blue linework, brass, soft north daylight",
       "bible_refs": [],
       "sound": {
-        "vo": "avoid. Nehru’s argument was that Goa was not an ordinary territorial",
+        "vo": "Nehru’s argument was that Goa was not an ordinary territorial",
         "sfx": [
           "brush on paper"
         ],
@@ -435,8 +435,8 @@
     },
     {
       "n": 18,
-      "start": 56.593,
-      "end": 59.394,
+      "start": 55.968,
+      "end": 60.123,
       "framing": "medium",
       "camera": {
         "move": "drift",
@@ -449,7 +449,7 @@
       "subject": "a weathered unlettered colonial boundary stone half sunk in red earth at the edge of a green paddy field, monsoon clouds, soft light",
       "bible_refs": [],
       "sound": {
-        "vo": "dispute but unfinished decolonisation.",
+        "vo": "dispute but unfinished decolonisation. Western governments,",
         "sfx": [],
         "music": "low drone"
       },
@@ -458,8 +458,8 @@
     },
     {
       "n": 19,
-      "start": 59.394,
-      "end": 65.121,
+      "start": 60.123,
+      "end": 65.112,
       "framing": "medium close",
       "camera": {
         "move": "pull_out",
@@ -473,7 +473,7 @@
       "subject": "plain blank pale telegram forms pinned to a cork board in a European foreign ministry office, cold grey window light",
       "bible_refs": [],
       "sound": {
-        "vo": "Western governments, especially those allied to Portugal, were not persuaded.",
+        "vo": "especially those allied to Portugal, were not persuaded.",
         "sfx": [],
         "music": "lament"
       },
@@ -482,8 +482,8 @@
     },
     {
       "n": 20,
-      "start": 65.121,
-      "end": 66.92,
+      "start": 65.112,
+      "end": 67.056,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -496,7 +496,7 @@
       "subject": "the backs of a dense throng filling a Bombay street, white shirts and caps, seen from behind and far away, warm late light",
       "bible_refs": [],
       "sound": {
-        "vo": "Many Indians were. The",
+        "vo": "Many Indians were.",
         "sfx": [
           "distant crowd"
         ],
@@ -507,8 +507,8 @@
     },
     {
       "n": 21,
-      "start": 66.92,
-      "end": 71.133,
+      "start": 67.056,
+      "end": 71.124,
       "framing": "medium wide",
       "camera": {
         "move": "push_in",
@@ -521,7 +521,7 @@
       "subject": "strings of orange marigolds hung across a Bombay street at dusk, a stack of evening newspapers folded with their backs to the camera on a pavement stand, warm glowing light",
       "bible_refs": [],
       "sound": {
-        "vo": "liberation of Goa gave the country an emotional satisfaction",
+        "vo": "The liberation of Goa gave the country an emotional satisfaction",
         "sfx": [],
         "music": "lament"
       },
@@ -530,8 +530,8 @@
     },
     {
       "n": 22,
-      "start": 71.133,
-      "end": 74.431,
+      "start": 71.124,
+      "end": 74.392,
       "framing": "medium close",
       "camera": {
         "move": "drift",
@@ -553,8 +553,8 @@
     },
     {
       "n": 23,
-      "start": 74.431,
-      "end": 76.131,
+      "start": 74.392,
+      "end": 76.092,
       "framing": "extreme wide",
       "camera": {
         "move": "pull_out",
@@ -580,7 +580,7 @@
   ],
   "peak": {
     "shot": 17,
-    "at": 54.5
+    "at": 54.31
   },
   "motifs": [
     "the Atlas Table map (f01s014's river map), now a map fragment with a small cold-grey coastal enclave on bare paper, the first band of warm wash begun by a brush at the peak",
@@ -589,10 +589,10 @@
   ],
   "fidelity": "Checked against the f01s015 text and the neighbours f01s014 (Indus treaty, institutions) and f01s016 (the pattern: law and force, Soviet shielding). Operation Vijay (hosted shot 6) is a truck column seen from far behind on a coastal road: no combat, no casualties, no claim beyond 'swift'; the fort (shot 2) flies a plain vertical two-colour flag, green at the pole and red at the fly, no emblem (not the Indian tricolour); 'Portugal's rule collapsed' is an empty flagpole at the fort, no flag-lowering ceremony invented. The UN shots (8-11, 15) show a chamber, plain draft sheets, empty chairs and one raised hand from behind: nobody identifiable. The Soviet delegation is no longer shown; 'Soviet protection' is carried by shot 13, a wide black umbrella opened over a small desk with nobody holding it, on a stone terrace. Only Nehru is drawn, as a sketch (shot 12, 'Here was Nehru in apparent contradiction. The man who invoked the UN over Kashmir', about 6 s, merged with the former Kashmir-map shot; no Kashmir map or frontier is drawn). 'Many Indians were' is a throng seen from behind; 'liberation' is marigold strings on a Bombay street at dusk, no celebration claim beyond satisfaction. No legible lettering: telegrams, draft sheets and pamphlets are blurred/illegible and the newspapers are folded with their backs to the camera. Peak (shot 17, at 54.5 s = 72%) on 'Nehru's argument was that Goa was not an ordinary territorial dispute': a brush laying the first band of warm ochre wash along the edge of the small cold-grey coastal enclave on the hand-inked map (the map is begun, not completed, matching 'unfinished'), planted by shot 3's map (identical enclave clause); the real emotional turn ('the liberation of Goa...', 88-97%) lies outside the window. Opens on the sea after f01s014's office, ends (tail) on the Goan coast at dusk, handing to f01s016's atlas table. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
   "breath_min": {
-    "seconds": 0.07,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 2.68429-3.25369 s, 4.83667-5.57858 s, 9.50737-9.58277 s, 12.1687-12.6926 s, 14.4678-15.0049 s, 16.9088-17.4188 s, 28.0445-28.5358 s, 33.6297-34.2223 s, 36.7446-37.0517 s, 40.1783-40.674 s, 42.9209-43.0181 s, 46.5599-47.1222 s, 51.3507-51.9707 s, 56.4419-56.7442 s, 64.8261-65.4153 s, 66.613-67.2274 s, 70.9998-71.2653 s inside unpunctuated clauses, measured on voice/f01s015.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.05,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 9.49115-9.55519 s, 18.2255-18.3585 s, 36.841-37.0054 s, 42.8013-42.9011 s, 55.9134-55.9705 s, 71.0895-71.1575 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 74.131,
+  "speech_end": 74.092,
   "compute": {
     "stills": 22,
     "wan_shots": 0,
@@ -600,19 +600,5 @@
     "cu": 0,
     "hosted_shots": 1,
     "sketch_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:11+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "a3ae2663d1ed86e6b272a18a2762ad8824138be2317e8b68a0b2beac835381a1",
-    "input_sha256": "0f45aab8bf46ef7ba94388405f2ca4494a9154cfcd19c61dfb728c82d6a9a8db",
-    "wan_shots": [],
-    "hosted_shots": [
-      6
-    ],
-    "sketch_shots": [
-      12
-    ]
   }
 }

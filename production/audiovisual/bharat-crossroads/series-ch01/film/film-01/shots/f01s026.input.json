@@ -53,7 +53,7 @@
   {
    "beats": [
     2,
-    3
+    2
    ],
    "subject": "a folded white cotton cap and a pair of worn leather sandals beside a plain small wooden chair on a stone floor, soft dusk light, modest and quiet",
    "framing": "medium shot",
@@ -76,8 +76,8 @@
   },
   {
    "beats": [
-    4,
-    4
+    3,
+    3
    ],
    "subject": "the high Himalayan ridges at blue nightfall, snow cornices on the crest, a frost-rimed empty sandbag post far below, the first stars, cold blue-grey light",
    "framing": "wide",
@@ -100,8 +100,8 @@
   },
   {
    "beats": [
-    5,
-    5
+    4,
+    4
    ],
    "subject": "the whole Atlas Table seen wide: a hand-inked map fragment with ridge hachures and river lines fading into blank paper, the brass balance scale, the brass compass and the closed plain ledger in the warm glow of a brass desk light, warm paper and ink-blue lines, brass, muted teal and ochre, dark room",
    "framing": "wide",
@@ -123,8 +123,8 @@
   },
   {
    "beats": [
-    6,
-    7
+    5,
+    6
    ],
    "subject": "a brass desk lamp on a window ledge at night, soft warm city lights beyond the glass, deep shadow on the right of the frame",
    "framing": "medium shot",
@@ -145,8 +145,8 @@
   },
   {
    "beats": [
-    8,
-    8
+    7,
+    7
    ],
    "subject": "two hand-inked roads crossing on warm paper, ink-blue lines, a brass compass resting at the crossing, flat artwork seen from directly above",
    "framing": "insert",
@@ -168,8 +168,8 @@
   },
   {
    "beats": [
-    9,
-    11
+    8,
+    9
    ],
    "subject": "the prime minister's office in South Block at first light, the large desk and its high-backed chair with a folded white cotton cap resting on the desk before it, chair and cap at the left of frame, right third soft empty shadow, pale gold light through tall windows",
    "framing": "medium shot",
@@ -194,8 +194,8 @@
   },
   {
    "beats": [
-    12,
-    12
+    10,
+    10
    ],
    "subject": "an open plain blank-ruled ledger on a wooden desk, the folded white cotton cap beside it, a fountain pen across the page, warm desk light, ledger and cap at the left of frame, right third soft empty shadow",
    "framing": "close-up",
@@ -236,88 +236,70 @@
  ],
  "peak": {
   "shot": 8,
-  "at": 28.6
+  "at": 26.26
  },
  "timing": [
   {
-   "end": 2.963,
+   "end": 2.961,
    "start": 0.85,
    "text": "And in the silence after the mourning,"
   },
   {
-   "end": 5.874,
-   "start": 3.499,
+   "end": 5.875,
+   "start": 3.497,
    "text": "another question began to move through Delhi:"
   },
   {
-   "start": 6.561,
-   "end": 7.592,
-   "text": "could a smaller,",
+   "start": 6.606,
+   "end": 10.658,
+   "text": "could a smaller, quieter man named Lal Bahadur Shastri hold",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 10.876,
-   "start": 8.128,
-   "text": "quieter man named Lal Bahadur Shastri hold"
-  },
-  {
-   "start": 11.234,
-   "end": 15.88,
+   "start": 10.836,
+   "end": 15.536,
    "text": "together a nation that had just discovered how cold the high ridges could be?",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 20.126,
-   "start": 16.975,
+   "end": 19.783,
+   "start": 16.679,
    "text": "That was chapter one of Bharat at the Crossroads."
   },
   {
-   "start": 20.536,
-   "end": 21.341,
-   "text": "If it held you,",
-   "split": "position",
-   "unit_key": null
+   "end": 20.905,
+   "start": 20.197,
+   "text": "If it held you,"
   },
   {
-   "end": 24.377,
-   "start": 21.834,
+   "end": 23.887,
+   "start": 21.397,
    "text": "like this film and subscribe to Earnalism,"
   },
   {
-   "end": 26.812,
-   "start": 24.834,
+   "end": 25.513,
+   "start": 24.345,
    "text": "so the next crossroad finds you."
   },
   {
-   "start": 27.396,
-   "end": 28.026,
-   "text": "Next film:",
+   "start": 25.659,
+   "end": 27.453,
+   "text": "Next film: Lal Bahadur Shastri,",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 28.573,
-   "end": 29.881,
-   "text": "Lal Bahadur Shastri,",
-   "split": "position",
-   "unit_key": null
-  },
-  {
-   "end": 31.044,
-   "start": 30.323,
+   "end": 29.376,
+   "start": 28.0,
    "text": "the smaller,"
   },
   {
-   "end": 34.31,
-   "start": 31.216,
+   "end": 33.732,
+   "start": 29.818,
    "text": "quieter man who inherits the unfinished accounts."
   }
  ],
- "length_s": 36.31,
- "breath_min": {
-  "seconds": 0.15,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 5.874-6.561 s, 10.876-11.234 s, 20.126-20.536 s, 26.812-27.396 s, 28.026-28.573 s inside unpunctuated clauses, measured on voice/f01s026.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
- }
+ "length_s": 35.732
 }

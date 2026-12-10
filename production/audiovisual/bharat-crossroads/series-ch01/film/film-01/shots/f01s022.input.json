@@ -243,7 +243,7 @@
   {
    "beats": [
     12,
-    12
+    13
    ],
    "subject": "a broad river pouring through the open steel gates of a long barrage, plain unmarked piers, white spray and foam, wide water calm downstream, morning light, Punjab plain",
    "framing": "wide",
@@ -264,7 +264,7 @@
   },
   {
    "beats": [
-    13,
+    14,
     14
    ],
    "subject": "a snowbound Himalayan ridge in cold blue-grey light, an empty sandbagged post in the foreground, far below a new mountain road cut in zigzags with a line of army trucks climbing it",
@@ -308,102 +308,92 @@
  ],
  "peak": {
   "shot": 11,
-  "at": 39.0
+  "at": 38.9
  },
  "timing": [
   {
-   "end": 4.816,
+   "end": 4.894,
    "start": 0.85,
    "text": "His ledger is therefore neither hagiography nor indictment."
   },
   {
-   "start": 5.267,
-   "end": 6.115,
-   "text": "On Kashmir,",
-   "split": "position",
-   "unit_key": null
+   "end": 6.166,
+   "start": 5.345,
+   "text": "On Kashmir,"
   },
   {
-   "end": 8.474,
-   "start": 6.366,
+   "end": 8.575,
+   "start": 6.432,
    "text": "he achieved military stabilisation"
   },
   {
-   "start": 8.714,
-   "end": 12.98,
-   "text": "but accepted an international process that later governments would resist.",
+   "start": 8.83,
+   "end": 12.845,
+   "text": "but accepted an international process that later governments",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 13.432,
-   "end": 15.017,
-   "text": "On Hyderabad and Goa,",
+   "start": 13.394,
+   "end": 14.905,
+   "text": "would resist. On Hyderabad and Goa,",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 15.408,
-   "end": 16.941,
+   "start": 15.248,
+   "end": 16.762,
    "text": "he consolidated the Union",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 17.173,
-   "end": 21.921,
-   "text": "but left historical controversies over force, legitimacy,",
+   "start": 16.999,
+   "end": 21.724,
+   "text": "but left historical controversies over force, legitimacy, and aftermath.",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 23.869,
-   "start": 22.412,
-   "text": "and aftermath. On Korea and Congo,"
+   "end": 23.673,
+   "start": 22.115,
+   "text": "On Korea and Congo,"
   },
   {
-   "end": 27.651,
-   "start": 24.345,
+   "end": 27.423,
+   "start": 24.164,
    "text": "India gained diplomatic stature through UN roles."
   },
   {
-   "end": 29.676,
-   "start": 28.216,
+   "end": 29.461,
+   "start": 27.984,
    "text": "On Suez and Hungary,"
   },
   {
-   "end": 34.827,
-   "start": 30.223,
+   "end": 34.673,
+   "start": 30.008,
    "text": "non-alignment revealed both moral ambition and strategic inconsistency."
   },
   {
-   "start": 35.412,
-   "end": 36.976,
-   "text": "On the Indus Waters Treaty,",
-   "split": "position",
-   "unit_key": null
+   "end": 36.873,
+   "start": 35.285,
+   "text": "On the Indus Waters Treaty,"
   },
   {
-   "end": 41.034,
-   "start": 37.506,
+   "end": 40.943,
+   "start": 37.403,
    "text": "he accepted material compromise for durable risk reduction."
   },
   {
-   "start": 41.456,
-   "end": 42.152,
-   "text": "On China,",
-   "split": "position",
-   "unit_key": null
+   "end": 42.275,
+   "start": 41.551,
+   "text": "On China,"
   },
   {
-   "end": 46.813,
-   "start": 42.438,
+   "end": 47.16,
+   "start": 42.697,
    "text": "his policy ended in battlefield defeat and a deep strategic correction."
   }
  ],
- "length_s": 48.813,
- "breath_min": {
-  "seconds": 0.15,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 4.816-5.267 s, 8.474-8.714 s, 12.98-13.432 s, 15.017-15.408 s, 16.941-17.173 s, 34.827-35.412 s, 41.034-41.456 s inside unpunctuated clauses, measured on voice/f01s022.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
- }
+ "length_s": 49.16
 }

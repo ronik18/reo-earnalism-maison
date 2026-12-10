@@ -236,78 +236,64 @@
  ],
  "peak": {
   "shot": 10,
-  "at": 28.65
+  "at": 28.83
  },
  "timing": [
   {
-   "end": 1.482,
+   "end": 1.384,
    "start": 0.85,
    "text": "Still,"
   },
   {
-   "end": 3.37979,
-   "start": 1.64,
-   "text": "the pattern was becoming"
+   "end": 3.559,
+   "start": 1.829,
+   "text": "the pattern was becoming visible."
   },
   {
-   "start": 3.91552,
-   "end": 5.304,
-   "text": "visible. Nehru trusted law,",
-   "split": "position",
-   "unit_key": null
+   "end": 5.479,
+   "start": 4.069,
+   "text": "Nehru trusted law,"
   },
   {
-   "end": 8.1761,
-   "start": 5.748,
+   "end": 8.511,
+   "start": 6.007,
    "text": "but not always enough to forgo force."
   },
   {
-   "start": 8.62229,
-   "end": 13.0846,
-   "text": "He distrusted military blocs, but accepted Soviet diplomatic shielding.",
-   "split": "position",
-   "unit_key": null
+   "end": 13.503,
+   "start": 8.912,
+   "text": "He distrusted military blocs, but accepted Soviet diplomatic shielding."
   },
   {
-   "start": 13.6461,
-   "end": 15.536,
-   "text": "He believed in Asian fraternity,",
-   "split": "position",
-   "unit_key": null
+   "end": 15.904,
+   "start": 13.97,
+   "text": "He believed in Asian fraternity,"
   },
   {
-   "end": 17.792,
-   "start": 16.064,
+   "end": 18.163,
+   "start": 16.477,
    "text": "but faced war with China."
   },
   {
-   "end": 21.515,
-   "start": 18.348,
+   "end": 21.836,
+   "start": 18.716,
    "text": "He wanted Kashmir’s future to be morally defensible,"
   },
   {
-   "end": 24.5326,
-   "start": 21.908,
-   "text": "but the UN process hardened into stalemate. His"
+   "end": 24.979,
+   "start": 22.229,
+   "text": "but the UN process hardened into stalemate."
   },
   {
-   "start": 25.2344,
-   "end": 28.1802,
-   "text": "career did not fail because it lacked principles.",
-   "split": "position",
-   "unit_key": null
+   "end": 28.404,
+   "start": 25.545,
+   "text": "His career did not fail because it lacked principles."
   },
   {
-   "start": 28.6393,
-   "end": 31.785,
-   "text": "It suffered because principles had to cross terrain.",
-   "split": "position",
-   "unit_key": null
+   "end": 31.945,
+   "start": 28.822,
+   "text": "It suffered because principles had to cross terrain."
   }
  ],
- "length_s": 33.785,
- "breath_min": {
-  "seconds": 0.15,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.37979-3.91552 s, 8.1761-8.62229 s, 13.0846-13.6461 s, 24.5326-25.2344 s, 28.1802-28.6393 s inside unpunctuated clauses, measured on voice/f01s016.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
- }
+ "length_s": 33.945
 }

@@ -6,10 +6,6 @@
   "brass pins on the map (f01s008 force and pressure), now joined by an ink-blue mediating thread",
   "soldiers seen only from behind (f01s008 airlift), now guards at a compound gate in Korean snow"
  ],
- "breath_min": {
-  "seconds": 0.15,
-  "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 5.851-6.575 s, 8.819-9.507 s, 11.973-12.162 s, 24.56-25.148 s, 30.398-31.13 s inside unpunctuated clauses, measured on voice/f01s009.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
- },
  "shots": [
   {
    "beats": [
@@ -297,83 +293,75 @@
  ],
  "peak": {
   "shot": 10,
-  "at": 28.53
+  "at": 28.92
  },
- "length_s": 37.637,
+ "length_s": 37.828,
  "timing": [
   {
-   "end": 1.491,
+   "end": 1.495,
    "start": 0.85,
    "text": "Abroad,"
   },
   {
-   "end": 5.851,
-   "start": 1.927,
+   "end": 5.982,
+   "start": 1.931,
    "text": "Nehru sought room for India in a world that demanded alignment."
   },
   {
-   "start": 6.575,
-   "end": 8.819,
-   "text": "The Korean War gave him one such opening.",
-   "split": "position",
-   "unit_key": null
+   "end": 9.043,
+   "start": 6.526,
+   "text": "The Korean War gave him one such opening."
   },
   {
-   "start": 9.507,
-   "end": 11.973,
-   "text": "India did not join combat operations, but",
-   "split": "position",
-   "unit_key": null
+   "end": 12.011,
+   "start": 9.634,
+   "text": "India did not join combat operations,"
   },
   {
-   "start": 12.162,
-   "end": 16.455,
-   "text": "it played a prominent diplomatic role in prisoner-of-war repatriation,",
-   "split": "position",
-   "unit_key": null
+   "end": 16.488,
+   "start": 12.312,
+   "text": "but it played a prominent diplomatic role in prisoner-of-war repatriation,"
   },
   {
-   "end": 19.498,
-   "start": 16.912,
+   "end": 19.711,
+   "start": 16.945,
    "text": "chaired the Neutral Nations Repatriation Commission,"
   },
   {
-   "end": 21.45,
-   "start": 19.919,
+   "end": 21.746,
+   "start": 20.131,
    "text": "and supplied guard personnel."
   },
   {
-   "end": 24.56,
-   "start": 21.989,
+   "end": 24.944,
+   "start": 22.283,
    "text": "This was the Nehruvian method at its best:"
   },
   {
-   "start": 25.148,
-   "end": 26.435,
+   "start": 25.44,
+   "end": 26.814,
    "text": "present at the crisis,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 28.296,
-   "start": 26.886,
+   "end": 28.692,
+   "start": 27.265,
    "text": "useful to both sides,"
   },
   {
-   "end": 30.398,
-   "start": 28.756,
+   "end": 30.921,
+   "start": 29.152,
    "text": "not absorbed by either camp."
   },
   {
-   "start": 31.13,
-   "end": 33.258,
-   "text": "India could not yet command the world,",
-   "split": "position",
-   "unit_key": null
+   "end": 33.745,
+   "start": 31.313,
+   "text": "India could not yet command the world,"
   },
   {
-   "end": 35.637,
-   "start": 33.689,
+   "end": 35.828,
+   "start": 34.176,
    "text": "but it could mediate within it."
   }
  ]

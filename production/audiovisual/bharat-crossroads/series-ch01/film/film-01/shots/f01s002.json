@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s002",
   "spine": "India is born at midnight in rupture: Nehru's 'tryst' sentence promised freedom, but its own qualification, 'not wholly or in full measure', admitted the absences, amputations and unfinished business that came with it.",
-  "seconds": 46.248,
+  "seconds": 46.171,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 5.88,
+      "end": 5.939,
       "framing": "top-down",
       "camera": {
         "move": "push_in",
@@ -29,8 +29,8 @@
     },
     {
       "n": 2,
-      "start": 5.88,
-      "end": 10.607,
+      "start": 5.939,
+      "end": 10.535,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -56,8 +56,8 @@
     },
     {
       "n": 3,
-      "start": 10.607,
-      "end": 12.965,
+      "start": 10.535,
+      "end": 12.951,
       "framing": "wide from behind",
       "camera": {
         "move": "push_in",
@@ -81,8 +81,8 @@
     },
     {
       "n": 4,
-      "start": 12.965,
-      "end": 17.259,
+      "start": 12.951,
+      "end": 16.678,
       "framing": "medium close-up",
       "camera": {
         "move": "drift",
@@ -104,8 +104,8 @@
     },
     {
       "n": 5,
-      "start": 17.259,
-      "end": 23.114,
+      "start": 16.678,
+      "end": 22.677,
       "framing": "head-and-shoulders portrait",
       "camera": {
         "move": "none",
@@ -133,8 +133,8 @@
     },
     {
       "n": 6,
-      "start": 23.114,
-      "end": 26.492,
+      "start": 22.677,
+      "end": 26.163,
       "framing": "wide low angle",
       "camera": {
         "move": "none",
@@ -162,8 +162,8 @@
     },
     {
       "n": 7,
-      "start": 26.492,
-      "end": 30.416,
+      "start": 26.163,
+      "end": 30.037,
       "framing": "close-up insert",
       "camera": {
         "move": "push_in",
@@ -185,8 +185,8 @@
     },
     {
       "n": 8,
-      "start": 30.416,
-      "end": 35.708,
+      "start": 30.037,
+      "end": 35.362,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -213,8 +213,8 @@
     },
     {
       "n": 9,
-      "start": 35.708,
-      "end": 38.468,
+      "start": 35.362,
+      "end": 38.136,
       "framing": "medium",
       "camera": {
         "move": "drift",
@@ -238,8 +238,8 @@
     },
     {
       "n": 10,
-      "start": 38.468,
-      "end": 41.192,
+      "start": 38.136,
+      "end": 41.081,
       "framing": "close-up, low raking angle",
       "camera": {
         "move": "pull_out",
@@ -262,8 +262,8 @@
     },
     {
       "n": 11,
-      "start": 41.192,
-      "end": 44.548,
+      "start": 41.081,
+      "end": 44.471,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -285,8 +285,8 @@
     },
     {
       "n": 12,
-      "start": 44.548,
-      "end": 46.248,
+      "start": 44.471,
+      "end": 46.171,
       "framing": "medium wide",
       "camera": {
         "move": "drift",
@@ -309,7 +309,7 @@
   ],
   "peak": {
     "shot": 8,
-    "at": 34.765
+    "at": 34.34
   },
   "motifs": [
     "the Atlas Table from f01s001, now holding a map torn in two (the torn map, introduced)",
@@ -318,10 +318,10 @@
   ],
   "fidelity": "Checked against f01s002's text, f01s001's end (lamplit Atlas Table) and f01s003's opening (school atlases, daylight). Midnight light throughout shots 2-9 (14-15 August 1947): Parliament House colonnade, the Constituent Assembly chamber with members only from behind, a microphone and lectern, the Nehru pencil sketch on the quoted sentence (17.3-23.1 s), the tricolour over a crowd from behind (hosted: the flag lifting is the motion), oil lamps for 'the ceremonial light of that night'. The speech page is blank-faced (no legible text). The peak (shot 8, a half-lit chamber at 34.77 s, between 'full measure.' and 'He knew,') draws 'not wholly or in full measure' and is planted by the lectern and page (shots 4, 7). Absences and amputations are the torn map (no violence shown); 'unfinished business' an unfinished ink border. Tail: grey daylight through a window, the light f01s003 opens in. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 10.403-10.810 and 12.909-13.020; the split text 'he stood before | the Constituent Assembly' was moved one word from the even-rate guess; pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; shot 1 and 10 show torn paper as fragment/edge with no outline; shot 7 is a pen on a blank cream sheet (no pseudo-text) and no longer repeats shot 4's lectern composition.",
   "breath_min": {
-    "seconds": 0.11,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 10.403-10.81 s, 12.909-13.02 s inside unpunctuated clauses, measured on voice/f01s002.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.12,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 10.327-10.7426 s, 12.888-13.0136 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 44.248,
+  "speech_end": 44.171,
   "compute": {
     "stills": 11,
     "wan_shots": 0,
@@ -329,19 +329,5 @@
     "cu": 0,
     "hosted_shots": 1,
     "sketch_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:06+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "d45eb92753ea5689c212646c48b3f8fc87066eab791a192f06f1000bae7dc51a",
-    "input_sha256": "207391726155c19c857d9b329f86de114b753a331995a851af00387735c2c661",
-    "wan_shots": [],
-    "hosted_shots": [
-      6
-    ],
-    "sketch_shots": [
-      5
-    ]
   }
 }

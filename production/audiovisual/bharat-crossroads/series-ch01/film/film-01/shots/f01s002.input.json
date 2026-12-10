@@ -10,7 +10,7 @@
   {
    "beats": [
     0,
-    1
+    0
    ],
    "subject": "A hand-inked map on warm cream paper, ridge hachures, river lines and coast washes only, its edges ending in blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, torn roughly in two across its middle, the two pieces lying a finger's width apart on a wooden table under warm lamplight",
    "framing": "top-down",
@@ -32,8 +32,8 @@
   },
   {
    "beats": [
-    2,
-    2
+    1,
+    1
    ],
    "subject": "The circular colonnade of Parliament House, New Delhi, at midnight, pale columns lit gold by electric floodlight, a dense crowd gathered far below seen from behind, deep blue night sky",
    "framing": "wide",
@@ -58,8 +58,8 @@
   },
   {
    "beats": [
-    3,
-    3
+    2,
+    2
    ],
    "subject": "Inside the Constituent Assembly chamber at midnight, curved rows of green leather benches under a high dome, members seen from behind in white caps and pale coats, warm chandelier light",
    "framing": "wide from behind",
@@ -82,8 +82,8 @@
   },
   {
    "beats": [
-    4,
-    4
+    3,
+    3
    ],
    "subject": "A mid-century ribbon microphone on a polished wooden lectern in a lamplit chamber, a single blank sheet of paper beside it, the dark curve of the galleries behind",
    "framing": "medium close-up",
@@ -104,8 +104,8 @@
   },
   {
    "beats": [
-    5,
-    6
+    4,
+    5
    ],
    "subject": "Realistic graphite pencil portrait of Jawaharlal Nehru drawn stroke by stroke on aged cream paper from a public-domain photograph, labelled on screen as a pencil illustration",
    "framing": "head-and-shoulders portrait",
@@ -122,12 +122,13 @@
      "pencil on paper"
     ],
     "music": "midnight theme"
-   }
+   },
+   "cut_at": 16.678
   },
   {
    "beats": [
-    7,
-    7
+    6,
+    6
    ],
    "subject": "A large Indian tricolour flag lifting and unfurling in a night breeze on a tall pole above a dense crowd seen from behind, strings of electric bulbs glowing along a sandstone balustrade, deep blue sky",
    "framing": "wide low angle",
@@ -144,12 +145,13 @@
      "distant crowd murmur"
     ],
     "music": "midnight theme"
-   }
+   },
+   "cut_at": 22.677
   },
   {
    "beats": [
-    8,
-    8
+    7,
+    7
    ],
    "subject": "A steel pen lying across the margin of a cream sheet under the lectern lamp, ink-blue drop on the nib",
    "framing": "close-up insert",
@@ -170,8 +172,8 @@
   },
   {
    "beats": [
-    9,
-    10
+    8,
+    9
    ],
    "subject": "The great domed assembly chamber at midnight, only half of its curved benches lit by chandeliers and the other half falling into deep shadow, a single empty lectern at the centre",
    "framing": "wide",
@@ -197,8 +199,8 @@
   },
   {
    "beats": [
-    11,
-    11
+    10,
+    10
    ],
    "subject": "Rows of small oil lamps with bright flames along a sandstone balustrade at night, warm gold points of flame against a deep blue sky",
    "framing": "medium",
@@ -221,8 +223,8 @@
   },
   {
    "beats": [
-    12,
-    12
+    11,
+    11
    ],
    "subject": "Low raking light across the torn paper edge, fibres visible, the strip of dark wood between the halves, warm cream paper",
    "framing": "close-up, low raking angle",
@@ -244,8 +246,8 @@
   },
   {
    "beats": [
-    13,
-    14
+    12,
+    13
    ],
    "subject": "A half-finished fragment of hand-inked map on warm cream paper, river and ridge hachures, edges ending in blank paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, a single ink-blue line drawn only part of the way along the river, a steel dip pen resting at the line's open end beside an ink bottle, warm electric light",
    "framing": "close-up",
@@ -286,97 +288,91 @@
  ],
  "peak": {
   "shot": 8,
-  "at": 34.765
+  "at": 34.34
  },
  "timing": [
   {
-   "end": 4.463,
+   "end": 5.593,
    "start": 0.85,
-   "text": "Jawaharlal Nehru’s India was born not in calm"
+   "text": "Jawaharlal Nehru’s India was born not in calm but in rupture."
   },
   {
-   "start": 4.681,
-   "end": 5.542,
-   "text": "but in rupture.",
-   "split": "position"
+   "end": 10.327,
+   "start": 6.286,
+   "text": "At midnight on 14–15 August 1947, he stood before"
   },
   {
-   "start": 6.218,
-   "end": 10.403,
-   "text": "At midnight on 14–15 August 1947, he stood before",
-   "split": "position"
-  },
-  {
-   "start": 10.81,
-   "end": 12.909,
+   "start": 10.743,
+   "end": 12.888,
    "text": "the Constituent Assembly and gave",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 13.02,
-   "end": 16.956,
+   "start": 13.014,
+   "end": 16.532,
    "text": "a wounded civilisation its most memorable sentence:",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 17.562,
-   "end": 19.612,
+   "start": 16.681,
+   "end": 19.242,
    "text": "“At the stroke of the midnight hour,”",
-   "split": "position"
+   "split": "position",
+   "unit_key": null
   },
   {
-   "end": 22.828,
-   "start": 20.042,
+   "end": 22.493,
+   "start": 19.672,
    "text": "India would “awake to life and freedom.”"
   },
   {
-   "end": 26.244,
-   "start": 23.4,
+   "end": 25.915,
+   "start": 23.038,
    "text": "The phrase has often been remembered for its grandeur,"
   },
   {
-   "end": 30.128,
-   "start": 26.739,
+   "end": 29.731,
+   "start": 26.41,
    "text": "but the qualification that preceded it mattered just as much:"
   },
   {
-   "start": 30.703,
-   "end": 34.538,
+   "start": 30.343,
+   "end": 34.112,
    "text": "the pledge would be redeemed “not wholly or in full measure.”",
-   "split": "position"
+   "split": "position",
+   "unit_key": null
   },
   {
-   "start": 34.986,
-   "end": 35.588,
-   "text": "He knew,",
-   "split": "position"
+   "end": 35.192,
+   "start": 34.56,
+   "text": "He knew,"
   },
   {
-   "end": 38.181,
-   "start": 35.828,
+   "end": 37.848,
+   "start": 35.533,
    "text": "even in the ceremonial light of that night,"
   },
   {
-   "end": 41.108,
-   "start": 38.756,
+   "end": 40.811,
+   "start": 38.423,
    "text": "that freedom had arrived with absences,"
   },
   {
-   "end": 42.257,
-   "start": 41.276,
+   "end": 42.244,
+   "start": 41.352,
    "text": "amputations,"
   },
   {
-   "end": 44.248,
-   "start": 42.798,
+   "end": 44.171,
+   "start": 42.634,
    "text": "and unfinished business."
   }
  ],
- "length_s": 46.248,
+ "length_s": 46.171,
  "breath_min": {
-  "seconds": 0.11,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 10.403-10.81 s, 12.909-13.02 s inside unpunctuated clauses, measured on voice/f01s002.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.12,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 10.327-10.7426 s, 12.888-13.0136 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

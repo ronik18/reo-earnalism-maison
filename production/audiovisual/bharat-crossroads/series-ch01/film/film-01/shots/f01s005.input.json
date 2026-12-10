@@ -35,7 +35,7 @@
   {
    "beats": [
     1,
-    2
+    1
    ],
    "subject": "Storm clouds rolling over the snow peaks above the Kashmir Valley in autumn, the valley floor of poplars and paddy fields in shadow, shafts of light breaking through",
    "framing": "extreme wide",
@@ -53,8 +53,8 @@
   },
   {
    "beats": [
-    3,
-    3
+    2,
+    2
    ],
    "subject": "Chinar trees in red-gold autumn leaf along a Kashmir valley road under a grey sky",
    "framing": "wide",
@@ -75,8 +75,8 @@
   },
   {
    "beats": [
-    4,
-    4
+    3,
+    3
    ],
    "subject": "Far away on a winding mountain road in Kashmir, a line of trucks and armed men seen from behind at great distance, dust in autumn light",
    "framing": "extreme wide",
@@ -98,8 +98,8 @@
   },
   {
    "beats": [
-    5,
-    5
+    4,
+    4
    ],
    "subject": "A fragment of a map with ridges and valleys hand-inked on warm cream paper, edges fading to blank paper, ink-blue arrows drawn from the west along the valleys toward the centre, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper",
    "framing": "top-down",
@@ -121,7 +121,7 @@
   },
   {
    "beats": [
-    6,
+    5,
     6
    ],
    "subject": "A Maharaja's lakeside palace in Srinagar of the mid-century, pale stone terraces stepping down to still water, chinar trees, misty autumn light, terraces deserted",
@@ -180,8 +180,7 @@
      "aircraft engines"
     ],
     "music": "storm strings"
-   },
-   "cut_at": 26.95
+   }
   },
   {
    "beats": [
@@ -345,105 +344,105 @@
  ],
  "peak": {
   "shot": 11,
-  "at": 43.3
+  "at": 43.85
  },
  "timing": [
   {
-   "end": 4.032,
+   "end": 5.378,
    "start": 0.85,
    "text": "Yet architecture is tested not by drawings but by storms."
   },
   {
-   "start": 4.267,
-   "end": 5.326,
-   "text": "The first storm came",
-   "split": "position"
+   "end": 10.741,
+   "start": 5.922,
+   "text": "The first storm came almost immediately in Kashmir. In India's account,"
   },
   {
-   "start": 5.902,
-   "end": 9.112,
-   "text": "almost immediately in Kashmir. In India's account,",
-   "split": "position"
+   "start": 10.991,
+   "end": 12.894,
+   "text": "in October 1947,",
+   "split": "position",
+   "unit_key": null
   },
   {
-   "end": 10.684,
-   "start": 9.528,
-   "text": "in October 1947,"
-  },
-  {
-   "end": 12.817,
-   "start": 10.86,
+   "end": 14.369,
+   "start": 13.236,
    "text": "tribal fighters and"
   },
   {
-   "start": 13.147,
-   "end": 17.776,
+   "start": 14.46,
+   "end": 19.422,
    "text": "Pakistani-supported forces entered Jammu and Kashmir. In India's account,",
-   "split": "position"
+   "split": "position",
+   "unit_key": null
   },
   {
-   "end": 20.871,
-   "start": 18.155,
-   "text": "Maharaja Hari Singh, who had delayed"
+   "start": 19.616,
+   "end": 21.044,
+   "text": "Maharaja Hari Singh,",
+   "split": "position",
+   "unit_key": null
   },
   {
-   "start": 21.119,
-   "end": 24.039,
+   "end": 22.139,
+   "start": 21.377,
+   "text": "who had delayed"
+  },
+  {
+   "start": 22.195,
+   "end": 24.304,
    "text": "choosing between India and Pakistan,",
-   "split": "position"
+   "split": "position",
+   "unit_key": null
   },
   {
-   "start": 24.289,
-   "end": 26.769,
-   "text": "signed the Instrument of Accession to India.",
-   "split": "position"
+   "end": 27.258,
+   "start": 24.666,
+   "text": "signed the Instrument of Accession to India."
   },
   {
-   "start": 27.322,
-   "end": 29.582,
-   "text": "Indian troops were flown into the Valley.",
-   "split": "position"
+   "end": 30.069,
+   "start": 27.788,
+   "text": "Indian troops were flown into the Valley."
   },
   {
-   "end": 34.684,
-   "start": 30.148,
+   "end": 35.195,
+   "start": 30.626,
    "text": "A war began before either country had properly learned the habits of statehood."
   },
   {
-   "start": 35.254,
-   "end": 38.331,
-   "text": "The Indian decision to take the matter to the United Nations",
-   "split": "position"
+   "end": 38.871,
+   "start": 35.696,
+   "text": "The Indian decision to take the matter to the United Nations"
   },
   {
-   "start": 38.627,
-   "end": 43.56,
+   "start": 38.996,
+   "end": 44.122,
    "text": "placed Kashmir inside an international frame from which it never fully emerged.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 44.154,
-   "end": 47.762,
-   "text": "Security Council Resolution 47 of 1948 recommended the",
-   "split": "position"
+   "end": 49.089,
+   "start": 45.314,
+   "text": "Security Council Resolution 47 of 1948 recommended the"
   },
   {
-   "start": 48.09,
-   "end": 53.549,
+   "start": 49.435,
+   "end": 54.919,
    "text": "withdrawal of tribesmen and Pakistani nationals who had entered the state to fight,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 57.741,
-   "start": 54.128,
+   "end": 58.875,
+   "start": 55.454,
    "text": "followed by steps toward demilitarisation and a plebiscite."
   }
  ],
- "length_s": 59.741,
+ "length_s": 60.875,
  "breath_min": {
-  "seconds": 0.15,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 38.331-38.627 s, 47.762-48.09 s inside unpunctuated clauses, measured on voice/f01s005.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.05,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 14.3691-14.4604 s, 22.1391-22.195 s, 38.8707-38.996 s, 49.0888-49.4352 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

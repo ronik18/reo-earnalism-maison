@@ -32,7 +32,7 @@
   {
    "beats": [
     1,
-    2
+    1
    ],
    "subject": "a vast crowd dressed in white seen from far behind lining a broad New Delhi avenue, a slow procession far ahead in the haze, grey morning light",
    "framing": "wide",
@@ -53,12 +53,13 @@
      "hushed crowd"
     ],
     "music": "lament"
-   }
+   },
+   "cut_at": 2.317
   },
   {
    "beats": [
-    3,
-    4
+    2,
+    2
    ],
    "subject": "the great snow peaks of the Himalaya at a cold dawn, long ridges fading into blue haze, cold blue-grey light",
    "framing": "wide",
@@ -78,12 +79,13 @@
      "mountain wind"
     ],
     "music": "cold drone"
-   }
+   },
+   "cut_at": 8.316
   },
   {
    "beats": [
-    5,
-    6
+    3,
+    4
    ],
    "subject": "a still mountain lake in the Kashmir valley at dawn, a wooden shikara boat moored at the edge, mist on the water, snow peaks beyond",
    "framing": "wide",
@@ -106,8 +108,8 @@
   },
   {
    "beats": [
-    7,
-    8
+    5,
+    6
    ],
    "subject": "a wide slow river crossing the flat Punjab plain, the far bank low on the horizon lined with poplars, pale morning light",
    "framing": "wide",
@@ -130,8 +132,8 @@
   },
   {
    "beats": [
-    9,
-    11
+    7,
+    8
    ],
    "subject": "a vast brown high-altitude plain of bare dry ground under a pale sky, a still salt lake, far low ridges",
    "framing": "wide",
@@ -154,8 +156,8 @@
   },
   {
    "beats": [
-    12,
-    12
+    9,
+    9
    ],
    "subject": "the circular colonnade of Parliament House in New Delhi under heavy grey monsoon clouds, the long curve of pale columns, the lawn empty",
    "framing": "wide",
@@ -176,8 +178,8 @@
   },
   {
    "beats": [
-    13,
-    13
+    10,
+    10
    ],
    "subject": "an empty square before a colonnaded building at midnight, strings of small lights still hanging between the columns, the tricolour high on its staff against the night sky",
    "framing": "wide",
@@ -198,8 +200,8 @@
   },
   {
    "beats": [
-    14,
-    15
+    11,
+    11
    ],
    "subject": "an open plain blank-ruled ledger on a wooden desk under a brass desk light between two empty chairs, one drawn in and one pushed back, a folded white cotton cap on the near chair",
    "framing": "close-up",
@@ -241,113 +243,79 @@
  ],
  "peak": {
   "shot": 9,
-  "at": 29.2
+  "at": 30.39
  },
  "timing": [
   {
-   "end": 3.65,
+   "end": 2.116,
    "start": 0.85,
    "text": "On 27 May 1964, Nehru died."
   },
   {
-   "start": 3.978,
-   "end": 4.821,
-   "text": "The country mourned",
+   "start": 2.32,
+   "end": 8.268,
+   "text": "The country mourned not simply a prime minister but a founding presence.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 5.399,
-   "end": 8.149,
-   "text": "not simply a prime minister but a founding presence.",
+   "start": 8.599,
+   "end": 11.328,
+   "text": "In the north, the mountains remained.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 8.527,
-   "end": 9.946,
-   "text": "In the north,",
-   "split": "position",
-   "unit_key": null
+   "end": 12.728,
+   "start": 11.553,
+   "text": "In the west,"
   },
   {
-   "end": 11.169,
-   "start": 10.43,
-   "text": "the mountains remained."
-  },
-  {
-   "start": 11.401,
-   "end": 12.616,
-   "text": "In the west,",
-   "split": "position",
-   "unit_key": null
-  },
-  {
-   "end": 13.837,
-   "start": 13.13,
+   "end": 15.277,
+   "start": 13.242,
    "text": "Kashmir remained."
   },
   {
-   "start": 14.106,
-   "end": 15.161,
-   "text": "Across the rivers,",
-   "split": "position",
-   "unit_key": null
+   "end": 16.834,
+   "start": 15.773,
+   "text": "Across the rivers,"
   },
   {
-   "end": 16.738,
-   "start": 15.685,
+   "end": 18.495,
+   "start": 17.357,
    "text": "Pakistan remained."
   },
   {
-   "start": 16.983,
-   "end": 18.123,
-   "text": "Beyond the",
-   "split": "position",
-   "unit_key": null
+   "end": 20.374,
+   "start": 19.085,
+   "text": "Beyond the Himalaya,"
   },
   {
-   "start": 18.605,
-   "end": 19.738,
-   "text": "Himalaya,",
-   "split": "position",
-   "unit_key": null
-  },
-  {
-   "end": 21.224,
-   "start": 20.273,
+   "end": 22.038,
+   "start": 20.876,
    "text": "China remained."
   },
   {
-   "start": 21.806,
-   "end": 23.262,
-   "text": "The institutions Nehru had",
-   "split": "position",
-   "unit_key": null
+   "end": 24.159,
+   "start": 22.638,
+   "text": "The institutions Nehru had"
   },
   {
-   "start": 23.389,
-   "end": 28.195,
+   "start": 24.279,
+   "end": 29.397,
    "text": "built would now be tested by men who had not stood at midnight in 1947,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 31.446,
-   "start": 28.664,
-   "text": "men who inherited not the dream’s first music"
-  },
-  {
-   "start": 31.832,
-   "end": 33.426,
-   "text": "but its unfinished accounts.",
-   "split": "position",
-   "unit_key": null
+   "end": 34.782,
+   "start": 29.806,
+   "text": "men who inherited not the dream’s first music but its unfinished accounts."
   }
  ],
- "length_s": 35.426,
+ "length_s": 36.782,
  "breath_min": {
-  "seconds": 0.12,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.65-3.978 s, 4.821-5.399 s, 8.149-8.527 s, 11.169-11.401 s, 13.837-14.106 s, 16.738-16.983 s, 18.123-18.605 s, 21.224-21.806 s, 23.262-23.389 s, 31.446-31.832 s inside unpunctuated clauses, measured on voice/f01s025.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.11,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 24.1591-24.2788 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

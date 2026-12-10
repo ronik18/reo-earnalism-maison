@@ -301,84 +301,78 @@
  ],
  "peak": {
   "shot": 11,
-  "at": 37.4
+  "at": 37.36
  },
  "timing": [
   {
-   "end": 4.983,
+   "end": 4.947,
    "start": 0.85,
-   "text": "Yet a fair verdict cannot reduce Nehru to 1962."
+   "text": "Yet a fair verdict cannot reduce Nehru to 1962. His tenure"
   },
   {
-   "start": 5.619,
-   "end": 8.565,
-   "text": "His tenure created diplomatic habits that endured:",
+   "start": 5.538,
+   "end": 8.595,
+   "text": "created diplomatic habits that endured:",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 9.126,
-   "end": 11.233,
+   "start": 9.098,
+   "end": 11.189,
    "text": "suspicion of alliance entanglement,",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 11.52,
-   "end": 13.494,
-   "text": "belief in strategic autonomy,",
-   "split": "position",
-   "unit_key": null
+   "end": 13.601,
+   "start": 11.674,
+   "text": "belief in strategic autonomy,"
   },
   {
-   "end": 16.737,
-   "start": 13.974,
+   "end": 16.841,
+   "start": 13.977,
    "text": "preference for negotiated settlement where possible,"
   },
   {
-   "end": 21.879,
-   "start": 17.222,
+   "end": 21.909,
+   "start": 17.198,
    "text": "willingness to use force for territorial consolidation where deemed necessary,"
   },
   {
-   "end": 25.27,
-   "start": 22.349,
+   "end": 25.273,
+   "start": 22.379,
    "text": "and investment in international legitimacy."
   },
   {
-   "end": 28.009,
-   "start": 25.874,
+   "end": 27.977,
+   "start": 25.893,
    "text": "He left unresolved disputes,"
   },
   {
-   "end": 32.18,
-   "start": 28.472,
+   "end": 32.075,
+   "start": 28.44,
    "text": "but he also left an India that had survived Partition,"
   },
   {
-   "end": 34.638,
-   "start": 32.676,
+   "end": 34.524,
+   "start": 32.571,
    "text": "integrated most princely states,"
   },
   {
-   "end": 36.935,
-   "start": 35.125,
+   "end": 36.896,
+   "start": 35.011,
    "text": "built parliamentary institutions,"
   },
   {
-   "end": 39.572,
-   "start": 37.36,
+   "end": 39.455,
+   "start": 37.321,
    "text": "spoken beyond its material power,"
   },
   {
-   "end": 44.405,
-   "start": 39.932,
+   "end": 44.395,
+   "start": 39.815,
    "text": "and begun to define itself as neither camp follower nor hermit state."
   }
  ],
- "length_s": 46.405,
- "breath_min": {
-  "seconds": 0.15,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 4.983-5.619 s, 8.565-9.126 s, 11.233-11.52 s inside unpunctuated clauses, measured on voice/f01s021.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
- }
+ "length_s": 46.395
 }

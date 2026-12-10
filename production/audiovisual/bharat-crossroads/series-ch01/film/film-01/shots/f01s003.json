@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s003",
   "spine": "The India Nehru inherited was still in pieces: Partition, refugee columns, a divided army, undecided princely states, Kashmir, Junagadh, Hyderabad and the Portuguese enclaves; the republic was proclaimed before the state had gathered itself.",
-  "seconds": 51.465,
+  "seconds": 52.038,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 5.981,
+      "end": 5.998,
       "framing": "medium close-up",
       "camera": {
         "move": "push_in",
@@ -28,8 +28,8 @@
     },
     {
       "n": 2,
-      "start": 5.981,
-      "end": 9.599,
+      "start": 5.998,
+      "end": 9.918,
       "framing": "top-down",
       "camera": {
         "move": "drift",
@@ -52,8 +52,8 @@
     },
     {
       "n": 3,
-      "start": 9.599,
-      "end": 13.669,
+      "start": 9.918,
+      "end": 13.772,
       "framing": "wide from behind",
       "camera": {
         "move": "none",
@@ -78,8 +78,8 @@
     },
     {
       "n": 4,
-      "start": 13.669,
-      "end": 16.846,
+      "start": 13.772,
+      "end": 16.966,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -102,8 +102,8 @@
     },
     {
       "n": 5,
-      "start": 16.846,
-      "end": 21.462,
+      "start": 16.966,
+      "end": 21.922,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -125,8 +125,8 @@
     },
     {
       "n": 6,
-      "start": 21.462,
-      "end": 26.383,
+      "start": 21.922,
+      "end": 27.659,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -148,8 +148,8 @@
     },
     {
       "n": 7,
-      "start": 26.383,
-      "end": 30.478,
+      "start": 27.659,
+      "end": 31.835,
       "framing": "top-down",
       "camera": {
         "move": "push_in",
@@ -173,8 +173,8 @@
     },
     {
       "n": 8,
-      "start": 30.478,
-      "end": 35.555,
+      "start": 31.835,
+      "end": 36.535,
       "framing": "slanted close-up",
       "camera": {
         "move": "drift",
@@ -196,8 +196,8 @@
     },
     {
       "n": 9,
-      "start": 35.555,
-      "end": 40.696,
+      "start": 36.535,
+      "end": 41.457,
       "framing": "top-down",
       "camera": {
         "move": "pull_out",
@@ -224,8 +224,8 @@
     },
     {
       "n": 10,
-      "start": 40.696,
-      "end": 44.986,
+      "start": 41.457,
+      "end": 45.642,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -238,7 +238,7 @@
       "subject": "A whitewashed Portuguese colonial church facade with red-tiled roofs above a sunlit Goan street of laterite walls and coconut palms of the mid-century",
       "bible_refs": [],
       "sound": {
-        "vo": "Daman, and Diu remained under Portuguese rule.",
+        "vo": "Daman, and Diu remained under Portuguese rule. The republic",
         "sfx": [
           "church bell"
         ],
@@ -249,8 +249,8 @@
     },
     {
       "n": 11,
-      "start": 44.986,
-      "end": 49.765,
+      "start": 45.642,
+      "end": 50.338,
       "framing": "top-down",
       "camera": {
         "move": "push_in",
@@ -264,7 +264,7 @@
       "subject": "On the atlas table, loose torn pieces of a hand-inked map scattered beside a nearly assembled sheet, brass dividers, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm late light",
       "bible_refs": [],
       "sound": {
-        "vo": "The republic had been proclaimed before the state had fully gathered itself.",
+        "vo": "had been proclaimed before the state had fully gathered itself.",
         "sfx": [],
         "music": "low drone"
       },
@@ -273,8 +273,8 @@
     },
     {
       "n": 12,
-      "start": 49.765,
-      "end": 51.465,
+      "start": 50.338,
+      "end": 52.038,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -298,7 +298,7 @@
   ],
   "peak": {
     "shot": 9,
-    "at": 38.3
+    "at": 39.16
   },
   "motifs": [
     "the torn map from f01s002, now torn along two lines",
@@ -307,26 +307,15 @@
   ],
   "fidelity": "Checked against f01s003's text, f01s002's end (grey daylight over the unfinished map) and f01s004's opening (Nehru as prime minister). Daylight run from shot 1 to shot 9, lamplight at the peak, dusk in the tail. Refugees only from behind and far away (hosted: the moving column is the point), no violence; the army's division as two equal rows of helmets and rifles; princely states as a guarded gateway seen from far away and a patchwork map; Kashmir as bare uncoloured paper ('undecided'); Junagadh as a coastal state with a thread across the sea, the book's words only ('chosen Pakistan despite geography'); Hyderabad (peak shot 9, 38.3 s) as a teal region ringed by ochre ('in the middle of the Indian Union'), planted by the patchwork map (shot 7); Goa as a Portuguese church street. No lettering, no names on maps, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pause 13.600-13.739; pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; maps are fragments with edges fading to blank paper (no outline of India or any border; the teal patch is soft-edged wash with no ink outline); shot 5 shows two rows with a bare aisle, not 'equal' rows (the division was unequal); shot 4 shows stacked earthen water pots instead of a religion-specific shrine. Tail at dusk and f01s004's morning opener: a deliberate passing of time to the Delhi offices, recorded for root.",
   "breath_min": {
-    "seconds": 0.13,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 13.6-13.739 s inside unpunctuated clauses, measured on voice/f01s003.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.07,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 13.7339-13.8104 s, 45.3532-45.9303 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 49.465,
+  "speech_end": 50.038,
   "compute": {
     "stills": 12,
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
     "hosted_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:07+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "4893d4c5b412c8157f5459cce28bf3a37ec33b2135af0160067cd38cafcd42f8",
-    "input_sha256": "2b4f7a1806f73c687dbb23be27b03af66df7598de7b5490428fce77718ff8306",
-    "wan_shots": [],
-    "hosted_shots": [
-      3
-    ]
   }
 }

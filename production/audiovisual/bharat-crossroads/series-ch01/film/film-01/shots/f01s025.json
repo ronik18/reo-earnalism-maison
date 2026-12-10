@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s025",
   "spine": "Nehru died on 27 May 1964; the mountains, Kashmir, Pakistan and China remained, and his institutions passed to men who inherited not the dream's first music but its unfinished accounts.",
-  "seconds": 35.426,
+  "seconds": 36.782,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 3.814,
+      "end": 2.317,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -28,8 +28,8 @@
     },
     {
       "n": 2,
-      "start": 3.814,
-      "end": 8.338,
+      "start": 2.317,
+      "end": 8.316,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -55,8 +55,8 @@
     },
     {
       "n": 3,
-      "start": 8.338,
-      "end": 11.285,
+      "start": 8.316,
+      "end": 11.441,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -81,8 +81,8 @@
     },
     {
       "n": 4,
-      "start": 11.285,
-      "end": 13.971,
+      "start": 11.441,
+      "end": 15.525,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -106,8 +106,8 @@
     },
     {
       "n": 5,
-      "start": 13.971,
-      "end": 16.861,
+      "start": 15.525,
+      "end": 18.79,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -131,8 +131,8 @@
     },
     {
       "n": 6,
-      "start": 16.861,
-      "end": 21.515,
+      "start": 18.79,
+      "end": 22.338,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -156,8 +156,8 @@
     },
     {
       "n": 7,
-      "start": 21.515,
-      "end": 23.325,
+      "start": 22.338,
+      "end": 24.219,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -179,8 +179,8 @@
     },
     {
       "n": 8,
-      "start": 23.325,
-      "end": 28.43,
+      "start": 24.219,
+      "end": 29.602,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -202,8 +202,8 @@
     },
     {
       "n": 9,
-      "start": 28.43,
-      "end": 33.726,
+      "start": 29.602,
+      "end": 35.082,
       "framing": "close-up",
       "camera": {
         "move": "none",
@@ -232,8 +232,8 @@
     },
     {
       "n": 10,
-      "start": 33.726,
-      "end": 35.426,
+      "start": 35.082,
+      "end": 36.782,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -256,7 +256,7 @@
   ],
   "peak": {
     "shot": 9,
-    "at": 29.2
+    "at": 30.39
   },
   "motifs": [
     "the red rose (f01s024's vase), now laid on a folded white cloth",
@@ -265,26 +265,15 @@
   ],
   "fidelity": "Checked against f01s025's text and the neighbours f01s024 (his last years) and f01s026 (the silence after the mourning, the question of Shastri): Nehru's death is a rose on a white cloth and a crowd seen from behind (no body, no bier, no face); the four 'remained' lines are four landscapes with no borders, troops or claims drawn (Kashmir is a lake with a shikara, Pakistan only a river's far bank, China a brown high-altitude plain beyond the ridges, snowless, a still salt lake (distinct from the cold blue-grey ridges of shot 3)): no on-screen claim beyond the book's words; the institutions are Parliament under clouds; 'men who had not stood at midnight in 1947' is the empty midnight square (memory, dissolves); the inheritance is one forearm in a white cotton sleeve pushing a blank-ruled ledger toward a second pair of hands resting still (no faces; the second pair is not identified as anyone). No lettering or numerals (the date is only spoken). Light: grey morning, cold landscapes, grey Parliament, night memory, warm lamp; the tail stays in the dark room with one lamp, which f01s026 opens into as night over Delhi. Timing: breath_min 0.12 by grant_breath.py: the measured breaths plus one -30 dB pause 23.262-23.389 s (0.127 s, inside 'The institutions Nehru had | built ...', the only pause that keeps the shot under 6 s with the largest floor); even-rate placement, up to about 1 s. Peak at 29.2 s (82%) on 'men who inherited', hosted, planted by Parliament and the midnight memory; music silence.",
   "breath_min": {
-    "seconds": 0.12,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.65-3.978 s, 4.821-5.399 s, 8.149-8.527 s, 11.169-11.401 s, 13.837-14.106 s, 16.738-16.983 s, 18.123-18.605 s, 21.224-21.806 s, 23.262-23.389 s, 31.446-31.832 s inside unpunctuated clauses, measured on voice/f01s025.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.11,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 24.1591-24.2788 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 33.426,
+  "speech_end": 34.782,
   "compute": {
     "stills": 10,
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
     "hosted_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:15+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "8442cd6711abdf4257af4631aa5996b16b32d88bed145c1af822ae5252d0c1d6",
-    "input_sha256": "14de02e90608bbcc6a82aaa23767b5efe1142934a9555aa00fe7138548a405b2",
-    "wan_shots": [],
-    "hosted_shots": [
-      9
-    ]
   }
 }

@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s024",
   "spine": "In his last years Nehru aged quickly: still in office, still heard and visited, but the man who had announced India's awakening to freedom now watched it wake to vulnerability.",
-  "seconds": 27.42,
+  "seconds": 27.975,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 5.756,
+      "end": 5.822,
       "framing": "close-up",
       "camera": {
         "move": "none",
@@ -34,8 +34,8 @@
     },
     {
       "n": 2,
-      "start": 5.756,
-      "end": 9.053,
+      "start": 5.822,
+      "end": 9.213,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -57,8 +57,8 @@
     },
     {
       "n": 3,
-      "start": 9.053,
-      "end": 11.769,
+      "start": 9.213,
+      "end": 12.134,
       "framing": "medium shot",
       "camera": {
         "move": "pull_out",
@@ -82,8 +82,8 @@
     },
     {
       "n": 4,
-      "start": 11.769,
-      "end": 14.271,
+      "start": 12.134,
+      "end": 14.704,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -107,8 +107,8 @@
     },
     {
       "n": 5,
-      "start": 14.271,
-      "end": 16.352,
+      "start": 14.704,
+      "end": 16.858,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -132,8 +132,8 @@
     },
     {
       "n": 6,
-      "start": 16.352,
-      "end": 18.245,
+      "start": 16.858,
+      "end": 18.796,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -155,8 +155,8 @@
     },
     {
       "n": 7,
-      "start": 18.245,
-      "end": 22.337,
+      "start": 18.796,
+      "end": 22.983,
       "framing": "wide",
       "camera": {
         "move": "none",
@@ -186,8 +186,8 @@
     },
     {
       "n": 8,
-      "start": 22.337,
-      "end": 25.72,
+      "start": 22.983,
+      "end": 26.275,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -212,8 +212,8 @@
     },
     {
       "n": 9,
-      "start": 25.72,
-      "end": 27.42,
+      "start": 26.275,
+      "end": 27.975,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -236,7 +236,7 @@
   ],
   "peak": {
     "shot": 7,
-    "at": 20.5
+    "at": 21.0
   },
   "motifs": [
     "Nehru's office: the desk with an open file, uncapped pen, the chair drawn out and a red rose (a different object from the cap of f01s026 and the objects for other figures), whose light changes from warm to cold inside one scene",
@@ -244,11 +244,7 @@
     "Raisina Hill and Parliament (f01s021's colonnade), now the Lok Sabha chamber and the Secretariat domes at a cold dawn"
   ],
   "fidelity": "Checked against f01s024's text and the neighbours f01s023 (temperament) and f01s025 (his death, 27 May 1964): Nehru appears only as the pencil sketch from a 1960s public-domain photograph (shot 1); objects stand for him afterwards (his desk with the chair drawn out, an open file and uncapped pen, the red rose he wore; no empty-chair vacancy claim in shot 2, so 'had not removed him from office' is not contradicted); 'altered the light around him' is literal: the office's light from warm to cold (shots 2-3, shot 3 restating shot 2's words with only the light changed; draw it from shot 2's prompt and seed at the still step); Parliament, visitors and files are literal; the memory of 'India awakening to freedom' is a night crowd far off, backs to us, tricolours held aloft before a floodlit colonnade (no claim of a flag-raising or an hour), bracketed by dissolves as the memory layer; 'wake to vulnerability' a cold grey dawn on Raisina Hill. No generated face, no lettering or numerals (flags without text, files plain). L2 advice: the memory insert flips layers twice in 4 s by design. Light: late-afternoon warm turning cold, night memory, grey dawn; the tail's grey dawn and the rose hand to f01s025's opening rose. Timing: breath_min 0.15 by grant_breath.py on the timing file's measured breaths; even-rate placement in split rows, up to about 1 s. Peak at 20.5 s (75%), hosted memory shot, planted by the sketch of the man (shot 1); music silence under the distant crowd.",
-  "breath_min": {
-    "seconds": 0.15,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 5.451-6.061 s, 9.472-9.622 s, 11.427-12.111 s, 14.106-14.435 s, 16.14-16.563 s, 17.963-18.526 s, 18.741-18.911 s, 22.226-22.447 s inside unpunctuated clauses, measured on voice/f01s024.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
-  },
-  "speech_end": 25.42,
+  "speech_end": 25.975,
   "compute": {
     "stills": 8,
     "wan_shots": 0,
@@ -256,19 +252,5 @@
     "cu": 0,
     "hosted_shots": 1,
     "sketch_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:15+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "cdbeb9e18488f7dbbc1e57db7c1087e293ff8962e32f9ae8cf7ed0a2b74710cb",
-    "input_sha256": "2bf0ff5e409f9d3b4549395b7da0c69341bac28600250c74b390c26d2849aa3d",
-    "wan_shots": [],
-    "hosted_shots": [
-      7
-    ],
-    "sketch_shots": [
-      1
-    ]
   }
 }

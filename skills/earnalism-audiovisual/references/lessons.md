@@ -43,6 +43,7 @@ shot cache keys.
 ## Timing
 - Cut only in a measured pause. A pause shorter than 0.15 s at -38 dB is cut only under a recorded `breath_min` (0.05-0.15,
   `grant_breath.py`); where a pause is long enough but its middle leaves a shot a few milliseconds over 6 s, set `cut_at`.
+- A regenerated narration voids every plan: run `scene-timing` (stale `voice_sha256`), then `software/scripts/retime_rows.py SCENE --write` (old shot starts mapped to the nearest legal new start, cuts only in measured pauses, `cut_at` and whole-beat shifts to keep every non-Wan shot under 6 s and the peak shot over 4 s, peak second carried to the same words), then `plan-shots`; a shot whose own words run past 6 s with no pause needs a new shot or a Wan beat. Approval still needs an independent reviewer.
 - Split rows put their words at an even rate: pictures may sit about 1 s off their words; the fidelity note says so.
 - The peak sits at 70-85 % of the scene on a word or a measured pause (so the music silence falls on it), is at least 4 s long,
   and is planted by an earlier shot. When the real turn lies outside the window, keep the best in-window beat and note it.

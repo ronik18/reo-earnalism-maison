@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s023",
   "spine": "Nehru's achievements and failures came from one temperament: law, anti-colonialism, centralisation and suspicion of militarism each gave India something and each cost it something.",
-  "seconds": 47.634,
+  "seconds": 48.858,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 3.42,
+      "end": 3.411,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -28,8 +28,8 @@
     },
     {
       "n": 2,
-      "start": 3.42,
-      "end": 8.001,
+      "start": 3.411,
+      "end": 8.145,
       "framing": "close-up",
       "camera": {
         "move": "none",
@@ -57,8 +57,8 @@
     },
     {
       "n": 3,
-      "start": 8.001,
-      "end": 11.719,
+      "start": 8.145,
+      "end": 11.848,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -81,8 +81,8 @@
     },
     {
       "n": 4,
-      "start": 11.719,
-      "end": 16.202,
+      "start": 11.848,
+      "end": 16.433,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -106,8 +106,8 @@
     },
     {
       "n": 5,
-      "start": 16.202,
-      "end": 19.897,
+      "start": 16.433,
+      "end": 20.477,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -131,8 +131,8 @@
     },
     {
       "n": 6,
-      "start": 19.897,
-      "end": 24.566,
+      "start": 20.477,
+      "end": 25.128,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -154,8 +154,8 @@
     },
     {
       "n": 7,
-      "start": 24.566,
-      "end": 27.547,
+      "start": 25.128,
+      "end": 28.124,
       "framing": "insert",
       "camera": {
         "move": "drift",
@@ -178,8 +178,8 @@
     },
     {
       "n": 8,
-      "start": 27.547,
-      "end": 31.361,
+      "start": 28.124,
+      "end": 31.971,
       "framing": "medium shot",
       "camera": {
         "move": "pull_out",
@@ -202,8 +202,8 @@
     },
     {
       "n": 9,
-      "start": 31.361,
-      "end": 35.269,
+      "start": 31.971,
+      "end": 35.926,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -225,8 +225,8 @@
     },
     {
       "n": 10,
-      "start": 35.269,
-      "end": 40.733,
+      "start": 35.926,
+      "end": 41.668,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -254,8 +254,8 @@
     },
     {
       "n": 11,
-      "start": 40.733,
-      "end": 45.934,
+      "start": 41.668,
+      "end": 47.158,
       "framing": "medium shot",
       "camera": {
         "move": "pull_out",
@@ -280,8 +280,8 @@
     },
     {
       "n": 12,
-      "start": 45.934,
-      "end": 47.634,
+      "start": 47.158,
+      "end": 48.858,
       "framing": "close-up",
       "camera": {
         "move": "drift",
@@ -306,7 +306,7 @@
   ],
   "peak": {
     "shot": 10,
-    "at": 37.6
+    "at": 38.35
   },
   "motifs": [
     "the brass balance scale (level in f01s021, tipped in f01s022), now with its pans hanging almost level (a blank-faced coin against a dark stone) as the verdict stays divided",
@@ -315,26 +315,15 @@
   ],
   "fidelity": "Checked against f01s023's text and the neighbours f01s022 (the ledger) and f01s024 (the final years): each 'gave ... ; it also ...' pair is a pair of pictures: law = an international court, law lacking enforcement = a lone boundary post on a bare plateau; anti-colonialism = a row of delegates' desks with small plain cloth flags, every seat empty (no named conference claimed), the older lens of empire = a Victorian lens on a colonial survey map, new power realities = a changed hand-inked fragment with new roads and airstrips over an old sepia one (no frontier line); centralisation = one desk holding every file, less friction = an empty corridor to one lit door; democracy protected = a village ballot box (peak), underestimated preparedness = a plain rack of bolt-action rifles and bare wall pegs in a snow hut (no claim about equipment, clothing or shortages: the book attributes none, so the picture shows only a cold, plain hut). Nehru only as a pencil sketch (shot 2). No generated faces, no lettering or numerals. Light: warm table and interiors, cold plateau and hut; the tail's low gold sun on frost hands to f01s024's late-afternoon light. Timing: breath_min 0.15 by grant_breath.py on the measured breaths plus two -30 dB pauses, 3.302-3.537 s (0.235 s, before 'because') and 24.392-24.741 s (0.349 s, before 'when new power realities'); even-rate placement, up to about 1 s. Peak at 37.6 s (79%) on 'a fragile democracy', planted by the boundary post (law without force, shot 4) and the lit open door (shot 9), whose light motivates the polling-room door; music silence.",
   "breath_min": {
-    "seconds": 0.15,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.302-3.537 s, 7.69-8.311 s, 15.864-16.539 s, 24.392-24.741 s, 34.976-35.562 s inside unpunctuated clauses, measured on voice/f01s023.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.14,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 3.32202-3.49952 s, 25.0537-25.2017 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 45.634,
+  "speech_end": 46.858,
   "compute": {
     "stills": 11,
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
     "sketch_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:14+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "90fbf825f9da5d1917108476012cb27d7a5a75705618dc473212bd8a9958403a",
-    "input_sha256": "df229e16b05b125f1a2bca484fc3eae0d25d5619f601fe534d2c28c71665de0f",
-    "wan_shots": [],
-    "sketch_shots": [
-      2
-    ]
   }
 }

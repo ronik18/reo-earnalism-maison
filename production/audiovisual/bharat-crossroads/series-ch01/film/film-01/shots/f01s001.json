@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s001",
   "spine": "The cold open: the film names its subject, Nehru from the midnight of 1947 to the ridges of 1962, then drops into an illustrated 1962 ridge where a soldier waits in the dark while Delhi's files, speeches and maps had drawn lines the mountains refused.",
-  "seconds": 75.215,
+  "seconds": 75.411,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 4.399,
+      "end": 4.277,
       "framing": "top-down insert",
       "camera": {
         "move": "push_in",
@@ -29,8 +29,8 @@
     },
     {
       "n": 2,
-      "start": 4.399,
-      "end": 7.527,
+      "start": 4.277,
+      "end": 7.354,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -52,8 +52,8 @@
     },
     {
       "n": 3,
-      "start": 7.527,
-      "end": 11.133,
+      "start": 7.354,
+      "end": 9.398,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -76,8 +76,8 @@
     },
     {
       "n": 4,
-      "start": 11.133,
-      "end": 15.187,
+      "start": 9.398,
+      "end": 14.194,
       "framing": "head-and-shoulders portrait",
       "camera": {
         "move": "none",
@@ -105,8 +105,8 @@
     },
     {
       "n": 5,
-      "start": 15.187,
-      "end": 18.166,
+      "start": 14.194,
+      "end": 17.901,
       "framing": "extreme wide",
       "camera": {
         "move": "drift",
@@ -130,8 +130,8 @@
     },
     {
       "n": 6,
-      "start": 18.166,
-      "end": 21.688,
+      "start": 17.901,
+      "end": 21.452,
       "framing": "close-up insert",
       "camera": {
         "move": "push_in",
@@ -155,8 +155,8 @@
     },
     {
       "n": 7,
-      "start": 21.688,
-      "end": 24.616,
+      "start": 21.452,
+      "end": 24.416,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -180,8 +180,8 @@
     },
     {
       "n": 8,
-      "start": 24.616,
-      "end": 29.758,
+      "start": 24.416,
+      "end": 29.601,
       "framing": "medium",
       "camera": {
         "move": "push_in",
@@ -203,8 +203,8 @@
     },
     {
       "n": 9,
-      "start": 29.758,
-      "end": 32.782,
+      "start": 29.601,
+      "end": 32.673,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -228,8 +228,8 @@
     },
     {
       "n": 10,
-      "start": 32.782,
-      "end": 38.759,
+      "start": 32.673,
+      "end": 38.672,
       "framing": "medium shot from behind",
       "camera": {
         "move": "none",
@@ -254,8 +254,8 @@
     },
     {
       "n": 11,
-      "start": 38.759,
-      "end": 42.959,
+      "start": 38.672,
+      "end": 42.941,
       "framing": "wide over the parapet",
       "camera": {
         "move": "pull_out",
@@ -280,8 +280,8 @@
     },
     {
       "n": 12,
-      "start": 42.959,
-      "end": 45.838,
+      "start": 42.941,
+      "end": 45.853,
       "framing": "close-up insert",
       "camera": {
         "move": "push_in",
@@ -305,8 +305,8 @@
     },
     {
       "n": 13,
-      "start": 45.838,
-      "end": 48.57,
+      "start": 45.853,
+      "end": 48.602,
       "framing": "close-up insert",
       "camera": {
         "move": "drift",
@@ -331,8 +331,8 @@
     },
     {
       "n": 14,
-      "start": 48.57,
-      "end": 51.874,
+      "start": 48.602,
+      "end": 51.915,
       "framing": "extreme wide",
       "camera": {
         "move": "pull_out",
@@ -357,8 +357,8 @@
     },
     {
       "n": 15,
-      "start": 51.874,
-      "end": 53.84,
+      "start": 51.915,
+      "end": 53.951,
       "framing": "extreme wide",
       "camera": {
         "move": "drift",
@@ -382,8 +382,8 @@
     },
     {
       "n": 16,
-      "start": 53.84,
-      "end": 58.432,
+      "start": 53.951,
+      "end": 58.435,
       "framing": "medium",
       "camera": {
         "move": "push_in",
@@ -407,8 +407,8 @@
     },
     {
       "n": 17,
-      "start": 58.432,
-      "end": 64.102,
+      "start": 58.435,
+      "end": 64.257,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -433,8 +433,8 @@
     },
     {
       "n": 18,
-      "start": 64.102,
-      "end": 67.815,
+      "start": 64.257,
+      "end": 68.922,
       "framing": "top-down",
       "camera": {
         "move": "drift",
@@ -457,8 +457,8 @@
     },
     {
       "n": 19,
-      "start": 67.815,
-      "end": 70.909,
+      "start": 68.922,
+      "end": 71.172,
       "framing": "medium wide",
       "camera": {
         "move": "push_in",
@@ -482,8 +482,8 @@
     },
     {
       "n": 20,
-      "start": 70.909,
-      "end": 73.515,
+      "start": 71.172,
+      "end": 73.711,
       "framing": "close-up",
       "camera": {
         "move": "drift",
@@ -507,8 +507,8 @@
     },
     {
       "n": 21,
-      "start": 73.515,
-      "end": 75.215,
+      "start": 73.711,
+      "end": 75.411,
       "framing": "top-down",
       "camera": {
         "move": "pull_out",
@@ -533,7 +533,7 @@
   ],
   "peak": {
     "shot": 17,
-    "at": 61.945
+    "at": 62.05
   },
   "motifs": [
     "the Atlas Table: a fragment of hand-inked mountain map (ridge hachures, edges fading to blank paper, no frontier drawn) on warm paper under a green-shaded reading light (introduced; returns in every scene)",
@@ -543,10 +543,10 @@
   ],
   "fidelity": "Checked against f01s001's text and f01s002's opening (midnight 1947, rupture). Intro (shots 1-8) is the present Atlas Table layer: map, Parliament House colonnade at night (1947), a crossroads for 'Bharat at the Crossroads', the Nehru pencil sketch on his spoken name, cold ridges on '1962', a map on rock and a ridge for 'a border that would not honour a map'. The cold open (shots 9-16, 19-20) is the imagined layer, every subject worded 'illustration' (sensitivity condition: the soldier-on-the-ridge opening is labelled as illustration if shown; root must add an on-screen 'illustration' label at assembly, since only sketch shots draw a label): night at three in the morning, breath white (hosted shot 10), the soldier only from behind or as hands, boots and silhouette, rifle and wireless as objects, Chinese troops only as tiny distant figures with no faces or insignia and as boot prints (no claim beyond 'moving with discipline and preparation'); no gore. Delhi (shots 17-18) is memory (past perfect 'had passed', 'had carried'): files and a ruled map, no people. Shot 21 tail returns to the lamplit Atlas Table, the light f01s002 opens in. No legible lettering or numerals; no invented faces; no living leaders. Timing: rows are position-split at the scene-timing file's own -38 dB breaths, plus two grant_breath pauses (21.615-21.762, 53.781-53.898), so pictures may sit up to about 1 s off their words. Review fixes 7 Dec 2026: no digits in any still prompt; maps are ridge-and-hachure fragments with edges fading to blank paper (no outline or frontier); shot 11 shows no figure (a parapet, skyline, tin mug) and shot 19 is still deep starlight with only a faint paler horizon, consistent with 'a dawn he could not yet see'; the illustration lower-third across shots 9-16 and 19-20 is root's at assembly.",
   "breath_min": {
-    "seconds": 0.11,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 21.615-21.762 s, 53.781-53.898 s inside unpunctuated clauses, measured on voice/f01s001.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.07,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 7.03942-7.66871 s, 14.1536-14.2329 s, 17.6459-18.1552 s, 21.3122-21.591 s, 53.8919-54.0094 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 73.215,
+  "speech_end": 73.411,
   "compute": {
     "stills": 20,
     "wan_shots": 0,
@@ -554,19 +554,5 @@
     "cu": 0,
     "hosted_shots": 1,
     "sketch_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:06+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "122e53e994216898abeed8af185bcb752e3e1b4420a54a654c1a732de7efba25",
-    "input_sha256": "c46984fca6f7599bb3dbbfe70626e5089425220fd6d9e2a01a40667d10d0ee37",
-    "wan_shots": [],
-    "hosted_shots": [
-      10
-    ],
-    "sketch_shots": [
-      4
-    ]
   }
 }

@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s021",
   "spine": "A fair verdict weighs Nehru's lasting diplomatic habits and the India he left: survived, integrated, parliamentary, heard beyond its power, and its own camp.",
-  "seconds": 46.405,
+  "seconds": 46.395,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 5.301,
+      "end": 5.242,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -19,7 +19,7 @@
       "subject": "a brass balance scale with two empty pans hanging level, standing on a hand-inked map fragment on the Atlas Table, a broad wooden desk under a brass desk light, ink-blue ridge hachures and coast washes fading into blank paper, brass, muted teal and ochre",
       "bible_refs": [],
       "sound": {
-        "vo": "Yet a fair verdict cannot reduce Nehru to 1962.",
+        "vo": "Yet a fair verdict cannot reduce Nehru to 1962. His tenure",
         "sfx": [],
         "music": "low drone"
       },
@@ -28,8 +28,8 @@
     },
     {
       "n": 2,
-      "start": 5.301,
-      "end": 8.845,
+      "start": 5.242,
+      "end": 8.847,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -43,7 +43,7 @@
       "subject": "a long polished conference table in a high-ceilinged New Delhi ministry room, rows of empty leather chairs and plain blotters, tall shuttered windows letting in morning light, mid-century",
       "bible_refs": [],
       "sound": {
-        "vo": "His tenure created diplomatic habits that endured:",
+        "vo": "created diplomatic habits that endured:",
         "sfx": [],
         "music": "low drone"
       },
@@ -52,8 +52,8 @@
     },
     {
       "n": 3,
-      "start": 8.845,
-      "end": 11.377,
+      "start": 8.847,
+      "end": 11.431,
       "framing": "insert",
       "camera": {
         "move": "drift",
@@ -76,8 +76,8 @@
     },
     {
       "n": 4,
-      "start": 11.377,
-      "end": 13.734,
+      "start": 11.431,
+      "end": 13.789,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -99,8 +99,8 @@
     },
     {
       "n": 5,
-      "start": 13.734,
-      "end": 16.98,
+      "start": 13.789,
+      "end": 17.02,
       "framing": "insert",
       "camera": {
         "move": "drift",
@@ -122,8 +122,8 @@
     },
     {
       "n": 6,
-      "start": 16.98,
-      "end": 22.114,
+      "start": 17.02,
+      "end": 22.144,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -147,8 +147,8 @@
     },
     {
       "n": 7,
-      "start": 22.114,
-      "end": 25.572,
+      "start": 22.144,
+      "end": 25.583,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -173,8 +173,8 @@
     },
     {
       "n": 8,
-      "start": 25.572,
-      "end": 28.241,
+      "start": 25.583,
+      "end": 28.209,
       "framing": "insert",
       "camera": {
         "move": "drift",
@@ -197,8 +197,8 @@
     },
     {
       "n": 9,
-      "start": 28.241,
-      "end": 32.428,
+      "start": 28.209,
+      "end": 32.323,
       "framing": "wide",
       "camera": {
         "move": "none",
@@ -223,8 +223,8 @@
     },
     {
       "n": 10,
-      "start": 32.428,
-      "end": 34.882,
+      "start": 32.323,
+      "end": 34.767,
       "framing": "insert",
       "camera": {
         "move": "drift",
@@ -247,8 +247,8 @@
     },
     {
       "n": 11,
-      "start": 34.882,
-      "end": 39.752,
+      "start": 34.767,
+      "end": 39.635,
       "framing": "wide",
       "camera": {
         "move": "none",
@@ -277,8 +277,8 @@
     },
     {
       "n": 12,
-      "start": 39.752,
-      "end": 44.705,
+      "start": 39.635,
+      "end": 44.695,
       "framing": "medium shot",
       "camera": {
         "move": "pull_out",
@@ -301,8 +301,8 @@
     },
     {
       "n": 13,
-      "start": 44.705,
-      "end": 46.405,
+      "start": 44.695,
+      "end": 46.395,
       "framing": "close-up",
       "camera": {
         "move": "drift",
@@ -325,7 +325,7 @@
   ],
   "peak": {
     "shot": 11,
-    "at": 37.4
+    "at": 37.36
   },
   "motifs": [
     "the Atlas Table, now holding a brass balance scale with level pans (a fair verdict), the scale that tips in f01s022",
@@ -333,28 +333,12 @@
     "the brass compass (strategic autonomy) introduced here, standing on India at the end"
   ],
   "fidelity": "Checked against f01s021's text and the neighbours f01s020 (the wound of 1962) and f01s022 (his ledger, item by item): each listed habit and legacy gets a literal, non-partisan picture (conference room, threads of alliances with one pin apart, a lone compass, top-down stacks of plain papers on a bare table (shot 5), a distant column of trucks and soldiers on a dusty open plain for 'force ... where deemed necessary' (no place named, no combat), an assembly hall for international legitimacy, a close crop of map paper with a dry pen and an ink blot for unresolved disputes (no border or frontier line drawn anywhere), a train at dawn for having survived Partition (no violence shown), the princely patchwork as ochre and teal washes joined by thin lines on a paper crop (no outline of India), Parliament's colonnade); no generated faces, no named person on screen; no lettering or numerals (maps, papers and ledger plain). Light: warm Atlas Table opens and closes the scene (meets f01s020's lantern and f01s022's ledger), daylight documentary inserts between. Timing: rows split under breath_min 0.15 (grant_breath.py, the timing file's measured breaths), even-rate word placement in split rows (up to about 1 s). Peak at 37.4 s (81%) as the colonnade pigeons lift on 'spoken beyond its material power' (start of the clause; was 36.0 s on 'built parliamentary institutions'), hosted, planted by the train (survival) and the joined map; music silence, pigeons' wings mark it.",
-  "breath_min": {
-    "seconds": 0.15,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 4.983-5.619 s, 8.565-9.126 s, 11.233-11.52 s inside unpunctuated clauses, measured on voice/f01s021.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
-  },
-  "speech_end": 44.405,
+  "speech_end": 44.395,
   "compute": {
     "stills": 13,
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
     "hosted_shots": 2
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:13+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "df532f83e1c1867dd888111fec2a1d64716e3edccf0aa432026380e386da3e64",
-    "input_sha256": "0986dc52dcc562cc7c9e77df8bbfc0a8882a095d8e37ce0a1088c3241443ce52",
-    "wan_shots": [],
-    "hosted_shots": [
-      9,
-      11
-    ]
   }
 }

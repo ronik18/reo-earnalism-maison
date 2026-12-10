@@ -34,7 +34,7 @@
   {
    "beats": [
     1,
-    1
+    2
    ],
    "subject": "the semicircular Lok Sabha chamber of the early nineteen-sixties seen from the high gallery, plain unlettered walls, tiers of green leather benches, members as small white-clad figures from behind, cold winter daylight",
    "framing": "extreme wide",
@@ -57,8 +57,8 @@
   },
   {
    "beats": [
-    2,
-    2
+    3,
+    3
    ],
    "subject": "a single microphone on a brass stalk at the front bench, plain papers stacked beside it on the green leather, the chamber blurred behind",
    "framing": "close-up insert",
@@ -82,8 +82,8 @@
   },
   {
    "beats": [
-    3,
-    3
+    4,
+    4
    ],
    "subject": "a pavement news stand in Delhi with stacked evening newspapers folded with their backs to the camera, cold grey afternoon",
    "framing": "medium",
@@ -104,8 +104,8 @@
   },
   {
    "beats": [
-    4,
-    6
+    5,
+    7
    ],
    "subject": "a closed plain notebook, a fountain pen and a white khadi cap on the green leather bench, soft cold light",
    "framing": "close-up insert",
@@ -126,8 +126,8 @@
   },
   {
    "beats": [
-    7,
-    7
+    8,
+    8
    ],
    "subject": "a large office desk in South Block buried in stacks of plain buff files and telegram forms seen only as blank backs and folded edges, one empty chair, cold grey window light",
    "framing": "medium wide",
@@ -144,12 +144,13 @@
    "sound": {
     "sfx": [],
     "music": "low drone"
-   }
+   },
+   "cut_at": 22.696
   },
   {
    "beats": [
-    8,
-    8
+    9,
+    9
    ],
    "subject": "plain wooden placard boards raised above a dense throng, seen from behind, backs of the boards to camera, outside a sandstone gate in Delhi, cold light",
    "framing": "medium wide",
@@ -168,12 +169,13 @@
      "distant crowd"
     ],
     "music": "tense drone"
-   }
+   },
+   "cut_at": 28.694
   },
   {
    "beats": [
-    9,
-    9
+    10,
+    10
    ],
    "subject": "a folded army greatcoat and a steel helmet laid on a plain wooden table, a marigold garland beside them, soft grey light",
    "framing": "medium close",
@@ -194,8 +196,8 @@
   },
   {
    "beats": [
-    10,
-    10
+    11,
+    11
    ],
    "subject": "the plain unlettered mountain relief map on the war-room table, its red-headed pins pulled out and lying in a small heap at the edge, cold light",
    "framing": "top-down close",
@@ -218,8 +220,8 @@
   },
   {
    "beats": [
-    11,
-    11
+    12,
+    12
    ],
    "subject": "a closed plain airmail envelope with a striped edge border on a writing desk beside a fountain pen, cold evening light",
    "framing": "close-up insert",
@@ -240,8 +242,8 @@
   },
   {
    "beats": [
-    12,
-    13
+    13,
+    14
    ],
    "subject": "a realistic graphite pencil portrait drawn on screen on warm aged paper from a public-domain photograph, labelled as a pencil illustration",
    "framing": "portrait, head and shoulders",
@@ -265,8 +267,8 @@
   },
   {
    "beats": [
-    14,
-    14
+    15,
+    15
    ],
    "subject": "a folded letter of plain cream paper seen from its blank outer fold, under a brass paperweight on the desk, cold window light",
    "framing": "top-down close",
@@ -288,8 +290,8 @@
   },
   {
    "beats": [
-    15,
-    15
+    16,
+    16
    ],
    "subject": "a rifle propped against a dry-stone sentry wall with a greatcoat hung over it on a cold blue-grey ridge at dusk, snow on the crest",
    "framing": "extreme wide",
@@ -333,111 +335,112 @@
  ],
  "peak": {
   "shot": 11,
-  "at": 38.1
+  "at": 38.4
  },
  "timing": [
   {
-   "end": 5.57402,
+   "end": 5.498,
    "start": 0.85,
-   "text": "Nehru’s public voice after the defeat carried strain beneath formality."
+   "text": "Nehru’s public voice after the defeat carried strain beneath"
   },
   {
-   "start": 6.21079,
-   "end": 9.5966,
-   "text": "In the Lok Sabha on 10 December 1962, he remarked with",
+   "start": 6.19,
+   "end": 9.577,
+   "text": "formality. In the Lok Sabha on 10 December 1962,",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 10.0415,
-   "end": 13.4883,
+   "end": 10.873,
+   "start": 10.058,
+   "text": "he remarked with"
+  },
+  {
+   "start": 10.925,
+   "end": 14.206,
    "text": "dry weariness that since the war began there was “no",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 13.6203,
-   "end": 16.6592,
+   "start": 14.335,
+   "end": 16.951,
    "text": "lack of experts on military strategy” in the",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 16.9397,
-   "end": 17.6116,
-   "text": "country. It was",
+   "start": 17.166,
+   "end": 17.789,
+   "text": "country.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 18.2935,
-   "end": 19.9268,
-   "text": "a defensive sentence, but",
+   "end": 20.163,
+   "start": 18.466,
+   "text": "It was a defensive sentence,"
+  },
+  {
+   "end": 22.347,
+   "start": 20.738,
+   "text": "but also a human one."
+  },
+  {
+   "end": 28.607,
+   "start": 22.967,
+   "text": "The prime minister who had once embodied national confidence was now surrounded by advice,"
+  },
+  {
+   "start": 28.859,
+   "end": 29.371,
+   "text": "anger,",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 20.17,
-   "end": 21.6003,
-   "text": "also a human one. The prime",
+   "start": 29.599,
+   "end": 30.136,
+   "text": "grief,",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 22.2047,
-   "end": 27.427,
-   "text": "minister who had once embodied national confidence was now surrounded by advice,",
-   "split": "position",
-   "unit_key": null
-  },
-  {
-   "end": 28.416,
-   "start": 27.908,
-   "text": "anger,"
-  },
-  {
-   "end": 29.501,
-   "start": 28.993,
-   "text": "grief,"
-  },
-  {
-   "end": 30.838,
-   "start": 30.006,
+   "end": 31.519,
+   "start": 30.651,
    "text": "and hindsight."
   },
   {
-   "end": 33.887,
-   "start": 31.463,
+   "end": 34.365,
+   "start": 32.02,
    "text": "In private and diplomatic communication,"
   },
   {
-   "end": 35.855,
-   "start": 34.402,
-   "text": "the shift was starker. In a"
+   "end": 36.151,
+   "start": 34.817,
+   "text": "the shift was starker."
   },
   {
-   "start": 36.5537,
-   "end": 39.685,
-   "text": "letter to President John F. Kennedy during the crisis,",
-   "split": "position",
-   "unit_key": null
+   "end": 39.911,
+   "start": 36.728,
+   "text": "In a letter to President John F. Kennedy during the crisis,"
   },
   {
-   "end": 44.0833,
-   "start": 40.186,
+   "end": 44.34,
+   "start": 40.464,
    "text": "Nehru stressed that assistance sought from the United States would"
   },
   {
-   "start": 44.2277,
-   "end": 47.323,
+   "start": 44.482,
+   "end": 47.523,
    "text": "be used “entirely for resistance against the Chinese.”",
    "split": "position",
    "unit_key": null
   }
  ],
- "length_s": 49.323,
+ "length_s": 49.523,
  "breath_min": {
-  "seconds": 0.13,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 5.57402-6.21079 s, 9.5966-10.0415 s, 13.4883-13.6203 s, 16.6592-16.9397 s, 17.6116-18.2935 s, 19.9268-20.17 s, 21.6003-22.2047 s, 35.855-36.5537 s, 44.0833-44.2277 s inside unpunctuated clauses, measured on voice/f01s018.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.05,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 5.49806-6.19013 s, 10.8728-10.9252 s, 14.2056-14.3345 s, 16.9509-17.1664 s, 44.3403-44.4818 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

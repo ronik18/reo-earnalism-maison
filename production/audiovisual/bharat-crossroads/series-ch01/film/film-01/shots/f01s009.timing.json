@@ -3,7 +3,7 @@
     {
       "clause": 1,
       "error_s": 0.097,
-      "expected_s": 1.384,
+      "expected_s": 1.398,
       "kind": "comma",
       "local_s_per_char": 0.0783,
       "passage": "f01s009-p01",
@@ -12,7 +12,7 @@
     {
       "clause": 2,
       "error_s": 0.049,
-      "expected_s": 5.919,
+      "expected_s": 5.933,
       "kind": "sentence",
       "local_s_per_char": 0.0755,
       "passage": "f01s009-p01",
@@ -21,7 +21,7 @@
     {
       "clause": 3,
       "error_s": -0.004,
-      "expected_s": 9.034,
+      "expected_s": 9.048,
       "kind": "sentence",
       "local_s_per_char": 0.0742,
       "passage": "f01s009-p01",
@@ -30,7 +30,7 @@
     {
       "clause": 4,
       "error_s": 0.215,
-      "expected_s": 11.782,
+      "expected_s": 11.796,
       "kind": "comma",
       "local_s_per_char": 0.0676,
       "passage": "f01s009-p01",
@@ -39,7 +39,7 @@
     {
       "clause": 5,
       "error_s": 0.148,
-      "expected_s": 16.327,
+      "expected_s": 16.341,
       "kind": "comma",
       "local_s_per_char": 0.062,
       "passage": "f01s009-p01",
@@ -48,7 +48,7 @@
     {
       "clause": 6,
       "error_s": -0.055,
-      "expected_s": 19.752,
+      "expected_s": 19.766,
       "kind": "comma",
       "local_s_per_char": 0.06,
       "passage": "f01s009-p01",
@@ -57,7 +57,7 @@
     {
       "clause": 1,
       "error_s": -0.052,
-      "expected_s": 26.57,
+      "expected_s": 26.866,
       "kind": "comma",
       "local_s_per_char": 0.0764,
       "passage": "f01s009-p02",
@@ -66,7 +66,7 @@
     {
       "clause": 2,
       "error_s": 0.057,
-      "expected_s": 28.339,
+      "expected_s": 28.635,
       "kind": "comma",
       "local_s_per_char": 0.0761,
       "passage": "f01s009-p02",
@@ -75,7 +75,7 @@
     {
       "clause": 3,
       "error_s": -0.031,
-      "expected_s": 30.656,
+      "expected_s": 30.952,
       "kind": "sentence",
       "local_s_per_char": 0.075,
       "passage": "f01s009-p02",
@@ -84,7 +84,7 @@
     {
       "clause": 4,
       "error_s": 0.178,
-      "expected_s": 33.27,
+      "expected_s": 33.566,
       "kind": "comma",
       "local_s_per_char": 0.0704,
       "passage": "f01s009-p02",
@@ -93,12 +93,12 @@
   ],
   "breaths": [
     {
-      "end": 25.143,
-      "start": 24.683
+      "end": 25.439,
+      "start": 24.979
     }
   ],
-  "lead_in_s": 0.836,
-  "length_s": 37.637,
+  "lead_in_s": 0.85,
+  "length_s": 37.828,
   "merge_unpaused": false,
   "merged_boundaries": 0,
   "method": "eav.cli scene-timing: retime.clauses matched by position (retime.match_pauses) to retime.detect_pauses per retimed passage; unmatched pauses are breaths inside a clause",
@@ -107,71 +107,71 @@
   "r9_lead_in_ok": true,
   "scene": "f01s009",
   "schema": "earnalism.audiovisual-scene-timing.v1",
-  "speech_end": 35.532,
-  "speech_start": 0.836,
-  "tail_s": 2.105,
+  "speech_end": 35.828,
+  "speech_start": 0.85,
+  "tail_s": 2.0,
   "threshold_db": -38.0,
   "timing": [
     {
-      "end": 1.481,
-      "start": 0.836,
+      "end": 1.495,
+      "start": 0.85,
       "text": "Abroad,"
     },
     {
-      "end": 5.968,
-      "start": 1.917,
+      "end": 5.982,
+      "start": 1.931,
       "text": "Nehru sought room for India in a world that demanded alignment."
     },
     {
-      "end": 9.029,
-      "start": 6.512,
+      "end": 9.043,
+      "start": 6.526,
       "text": "The Korean War gave him one such opening."
     },
     {
-      "end": 11.997,
-      "start": 9.62,
+      "end": 12.011,
+      "start": 9.634,
       "text": "India did not join combat operations,"
     },
     {
-      "end": 16.474,
-      "start": 12.298,
+      "end": 16.488,
+      "start": 12.312,
       "text": "but it played a prominent diplomatic role in prisoner-of-war repatriation,"
     },
     {
-      "end": 19.697,
-      "start": 16.931,
+      "end": 19.711,
+      "start": 16.945,
       "text": "chaired the Neutral Nations Repatriation Commission,"
     },
     {
-      "end": 21.732,
-      "start": 20.117,
+      "end": 21.746,
+      "start": 20.131,
       "text": "and supplied guard personnel."
     },
     {
-      "end": 26.518,
-      "start": 21.987,
+      "end": 26.814,
+      "start": 22.283,
       "text": "This was the Nehruvian method at its best: present at the crisis,"
     },
     {
-      "end": 28.396,
-      "start": 26.969,
+      "end": 28.692,
+      "start": 27.265,
       "text": "useful to both sides,"
     },
     {
-      "end": 30.625,
-      "start": 28.856,
+      "end": 30.921,
+      "start": 29.152,
       "text": "not absorbed by either camp."
     },
     {
-      "end": 33.449,
-      "start": 31.018,
+      "end": 33.745,
+      "start": 31.313,
       "text": "India could not yet command the world,"
     },
     {
-      "end": 35.532,
-      "start": 33.88,
+      "end": 35.828,
+      "start": 34.176,
       "text": "but it could mediate within it."
     }
   ],
-  "voice_sha256": "332c50b8bff97ecc91385ff1884d54c52caa02e314b52d8c95628ae75902d725"
+  "voice_sha256": "c7e6a0040123c156dc37169856fb5321019a4c91f1c2126b9689fdec846da34f"
 }

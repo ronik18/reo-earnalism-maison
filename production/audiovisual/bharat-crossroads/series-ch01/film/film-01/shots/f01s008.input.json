@@ -7,8 +7,8 @@
   "soldiers seen only from behind or far away (Kashmir, Hyderabad scenes), now a file walking away from a Dakota on a grass airfield"
  ],
  "breath_min": {
-  "seconds": 0.133,
-  "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 4.726-4.859 s, 9.174-9.913 s, 14.462-15.212 s, 19.171-19.741 s, 21.625-22.049 s, 26.281-26.878 s, 29.906-30.581 s inside unpunctuated clauses, measured on voice/f01s008.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.08,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 4.7425-4.8579 s, 14.4727-14.5571 s, 18.2299-18.314 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  },
  "shots": [
   {
@@ -83,7 +83,7 @@
   {
    "beats": [
     4,
-    4
+    5
    ],
    "subject": "a cantonment depot at early morning seen from a low rise: long rows of khaki army trucks and canvas tents on a dusty plain, a tall flagpole, haze over the low hills, ochre dust and teal shadows",
    "framing": "extreme wide",
@@ -105,8 +105,8 @@
   },
   {
    "beats": [
-    5,
-    5
+    6,
+    7
    ],
    "subject": "top-down close view of a plain unlettered hand-inked map on warm cream paper: the Deccan plateau as an ochre wash with ink-blue rivers, on open plain paper, a single round-headed brass pin pressed into its centre",
    "framing": "insert",
@@ -128,8 +128,8 @@
   },
   {
    "beats": [
-    6,
-    6
+    8,
+    8
    ],
    "subject": "a twin-engine Dakota transport aircraft standing on a grass airfield in a mountain valley, a file of soldiers in greatcoats with slung rifles walking away from the aircraft across the grass toward the far hills, seen from behind, snow on the far peaks, cold clear morning",
    "framing": "wide",
@@ -152,8 +152,8 @@
   },
   {
    "beats": [
-    7,
-    7
+    9,
+    9
    ],
    "subject": "a heavy round brass paperweight pressing down a stack of plain pale-yellow blank paper slips on the Atlas Table, the edge of a hand-inked coastline beneath, warm morning light",
    "framing": "close-up",
@@ -174,8 +174,8 @@
   },
   {
    "beats": [
-    8,
-    8
+    10,
+    10
    ],
    "subject": "a whitewashed sea fort wall above palm trees on a calm Arabian Sea coast, a small grey naval vessel far out on the horizon, hot hazy afternoon light, ochre laterite stone",
    "framing": "wide",
@@ -198,8 +198,8 @@
   },
   {
    "beats": [
-    9,
-    9
+    11,
+    11
    ],
    "subject": "a wooden spinning wheel resting on a mat in a bare whitewashed room, through the open doorway beyond it a sunlit courtyard where rifles stand stacked in a neat pyramid, warm afternoon light falling across the floor",
    "framing": "medium wide",
@@ -224,8 +224,8 @@
   },
   {
    "beats": [
-    10,
-    10
+    12,
+    12
    ],
    "subject": "a row of field guns under canvas covers lined up on a wide parade ground at dusk, long shadows, the sky fading to cold blue over low hills",
    "framing": "extreme wide",
@@ -250,77 +250,79 @@
  ],
  "peak": {
   "shot": 9,
-  "at": 34.85
+  "at": 35.16
  },
- "length_s": 41.617,
+ "length_s": 41.9,
  "timing": [
   {
-   "end": 2.235,
+   "end": 2.24,
    "start": 0.85,
    "text": "In these early years,"
   },
   {
-   "end": 4.726,
-   "start": 2.628,
-   "text": "Nehru’s political imagination"
+   "end": 4.742,
+   "start": 2.634,
+   "text": "Nehru’s political imagination was pulled"
   },
   {
-   "start": 4.859,
-   "end": 9.174,
-   "text": "was pulled between two imperatives that did not always sit comfortably",
+   "start": 4.858,
+   "end": 9.137,
+   "text": "between two imperatives that did not always sit comfortably together.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 9.913,
-   "end": 14.462,
-   "text": "together. He wished India to be a moral voice against colonialism and",
+   "end": 14.473,
+   "start": 9.879,
+   "text": "He wished India to be a moral voice against colonialism and"
+  },
+  {
+   "start": 14.557,
+   "end": 14.724,
+   "text": "racial hierarchy.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 15.212,
-   "end": 19.171,
-   "text": "racial hierarchy. He also had to build a hard state capable of",
+   "end": 18.23,
+   "start": 15.305,
+   "text": "He also had to build a hard state capable of"
+  },
+  {
+   "start": 18.314,
+   "end": 19.301,
+   "text": "holding territory.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 19.741,
-   "end": 21.625,
-   "text": "holding territory. Hyderabad required",
-   "split": "position",
-   "unit_key": null
+   "end": 21.861,
+   "start": 19.87,
+   "text": "Hyderabad required force."
   },
   {
-   "start": 22.049,
-   "end": 23.846,
-   "text": "force. Kashmir required troops.",
-   "split": "position",
-   "unit_key": null
+   "end": 24.201,
+   "start": 22.329,
+   "text": "Kashmir required troops."
   },
   {
-   "end": 26.281,
-   "start": 24.348,
-   "text": "Junagadh required pressure. Goa"
+   "end": 26.721,
+   "start": 24.697,
+   "text": "Junagadh required pressure."
   },
   {
-   "start": 26.878,
-   "end": 29.906,
-   "text": "would later require a military operation. The prime",
-   "split": "position",
-   "unit_key": null
+   "end": 30.294,
+   "start": 27.199,
+   "text": "Goa would later require a military operation."
   },
   {
-   "start": 30.581,
-   "end": 35.898,
-   "text": "minister of non-violence’s heir was learning that sovereignty, once achieved,",
-   "split": "position",
-   "unit_key": null
+   "end": 36.089,
+   "start": 30.772,
+   "text": "The prime minister of non-violence’s heir was learning that sovereignty, once achieved,"
   },
   {
-   "end": 39.617,
-   "start": 36.308,
+   "end": 39.9,
+   "start": 36.499,
    "text": "had to be guarded by instruments Gandhi had distrusted."
   }
  ]

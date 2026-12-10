@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s012",
   "spine": "Nehru's China policy is still disputed: one side blames his judgement, the other incompatible maps, inherited frontiers and scarce resources, and the unreleased Henderson Brooks-Bhagat report stands for the unresolved reckoning.",
-  "seconds": 56.2,
+  "seconds": 56.671,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 3.772,
+      "end": 3.645,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -29,8 +29,8 @@
     },
     {
       "n": 2,
-      "start": 3.772,
-      "end": 6.879,
+      "start": 3.645,
+      "end": 6.929,
       "framing": "extreme wide",
       "camera": {
         "move": "drift",
@@ -52,8 +52,8 @@
     },
     {
       "n": 3,
-      "start": 6.879,
-      "end": 12.377,
+      "start": 6.929,
+      "end": 12.525,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -76,8 +76,8 @@
     },
     {
       "n": 4,
-      "start": 12.377,
-      "end": 16.797,
+      "start": 12.525,
+      "end": 16.995,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -99,8 +99,8 @@
     },
     {
       "n": 5,
-      "start": 16.797,
-      "end": 19.981,
+      "start": 16.995,
+      "end": 20.242,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -125,8 +125,8 @@
     },
     {
       "n": 6,
-      "start": 19.981,
-      "end": 24.36,
+      "start": 20.242,
+      "end": 24.444,
       "framing": "top-down insert",
       "camera": {
         "move": "drift",
@@ -149,8 +149,8 @@
     },
     {
       "n": 7,
-      "start": 24.36,
-      "end": 28.575,
+      "start": 24.444,
+      "end": 28.535,
       "framing": "extreme wide",
       "camera": {
         "move": "push_in",
@@ -174,8 +174,8 @@
     },
     {
       "n": 8,
-      "start": 28.575,
-      "end": 33.67,
+      "start": 28.535,
+      "end": 33.794,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -188,7 +188,7 @@
       "subject": "a muddy roadhead at the foot of enormous mountains in rain-grey light, one army truck and a small tarpaulin-covered load standing at the end of the gravel, the track beyond climbing into cloud",
       "bible_refs": [],
       "sound": {
-        "vo": "Chinese consolidation, and a young state’s limited resources. The",
+        "vo": "Chinese consolidation, and a young state’s limited resources.",
         "sfx": [
           "high mountain wind"
         ],
@@ -199,8 +199,8 @@
     },
     {
       "n": 9,
-      "start": 33.67,
-      "end": 39.645,
+      "start": 33.794,
+      "end": 39.792,
       "framing": "deep wide",
       "camera": {
         "move": "push_in",
@@ -213,7 +213,7 @@
       "subject": "a long archive corridor of grey steel shelves lined with identical plain buff box files, at its far end one box tied in red tape under a single shaft of cold light",
       "bible_refs": [],
       "sound": {
-        "vo": "still-classified Henderson Brooks–Bhagat report has become a symbol of this unresolved reckoning.",
+        "vo": "The still-classified Henderson Brooks–Bhagat report has become a symbol of this unresolved reckoning.",
         "sfx": [],
         "music": "cold drone"
       },
@@ -222,8 +222,8 @@
     },
     {
       "n": 10,
-      "start": 39.645,
-      "end": 43.11,
+      "start": 39.792,
+      "end": 43.17,
       "framing": "medium close",
       "camera": {
         "move": "drift",
@@ -245,8 +245,8 @@
     },
     {
       "n": 11,
-      "start": 43.11,
-      "end": 48.73,
+      "start": 43.17,
+      "end": 49.168,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -272,8 +272,8 @@
     },
     {
       "n": 12,
-      "start": 48.73,
-      "end": 54.5,
+      "start": 49.168,
+      "end": 54.971,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -296,8 +296,8 @@
     },
     {
       "n": 13,
-      "start": 54.5,
-      "end": 56.2,
+      "start": 54.971,
+      "end": 56.671,
       "framing": "extreme wide",
       "camera": {
         "move": "drift",
@@ -322,7 +322,7 @@
   ],
   "peak": {
     "shot": 11,
-    "at": 46.31
+    "at": 46.55
   },
   "motifs": [
     "the Atlas Table map (f01s008-f01s011), now torn and buried under dossiers",
@@ -331,22 +331,14 @@
   ],
   "fidelity": "Checked against the f01s012 text and the neighbours f01s011 (Forward Policy posts isolated and exposed) and f01s013 (the tragedy of 1962, the Suez and Hungary contrast): both sides of the dispute are shown as evidence and objects only (dossiers, a reconnaissance photograph, overlapping hachured map fragments that fail to agree (no frontier line or outline traced), a track ending at rock, a roadhead), never as a verdict; \"slogans of Asian solidarity\" is shown as garlands and bunting in mist, with no slogan or lettering; the report is a plain sealed binding with no title, the Government's non-release a padlocked door, the leaked version only as loose blank carbon sheets (attributed wording, no claim of content, no name, no stamp); scholars as an empty seminar table; no faces, no named person is drawn (Nehru is named but not sketched here); no lettering or numerals. Palette: cold blue-grey for the mountains and the archive, grey daylight indoors. TIMING: rows split by grant_breath.py by position (\"most | disputed\", \"The | still-classified\", \"the | Government\" straddle cuts): pictures may sit up to about 1 s off their words. breath_min 0.09 s for the cuts at 3.727-3.817 s and 48.722-49.167 s (see the note); cut_at keeps shots 9-12 within 6 s. Peak at 46.31 s (82%), in the measured pause between \"has not officially released it,\" and \"though a leaked version has circulated\", music silence; planted by shots 9 and 10 (the red-taped box at the end of the archive, the padlocked door). The tail hands f01s013 a cold dusk ridge.",
   "breath_min": {
-    "seconds": 0.09,
-    "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 3.727-3.817 s, 6.577-7.181 s, 33.05-33.673 s, 42.469-43.112 s, 48.722-49.167 s inside unpunctuated clauses, measured on voice/f01s012.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.06,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 3.61067-3.67946 s, 42.6998-43.2452 s; each pause edge is the enclosing -30 dB pause's, 0.04-0.2 s wider than the -38 dB rows of timing.json, so that no non-Wan shot holds over 6 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 54.2,
+  "speech_end": 54.671,
   "compute": {
     "stills": 13,
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-09T18:39:10+00:00",
-    "reviewer": "plan-reviewer a7b4c821",
-    "plan_sha256": "e298319f80e226a973554a195c4df1a539111dbc90ea016dba0a2d0b3277ab1f",
-    "input_sha256": "af4ba5fb4f545b4b065aaedcf7d50ae8344050725724059f82cb4570c09d6cd6",
-    "wan_shots": []
   }
 }

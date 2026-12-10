@@ -258,78 +258,73 @@
  ],
  "peak": {
   "shot": 8,
-  "at": 29.9
+  "at": 30.11
  },
  "timing": [
   {
-   "end": 4.048,
+   "end": 3.976,
    "start": 0.85,
    "text": "Nehru was not merely India’s first prime minister."
   },
   {
-   "start": 4.519,
-   "end": 8.555,
-   "text": "For much of his tenure he also held the External Affairs portfolio,",
-   "split": "position"
+   "end": 8.391,
+   "start": 4.443,
+   "text": "For much of his tenure he also held the External Affairs portfolio,"
   },
   {
-   "end": 12.911,
-   "start": 8.982,
-   "text": "making foreign policy unusually concentrated in his own hands."
+   "start": 8.793,
+   "end": 12.765,
+   "text": "making foreign policy unusually concentrated in his own hands.",
+   "split": "position",
+   "unit_key": null
   },
   {
-   "start": 13.512,
-   "end": 16.466,
-   "text": "His worldview became, to an unusual degree,",
-   "split": "position"
+   "end": 16.181,
+   "start": 13.239,
+   "text": "His worldview became, to an unusual degree,"
   },
   {
-   "end": 19.045,
-   "start": 16.649,
+   "end": 18.997,
+   "start": 16.607,
    "text": "the young republic’s diplomatic temperament."
   },
   {
-   "end": 20.764,
-   "start": 19.572,
+   "end": 20.8,
+   "start": 19.558,
    "text": "Anti-colonialism,"
   },
   {
-   "end": 22.313,
-   "start": 21.337,
+   "end": 22.371,
+   "start": 21.373,
    "text": "non-alignment,"
   },
   {
-   "end": 24.156,
-   "start": 22.776,
+   "end": 24.288,
+   "start": 22.834,
    "text": "Commonwealth pragmatism,"
   },
   {
-   "end": 25.817,
-   "start": 24.563,
+   "end": 26.049,
+   "start": 24.692,
    "text": "Asian solidarity,"
   },
   {
-   "end": 29.834,
-   "start": 26.276,
+   "end": 29.947,
+   "start": 26.509,
    "text": "United Nations faith, and suspicion of military blocs were"
   },
   {
-   "start": 30.152,
-   "end": 32.367,
+   "start": 30.275,
+   "end": 32.508,
    "text": "not ornaments to Nehru’s politics.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 32.808,
-   "end": 34.266,
-   "text": "They were its architecture.",
-   "split": "position"
+   "end": 34.489,
+   "start": 32.97,
+   "text": "They were its architecture."
   }
  ],
- "length_s": 36.266,
- "breath_min": {
-  "seconds": 0.15,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 29.834-30.152 s inside unpunctuated clauses, measured on voice/f01s004.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
- }
+ "length_s": 36.489
 }

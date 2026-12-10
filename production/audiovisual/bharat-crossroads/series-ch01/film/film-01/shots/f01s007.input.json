@@ -80,7 +80,7 @@
   {
    "beats": [
     3,
-    5
+    3
    ],
    "subject": "Realistic graphite pencil portrait of Nizam Of Hyderabad drawn stroke by stroke on aged cream paper from a public-domain photograph, labelled on screen as a pencil illustration",
    "framing": "head-and-shoulders portrait",
@@ -101,8 +101,8 @@
   },
   {
    "beats": [
-    6,
-    6
+    4,
+    4
    ],
    "subject": "A Hyderabad palace courtyard, long arcaded facades around a dry stone fountain basin, deserted, hot afternoon light",
    "framing": "wide",
@@ -123,8 +123,8 @@
   },
   {
    "beats": [
-    7,
-    7
+    5,
+    5
    ],
    "subject": "An officer's map board propped on the bonnet of a mid-century army jeep at dawn, a hand-drawn ink-blue route on it, a steel helmet resting beside it, red Deccan earth",
    "framing": "medium close-up",
@@ -145,8 +145,8 @@
   },
   {
    "beats": [
-    8,
-    9
+    6,
+    7
    ],
    "subject": "A column of mid-century armoured cars and army trucks moving along a straight Deccan road between granite boulder hills, dust rising in morning light, seen from far away",
    "framing": "extreme wide",
@@ -164,8 +164,8 @@
   },
   {
    "beats": [
-    10,
-    10
+    8,
+    8
    ],
    "subject": "On the atlas table, a hand-inked map whose central Deccan patch is now washed over in ochre, matching the land around it, a brush loaded with ochre resting at the edge of the patch, a teal paint pan beside it, the brass paperweight set aside, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, edges ending in blank paper, warm electric light",
    "framing": "top-down",
@@ -188,8 +188,8 @@
   },
   {
    "beats": [
-    11,
-    11
+    9,
+    9
    ],
    "subject": "A tidy stack of official files tied with red tape on a clean desk in bright light, the far edge of the desk falling into deep shadow",
    "framing": "medium",
@@ -210,8 +210,8 @@
   },
   {
    "beats": [
-    12,
-    12
+    10,
+    10
    ],
    "subject": "A deserted whitewashed village lane at dusk, shut doors, long shadows, thin haze",
    "framing": "wide",
@@ -235,8 +235,8 @@
   },
   {
    "beats": [
-    13,
-    13
+    11,
+    11
    ],
    "subject": "A pair of worn leather sandals left on the step of a shuttered house, dust, low grey light",
    "framing": "close-up",
@@ -257,8 +257,8 @@
   },
   {
    "beats": [
-    14,
-    14
+    12,
+    12
    ],
    "subject": "A single small oil lamp burning beside a closed plain cloth-bound register on a bare wooden table, deep shadow around",
    "framing": "close-up",
@@ -277,12 +277,13 @@
      "oil lamp flame"
     ],
     "music": "lament"
-   }
+   },
+   "cut_at": 42.165
   },
   {
    "beats": [
-    15,
-    15
+    13,
+    13
    ],
    "subject": "A hand-inked map on the atlas table, now whole, a plain brass seal pressed into red wax beside it, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, edges ending in blank paper, warm electric light",
    "framing": "top-down",
@@ -301,12 +302,13 @@
    "sound": {
     "sfx": [],
     "music": "low drone"
-   }
+   },
+   "cut_at": 48.163
   },
   {
    "beats": [
-    16,
-    16
+    14,
+    14
    ],
    "subject": "Close on the joined map: its old tears mended with thin strips of linen that still show as pale seams across the paper, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
    "framing": "close-up top-down",
@@ -348,108 +350,94 @@
  ],
  "peak": {
   "shot": 10,
-  "at": 39.7
+  "at": 39.28
  },
  "timing": [
   {
-   "end": 2.525,
+   "end": 2.437,
    "start": 0.85,
    "text": "Even as Kashmir burned,"
   },
   {
-   "end": 5.887,
-   "start": 3.032,
+   "end": 5.794,
+   "start": 2.944,
    "text": "New Delhi moved on Junagadh and Hyderabad."
   },
   {
-   "start": 6.566,
-   "end": 11.923,
-   "text": "Junagadh’s accession to Pakistan was rejected by India on grounds of geography and popular will.",
-   "split": "position"
+   "end": 12.627,
+   "start": 6.427,
+   "text": "Junagadh’s accession to Pakistan was rejected by India on grounds of geography and popular will."
   },
   {
-   "start": 12.092,
-   "end": 12.803,
-   "text": "Hyderabad,",
+   "end": 17.275,
+   "start": 13.07,
+   "text": "Hyderabad, ruled by the Nizam and surrounded by Indian territory,"
+  },
+  {
+   "end": 20.028,
+   "start": 17.766,
+   "text": "attempted to remain outside the Union."
+  },
+  {
+   "end": 21.9,
+   "start": 20.671,
+   "text": "In September 1948,"
+  },
+  {
+   "start": 21.951,
+   "end": 25.551,
+   "text": "India launched what it called a police action,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 13.959,
-   "start": 13.247,
-   "text": "ruled by the"
-  },
-  {
-   "start": 14.132,
-   "end": 17.542,
-   "text": "Nizam and surrounded by Indian territory,",
-   "split": "position"
-  },
-  {
-   "end": 20.218,
-   "start": 18.033,
-   "text": "attempted to remain outside the Union."
-  },
-  {
-   "start": 20.903,
-   "end": 22.829,
-   "text": "In September 1948,",
-   "split": "position"
-  },
-  {
-   "end": 25.623,
-   "start": 23.059,
-   "text": "India launched what it called a police action,"
-  },
-  {
-   "end": 27.335,
-   "start": 26.141,
+   "end": 27.238,
+   "start": 26.059,
    "text": "Operation Polo,"
   },
   {
-   "end": 30.478,
-   "start": 27.78,
+   "end": 30.315,
+   "start": 27.706,
    "text": "and incorporated Hyderabad into the Union."
   },
   {
-   "end": 35.641,
-   "start": 31.091,
+   "end": 35.15,
+   "start": 30.921,
    "text": "The official story of consolidation sat alongside darker aftermaths:"
   },
   {
-   "start": 36.161,
-   "end": 40.195,
+   "start": 35.689,
+   "end": 39.779,
    "text": "communal violence after the operation remains one of the most contested",
-   "split": "position"
+   "split": "position",
+   "unit_key": null
   },
   {
-   "start": 40.324,
-   "end": 42.255,
+   "start": 39.906,
+   "end": 41.932,
    "text": "and painful subjects of the period,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 48.188,
-   "start": 42.763,
+   "end": 47.926,
+   "start": 42.317,
    "text": "with casualty estimates varying sharply and demanding care rather than rhetorical certainty."
   },
   {
-   "start": 48.823,
-   "end": 50.844,
-   "text": "The state had asserted itself.",
-   "split": "position"
+   "end": 50.389,
+   "start": 48.482,
+   "text": "The state had asserted itself."
   },
   {
-   "start": 51.356,
-   "end": 54.053,
-   "text": "The nation had not done so without scars.",
-   "split": "position"
+   "end": 53.84,
+   "start": 51.006,
+   "text": "The nation had not done so without scars."
   }
  ],
- "length_s": 56.053,
+ "length_s": 55.84,
  "breath_min": {
   "seconds": 0.12,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 11.923-12.092 s, 40.195-40.324 s inside unpunctuated clauses, measured on voice/f01s007.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 39.7789-39.9059 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

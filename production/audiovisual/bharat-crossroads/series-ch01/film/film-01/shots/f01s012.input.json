@@ -7,8 +7,8 @@
   "the cold blue-grey ridge and wind (f01s010-f01s011), now with a track that ends at rock"
  ],
  "breath_min": {
-  "seconds": 0.09,
-  "reason": "Root's standing delegation (5 Dec 2026, references/autonomy.md), applied by the f01s008-f01s013 author on the coordinator's permission of 7 Dec 2026: cut on the measured pauses 3.727-3.817 s, 6.577-7.181 s, 33.05-33.673 s, 42.469-43.112 s, 48.722-49.167 s inside unpunctuated clauses, measured on voice/f01s012.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.06,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 3.61067-3.67946 s, 42.6998-43.2452 s; each pause edge is the enclosing -30 dB pause's, 0.04-0.2 s wider than the -38 dB rows of timing.json, so that no non-Wan shot holds over 6 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  },
  "shots": [
   {
@@ -176,7 +176,7 @@
   {
    "beats": [
     8,
-    8
+    9
    ],
    "subject": "a muddy roadhead at the foot of enormous mountains in rain-grey light, one army truck and a small tarpaulin-covered load standing at the end of the gravel, the track beyond climbing into cloud",
    "framing": "wide",
@@ -199,8 +199,8 @@
   },
   {
    "beats": [
-    9,
-    9
+    10,
+    10
    ],
    "subject": "a long archive corridor of grey steel shelves lined with identical plain buff box files, at its far end one box tied in red tape under a single shaft of cold light",
    "framing": "deep wide",
@@ -218,12 +218,12 @@
     "sfx": [],
     "music": "cold drone"
    },
-   "cut_at": 33.67
+   "cut_at": 33.794
   },
   {
    "beats": [
-    10,
-    10
+    11,
+    11
    ],
    "subject": "a closed grey steel archive door with a heavy brass padlock and a hasp, cold light from a high window",
    "framing": "medium close",
@@ -241,12 +241,12 @@
     "sfx": [],
     "music": "cold drone"
    },
-   "cut_at": 39.645
+   "cut_at": 39.792
   },
   {
    "beats": [
-    11,
-    12
+    12,
+    13
    ],
    "subject": "on a bare grey table a thick plain report bound in buff cloth, tied with red tape and sealed with red wax, beside it a few loose unlettered carbon-copy sheets fanned out across the table edge, cold blue-grey light",
    "framing": "close-up",
@@ -264,16 +264,16 @@
     "sfx": [],
     "music": "cold drone, silence at the peak"
    },
-   "cut_at": 43.11,
    "plants": [
     9,
     10
-   ]
+   ],
+   "cut_at": 43.17
   },
   {
    "beats": [
-    13,
-    13
+    14,
+    14
    ],
    "subject": "a seminar room table strewn with open plain unlettered folders, two teacups and pencils, rows of empty chairs, late-afternoon grey light",
    "framing": "wide",
@@ -292,7 +292,7 @@
     "sfx": [],
     "music": "cold drone"
    },
-   "cut_at": 48.73
+   "cut_at": 49.168
   },
   {
    "beats": "tail",
@@ -318,89 +318,90 @@
  ],
  "peak": {
   "shot": 11,
-  "at": 46.31
+  "at": 46.55
  },
- "length_s": 56.2,
+ "length_s": 56.671,
  "timing": [
   {
-   "end": 3.727,
+   "end": 3.611,
    "start": 0.85,
    "text": "Nehru’s China policy remains one of the most"
   },
   {
-   "start": 3.817,
-   "end": 6.577,
+   "start": 3.679,
+   "end": 6.633,
    "text": "disputed legacies in Indian strategic history.",
    "split": "position",
    "unit_key": null
   },
   {
-   "start": 7.181,
-   "end": 12.14,
-   "text": "Some historians and strategists argue that he underestimated Chinese intentions,",
-   "split": "position",
-   "unit_key": null
+   "end": 12.282,
+   "start": 7.225,
+   "text": "Some historians and strategists argue that he underestimated Chinese intentions,"
   },
   {
-   "end": 16.555,
-   "start": 12.614,
+   "end": 16.745,
+   "start": 12.768,
    "text": "allowed slogans of Asian solidarity to cloud military judgement,"
   },
   {
-   "end": 19.678,
-   "start": 17.038,
+   "end": 19.887,
+   "start": 17.246,
    "text": "and neglected infrastructure and preparedness."
   },
   {
-   "end": 24.107,
-   "start": 20.284,
+   "end": 24.346,
+   "start": 20.598,
    "text": "Others contend that the crisis grew from incompatible maps,"
   },
   {
-   "end": 26.494,
-   "start": 24.613,
-   "text": "inherited imperial frontiers,"
-  },
-  {
-   "end": 28.328,
-   "start": 26.971,
-   "text": "Tibet’s transformation,"
-  },
-  {
-   "end": 33.05,
-   "start": 28.822,
-   "text": "Chinese consolidation, and a young state’s limited resources. The"
-  },
-  {
-   "start": 33.673,
-   "end": 39.641,
-   "text": "still-classified Henderson Brooks–Bhagat report has become a symbol of this unresolved reckoning.",
+   "start": 24.543,
+   "end": 26.459,
+   "text": "inherited imperial frontiers,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 42.469,
-   "start": 40.307,
+   "end": 28.279,
+   "start": 26.965,
+   "text": "Tibet’s transformation,"
+  },
+  {
+   "end": 30.189,
+   "start": 28.79,
+   "text": "Chinese consolidation,"
+  },
+  {
+   "end": 33.233,
+   "start": 30.8,
+   "text": "and a young state’s limited resources."
+  },
+  {
+   "end": 39.732,
+   "start": 33.799,
+   "text": "The still-classified Henderson Brooks–Bhagat report has become a symbol of this unresolved reckoning."
+  },
+  {
+   "end": 42.7,
+   "start": 40.408,
    "text": "Its public status remains contested: the"
   },
   {
-   "start": 43.112,
-   "end": 46.231,
+   "start": 43.245,
+   "end": 46.189,
    "text": "Government of India has not officially released it,",
    "split": "position",
    "unit_key": null
   },
   {
-   "end": 48.722,
-   "start": 46.387,
+   "end": 49.053,
+   "start": 46.786,
    "text": "though a leaked version has circulated,"
   },
   {
-   "start": 49.167,
-   "end": 54.2,
-   "text": "and scholars have debated its implications for military and political responsibility.",
-   "split": "position",
-   "unit_key": null
+   "end": 54.671,
+   "start": 49.679,
+   "text": "and scholars have debated its implications for military and political responsibility."
   }
  ]
 }
