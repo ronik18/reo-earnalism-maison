@@ -220,6 +220,21 @@ class MarketPlanTests(TestCase):
                 market_pass.activate_market_plans(self.staff, 'US')
         self.assertEqual(error.exception.code, 'MARKET_PLAN_STALE')
 
+    def test_merchant_approval_needs_live_approved_paddle_and_live_versions(self):
+        market_pass.ensure_market_plans(self.staff, 'US')
+        with self.assertRaises(DomainError) as error:
+            market_pass.approve_market_merchant(self.staff, 'US')
+        self.assertEqual(error.exception.code, 'provider_not_live')
+        with self.settings(PADDLE_ENABLED=True, PADDLE_ENV='live', PADDLE_LIVE_APPROVED=True, PADDLE_PRICE_IDS=LIVE_PRICE_IDS):
+            with self.assertRaises(DomainError) as error:
+                market_pass.approve_market_merchant(self.staff, 'US')
+            self.assertEqual(error.exception.code, 'MARKET_PLAN_STALE')
+            market_pass.ensure_market_plans(self.staff, 'US')
+            market_pass.approve_market_merchant(self.staff, 'US')
+            market_pass.activate_market_plans(self.staff, 'US')
+            self.assertTrue(market_pass.market_plans_open('US'))
+        self.assertEqual(AuditEvent.objects.filter(action='billing.market_merchant_approved').count(), 1)
+
     def test_command_ensure_and_status(self):
         out = io.StringIO()
         call_command('market_pass', 'ensure', '--market', 'GB', '--by', self.staff.email, stdout=out)

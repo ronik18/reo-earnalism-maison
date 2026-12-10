@@ -21,6 +21,7 @@ Rule of the sequence: **sandbox first, one market at a time, free access ends la
 - [ ] Confirm the **GST invoice policy** with your accountant (invoice numbering and credit notes exist; the rules are yours).
 - [ ] Sandbox: Claude runs `qualify_razorpay_sandbox`; you make one test payment when it prints the checkout path.
 - [ ] Live sign-off in writing, then Claude sets `RAZORPAY_MODE=live` and `RAZORPAY_LIVE_APPROVED=true`. Live webhook URL: `/api/v1/webhooks/razorpay` with `payment.captured` and `order.paid`.
+- [ ] Sellable India offers: with Razorpay live, `founding_pass create` makes new non-test versions (₹99 / ₹999), then `founding_pass approve-merchant` and `founding_pass activate`. The 8-narrated-title start condition was dropped by the owner on 11 Dec 2026.
 
 ## 2. Paddle (US and UK only)
 
