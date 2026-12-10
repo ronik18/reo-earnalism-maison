@@ -295298,6 +295298,104 @@
       },
       "path": "music/music-f01s013/f01s013-solo-3522400131_input_params.json",
       "sha256": "359681610e422e054162b04ba26f17f5980de306f7551f0075be298758b9c51d"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s014/inputs.zip",
+        "job_id": "music-f01s014",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s014/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s014/music.ipynb",
+      "sha256": "ddb004cfaf2055e32cf14be02edbe5f67863c1307c29422ce8a7f7bd979471b9"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s015/inputs.zip",
+        "job_id": "music-f01s015",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s015/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s015/music.ipynb",
+      "sha256": "8d7a1cf1f59f4e028e004dc9af0f8a5b8e4eedf4cf79b8c1ff4f10d06cf51d27"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s016/inputs.zip",
+        "job_id": "music-f01s016",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s016/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s016/music.ipynb",
+      "sha256": "501821b7528ea626348077b1e40dc56eca2b99c21a1cf379009a205fe81f7499"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s017/inputs.zip",
+        "job_id": "music-f01s017",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s017/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s017/music.ipynb",
+      "sha256": "7471e5ef03d06c19b6150ea4b5ceb7b3d3c64af7f4cfc277be3109add80eaecb"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s018/inputs.zip",
+        "job_id": "music-f01s018",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s018/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s018/music.ipynb",
+      "sha256": "86d4bfcd0fbcc779d58901c7586cca8f598ddf52854fb178e38ffa7646fd5d38"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s019/inputs.zip",
+        "job_id": "music-f01s019",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s019/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s019/music.ipynb",
+      "sha256": "d11f55af6ac47a2f1928b7608a2e97deb514631b2bccc52610b8018902c4197f"
+    },
+    {
+      "bytes": 29868,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-f01s020/inputs.zip",
+        "job_id": "music-f01s020",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s020/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-f01s020/music.ipynb",
+      "sha256": "4e7d438f11e0caf4f482dea955424f7c33714eee1e4075812239558fcf144511"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -310295,6 +310393,153 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-10T08:02:51.025342+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s014",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T08:02:51.263458+00:00",
+      "detail": {
+        "job_id": "music-f01s014",
+        "kind": "music",
+        "scene": "f01s014",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T08:02:52.349543+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s015",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T08:02:52.592268+00:00",
+      "detail": {
+        "job_id": "music-f01s015",
+        "kind": "music",
+        "scene": "f01s015",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T08:02:53.652698+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s016",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T08:02:53.931383+00:00",
+      "detail": {
+        "job_id": "music-f01s016",
+        "kind": "music",
+        "scene": "f01s016",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T08:02:55.001081+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s017",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T08:02:55.236704+00:00",
+      "detail": {
+        "job_id": "music-f01s017",
+        "kind": "music",
+        "scene": "f01s017",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T08:02:56.386655+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s018",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T08:02:56.630008+00:00",
+      "detail": {
+        "job_id": "music-f01s018",
+        "kind": "music",
+        "scene": "f01s018",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T08:02:57.736216+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s019",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T08:02:57.977379+00:00",
+      "detail": {
+        "job_id": "music-f01s019",
+        "kind": "music",
+        "scene": "f01s019",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T08:02:59.054510+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-f01s020",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T08:02:59.295984+00:00",
+      "detail": {
+        "job_id": "music-f01s020",
+        "kind": "music",
+        "scene": "f01s020",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../../allowance-ledger.json",
