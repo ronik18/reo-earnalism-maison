@@ -321910,6 +321910,139 @@
       },
       "path": "film_clips/adopt-f01s015-hosted-d7242eee9e/clips/f01s015-17h2.motion.json",
       "sha256": "41f677d533fe72ba9e80afabf322c3c07e9fd66b482615d665ccdd094e9332ed"
+    },
+    {
+      "bytes": 929503,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s015-16--c1",
+        "method": {
+          "changed_pixels_max": 14079,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 167,
+          "masked_pixels": 9166,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 18161164705011737342,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "7eefd28d521d0fd88286a31d60adb624775cf4a6f71fe81beb2073ec0bca1965",
+        "reason": "in-context preview of shot 17: neighbouring shot 16 still showed readable map lettering (heading, stamp, labels)",
+        "regions": [
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 90,
+            "x": 450,
+            "y": 375
+          },
+          {
+            "h": 85,
+            "shape": "text",
+            "w": 125,
+            "x": 125,
+            "y": 635
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 60,
+            "x": 305,
+            "y": 680
+          },
+          {
+            "h": 28,
+            "shape": "text",
+            "w": 65,
+            "x": 600,
+            "y": 528
+          },
+          {
+            "h": 14,
+            "shape": "text",
+            "w": 45,
+            "x": 460,
+            "y": 626
+          },
+          {
+            "h": 16,
+            "shape": "text",
+            "w": 40,
+            "x": 645,
+            "y": 646
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v4",
+        "source_path": "stills/bharat-ch01-stills-f01-v4/f01s015-16--c1.png",
+        "source_retouch": null,
+        "source_sha256": "fc096b13c59622fe79561ca2a9dce67f055835c28860d2464b5d143535553975",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s015-16--c1-1.png",
+      "sha256": "7eefd28d521d0fd88286a31d60adb624775cf4a6f71fe81beb2073ec0bca1965"
+    },
+    {
+      "bytes": 929068,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s015-16--c1",
+        "method": {
+          "changed_pixels_max": 2523,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 78,
+          "masked_pixels": 1527,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9146760872622624728,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "39e07d9cf105e8bb48aed03dee049bc042e8df1f7f683861d9863e1cd5bb3b2c",
+        "reason": "second pass shot 16: remaining orange label and stamp remnant",
+        "regions": [
+          {
+            "h": 22,
+            "shape": "text",
+            "w": 50,
+            "x": 598,
+            "y": 530
+          },
+          {
+            "h": 24,
+            "shape": "text",
+            "w": 95,
+            "x": 118,
+            "y": 698
+          },
+          {
+            "h": 22,
+            "shape": "text",
+            "w": 80,
+            "x": 450,
+            "y": 372
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v4",
+        "source_path": "stills/retouch/f01s015-16--c1-1.png",
+        "source_retouch": "stills/retouch/f01s015-16--c1-1.png",
+        "source_sha256": "7eefd28d521d0fd88286a31d60adb624775cf4a6f71fe81beb2073ec0bca1965",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s015-16--c1-2.png",
+      "sha256": "39e07d9cf105e8bb48aed03dee049bc042e8df1f7f683861d9863e1cd5bb3b2c"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -360618,6 +360751,139 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-10T19:26:08.202593+00:00",
+      "detail": {
+        "key": "f01s015-16--c1",
+        "method": {
+          "changed_pixels_max": 14079,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 167,
+          "masked_pixels": 9166,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 18161164705011737342,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "7eefd28d521d0fd88286a31d60adb624775cf4a6f71fe81beb2073ec0bca1965",
+        "path": "stills/retouch/f01s015-16--c1-1.png",
+        "reason": "in-context preview of shot 17: neighbouring shot 16 still showed readable map lettering (heading, stamp, labels)",
+        "regions": [
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 90,
+            "x": 450,
+            "y": 375
+          },
+          {
+            "h": 85,
+            "shape": "text",
+            "w": 125,
+            "x": 125,
+            "y": 635
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 60,
+            "x": 305,
+            "y": 680
+          },
+          {
+            "h": 28,
+            "shape": "text",
+            "w": 65,
+            "x": 600,
+            "y": 528
+          },
+          {
+            "h": 14,
+            "shape": "text",
+            "w": 45,
+            "x": 460,
+            "y": 626
+          },
+          {
+            "h": 16,
+            "shape": "text",
+            "w": 40,
+            "x": 645,
+            "y": 646
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v4",
+        "source_path": "stills/bharat-ch01-stills-f01-v4/f01s015-16--c1.png",
+        "source_retouch": null,
+        "source_sha256": "fc096b13c59622fe79561ca2a9dce67f055835c28860d2464b5d143535553975",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T19:26:21.304785+00:00",
+      "detail": {
+        "key": "f01s015-16--c1",
+        "method": {
+          "changed_pixels_max": 2523,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 78,
+          "masked_pixels": 1527,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9146760872622624728,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "39e07d9cf105e8bb48aed03dee049bc042e8df1f7f683861d9863e1cd5bb3b2c",
+        "path": "stills/retouch/f01s015-16--c1-2.png",
+        "reason": "second pass shot 16: remaining orange label and stamp remnant",
+        "regions": [
+          {
+            "h": 22,
+            "shape": "text",
+            "w": 50,
+            "x": 598,
+            "y": 530
+          },
+          {
+            "h": 24,
+            "shape": "text",
+            "w": 95,
+            "x": 118,
+            "y": 698
+          },
+          {
+            "h": 22,
+            "shape": "text",
+            "w": 80,
+            "x": 450,
+            "y": 372
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v4",
+        "source_path": "stills/retouch/f01s015-16--c1-1.png",
+        "source_retouch": "stills/retouch/f01s015-16--c1-1.png",
+        "source_sha256": "7eefd28d521d0fd88286a31d60adb624775cf4a6f71fe81beb2073ec0bca1965",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
     }
   ],
   "ledger": "../../allowance-ledger.json",
