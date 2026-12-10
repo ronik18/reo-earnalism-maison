@@ -1,0 +1,16 @@
+{
+  "advisories": {
+    "f01s015-17": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    }
+  },
+  "choices": {
+    "f01s015-17": {
+      "candidate": 3,
+      "file": "stills/stills-1904fbb9/f01s015-17--c3.png",
+      "sha256": "9aa8fe6a56c7923c9ab0f267838605f176282135f3f3c7058f82043effa8efc7"
+    }
+  },
+  "job_id": "stills-1904fbb9"
+}
