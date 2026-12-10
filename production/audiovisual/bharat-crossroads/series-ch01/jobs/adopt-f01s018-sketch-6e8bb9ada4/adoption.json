@@ -1,0 +1,130 @@
+{
+  "binding": {
+    "clips": {
+      "11": {
+        "frames": 158,
+        "licence": {
+          "licence": "Public domain",
+          "model": "sketch_reveal.py",
+          "photo": {
+            "author": "Cecil W. Stoughton",
+            "licence": "Public domain",
+            "retrieved_at": "2026-12-10T04:48:27Z",
+            "sha256": "5990691f38bc2d0ebf29e1d49c0fe27357bac4b1b5959121ce7d26248b065d6f",
+            "source_url": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+            "title": "John F. Kennedy, White House color photo portrait.jpg"
+          }
+        },
+        "needs_frames": 137,
+        "source": {
+          "kind": "sketch_clips",
+          "made_by": "scripts/sketch_reveal.py --photo (local, no network)",
+          "origin": "sketch",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s018-11s.mp4",
+            "frames": 158,
+            "key": "f01s018-11s",
+            "motion_gate": "skipped: illustration",
+            "sha256": "c174a44a24b52c6a7e782835619decad8e465f7d89c4b37b666d3e7c84f6aa59"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "sketch": {
+      "11": {
+        "cost": {
+          "credits": 0,
+          "cu": 0,
+          "usd": 0
+        },
+        "file": "s11.mp4",
+        "film_frames_covered": 158,
+        "gates": "skipped: illustration",
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "key": "f01s018-11s",
+        "label": "JOHN F. KENNEDY|pencil illustration",
+        "made_by": "scripts/sketch_reveal.py --photo (local, no network)",
+        "needs_frames": 137,
+        "person": "JOHN F. KENNEDY",
+        "photo": {
+          "author": "Cecil W. Stoughton",
+          "licence": "Public domain",
+          "retrieved_at": "2026-12-10T04:48:27Z",
+          "sha256": "5990691f38bc2d0ebf29e1d49c0fe27357bac4b1b5959121ce7d26248b065d6f",
+          "source_url": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+          "title": "John F. Kennedy, White House color photo portrait.jpg"
+        },
+        "seed": 7,
+        "sha256": "c174a44a24b52c6a7e782835619decad8e465f7d89c4b37b666d3e7c84f6aa59",
+        "source": {
+          "fps": 24.0,
+          "frames": 158,
+          "seconds": 6.583333,
+          "size": "1280x720"
+        }
+      }
+    }
+  },
+  "files": {
+    "clips/f01s018-11s.mp4": "c174a44a24b52c6a7e782835619decad8e465f7d89c4b37b666d3e7c84f6aa59"
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "key": "f01s018-11s",
+        "person": "JOHN F. KENNEDY",
+        "shot": 11,
+        "sketch": true,
+        "width": 1280
+      }
+    ],
+    "scene": "f01s018"
+  },
+  "job_id": "adopt-f01s018-sketch-6e8bb9ada4",
+  "kind": "film_clips",
+  "motion_gates": {},
+  "plan_sha256": "305c9f3d82de8678b16fb9b03003aed70a7a22dc30fb9af8d2a99a369dc3edc2",
+  "scene": "f01s018",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "sketch": {
+    "authority": "owner decision 7 Dec 2026: 3D real face sketch from a rights-clear photograph",
+    "cost": {
+      "credits": 0,
+      "cu": 0,
+      "usd": 0
+    },
+    "gates": "skipped: illustration"
+  },
+  "spec": {
+    "path": "sketches/film-01/f01s018/sketch.json",
+    "sha256": "e7b2a3fbe59f26debbd68c690102a96ca36112bb930a31c8675365150a63606b"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

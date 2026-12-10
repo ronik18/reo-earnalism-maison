@@ -1,0 +1,130 @@
+{
+  "binding": {
+    "clips": {
+      "7": {
+        "frames": 153,
+        "licence": {
+          "licence": "Public domain",
+          "model": "sketch_reveal.py",
+          "photo": {
+            "author": "Carl Vandyk",
+            "licence": "Public domain",
+            "retrieved_at": "2026-12-10T05:09:03Z",
+            "sha256": "1b528aaeab240923590f833d24a51e531f290957cb584ae740fec780a7f5cc0a",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Sir_Hari_Singh_Bahadur,_Maharaja_of_Jammu_and_Kashmir,_1920.jpg",
+            "title": "Sir Hari Singh Bahadur, Maharaja of Jammu and Kashmir, 1920.jpg"
+          }
+        },
+        "needs_frames": 131,
+        "source": {
+          "kind": "sketch_clips",
+          "made_by": "scripts/sketch_reveal.py --photo (local, no network)",
+          "origin": "sketch",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s005-7s.mp4",
+            "frames": 153,
+            "key": "f01s005-7s",
+            "motion_gate": "skipped: illustration",
+            "sha256": "ce4a6cfb8d8b6e6b423e12e8a5ba7ee52de375bfb53599511877f9e92aa839a5"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "sketch": {
+      "7": {
+        "cost": {
+          "credits": 0,
+          "cu": 0,
+          "usd": 0
+        },
+        "file": "s7.mp4",
+        "film_frames_covered": 153,
+        "gates": "skipped: illustration",
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "key": "f01s005-7s",
+        "label": "HARI SINGH|pencil illustration",
+        "made_by": "scripts/sketch_reveal.py --photo (local, no network)",
+        "needs_frames": 131,
+        "person": "HARI SINGH",
+        "photo": {
+          "author": "Carl Vandyk",
+          "licence": "Public domain",
+          "retrieved_at": "2026-12-10T05:09:03Z",
+          "sha256": "1b528aaeab240923590f833d24a51e531f290957cb584ae740fec780a7f5cc0a",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Sir_Hari_Singh_Bahadur,_Maharaja_of_Jammu_and_Kashmir,_1920.jpg",
+          "title": "Sir Hari Singh Bahadur, Maharaja of Jammu and Kashmir, 1920.jpg"
+        },
+        "seed": 7,
+        "sha256": "ce4a6cfb8d8b6e6b423e12e8a5ba7ee52de375bfb53599511877f9e92aa839a5",
+        "source": {
+          "fps": 24.0,
+          "frames": 153,
+          "seconds": 6.375,
+          "size": "1280x720"
+        }
+      }
+    }
+  },
+  "files": {
+    "clips/f01s005-7s.mp4": "ce4a6cfb8d8b6e6b423e12e8a5ba7ee52de375bfb53599511877f9e92aa839a5"
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "key": "f01s005-7s",
+        "person": "HARI SINGH",
+        "shot": 7,
+        "sketch": true,
+        "width": 1280
+      }
+    ],
+    "scene": "f01s005"
+  },
+  "job_id": "adopt-f01s005-sketch-9cdddd4a06",
+  "kind": "film_clips",
+  "motion_gates": {},
+  "plan_sha256": "61ceff1cfe86b1a9e122a7331ae4f1932fadd4120a1cfc669d39a9a05333a2b5",
+  "scene": "f01s005",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "sketch": {
+    "authority": "owner decision 7 Dec 2026: 3D real face sketch from a rights-clear photograph",
+    "cost": {
+      "credits": 0,
+      "cu": 0,
+      "usd": 0
+    },
+    "gates": "skipped: illustration"
+  },
+  "spec": {
+    "path": "sketches/film-01/f01s005/sketch.json",
+    "sha256": "b746f00177aac29ae8695480de7b0a8a7a806b36ae7efe3f871b7cf588a2be99"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}
