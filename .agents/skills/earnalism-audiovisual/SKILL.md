@@ -67,7 +67,7 @@ The table below lists the stages by who owns them.
 | 7 | Reels: script, narration (measured), shot plan, keyframes, Wan clips in batches of ≤ 5, assembly (nothing burned in; the AI disclosure goes on the post as the platform's AI label or the caption's last line, and in the file metadata) | `reel N --script`, `job narration --reel N`, `reel N --plan-shots`, `job stills --reel N`, `job reel_clips --reel N` per batch, `reel N` | `earnalism-video` (Wan22 route) |
 | 8 | Review: automated checks, contact sheets, face close-up sheets, the minute anomaly review (below), owner review | `qc` (incl. the `faces` gate, `qc/<scene>-faces.jpg`); owner watches the first package | `earnalism-book-audiovisual` |
 | 3 (Parler) | Earnalism Voice narration (dry, frozen before timing), then the quality loop until ≥ 80 | `job narration` → Colab (owner) or `modal-run` → `import` (scores it) → `score <job> --redo --rates <rates.json>` → run/import the redo jobs → `score` again → owner approves the takes → `scene-voice` (film) | `earnalism-audiobook-go-live` |
-| 4 (pre-cinematic) | World bible, anchor stills, film keyframes (FLUX.1-schnell) | `job stills --spec` → Colab or `modal-run` → `import` (per key the newest imported still is used: a small new job replaces only its keys); small defects only: `retouch <key> --film N --region x,y,w,h[:rect] --reason "..."` ($0, local, recorded) | `earnalism-video`, `earnalism-covers` (cover/thumbnail) |
+| 4 (pre-cinematic) | World bible, anchor stills, film keyframes (FLUX.1-schnell) | `job stills --spec` → Colab or `modal-run` → `import` (per key the newest imported still is used: a small new job replaces only its keys); small defects only: `retouch <key> --film N --region x,y,w,h[:ellipse|rect|ink|text] --reason "..."` ($0, local, recorded) | `earnalism-video`, `earnalism-covers` (cover/thumbnail) |
 | 5 (pre-cinematic) | Score: VCSL editorial route by default, ACE-Step cues for colour | score bed or `job music` → Colab or `modal-run` → `import` | `earnalism-audiobook-score` |
 | 6 (pre-cinematic) | Film assembly (measured timing, ducked mix, motion, logo, END), then the film score until ≥ 80 | `film` (prints its film score, advisory) → fix the findings (`regenerate_still:<key>` stills job, remix, retime, rerender) → `film` again; `film-score <film_id>` rescores | `earnalism-video` |
 | 9 | Publish, only when told and only where told | `bundle-audio` (or `bundle-audio --narration-only` on a named owner instruction) → Maison `attach_audiovisual_audio stage|publish`; social private staging | `earnalism-book-audiovisual`, `earnalism-book-production` |
@@ -239,7 +239,8 @@ superseded, imported film narration marked stale; stills and music kept), then `
   earring, a scrawl or lettering) from the surrounding texture: each region ≤ 3% of the still, ≤ 6% in all; $0,
   deterministic, recorded with source, regions, method, hashes and reason. Never a character, face, pose or
   composition (that is a new prompt and a stills job); look at the result; `retouch-undo` retires it; a newer import
-  of the key makes it stale ([film recipe](references/film-recipe.md), 13.2).
+  of the key makes it stale ([film recipe](references/film-recipe.md), 13.2). Garbled map lettering: `:text` regions
+  (dark strokes only, whole box when the lettering is red or joined to a line), never `:rect`, which smudges and cuts map lines.
 - **Publishing.** Only after an explicit owner instruction naming the destination. A finished package, a Maison release or "go live" for Reader does not authorise social posting.
 
 ## Red flags: stop and re-read the table above

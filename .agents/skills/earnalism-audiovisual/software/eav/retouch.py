@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 
 METHOD = "harmonic-sor+ring-texture+feather"
-METHOD_VERSION = 2
+METHOD_VERSION = 4
 FEATHER_PX = 3          # alpha 0.75, 0.5, 0.25 on the three pixel rings outside the mask
 RING_PX = 6             # width of the texture ring
 BLUR_R = 2              # high-pass = image - (2*BLUR_R+1)^2 box blur
@@ -20,28 +20,142 @@ TOLERANCE = 0.01        # converged when no pixel moves more than this (0-255 un
 MAX_ITER = 6000
 MAX_REGION_FRAC = 0.03
 MAX_TOTAL_FRAC = 0.06
-SHAPES = ("ellipse", "rect")
+SHAPES = ("ellipse", "rect", "ink", "text")
+# `ink` regions mask only the dark glyph strokes inside the box (stray lettering on a map), so the
+# paper, route lines and rivers under the box stay untouched: ink = darker than the local paper
+# (grey closing of radius INK_CLOSE_R) by INK_THRESHOLD or six robust deviations of the window's
+# own grain, whichever is more, not a saturated red/blue line, in a
+# connected stroke group no larger than INK_MAX_H x INK_MAX_W that does not run off the analysis
+# window (a long coastline or border does), grown INK_GROW pixels to cover the anti-aliased halo.
+INK_THRESHOLD = 14
+INK_CLOSE_R = 7
+INK_GROW = 2
+INK_MAX_H = 60
+INK_MAX_W = 200
+INK_CONTEXT = 32
+# `text` is ink with a fallback: when strokes are still left in the box afterwards (lettering that
+# is red, or joined to a line so it could not be told from it), more than TEXT_RESIDUAL of the box
+# is dark, and the whole box is masked like `rect`.
+TEXT_RESIDUAL = 0.2
 _REGION = re.compile(r"^\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?::\s*([a-z]+)\s*)?$")
 
 
 def parse_region(text: str) -> dict:
-    """'x,y,w,h[:ellipse|rect]' in the still's own pixels."""
+    """'x,y,w,h[:ellipse|rect|ink|text]' in the still's own pixels."""
     m = _REGION.match(text or "")
     if not m:
-        raise ValueError(f"region {text!r}: write x,y,w,h[:ellipse|rect] in whole pixels")
+        raise ValueError(f"region {text!r}: write x,y,w,h[:ellipse|rect|ink|text] in whole pixels")
     x, y, w, h = (int(v) for v in m.groups()[:4])
     shape = m.group(5) or "ellipse"
     if shape not in SHAPES:
-        raise ValueError(f"region {text!r}: shape must be ellipse or rect")
+        raise ValueError(f"region {text!r}: shape must be ellipse, rect, ink or text")
     if w <= 0 or h <= 0:
         raise ValueError(f"region {text!r}: width and height must be positive")
     return {"x": x, "y": y, "w": w, "h": h, "shape": shape}
 
 
-def region_mask(region: dict, size) -> np.ndarray:
+def _grey_close(g: np.ndarray, r: int) -> np.ndarray:
+    """Grey closing (max filter then min filter, window 2r+1, edges replicated)."""
+    from numpy.lib.stride_tricks import sliding_window_view as win
+    k = 2 * r + 1
+    a = np.pad(g, r, mode="edge")
+    a = win(a, k, axis=0).max(axis=-1)
+    a = win(a, k, axis=1).max(axis=-1)
+    a = np.pad(a, r, mode="edge")
+    a = win(a, k, axis=0).min(axis=-1)
+    a = win(a, k, axis=1).min(axis=-1)
+    return a
+
+
+def ink_mask(arr: np.ndarray, region: dict, residual: bool = False):
+    """HxW bool: the glyph-sized dark strokes inside the region's box (see INK_*). With
+    residual=True returns (mask, fraction of the box that is dark but was not masked)."""
+    H, W = arr.shape[:2]
+    x, y, w, h = region["x"], region["y"], region["w"], region["h"]
+    cx0, cy0 = max(0, x - INK_CONTEXT), max(0, y - INK_CONTEXT)
+    cx1, cy1 = min(W, x + w + INK_CONTEXT), min(H, y + h + INK_CONTEXT)
+    c = arr[cy0:cy1, cx0:cx1].astype(np.float64)
+    if c.shape[2] >= 3:
+        g = c[:, :, 0] * 0.299 + c[:, :, 1] * 0.587 + c[:, :, 2] * 0.114
+        r_, g_, b_ = c[:, :, 0], c[:, :, 1], c[:, :, 2]
+        top = c[:, :, :3].max(axis=2)
+        line = (top >= 100) & (((r_ > 1.8 * g_) & (r_ > 1.8 * b_)) | ((b_ > r_ + 35) & (b_ >= g_ - 10)))
+    else:
+        g, line = c[:, :, 0], np.zeros(c.shape[:2], dtype=bool)
+    g = _box_blur(g[:, :, None], 1)[:, :, 0]          # grain of the paper is not ink
+    depth = _grey_close(g, INK_CLOSE_R) - g
+    med = float(np.median(depth))
+    mad = float(np.median(np.abs(depth - med)))
+    # the stroke must stand out of this window's own paper grain (a rough paper needs more depth)
+    deep = depth > max(INK_THRESHOLD, med + 6.0 * 1.4826 * mad)
+    dark = deep & ~line
+    # bold lettering that touches a map line is joined to it: its thick strokes (they survive a
+    # 3x3 opening, a 1-2 px line does not) are grouped on their own and grown over the thin part
+    thick = _opened(dark)
+    keep = np.zeros(dark.shape, dtype=bool)
+    for layer, grow in ((dark, INK_GROW), (thick, INK_GROW + 1)):
+        keep |= _dilate(_small_groups(layer, cy0, cx0, cy1, cx1, H, W), grow)
+    full = np.zeros((H, W), dtype=bool)
+    full[cy0:cy1, cx0:cx1] = keep
+    box = np.zeros((H, W), dtype=bool)
+    box[max(0, y):y + h, max(0, x):x + w] = True
+    if residual:
+        every = np.zeros((H, W), dtype=bool)
+        every[cy0:cy1, cx0:cx1] = deep
+        left = every & box & ~(full & box)
+        return full & box, float(left.sum()) / max(1, int(box.sum()))
+    return full & box
+
+
+def _opened(m: np.ndarray) -> np.ndarray:
+    """Binary opening by a 3x3 square (erode then dilate)."""
+    return _dilate(~_dilate(~m, 1), 1)
+
+
+def _small_groups(dark: np.ndarray, cy0, cx0, cy1, cx1, H, W) -> np.ndarray:
+    """The 8-connected groups of `dark` that are glyph-sized and stay inside the analysis window."""
+    keep = np.zeros(dark.shape, dtype=bool)
+    seen = np.zeros(dark.shape, dtype=bool)
+    ch, cw = dark.shape
+    for y0, x0 in zip(*np.nonzero(dark)):
+        if seen[y0, x0]:
+            continue
+        stack, pts, seen[y0, x0] = [(y0, x0)], [], True
+        while stack:
+            py, px = stack.pop()
+            pts.append((py, px))
+            for ny in (py - 1, py, py + 1):
+                for nx in (px - 1, px, px + 1):
+                    if 0 <= ny < ch and 0 <= nx < cw and dark[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        stack.append((ny, nx))
+        ys = [p[0] for p in pts]
+        xs = [p[1] for p in pts]
+        bh, bw = max(ys) - min(ys) + 1, max(xs) - min(xs) + 1
+        # a group that touches the analysis window's edge continues outside it (a line), unless
+        # that edge is the image's own edge
+        runs_off = ((min(ys) == 0 and cy0 > 0) or (max(ys) == ch - 1 and cy1 < H)
+                    or (min(xs) == 0 and cx0 > 0) or (max(xs) == cw - 1 and cx1 < W))
+        if bh <= INK_MAX_H and bw <= INK_MAX_W and not runs_off:
+            for py, px in pts:
+                keep[py, px] = True
+    return keep
+
+
+def region_mask(region: dict, size, arr: np.ndarray = None) -> np.ndarray:
     W, H = size
     m = np.zeros((H, W), dtype=bool)
     x, y, w, h = region["x"], region["y"], region["w"], region["h"]
+    if region["shape"] in ("ink", "text"):
+        if arr is None:
+            raise ValueError(f"a {region['shape']} region needs the image to find its strokes")
+        if region["shape"] == "ink":
+            return ink_mask(arr, region)
+        mask, left = ink_mask(arr, region, residual=True)
+        if left <= TEXT_RESIDUAL:
+            return mask
+        m[max(0, y):y + h, max(0, x):x + w] = True
+        return m
     if region["shape"] == "rect":
         m[y:y + h, x:x + w] = True
         return m
@@ -52,8 +166,9 @@ def region_mask(region: dict, size) -> np.ndarray:
     return m
 
 
-def check_regions(regions: list, size) -> list:
-    """Refuse a region outside the image, one over 3 % of its area, or a sum over 6 %.
+def check_regions(regions: list, size, arr: np.ndarray = None) -> list:
+    """Refuse a region outside the image, one over 3 % of its area, or a sum over 6 % (an ink
+    region counts its stroke pixels, its box only has to stay under 12 %).
     Returns the per-region masked pixel counts."""
     W, H = size
     if not regions:
@@ -63,14 +178,19 @@ def check_regions(regions: list, size) -> list:
         if r["x"] < 0 or r["y"] < 0 or r["x"] + r["w"] > W or r["y"] + r["h"] > H:
             raise ValueError(f"region {r['x']},{r['y']},{r['w']},{r['h']} lies outside the "
                              f"{W}x{H} image")
-        n = int(region_mask(r, size).sum())
-        if n == 0:
+        if r["shape"] in ("ink", "text") and r["w"] * r["h"] > 4 * MAX_REGION_FRAC * area:
+            raise ValueError(f"region {r['x']},{r['y']},{r['w']},{r['h']}:ink has a box over "
+                             f"{100 * 4 * MAX_REGION_FRAC:g}% of the image; draw it around the lettering")
+        n = int(region_mask(r, size, arr).sum())
+        if n == 0 and r["shape"] not in ("ink", "text"):   # an ink box may hold no stroke; the call as a whole must
             raise ValueError(f"region {r['x']},{r['y']},{r['w']},{r['h']} masks no pixel")
         if n > MAX_REGION_FRAC * area:
             raise ValueError(f"region {r['x']},{r['y']},{r['w']},{r['h']}:{r['shape']} covers "
                              f"{100 * n / area:.2f}% of the image; retouch is for small defects "
                              f"only (at most {100 * MAX_REGION_FRAC:g}% per region)")
         counts.append(n)
+    if sum(counts) == 0:
+        raise ValueError("the regions mask no pixel (no stroke found in any ink box)")
     if sum(counts) > MAX_TOTAL_FRAC * area:
         raise ValueError(f"the regions cover {100 * sum(counts) / area:.2f}% of the image together; "
                          f"retouch is for small defects only (at most {100 * MAX_TOTAL_FRAC:g}% in all)")
@@ -97,9 +217,61 @@ def _box_blur(a: np.ndarray, r: int) -> np.ndarray:
     return s / (k * k)
 
 
+def _windows(m: np.ndarray):
+    """Bounding windows (y0, y1, x0, x1; one pixel of fixed boundary kept around each) of the
+    separate patches of m: windows that touch are merged, so no two windows share a masked
+    pixel and each can be solved on its own."""
+    ys, xs = np.nonzero(m)
+    if ys.size == 0:
+        return []
+    h, w = m.shape
+    rows = np.unique(ys)
+    boxes = []
+    # split the mask into 8-connected patches by a flood fill over a coarse run structure
+    seen = np.zeros(m.shape, dtype=bool)
+    for y, x in zip(ys, xs):
+        if seen[y, x]:
+            continue
+        stack, y0, y1, x0, x1 = [(y, x)], y, y, x, x
+        seen[y, x] = True
+        while stack:
+            cy, cx = stack.pop()
+            y0, y1, x0, x1 = min(y0, cy), max(y1, cy), min(x0, cx), max(x1, cx)
+            for ny in (cy - 1, cy, cy + 1):
+                for nx in (cx - 1, cx, cx + 1):
+                    if 0 <= ny < h and 0 <= nx < w and m[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        stack.append((ny, nx))
+        boxes.append([max(0, y0 - 1), min(h, y1 + 2), max(0, x0 - 1), min(w, x1 + 2)])
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, b = boxes[i], boxes[j]
+                if a[0] < b[1] and b[0] < a[1] and a[2] < b[3] and b[2] < a[3]:
+                    boxes[i] = [min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3])]
+                    del boxes[j]
+                    merged = True
+                    break
+            if merged:
+                break
+    return boxes
+
+
 def _harmonic(u: np.ndarray, m: np.ndarray):
     """Solve Laplace's equation for u on mask m (never on the array border), boundary fixed.
-    Red-black SOR; returns (iterations, converged)."""
+    Each separate patch is solved on its own window (the equations are independent); returns
+    (largest iteration count, all converged)."""
+    iters, ok = 0, True
+    for y0, y1, x0, x1 in _windows(m):
+        it, conv = _harmonic_window(u[y0:y1, x0:x1], m[y0:y1, x0:x1])
+        iters, ok = max(iters, it), ok and conv
+    return iters, ok
+
+
+def _harmonic_window(u: np.ndarray, m: np.ndarray):
+    """Red-black SOR on one window (u is a view, so the solution lands in the caller's array)."""
     h, w = m.shape
     ys, xs = np.nonzero(m)
     n = max(ys.max() - ys.min() + 1, xs.max() - xs.min() + 1)
@@ -132,13 +304,13 @@ def retouch(img: Image.Image, regions: list, seed: int):
     if img.mode not in ("L", "LA", "RGB", "RGBA"):
         img = img.convert("RGB")
     W, H = img.size
-    check_regions(regions, (W, H))
     src = np.asarray(img)
     if src.ndim == 2:
         src = src[:, :, None]
+    check_regions(regions, (W, H), src)
     mask = np.zeros((H, W), dtype=bool)
     for r in regions:
-        mask |= region_mask(r, (W, H))
+        mask |= region_mask(r, (W, H), src)
     # work on a crop around the mask: feather + blur + ring + a border for the solver
     margin = FEATHER_PX + RING_PX + BLUR_R + 2
     ys, xs = np.nonzero(mask)
@@ -198,10 +370,11 @@ def retouch(img: Image.Image, regions: list, seed: int):
     return result, method
 
 
-def changed_mask(regions: list, size):
-    """The only pixels a retouch may change: the mask plus its feather band."""
+def changed_mask(regions: list, size, arr: np.ndarray = None):
+    """The only pixels a retouch may change: the mask plus its feather band (an ink region needs
+    the source image `arr`)."""
     W, H = size
     mask = np.zeros((H, W), dtype=bool)
     for r in regions:
-        mask |= region_mask(r, size)
+        mask |= region_mask(r, size, arr)
     return _dilate(mask, FEATHER_PX)

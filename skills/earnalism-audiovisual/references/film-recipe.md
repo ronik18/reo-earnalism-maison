@@ -715,7 +715,30 @@ python3 -m eav.cli retouch <key> --root <title root> --film N \
     --region x,y,w,h[:ellipse|rect] [--region ...] --reason "<what is removed>"
 ```
 
-- Coordinates are the still's own pixels; `ellipse` is the default shape. Each region is at most
+Map and chart lettering (garbled labels the image model invents on a map, a chart or paper) is the
+second use. Use `:text`, not `:rect`:
+
+```
+python3 -m eav.cli retouch <key> --root <title root> --film N \
+    --region x,y,w,h:text [--region ...] --reason "map lettering removed"
+```
+
+- `:ink` masks only the dark glyph strokes inside the box (found against a local closing of the
+  luminance, with a threshold that adapts to the paper grain); rivers, route lines, coastlines and
+  the paper are left alone. `:text` is `ink`, and falls back to the whole box when more than 20% of
+  the box is still dark after the ink mask (red or blue lettering, or letters joined to a line).
+  A `:rect` fill over a label leaves a smudge and cuts through the map lines nearby; keep `:rect`
+  for a defect that is not lettering. An ink/text box may be at most 12% of the image; the 3% and
+  6% limits count the pixels actually masked, so one call can carry many label boxes. A box with
+  no stroke is allowed as long as another box in the call has some.
+- Work from the **original pick**: `retouch-undo` the older links, then retouch once with every
+  label box (a call that would mask more than about 5% is split into a chain). Look at the result
+  at full size and run a residual scan (a detector for dark clusters, numbered boxes on a contact
+  sheet): label boxes you missed are added as new `:text` regions, never painted by hand.
+- Left on purpose: tiny fine print, labels lying on a route line, real printed props (a book cover,
+  a compass rose, a poster) and anything the shot needs to be readable.
+
+- Coordinates are the still's own pixels; `ellipse` is the default shape (`rect`, `ink`, `text` too). Each region is at most
   3% of the image and all of them at most 6%; the CLI refuses a region outside the image, a larger
   one, and an empty reason. Use it **only** for small defects; never to change a character, a face,
   clothing, a pose or the composition (that is a new prompt and a stills job for that key).

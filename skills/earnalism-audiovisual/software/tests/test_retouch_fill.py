@@ -97,6 +97,65 @@ class RetouchFillTests(unittest.TestCase):
         self.assertLess(ell, 1600)  # an ellipse counts its own pixels, not its box
 
 
+def _paper(size=(320, 180), seed=5, sigma=3.0) -> Image.Image:
+    W, H = size
+    rng = np.random.default_rng(seed)
+    a = np.array((236, 214, 160), dtype=float) + rng.normal(0, sigma, (H, W, 3))
+    return Image.fromarray(np.clip(np.rint(a), 0, 255).astype(np.uint8))
+
+
+class RetouchInkTests(unittest.TestCase):
+    def test_ink_masks_dark_lettering_and_spares_a_river_through_the_box(self):
+        img = _paper()
+        d = ImageDraw.Draw(img)
+        d.line((0, 90, 319, 90), fill=(40, 120, 150), width=3)  # a blue river across the box
+        for i, x in enumerate(range(130, 190, 12)):  # five dark glyphs
+            d.rectangle((x, 82 + (i % 2) * 6, x + 5, 96 + (i % 2) * 6), fill=(50, 40, 30))
+        region = retouch.parse_region("120,70,80,40:ink")
+        arr = np.asarray(img)
+        mask = retouch.region_mask(region, img.size, arr)
+        self.assertGreater(int(mask.sum()), 150)
+        self.assertLess(int(mask.sum()), 80 * 40 * 0.5)  # the box is not simply filled
+        self.assertFalse(mask[90, 125])  # river pixel away from a glyph stays untouched
+        out, _ = retouch.retouch(img, [region], seed=3)
+        b = np.asarray(out).astype(int)
+        far = np.ones(arr.shape[:2], bool)
+        far[60:120, 110:210] = False
+        self.assertTrue(np.array_equal(arr[far].astype(int), b[far]))
+        self.assertLess(abs(int(b[90, 123, 0]) - 40), 25)  # river colour survives (red channel low)
+
+    def test_ink_needs_pixels_and_a_box_without_ink_is_allowed_beside_one_with(self):
+        img = _paper()
+        ImageDraw.Draw(img).rectangle((20, 20, 26, 34), fill=(50, 40, 30))
+        arr = np.asarray(img)
+        empty, inked = retouch.parse_region("200,100,40,30:ink"), retouch.parse_region("10,10,30,30:ink")
+        self.assertEqual(retouch.check_regions([empty, inked], img.size, arr)[0], 0)
+        with self.assertRaisesRegex(ValueError, "no pixel"):
+            retouch.check_regions([empty], img.size, arr)
+        with self.assertRaisesRegex(ValueError, "12%"):
+            retouch.check_regions([retouch.parse_region("0,0,200,150:ink")], img.size, arr)
+
+    def test_text_falls_back_to_the_whole_box_when_the_lettering_is_not_dark_ink(self):
+        img = _paper()
+        ImageDraw.Draw(img).rectangle((130, 85, 175, 100), fill=(200, 30, 30))  # red lettering block
+        arr = np.asarray(img)
+        text = retouch.parse_region("125,80,56,26:text")
+        ink = retouch.parse_region("125,80,56,26:ink")
+        _, residual = retouch.ink_mask(arr, ink, residual=True)
+        self.assertGreater(residual, retouch.TEXT_RESIDUAL)  # red is "line colour": most of it stays dark
+        whole = retouch.region_mask(text, img.size, arr)
+        self.assertEqual(int(whole.sum()), 56 * 26)  # fell back to the box
+        out, _ = retouch.retouch(img, [text], seed=3)
+        self.assertLess(np.abs(np.asarray(out).astype(int)[88:98, 135:170].mean(axis=(0, 1))
+                               - np.array((236, 214, 160))).max(), 12)
+
+    def test_ink_is_grain_adaptive_and_never_floods_rough_paper(self):
+        img = _paper(sigma=9.0)  # heavy grain
+        arr = np.asarray(img)
+        mask = retouch.region_mask(retouch.parse_region("100,60,100,60:ink"), img.size, arr)
+        self.assertLess(int(mask.sum()), 0.05 * 100 * 60)
+
+
 class RetouchCliTests(unittest.TestCase):
     _base = test_chunks.ChunkCliTests  # its fixture helpers, not its tests
     setUp, set_rates, jobs = _base.setUp, _base.set_rates, _base.jobs

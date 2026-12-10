@@ -119,7 +119,7 @@
   python3 -m eav.cli modal-reconcile --root <dir> --usd <US$ Modal's usage page shows> --month YYYY-MM [--rates <rates.json>]
                          (records the real bill; the month-cap check uses it + later settled estimates + open forecasts)
   python3 -m eav.cli retouch <key> --root <dir> (--target film-NN|reel-N | --film N | --reel N)
-                         --region x,y,w,h[:ellipse|rect] [--region ...] --reason "<what is removed>"
+                         --region x,y,w,h[:ellipse|rect|ink|text] [--region ...] --reason "<what is removed>"
                          (small defects only: each region <= 3% of the still, all <= 6%; paints them over
                           from the surrounding texture at $0, deterministically, into
                           stills/retouch/<key>-<n>.png; it supplies the key while its source import
@@ -11778,7 +11778,7 @@ def cmd_retouch(args):
 
     rec = _record(args.root)
     t = _retouch_target(args)
-    redo = (f"{PROG} retouch {args.key} --root {rec.root} --target {t} --region x,y,w,h[:ellipse|rect] "
+    redo = (f"{PROG} retouch {args.key} --root {rec.root} --target {t} --region x,y,w,h[:ellipse|rect|ink|text] "
             "--reason \"<what is removed>\"")
     reason = (args.reason or "").strip()
     if not reason:
