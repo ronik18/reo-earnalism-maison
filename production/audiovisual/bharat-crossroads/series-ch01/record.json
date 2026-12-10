@@ -316041,6 +316041,1196 @@
       },
       "path": "stills/retouch/f01s003-11--c2-3.png",
       "sha256": "11be0ef2741221e78e9dedd342a03ba5b8bc6e370b66120f2b9ca20d50eaa583"
+    },
+    {
+      "bytes": 1821555,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s007-13--c2",
+        "method": {
+          "changed_pixels_max": 16161,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 157,
+          "masked_pixels": 10554,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9554747963832110154,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "326c4b42c55802863aa63fcb5c264af20e635bd4055fa222b00c9a92edaf104b",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 53,
+            "shape": "text",
+            "w": 76,
+            "x": 1122,
+            "y": 402
+          },
+          {
+            "h": 95,
+            "shape": "text",
+            "w": 135,
+            "x": 200,
+            "y": 470
+          },
+          {
+            "h": 85,
+            "shape": "text",
+            "w": 50,
+            "x": 320,
+            "y": 190
+          },
+          {
+            "h": 55,
+            "shape": "text",
+            "w": 45,
+            "x": 155,
+            "y": 312
+          },
+          {
+            "h": 78,
+            "shape": "text",
+            "w": 50,
+            "x": 498,
+            "y": 288
+          },
+          {
+            "h": 45,
+            "shape": "text",
+            "w": 65,
+            "x": 858,
+            "y": 428
+          },
+          {
+            "h": 60,
+            "shape": "text",
+            "w": 50,
+            "x": 632,
+            "y": 505
+          },
+          {
+            "h": 75,
+            "shape": "text",
+            "w": 65,
+            "x": 733,
+            "y": 552
+          },
+          {
+            "h": 55,
+            "shape": "text",
+            "w": 80,
+            "x": 1120,
+            "y": 400
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s007-13--c2-3.png",
+        "source_retouch": "stills/retouch/f01s007-13--c2-3.png",
+        "source_sha256": "849948a65e998c4aa062e961453ede22687f868203fa230a35a72c514eb9977c",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s007-13--c2-4.png",
+      "sha256": "326c4b42c55802863aa63fcb5c264af20e635bd4055fa222b00c9a92edaf104b"
+    },
+    {
+      "bytes": 1942776,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s014-1--c1",
+        "method": {
+          "changed_pixels_max": 13851,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 157,
+          "masked_pixels": 12375,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8240067860482788022,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "048308412fbeb7c806b5efcf9938fe7be1fbe026b796d50f6eeca0b371a747b4",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 75,
+            "shape": "text",
+            "w": 165,
+            "x": 405,
+            "y": 660
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 70,
+            "x": 445,
+            "y": 40
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s014-1--c1-3.png",
+        "source_retouch": "stills/retouch/f01s014-1--c1-3.png",
+        "source_sha256": "725a9a0fb5308ab6a6c446029756c54b3dff813542d37dad8a6859788b3eea23",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s014-1--c1-4.png",
+      "sha256": "048308412fbeb7c806b5efcf9938fe7be1fbe026b796d50f6eeca0b371a747b4"
+    },
+    {
+      "bytes": 1461455,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s015-22--c2",
+        "method": {
+          "changed_pixels_max": 11712,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 156,
+          "masked_pixels": 6254,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 1990422181735205203,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "2440f7c74de4c178f61181d448316bfbddd49c12c91611803787c4f06c624fea",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 63,
+            "shape": "text",
+            "w": 134,
+            "x": 994,
+            "y": 180
+          },
+          {
+            "h": 39,
+            "shape": "text",
+            "w": 89,
+            "x": 950,
+            "y": 286
+          },
+          {
+            "h": 36,
+            "shape": "text",
+            "w": 80,
+            "x": 541,
+            "y": 169
+          },
+          {
+            "h": 38,
+            "shape": "text",
+            "w": 65,
+            "x": 1039,
+            "y": 269
+          },
+          {
+            "h": 38,
+            "shape": "text",
+            "w": 70,
+            "x": 280,
+            "y": 381
+          },
+          {
+            "h": 35,
+            "shape": "text",
+            "w": 60,
+            "x": 359,
+            "y": 360
+          },
+          {
+            "h": 35,
+            "shape": "text",
+            "w": 59,
+            "x": 263,
+            "y": 219
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 60,
+            "x": 181,
+            "y": 227
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v2-c5of7",
+        "source_path": "stills/retouch/f01s015-22--c2-5.png",
+        "source_retouch": "stills/retouch/f01s015-22--c2-5.png",
+        "source_sha256": "1b9f666db762895310604eb4534bb591303e6610b143d378b63301adfa7e7634",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s015-22--c2-6.png",
+      "sha256": "2440f7c74de4c178f61181d448316bfbddd49c12c91611803787c4f06c624fea"
+    },
+    {
+      "bytes": 1802832,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s003-8--c1",
+        "method": {
+          "changed_pixels_max": 1944,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 36,
+          "masked_pixels": 1116,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14140892171345038629,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "c4437e30f19eb2b9977345e4283bca67c2410aeaa4dc90a26a1a86ff3ab07f4e",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 52,
+            "shape": "text",
+            "w": 115,
+            "x": 330,
+            "y": 712
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c1of3",
+        "source_path": "stills/retouch/f01s003-8--c1-4.png",
+        "source_retouch": "stills/retouch/f01s003-8--c1-4.png",
+        "source_sha256": "c43e8a82181f8d2576ffb5823d850f0bfe03c3789d9820057619d32e3340c4eb",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s003-8--c1-5.png",
+      "sha256": "c4437e30f19eb2b9977345e4283bca67c2410aeaa4dc90a26a1a86ff3ab07f4e"
+    },
+    {
+      "bytes": 1435783,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s008-5--c1",
+        "method": {
+          "changed_pixels_max": 11581,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 107,
+          "masked_pixels": 8793,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15254692564963630119,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "b714c75c682a58ebb44ec1ce1e86989fe2f536a1e8cc2f562ccd31fe99744333",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 55,
+            "shape": "text",
+            "w": 85,
+            "x": 105,
+            "y": 340
+          },
+          {
+            "h": 80,
+            "shape": "text",
+            "w": 50,
+            "x": 510,
+            "y": 55
+          },
+          {
+            "h": 35,
+            "shape": "text",
+            "w": 50,
+            "x": 790,
+            "y": 60
+          },
+          {
+            "h": 40,
+            "shape": "text",
+            "w": 55,
+            "x": 190,
+            "y": 85
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s008-5--c1-4.png",
+        "source_retouch": "stills/retouch/f01s008-5--c1-4.png",
+        "source_sha256": "d3b38e10a4731c27e4e56f166d677e4646d7584245e57c016d03bc5f3798ca45",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s008-5--c1-5.png",
+      "sha256": "b714c75c682a58ebb44ec1ce1e86989fe2f536a1e8cc2f562ccd31fe99744333"
+    },
+    {
+      "bytes": 934598,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s011-3--c1",
+        "method": {
+          "changed_pixels_max": 4558,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 139,
+          "masked_pixels": 3048,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 13563865354930749894,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "c118d3fa8263e1b930811995576c4659064227e0d45df2290c6f7adde4a28646",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 40,
+            "shape": "text",
+            "w": 110,
+            "x": 20,
+            "y": 505
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s011-3--c1-3.png",
+        "source_retouch": "stills/retouch/f01s011-3--c1-3.png",
+        "source_sha256": "bc3c87ad05e001c6ba99931f104d698a479e95df0fbecf665097e9ccef6d2090",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s011-3--c1-4.png",
+      "sha256": "c118d3fa8263e1b930811995576c4659064227e0d45df2290c6f7adde4a28646"
+    },
+    {
+      "bytes": 1893038,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s020-3--c1",
+        "method": {
+          "changed_pixels_max": 1481,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 55,
+          "masked_pixels": 949,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15144753440601310697,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "d4c40fa658b85f030d1238d391a7abcc6753378631b30bb0516f4b00d711efa9",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 40,
+            "shape": "text",
+            "w": 60,
+            "x": 725,
+            "y": 665
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v4",
+        "source_path": "stills/retouch/f01s020-3--c1-3.png",
+        "source_retouch": "stills/retouch/f01s020-3--c1-3.png",
+        "source_sha256": "d22cf9038dea85e957c82226f846e7e92e140349c6db1146fa42f379facb5f76",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s020-3--c1-4.png",
+      "sha256": "d4c40fa658b85f030d1238d391a7abcc6753378631b30bb0516f4b00d711efa9"
+    },
+    {
+      "bytes": 1542473,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s003-9--c2",
+        "method": {
+          "changed_pixels_max": 4855,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 101,
+          "masked_pixels": 2754,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8836293554447435276,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "91b9d7529b5d3130617db91dfbe0dbeb45546bfb2833a536eba993165b8bdb15",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 90,
+            "shape": "text",
+            "w": 70,
+            "x": 520,
+            "y": 240
+          },
+          {
+            "h": 60,
+            "shape": "text",
+            "w": 160,
+            "x": 165,
+            "y": 635
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c1of3",
+        "source_path": "stills/retouch/f01s003-9--c2-3.png",
+        "source_retouch": "stills/retouch/f01s003-9--c2-3.png",
+        "source_sha256": "7aa0d22bcbe9c60c46e4646fad8910b64663efb5dbc52acb47a031d184c51b62",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s003-9--c2-4.png",
+      "sha256": "91b9d7529b5d3130617db91dfbe0dbeb45546bfb2833a536eba993165b8bdb15"
+    },
+    {
+      "bytes": 1757713,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s011-1--c1",
+        "method": {
+          "changed_pixels_max": 1384,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 59,
+          "masked_pixels": 881,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 3274527124174361349,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "697e842ba8624fa155069a0b585546daeeac0586fa7335219e41c12b33be11f7",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 50,
+            "shape": "text",
+            "w": 45,
+            "x": 235,
+            "y": 340
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v2-c3of7",
+        "source_path": "stills/retouch/f01s011-1--c1-5.png",
+        "source_retouch": "stills/retouch/f01s011-1--c1-5.png",
+        "source_sha256": "2d717511fbcb53057b8ab81cde9e6a0289ca3fcc46a14504185c9c6a2475b838",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s011-1--c1-6.png",
+      "sha256": "697e842ba8624fa155069a0b585546daeeac0586fa7335219e41c12b33be11f7"
+    },
+    {
+      "bytes": 1640690,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s022-4--c2",
+        "method": {
+          "changed_pixels_max": 9999,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 158,
+          "masked_pixels": 8517,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9906774761454685334,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "f500d9a3cf663b05d29b2584fe636419979f429abfe87f6b6e5c3b626e490096",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 43,
+            "shape": "text",
+            "w": 56,
+            "x": 136,
+            "y": 675
+          },
+          {
+            "h": 65,
+            "shape": "text",
+            "w": 125,
+            "x": 745,
+            "y": 662
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v2-c6of7",
+        "source_path": "stills/retouch/f01s022-4--c2-4.png",
+        "source_retouch": "stills/retouch/f01s022-4--c2-4.png",
+        "source_sha256": "897bef283e4fcc968fbb116d2b6817bb94995387764c7396976035154b17a797",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s022-4--c2-5.png",
+      "sha256": "f500d9a3cf663b05d29b2584fe636419979f429abfe87f6b6e5c3b626e490096"
+    },
+    {
+      "bytes": 1927707,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s002-1--c1",
+        "method": {
+          "changed_pixels_max": 7261,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 123,
+          "masked_pixels": 4284,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 18097027300072969013,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "bff0cf0893fc2aeabc28a150be28cee5a0201e6725c7914d4a8afab7b959692d",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 55,
+            "shape": "text",
+            "w": 185,
+            "x": 950,
+            "y": 605
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 85,
+            "x": 470,
+            "y": 555
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 95,
+            "x": 1020,
+            "y": 85
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c1of3",
+        "source_path": "stills/retouch/f01s002-1--c1-3.png",
+        "source_retouch": "stills/retouch/f01s002-1--c1-3.png",
+        "source_sha256": "fb258e727f65533522e4ca842d2c059a104466df85efcaa5c57699822d677abd",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s002-1--c1-4.png",
+      "sha256": "bff0cf0893fc2aeabc28a150be28cee5a0201e6725c7914d4a8afab7b959692d"
+    },
+    {
+      "bytes": 1870973,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s014-17--c3",
+        "method": {
+          "changed_pixels_max": 2207,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 86,
+          "masked_pixels": 1427,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9987665311167111062,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "7e7674672f57f861111ccd500d7f1dd8f8f35c8b6fd3184f431a0787ac86a6a1",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 85,
+            "x": 340,
+            "y": 600
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v4",
+        "source_path": "stills/retouch/f01s014-17--c3-2.png",
+        "source_retouch": "stills/retouch/f01s014-17--c3-2.png",
+        "source_sha256": "8a9b50aeff9b5f96e4868a62e616bdb42bb86523f0cb85316fa56956d2a83052",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s014-17--c3-3.png",
+      "sha256": "7e7674672f57f861111ccd500d7f1dd8f8f35c8b6fd3184f431a0787ac86a6a1"
+    },
+    {
+      "bytes": 1749622,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s007-14--c1",
+        "method": {
+          "changed_pixels_max": 26336,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 107,
+          "masked_pixels": 16999,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15200189347892828411,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "e28516b7ac2232cd4b78c2dc3e35df62b723b4c3cec94fbe3d9a954f6b56dfa3",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 35,
+            "shape": "text",
+            "w": 65,
+            "x": 328,
+            "y": 97
+          },
+          {
+            "h": 54,
+            "shape": "text",
+            "w": 75,
+            "x": 560,
+            "y": 110
+          },
+          {
+            "h": 46,
+            "shape": "text",
+            "w": 71,
+            "x": 252,
+            "y": 397
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 55,
+            "x": 213,
+            "y": 457
+          },
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 65,
+            "x": 187,
+            "y": 638
+          },
+          {
+            "h": 34,
+            "shape": "text",
+            "w": 75,
+            "x": 202,
+            "y": 685
+          },
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 76,
+            "x": 103,
+            "y": 731
+          },
+          {
+            "h": 31,
+            "shape": "text",
+            "w": 62,
+            "x": 244,
+            "y": 735
+          },
+          {
+            "h": 46,
+            "shape": "text",
+            "w": 69,
+            "x": 785,
+            "y": 626
+          },
+          {
+            "h": 44,
+            "shape": "text",
+            "w": 84,
+            "x": 575,
+            "y": 724
+          },
+          {
+            "h": 26,
+            "shape": "text",
+            "w": 84,
+            "x": 770,
+            "y": 742
+          },
+          {
+            "h": 39,
+            "shape": "text",
+            "w": 55,
+            "x": 1131,
+            "y": 703
+          },
+          {
+            "h": 31,
+            "shape": "text",
+            "w": 56,
+            "x": 1198,
+            "y": 647
+          },
+          {
+            "h": 29,
+            "shape": "text",
+            "w": 75,
+            "x": 685,
+            "y": 436
+          },
+          {
+            "h": 33,
+            "shape": "text",
+            "w": 119,
+            "x": 231,
+            "y": 580
+          },
+          {
+            "h": 39,
+            "shape": "text",
+            "w": 62,
+            "x": 409,
+            "y": 616
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 55,
+            "x": 250,
+            "y": 370
+          },
+          {
+            "h": 70,
+            "shape": "text",
+            "w": 95,
+            "x": 905,
+            "y": 480
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s007-14--c1-5.png",
+        "source_retouch": "stills/retouch/f01s007-14--c1-5.png",
+        "source_sha256": "d2f1ebad87d418fb32434494fa221e47deeead4462ecfc2d1fcd15eb9448a209",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s007-14--c1-6.png",
+      "sha256": "e28516b7ac2232cd4b78c2dc3e35df62b723b4c3cec94fbe3d9a954f6b56dfa3"
+    },
+    {
+      "bytes": 1573511,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s016-1--c2",
+        "method": {
+          "changed_pixels_max": 6028,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 166,
+          "masked_pixels": 4051,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 17061588627929796466,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "c4e77dda39d2480f204512ac0cff76ccfd708e3624aa467d921c8a4b1cba9efb",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 140,
+            "shape": "text",
+            "w": 70,
+            "x": 40,
+            "y": 395
+          },
+          {
+            "h": 70,
+            "shape": "text",
+            "w": 50,
+            "x": 1110,
+            "y": 530
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v2-c5of7",
+        "source_path": "stills/retouch/f01s016-1--c2-4.png",
+        "source_retouch": "stills/retouch/f01s016-1--c2-4.png",
+        "source_sha256": "ecc6f075ff998f72e5d7d4d03baf440ec83d48093561c76eb4fcc860f5a974d6",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s016-1--c2-5.png",
+      "sha256": "c4e77dda39d2480f204512ac0cff76ccfd708e3624aa467d921c8a4b1cba9efb"
+    },
+    {
+      "bytes": 1025635,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s013-11--c1",
+        "method": {
+          "changed_pixels_max": 7269,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 141,
+          "masked_pixels": 4094,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 6340587972771265703,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "01789e964261785ecc24d3aa7c02a7b562a5c1c40d0770ebb04d8484f3a61358",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 31,
+            "shape": "text",
+            "w": 62,
+            "x": 593,
+            "y": 276
+          },
+          {
+            "h": 29,
+            "shape": "text",
+            "w": 87,
+            "x": 128,
+            "y": 680
+          },
+          {
+            "h": 75,
+            "shape": "text",
+            "w": 90,
+            "x": 150,
+            "y": 455
+          },
+          {
+            "h": 55,
+            "shape": "text",
+            "w": 105,
+            "x": 645,
+            "y": 580
+          },
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 50,
+            "x": 505,
+            "y": 508
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s013-11--c1-5.png",
+        "source_retouch": "stills/retouch/f01s013-11--c1-5.png",
+        "source_sha256": "57fe4b2ad8253ca7b33058bffdfccd851ae207b94b595f5aa3542aea086dec5f",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s013-11--c1-6.png",
+      "sha256": "01789e964261785ecc24d3aa7c02a7b562a5c1c40d0770ebb04d8484f3a61358"
+    },
+    {
+      "bytes": 1529469,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s007-8--c2",
+        "method": {
+          "changed_pixels_max": 12243,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 174,
+          "masked_pixels": 6953,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15084054117571107262,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "3aac0f794b34264dad903b1c5d92868d99404fad69c717368045d60d307aa25b",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 35,
+            "shape": "text",
+            "w": 79,
+            "x": 846,
+            "y": 75
+          },
+          {
+            "h": 37,
+            "shape": "text",
+            "w": 58,
+            "x": 744,
+            "y": 112
+          },
+          {
+            "h": 33,
+            "shape": "text",
+            "w": 57,
+            "x": 397,
+            "y": 25
+          },
+          {
+            "h": 27,
+            "shape": "text",
+            "w": 58,
+            "x": 583,
+            "y": 579
+          },
+          {
+            "h": 38,
+            "shape": "text",
+            "w": 240,
+            "x": 535,
+            "y": 135
+          },
+          {
+            "h": 110,
+            "shape": "text",
+            "w": 50,
+            "x": 322,
+            "y": 210
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c1of3",
+        "source_path": "stills/retouch/f01s007-8--c2-3.png",
+        "source_retouch": "stills/retouch/f01s007-8--c2-3.png",
+        "source_sha256": "d155534d1a9819be283fce8342fd6dec18efd97f155a2fd3ef566e189e1826ea",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s007-8--c2-4.png",
+      "sha256": "3aac0f794b34264dad903b1c5d92868d99404fad69c717368045d60d307aa25b"
+    },
+    {
+      "bytes": 1022963,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s013-11--c1",
+        "method": {
+          "changed_pixels_max": 3976,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 82,
+          "masked_pixels": 3250,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 106008959439173726,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 7,
+        "output_sha256": "da50ccef1a85c6cd96caa019d5fd3d21fe70cc32173540f22f778040c49ff89d",
+        "reason": "visual pass: remaining large map label removed (labels only)",
+        "regions": [
+          {
+            "h": 50,
+            "shape": "rect",
+            "w": 65,
+            "x": 160,
+            "y": 460
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s013-11--c1-6.png",
+        "source_retouch": "stills/retouch/f01s013-11--c1-6.png",
+        "source_sha256": "01789e964261785ecc24d3aa7c02a7b562a5c1c40d0770ebb04d8484f3a61358",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s013-11--c1-7.png",
+      "sha256": "da50ccef1a85c6cd96caa019d5fd3d21fe70cc32173540f22f778040c49ff89d"
+    },
+    {
+      "bytes": 1746376,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s007-14--c1",
+        "method": {
+          "changed_pixels_max": 6720,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 78,
+          "masked_pixels": 5772,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 16322477402596979405,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 7,
+        "output_sha256": "d8d770e110cfa9bd4d239130164413ecf8d16f02bad0c88f29eb8c6396548317",
+        "reason": "visual pass: remaining large map label removed (labels only)",
+        "regions": [
+          {
+            "h": 74,
+            "shape": "rect",
+            "w": 78,
+            "x": 915,
+            "y": 478
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s007-14--c1-6.png",
+        "source_retouch": "stills/retouch/f01s007-14--c1-6.png",
+        "source_sha256": "e28516b7ac2232cd4b78c2dc3e35df62b723b4c3cec94fbe3d9a954f6b56dfa3",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s007-14--c1-7.png",
+      "sha256": "d8d770e110cfa9bd4d239130164413ecf8d16f02bad0c88f29eb8c6396548317"
+    },
+    {
+      "bytes": 1817393,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s007-13--c2",
+        "method": {
+          "changed_pixels_max": 5980,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 138,
+          "masked_pixels": 4294,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 3633361749531951750,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "9e1ac317cc6eec1c0d154c598eccaa4171565f50afd17d8e1aae8b5e2632054d",
+        "reason": "visual pass: remaining large map label removed (labels only)",
+        "regions": [
+          {
+            "h": 120,
+            "shape": "text",
+            "w": 90,
+            "x": 1090,
+            "y": 190
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s007-13--c2-4.png",
+        "source_retouch": "stills/retouch/f01s007-13--c2-4.png",
+        "source_sha256": "326c4b42c55802863aa63fcb5c264af20e635bd4055fa222b00c9a92edaf104b",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s007-13--c2-5.png",
+      "sha256": "9e1ac317cc6eec1c0d154c598eccaa4171565f50afd17d8e1aae8b5e2632054d"
+    },
+    {
+      "bytes": 1815716,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s007-13--c2",
+        "method": {
+          "changed_pixels_max": 3094,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 101,
+          "masked_pixels": 1739,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11392632714368576540,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "5f6476ea5bd0595220137731cd9631019c09a91ba6695a8025940abf0f89701d",
+        "reason": "visual pass: remaining large map label removed (labels only)",
+        "regions": [
+          {
+            "h": 70,
+            "shape": "text",
+            "w": 70,
+            "x": 770,
+            "y": 30
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s007-13--c2-5.png",
+        "source_retouch": "stills/retouch/f01s007-13--c2-5.png",
+        "source_sha256": "9e1ac317cc6eec1c0d154c598eccaa4171565f50afd17d8e1aae8b5e2632054d",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s007-13--c2-6.png",
+      "sha256": "5f6476ea5bd0595220137731cd9631019c09a91ba6695a8025940abf0f89701d"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -349612,6 +350802,1196 @@
         "source_path": "stills/bharat-ch01-stills-f01-v3-c1of3/f01s003-11--c2.png",
         "source_retouch": null,
         "source_sha256": "e22eb7fe07c27837244451c93f94f7eee1f8d9ea04fb471595b3f0711d68566e",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:50:43.091952+00:00",
+      "detail": {
+        "key": "f01s007-13--c2",
+        "method": {
+          "changed_pixels_max": 16161,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 157,
+          "masked_pixels": 10554,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9554747963832110154,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "326c4b42c55802863aa63fcb5c264af20e635bd4055fa222b00c9a92edaf104b",
+        "path": "stills/retouch/f01s007-13--c2-4.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 53,
+            "shape": "text",
+            "w": 76,
+            "x": 1122,
+            "y": 402
+          },
+          {
+            "h": 95,
+            "shape": "text",
+            "w": 135,
+            "x": 200,
+            "y": 470
+          },
+          {
+            "h": 85,
+            "shape": "text",
+            "w": 50,
+            "x": 320,
+            "y": 190
+          },
+          {
+            "h": 55,
+            "shape": "text",
+            "w": 45,
+            "x": 155,
+            "y": 312
+          },
+          {
+            "h": 78,
+            "shape": "text",
+            "w": 50,
+            "x": 498,
+            "y": 288
+          },
+          {
+            "h": 45,
+            "shape": "text",
+            "w": 65,
+            "x": 858,
+            "y": 428
+          },
+          {
+            "h": 60,
+            "shape": "text",
+            "w": 50,
+            "x": 632,
+            "y": 505
+          },
+          {
+            "h": 75,
+            "shape": "text",
+            "w": 65,
+            "x": 733,
+            "y": 552
+          },
+          {
+            "h": 55,
+            "shape": "text",
+            "w": 80,
+            "x": 1120,
+            "y": 400
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s007-13--c2-3.png",
+        "source_retouch": "stills/retouch/f01s007-13--c2-3.png",
+        "source_sha256": "849948a65e998c4aa062e961453ede22687f868203fa230a35a72c514eb9977c",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:50:46.002001+00:00",
+      "detail": {
+        "key": "f01s014-1--c1",
+        "method": {
+          "changed_pixels_max": 13851,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 157,
+          "masked_pixels": 12375,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8240067860482788022,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "048308412fbeb7c806b5efcf9938fe7be1fbe026b796d50f6eeca0b371a747b4",
+        "path": "stills/retouch/f01s014-1--c1-4.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 75,
+            "shape": "text",
+            "w": 165,
+            "x": 405,
+            "y": 660
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 70,
+            "x": 445,
+            "y": 40
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s014-1--c1-3.png",
+        "source_retouch": "stills/retouch/f01s014-1--c1-3.png",
+        "source_sha256": "725a9a0fb5308ab6a6c446029756c54b3dff813542d37dad8a6859788b3eea23",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:50:49.782956+00:00",
+      "detail": {
+        "key": "f01s015-22--c2",
+        "method": {
+          "changed_pixels_max": 11712,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 156,
+          "masked_pixels": 6254,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 1990422181735205203,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "2440f7c74de4c178f61181d448316bfbddd49c12c91611803787c4f06c624fea",
+        "path": "stills/retouch/f01s015-22--c2-6.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 63,
+            "shape": "text",
+            "w": 134,
+            "x": 994,
+            "y": 180
+          },
+          {
+            "h": 39,
+            "shape": "text",
+            "w": 89,
+            "x": 950,
+            "y": 286
+          },
+          {
+            "h": 36,
+            "shape": "text",
+            "w": 80,
+            "x": 541,
+            "y": 169
+          },
+          {
+            "h": 38,
+            "shape": "text",
+            "w": 65,
+            "x": 1039,
+            "y": 269
+          },
+          {
+            "h": 38,
+            "shape": "text",
+            "w": 70,
+            "x": 280,
+            "y": 381
+          },
+          {
+            "h": 35,
+            "shape": "text",
+            "w": 60,
+            "x": 359,
+            "y": 360
+          },
+          {
+            "h": 35,
+            "shape": "text",
+            "w": 59,
+            "x": 263,
+            "y": 219
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 60,
+            "x": 181,
+            "y": 227
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v2-c5of7",
+        "source_path": "stills/retouch/f01s015-22--c2-5.png",
+        "source_retouch": "stills/retouch/f01s015-22--c2-5.png",
+        "source_sha256": "1b9f666db762895310604eb4534bb591303e6610b143d378b63301adfa7e7634",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:50:52.029937+00:00",
+      "detail": {
+        "key": "f01s003-8--c1",
+        "method": {
+          "changed_pixels_max": 1944,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 36,
+          "masked_pixels": 1116,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14140892171345038629,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "c4437e30f19eb2b9977345e4283bca67c2410aeaa4dc90a26a1a86ff3ab07f4e",
+        "path": "stills/retouch/f01s003-8--c1-5.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 52,
+            "shape": "text",
+            "w": 115,
+            "x": 330,
+            "y": 712
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c1of3",
+        "source_path": "stills/retouch/f01s003-8--c1-4.png",
+        "source_retouch": "stills/retouch/f01s003-8--c1-4.png",
+        "source_sha256": "c43e8a82181f8d2576ffb5823d850f0bfe03c3789d9820057619d32e3340c4eb",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:50:54.832043+00:00",
+      "detail": {
+        "key": "f01s008-5--c1",
+        "method": {
+          "changed_pixels_max": 11581,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 107,
+          "masked_pixels": 8793,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15254692564963630119,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "b714c75c682a58ebb44ec1ce1e86989fe2f536a1e8cc2f562ccd31fe99744333",
+        "path": "stills/retouch/f01s008-5--c1-5.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 55,
+            "shape": "text",
+            "w": 85,
+            "x": 105,
+            "y": 340
+          },
+          {
+            "h": 80,
+            "shape": "text",
+            "w": 50,
+            "x": 510,
+            "y": 55
+          },
+          {
+            "h": 35,
+            "shape": "text",
+            "w": 50,
+            "x": 790,
+            "y": 60
+          },
+          {
+            "h": 40,
+            "shape": "text",
+            "w": 55,
+            "x": 190,
+            "y": 85
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s008-5--c1-4.png",
+        "source_retouch": "stills/retouch/f01s008-5--c1-4.png",
+        "source_sha256": "d3b38e10a4731c27e4e56f166d677e4646d7584245e57c016d03bc5f3798ca45",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:50:57.156871+00:00",
+      "detail": {
+        "key": "f01s011-3--c1",
+        "method": {
+          "changed_pixels_max": 4558,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 139,
+          "masked_pixels": 3048,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 13563865354930749894,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "c118d3fa8263e1b930811995576c4659064227e0d45df2290c6f7adde4a28646",
+        "path": "stills/retouch/f01s011-3--c1-4.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 40,
+            "shape": "text",
+            "w": 110,
+            "x": 20,
+            "y": 505
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s011-3--c1-3.png",
+        "source_retouch": "stills/retouch/f01s011-3--c1-3.png",
+        "source_sha256": "bc3c87ad05e001c6ba99931f104d698a479e95df0fbecf665097e9ccef6d2090",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:50:59.397842+00:00",
+      "detail": {
+        "key": "f01s020-3--c1",
+        "method": {
+          "changed_pixels_max": 1481,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 55,
+          "masked_pixels": 949,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15144753440601310697,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "d4c40fa658b85f030d1238d391a7abcc6753378631b30bb0516f4b00d711efa9",
+        "path": "stills/retouch/f01s020-3--c1-4.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 40,
+            "shape": "text",
+            "w": 60,
+            "x": 725,
+            "y": 665
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v4",
+        "source_path": "stills/retouch/f01s020-3--c1-3.png",
+        "source_retouch": "stills/retouch/f01s020-3--c1-3.png",
+        "source_sha256": "d22cf9038dea85e957c82226f846e7e92e140349c6db1146fa42f379facb5f76",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:02.005233+00:00",
+      "detail": {
+        "key": "f01s003-9--c2",
+        "method": {
+          "changed_pixels_max": 4855,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 101,
+          "masked_pixels": 2754,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8836293554447435276,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "91b9d7529b5d3130617db91dfbe0dbeb45546bfb2833a536eba993165b8bdb15",
+        "path": "stills/retouch/f01s003-9--c2-4.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 90,
+            "shape": "text",
+            "w": 70,
+            "x": 520,
+            "y": 240
+          },
+          {
+            "h": 60,
+            "shape": "text",
+            "w": 160,
+            "x": 165,
+            "y": 635
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c1of3",
+        "source_path": "stills/retouch/f01s003-9--c2-3.png",
+        "source_retouch": "stills/retouch/f01s003-9--c2-3.png",
+        "source_sha256": "7aa0d22bcbe9c60c46e4646fad8910b64663efb5dbc52acb47a031d184c51b62",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:04.173635+00:00",
+      "detail": {
+        "key": "f01s011-1--c1",
+        "method": {
+          "changed_pixels_max": 1384,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 59,
+          "masked_pixels": 881,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 3274527124174361349,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "697e842ba8624fa155069a0b585546daeeac0586fa7335219e41c12b33be11f7",
+        "path": "stills/retouch/f01s011-1--c1-6.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 50,
+            "shape": "text",
+            "w": 45,
+            "x": 235,
+            "y": 340
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v2-c3of7",
+        "source_path": "stills/retouch/f01s011-1--c1-5.png",
+        "source_retouch": "stills/retouch/f01s011-1--c1-5.png",
+        "source_sha256": "2d717511fbcb53057b8ab81cde9e6a0289ca3fcc46a14504185c9c6a2475b838",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:06.981335+00:00",
+      "detail": {
+        "key": "f01s022-4--c2",
+        "method": {
+          "changed_pixels_max": 9999,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 158,
+          "masked_pixels": 8517,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9906774761454685334,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "f500d9a3cf663b05d29b2584fe636419979f429abfe87f6b6e5c3b626e490096",
+        "path": "stills/retouch/f01s022-4--c2-5.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 43,
+            "shape": "text",
+            "w": 56,
+            "x": 136,
+            "y": 675
+          },
+          {
+            "h": 65,
+            "shape": "text",
+            "w": 125,
+            "x": 745,
+            "y": 662
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v2-c6of7",
+        "source_path": "stills/retouch/f01s022-4--c2-4.png",
+        "source_retouch": "stills/retouch/f01s022-4--c2-4.png",
+        "source_sha256": "897bef283e4fcc968fbb116d2b6817bb94995387764c7396976035154b17a797",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:09.831388+00:00",
+      "detail": {
+        "key": "f01s002-1--c1",
+        "method": {
+          "changed_pixels_max": 7261,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 123,
+          "masked_pixels": 4284,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 18097027300072969013,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "bff0cf0893fc2aeabc28a150be28cee5a0201e6725c7914d4a8afab7b959692d",
+        "path": "stills/retouch/f01s002-1--c1-4.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 55,
+            "shape": "text",
+            "w": 185,
+            "x": 950,
+            "y": 605
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 85,
+            "x": 470,
+            "y": 555
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 95,
+            "x": 1020,
+            "y": 85
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c1of3",
+        "source_path": "stills/retouch/f01s002-1--c1-3.png",
+        "source_retouch": "stills/retouch/f01s002-1--c1-3.png",
+        "source_sha256": "fb258e727f65533522e4ca842d2c059a104466df85efcaa5c57699822d677abd",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:11.989837+00:00",
+      "detail": {
+        "key": "f01s014-17--c3",
+        "method": {
+          "changed_pixels_max": 2207,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 86,
+          "masked_pixels": 1427,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9987665311167111062,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "7e7674672f57f861111ccd500d7f1dd8f8f35c8b6fd3184f431a0787ac86a6a1",
+        "path": "stills/retouch/f01s014-17--c3-3.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 85,
+            "x": 340,
+            "y": 600
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v4",
+        "source_path": "stills/retouch/f01s014-17--c3-2.png",
+        "source_retouch": "stills/retouch/f01s014-17--c3-2.png",
+        "source_sha256": "8a9b50aeff9b5f96e4868a62e616bdb42bb86523f0cb85316fa56956d2a83052",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:16.808243+00:00",
+      "detail": {
+        "key": "f01s007-14--c1",
+        "method": {
+          "changed_pixels_max": 26336,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 107,
+          "masked_pixels": 16999,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15200189347892828411,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "e28516b7ac2232cd4b78c2dc3e35df62b723b4c3cec94fbe3d9a954f6b56dfa3",
+        "path": "stills/retouch/f01s007-14--c1-6.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 35,
+            "shape": "text",
+            "w": 65,
+            "x": 328,
+            "y": 97
+          },
+          {
+            "h": 54,
+            "shape": "text",
+            "w": 75,
+            "x": 560,
+            "y": 110
+          },
+          {
+            "h": 46,
+            "shape": "text",
+            "w": 71,
+            "x": 252,
+            "y": 397
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 55,
+            "x": 213,
+            "y": 457
+          },
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 65,
+            "x": 187,
+            "y": 638
+          },
+          {
+            "h": 34,
+            "shape": "text",
+            "w": 75,
+            "x": 202,
+            "y": 685
+          },
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 76,
+            "x": 103,
+            "y": 731
+          },
+          {
+            "h": 31,
+            "shape": "text",
+            "w": 62,
+            "x": 244,
+            "y": 735
+          },
+          {
+            "h": 46,
+            "shape": "text",
+            "w": 69,
+            "x": 785,
+            "y": 626
+          },
+          {
+            "h": 44,
+            "shape": "text",
+            "w": 84,
+            "x": 575,
+            "y": 724
+          },
+          {
+            "h": 26,
+            "shape": "text",
+            "w": 84,
+            "x": 770,
+            "y": 742
+          },
+          {
+            "h": 39,
+            "shape": "text",
+            "w": 55,
+            "x": 1131,
+            "y": 703
+          },
+          {
+            "h": 31,
+            "shape": "text",
+            "w": 56,
+            "x": 1198,
+            "y": 647
+          },
+          {
+            "h": 29,
+            "shape": "text",
+            "w": 75,
+            "x": 685,
+            "y": 436
+          },
+          {
+            "h": 33,
+            "shape": "text",
+            "w": 119,
+            "x": 231,
+            "y": 580
+          },
+          {
+            "h": 39,
+            "shape": "text",
+            "w": 62,
+            "x": 409,
+            "y": 616
+          },
+          {
+            "h": 30,
+            "shape": "text",
+            "w": 55,
+            "x": 250,
+            "y": 370
+          },
+          {
+            "h": 70,
+            "shape": "text",
+            "w": 95,
+            "x": 905,
+            "y": 480
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s007-14--c1-5.png",
+        "source_retouch": "stills/retouch/f01s007-14--c1-5.png",
+        "source_sha256": "d2f1ebad87d418fb32434494fa221e47deeead4462ecfc2d1fcd15eb9448a209",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:19.495216+00:00",
+      "detail": {
+        "key": "f01s016-1--c2",
+        "method": {
+          "changed_pixels_max": 6028,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 166,
+          "masked_pixels": 4051,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 17061588627929796466,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "c4e77dda39d2480f204512ac0cff76ccfd708e3624aa467d921c8a4b1cba9efb",
+        "path": "stills/retouch/f01s016-1--c2-5.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 140,
+            "shape": "text",
+            "w": 70,
+            "x": 40,
+            "y": 395
+          },
+          {
+            "h": 70,
+            "shape": "text",
+            "w": 50,
+            "x": 1110,
+            "y": 530
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v2-c5of7",
+        "source_path": "stills/retouch/f01s016-1--c2-4.png",
+        "source_retouch": "stills/retouch/f01s016-1--c2-4.png",
+        "source_sha256": "ecc6f075ff998f72e5d7d4d03baf440ec83d48093561c76eb4fcc860f5a974d6",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:22.411292+00:00",
+      "detail": {
+        "key": "f01s013-11--c1",
+        "method": {
+          "changed_pixels_max": 7269,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 141,
+          "masked_pixels": 4094,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 6340587972771265703,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "01789e964261785ecc24d3aa7c02a7b562a5c1c40d0770ebb04d8484f3a61358",
+        "path": "stills/retouch/f01s013-11--c1-6.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 31,
+            "shape": "text",
+            "w": 62,
+            "x": 593,
+            "y": 276
+          },
+          {
+            "h": 29,
+            "shape": "text",
+            "w": 87,
+            "x": 128,
+            "y": 680
+          },
+          {
+            "h": 75,
+            "shape": "text",
+            "w": 90,
+            "x": 150,
+            "y": 455
+          },
+          {
+            "h": 55,
+            "shape": "text",
+            "w": 105,
+            "x": 645,
+            "y": 580
+          },
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 50,
+            "x": 505,
+            "y": 508
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s013-11--c1-5.png",
+        "source_retouch": "stills/retouch/f01s013-11--c1-5.png",
+        "source_sha256": "57fe4b2ad8253ca7b33058bffdfccd851ae207b94b595f5aa3542aea086dec5f",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:25.971980+00:00",
+      "detail": {
+        "key": "f01s007-8--c2",
+        "method": {
+          "changed_pixels_max": 12243,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 174,
+          "masked_pixels": 6953,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15084054117571107262,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "3aac0f794b34264dad903b1c5d92868d99404fad69c717368045d60d307aa25b",
+        "path": "stills/retouch/f01s007-8--c2-4.png",
+        "reason": "visual pass: remaining map labels removed (ink/text mode; labels only)",
+        "regions": [
+          {
+            "h": 35,
+            "shape": "text",
+            "w": 79,
+            "x": 846,
+            "y": 75
+          },
+          {
+            "h": 37,
+            "shape": "text",
+            "w": 58,
+            "x": 744,
+            "y": 112
+          },
+          {
+            "h": 33,
+            "shape": "text",
+            "w": 57,
+            "x": 397,
+            "y": 25
+          },
+          {
+            "h": 27,
+            "shape": "text",
+            "w": 58,
+            "x": 583,
+            "y": 579
+          },
+          {
+            "h": 38,
+            "shape": "text",
+            "w": 240,
+            "x": 535,
+            "y": 135
+          },
+          {
+            "h": 110,
+            "shape": "text",
+            "w": 50,
+            "x": 322,
+            "y": 210
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c1of3",
+        "source_path": "stills/retouch/f01s007-8--c2-3.png",
+        "source_retouch": "stills/retouch/f01s007-8--c2-3.png",
+        "source_sha256": "d155534d1a9819be283fce8342fd6dec18efd97f155a2fd3ef566e189e1826ea",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:52.081854+00:00",
+      "detail": {
+        "key": "f01s013-11--c1",
+        "method": {
+          "changed_pixels_max": 3976,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 82,
+          "masked_pixels": 3250,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 106008959439173726,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 7,
+        "output_sha256": "da50ccef1a85c6cd96caa019d5fd3d21fe70cc32173540f22f778040c49ff89d",
+        "path": "stills/retouch/f01s013-11--c1-7.png",
+        "reason": "visual pass: remaining large map label removed (labels only)",
+        "regions": [
+          {
+            "h": 50,
+            "shape": "rect",
+            "w": 65,
+            "x": 160,
+            "y": 460
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s013-11--c1-6.png",
+        "source_retouch": "stills/retouch/f01s013-11--c1-6.png",
+        "source_sha256": "01789e964261785ecc24d3aa7c02a7b562a5c1c40d0770ebb04d8484f3a61358",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:54.365317+00:00",
+      "detail": {
+        "key": "f01s007-14--c1",
+        "method": {
+          "changed_pixels_max": 6720,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 78,
+          "masked_pixels": 5772,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 16322477402596979405,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 7,
+        "output_sha256": "d8d770e110cfa9bd4d239130164413ecf8d16f02bad0c88f29eb8c6396548317",
+        "path": "stills/retouch/f01s007-14--c1-7.png",
+        "reason": "visual pass: remaining large map label removed (labels only)",
+        "regions": [
+          {
+            "h": 74,
+            "shape": "rect",
+            "w": 78,
+            "x": 915,
+            "y": 478
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s007-14--c1-6.png",
+        "source_retouch": "stills/retouch/f01s007-14--c1-6.png",
+        "source_sha256": "e28516b7ac2232cd4b78c2dc3e35df62b723b4c3cec94fbe3d9a954f6b56dfa3",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:56.779927+00:00",
+      "detail": {
+        "key": "f01s007-13--c2",
+        "method": {
+          "changed_pixels_max": 5980,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 138,
+          "masked_pixels": 4294,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 3633361749531951750,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "9e1ac317cc6eec1c0d154c598eccaa4171565f50afd17d8e1aae8b5e2632054d",
+        "path": "stills/retouch/f01s007-13--c2-5.png",
+        "reason": "visual pass: remaining large map label removed (labels only)",
+        "regions": [
+          {
+            "h": 120,
+            "shape": "text",
+            "w": 90,
+            "x": 1090,
+            "y": 190
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s007-13--c2-4.png",
+        "source_retouch": "stills/retouch/f01s007-13--c2-4.png",
+        "source_sha256": "326c4b42c55802863aa63fcb5c264af20e635bd4055fa222b00c9a92edaf104b",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T17:51:59.000661+00:00",
+      "detail": {
+        "key": "f01s007-13--c2",
+        "method": {
+          "changed_pixels_max": 3094,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 101,
+          "masked_pixels": 1739,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11392632714368576540,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "5f6476ea5bd0595220137731cd9631019c09a91ba6695a8025940abf0f89701d",
+        "path": "stills/retouch/f01s007-13--c2-6.png",
+        "reason": "visual pass: remaining large map label removed (labels only)",
+        "regions": [
+          {
+            "h": 70,
+            "shape": "text",
+            "w": 70,
+            "x": 770,
+            "y": 30
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v3-c2of3",
+        "source_path": "stills/retouch/f01s007-13--c2-5.png",
+        "source_retouch": "stills/retouch/f01s007-13--c2-5.png",
+        "source_sha256": "9e1ac317cc6eec1c0d154c598eccaa4171565f50afd17d8e1aae8b5e2632054d",
         "target": "film-01"
       },
       "result": "applied",

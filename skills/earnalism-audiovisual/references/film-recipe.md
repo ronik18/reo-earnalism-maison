@@ -735,6 +735,12 @@ python3 -m eav.cli retouch <key> --root <title root> --film N \
   label box (a call that would mask more than about 5% is split into a chain). Look at the result
   at full size and run a residual scan (a detector for dark clusters, numbered boxes on a contact
   sheet): label boxes you missed are added as new `:text` regions, never painted by hand.
+- The residual scan is `python3 scripts/lettering_scan.py --out DIR still.png ...` (in `software/`): it
+  writes numbered contact sheets with a 100 px grid and `boxes.json`. View every sheet, pick the labels
+  that are still large, and retouch them. `:text` decides "red or joined to a line" by the share of the
+  box that stays dark, so keep a box tight around a red word (a loose box falls below the 20% limit and
+  the word stays); a word rotated about 45 degrees is larger than a letter group (60x200 px) and is
+  skipped by `:ink`: use `:rect` with a tight box on flat paper.
 - Left on purpose: tiny fine print, labels lying on a route line, real printed props (a book cover,
   a compass rose, a poster) and anything the shot needs to be readable.
 
