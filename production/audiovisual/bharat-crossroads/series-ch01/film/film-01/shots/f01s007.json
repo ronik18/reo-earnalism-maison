@@ -57,14 +57,13 @@
       "end": 12.849,
       "framing": "wide",
       "camera": {
-        "move": "pull_out",
-        "zoom": -0.05,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both",
-        "zoom0": 1.15
+        "ease": "none"
       },
-      "motion": "glide",
-      "wan_res": null,
+      "motion": "wan",
+      "wan_res": "896x512",
       "subject": "The Girnar hills rising steeply above flat fields and a pale walled hill-fort, hot hazy light",
       "bible_refs": [],
       "sound": {
@@ -73,7 +72,11 @@
         "music": "low drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "actions": [
+        "Hot haze shimmers over the flat fields below the Girnar hills while a thin veil of dust drifts slowly across the pale walled hill-fort",
+        "The haze thins and the steep Girnar ridge sharpens above the hill-fort as the hot light slowly brightens"
+      ]
     },
     {
       "n": 4,
@@ -381,7 +384,7 @@
     "the file from f01s001 and f01s004, now the tidy official story beside a shadow",
     "the oil lamp of f01s002 and f01s006, now burning beside a closed register"
   ],
-  "fidelity": "Checked against f01s007's text, f01s006's end (smoke over Kashmir at dusk) and f01s008's text (Nehru pulled between moral voice and hard state; 'Hyderabad required force'). 'Kashmir burned' is a scorched map corner, not a burning place. Junagadh is its domed mausoleums, no claim beyond the narration; Hyderabad's ruler appears only as the NIZAM OF HYDERABAD pencil sketch (shot 4, on 'ruled by the Nizam'); 'what it called a police action, Operation Polo' is a distant armoured column on a road (hosted; no firing, no casualties). Sensitivity: the communal violence (peak shot 10, 39.7 s, planted by the column, shot 7) is a deserted lane with shut doors and an old scorched wall, then left sandals and a lamp beside a closed register for 'demanding care rather than rhetorical certainty': no bodies, no numbers, no attribution of blame, nothing beyond the book's words. The mended map closes the torn-map motif honestly: whole, seams showing ('not without scars'). No lettering, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 11.923-12.092 and 40.195-40.324 (breath_min 0.12); pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; maps are fragments with edges fading to blank paper (no Kashmir or India outline); shot 3 is the Girnar hills and a pale walled hill-fort (no domed mausoleums); the peak shot 10 is a deserted whitewashed lane at dusk with shut doors and long shadows (no scorch marks, so no arson beyond the book); shot 11 is a pair of worn leather sandals (no implied children); shot 5 is a dry stone fountain basin; shot 15 is a low angle toward the window so shots 13-15 are not three top-down maps. Tail morning light and f01s008's morning opener match.",
+  "fidelity": "Checked against f01s007's text, f01s006's end (smoke over Kashmir at dusk) and f01s008's text (Nehru pulled between moral voice and hard state; 'Hyderabad required force'). 'Kashmir burned' is a scorched map corner, not a burning place. Junagadh is its domed mausoleums, no claim beyond the narration; Hyderabad's ruler appears only as the NIZAM OF HYDERABAD pencil sketch (shot 4, on 'ruled by the Nizam'); 'what it called a police action, Operation Polo' is a distant armoured column on a road (hosted; no firing, no casualties). Sensitivity: the communal violence (peak shot 10, 39.7 s, planted by the column, shot 7) is a deserted lane with shut doors and an old scorched wall, then left sandals and a lamp beside a closed register for 'demanding care rather than rhetorical certainty': no bodies, no numbers, no attribution of blame, nothing beyond the book's words. The mended map closes the torn-map motif honestly: whole, seams showing ('not without scars'). No lettering, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 11.923-12.092 and 40.195-40.324 (breath_min 0.12); pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; maps are fragments with edges fading to blank paper (no Kashmir or India outline); shot 3 is the Girnar hills and a pale walled hill-fort (no domed mausoleums); the peak shot 10 is a deserted whitewashed lane at dusk with shut doors and long shadows (no scorch marks, so no arson beyond the book); shot 11 is a pair of worn leather sandals (no implied children); shot 5 is a dry stone fountain basin; shot 15 is a low angle toward the window so shots 13-15 are not three top-down maps. Tail morning light and f01s008's morning opener match. Retime fix 10 Dec 2026: shot 3 (6.2 s of speech, no pause of 0.12 s or more inside) is a planned Wan beat (landscape motion only: no people, hands, faces or lettering; the picked still is its first frame); no clip is requested.",
   "breath_min": {
     "seconds": 0.12,
     "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 39.7789-39.9059 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
@@ -389,9 +392,9 @@
   "speech_end": 53.84,
   "compute": {
     "stills": 14,
-    "wan_shots": 0,
-    "wan_clips": 0,
-    "cu": 0,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611,
     "hosted_shots": 1,
     "sketch_shots": 1
   }

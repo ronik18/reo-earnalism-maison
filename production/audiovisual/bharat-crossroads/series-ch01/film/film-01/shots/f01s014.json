@@ -280,14 +280,13 @@
       "end": 41.973,
       "framing": "top-down medium",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": -0.04,
-        "ease": "both",
-        "flat": true
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
-      "wan_res": null,
+      "motion": "wan",
+      "wan_res": "896x512",
       "subject": "a draughtsman's table with an engineering drawing of a row of sluice gates in ink-blue linework on cream paper, brass compass and celluloid set squares lying on it, plain unlettered drawing, warm window daylight",
       "bible_refs": [],
       "sound": {
@@ -296,7 +295,11 @@
         "music": "low drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "actions": [
+        "Warm window daylight slowly brightens across the cream engineering drawing of the sluice gates while dust motes drift through the light above the brass compass and set squares",
+        "A gentle breath of air lifts the edge of the drawing and lets it settle back flat beside the celluloid set squares, the daylight steady"
+      ]
     },
     {
       "n": 13,
@@ -482,13 +485,13 @@
     "the dossier: plain buff files and cloth-bound volumes as objects, now the treaty volumes and the commission's filing cabinets",
     "the cold blue-grey ridgeline of Kashmir, now seen only for a moment behind a treaty that 'did not solve Kashmir'"
   ],
-  "fidelity": "Checked against the f01s014 text and the neighbours f01s013 (Suez/Hungary, the charge of selective caution) and f01s015 (Goa). Only the people the text names appear, as a sketch: Ayub Khan (shot 3, on 'Nehru, Pakistani President Ayub Khan', kept to 4.6 s because the only cleared portrait is from 1972); 'in Karachi' is the harbour (shot 2); Nehru is not drawn here (his sketch is in f01s015). The signing (shots 4-5) shows a state room and a pen on a plain sheet in Karachi, no faces, no legible text (shot 5 is a nib and barrel on paper with a sleeve cuff at the frame edge, no seal); the river map shows the three right-hand (eastern) rivers in ink-blue (India) and the three left-hand (western) in teal (Pakistan) as the text allocates them, no lettering; 'subject to specified Indian uses' is a canal headworks, not a dam on a western river. Kashmir (shot 10) is only a ridgeline, no claim beyond the words; 'did not produce trust' is an empty frontier barrier, no soldiers. The hosted barrage (13) and the barrage at the peak (16, 'endurance would itself come under strain') with water running low and slow and one hairline crack in a pier, no drought claim add no claim beyond the book's own sentence (no date, no event shown). Peak at 56.1 s (79.5%) on 'strain', planted by the surging barrage of shot 13. Last shot (filing cabinets in warm light) hands off to f01s015's opening on the sea off the Goan coast. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+  "fidelity": "Checked against the f01s014 text and the neighbours f01s013 (Suez/Hungary, the charge of selective caution) and f01s015 (Goa). Only the people the text names appear, as a sketch: Ayub Khan (shot 3, on 'Nehru, Pakistani President Ayub Khan', kept to 4.6 s because the only cleared portrait is from 1972); 'in Karachi' is the harbour (shot 2); Nehru is not drawn here (his sketch is in f01s015). The signing (shots 4-5) shows a state room and a pen on a plain sheet in Karachi, no faces, no legible text (shot 5 is a nib and barrel on paper with a sleeve cuff at the frame edge, no seal); the river map shows the three right-hand (eastern) rivers in ink-blue (India) and the three left-hand (western) in teal (Pakistan) as the text allocates them, no lettering; 'subject to specified Indian uses' is a canal headworks, not a dam on a western river. Kashmir (shot 10) is only a ridgeline, no claim beyond the words; 'did not produce trust' is an empty frontier barrier, no soldiers. The hosted barrage (13) and the barrage at the peak (16, 'endurance would itself come under strain') with water running low and slow and one hairline crack in a pier, no drought claim add no claim beyond the book's own sentence (no date, no event shown). Peak at 56.1 s (79.5%) on 'strain', planted by the surging barrage of shot 13. Last shot (filing cabinets in warm light) hands off to f01s015's opening on the sea off the Goan coast. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words. Retime fix 10 Dec 2026: shot 12 (6.3 s of speech, only a 0.08 s pause inside) is a planned Wan beat (still life motion only: no people, hands, faces or lettering; the picked still is its first frame); no clip is requested.",
   "speech_end": 68.654,
   "compute": {
     "stills": 18,
-    "wan_shots": 0,
-    "wan_clips": 0,
-    "cu": 0,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611,
     "hosted_shots": 1,
     "sketch_shots": 1
   }
