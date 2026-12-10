@@ -1,0 +1,311 @@
+{
+ "schema": "eav.cinema-upgrade-proposal/1",
+ "date": "2026-12-10",
+ "status": "proposal (nothing spent, nothing recorded)",
+ "credits": {
+  "film_cap": 2640,
+  "film_used": 1300,
+  "film_headroom": 1340,
+  "reserve_10pct_of_cap": 264,
+  "spendable": 1076,
+  "tier1": 760,
+  "tier2": 280,
+  "proposed_total": 1040,
+  "left_after": 300,
+  "vidiq_account_credits_left_when_quoted": 1344
+ },
+ "quotes_vidiq_720p": {
+  "veo-3.1-lite": {
+   "4s": 40,
+   "6s": 60,
+   "8s": 80
+  },
+  "veo-3.1-fast": {
+   "4s": 120,
+   "6s": 180
+  },
+  "veo-3.1": {
+   "4s": 320,
+   "6s": 480
+  },
+  "seedance-2.5": {
+   "4s": 180,
+   "5s": 220,
+   "6s": 260,
+   "8s": 360
+  },
+  "happywan": {
+   "6s": 84,
+   "note": "not an accepted model"
+  }
+ },
+ "quotes_elevenlabs_estimate_only": {
+  "kling-4": {
+   "credits": 7119.8,
+   "inr": 113.92
+  },
+  "kling-3-pro": {
+   "credits": 5089.9,
+   "inr": 81.44
+  },
+  "seedance-v2.5": {
+   "credits": 14003.3,
+   "inr": 224.05
+  },
+  "note": "one clip each for a 5 s prompt; no owner cap exists (hosted-policy.json provider_caps null): counted and reported, never refused"
+ },
+ "shots": [
+  {
+   "key": "f01s025-2",
+   "tier": 1,
+   "shot_s": 4.524,
+   "model": "seedance-2.5",
+   "clip_s": 5,
+   "credits": 220,
+   "why": "The film's emotional peak (Nehru's funeral): a vast faceless crowd in white is the one beat where true crowd motion beats parallax; Seedance 2.5 is the routing's multi-subject pick.",
+   "gate_risk": "medium: faces (crowd_far; expect_no_face), 5 s clip vs 4.524 s shot",
+   "prompt_sketch": "Locked-off wide from far behind. The vast crowd in white lining the avenue sways and shifts slowly, a few banners and flowers lift in the breeze, thin dust and haze drift. No one turns. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s002-9",
+   "tier": 1,
+   "shot_s": 2.76,
+   "model": "veo-3.1-lite",
+   "clip_s": 4,
+   "credits": 40,
+   "why": "Midnight-1947 beat: rows of oil lamps; flame flicker is exactly what a depth-parallax still cannot give.",
+   "gate_risk": "low-medium: flicker could trip the flash gate",
+   "prompt_sketch": "Near-static close view. Every oil-lamp flame along the balustrade flickers and sways softly, warm light breathing on the sandstone. Camera barely drifts. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s019-3",
+   "tier": 1,
+   "shot_s": 2.799,
+   "model": "veo-3.1-lite",
+   "clip_s": 4,
+   "credits": 40,
+   "why": "Tricolour lifting in steady wind: cloth is the clearest case for real simulated motion; the flag is an icon the film returns to.",
+   "gate_risk": "medium: Ashoka Chakra and stripe order must survive (check frame by frame)",
+   "prompt_sketch": "Locked-off medium. The tricolour lifts and ripples in a steady wind, cloth folding in long waves, sky unchanged. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s006-7",
+   "tier": 1,
+   "shot_s": 5.271,
+   "model": "veo-3.1-lite",
+   "clip_s": 6,
+   "credits": 60,
+   "why": "A lamp that burns steadily while a storm darkens: the calm-against-storm image the narration is about; needs live flame and cloud.",
+   "gate_risk": "low",
+   "prompt_sketch": "Locked-off. The small brass oil lamp burns steady on the stone windowsill, flame gently moving; outside the window storm cloud darkens and rain streaks begin. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s001-5",
+   "tier": 1,
+   "shot_s": 2.979,
+   "model": "veo-3.1-lite",
+   "clip_s": 4,
+   "credits": 40,
+   "why": "Opening hook (first 75 s decide retention): the film's first mountain image should breathe.",
+   "gate_risk": "low",
+   "prompt_sketch": "Very slow push over the snow ridgeline; spindrift lifts off the crests, pale band of dawn brightens. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s001-14",
+   "tier": 1,
+   "shot_s": 3.304,
+   "model": "veo-3.1-lite",
+   "clip_s": 4,
+   "credits": 40,
+   "why": "Opening hook: layered ranges under stars with drifting cloud.",
+   "gate_risk": "low",
+   "prompt_sketch": "Layered mountain ranges under stars; thin cloud drifts between the ridges, a faint glow grows at the horizon. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s001-15",
+   "tier": 1,
+   "shot_s": 1.966,
+   "model": "veo-3.1-lite",
+   "clip_s": 4,
+   "credits": 40,
+   "why": "Opening hook: a long line of tiny distant figures crossing the dark; the walking is the shot (faceless by scale).",
+   "gate_risk": "medium: figures may merge or sprout detail; expect_no_face",
+   "prompt_sketch": "Extreme wide, locked-off. The long single line of tiny distant figures with packs moves steadily across the dark slope, snow drifting. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s020-4",
+   "tier": 1,
+   "shot_s": 4.029,
+   "model": "veo-3.1-lite",
+   "clip_s": 6,
+   "credits": 60,
+   "why": "Column of soldiers from behind in the snow: marching is kinetic; backs only, no faces.",
+   "gate_risk": "medium: marching gait/limbs; first retake could move to Kling (optional list)",
+   "prompt_sketch": "Locked-off wide from far behind. The column of soldiers in heavy greatcoats walks away down the snow slope, breath and snow drifting. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s021-6",
+   "tier": 1,
+   "shot_s": 5.134,
+   "model": "veo-3.1-lite",
+   "clip_s": 6,
+   "credits": 60,
+   "why": "Column of trucks and soldiers on a dusty road: vehicle motion and dust plume.",
+   "gate_risk": "low-medium",
+   "prompt_sketch": "Locked-off wide from far behind. The column of army trucks and soldiers moves slowly along the dusty road, dust drifting. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s010-12",
+   "tier": 1,
+   "shot_s": 4.241,
+   "model": "veo-3.1-lite",
+   "clip_s": 6,
+   "credits": 60,
+   "why": "Wind plume off a Himalayan crest at dusk: the cleanest hosted subject (cf. the two already hosted).",
+   "gate_risk": "low",
+   "prompt_sketch": "Locked-off. A long snow plume streams off the dark ridge crest in the wind, dusk light deepening. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s026-4",
+   "tier": 1,
+   "shot_s": 5.373,
+   "model": "veo-3.1-lite",
+   "clip_s": 6,
+   "credits": 60,
+   "why": "Closing coda image: ridges at blue nightfall; the film's last wide image should move quietly.",
+   "gate_risk": "low",
+   "prompt_sketch": "Locked-off. Snow lifts off the cornices at blue nightfall, stars appear one by one. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s019-7",
+   "tier": 1,
+   "shot_s": 3.855,
+   "model": "veo-3.1-lite",
+   "clip_s": 4,
+   "credits": 40,
+   "why": "Rotary press rollers racing: machine motion is dull as a parallax still, vivid as video.",
+   "gate_risk": "high: video models invent type on newsprint; plan says blank rolls, so a lettered result is a retake; 4 s clip is tight (96 frames vs 94+1)",
+   "prompt_sketch": "Close on inked rollers; blank rolls of newsprint race through, steady mechanical rhythm. Newsprint stays blank. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s015-17",
+   "tier": 2,
+   "shot_s": 4.932,
+   "model": "veo-3.1-lite",
+   "clip_s": 6,
+   "credits": 60,
+   "why": "The film's central device is the hand-inked map: a sable brush laying a wash is its signature motion.",
+   "gate_risk": "high: brush/hand artefacts, top-down; if Lite fails try Seedance 5 s (220) only with owner approval of the extra headroom",
+   "prompt_sketch": "Top-down locked-off. A sable brush lays a band of warm ochre wash along the edge of the map, the wash spreading and darkening as it dries. No hand visible. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s010-7",
+   "tier": 2,
+   "shot_s": 4.515,
+   "model": "veo-3.1-lite",
+   "clip_s": 6,
+   "credits": 60,
+   "why": "Two equal teacups: the steam is the whole shot.",
+   "gate_risk": "low",
+   "prompt_sketch": "Close locked-off. Thin steam rises from both cups and drifts, lamp light soft. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s014-8",
+   "tier": 2,
+   "shot_s": 2.959,
+   "model": "veo-3.1-lite",
+   "clip_s": 4,
+   "credits": 40,
+   "why": "Indus Waters Treaty beat: water moving through the headworks gates.",
+   "gate_risk": "low",
+   "prompt_sketch": "Locked-off. Water pours through the row of iron sluice gates into the canal, spray and ripples. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s014-7",
+   "tier": 2,
+   "shot_s": 2.972,
+   "model": "veo-3.1-lite",
+   "clip_s": 4,
+   "credits": 40,
+   "why": "Braided river aerial for the same sequence.",
+   "gate_risk": "low",
+   "prompt_sketch": "Slow aerial glide. The braided river winds through barren mountains, light moving on the water. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s013-4",
+   "tier": 2,
+   "shot_s": 3.61,
+   "model": "veo-3.1-lite",
+   "clip_s": 4,
+   "credits": 40,
+   "why": "Suez Canal at dawn: ships moving in file.",
+   "gate_risk": "low-medium: ship geometry",
+   "prompt_sketch": "Locked-off wide. Cargo ships move slowly in file along the canal at dawn, wakes spreading. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  },
+  {
+   "key": "f01s026-1",
+   "tier": 2,
+   "shot_s": 3.231,
+   "model": "veo-3.1-lite",
+   "clip_s": 4,
+   "credits": 40,
+   "why": "Quiet coda: white petals moving on an empty avenue.",
+   "gate_risk": "low",
+   "prompt_sketch": "Locked-off. Scattered white petals stir and drift across the empty avenue at dusk. Hand-drawn illustration look, no lettering, no faces.",
+   "provider": "vidIQ",
+   "hosted_res": "1280x720",
+   "resolution": "720p"
+  }
+ ]
+}
