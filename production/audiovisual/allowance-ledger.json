@@ -4996,7 +4996,7 @@
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5333333333333332,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -5004,14 +5004,16 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T08:02:51+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.05725,
+    "cu_equivalent": 0.57
   },
   {
     "job_id": "music-f01s015",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5333333333333332,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -5019,14 +5021,16 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T08:02:53+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.062223,
+    "cu_equivalent": 0.62
   },
   {
     "job_id": "music-f01s016",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5333333333333332,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -5034,14 +5038,16 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T08:02:54+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.057799,
+    "cu_equivalent": 0.58
   },
   {
     "job_id": "music-f01s017",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5333333333333332,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -5049,14 +5055,16 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T08:02:55+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.051933,
+    "cu_equivalent": 0.52
   },
   {
     "job_id": "music-f01s018",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5333333333333332,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -5064,14 +5072,16 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T08:02:57+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.055995,
+    "cu_equivalent": 0.56
   },
   {
     "job_id": "music-f01s019",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5333333333333332,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -5079,10 +5089,29 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T08:02:58+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.055613,
+    "cu_equivalent": 0.56
   },
   {
     "job_id": "music-f01s020",
+    "title": "bharat-crossroads-ch01",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "settled",
+    "forecast_units": 1.5333333333333332,
+    "edition_id": "x-series-bharat-crossroads-ch01",
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 1.5333333333333332,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-10T08:02:59+00:00",
+    "modal_runs_issued": 1,
+    "usd": 0.069823,
+    "cu_equivalent": 0.7
+  },
+  {
+    "job_id": "music-f01s021",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
@@ -5093,7 +5122,82 @@
     "reserved_units": 1.5333333333333332,
     "colab_units": 0.0,
     "runner": "modal",
-    "moved_to_modal_at": "2026-12-10T08:02:59+00:00",
+    "moved_to_modal_at": "2026-12-10T08:33:34+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "music-f01s022",
+    "title": "bharat-crossroads-ch01",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 1.5333333333333332,
+    "edition_id": "x-series-bharat-crossroads-ch01",
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 1.5333333333333332,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-10T08:33:35+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "music-f01s023",
+    "title": "bharat-crossroads-ch01",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 1.5333333333333332,
+    "edition_id": "x-series-bharat-crossroads-ch01",
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 1.5333333333333332,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-10T08:33:37+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "music-f01s024",
+    "title": "bharat-crossroads-ch01",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 1.5333333333333332,
+    "edition_id": "x-series-bharat-crossroads-ch01",
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 1.5333333333333332,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-10T08:33:38+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "music-f01s025",
+    "title": "bharat-crossroads-ch01",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 1.5333333333333332,
+    "edition_id": "x-series-bharat-crossroads-ch01",
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 1.5333333333333332,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-10T08:33:39+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "music-f01s026",
+    "title": "bharat-crossroads-ch01",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 1.5333333333333332,
+    "edition_id": "x-series-bharat-crossroads-ch01",
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 1.5333333333333332,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-10T08:33:41+00:00",
     "modal_runs_issued": 1
   },
   {
@@ -6973,6 +7077,54 @@
         "at": "2026-12-10T08:02:59+00:00",
         "status": "ok",
         "settled_at": "2026-12-10T08:31:33.564411+00:00"
+      },
+      {
+        "run_id": "music-f01s021#1",
+        "job_id": "music-f01s021",
+        "usd": 0.72816,
+        "seconds": 0.0,
+        "at": "2026-12-10T08:33:34+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "music-f01s022#1",
+        "job_id": "music-f01s022",
+        "usd": 0.72816,
+        "seconds": 0.0,
+        "at": "2026-12-10T08:33:35+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "music-f01s023#1",
+        "job_id": "music-f01s023",
+        "usd": 0.72816,
+        "seconds": 0.0,
+        "at": "2026-12-10T08:33:37+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "music-f01s024#1",
+        "job_id": "music-f01s024",
+        "usd": 0.72816,
+        "seconds": 0.0,
+        "at": "2026-12-10T08:33:38+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "music-f01s025#1",
+        "job_id": "music-f01s025",
+        "usd": 0.72816,
+        "seconds": 0.0,
+        "at": "2026-12-10T08:33:39+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "music-f01s026#1",
+        "job_id": "music-f01s026",
+        "usd": 0.72816,
+        "seconds": 0.0,
+        "at": "2026-12-10T08:33:41+00:00",
+        "status": "pending"
       }
     ]
   }
