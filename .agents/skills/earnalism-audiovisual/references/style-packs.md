@@ -132,6 +132,16 @@ skipped scenes; `--write-specs` writes `specs/<sid>.music.json`, `.cue.json` and
 refuses (exit 2) without a confirmed arc. `plan-shots` also prints soft `P?:` lines for any shot outside the
 confirmed pack's `shot_seconds_hint`: advice only, never a refusal, never part of `found` or the exit code.
 
+## Producing the score on the `ace-step` route, and what was measured (Bharat Ch1, 10 Dec 2026)
+
+- **Scene-bound jobs in waves.** One `job music` per scene (three stems: drone, solo, phrase; seeds `3522400010 + 10k`; prompts "key of D <mode>"), built with the plan's measured seconds (re-read the plan durations first and rewrite `duration_s` where it moved), requested through `modal-request` and pushed; the workflow runs three at a time. 26 jobs, four waves, about US$0.05 to 0.08 a job. A shared mood bank (`music-<hash>` with `mood_bank: true`) can serve a scene with `cue --bank` ([lessons](lessons.md), 10 Dec): scene-bound stems first, banks for scenes whose own stems miss the key.
+- **ACE-Step does not hold a key.** The objective check (`cue.stem_features`: the tonic in the chroma top two) passed for 27 of 78 stems, 35 % against a chance of about 17 %. A tag-style prompt ("D minor, bpm") gave 1 of 6 stems: no gain. Do not redo for the key; pick the stem that passes, cue a scene whose three stems all miss with `--bed` (no tonal claim) or from a bank, and leave the rest to the owner's listen. Stems run 0.03 to 0.08 s shorter than the plan seconds.
+- **Disk.** A scene's three stems are 20 to 40 MB of wav. When free disk is under about 500 MB, commit the metadata only (the request, the build manifest, the import record) and leave the wavs untracked; the outputs also sit in the request's private R2 prefix.
+
+## Changing a confirmed pack (cascade)
+
+Editing `references/style-packs/<id>.json` changes the pack's sha. The title's `treatment+style_pack` must be re-confirmed (`make-confirm --slot treatment+style_pack --record --sha <the proposal's sha> --by owner --quote "<the owner's words>" --choose <id>`), and that puts `cast` and `score_arc` back to `proposal`: the owner re-confirms both (`make-confirm --slot cast|score_arc`) before any `cue` or cast-priced step. So: finish and import every job that needs a confirmed arc first, then change the pack. Update the pack's sha in `tests/fixtures/stylepacks/proposals/*.golden.json` (all six name it) and in the `.agents` mirror; do not touch `tests/fixtures/p5/frozen.json` (pinned by `test_frozen_file_is_unchanged`; its quote tests pass with a changed pack). A pack prefix that asks for "maps" and "papers" draws lettered maps whatever "blank unlettered" says; adding words to the prefix is not a cure for pseudo-text (LR-007): reject a still with legible gibberish, keep the earlier pick, or route the shot to a hosted clip or a retouch.
+
 ## make-confirm: the owner's command
 
 `make` proposes (event `make/input_proposed`, one per new proposal file under `<root>/make/inputs/`). The owner

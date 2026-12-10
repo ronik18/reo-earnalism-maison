@@ -562,3 +562,68 @@ def test_two_moods_render_different_stems_and_record_the_palette(tmp_path):
     lic = json.loads((tmp_path / "oa" / "licences.json").read_text(encoding="utf-8"))
     pal = next(iter(lic.values()))["basis"]["palette"]
     assert pal == {"tonic": "D", "mode": "dorian", "tempo_bpm": 60.0}
+
+
+# ------------------------------------------------------------------------------------------------ a quoted tune
+TUNE = {"id": "test-scale", "title": "A test scale (not a song)", "tonic": "D", "tempo_bpm": 72,
+        "notes": [[0, 1], [2, 1], [4, 1], [5, 1], [7, 2], [None, 1], [12, 2], [7, 1], [4, 1], [0, 3]],
+        "source": "test fixture", "pd_basis": "test fixture: a plain scale, no song"}
+
+
+def _tune_arc(tmp_path, tune=TUNE):
+    arc = _arc(tmp_path)
+    arc["scenes"][SID] = dict(arc["scenes"][SID], tune=copy.deepcopy(tune))
+    return arc
+
+
+def test_tune_scene_renders_the_tune_deterministically_and_records_its_basis(tmp_path):
+    plain, tuned = _arc(tmp_path), _tune_arc(tmp_path)
+    with network_blocked():
+        a = compose.render(tuned, SID, SECONDS, tmp_path / "a")
+        b = compose.render(tuned, SID, SECONDS, tmp_path / "b")
+        p = compose.render(plain, SID, SECONDS, tmp_path / "p")
+    assert a == b
+    keys = _keys(tuned)
+    assert a["files"][keys["solo"]] != p["files"][keys["solo"]]          # the solo plays the tune, not the seed motif
+    assert a["files"][keys["phrase"]] != p["files"][keys["phrase"]]
+    lic = json.loads((tmp_path / "a" / "licences.json").read_text())
+    basis = lic[f"{keys['solo']}.wav"]["basis"]
+    assert basis["tune"] == {"id": "test-scale", "title": TUNE["title"], "source": "test fixture",
+                             "pd_basis": TUNE["pd_basis"]}
+    assert "tune" not in json.loads((tmp_path / "p" / "licences.json").read_text())[f"{keys['solo']}.wav"]["basis"]
+    assert basis["palette"]["tonic"] == "D" and basis["palette"]["tempo_bpm"] == 72
+
+
+def test_a_tune_in_another_key_than_its_palette_is_refused(tmp_path):
+    arc = _tune_arc(tmp_path)
+    arc["scenes"][SID]["palette"] = dict(arc["scenes"][SID]["palette"], tonic="A")
+    with pytest.raises(ValueError, match="palette's tonic"):
+        compose.render(arc, SID, SECONDS, tmp_path / "x")
+
+
+@pytest.mark.parametrize("mutate,words", [
+    (lambda t: t.pop("source"), "source"),
+    (lambda t: t.pop("pd_basis"), "pd_basis"),
+    (lambda t: t.update(source="  "), "source"),
+    (lambda t: t.update(notes=[[0, 1]] * 3), "notes"),
+    (lambda t: t.update(notes=[[0, 1], [2, 0], [4, 1], [5, 1]]), "note"),
+    (lambda t: t.update(notes=[[None, 1]] * 5), "rest"),
+    (lambda t: t.update(tempo_bpm=0), "tempo_bpm"),
+    (lambda t: t.update(tonic="H"), "tonic"),
+])
+def test_a_tune_without_its_source_and_basis_is_refused(tmp_path, mutate, words):
+    tune = copy.deepcopy(TUNE)
+    mutate(tune)
+    with pytest.raises(ValueError, match=words):
+        compose.render(_tune_arc(tmp_path, tune), SID, SECONDS, tmp_path / "x")
+    assert not (tmp_path / "x").exists()
+
+
+def test_a_scene_without_a_tune_is_untouched_by_a_tune_on_another_scene(tmp_path):
+    plan = {"plan": {"films": [{"scenes": [{"scene_id": SID, "seconds": SECONDS},
+                                           {"scene_id": "f01s015", "seconds": SECONDS}]}]}}
+    arc = scorearc.propose(tmp_path, stylepacks.load("fable"), plan, None, "ed1")
+    base = compose.render(arc, "f01s015", SECONDS, tmp_path / "base")
+    arc["scenes"][SID] = dict(arc["scenes"][SID], tune=copy.deepcopy(TUNE))
+    after = compose.render(arc, "f01s015", SECONDS, tmp_path / "after")
+    assert base == after

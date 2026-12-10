@@ -64,3 +64,11 @@ beneath it as the byline ("ঠাকুর্দ্দা — রবীন্দ
 beneath, which reads as a rival title. Before a hook card is sent, compare its title text, the title card, the welcome
 voice-over, the thumbnail and the YouTube title: one title everywhere, and the quoted phrase checked word for word
 against the source text.
+
+## The welcome's music bed (10 Dec 2026)
+
+Under the welcome voice-over, use the film's own bed: a 21 s passage of the film's VCSL score (Thakurda: `score/vcsl/56704ee3-...wav`, 285 to 306 s), `volume=+4dB` (about -31.9 LUFS), a 1.5 s fade in and a 2.5 s fade out, sidechain-ducked under the voice (`sidechaincompress`, ratio 3, release 600 ms). The mix measured -16.3 LUFS with a -4.4 dBFS peak. `loudnorm` with a true peak of -12 is out of range (the minimum is -9): use the plain gain. A generic passage that nobody has listened to is a draft: the owner's listen decides.
+
+## Caption sidecars for the film with a lead-in (10 Dec 2026)
+
+The master `film-01.srt` and `.vtt` are master-timed: they start at the story. The live film adds a hook, a welcome and a title card first, so a player needs `film-01-live-1080p-full.srt` and `.vtt`: welcome cues at +3.5 s (the hook), story cues at +the measured lead-in, end-card cues at +the lead-in plus the story length plus the credits card. Measure the lead-in; do not add up segment lengths. Thakurda's was 24.80 s (frame match 24.792 s, audio cross-correlation 24.826 s) against a sum of 24.7 s: the body copy starts two frames early. Check by two methods, write both in the `decisions.jsonl` row, and send the sidecar beside the mp4.

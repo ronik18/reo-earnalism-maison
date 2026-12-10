@@ -364,7 +364,7 @@ from pathlib import Path, PureWindowsPath
 from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import soundcues
-from . import adopt, calibrate, callouts, cliptouch, compose, cue, edgegate, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
+from . import adopt, bankcue, calibrate, callouts, cliptouch, compose, cue, edgegate, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
                narration_join, preview, quality, shotscore, social)
 from .record import Record, sha256_file
@@ -3472,9 +3472,14 @@ def _live_pick_retouch(rec, t, job_id, choice):
     this pick's sha256, <key>--c<n> named by its candidate), else None. A retouched file that is missing or no longer
     matches its recorded sha256 stops the film like any picked still that changed."""
     stem = Path(choice["file"]).stem
-    chain = [a for a in _retouches(rec, t, stem)
-             if not a["undone"] and a["meta"].get("source_job_id") == job_id
-             and a["meta"].get("source_sha256") == choice["sha256"]]
+    live = [a for a in _retouches(rec, t, stem) if not a["undone"] and a["meta"].get("source_job_id") == job_id]
+    chain, sha = [], choice["sha256"]
+    while True:   # a retouch made from a retouch (retouch n+1 starts from n) stands: follow the chain from the pick
+        nxt = [a for a in live if a["meta"].get("source_sha256") == sha and a not in chain]
+        if not nxt:
+            break
+        chain.append(nxt[-1])
+        sha = nxt[-1]["sha256"]
     if not chain:
         return None
     head = chain[-1]
@@ -9777,7 +9782,17 @@ def cmd_cue(args):
     stems_dir = rec.root / "music" / args.stems
     if job is None or not stems_dir.is_dir():   # I9/F13: an imported music job, never a folder copied by hand
         raise Stop(f"{args.stems} is not an imported music job of this title", next_action(rec.root))
+    bank = None
     if _job_scenes(job) != [args.scene]:        # one cue per scene: never another scene's stems
+        bank = bankcue.mood_banks(_job_json(job)) if not _job_scenes(job) else None
+        if bank is not None:   # a shared mood bank: cued only deliberately (--bank, stems, --window), guarded below
+            if not (args.bank and args.window and all(getattr(args, r) for r in cue.ROLES)) or args.pick:
+                raise Stop(f"music job {args.stems} is a shared mood bank ({', '.join(sorted(bank['moods']))}), not "
+                           f"scene {args.scene}'s own: a bank is cued only deliberately",
+                           f"{PROG} cue --root {rec.root} --film {args.film} --scene {args.scene} --stems {args.stems} "
+                           "--bank <mood> --drone <key> --solo <key> --phrase <key> --window <start_s> <end_s> "
+                           "[--bed for a bed with no tonal claim] (no --pick: name each stem)")
+    if bank is None and _job_scenes(job) != [args.scene]:
         raise Stop(f"music job {args.stems} is " + (f"scene {job['scene']}'s own" if job["scene"] else
                                                     "not bound to a scene") + f", not scene {args.scene}'s",
                    f"Build scene {args.scene}'s own stems: {PROG} job music --root {rec.root} --film {args.film} "
@@ -9785,7 +9800,7 @@ def cmd_cue(args):
     film_dir = rec.root / "film" / t
     for other in sorted((film_dir / "audio").glob("*.mix.json")):
         doc = _json(other)
-        if doc.get("scene") != args.scene and doc.get("stems_job") == args.stems:
+        if bank is None and doc.get("scene") != args.scene and doc.get("stems_job") == args.stems:
             raise Stop(f"scene {doc.get('scene')} already mixes stems of {args.stems}; a scene never borrows another "
                        "scene's cue", f"Build scene {args.scene}'s own music job")
     roles_of = _music_roles(job, stems_dir)
@@ -9835,7 +9850,7 @@ def cmd_cue(args):
     if (sp.get("peak") or {}).get("at") is None:
         raise Stop(f"the shot plan of scene {args.scene} has no peak.at", "Set peak in the planner input and re-approve")
     roles = {r: getattr(args, r) for r in ("drone", "solo", "phrase")}
-    if not all(roles.values()):
+    if bank is None and not all(roles.values()):
         saved = stems_dir / "cue-pick.json"
         if not saved.is_file():
             raise Stop("cue needs --drone, --solo and --phrase (or a saved pick)", f"{PROG} cue --pick --tonic <note> first")
@@ -9849,6 +9864,47 @@ def cmd_cue(args):
     if wrong:
         raise Stop("stem roles do not match their families: " + ", ".join(wrong),
                    "Pick each role from its own family (cue --pick does), or label the stems in the music spec")
+    bank_tmp = tempfile.TemporaryDirectory() if bank is not None else None
+    bank_rec = None
+    if bank is not None:
+        try:
+            bank_rec = _cue_bank_gate(rec, args, film_dir, bank, stems_dir, roles, sp, Path(bank_tmp.name))
+        except Stop:
+            bank_tmp.cleanup()
+            raise
+    try:
+        return _cue_mix(rec, args, t, film_dir, job, stems_dir, roles, composed, sp, steer, feedbacks, lineage, voided,
+                        roles_of, mix_wav, bank_rec, bank_tmp)
+    finally:
+        if bank_tmp is not None:
+            bank_tmp.cleanup()
+
+
+def _cue_bank_gate(rec, args, film_dir, bank, stems_dir, roles, sp, tmp) -> dict:
+    """The guards of a mood-bank cue (eav/bankcue.py): key, variation, coverage, objective stem checks. Returns the
+    record mix.json carries; a refusal is a Stop that names every failed guard and writes no mix."""
+    s = sp["shots"]
+    try:
+        order = [sc["scene_id"] for sc in _plan(rec)["plan"]["films"][args.film - 1]["scenes"]]
+    except (KeyError, IndexError, TypeError):
+        order = []
+    arc_path = rec.root / "make" / "inputs" / "score-arc.json"
+    arc = _json(arc_path) if arc_path.is_file() else {}
+    mixes = [_json(p) for p in sorted((film_dir / "audio").glob("*.mix.json"))]
+    reach = bankcue.stem_reach([x["start"] for x in s], sp["peak"]["at"], sp["seconds"], cue.CARRY_S)
+    try:
+        return bankcue.gate(job_id=args.stems, banks=bank, mood=args.bank, roles=roles, window=tuple(args.window),
+                            scene=args.scene, order=order, arc=arc, mixes=mixes, reach=reach, stems_dir=stems_dir,
+                            tmp_dir=tmp, bed=args.bed)
+    except bankcue.BankRefused as e:
+        raise Stop(f"bank cue refused for scene {args.scene}: {e}",
+                   "Choose stems, a window and a bank whose key is the scene's, that no neighbouring scene uses, "
+                   "that pass the objective checks (or mark the cue --bed), or build the scene's own music job")
+
+
+def _cue_mix(rec, args, t, film_dir, job, stems_dir, roles, composed, sp, steer, feedbacks, lineage, voided, roles_of,
+             mix_wav, bank_rec, bank_tmp):
+    audio = film_dir / "audio"
     voice = Path(args.voice) if args.voice else film_dir / "voice" / f"{args.scene}.wav"
     if not voice.is_file():
         raise Stop(f"the scene voice {voice} does not exist", "Pass --voice <retimed wav> or put it there")
@@ -9870,6 +9926,8 @@ def cmd_cue(args):
         stems = {r: cue.stem_path(stems_dir, k) for r, k in roles.items()}
     except ValueError as e:
         raise Stop(str(e), "Fix the stem keys and rerun")
+    if bank_rec is not None:   # the windowed copies the gate wrote: scene_mix's own offsets count from the window start
+        stems = {r: Path(bank_tmp.name) / f"{r}.wav" for r in roles}
     out = mix_wav
     new_void = []
     if args.void_keeps:   # owner only: KEEPs of an earlier narration are void; the records stay as written
@@ -9907,7 +9965,13 @@ def cmd_cue(args):
                                       **res, "bed": Path(res["bed"]).name, "seconds": sp["seconds"],
                                       "lineage": lineage, "feedback": [sha for _, sha, _ in feedbacks],
                                       "keep": steer.keep, "voided_keep": voided + new_void, "steer": steer.as_json(),
+                                      **({"bank": bank_rec} if bank_rec is not None else {}),
                                       "listening": "unassessed"})
+    if bank_rec is not None:
+        rec.event("cue", "bank_cued", {"scene": args.scene, "job": args.stems, "mood": bank_rec["mood"],
+                                       "stems": bank_rec["stems"], "window_s": bank_rec["window_s"],
+                                       "bed": bank_rec["bed"], "looped": bank_rec["looped"]})
+        print(f"Allowed bank cue: {bank_rec['allowed']}.")
     if new_void:
         rec.event("cue", "keeps_voided", {"scene": args.scene, "by": new_void[0]["by"], "reason": new_void[0]["reason"],
                                           "voice_sha256": new_void[0]["voided_for_voice_sha256"],
@@ -12599,6 +12663,14 @@ def _parser():
     s.add_argument("--drone")
     s.add_argument("--solo")
     s.add_argument("--phrase")
+    s.add_argument("--bank", help="cue a shared mood-bank music job: the bank's mood (e.g. neutral); needs --drone, "
+                   "--solo, --phrase (that mood's stems) and --window; guards: key, adjacent-scene reuse, coverage, "
+                   "objective stem checks")
+    s.add_argument("--window", nargs=2, type=float, metavar=("START_S", "END_S"),
+                   help="with --bank: the seconds of each stem to use (looped only if the job records a loop point)")
+    s.add_argument("--bed", action="store_true",
+                   help="with --bank: a bed with no tonal claim (waives the tonic-in-chroma check only; the key, "
+                   "variation, coverage and pulse guards still apply)")
     s.add_argument("--voice", help="the scene's re-timed narration wav (default film/film-NN/voice/<scene>.wav)")
     s.add_argument("--fx", help="json {ambience: [...], foley: [...]}")
     s.add_argument("--void-keeps", action="store_true",

@@ -49,6 +49,16 @@ Put `"motion": "hosted", "hosted_res": "1344x768"|"1280x720"|"1920x1080"` (the s
 
 Every import writes a ledger row and one `decisions.jsonl` row (kind `hosted`, facts only: the clip keys, provider job ids, model, terms version and who read them when, clip sha256, credits per provider and the cap totals; authority: the route approved by the owner in chat 7 Dec 2026, plus the 9 Dec 2026 acceptance of the tool when the model is not one of the three accepted on 7 Dec).
 
+## Producing the clips: hosting a start still, tiers, the review (Bharat Ch1, 10 Dec 2026)
+
+- **Host a start still without a bucket.** `vidiq_upload_image` puts the picked still in the owner's vidIQ image library and returns an `imageId`; pass it as `startFrameUrl` to `vidiq_generate_video`. No R2 bucket, no public URL. The library has no delete tool: tell the owner the stills stay there. (Thakurda's Kling stills went through a temporary public R2 bucket instead; empty it, disable its public domain and delete it when the clips are in.)
+- **Prices seen.** vidIQ Veo 3.1 Lite 40 credits for 4 s and 60 for 6 s; ElevenLabs Kling 4 7,120 credits a clip. A model's clip may be shorter than the shot (`CHAIN_MARGIN`, rule 3): re-plan that shot's span or leave it on its glide, never stretch the clip.
+- **Tiers.** The proposal (`make/cinema-upgrade-proposal.json`) lists shots in tiers; run Tier 1 only, look at it on the assembled film, and decide Tier 2 after. An ElevenLabs cap is the owner's; with none given, no ElevenLabs spend.
+- **Per shot, before the import.** Set `motion: hosted` and `hosted_res` in the planner input (`fXXX.input.json`, remove `camera`), `plan-shots --film N --scene S --rates ... `, and re-approve with an independent reviewer (`--approve --by --reviewer`): a changed plan is unapproved, and every scene-bound job and cue refuses an unapproved plan (R11).
+- **Review every clip on a contact sheet** (first, middle and last frames, and a 12-frame strip): fingers and hands, faces melting or merging, light streaks, invented lettering, colour flicker in the sky, a limb entering from the edge. A rejected clip is not imported; the shot stays on its glide; record the rejected take (and its credits) in `hosted/cinema-review.json` and `decisions.jsonl`. Bharat's first tier: 9 of 12 accepted, 3 left on glide (melting faces, light streaks twice, invented lettering); 320 of 760 credits went on rejected takes.
+- **Gate overrides are measured and written.** `picks/gate-overrides.json` takes `faces:<key>`, `drift:<key>` and `<key>` (motion) with a written reason; look first (the faces sheet, the frame differences), then write what you saw: backs of helmets (`faces:`), 0.451 against a 0.45 drift limit with the intended night grade, near-duplicate frames only in the first 28 of 144 frames of a slow ease-in. Every such override gets a re-check on the assembled film.
+- **An agent never writes `retrieved_at`.** An invented 07:00Z was in the future of the clock and the import refused it; root sets it from the clip file's modification time.
+
 ## Open
 
 - `minimax-h3`'s terms are not recorded (rule 1): it is refused until the owner records them.
