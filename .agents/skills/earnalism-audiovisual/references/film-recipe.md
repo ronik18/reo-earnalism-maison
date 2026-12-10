@@ -762,6 +762,10 @@ python3 -m eav.cli retouch <key> --root <title root> --film N \
   `retouch-undo <key> --root ... --film N --reason "..."` retires the newest (kept on record); the
   key falls back to the retouch before it, else to the import. A retouched file that no longer
   matches its recorded sha256 stops `film`.
+- `--job <stills job id>` (on `retouch` and `retouch-undo`) works on that job's file instead of the key's
+  newest import. Use it when the film's pick for the key is from an older job (the film takes the scene's
+  picked file): `retouch` on the newest import then never reaches the film. Check with a preview or
+  `status`; a retouch whose source job the film picks is not reported stale.
 - Look at the retouched still before the film uses it. `status` lists the retouched keys; the film
   artifact's `stills_by_key` gives a retouched key as `{job_id, retouch: {path, sha256, n, reason,
   source_path, source_sha256, ...}}` and `retouched_keys` lists them.

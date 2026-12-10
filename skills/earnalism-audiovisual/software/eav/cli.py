@@ -1007,12 +1007,36 @@ def _check_retouches(rec, target, have: dict) -> None:
                    f"--target {target} --reason \"<why>\"")
 
 
+def _picked_job_ids(rec, target, key) -> set:
+    """The stills job(s) the film takes the key's still from: the operator's pick of the key's scene
+    (_scene_picks), which can be an older job than the key's newest import (`retouch --job`)."""
+    stem = key.partition("--")[0]
+    try:
+        picks = _scene_picks(rec, target, stem.rpartition("-")[0])
+    except Stop:
+        return set()
+    return {p["job_id"] for k, p in picks.items() if k == stem}
+
+
+def _job_still(rec, target, job_id, key):
+    """{job_id, path} of `key` as imported by one stills job (not the per-key newest import), with
+    that job's retouch chain applied; None when the job does not hold the key."""
+    for j in _jobs(rec):
+        if j["job_id"] == job_id and j["kind"] == "stills" and j["target"] == target and j["imported"] \
+                and not j["retired"]:
+            path = _still_file(rec.root / "stills" / j["job_id"], key)
+            if path is not None:
+                return _apply_retouches(rec, target, {key: {"job_id": job_id, "path": path}})[key]
+    return None
+
+
 def _stale_retouches(rec, target) -> list:
     """Live (not undone) retouches no longer used: a newer stills import (or the retirement of
-    their source job) changed the key's current import."""
+    their source job) changed the key's current import and the film does not pick the source job."""
     base = _stills_by_key(rec, target, retouched=False)
     return [a for a in _retouches(rec, target) if not a["undone"]
-            and (base.get(a["meta"]["key"]) or {}).get("job_id") != a["meta"]["source_job_id"]]
+            and (base.get(a["meta"]["key"]) or {}).get("job_id") != a["meta"]["source_job_id"]
+            and a["meta"]["source_job_id"] not in _picked_job_ids(rec, target, a["meta"]["key"])]
 
 
 def _stills_by_key(rec, target, after=-1, retouched=True) -> dict:
@@ -11787,8 +11811,12 @@ def cmd_retouch(args):
     if any(j["job_id"] == RETOUCH_DIR for j in _jobs(rec)):
         raise Stop(f"a job named {RETOUCH_DIR} owns stills/{RETOUCH_DIR}/; retouches cannot be kept apart",
                    "Report this; never retouch into an imported job's folder")
-    have = _stills_by_key(rec, t)
-    cur = have.get(args.key)
+    if args.job:   # the still of one job (the picked one), not the key's newest import
+        cur = _job_still(rec, t, args.job, args.key)
+        if cur is None:
+            raise Stop(f"stills job {args.job!r} of {t} holds no still for key {args.key!r}", next_action(rec.root))
+    else:
+        cur = _stills_by_key(rec, t).get(args.key)
     if cur is None:
         raise Stop(f"{t} has no current still for key {args.key!r} (no imported, non-retired stills "
                    "job supplies it)", next_action(rec.root))
@@ -11833,7 +11861,10 @@ def cmd_retouch_undo(args):
     if not reason:
         raise Stop("--reason is empty: say why the retouch is retired",
                    f"{PROG} retouch-undo {args.key} --root {rec.root} --target {t} --reason \"<why>\"")
-    base = _stills_by_key(rec, t, retouched=False).get(args.key)
+    base = (_job_still(rec, t, args.job, args.key) if args.job else None) if args.job else \
+        _stills_by_key(rec, t, retouched=False).get(args.key)
+    if args.job and base is not None:
+        base = {"job_id": base["job_id"], "path": base.get("import_path", base["path"])}
     chain = [a for a in _retouches(rec, t, args.key) if not a["undone"]
              and base is not None and a["meta"]["source_job_id"] == base["job_id"]]
     if not chain:
@@ -11844,7 +11875,7 @@ def cmd_retouch_undo(args):
     head = chain[-1]
     rec.event("retouch", "undone", {"target": t, "key": args.key, "path": head["path"],
                                     "n": head["meta"]["n"], "reason": reason})
-    now = _stills_by_key(rec, t)[args.key]
+    now = (_job_still(rec, t, args.job, args.key) if args.job else None) or _stills_by_key(rec, t)[args.key]
     print(f"Retired retouch {head['path']} of {t} key {args.key} (kept on record); the key is now "
           f"supplied by {_rel(rec, now['path'])}.")
 
@@ -12693,6 +12724,8 @@ def _parser():
         s.add_argument("--target", help="film-NN or reel-N")
         s.add_argument("--film", type=int)
         s.add_argument("--reel", type=int)
+        s.add_argument("--job", help="the stills job whose file to work on (the job the film picks the still "
+                       "from), when it is not the key's newest import; see `status`")
         s.add_argument("--reason", required=True,
                        help="what is removed" if name == "retouch" else "why the retouch is retired")
         if name == "retouch":

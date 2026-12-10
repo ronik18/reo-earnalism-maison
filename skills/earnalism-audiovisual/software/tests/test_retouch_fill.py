@@ -279,6 +279,25 @@ class RetouchCliTests(unittest.TestCase):
         self.assertEqual(code, 2, out)
         self.assertIn("--job-id retouch is reserved", out)
 
+    def test_job_option_retouches_the_file_of_an_older_job_not_the_newest_import(self):
+        self.ready()
+        self.build_stills("st2", [self.key], 9)   # a newer import now supplies the key
+        newest = self.have()[self.key]
+        self.assertEqual(newest["job_id"], "st2")
+        code, out = self.retouch("--job", "st")
+        self.assertEqual(code, 0, out)
+        art = [a for a in Record.load(self.root).data["artifacts"] if a["kind"] == "still_retouch"][-1]
+        self.assertEqual(art["meta"]["source_job_id"], "st")
+        self.assertEqual(art["meta"]["source_path"], f"stills/st/{self.key}.png")
+        self.assertNotIn("retouch", self.have()[self.key])   # the newest import is untouched
+        code, out = self.retouch("--job", "nope")
+        self.assertEqual(code, 2, out)
+        self.assertIn("holds no still for key", out)
+        code, out = run("retouch-undo", self.key, "--root", self.root, "--film", 1, "--job", "st",
+                        "--reason", "test")
+        self.assertEqual(code, 0, out)
+        self.assertIn("Retired retouch", out)
+
     def test_retouches_chain_and_undo_retires_the_newest(self):
         self.ready()
         imported = self.have()[self.key]["path"]
