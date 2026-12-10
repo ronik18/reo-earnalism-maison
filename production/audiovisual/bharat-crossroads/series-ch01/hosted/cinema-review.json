@@ -1,0 +1,119 @@
+{
+ "schema": "eav.cinema-review/1",
+ "date": "2026-12-10",
+ "authority": "owner approval 10 Dec 2026 (cinema upgrade, tier 1 only); root-autonomous review",
+ "hosting": "no public hosting and no R2 bucket: each start still was uploaded to the vidIQ image library (vidiq_upload_image) and passed as startFrameUrl (library imageId); 12 library images remain in the owner's vidIQ library (no delete tool exists)",
+ "credits": {
+  "spent": 760,
+  "accepted_clips": 440,
+  "rejected_takes": 320,
+  "balance_before": 1264,
+  "balance_after": 504,
+  "film_ledger_before": 1300,
+  "note": "The film ledger (allowance-ledger.hosted-credits.json) counts only imported clips: it will read 1300+440 after the accepted clips import; real vidIQ spend for this task is 760 (film total 2060 of 2640)."
+ },
+ "import_status": "NOT IMPORTED: all 26 film-01 plans are unapproved after the 10 Dec re-timing (ecbe5c8) and none of these shots is `motion: hosted` yet; import-hosted refuses until the planner input of each scene sets motion hosted + hosted_res 1280x720 and plan-shots --approve is re-run (plans not touched by this task).",
+ "accepted": {
+  "f01s010-12": {
+   "verdict": "ok",
+   "notes": "60 credits 6 s clip. All gates pass (drift 0.012/0.050, motion median 0.29, edges pass, no pump). Plume curls and thins as asked; sparse spindrift specks in sky are acceptable.",
+   "gate_overrides_needed": "none"
+  },
+  "f01s001-14": {
+   "verdict": "ok",
+   "notes": "40 credits 4 s. All gates pass. Cloud banks bloom in over 2-3 s, stars twinkle, ember steady.",
+   "gate_overrides_needed": "none"
+  },
+  "f01s019-3": {
+   "verdict": "ok, note",
+   "notes": "40 credits 4 s. Gates pass. Stripe order saffron/white/green and the wheel hold in every sampled frame; in the first 0.6 s the free end folds so orange crosses the white band, as the picked still already does. Spoke count of the wheel not verifiable at 1280x720.",
+   "gate_overrides_needed": "none"
+  },
+  "f01s006-7": {
+   "verdict": "ok, note",
+   "notes": "60 credits 6 s. Face/drift/motion pass; clip_pumps and clip_hitches true (slow sky change teal to violet with a pale band at 4.5-5.3 s, no single-frame step above 1.7 levels); film deflicker is applied by the renderer. Lamp steady, window and building silhouette stable.",
+   "gate_overrides_needed": "none"
+  },
+  "f01s026-4": {
+   "verdict": "ok, needs override",
+   "notes": "60 credits 6 s. Drift last-frame colour distance 0.4512 (limit 0.45), motion gate FAIL 'periodic near-duplicate frames' only in the first 18 frames (slow ease-in), edgegate fail from the intended night fade (uncalibrated, built for figures). Frame review shows clean ridges, bedroll steady, spindrift and stars as asked. Import needs gate-overrides.json reasons for drift:f01s026-4 and motion; alternative: shift the clip start 0.8 s in. Root's call.",
+   "gate_overrides_needed": "drift:f01s026-4, motion"
+  },
+  "f01s001-5": {
+   "verdict": "ok, note",
+   "notes": "40 credits 4 s retake (job_1550f2dc). Gates pass (motion median 0.49). Not a locked-off clip: a slow aerial drift with parallax and mist, sky clean. First take rejected.",
+   "gate_overrides_needed": "none"
+  },
+  "f01s002-9": {
+   "verdict": "review (flecks)",
+   "notes": "40 credits 4 s retake (job_030c7d7f). Gates pass; lantern steady, lamp flames flicker as asked, no squiggles. Dark and gold flecks drift through the sky (embers/dust) in every frame; judged acceptable as floating embers but borderline: owner/root to confirm.",
+   "gate_overrides_needed": "none"
+  },
+  "f01s001-15": {
+   "verdict": "ok, needs override",
+   "notes": "40 credits 4 s. Face/drift/motion pass; edgegate fail (outline_loss on dark silhouettes with no linework, uncalibrated; figures stay legible and keep hands, pole and gait in all frames). Heavier snowfall than the still. Black letterbox bands from the still: renderer crops them (clip_bands).",
+   "gate_overrides_needed": "edges (not an import gate)"
+  },
+  "f01s020-4": {
+   "verdict": "review, needs override",
+   "notes": "60 credits 6 s. Motion/edge pass. Face gate FAIL 72/72 frames with expect_no_face: the detector boxes the backs of heads; at full size no eye or face is visible, but a new soldier enters at the left edge from 0.5 s in rear three-quarter view (cheek edge visible) and the column drifts, so 'no new figures' was not honoured. Hands: gloved hands plausible, one slung rifle plus a second rifle butt at frame 110 not fully consistent. Import needs overrides faces:f01s020-4.",
+   "gate_overrides_needed": "faces:f01s020-4"
+  }
+ },
+ "rejected": {
+  "f01s025-2.mp4": {
+   "shot": "f01s025-2",
+   "job_id": "job_1ae845d3-73c4-41fd-b0ac-79866b252a94",
+   "model": "veo-3.1-lite 8 s",
+   "credits": 80,
+   "why": "REJECT: faces appear and melt in the crowd (a woman in blue about 2.8-3.7 s, a blurred face about 6 s); face gate fail with expect_no_face (18 of 96 frames); camera also rises, so composition differs from the still. Seedance 2.5 (the proposal's pick) does not fit: the shot is now 5.999 s so it needs more than 6 s of clip, the 5 s quote is too short and 7 s is over the credit limit. Not retaken: a crowd with visible faces would repeat the fault.",
+   "file": "hosted/rejected/f01s025-2.mp4",
+   "sha256": "a5206f8a55b57a08b043f6817fbedde35299a2036ec753eaffebb71e3a913152"
+  },
+  "f01s021-6.mp4": {
+   "shot": "f01s021-6",
+   "job_id": "job_d7e7c009-3d12-435e-89f7-4f351b3d6017",
+   "model": "veo-3.1-lite 6 s",
+   "credits": 60,
+   "why": "REJECT: glowing diagonal light streaks and sparkles in the sky, photographic look drifting from the flat illustration; the oncoming truck at right leaves frame.",
+   "file": "hosted/rejected/f01s021-6.mp4",
+   "sha256": "1b19e59782c87ef97a0ca1d60b6b43b3626017907c19e243a3d10c466eb76b24"
+  },
+  "f01s021-6-t2.mp4": {
+   "shot": "f01s021-6",
+   "job_id": "job_7d45f767-f94f-4441-a9e7-2024c49fb8f6",
+   "model": "veo-3.1-lite 6 s (retake)",
+   "credits": 60,
+   "why": "REJECT: the same sky streaks and sparkles recur despite the prompt forbidding them. Retake used; shot stays on glide.",
+   "file": "hosted/rejected/f01s021-6-t2.mp4",
+   "sha256": "ed5d93d3f094fc3b1d908d1737720fcb47b0eb68581462839fc85437a550801e"
+  },
+  "f01s019-7.mp4": {
+   "shot": "f01s019-7",
+   "job_id": "job_3eeb6bf3-6b87-408e-ad3e-2f2fe6c08f11",
+   "model": "veo-3.1-lite 4 s",
+   "credits": 40,
+   "why": "REJECT: invented and garbled lettering (headline glyphs top left, a '40' on the roller page, '20' poster) and the printed map redraws itself from frame to frame (continents morph). Not retaken: the still itself carries the lettering. Stays on glide.",
+   "file": "hosted/rejected/f01s019-7.mp4",
+   "sha256": "eb1eb5846740383670d782bb014cd48fb0e046293bad5ee86b7485b4aaf9f9fb"
+  },
+  "f01s001-5.mp4": {
+   "shot": "f01s001-5",
+   "job_id": "job_6863d19a-75fb-46ba-ae55-b4a047c18ce0",
+   "model": "veo-3.1-lite 4 s",
+   "credits": 40,
+   "why": "REJECT: white flecks and a dark speck float in the sky like film dust, ridges barely move. Replaced by the retake (accepted).",
+   "file": "hosted/rejected/f01s001-5.mp4",
+   "sha256": "2bdb191447be5939a42d5eb928a0e4ed1744748e5bcac6757b106f9109669559"
+  },
+  "f01s002-9.mp4": {
+   "shot": "f01s002-9",
+   "job_id": "job_bb9fa51c-844c-429c-acab-5004566e5546",
+   "model": "veo-3.1-lite 4 s",
+   "credits": 40,
+   "why": "REJECT: yellow lightning-like squiggles crawl around the lantern at top right in every frame after the first. Replaced by the retake (accepted with a note).",
+   "file": "hosted/rejected/f01s002-9.mp4",
+   "sha256": "c6ee0bf3365273c4423a8bd947d2798edcf48734cb5cb0ee494ed8f3022a950e"
+  }
+ }
+}

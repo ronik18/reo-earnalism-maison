@@ -1,0 +1,19 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s019",
+ "clips": [
+  {
+   "shot": 3,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. The tricolour flag on its pole lifts and ripples in a steady wind, the cloth folding in long soft waves; the saffron, white and green bands keep their order and the navy wheel at the centre of the white band stays a round wheel. The pole, the domed building and the pale sky stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no people, no faces, no new objects.",
+   "start_still_sha256": "2bf4d2eae21858caf9148259e4398793bb60d37d541f1661f350427fce459608",
+   "job_id": "job_2c5cfc0a-199d-4b7d-a60d-03867ffef5a4",
+   "credits": 40,
+   "file": "f01s019-3.mp4",
+   "sha256": "8d6ffa6e9f78fa0186c7bd0aafb9309e6200c07d643d6313109762bc2b9ab6bd",
+   "retrieved_at": "2026-12-10T07:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s002",
+ "clips": [
+  {
+   "shot": 9,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. Only the flames of the oil lamps along the sandstone balustrade flicker and sway softly, their warm light breathing on the stone. The lantern at the top right stays perfectly steady with a calm unchanging glow, no sparks, no embers and no squiggles of light anywhere. The sky stays still and clean. The balustrade, distant palace lights and composition stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no people, no faces, no new objects.",
+   "start_still_sha256": "557238868c38768f65e8a3c3585fa826e2e3660c8a21d4a8a7e8980349795df5",
+   "job_id": "job_030c7d7f-a662-4f9a-833e-f940bac8a593",
+   "credits": 40,
+   "file": "f01s002-9-t2.mp4",
+   "sha256": "eb345bbf90e882160ae62b4d3f8a929abcd1ff73f84bb1a7c04de1f38210e815",
+   "retrieved_at": "2026-12-10T07:00:00Z"
+  }
+ ]
+}

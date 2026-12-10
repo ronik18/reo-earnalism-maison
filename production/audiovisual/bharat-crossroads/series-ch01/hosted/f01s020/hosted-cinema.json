@@ -1,0 +1,20 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s020",
+ "clips": [
+  {
+   "shot": 4,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. The column of soldiers in heavy greatcoats and caps walks steadily away from the camera along the snow ridge in an even gait, rifles slung on their backs, their breath and a little snow drifting; the golden dawn light stays steady. Everyone keeps their own size, coat and cap, nobody turns toward the camera, no hands raised. The mountains and composition stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no new figures, no faces.",
+   "start_still_sha256": "efa0f19d66560e1884d99adcb590e783a4cafc33561d7f8ad351d541d4a3f06a",
+   "job_id": "job_cc25b279-4ec9-4cf9-9b48-c3c3ade20b90",
+   "credits": 60,
+   "file": "f01s020-4.mp4",
+   "sha256": "82bf239ab7f225372f9ba3f48a8619a365dfec581c00f5f822bbe11198c65b3f",
+   "retrieved_at": "2026-12-10T07:00:00Z",
+   "expect_no_face": true
+  }
+ ]
+}

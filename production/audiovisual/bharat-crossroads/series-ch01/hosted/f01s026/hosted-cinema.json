@@ -1,0 +1,19 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s026",
+ "clips": [
+  {
+   "shot": 4,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. Thin spindrift lifts off the snow crests and cornices of the ridges and streams slowly downwind; the light fades gently toward blue nightfall and a few faint stars appear in the sky one by one. The bundled bedroll on the stone platform stays still. The mountains, ridgelines and composition stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no people, no faces, no new objects.",
+   "start_still_sha256": "f3949db53c32c6a27c8b27c0938aeac8a9a2b2e7de26f50ae7dae77bdf304996",
+   "job_id": "job_d25ea527-0646-45a8-a2b4-9f2f2c80bedd",
+   "credits": 60,
+   "file": "f01s026-4.mp4",
+   "sha256": "32d73568306df7ed448a39e67e55cf606ad322c7f9fe8f47b969323a1a035268",
+   "retrieved_at": "2026-12-10T07:00:00Z"
+  }
+ ]
+}

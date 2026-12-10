@@ -1,0 +1,46 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s001",
+ "clips": [
+  {
+   "shot": 14,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. Stars twinkle softly in the night sky, thin cloud drifts slowly between the ridges, and the small warm light on the snow slope in the foreground glows steadily. The layered mountain ranges and composition stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no people, no faces, no new objects.",
+   "start_still_sha256": "09b22feaf08c058c0565962e561a1f899e3c606aa99e715d9e972a0d6c4ca5c6",
+   "job_id": "job_cd695d64-c22c-4f75-bb18-f62d7d5a86a3",
+   "credits": 40,
+   "file": "f01s001-14.mp4",
+   "sha256": "ab6dddb440e4a7750523d95a6dac76e5282ae72d1e44792bfa93f721f000b607",
+   "retrieved_at": "2026-12-10T07:00:00Z"
+  },
+  {
+   "shot": 5,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. Thin banks of low mist drift slowly through the valleys between the snow ridges, and the dawn light on the peaks warms very slightly. The sky stays a clean smooth gradient with no particles, no flecks, no streaks and no birds. The mountains, ridgelines and composition stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no people, no faces, no new objects.",
+   "start_still_sha256": "cdc65533ecbc4ab7e3e7d3ce84fe902228140d7a7b1c9069fb5e3ebcd70cf281",
+   "job_id": "job_1550f2dc-6f9c-4645-9df4-4daa8753e7da",
+   "credits": 40,
+   "file": "f01s001-5-t2.mp4",
+   "sha256": "d21824cea50c9edd93d725db8d7293a31fe791024f837b110a894b3fd81c6fa3",
+   "retrieved_at": "2026-12-10T07:00:00Z"
+  },
+  {
+   "shot": 15,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. The long line of tiny distant figures in dark coats with packs walks steadily and slowly across the snow slope toward the horizon, each a small dark silhouette keeping its size; the single foreground traveller with a walking stick takes slow steady steps away from the camera; fine snow drifts across the dark slope. The hut, the mountains and the composition stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no new figures, no faces.",
+   "start_still_sha256": "acb683747ddc9e06f516d3cf8c36c90d3fe34f5aba7921eab9c9480cdd085174",
+   "job_id": "job_df617b76-6370-41d3-aabd-c44827789fb5",
+   "credits": 40,
+   "file": "f01s001-15.mp4",
+   "sha256": "26bb66d842d026fcace9a462bf0a16f741b0c0ae2f09bffd58128fe9a61a26ec",
+   "retrieved_at": "2026-12-10T07:00:00Z",
+   "expect_no_face": true
+  }
+ ]
+}

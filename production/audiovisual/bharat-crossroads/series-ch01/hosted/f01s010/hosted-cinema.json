@@ -1,0 +1,19 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s010",
+ "clips": [
+  {
+   "shot": 12,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. The long white snow plume streaming off the peak's summit drifts and curls slowly downwind in a steady high-altitude wind, its tail thinning and reforming; the dusk glow on the horizon deepens very slightly. The mountain, the ridgelines and the sky stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no people, no faces, no new objects.",
+   "start_still_sha256": "89f7b4cd99d9e5128ae510658162fae14b02903fe3f728cf426d0dc21087fa68",
+   "job_id": "job_f39f3be0-e860-4a1e-8e42-6c52aa43597e",
+   "credits": 60,
+   "file": "f01s010-12.mp4",
+   "sha256": "47f072fd14e6a155ffddcc006e96bb833a1ab59972f92bb0c75f1873c2e7d769",
+   "retrieved_at": "2026-12-10T07:00:00Z"
+  }
+ ]
+}

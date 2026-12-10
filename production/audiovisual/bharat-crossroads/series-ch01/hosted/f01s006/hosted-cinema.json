@@ -1,0 +1,19 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s006",
+ "clips": [
+  {
+   "shot": 7,
+   "provider": "vidIQ",
+   "model": "veo-3.1-lite",
+   "resolution": "720p",
+   "prompt": "Image-to-video from the given still, locked-off camera with no camera movement. The small brass oil lamp on the stone windowsill burns steadily, its flame gently swaying; outside the window the storm clouds darken and slowly drift, and rain streaks fall and strengthen. The window frame, stone walls and composition stay exactly as in the still. Flat hand-drawn illustration look, clean outlines, no lettering, no text, no people, no faces, no new objects.",
+   "start_still_sha256": "cfded2985fa5c4870369a7be15913c626466cb240bc943cbfe0e17f8daf41dfa",
+   "job_id": "job_f41b3c9d-1db3-44ba-920b-6944ba8ae25e",
+   "credits": 60,
+   "file": "f01s006-7.mp4",
+   "sha256": "acdedd4bea3eacf390a797e35697760e83f34106f4516c1ceef14b8663420cec",
+   "retrieved_at": "2026-12-10T07:00:00Z"
+  }
+ ]
+}
