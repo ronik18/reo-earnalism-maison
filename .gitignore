@@ -74,3 +74,6 @@ production/audiovisual/thakurda/music/music-*-vcsl/*.wav
 production/audiovisual/thakurda/jobs/music-*-vcsl/outputs/*.wav
 # full-film review copies (over GitHub's 100 MB file limit; the master is ignored too)
 production/audiovisual/*/review/film-*-review-*.mp4
+
+# Bharat Ch1 scene-bound music stems (waves 3-4): large, recoverable from the requests' private R2 prefixes; import metadata is tracked
+production/audiovisual/bharat-crossroads/series-ch01/music/music-f01s0*/*.wav
