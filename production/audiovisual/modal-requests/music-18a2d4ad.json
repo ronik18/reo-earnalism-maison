@@ -1,13 +1,167 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 15354230,
+      "path": "awake-drone-3522336345.wav",
+      "sha256": "51ee36946f65ae07fd4aa8cb769a52f2e6712c79a772d311eed6b8118bfa800b"
+    },
+    {
+      "bytes": 1449,
+      "path": "awake-drone-3522336345_input_params.json",
+      "sha256": "e73efaf57ad705bc2e479a4a49059d2258c23c95bd2fa8778b0d6fb6a4c1ce4e"
+    },
+    {
+      "bytes": 15354230,
+      "path": "awake-phrase-3522336347.wav",
+      "sha256": "06156280356e04a98237ec70a0bf7a153291edd60e5bccb0e23678ffb6f633d2"
+    },
+    {
+      "bytes": 1446,
+      "path": "awake-phrase-3522336347_input_params.json",
+      "sha256": "db0742b72479dd4aeff444fa179794895e5c3211806d39a85b4fe88a661ecc76"
+    },
+    {
+      "bytes": 15354230,
+      "path": "awake-solo-3522336346.wav",
+      "sha256": "533246d355658b481b332c0f7173a8617322de33b3c1ac855f9f691932efce43"
+    },
+    {
+      "bytes": 1438,
+      "path": "awake-solo-3522336346_input_params.json",
+      "sha256": "6bc17519c3dc1dd235b0e8410925ed8ea4ee5674aeec322d174d1ca315a2286d"
+    },
+    {
+      "bytes": 15354230,
+      "path": "grave-drone-3522336348.wav",
+      "sha256": "61ed6db13aa8a033848eb022fd1c1c28497501ac7ebeaca8cdd23d72a136b49c"
+    },
+    {
+      "bytes": 1448,
+      "path": "grave-drone-3522336348_input_params.json",
+      "sha256": "83a99b5e3218d730221a4f1435c9977379efb2f10a00f48b9f9c8805792bb299"
+    },
+    {
+      "bytes": 15354230,
+      "path": "grave-phrase-3522336350.wav",
+      "sha256": "875523086449576fa3d33ba1e6b353a7c9434eb7d12a907baf04055297930e1c"
+    },
+    {
+      "bytes": 1413,
+      "path": "grave-phrase-3522336350_input_params.json",
+      "sha256": "04cdac805641197cb84b48d992c2781071261287cf1dddc7affa1037fcf80e79"
+    },
+    {
+      "bytes": 15354230,
+      "path": "grave-solo-3522336349.wav",
+      "sha256": "0e0f222d15d4fa497f8d6ad87ef1d1befe34c365a1c74283aa6e936ea996ec93"
+    },
+    {
+      "bytes": 1433,
+      "path": "grave-solo-3522336349_input_params.json",
+      "sha256": "7a1e36613c32dcdc25e286178b66feb12af15676fa8218c80a8ae23d64c79f6a"
+    },
+    {
+      "bytes": 5056,
+      "path": "inputs.zip",
+      "sha256": "48ae701657fce4df34c45beacbdea1516ea8dc3e02496c385f211fa4aba11134"
+    },
+    {
+      "bytes": 3981,
+      "path": "manifest.json",
+      "sha256": "9383c0d3056dec3ef3b7890ffbaa11b820bede3263b5fb7ddb33ae33afe27648"
+    },
+    {
+      "bytes": 15354230,
+      "path": "neutral-drone-3522336342.wav",
+      "sha256": "7b97470d7ed0732f7e983bbdc2b8b8b318b0dab37450ec66c9691720172394ed"
+    },
+    {
+      "bytes": 1441,
+      "path": "neutral-drone-3522336342_input_params.json",
+      "sha256": "38a5f06b2196ccc51e13ee4b055fa6229cbe3fd46632aac28662fce5c2c7f9f2"
+    },
+    {
+      "bytes": 15354230,
+      "path": "neutral-phrase-3522336344.wav",
+      "sha256": "41bf4d2be3debe93ce4afc03519228c9944642c13e05d430183dbb9efd9afbaf"
+    },
+    {
+      "bytes": 1444,
+      "path": "neutral-phrase-3522336344_input_params.json",
+      "sha256": "83a35d997c27fdb821288dace3181782cd061007eae49064f5220fc3db371d18"
+    },
+    {
+      "bytes": 15354230,
+      "path": "neutral-solo-3522336343.wav",
+      "sha256": "cbc7780d772194aeb0c06b1b903c3885e27946a57481c9857cd65f4e5d45ae29"
+    },
+    {
+      "bytes": 1468,
+      "path": "neutral-solo-3522336343_input_params.json",
+      "sha256": "89b88f7a3b5fe86de97ddaf9b16fc25858e2d5aee302dcdc2333e50344a7ff97"
+    },
+    {
+      "bytes": 2904,
+      "path": "progress.jsonl",
+      "sha256": "90dd1c7ede9da538fd76a6f50734247e77bdb198906850d35976f257168e260f"
+    },
+    {
+      "bytes": 1530,
+      "path": "sessions.jsonl",
+      "sha256": "7e56c1b66d9ca64d33bc1514a026fa404a3747d26e63b98bce780f7818e5418e"
+    },
+    {
+      "bytes": 15354230,
+      "path": "tense-drone-3522336351.wav",
+      "sha256": "10a9ae17eeacc992675293022e7f7becc006ff2f7104a1c17a41a5f6a967b4e9"
+    },
+    {
+      "bytes": 1446,
+      "path": "tense-drone-3522336351_input_params.json",
+      "sha256": "5b38f3a099f932f61c60e3244c14f5bfb09048f4859607093297251a55ebfd97"
+    },
+    {
+      "bytes": 15354230,
+      "path": "tense-phrase-3522336353.wav",
+      "sha256": "367221e2754fac34645a868344985b04cacc2dcb18c6c46909fee87a40bda517"
+    },
+    {
+      "bytes": 1416,
+      "path": "tense-phrase-3522336353_input_params.json",
+      "sha256": "3dead128a6ef089a587e501c53d6525b2bdc6f3ed8c2e5607fcdcd08f21a2784"
+    },
+    {
+      "bytes": 15354230,
+      "path": "tense-solo-3522336352.wav",
+      "sha256": "3bdf67c2c83065d37d45492c10ef37e5b7e98e241029e5b5b013b18fd50a4930"
+    },
+    {
+      "bytes": 1421,
+      "path": "tense-solo-3522336352_input_params.json",
+      "sha256": "4c49e97627e26d6367b0c2bd86dbfebc00f5c363ae0e0c82593dbc44e9abbc90"
+    }
+  ],
+  "finished_at": "2026-12-10T05:16:08+00:00",
   "gpu": "L4",
   "job_id": "music-18a2d4ad",
+  "modal_contacted_at": "2026-12-10T05:08:44+00:00",
   "pending_run_id": "music-18a2d4ad#1",
   "r2_prefix": "gpu-jobs/bharat-crossroads-ch01/music-18a2d4ad/run-1/",
   "requested_at": "2026-12-10T05:04:34+00:00",
+  "run": {
+    "error": null,
+    "run_id": "music-18a2d4ad#1",
+    "seconds": 372.713684746,
+    "status": "ok",
+    "usd": 0.10342804751701501
+  },
   "running_at": "2026-12-10T05:08:39+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 372.713684746,
+  "status": "done",
   "title_root": "production/audiovisual/bharat-crossroads/series-ch01",
+  "usd": 0.10342804751701501,
   "worst_case_usd": 1.245143
 }
