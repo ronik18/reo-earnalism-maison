@@ -1,0 +1,19 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s013",
+ "clips": [
+  {
+   "shot": 4,
+   "provider": "ElevenLabs",
+   "model": "veo-3.1-lite-el",
+   "resolution": "720p",
+   "prompt": "Image-to-video of the given still, locked-off wide: cargo ships move slowly along the canal at dawn, wakes spreading, a few tiny figures on the banks barely stir; the camera does not move; flat hand-drawn illustration look, no lettering, no close faces.",
+   "start_still_sha256": "864a9e07baac0fd517fc4037da30ba1c77775bafee6b36d3c6dd7000f6668c47",
+   "job_id": "BywsOClsXrOLC1leCL0p",
+   "credits": 2424,
+   "file": "f01s013-4-el.mp4",
+   "sha256": "90811423be9a70dca685e30306de3ec4d362a47a272d57760527005727332e60",
+   "retrieved_at": "2026-12-10T15:06:24Z"
+  }
+ ]
+}

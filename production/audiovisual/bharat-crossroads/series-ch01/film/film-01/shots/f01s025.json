@@ -276,5 +276,17 @@
     "wan_clips": 0,
     "cu": 0,
     "hosted_shots": 2
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T15:08:02+00:00",
+    "reviewer": "independent reviewer 3 (read-only Explore agent, 10 Dec: hosted conversion of scenes 10-26; clip regenerated at 7 s so it covers the 5.999 s shot plus a frame)",
+    "plan_sha256": "67f43c18d53a59fa3311a521ff96a7c58dc9722ef0fff22e4acd2b71f070376a",
+    "input_sha256": "44de892340b41ce208335fcbb8dc8caca8dc6c906dd2ada90ccd02eff3cf248e",
+    "wan_shots": [],
+    "hosted_shots": [
+      2,
+      9
+    ]
   }
 }

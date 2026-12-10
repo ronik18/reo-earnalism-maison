@@ -1,0 +1,19 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s010",
+ "clips": [
+  {
+   "shot": 7,
+   "provider": "ElevenLabs",
+   "model": "veo-3.1-lite-el",
+   "resolution": "720p",
+   "prompt": "Image-to-video of the given still, close locked-off: thin steam rises from both teacups and drifts upward, lamp light soft and steady; the camera does not move; flat hand-drawn illustration look, no lettering, no new people, no faces.",
+   "start_still_sha256": "da9725cb3a5d8ff27008cf8ce014f24549d779ab535bc71a123150c99bd73cde",
+   "job_id": "i92mjBvaUUtJS78FxMMg",
+   "credits": 2424,
+   "file": "f01s010-7-el.mp4",
+   "sha256": "f2ea6f4e780529f6593e8431e7542f2f4786ad9af3cecb5c9b46449fef86a9c2",
+   "retrieved_at": "2026-12-10T15:06:24Z"
+  }
+ ]
+}

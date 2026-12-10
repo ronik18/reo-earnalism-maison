@@ -1,0 +1,20 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s026",
+ "clips": [
+  {
+   "shot": 1,
+   "provider": "ElevenLabs",
+   "model": "veo-3.1-lite-el",
+   "resolution": "720p",
+   "prompt": "Image-to-video of the picked still, locked-off: scattered white petals stir and drift across the empty avenue at dusk; flat hand-drawn illustration look, no lettering, no people, no faces.",
+   "start_still_sha256": "b415c46b46848f9167eacdd3492d8ce41518bb9b2a3126cb9d9b11653d3085a1",
+   "job_id": "OcDioFs00zZZPAbNvMGV",
+   "credits": 2424,
+   "file": "f01s026-1-el.mp4",
+   "sha256": "fef4ccf8d6a2326f1e1e99e1fc554269057c8c0768026df6e92387907c12374a",
+   "retrieved_at": "2026-12-10T13:30:00Z",
+   "provider_file_sha256": "c754b6cad9e5b4aa40b77547c409e2093020243718c86c1207aadd990288f09f"
+  }
+ ]
+}
