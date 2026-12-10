@@ -315830,6 +315830,270 @@
       },
       "result": "recorded",
       "stage": "pick"
+    },
+    {
+      "at": "2026-12-10T09:18:03.367356+00:00",
+      "detail": {
+        "jid": "3eb23e12fa29415aa7795813ae75dc55",
+        "mode": "real",
+        "run_id": "a040d7915fa0"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:07.977092+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "treatment"
+        ],
+        "jid": "0b846d58917441789195e1bd25f9dd9e",
+        "run_id": "a040d7915fa0",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:09.114542+00:00",
+      "detail": {
+        "bound": {
+          "packs": {
+            "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+            "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+            "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+            "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+            "political-history-documentary": "c894fb7e04aba88c3d36eba99035aa616ec1d3e55d851055e3ae813cd2af5b55",
+            "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+          },
+          "source": "85bb8cf03f2c88d28f297819e53bc857c88fd07bf594eb37da378a4211cfca13"
+        },
+        "jid": "a2485635e4bf4d0bab89c7664b167024",
+        "sha256": "0f7290a32fe7cf69b7b8a6f4b353867475d6663c6abf5dd3cda6f5514dd3f64a",
+        "slot": "treatment"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:10.471003+00:00",
+      "detail": {
+        "bound": {
+          "treatment": "0f7290a32fe7cf69b7b8a6f4b353867475d6663c6abf5dd3cda6f5514dd3f64a"
+        },
+        "jid": "6435b8606e2648f39a70ce344972f378",
+        "sha256": "db98b8734d46e7e18c28ba523ed11d10a5bee262c5ce0dbbf557542033d3df6f",
+        "slot": "style_pack"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:11.368807+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "8cedffa18e84466e9abe8bea70be1d13",
+        "run_id": "a040d7915fa0",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:12.622877+00:00",
+      "detail": {
+        "jid": "17fa6bb2d41a48efaa41c9bafc0cb849",
+        "run_id": "a040d7915fa0",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:28.755732+00:00",
+      "detail": {
+        "by": "owner",
+        "chosen": "political-history-documentary",
+        "pack": "political-history-documentary",
+        "pack_sha256": "c894fb7e04aba88c3d36eba99035aa616ec1d3e55d851055e3ae813cd2af5b55",
+        "proposal_sha256": "0f7290a32fe7cf69b7b8a6f4b353867475d6663c6abf5dd3cda6f5514dd3f64a",
+        "quote": "Yes, apply it and I'll re-confirm cast and score arc.",
+        "slot": "treatment",
+        "style_pack_sha256": "db98b8734d46e7e18c28ba523ed11d10a5bee262c5ce0dbbf557542033d3df6f"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:29.760861+00:00",
+      "detail": {
+        "jid": "38037cb82a25426fbabfafe5363f7aba",
+        "mode": "real",
+        "run_id": "517337babc90"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:30.934022+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "cast"
+        ],
+        "jid": "32ccf986d4b644509a8942c00115e4eb",
+        "run_id": "517337babc90",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:32.317886+00:00",
+      "detail": {
+        "bound": {
+          "cast": null,
+          "plan": "af08ccfe2a17b7259fa794c6d882921f2214f3f2e36c762a8b002050fbb7e9ae",
+          "roster": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+          "style_pack": "e1ca93e30456a795a987eb128b0982b93b939ce3c07965be5236a0ac33520750"
+        },
+        "jid": "820845e5af2f4d1bb56fcf9284b9e13c",
+        "sha256": "56251d74aaa0a78e21bf42602427cce72233031c396469d1603d13f0f86ab217",
+        "slot": "cast"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:33.339611+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "0b9334c69a6c4cebb28e177bacbf6a36",
+        "run_id": "517337babc90",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:35.203183+00:00",
+      "detail": {
+        "jid": "c1883c0192e044ea9724ad533ff242c1",
+        "run_id": "517337babc90",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:45.660527+00:00",
+      "detail": {
+        "by": "owner",
+        "chosen": null,
+        "proposal_sha256": "56251d74aaa0a78e21bf42602427cce72233031c396469d1603d13f0f86ab217",
+        "quote": "Confirm cast and score arc.",
+        "roster_path": "/home/user/reo-earnalism-maison/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+        "slot": "cast"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:46.875227+00:00",
+      "detail": {
+        "jid": "8fd13fe03677437ca927760181ad33d1",
+        "mode": "real",
+        "run_id": "ca8a29d03054"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:48.351856+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "score_arc"
+        ],
+        "jid": "6897f795978d4d0d9e2f98042dfd31c2",
+        "run_id": "ca8a29d03054",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:50.551047+00:00",
+      "detail": {
+        "bound": {
+          "cast": null,
+          "plan": "eff7e2e6e4f62a7bd404746e6068180a9c723d255c597ce74bebbfd9472bc1ca",
+          "style_pack": "e1ca93e30456a795a987eb128b0982b93b939ce3c07965be5236a0ac33520750"
+        },
+        "jid": "d4d11ec608e64ff28d0f2ab1d4d14e13",
+        "sha256": "fb431592df5977d86269ce016b3c4da75c3875cc61cfd4d4e208aa8a463f7e1c",
+        "slot": "score_arc"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:51.144457+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "f71fe794ddcc444dbc3897dc61b228bf",
+        "run_id": "ca8a29d03054",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:18:53.056614+00:00",
+      "detail": {
+        "jid": "a1bcf8aa96b9405a8390570bf47549c7",
+        "run_id": "ca8a29d03054",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:20:01.107119+00:00",
+      "detail": {
+        "by": "owner",
+        "chosen": null,
+        "proposal_sha256": "fb431592df5977d86269ce016b3c4da75c3875cc61cfd4d4e208aa8a463f7e1c",
+        "quote": "Confirm cast and score arc.",
+        "slot": "score_arc"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:20:01.963030+00:00",
+      "detail": {
+        "jid": "bc2f30ad3fd14623875ab9f3cee4aacd",
+        "mode": "real",
+        "run_id": "cb0b0fbdb3fc"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T09:20:04.161543+00:00",
+      "detail": {
+        "jid": "10b779ff742a401f8a651532e737972c",
+        "run_id": "cb0b0fbdb3fc",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
     }
   ],
   "ledger": "../../allowance-ledger.json",

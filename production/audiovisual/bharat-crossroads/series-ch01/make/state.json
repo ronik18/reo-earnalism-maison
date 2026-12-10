@@ -13,7 +13,7 @@
     "G2": {
       "evidence": null,
       "standing": false,
-      "status": "open"
+      "status": "waiting"
     },
     "G3": {
       "evidence": null,
@@ -40,28 +40,28 @@
     "cast": {
       "path": "make/inputs/cast.json",
       "schema": "eav.cast-proposal/1",
-      "sha256": "0b06f5b3a7de896bbc03ff05c548716fedf8538558d066b628765c4f14b3780f",
+      "sha256": "56251d74aaa0a78e21bf42602427cce72233031c396469d1603d13f0f86ab217",
       "status": "confirmed",
       "version": "1"
     },
     "score_arc": {
       "path": "make/inputs/score-arc.json",
       "schema": "eav.score-arc/1",
-      "sha256": "a8953c23bf74eae3cd14f1088ed3887f1e22e525d1506f3c6de991d1e4550b32",
+      "sha256": "fb431592df5977d86269ce016b3c4da75c3875cc61cfd4d4e208aa8a463f7e1c",
       "status": "confirmed",
       "version": "1"
     },
     "style_pack": {
       "path": "make/inputs/style-pack.json",
       "schema": "eav.style-pack-choice/1",
-      "sha256": "69f942a47865ee85527147177cfd120a359f9eb26bb39b4bcf3fef56b7615966",
+      "sha256": "db98b8734d46e7e18c28ba523ed11d10a5bee262c5ce0dbbf557542033d3df6f",
       "status": "confirmed",
       "version": "1"
     },
     "treatment": {
       "path": "make/inputs/treatment.json",
       "schema": "eav.treatment/1",
-      "sha256": "165f34fab3174d2aa996576b09ea10f2d0f25e1784161be597e8f627bb3f11b0",
+      "sha256": "0f7290a32fe7cf69b7b8a6f4b353867475d6663c6abf5dd3cda6f5514dd3f64a",
       "status": "confirmed",
       "version": "1"
     }
@@ -78,11 +78,11 @@
   "quote": {
     "basis": "measured",
     "complete": false,
-    "decided_sha256": null,
+    "decided_sha256": "91d2fcfc729337fc4e197b9c415e97f626f454fdc918f307880e2a5598a6e028",
     "path": "make/quote.json",
-    "sha256": "ef7a35d5923428f28a4a5f0b6c37ab8e6dbabbf6e13017978169eb6082a2d803"
+    "sha256": "ee227c39d4256a26cf6b639ce07005786528c32a1610b327e5fed62686925cb8"
   },
-  "run_id": "7e5d0b87eac7",
+  "run_id": "cb0b0fbdb3fc",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
@@ -134,9 +134,9 @@
       "status": "pending"
     },
     "quote": {
-      "at": "2026-12-08T12:51:05.558677+00:00",
-      "attempts": 7,
-      "run_id": "7e5d0b87eac7",
+      "at": "2026-12-10T09:18:51.144457+00:00",
+      "attempts": 10,
+      "run_id": "ca8a29d03054",
       "status": "waiting"
     },
     "source": {
@@ -159,11 +159,10 @@
     }
   },
   "title_slug": "bharat-crossroads-ch01",
-  "updated_at": "2026-12-08T12:51:06.745110+00:00",
+  "updated_at": "2026-12-10T09:20:03.833649+00:00",
   "waiting": {
-    "gate": null,
-    "input": "cast",
-    "next": "The owner confirms the cast: make proposes en: narrator narrator; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --slot cast, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --slot cast --record --sha 0b06f5b3a7de896bbc03ff05c548716fedf8538558d066b628765c4f14b3780f --by <owner> --quote \"<the owner's words>\"",
+    "gate": "G2",
+    "next": "The quote changed since the owner decided it (style_pack.sha256 changed (decided 94d7e7049f39, now c894fb7e04ab): the confirmed style pack is not the decided one; cast.sha256 changed (decided 2d3ce7753082, now 56251d74aaa0): the confirmed cast is not the decided one; film 1 figure_usd 15.6415 exceeds the decided 7.6681; film 1 figure_cu 21.603 exceeds the decided 10.551; a missing item the decided quote did not carry: film figure: not priced (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s017, f01s018, f01s019, f01s022, f01s023, f01s025, f01s026; their GPU cost is not counted)); The owner reads the whole-run quote (python3 -m eav.cli make-quote --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01) and decides; owner runs: python3 -m eav.cli make-quote --root /home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01 --record --sha ee227c39d4256a26cf6b639ce07005786528c32a1610b327e5fed62686925cb8 --by <owner> --quote \"<the owner's words>\"",
     "on": "owner",
     "stage": "quote"
   }

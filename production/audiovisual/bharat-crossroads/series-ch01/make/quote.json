@@ -1,11 +1,11 @@
 {
   "colab": {
-    "cu": 18.262,
+    "cu": 0.0,
     "fits": true,
     "month_cap": 100.0,
-    "month_used": 44.659,
+    "month_used": 46.019,
     "title_cap": 60.0,
-    "title_used": 0.0
+    "title_used": 1.36
   },
   "complete": false,
   "edition_id": "x-series-bharat-crossroads-ch01",
@@ -25,34 +25,41 @@
   "films": [
     {
       "basis": "measured",
-      "estimate_sha256": "0d2a0baa85af2f5c3f880eb6434dcfccb7c4d4f4ba378995afcb00368149bce7",
-      "figure_cu": 26.629,
-      "figure_usd": 19.1199,
+      "estimate_sha256": "4401d070f44576a192230aab5dd902270d84ced68f0086dc4505aaa3799f22af",
+      "figure_cu": 21.603,
+      "figure_usd": 15.6415,
       "film": 1,
       "priced": false,
       "split": {
-        "colab_cu": 18.262,
-        "colab_jobs": 4,
-        "modal_jobs": 3,
-        "modal_usd": 7.9652,
-        "reserve_on_modal_usd": 0.0
+        "colab_cu": 0.0,
+        "colab_jobs": 0,
+        "modal_jobs": 6,
+        "modal_usd": 15.8067,
+        "reserve_on_modal_usd": 3.1283
       },
-      "worst_usd": 22.9495
+      "worst_usd": 18.935
     }
   ],
   "inputs": {
     "cast": {
-      "confirmed": false,
-      "sha256": "0b06f5b3a7de896bbc03ff05c548716fedf8538558d066b628765c4f14b3780f",
-      "voices": []
+      "confirmed": true,
+      "sha256": "56251d74aaa0a78e21bf42602427cce72233031c396469d1603d13f0f86ab217",
+      "voices": [
+        {
+          "credits": 17042,
+          "label": "narrator",
+          "lang": "en",
+          "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+        }
+      ]
     },
     "score": {
-      "basis": "not confirmed: nothing priced",
-      "confirmed": false,
+      "basis": "existing music, 0 CU",
+      "confirmed": true,
       "cu": 0.0,
       "jobs": 0,
-      "route": "vcsl",
-      "sha256": "cf31160b8f7a76c1b3c7d8f7961eeafe57acd7b9933efc4334d65df57584ade0",
+      "route": "existing",
+      "sha256": "fb431592df5977d86269ce016b3c4da75c3875cc61cfd4d4e208aa8a463f7e1c",
       "split": {
         "colab_cu": 0.0,
         "colab_jobs": 0,
@@ -66,7 +73,7 @@
     "style_pack": {
       "confirmed": true,
       "id": "political-history-documentary",
-      "sha256": "dfd305b5222c02edf9903970cc54e524bdd75d702da0276a639a8a00527c7a15",
+      "sha256": "c894fb7e04aba88c3d36eba99035aa616ec1d3e55d851055e3ae813cd2af5b55",
       "version": "1"
     }
   },
@@ -81,24 +88,23 @@
     }
   ],
   "missing": [
-    "film figure: not priced (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s018, f01s019, f01s021, f01s022, f01s023, f01s025; their GPU cost is not counted)",
-    "cast not confirmed: ElevenLabs credits for the cast are not priced"
+    "film figure: not priced (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s017, f01s018, f01s019, f01s022, f01s023, f01s025, f01s026; their GPU cost is not counted)"
   ],
   "modal": {
     "fits": true,
-    "minimum_usd": 8.6654,
-    "month_cap": 100.0,
-    "month_spent": 44.8258,
-    "own_spent": 1.3432,
-    "title_cap": 10.0,
-    "title_spent": 1.3432,
-    "usd": 6.622,
-    "worst_usd": 7.9652
+    "minimum_usd": 15.6415,
+    "month_cap": 100000.0,
+    "month_spent": 67.5642,
+    "own_spent": 7.7389,
+    "title_cap": 100000.0,
+    "title_spent": 7.7389,
+    "usd": 11.1961,
+    "worst_usd": 18.935
   },
   "month": "2026-12",
   "schema": "eav.make-quote/1",
-  "sha256": "ef7a35d5923428f28a4a5f0b6c37ab8e6dbabbf6e13017978169eb6082a2d803",
+  "sha256": "ee227c39d4256a26cf6b639ce07005786528c32a1610b327e5fed62686925cb8",
   "source_sha256": "85bb8cf03f2c88d28f297819e53bc857c88fd07bf594eb37da378a4211cfca13",
   "title_slug": "bharat-crossroads-ch01",
-  "wall_hours": 7.0
+  "wall_hours": 5.74
 }
