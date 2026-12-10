@@ -1,13 +1,52 @@
 {
   "colab_units": 0.0,
+  "error": "Modal restarted the run's container after it started; the run marker stopped it, so it was never run twice (the first attempt's files stay on the volume)",
+  "files": [
+    {
+      "bytes": 11680646,
+      "path": "f01s005-drone-3522401060.wav",
+      "sha256": "4a78bec8a7af415a765e13148d955c527cd0fe88b18a5a44cf5a63ebcf3643fd"
+    },
+    {
+      "bytes": 1354,
+      "path": "f01s005-drone-3522401060_input_params.json",
+      "sha256": "d6ea3b8d7515bbacc007500046ca82193776c9901359258b3ffbeb3707f5e98e"
+    },
+    {
+      "bytes": 1278,
+      "path": "inputs.zip",
+      "sha256": "1d5fb2d99cef2b30b66c3b87f3d1e8693708be06bc71aaf52ad928af3b37f15c"
+    },
+    {
+      "bytes": 245,
+      "path": "progress.jsonl",
+      "sha256": "1c4cd324274caccfbd637ede314a9b85e913ba20e2d975a4c15453e3c48bb8b8"
+    },
+    {
+      "bytes": 494,
+      "path": "sessions.jsonl",
+      "sha256": "1fdc32522ae8dfaf2fc11eae1de29c7731b003251ccef43f674a5fe0ccab9cda"
+    }
+  ],
+  "finished_at": "2026-12-10T07:32:38+00:00",
   "gpu": "L4",
   "job_id": "music-f01s005-r1",
+  "modal_contacted_at": "2026-12-10T07:29:22+00:00",
   "pending_run_id": "music-f01s005-r1#1",
   "r2_prefix": "gpu-jobs/bharat-crossroads-ch01/music-f01s005-r1/run-1/",
   "requested_at": "2026-12-10T07:23:21+00:00",
+  "run": {
+    "error": "Modal restarted the run's container after it started; the run marker stopped it, so it was never run twice (the first attempt's files stay on the volume)",
+    "run_id": "music-f01s005-r1#1",
+    "seconds": 185.37743282799997,
+    "status": "restarted",
+    "usd": 0.05144223760976999
+  },
   "running_at": "2026-12-10T07:29:04+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 185.37743282799997,
+  "status": "failed",
   "title_root": "production/audiovisual/bharat-crossroads/series-ch01",
+  "usd": 0.05144223760976999,
   "worst_case_usd": 0.72816
 }
