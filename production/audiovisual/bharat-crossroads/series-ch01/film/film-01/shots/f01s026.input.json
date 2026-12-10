@@ -81,13 +81,7 @@
    ],
    "subject": "the high Himalayan ridges at blue nightfall, snow cornices on the crest, a frost-rimed empty sandbag post far below, the first stars, cold blue-grey light",
    "framing": "wide",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": -0.05,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -96,7 +90,8 @@
      "mountain wind"
     ],
     "music": "cold drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [

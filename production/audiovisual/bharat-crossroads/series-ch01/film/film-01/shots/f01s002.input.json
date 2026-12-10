@@ -204,13 +204,7 @@
    ],
    "subject": "Rows of small oil lamps with bright flames along a sandstone balustrade at night, warm gold points of flame against a deep blue sky",
    "framing": "medium",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.05,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -219,7 +213,8 @@
      "oil lamp flames flickering"
     ],
     "music": "midnight theme"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [

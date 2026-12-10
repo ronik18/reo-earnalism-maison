@@ -217,12 +217,12 @@
       "end": 38.136,
       "framing": "medium",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": 0.05,
-        "ease": "both"
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "Rows of small oil lamps with bright flames along a sandstone balustrade at night, warm gold points of flame against a deep blue sky",
       "bible_refs": [],
@@ -234,7 +234,8 @@
         "music": "midnight theme"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 10,
@@ -327,18 +328,19 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
-    "hosted_shots": 1,
+    "hosted_shots": 2,
     "sketch_shots": 1
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-10T06:49:17+00:00",
+    "at": "2026-12-10T06:50:38+00:00",
     "reviewer": "independent reviewer 1 (read-only, scenes 1-13)",
-    "plan_sha256": "5f215d8d61c5f7d72ce0e1ea8c678b3a68f2a21120971dd2a201fd3eff8515c2",
-    "input_sha256": "3fd1c9073b216948dc13c5ecab45e71b984a2b5171f552468f0fffd7796abef2",
+    "plan_sha256": "8043a67327d4dbdf1299c00cfacf8e6f0fccd256c4829edab8185cf44607ca9b",
+    "input_sha256": "60c9a74d53e137e67897d0a9050ec5bc603b62208fb51f1fb9896ed622fb00be",
     "wan_shots": [],
     "hosted_shots": [
-      6
+      6,
+      9
     ],
     "sketch_shots": [
       5

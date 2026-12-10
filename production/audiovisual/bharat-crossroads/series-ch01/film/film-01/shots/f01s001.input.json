@@ -105,13 +105,7 @@
    ],
    "subject": "A long Himalayan ridgeline under deep snow before dawn, jagged rock crests and a pale band of sky along the horizon, cold blue-grey light",
    "framing": "extreme wide",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.02,
-    "pan_x": -0.05,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -120,7 +114,8 @@
      "wind on the ridge"
     ],
     "music": "cold drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [
@@ -318,14 +313,7 @@
    ],
    "subject": "Range after range of dark mountain outlines under a starry sky, the farthest ridges fading into deep blue, seen from a high snowy crest, illustration",
    "framing": "extreme wide",
-   "motion": "glide",
-   "camera": {
-    "move": "pull_out",
-    "zoom": -0.04,
-    "pan_x": 0.03,
-    "ease": "both",
-    "zoom0": 1.15
-   },
+   "motion": "hosted",
    "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [],
@@ -334,7 +322,8 @@
      "wind on the ridge"
     ],
     "music": "cold drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [
@@ -343,13 +332,7 @@
    ],
    "subject": "Far below in darkness, a long single line of tiny distant figures with packs crossing a pale snowfield toward a pass, seen from very far away, illustration",
    "framing": "extreme wide",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.02,
-    "pan_x": -0.04,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [],
@@ -358,7 +341,8 @@
      "wind on the ridge"
     ],
     "music": "cold drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [

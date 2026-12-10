@@ -86,12 +86,12 @@
       "end": 17.577,
       "framing": "wide",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.04,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both"
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "a column of Indian soldiers in heavy greatcoats seen from far behind, walking down a snowbound Himalayan ridge at dawn, rifles slung, cold blue-grey light",
       "bible_refs": [],
@@ -103,7 +103,8 @@
         "music": "cold drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 5,
@@ -256,17 +257,18 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
-    "hosted_shots": 1,
+    "hosted_shots": 2,
     "sketch_shots": 1
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-10T06:49:24+00:00",
+    "at": "2026-12-10T06:50:38+00:00",
     "reviewer": "independent reviewer 2 (read-only, scenes 14-26)",
-    "plan_sha256": "ecd599d1a0beef81fd66683de923002f560c70d6cca80b4e17838ee526221004",
-    "input_sha256": "978c9376b9ec0660f00109fd6acd9fb1b2115f1f539e558e102e283527075b3a",
+    "plan_sha256": "034a6af872c0946d9d5530f6c5e46103ea629d9797c52e328ffa1766f86725f2",
+    "input_sha256": "218dda2665006f2dd7e05d1755d2ba9221700745eeff73f6f2130d6c0201d6ee",
     "wan_shots": [],
     "hosted_shots": [
+      4,
       6
     ],
     "sketch_shots": [

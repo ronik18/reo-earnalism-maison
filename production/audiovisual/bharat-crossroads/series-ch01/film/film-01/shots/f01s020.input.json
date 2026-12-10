@@ -82,13 +82,7 @@
    ],
    "subject": "a column of Indian soldiers in heavy greatcoats seen from far behind, walking down a snowbound Himalayan ridge at dawn, rifles slung, cold blue-grey light",
    "framing": "wide",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -97,7 +91,8 @@
      "mountain wind"
     ],
     "music": "cold drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [

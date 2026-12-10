@@ -155,13 +155,7 @@
    ],
    "subject": "A small brass oil lamp burning steadily on a stone windowsill while a storm darkens the glass behind it, warm light",
    "framing": "close-up",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -171,7 +165,8 @@
      "rain on the window"
     ],
     "music": "low drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [

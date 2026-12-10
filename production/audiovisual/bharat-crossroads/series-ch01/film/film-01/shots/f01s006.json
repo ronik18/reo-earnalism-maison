@@ -153,12 +153,12 @@
       "end": 30.404,
       "framing": "close-up",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.04,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both"
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "A small brass oil lamp burning steadily on a stone windowsill while a storm darkens the glass behind it, warm light",
       "bible_refs": [],
@@ -171,7 +171,8 @@
         "music": "low drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 8,
@@ -363,14 +364,18 @@
     "stills": 14,
     "wan_shots": 0,
     "wan_clips": 0,
-    "cu": 0
+    "cu": 0,
+    "hosted_shots": 1
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-10T06:49:18+00:00",
+    "at": "2026-12-10T06:50:37+00:00",
     "reviewer": "independent reviewer 1 (read-only, scenes 1-13)",
-    "plan_sha256": "c8115257d1e7acf154b75860c65033d8d3c944672c853df6e47d82a7b7407c3b",
-    "input_sha256": "98c07dae17c618b475f157b09be0ac063331a19f388eefef8b3b32d3b3255a6a",
-    "wan_shots": []
+    "plan_sha256": "a0d41f5781a21de24f50d0dafc8f8d795a6d2e4befa90e919ccf3efcebd56fac",
+    "input_sha256": "8c3d0dc4625feff0aee0187ad3a641cea5418aec5e5886509bf67e2092168411",
+    "wan_shots": [],
+    "hosted_shots": [
+      7
+    ]
   }
 }

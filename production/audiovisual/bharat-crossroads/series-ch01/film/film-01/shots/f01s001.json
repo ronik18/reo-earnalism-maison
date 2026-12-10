@@ -109,12 +109,12 @@
       "end": 17.901,
       "framing": "extreme wide",
       "camera": {
-        "move": "drift",
-        "zoom": 0.02,
-        "pan_x": -0.05,
-        "ease": "both"
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "A long Himalayan ridgeline under deep snow before dawn, jagged rock crests and a pale band of sky along the horizon, cold blue-grey light",
       "bible_refs": [],
@@ -126,7 +126,8 @@
         "music": "cold drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 6,
@@ -335,13 +336,12 @@
       "end": 51.915,
       "framing": "extreme wide",
       "camera": {
-        "move": "pull_out",
-        "zoom": -0.04,
-        "pan_x": 0.03,
-        "ease": "both",
-        "zoom0": 1.15
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "Range after range of dark mountain outlines under a starry sky, the farthest ridges fading into deep blue, seen from a high snowy crest, illustration",
       "bible_refs": [],
@@ -353,7 +353,8 @@
         "music": "cold drone"
       },
       "layer": "imagined",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 15,
@@ -361,12 +362,12 @@
       "end": 53.951,
       "framing": "extreme wide",
       "camera": {
-        "move": "drift",
-        "zoom": 0.02,
-        "pan_x": -0.04,
-        "ease": "both"
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "Far below in darkness, a long single line of tiny distant figures with packs crossing a pale snowfield toward a pass, seen from very far away, illustration",
       "bible_refs": [],
@@ -378,7 +379,8 @@
         "music": "cold drone"
       },
       "layer": "imagined",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 16,
@@ -552,18 +554,21 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
-    "hosted_shots": 1,
+    "hosted_shots": 4,
     "sketch_shots": 1
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-10T06:49:17+00:00",
+    "at": "2026-12-10T06:50:36+00:00",
     "reviewer": "independent reviewer 1 (read-only, scenes 1-13)",
-    "plan_sha256": "7504b03371cbd69a2cc66cee4df3d027630bef7f474d62ad4cd5306e1864ada5",
-    "input_sha256": "8af838d2c72ae17c6d0e3f3ce51f9b489c3c6a68d52dc3bb0d693b32f498280e",
+    "plan_sha256": "2ef06735fa65c76ce12202bec82c4d62ff609bff24d654719f359f08769e5018",
+    "input_sha256": "013a99aacf73fde0edaab90c42cff510e3140ff46a391b1a9f0813664cbf17f4",
     "wan_shots": [],
     "hosted_shots": [
-      10
+      5,
+      10,
+      14,
+      15
     ],
     "sketch_shots": [
       4

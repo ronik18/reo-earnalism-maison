@@ -266,14 +266,7 @@
    ],
    "subject": "a high bare ridgeline at dusk, a long snow plume blowing off the crest into a darkening sky, the crest bare and smooth from end to end, cold blue-grey light",
    "framing": "extreme wide",
-   "motion": "glide",
-   "camera": {
-    "move": "pull_out",
-    "zoom": -0.05,
-    "pan_x": 0.0,
-    "ease": "both",
-    "zoom0": 1.12
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -282,7 +275,8 @@
      "snow plume hiss"
     ],
     "music": "cold drone"
-   }
+   },
+   "hosted_res": "1280x720"
   }
  ],
  "peak": {

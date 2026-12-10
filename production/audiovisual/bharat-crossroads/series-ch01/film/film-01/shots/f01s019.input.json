@@ -61,14 +61,7 @@
    ],
    "subject": "the Indian tricolour lifting in a steady wind on a tall pole above a sandstone government building against a pale winter sky",
    "framing": "medium wide",
-   "motion": "glide",
-   "camera": {
-    "move": "pull_out",
-    "zoom": -0.05,
-    "pan_x": 0.0,
-    "ease": "both",
-    "zoom0": 1.17
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -77,7 +70,8 @@
      "flag flapping"
     ],
     "music": "low drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [
