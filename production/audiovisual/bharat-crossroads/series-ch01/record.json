@@ -315207,6 +315207,21 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-10T08:56:07.789659+00:00",
+      "detail": {
+        "by": "owner",
+        "chosen": "political-history-documentary",
+        "pack": "political-history-documentary",
+        "pack_sha256": "c894fb7e04aba88c3d36eba99035aa616ec1d3e55d851055e3ae813cd2af5b55",
+        "proposal_sha256": "165f34fab3174d2aa996576b09ea10f2d0f25e1784161be597e8f627bb3f11b0",
+        "quote": "Yes, apply it and I'll re-confirm cast and score arc.",
+        "slot": "treatment",
+        "style_pack_sha256": "69f942a47865ee85527147177cfd120a359f9eb26bb39b4bcf3fef56b7615966"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
     }
   ],
   "ledger": "../../allowance-ledger.json",
