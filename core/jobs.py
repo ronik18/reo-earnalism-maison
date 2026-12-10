@@ -72,6 +72,13 @@ def run_due_jobs(limit=25,max_seconds=45):
                 elif current.attempts>=7:current.status='dead'
                 else:
                     current.status='pending';current.not_before=timezone.now()+retry_delay(current.attempts)
+            elif isinstance(result,dict) and result.get('awaiting_balance') is True and job.kind in ['refund_reconcile','refund_review'] and job.payload.get('refund_id'):
+                # The provider refused for lack of merchant balance: a named, bounded wait, not a delivery failure.
+                # process_refund_job stops it after 7 days for staff review.
+                delay=result.get('retry_seconds')
+                delay=max(900,min(21600,delay)) if type(delay) is int else 3600
+                current.status='pending';current.completed_at=None;current.error_code='refund_awaiting_balance'
+                current.not_before=timezone.now()+timedelta(seconds=delay);current.attempts=0;current.result=result
             elif isinstance(result,dict) and result.get('awaiting_provider_confirmation') is True and (job.kind=='subscription_reconcile' or (job.kind in ['refund_reconcile','refund_review'] and job.payload.get('refund_id'))):
                 # Authoritative provider pending state is not a delivery failure.
                 # Keep the same durable obligation and mutation marker for GET-only
