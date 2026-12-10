@@ -1,6 +1,6 @@
 {
  "spine": "Goa posed the opposite problem: Portugal refused to leave, Operation Vijay ended its rule, a Soviet veto shielded India at the UN, and Nehru, the man of law and non-alignment, lived inside a contradiction that gave the country an emotional satisfaction.",
- "fidelity": "Checked against the f01s015 text and the neighbours f01s014 (Indus treaty, institutions) and f01s016 (the pattern: law and force, Soviet shielding). Operation Vijay (hosted shot 6) is a truck column seen from far behind on a coastal road: no combat, no casualties, no claim beyond 'swift'; the fort (shot 2) flies a plain vertical two-colour flag, green at the pole and red at the fly, no emblem (not the Indian tricolour); 'Portugal's rule collapsed' is an empty flagpole at the fort, no flag-lowering ceremony invented. The UN shots (8-11, 15) show a chamber, plain draft sheets, empty chairs and one raised hand from behind: nobody identifiable. The Soviet delegation is no longer shown; 'Soviet protection' is carried by shot 13, a wide black umbrella opened over a small desk with nobody holding it, on a stone terrace. Only Nehru is drawn, as a sketch (shot 12, 'Here was Nehru in apparent contradiction. The man who invoked the UN over Kashmir', about 6 s, merged with the former Kashmir-map shot; no Kashmir map or frontier is drawn). 'Many Indians were' is a throng seen from behind; 'liberation' is marigold strings on a Bombay street at dusk, no celebration claim beyond satisfaction. No legible lettering: telegrams, draft sheets and pamphlets are blurred/illegible and the newspapers are folded with their backs to the camera. Peak (shot 17, at 54.5 s = 72%) on 'Nehru's argument was that Goa was not an ordinary territorial dispute': a brush laying the first band of warm ochre wash along the edge of the small cold-grey coastal enclave on the hand-inked map (the map is begun, not completed, matching 'unfinished'), planted by shot 3's map (identical enclave clause); the real emotional turn ('the liberation of Goa...', 88-97%) lies outside the window. Opens on the sea after f01s014's office, ends (tail) on the Goan coast at dusk, handing to f01s016's atlas table. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+ "fidelity": "Checked against the f01s015 text and the neighbours f01s014 (Indus treaty, institutions) and f01s016 (the pattern: law and force, Soviet shielding). Operation Vijay (hosted shot 6) is a truck column seen from far behind on a coastal road: no combat, no casualties, no claim beyond 'swift'; the fort (shot 2) flies a plain vertical two-colour flag, green at the pole and red at the fly, no emblem (not the Indian tricolour); 'Portugal's rule collapsed' is an empty flagpole at the fort, no flag-lowering ceremony invented. The UN shots (8-11, 15) show a chamber, plain draft sheets, empty chairs and one raised hand from behind: nobody identifiable. The Soviet delegation is no longer shown; 'Soviet protection' is carried by shot 13, a wide black umbrella opened over a small desk with nobody holding it, on a stone terrace. Only Nehru is drawn, as a sketch (shot 12, 'Here was Nehru in apparent contradiction. The man who invoked the UN over Kashmir', about 6 s, merged with the former Kashmir-map shot; no Kashmir map or frontier is drawn). 'Many Indians were' is a throng seen from behind; 'liberation' is marigold strings on a Bombay street at dusk, no celebration claim beyond satisfaction. No legible lettering: telegrams, draft sheets and pamphlets are blurred/illegible and the newspapers are folded with their backs to the camera. Peak (shot 17, at 54.5 s = 72%) on 'Nehru's argument was that Goa was not an ordinary territorial dispute': a brush laying the first band of warm ochre wash along the edge of the small cold-grey coastal enclave on the hand-inked map (the map is begun, not completed, matching 'unfinished'), planted by shot 3's map (identical enclave clause); the real emotional turn ('the liberation of Goa...', 88-97%) lies outside the window. Opens on the sea after f01s014's office, ends (tail) on the Goan coast at dusk, handing to f01s016's atlas table. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words. Review fixes 10 Dec 2026 (autonomous): 'At the UN,' (19.58-20.40 s) now opens the chamber shot, not the flagpole: shot 8 beats [8,9] with cut_at 19.25 s inside the measured 18.93-19.58 s pause (shot 7 flagpole 0.96 s on 'rule collapsed.', shot 8 starts 0.33 s before the words). Shot 15 (empty council table and gavel): sfx 'room murmur' replaced by 'hush of a chamber'. Shot 20 (the Bombay throng) now carries bible_ref crowd_far.",
  "motifs": [
   "the Atlas Table map (f01s014's river map), now a map fragment with a small cold-grey coastal enclave on bare paper, the first band of warm wash begun by a brush at the peak",
   "the dossier objects (f01s014's treaty volumes), now a closed dispatch box, plain draft sheets and blurred telegrams",
@@ -146,7 +146,7 @@
   {
    "beats": [
     7,
-    8
+    7
    ],
    "subject": "the tall flagpole of the old Portuguese fort standing bare against a pale dawn sky above the laterite ramparts, halyard hanging loose, sea beyond",
    "framing": "medium wide",
@@ -170,7 +170,7 @@
   },
   {
    "beats": [
-    9,
+    8,
     9
    ],
    "subject": "the horseshoe council table of the United Nations chamber of mid-century seen from the high public gallery, delegates as small dark-suited figures from behind, a vast plain pale mural wall, cool even light",
@@ -190,7 +190,8 @@
      "room murmur"
     ],
     "music": "cold drone"
-   }
+   },
+   "cut_at": 19.25
   },
   {
    "beats": [
@@ -352,7 +353,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [
-     "room murmur"
+     "hush of a chamber"
     ],
     "music": "cold drone"
    }
@@ -471,7 +472,9 @@
    },
    "layer": "present",
    "transition_in": "cut",
-   "bible_refs": [],
+   "bible_refs": [
+    "crowd_far"
+   ],
    "sound": {
     "sfx": [
      "distant crowd"

@@ -31,7 +31,7 @@
     {
       "n": 2,
       "start": 5.844,
-      "end": 10.899,
+      "end": 9.82,
       "framing": "extreme wide",
       "camera": {
         "move": "drift",
@@ -44,7 +44,7 @@
       "subject": "the semicircular Lok Sabha chamber of the early nineteen-sixties seen from the high gallery, plain unlettered walls, tiers of green leather benches, members as small white-clad figures from behind, cold winter daylight",
       "bible_refs": [],
       "sound": {
-        "vo": "formality. In the Lok Sabha on 10 December 1962, he remarked with",
+        "vo": "formality. In the Lok Sabha on 10 December 1962,",
         "sfx": [
           "room murmur"
         ],
@@ -55,7 +55,7 @@
     },
     {
       "n": 3,
-      "start": 10.899,
+      "start": 9.82,
       "end": 14.271,
       "framing": "close-up insert",
       "camera": {
@@ -70,7 +70,7 @@
       "subject": "a single microphone on a brass stalk at the front bench, plain papers stacked beside it on the green leather, the chamber blurred behind",
       "bible_refs": [],
       "sound": {
-        "vo": "dry weariness that since the war began there was “no",
+        "vo": "he remarked with dry weariness that since the war began there was “no",
         "sfx": [
           "quiet room tone"
         ],
@@ -105,7 +105,7 @@
     {
       "n": 5,
       "start": 17.059,
-      "end": 22.696,
+      "end": 22.65,
       "framing": "close-up insert",
       "camera": {
         "move": "push_in",
@@ -127,8 +127,8 @@
     },
     {
       "n": 6,
-      "start": 22.696,
-      "end": 28.694,
+      "start": 22.65,
+      "end": 28.64,
       "framing": "medium wide",
       "camera": {
         "move": "drift",
@@ -150,8 +150,8 @@
     },
     {
       "n": 7,
-      "start": 28.694,
-      "end": 29.485,
+      "start": 28.64,
+      "end": 29.58,
       "framing": "medium wide",
       "camera": {
         "move": "push_in",
@@ -175,8 +175,8 @@
     },
     {
       "n": 8,
-      "start": 29.485,
-      "end": 30.393,
+      "start": 29.58,
+      "end": 30.64,
       "framing": "medium close",
       "camera": {
         "move": "drift",
@@ -198,8 +198,8 @@
     },
     {
       "n": 9,
-      "start": 30.393,
-      "end": 31.77,
+      "start": 30.64,
+      "end": 32.0,
       "framing": "top-down close",
       "camera": {
         "move": "pull_out",
@@ -223,7 +223,7 @@
     },
     {
       "n": 10,
-      "start": 31.77,
+      "start": 32.0,
       "end": 34.591,
       "framing": "close-up insert",
       "camera": {
@@ -359,7 +359,7 @@
     "the war-room relief map of f01s017, now with its pins pulled out in a small heap (hindsight)",
     "the cold blue-grey ridge, now with a rifle and greatcoat at a sentry wall"
   ],
-  "fidelity": "Checked against the f01s018 text and the neighbours f01s017 (the war and its failures) and f01s019 (the appeal's humiliation, Krishna Menon's resignation). The Lok Sabha (shots 2-3) is the chamber seen from the press gallery with members as small figures from behind and a front-bench microphone; the quoted words stay in the captions only. 'anger, grief, and hindsight' are three objects (plain placard boards raised over a throng from behind, their backs to camera, no event or slogan shown; a folded greatcoat and helmet with a marigold garland, no body; the pins pulled from the relief map). Only John F. Kennedy is drawn, as a sketch (shot 11), on 'In a letter to President John F. Kennedy'; Nehru is not drawn (objects: a radio, his desk). The letter is a closed plain airmail envelope and a folded sheet seen from its blank outer fold, with no legible text; the radio has a round amber glass dial with one thin pointer and an unmarked dial plate (no numerals), and newspapers and telegram forms are shown only as folded or blank backs; 'resistance against the Chinese' is a rifle and greatcoat at a stone sentry wall on a ridge, no combat, nothing about assistance arriving. Peak (shot 11, the Kennedy sketch, at 38.1 s = 77%, where Kennedy is named) planted by shot 10's closed airmail envelope; music silence under the drawing. Opens after f01s017's tail at Parliament House; the tail (a study window at dusk with the empty chair) hands to f01s019's opened letter. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+  "fidelity": "Checked against the f01s018 text and the neighbours f01s017 (the war and its failures) and f01s019 (the appeal's humiliation, Krishna Menon's resignation). The Lok Sabha (shots 2-3) is the chamber seen from the press gallery with members as small figures from behind and a front-bench microphone; the quoted words stay in the captions only. 'anger, grief, and hindsight' are three objects (plain placard boards raised over a throng from behind, their backs to camera, no event or slogan shown; a folded greatcoat and helmet with a marigold garland, no body; the pins pulled from the relief map). Only John F. Kennedy is drawn, as a sketch (shot 11), on 'In a letter to President John F. Kennedy'; Nehru is not drawn (objects: a radio, his desk). The letter is a closed plain airmail envelope and a folded sheet seen from its blank outer fold, with no legible text; the radio has a round amber glass dial with one thin pointer and an unmarked dial plate (no numerals), and newspapers and telegram forms are shown only as folded or blank backs; 'resistance against the Chinese' is a rifle and greatcoat at a stone sentry wall on a ridge, no combat, nothing about assistance arriving. Peak (shot 11, the Kennedy sketch, at 38.1 s = 77%, where Kennedy is named) planted by shot 10's closed airmail envelope; music silence under the drawing. Opens after f01s017's tail at Parliament House; the tail (a study window at dusk with the empty chair) hands to f01s019's opened letter. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words. Review fixes 10 Dec 2026 (autonomous): the shot 2/3 cut now sits in the 0.55 s pause 9.54-10.09 s (shot 3 cut_at 9.82 s: shot 2 beats [1,1] 3.98 s, shot 3 beats [2,3] 4.45 s) instead of the 0.05 s breath at 10.899 s, so 'he remarked with' opens the microphone shot; the 'anger, grief, and hindsight' run is stretched into the measured pauses (cuts 28.64, 29.58, 30.64, 32.00 s: shots 7-9 are 0.94, 1.06 and 1.36 s, were 0.79, 0.91, 1.38 s; shot 6 5.99 s) and kept as three shots, because merging two would renumber the shots after it and strand the redrawn Kennedy sketch (shot 11).",
   "breath_min": {
     "seconds": 0.05,
     "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 5.49806-6.19013 s, 10.8728-10.9252 s, 14.2056-14.3345 s, 16.9509-17.1664 s, 44.3403-44.4818 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."

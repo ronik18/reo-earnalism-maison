@@ -154,7 +154,7 @@
     {
       "n": 7,
       "start": 18.292,
-      "end": 20.47,
+      "end": 19.25,
       "framing": "medium wide",
       "camera": {
         "move": "pull_out",
@@ -168,7 +168,7 @@
       "subject": "the tall flagpole of the old Portuguese fort standing bare against a pale dawn sky above the laterite ramparts, halyard hanging loose, sea beyond",
       "bible_refs": [],
       "sound": {
-        "vo": "rule collapsed. At the UN,",
+        "vo": "rule collapsed.",
         "sfx": [
           "surf"
         ],
@@ -179,7 +179,7 @@
     },
     {
       "n": 8,
-      "start": 20.47,
+      "start": 19.25,
       "end": 23.925,
       "framing": "extreme wide",
       "camera": {
@@ -193,7 +193,7 @@
       "subject": "the horseshoe council table of the United Nations chamber of mid-century seen from the high public gallery, delegates as small dark-suited figures from behind, a vast plain pale mural wall, cool even light",
       "bible_refs": [],
       "sound": {
-        "vo": "a Western-backed draft resolution called for ceasefire,",
+        "vo": "At the UN, a Western-backed draft resolution called for ceasefire,",
         "sfx": [
           "room murmur"
         ],
@@ -373,7 +373,7 @@
       "sound": {
         "vo": "great-power veto when it suited India’s anti-colonial claim.",
         "sfx": [
-          "room murmur"
+          "hush of a chamber"
         ],
         "music": "cold drone"
       },
@@ -494,7 +494,9 @@
       "motion": "glide",
       "wan_res": null,
       "subject": "the backs of a dense throng filling a Bombay street, white shirts and caps, seen from behind and far away, warm late light",
-      "bible_refs": [],
+      "bible_refs": [
+        "crowd_far"
+      ],
       "sound": {
         "vo": "Many Indians were.",
         "sfx": [
@@ -587,7 +589,7 @@
     "the dossier objects (f01s014's treaty volumes), now a closed dispatch box, plain draft sheets and blurred telegrams",
     "the UN chamber of the Kashmir scenes, now the chamber where India is shielded rather than appealing"
   ],
-  "fidelity": "Checked against the f01s015 text and the neighbours f01s014 (Indus treaty, institutions) and f01s016 (the pattern: law and force, Soviet shielding). Operation Vijay (hosted shot 6) is a truck column seen from far behind on a coastal road: no combat, no casualties, no claim beyond 'swift'; the fort (shot 2) flies a plain vertical two-colour flag, green at the pole and red at the fly, no emblem (not the Indian tricolour); 'Portugal's rule collapsed' is an empty flagpole at the fort, no flag-lowering ceremony invented. The UN shots (8-11, 15) show a chamber, plain draft sheets, empty chairs and one raised hand from behind: nobody identifiable. The Soviet delegation is no longer shown; 'Soviet protection' is carried by shot 13, a wide black umbrella opened over a small desk with nobody holding it, on a stone terrace. Only Nehru is drawn, as a sketch (shot 12, 'Here was Nehru in apparent contradiction. The man who invoked the UN over Kashmir', about 6 s, merged with the former Kashmir-map shot; no Kashmir map or frontier is drawn). 'Many Indians were' is a throng seen from behind; 'liberation' is marigold strings on a Bombay street at dusk, no celebration claim beyond satisfaction. No legible lettering: telegrams, draft sheets and pamphlets are blurred/illegible and the newspapers are folded with their backs to the camera. Peak (shot 17, at 54.5 s = 72%) on 'Nehru's argument was that Goa was not an ordinary territorial dispute': a brush laying the first band of warm ochre wash along the edge of the small cold-grey coastal enclave on the hand-inked map (the map is begun, not completed, matching 'unfinished'), planted by shot 3's map (identical enclave clause); the real emotional turn ('the liberation of Goa...', 88-97%) lies outside the window. Opens on the sea after f01s014's office, ends (tail) on the Goan coast at dusk, handing to f01s016's atlas table. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+  "fidelity": "Checked against the f01s015 text and the neighbours f01s014 (Indus treaty, institutions) and f01s016 (the pattern: law and force, Soviet shielding). Operation Vijay (hosted shot 6) is a truck column seen from far behind on a coastal road: no combat, no casualties, no claim beyond 'swift'; the fort (shot 2) flies a plain vertical two-colour flag, green at the pole and red at the fly, no emblem (not the Indian tricolour); 'Portugal's rule collapsed' is an empty flagpole at the fort, no flag-lowering ceremony invented. The UN shots (8-11, 15) show a chamber, plain draft sheets, empty chairs and one raised hand from behind: nobody identifiable. The Soviet delegation is no longer shown; 'Soviet protection' is carried by shot 13, a wide black umbrella opened over a small desk with nobody holding it, on a stone terrace. Only Nehru is drawn, as a sketch (shot 12, 'Here was Nehru in apparent contradiction. The man who invoked the UN over Kashmir', about 6 s, merged with the former Kashmir-map shot; no Kashmir map or frontier is drawn). 'Many Indians were' is a throng seen from behind; 'liberation' is marigold strings on a Bombay street at dusk, no celebration claim beyond satisfaction. No legible lettering: telegrams, draft sheets and pamphlets are blurred/illegible and the newspapers are folded with their backs to the camera. Peak (shot 17, at 54.5 s = 72%) on 'Nehru's argument was that Goa was not an ordinary territorial dispute': a brush laying the first band of warm ochre wash along the edge of the small cold-grey coastal enclave on the hand-inked map (the map is begun, not completed, matching 'unfinished'), planted by shot 3's map (identical enclave clause); the real emotional turn ('the liberation of Goa...', 88-97%) lies outside the window. Opens on the sea after f01s014's office, ends (tail) on the Goan coast at dusk, handing to f01s016's atlas table. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words. Review fixes 10 Dec 2026 (autonomous): 'At the UN,' (19.58-20.40 s) now opens the chamber shot, not the flagpole: shot 8 beats [8,9] with cut_at 19.25 s inside the measured 18.93-19.58 s pause (shot 7 flagpole 0.96 s on 'rule collapsed.', shot 8 starts 0.33 s before the words). Shot 15 (empty council table and gavel): sfx 'room murmur' replaced by 'hush of a chamber'. Shot 20 (the Bombay throng) now carries bible_ref crowd_far.",
   "breath_min": {
     "seconds": 0.05,
     "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 9.49115-9.55519 s, 18.2255-18.3585 s, 36.841-37.0054 s, 42.8013-42.9011 s, 55.9134-55.9705 s, 71.0895-71.1575 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."

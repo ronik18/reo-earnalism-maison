@@ -1,6 +1,6 @@
 {
  "spine": "Nehru died on 27 May 1964; the mountains, Kashmir, Pakistan and China remained, and his institutions passed to men who inherited not the dream's first music but its unfinished accounts.",
- "fidelity": "Checked against f01s025's text and the neighbours f01s024 (his last years) and f01s026 (the silence after the mourning, the question of Shastri): Nehru's death is a rose on a white cloth and a crowd seen from behind (no body, no bier, no face); the four 'remained' lines are four landscapes with no borders, troops or claims drawn (Kashmir is a lake with a shikara, Pakistan only a river's far bank, China a brown high-altitude plain beyond the ridges, snowless, a still salt lake (distinct from the cold blue-grey ridges of shot 3)): no on-screen claim beyond the book's words; the institutions are Parliament under clouds; 'men who had not stood at midnight in 1947' is the empty midnight square (memory, dissolves); the inheritance is one forearm in a white cotton sleeve pushing a blank-ruled ledger toward a second pair of hands resting still (no faces; the second pair is not identified as anyone). No lettering or numerals (the date is only spoken). Light: grey morning, cold landscapes, grey Parliament, night memory, warm lamp; the tail stays in the dark room with one lamp, which f01s026 opens into as night over Delhi. Timing: breath_min 0.12 by grant_breath.py: the measured breaths plus one -30 dB pause 23.262-23.389 s (0.127 s, inside 'The institutions Nehru had | built ...', the only pause that keeps the shot under 6 s with the largest floor); even-rate placement, up to about 1 s. Peak at 29.2 s (82%) on 'men who inherited', hosted, planted by Parliament and the midnight memory; music silence.",
+ "fidelity": "Checked against f01s025's text and the neighbours f01s024 (his last years) and f01s026 (the silence after the mourning, the question of Shastri): Nehru's death is a rose on a white cloth and a crowd seen from behind (no body, no bier, no face); the four 'remained' lines are four landscapes with no borders, troops or claims drawn (Kashmir is a lake with a shikara, Pakistan only a river's far bank, China a brown high-altitude plain beyond the ridges, snowless, a still salt lake (distinct from the cold blue-grey ridges of shot 3)): no on-screen claim beyond the book's words; the institutions are Parliament under clouds; 'men who had not stood at midnight in 1947' is the empty midnight square (memory, dissolves); the inheritance (shot 9, hosted) is an open blank-ruled ledger on a desk under a brass desk light between two empty chairs, one drawn in and one pushed back, a folded white cotton cap on the near chair (no hands, no faces: the chairs are the men who inherit the unfinished accounts). No lettering or numerals (the date is only spoken). Light: grey morning, cold landscapes, grey Parliament, night memory, warm lamp; the tail stays in the dark room with one lamp, which f01s026 opens into as night over Delhi. Timing: breath_min 0.12 by grant_breath.py: the measured breaths plus one -30 dB pause 23.262-23.389 s (0.127 s, inside 'The institutions Nehru had | built ...', the only pause that keeps the shot under 6 s with the largest floor); even-rate placement, up to about 1 s. Peak at 29.2 s (82%) on 'men who inherited', hosted, planted by Parliament and the midnight memory; music silence. Review fixes 10 Dec 2026 (autonomous): the memory dissolve (shot 8, the midnight square) no longer opens on 'built would now be tested' about 3 s before 'midnight' is spoken: the row 'built ... by men who had not stood at midnight in 1947,' is split at the 0.058 s pause 27.109-27.167 s (breath_min 0.05 for this scene, speech-rate placement before 'at midnight'), shot 7 (Parliament under clouds) beats [9,10] now runs 22.34-27.14 s (4.80 s), shot 8 beats [11,11] 27.14-29.60 s (2.46 s) on 'at midnight in 1947,'; shot 9 and the peak (at 30.39 s, shot 9) are unchanged. Shot 9's description above now matches the plan (the earlier forearm-and-ledger wording was stale).",
  "motifs": [
   "the red rose (f01s024's vase), now laid on a folded white cloth",
   "midnight 1947 (f01s024's hosted memory), now an empty square at midnight with the lights still strung",
@@ -157,7 +157,7 @@
   {
    "beats": [
     9,
-    9
+    10
    ],
    "subject": "the circular colonnade of Parliament House in New Delhi under heavy grey monsoon clouds, the long curve of pale columns, the lawn empty",
    "framing": "wide",
@@ -178,8 +178,8 @@
   },
   {
    "beats": [
-    10,
-    10
+    11,
+    11
    ],
    "subject": "an empty square before a colonnaded building at midnight, strings of small lights still hanging between the columns, the tricolour high on its staff against the night sky",
    "framing": "wide",
@@ -200,8 +200,8 @@
   },
   {
    "beats": [
-    11,
-    11
+    12,
+    12
    ],
    "subject": "an open plain blank-ruled ledger on a wooden desk under a brass desk light between two empty chairs, one drawn in and one pushed back, a folded white cotton cap on the near chair",
    "framing": "close-up",
@@ -302,8 +302,15 @@
   },
   {
    "start": 24.279,
+   "end": 27.109,
+   "text": "built would now be tested by men who had not stood",
+   "split": "position",
+   "unit_key": null
+  },
+  {
+   "start": 27.167,
    "end": 29.397,
-   "text": "built would now be tested by men who had not stood at midnight in 1947,",
+   "text": "at midnight in 1947,",
    "split": "position",
    "unit_key": null
   },
@@ -315,7 +322,7 @@
  ],
  "length_s": 36.782,
  "breath_min": {
-  "seconds": 0.11,
-  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 24.1591-24.2788 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+  "seconds": 0.05,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 24.1591-24.2788 s (0.12 s), and from 10 Dec 2026 (review fix, autonomous) 27.109-27.167 s (0.058 s, between 'stood' and 'at midnight', placed by speech rate: 0.72 s to the next pause 27.884 for 'at midnight' = 3 syllables); breath_min lowered from 0.11 to 0.05 for that one cut; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
  }
 }

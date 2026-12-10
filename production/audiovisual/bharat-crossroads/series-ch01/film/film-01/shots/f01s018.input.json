@@ -1,6 +1,6 @@
 {
  "spine": "After the defeat Nehru's public voice carried strain: in the Lok Sabha a weary, human sentence; in private, a starker shift, a letter to President Kennedy seeking assistance for resistance against the Chinese.",
- "fidelity": "Checked against the f01s018 text and the neighbours f01s017 (the war and its failures) and f01s019 (the appeal's humiliation, Krishna Menon's resignation). The Lok Sabha (shots 2-3) is the chamber seen from the press gallery with members as small figures from behind and a front-bench microphone; the quoted words stay in the captions only. 'anger, grief, and hindsight' are three objects (plain placard boards raised over a throng from behind, their backs to camera, no event or slogan shown; a folded greatcoat and helmet with a marigold garland, no body; the pins pulled from the relief map). Only John F. Kennedy is drawn, as a sketch (shot 11), on 'In a letter to President John F. Kennedy'; Nehru is not drawn (objects: a radio, his desk). The letter is a closed plain airmail envelope and a folded sheet seen from its blank outer fold, with no legible text; the radio has a round amber glass dial with one thin pointer and an unmarked dial plate (no numerals), and newspapers and telegram forms are shown only as folded or blank backs; 'resistance against the Chinese' is a rifle and greatcoat at a stone sentry wall on a ridge, no combat, nothing about assistance arriving. Peak (shot 11, the Kennedy sketch, at 38.1 s = 77%, where Kennedy is named) planted by shot 10's closed airmail envelope; music silence under the drawing. Opens after f01s017's tail at Parliament House; the tail (a study window at dusk with the empty chair) hands to f01s019's opened letter. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words.",
+ "fidelity": "Checked against the f01s018 text and the neighbours f01s017 (the war and its failures) and f01s019 (the appeal's humiliation, Krishna Menon's resignation). The Lok Sabha (shots 2-3) is the chamber seen from the press gallery with members as small figures from behind and a front-bench microphone; the quoted words stay in the captions only. 'anger, grief, and hindsight' are three objects (plain placard boards raised over a throng from behind, their backs to camera, no event or slogan shown; a folded greatcoat and helmet with a marigold garland, no body; the pins pulled from the relief map). Only John F. Kennedy is drawn, as a sketch (shot 11), on 'In a letter to President John F. Kennedy'; Nehru is not drawn (objects: a radio, his desk). The letter is a closed plain airmail envelope and a folded sheet seen from its blank outer fold, with no legible text; the radio has a round amber glass dial with one thin pointer and an unmarked dial plate (no numerals), and newspapers and telegram forms are shown only as folded or blank backs; 'resistance against the Chinese' is a rifle and greatcoat at a stone sentry wall on a ridge, no combat, nothing about assistance arriving. Peak (shot 11, the Kennedy sketch, at 38.1 s = 77%, where Kennedy is named) planted by shot 10's closed airmail envelope; music silence under the drawing. Opens after f01s017's tail at Parliament House; the tail (a study window at dusk with the empty chair) hands to f01s019's opened letter. Timing: the timing rows of this scene were split at measured pauses by grant_breath.py (standing delegation; see breath_min); split-row words are placed at an even rate, so a picture may sit up to about 1 s off its words. Review fixes 10 Dec 2026 (autonomous): the shot 2/3 cut now sits in the 0.55 s pause 9.54-10.09 s (shot 3 cut_at 9.82 s: shot 2 beats [1,1] 3.98 s, shot 3 beats [2,3] 4.45 s) instead of the 0.05 s breath at 10.899 s, so 'he remarked with' opens the microphone shot; the 'anger, grief, and hindsight' run is stretched into the measured pauses (cuts 28.64, 29.58, 30.64, 32.00 s: shots 7-9 are 0.94, 1.06 and 1.36 s, were 0.79, 0.91, 1.38 s; shot 6 5.99 s) and kept as three shots, because merging two would renumber the shots after it and strand the redrawn Kennedy sketch (shot 11).",
  "motifs": [
   "the dossier objects, now a desk buried in plain files, a closed airmail envelope and a letter under a paperweight",
   "the war-room relief map of f01s017, now with its pins pulled out in a small heap (hindsight)",
@@ -34,7 +34,7 @@
   {
    "beats": [
     1,
-    2
+    1
    ],
    "subject": "the semicircular Lok Sabha chamber of the early nineteen-sixties seen from the high gallery, plain unlettered walls, tiers of green leather benches, members as small white-clad figures from behind, cold winter daylight",
    "framing": "extreme wide",
@@ -57,7 +57,7 @@
   },
   {
    "beats": [
-    3,
+    2,
     3
    ],
    "subject": "a single microphone on a brass stalk at the front bench, plain papers stacked beside it on the green leather, the chamber blurred behind",
@@ -78,7 +78,8 @@
      "quiet room tone"
     ],
     "music": "cold drone"
-   }
+   },
+   "cut_at": 9.82
   },
   {
    "beats": [
@@ -145,7 +146,7 @@
     "sfx": [],
     "music": "low drone"
    },
-   "cut_at": 22.696
+   "cut_at": 22.65
   },
   {
    "beats": [
@@ -170,7 +171,7 @@
     ],
     "music": "tense drone"
    },
-   "cut_at": 28.694
+   "cut_at": 28.64
   },
   {
    "beats": [
@@ -192,7 +193,8 @@
    "sound": {
     "sfx": [],
     "music": "lament"
-   }
+   },
+   "cut_at": 29.58
   },
   {
    "beats": [
@@ -216,7 +218,8 @@
    "sound": {
     "sfx": [],
     "music": "cold drone"
-   }
+   },
+   "cut_at": 30.64
   },
   {
    "beats": [
@@ -238,7 +241,8 @@
    "sound": {
     "sfx": [],
     "music": "tense drone"
-   }
+   },
+   "cut_at": 32.0
   },
   {
    "beats": [
