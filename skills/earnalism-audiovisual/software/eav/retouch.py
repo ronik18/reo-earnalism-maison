@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 
 METHOD = "harmonic-sor+ring-texture+feather"
-METHOD_VERSION = 2
+METHOD_VERSION = 3
 FEATHER_PX = 3          # alpha 0.75, 0.5, 0.25 on the three pixel rings outside the mask
 RING_PX = 6             # width of the texture ring
 BLUR_R = 2              # high-pass = image - (2*BLUR_R+1)^2 box blur
@@ -97,9 +97,61 @@ def _box_blur(a: np.ndarray, r: int) -> np.ndarray:
     return s / (k * k)
 
 
+def _windows(m: np.ndarray):
+    """Bounding windows (y0, y1, x0, x1; one pixel of fixed boundary kept around each) of the
+    separate patches of m: windows that touch are merged, so no two windows share a masked
+    pixel and each can be solved on its own."""
+    ys, xs = np.nonzero(m)
+    if ys.size == 0:
+        return []
+    h, w = m.shape
+    rows = np.unique(ys)
+    boxes = []
+    # split the mask into 8-connected patches by a flood fill over a coarse run structure
+    seen = np.zeros(m.shape, dtype=bool)
+    for y, x in zip(ys, xs):
+        if seen[y, x]:
+            continue
+        stack, y0, y1, x0, x1 = [(y, x)], y, y, x, x
+        seen[y, x] = True
+        while stack:
+            cy, cx = stack.pop()
+            y0, y1, x0, x1 = min(y0, cy), max(y1, cy), min(x0, cx), max(x1, cx)
+            for ny in (cy - 1, cy, cy + 1):
+                for nx in (cx - 1, cx, cx + 1):
+                    if 0 <= ny < h and 0 <= nx < w and m[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        stack.append((ny, nx))
+        boxes.append([max(0, y0 - 1), min(h, y1 + 2), max(0, x0 - 1), min(w, x1 + 2)])
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, b = boxes[i], boxes[j]
+                if a[0] < b[1] and b[0] < a[1] and a[2] < b[3] and b[2] < a[3]:
+                    boxes[i] = [min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3])]
+                    del boxes[j]
+                    merged = True
+                    break
+            if merged:
+                break
+    return boxes
+
+
 def _harmonic(u: np.ndarray, m: np.ndarray):
     """Solve Laplace's equation for u on mask m (never on the array border), boundary fixed.
-    Red-black SOR; returns (iterations, converged)."""
+    Each separate patch is solved on its own window (the equations are independent); returns
+    (largest iteration count, all converged)."""
+    iters, ok = 0, True
+    for y0, y1, x0, x1 in _windows(m):
+        it, conv = _harmonic_window(u[y0:y1, x0:x1], m[y0:y1, x0:x1])
+        iters, ok = max(iters, it), ok and conv
+    return iters, ok
+
+
+def _harmonic_window(u: np.ndarray, m: np.ndarray):
+    """Red-black SOR on one window (u is a view, so the solution lands in the caller's array)."""
     h, w = m.shape
     ys, xs = np.nonzero(m)
     n = max(ys.max() - ys.min() + 1, xs.max() - xs.min() + 1)
