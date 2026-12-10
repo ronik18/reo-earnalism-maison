@@ -341,5 +341,16 @@
     "wan_clips": 0,
     "cu": 0,
     "hosted_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T06:49:25+00:00",
+    "reviewer": "independent reviewer 2 (read-only, scenes 14-26)",
+    "plan_sha256": "f196472a155492df75fb567897001775df8fb7f64f8aa2f447c3f5dece774b23",
+    "input_sha256": "5642807768b5f0b31aa86fdefadc49080e3bbdb708ca097575695217dec720ee",
+    "wan_shots": [],
+    "hosted_shots": [
+      11
+    ]
   }
 }

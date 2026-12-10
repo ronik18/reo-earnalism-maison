@@ -309,5 +309,19 @@
     "cu": 0,
     "hosted_shots": 1,
     "sketch_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T06:49:20+00:00",
+    "reviewer": "independent reviewer 1 (read-only, scenes 1-13)",
+    "plan_sha256": "e4cb2d2a53574d584e86a2cf12170ef800a560496c357f49bc3ad773b6c185c2",
+    "input_sha256": "c440f3316ccbc02229aae992d4a334ba5f1ea2cddf7f9f40d1f8a2f561f238e6",
+    "wan_shots": [],
+    "hosted_shots": [
+      9
+    ],
+    "sketch_shots": [
+      4
+    ]
   }
 }

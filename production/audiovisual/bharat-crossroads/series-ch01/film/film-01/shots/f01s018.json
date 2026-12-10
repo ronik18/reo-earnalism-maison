@@ -371,5 +371,16 @@
     "wan_clips": 0,
     "cu": 0,
     "sketch_shots": 1
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-10T06:49:23+00:00",
+    "reviewer": "independent reviewer 2 (read-only, scenes 14-26)",
+    "plan_sha256": "4bc20305d8044848301780d409f1c6430c8e616f11e6801d0a2a74e145785383",
+    "input_sha256": "7199b95c4cb814764199a0cc15f50741e34613cd26f754b240b6e86aeaf98ea2",
+    "wan_shots": [],
+    "sketch_shots": [
+      11
+    ]
   }
 }
