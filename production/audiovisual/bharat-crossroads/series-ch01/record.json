@@ -345535,6 +345535,97 @@
       },
       "path": "stills/retouch/f01s026-10--c2-8.png",
       "sha256": "58da75aba7ae29548d4f1d1001a27865e198c1a85d86f9793eb2d2fb000b6cc9"
+    },
+    {
+      "bytes": 1675,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-f01s015-17-brush",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-f01s015-17-brush/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-f01s015-17-brush/touchup-manifest.json",
+      "sha256": "a4218ada6855c5c59ccd7db7d15ff561bdc83422ec54bcc13dd578838e34884d"
+    },
+    {
+      "bytes": 774,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-f01s015-17-brush",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-f01s015-17-brush/touchup.json",
+      "sha256": "0db1434c2d05004fd2b15a22171f863bc3f5dd4b68a373aaaaa1c799ab8b9e3e"
+    },
+    {
+      "bytes": 1484774,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-f01s015-17-brush",
+        "job_kind": "touchup",
+        "key": "f01s015-17",
+        "model": {
+          "repo": "black-forest-labs/FLUX.1-schnell"
+        },
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              1344,
+              768
+            ],
+            "feather": 0,
+            "file": "touchup/patches/f01s015-17-brush-to-wash.png",
+            "note": "whole corrected frame: the earlier ink retouches of this still kept, brush lifted so the bristle tips meet the end of the orange wash, paper plate rebuilt under the old brush and its shadow (hand composite, script beside the patch)",
+            "op": "patch",
+            "sha256": "46f0a3b5da5a7d8374c63ad5c2a3512f768d25d61d61f3e3e6d3f214fc9ddc0f"
+          }
+        ],
+        "source": "stills/stills-1904fbb9/f01s015-17--c3.png",
+        "source_sha256": "9aa8fe6a56c7923c9ab0f267838605f176282135f3f3c7058f82043effa8efc7"
+      },
+      "path": "touchup/touchup-f01s015-17-brush/f01s015-17--c1.png",
+      "sha256": "46f0a3b5da5a7d8374c63ad5c2a3512f768d25d61d61f3e3e6d3f214fc9ddc0f"
+    },
+    {
+      "bytes": 2583,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-f01s015-17-brush",
+        "job_kind": "touchup",
+        "key": "f01s015-17",
+        "opencv": "5.1.0",
+        "source": "stills/stills-1904fbb9/f01s015-17--c3.png",
+        "source_sha256": "9aa8fe6a56c7923c9ab0f267838605f176282135f3f3c7058f82043effa8efc7"
+      },
+      "path": "touchup/touchup-f01s015-17-brush/f01s015-17--mask.png",
+      "sha256": "7b7853709a7c1c80affaf252a7c8c0ad411791787c5547b3063b271c28bdd35d"
+    },
+    {
+      "bytes": 263,
+      "kind": "stills_pick",
+      "meta": {
+        "choices": {
+          "f01s015-17": {
+            "candidate": 1,
+            "file": "touchup/touchup-f01s015-17-brush/f01s015-17--c1.png",
+            "sha256": "46f0a3b5da5a7d8374c63ad5c2a3512f768d25d61d61f3e3e6d3f214fc9ddc0f"
+          }
+        },
+        "job_id": "touchup-f01s015-17-brush",
+        "version": 1
+      },
+      "path": "picks/touchup-f01s015-17-brush.pick-1.json",
+      "sha256": "21b751d29253a8448d1e41d4fb126f6d51da3dab27c37a22d19815bd9f3fe46a"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -407868,6 +407959,47 @@
       },
       "result": "applied",
       "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T20:33:09.084777+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-f01s015-17-brush",
+        "kind": "touchup",
+        "scene": "f01s015",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-10T20:33:10.089231+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-f01s015-17-brush/f01s015-17--c1.png",
+          "touchup/touchup-f01s015-17-brush/f01s015-17--mask.png"
+        ],
+        "job_id": "touchup-f01s015-17-brush",
+        "kind": "touchup",
+        "manifest_sha256": "a4218ada6855c5c59ccd7db7d15ff561bdc83422ec54bcc13dd578838e34884d",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-10T20:33:16.402782+00:00",
+      "detail": {
+        "choices": {
+          "f01s015-17": 1
+        },
+        "job_id": "touchup-f01s015-17-brush",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
     }
   ],
   "ledger": "../../allowance-ledger.json",

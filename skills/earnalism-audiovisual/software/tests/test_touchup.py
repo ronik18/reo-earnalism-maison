@@ -332,5 +332,30 @@ class TouchupCli(CliTests):
 del CliTests  # its tests run in test_cli
 
 
+
+class PatchOp(unittest.TestCase):
+    def test_patch_sets_the_box_from_a_hash_checked_file(self):
+        import hashlib
+        import tempfile
+        img = canvas()
+        box = [10, 10, 30, 25]
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "touchup" / "patches").mkdir(parents=True)
+            f = Path(d) / "touchup" / "patches" / "p.png"
+            Image.fromarray(np.full((15, 20, 3), (9, 8, 7), np.uint8), "RGB").save(f)
+            op = {"op": "patch", "box": box, "file": "touchup/patches/p.png",
+                  "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "feather": 0}
+            out, mask = touchup.apply(img, [op], d)
+            self.assertTrue((out[10:25, 10:30] == (9, 8, 7)).all())
+            self.assertTrue(outside(img, out, box))
+            with self.assertRaises(ValueError):   # the file changed
+                touchup.apply(img, [{**op, "sha256": "0" * 64}], d)
+            with self.assertRaises(ValueError):   # the patch is the wrong size
+                touchup.apply(img, [{**op, "box": [10, 10, 31, 25]}], d)
+            with self.assertRaises(ValueError):   # no title root
+                touchup.apply(img, [op])
+            with self.assertRaises(ValueError):   # escapes the title
+                touchup.apply(img, [{**op, "file": "../p.png"}], d)
+
 if __name__ == "__main__":
     unittest.main()

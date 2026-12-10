@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "key": "f01s015-17",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1344,
+            768
+          ],
+          "feather": 0,
+          "file": "touchup/patches/f01s015-17-brush-to-wash.png",
+          "note": "whole corrected frame: the earlier ink retouches of this still kept, brush lifted so the bristle tips meet the end of the orange wash, paper plate rebuilt under the old brush and its shadow (hand composite, script beside the patch)",
+          "op": "patch",
+          "sha256": "46f0a3b5da5a7d8374c63ad5c2a3512f768d25d61d61f3e3e6d3f214fc9ddc0f"
+        }
+      ],
+      "source": {
+        "file": "f01s015-17--c3.png",
+        "job": "stills-1904fbb9"
+      }
+    }
+  ],
+  "scene": "f01s015"
+}

@@ -9,6 +9,9 @@ imported still with OpenCV (Apache-2.0), on the CPU, with no model and no random
   {"op": "recolor", "box": [...], "from": {"hue": [h0, h1], "sat_min": s}, "to": "#F4F1EA"}
   {"op": "fill", "box": [...], "sample": [x, y]}
   {"op": "clone", "box": [...], "from": [dx, dy]}
+  {"op": "patch", "box": [...], "file": "touchup/patches/<name>.png", "sha256": "<hex>"}   (set the box to a
+      hand-composited image of exactly the box's size, kept in the title and hash-checked; for a repaint the
+      other ops cannot express, such as moving an object. The patch file is part of the job's evidence.)
   {"op": "bridge", "box": [...], "slope": s}   (repaint the box by blending the column just left of
       it into the column just right of it along lines of the given slope (dy/dx, -1..1), so a sloped
       wall edge, skirting or floor line runs straight through where an object was)
@@ -21,6 +24,8 @@ red); saturation (chroma: max - min channel) and lightness are 0-1. recolor keep
 pixel's Lab lightness by default; "lightness": "shade" puts the target's lightness under the pixels' own shading instead (a
 coloured sari edge to white without leaving a grey stripe).
 """
+from pathlib import Path
+
 import numpy as np
 
 try:
@@ -28,14 +33,14 @@ try:
 except ImportError:  # pragma: no cover - reported by apply()
     cv2 = None
 
-OPS = ("inpaint", "recolor", "fill", "clone", "bridge")
+OPS = ("inpaint", "recolor", "fill", "clone", "bridge", "patch")
 MASKS = ("box", "ellipse", "color", "line")
 RADIUS = (3, 15)
 FEATHER = (0, 20)
 DEFAULT_FEATHER = 3
 MAX_OPS = 40
 _OP_KEYS = {"inpaint": {"radius", "method"}, "recolor": {"from", "to", "lightness"},
-            "fill": {"sample"}, "clone": {"from"}, "bridge": {"slope"}}
+            "fill": {"sample"}, "clone": {"from"}, "bridge": {"slope"}, "patch": {"file", "sha256"}}
 _COMMON = {"op", "box", "mask", "target", "tol", "grow", "feather", "line", "width", "note"}
 
 
@@ -140,6 +145,14 @@ def validate_ops(ops, size) -> list:
                 raise ValueError(f"{where}: bridge slope must be a number -1 to 1 (dy per dx)")
             if not (x0 >= 1 and x1 < w):
                 raise ValueError(f"{where}: a bridge box needs a column of pixels on each side (x0 >= 1, x1 < {w})")
+        elif kind == "patch":
+            f, digest = op.get("file"), op.get("sha256")
+            if not (isinstance(f, str) and f and not f.startswith("/") and ".." not in Path(f).parts
+                    and f.endswith(".png")):
+                raise ValueError(f"{where}: patch file must be a relative .png path inside the title")
+            if not (isinstance(digest, str) and len(digest) == 64
+                    and all(c in "0123456789abcdef" for c in digest)):
+                raise ValueError(f"{where}: patch sha256 must be 64 lowercase hex characters")
         elif kind == "clone":
             d = op.get("from")
             if not (isinstance(d, list) and len(d) == 2 and all(_int(v) for v in d)) or d == [0, 0]:
@@ -224,8 +237,31 @@ def _recolor_target(img, op, hard):
     return edited, sel
 
 
-def _edited(img, op, hard):
+def _patch(img, op, root):
+    """The box replaced by the recorded patch image (hash-checked, exactly the box's size)."""
+    import hashlib
+    from PIL import Image
+    if root is None:
+        raise ValueError("a patch op needs the title root to find its file")
+    path = Path(root) / op["file"]
+    if not path.is_file():
+        raise ValueError(f"patch file {op['file']} is not in the title")
+    if hashlib.sha256(path.read_bytes()).hexdigest() != op["sha256"]:
+        raise ValueError(f"patch file {op['file']} differs from the sha256 in the op")
+    x0, y0, x1, y1 = op["box"]
+    with Image.open(path) as im:
+        patch = np.asarray(im.convert("RGB"))
+    if patch.shape[:2] != (y1 - y0, x1 - x0):
+        raise ValueError(f"patch {op['file']} is {patch.shape[1]}x{patch.shape[0]}, the box is {x1 - x0}x{y1 - y0}")
+    out = img.copy()
+    out[y0:y1, x0:x1] = patch
+    return out
+
+
+def _edited(img, op, hard, root=None):
     kind = op["op"]
+    if kind == "patch":
+        return _patch(img, op, root), hard
     if kind == "inpaint":
         flag = cv2.INPAINT_TELEA if op.get("method", "telea") == "telea" else cv2.INPAINT_NS
         return cv2.inpaint(img, hard.astype(np.uint8) * 255, op["radius"], flag), hard
@@ -272,7 +308,7 @@ def _bridge(img, op) -> np.ndarray:
     return out
 
 
-def apply(img: np.ndarray, ops: list):
+def apply(img: np.ndarray, ops: list, root=None):
     """Apply ops in order to an RGB uint8 image; returns (edited image, mask uint8 0-255).
 
     Each op reads the result of the ops before it. The mask is the maximum feathered weight
@@ -285,7 +321,7 @@ def apply(img: np.ndarray, ops: list):
     weight = np.zeros(img.shape[:2], np.float32)
     for op in ops:
         hard = _hard(out, op)
-        edited, sel = _edited(out, op, hard)
+        edited, sel = _edited(out, op, hard, root)
         a = _alpha(sel, op.get("feather", DEFAULT_FEATHER))
         if not a.any():
             continue

@@ -8020,7 +8020,7 @@ def cmd_touchup(args):
             with Image.open(path) as im:
                 img = np.asarray(im.convert("RGB"))
             try:
-                edited, mask = touchup.apply(img, ops)
+                edited, mask = touchup.apply(img, ops, rec.root)
             except ValueError as e:
                 raise Stop(f"touchup {key!r}: {e}", "Fix the item's ops") from None
             Image.fromarray(edited, "RGB").save(stage / "out" / f"{key}--c1.png")
