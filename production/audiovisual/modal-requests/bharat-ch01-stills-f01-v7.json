@@ -1,13 +1,137 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 421,
+      "path": "f01s008-2--c1.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1664656,
+      "path": "f01s008-2--c1.png",
+      "sha256": "af4f1583e9d2cf83847d552b30443868d5e14e24f1959d54386dfa153fec5548"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s008-2--c2.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1894804,
+      "path": "f01s008-2--c2.png",
+      "sha256": "ba2da311cacc4f1bd23e42daebc0b94142394389a62564b2160a887ef72be11f"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s008-2--c3.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1830454,
+      "path": "f01s008-2--c3.png",
+      "sha256": "5cd67a5e4c346c1bf2cd0944f896cac195de769979b0db3e5f3d894bc8e13bc4"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s013-14--c1.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 906224,
+      "path": "f01s013-14--c1.png",
+      "sha256": "23fdd36b2511a62343b81d6e38e3778153407891391e0a457d02b4ed862603ca"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s013-14--c2.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 960839,
+      "path": "f01s013-14--c2.png",
+      "sha256": "0506d884928e78973ef62883569a509a986ad324a67c37532f359cf0ef832dc3"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s013-14--c3.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1226652,
+      "path": "f01s013-14--c3.png",
+      "sha256": "880ca82dcef75969ade967adab7b2171ef72db3ebfcee5d80d8475f23934fc6b"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s026-8--c1.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 985286,
+      "path": "f01s026-8--c1.png",
+      "sha256": "47c3c9b7ee58d39ec728cf11fe4296254703a8a37397308dd1e470ec3192ff90"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s026-8--c2.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1042673,
+      "path": "f01s026-8--c2.png",
+      "sha256": "3888ac5e37038fa438c1b5018d854c4418cfe0827784031e018faf051cc780fd"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s026-8--c3.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 970073,
+      "path": "f01s026-8--c3.png",
+      "sha256": "4ca09c0a21d7251482140e61a6253e397a4ff413c12a6fe2e2fc0133a8754eab"
+    },
+    {
+      "bytes": 9493,
+      "path": "inputs.zip",
+      "sha256": "713a8002c1b085a98c7dc1fc6189e323328a2988a1f1db56328909694a03bf1b"
+    },
+    {
+      "bytes": 3903,
+      "path": "manifest.json",
+      "sha256": "fe4c05df5d9b1b82fc382348d6c3053a2711febe23479b60e4cbf5ed83cd0178"
+    },
+    {
+      "bytes": 2004,
+      "path": "progress.jsonl",
+      "sha256": "4617fc819a4a49850700cbe1ef4110366b77dc15c8a85de6702407e56e5c41a1"
+    },
+    {
+      "bytes": 671,
+      "path": "sessions.jsonl",
+      "sha256": "202d77d9a7210cff5e2eca48249bcc2677333daceca7afa2f23fdd12bb66498c"
+    }
+  ],
+  "finished_at": "2026-12-10T07:58:17+00:00",
   "gpu": "L40S",
   "job_id": "bharat-ch01-stills-f01-v7",
+  "modal_contacted_at": "2026-12-10T07:56:07+00:00",
   "pending_run_id": "bharat-ch01-stills-f01-v7#1",
   "r2_prefix": "gpu-jobs/bharat-crossroads-ch01/bharat-ch01-stills-f01-v7/run-1/",
   "requested_at": "2026-12-10T07:26:17+00:00",
+  "run": {
+    "error": null,
+    "run_id": "bharat-ch01-stills-f01-v7#1",
+    "seconds": 86.65279194599998,
+    "status": "ok",
+    "usd": 0.05870726654341498
+  },
   "running_at": "2026-12-10T07:55:50+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 86.65279194599998,
+  "status": "done",
   "title_root": "production/audiovisual/bharat-crossroads/series-ch01",
+  "usd": 0.05870726654341498,
   "worst_case_usd": 1.728302
 }
