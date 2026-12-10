@@ -1,4 +1,29 @@
 {
   "scene": "f01s023",
-  "seconds": 47.634
+  "items": [
+    {
+      "key": "f01s023-drone-3522400230",
+      "role": "drone",
+      "prompt": "original instrumental, key of D dorian, D minor, tonic D, ambient bed, sustained warm harmonium and low bowed strings holding one long D, calm, reflective, dignified, slow, free time, no melody",
+      "seed": 3522400230,
+      "duration_s": 48.858,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s023-solo-3522400231",
+      "role": "solo",
+      "prompt": "original instrumental, key of D dorian, D minor, tonic D, 54 bpm, raga-Desh-like, patriotic, calm, reflective, dignified, a soft fingerpicked acoustic guitar melody over sustained harmonium and soft strings",
+      "seed": 3522400231,
+      "duration_s": 48.858,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s023-phrase-3522400232",
+      "role": "phrase",
+      "prompt": "original instrumental, key of D dorian, D minor, tonic D, 54 bpm, a slow dignified phrase for soft strings and breathy harmonium, calm, reflective, dignified, sustained tones, raga-Desh-like",
+      "seed": 3522400232,
+      "duration_s": 48.858,
+      "lyrics": "[instrumental]"
+    }
+  ]
 }

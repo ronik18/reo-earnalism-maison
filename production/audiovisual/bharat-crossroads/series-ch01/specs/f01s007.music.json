@@ -1,4 +1,29 @@
 {
   "scene": "f01s007",
-  "seconds": 56.053
+  "items": [
+    {
+      "key": "f01s007-drone-3522400070",
+      "role": "drone",
+      "prompt": "original instrumental, key of D phrygian, D minor, tonic D, ambient bed, sustained low bowed strings and a dark harmonium holding one long D, uneasy, cold, restrained, slow, free time, no melody",
+      "seed": 3522400070,
+      "duration_s": 55.84,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s007-solo-3522400071",
+      "role": "solo",
+      "prompt": "original instrumental, key of D phrygian, D minor, tonic D, 56 bpm, raga-Desh-like, patriotic, uneasy, cold, restrained, a sparse restrained plucked acoustic guitar line over sustained low strings and a harmonium drone",
+      "seed": 3522400071,
+      "duration_s": 55.84,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s007-phrase-3522400072",
+      "role": "phrase",
+      "prompt": "original instrumental, key of D phrygian, D minor, tonic D, 56 bpm, a slow uneasy phrase for low bowed strings and breathy harmonium, uneasy, cold, restrained, sustained tones, raga-Desh-like",
+      "seed": 3522400072,
+      "duration_s": 55.84,
+      "lyrics": "[instrumental]"
+    }
+  ]
 }

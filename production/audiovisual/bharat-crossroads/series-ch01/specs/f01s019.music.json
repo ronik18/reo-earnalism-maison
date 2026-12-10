@@ -1,12 +1,29 @@
 {
-  "edges": [
-    {
-      "at_s": 998.752,
-      "dur_s": 3.0,
-      "kind": "cliffhanger_sting",
-      "scene": "f01s019"
-    }
-  ],
   "scene": "f01s019",
-  "seconds": 67.623
+  "items": [
+    {
+      "key": "f01s019-drone-3522400190",
+      "role": "drone",
+      "prompt": "original instrumental, key of D aeolian, D minor, tonic D, ambient bed, sustained dark harmonium and low bowed cellos holding one long D, mournful, sombre, elegiac, slow, free time, no melody",
+      "seed": 3522400190,
+      "duration_s": 67.351,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s019-solo-3522400191",
+      "role": "solo",
+      "prompt": "original instrumental, key of D aeolian, D minor, tonic D, 46 bpm, raga-Desh-like, patriotic, mournful, sombre, elegiac, a slow mournful tenor saxophone melody, sparse, over quiet acoustic guitar and sustained strings",
+      "seed": 3522400191,
+      "duration_s": 67.351,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s019-phrase-3522400192",
+      "role": "phrase",
+      "prompt": "original instrumental, key of D aeolian, D minor, tonic D, 46 bpm, a slow elegiac phrase for bowed strings and breathy harmonium, mournful, sombre, elegiac, sustained tones, raga-Desh-like",
+      "seed": 3522400192,
+      "duration_s": 67.351,
+      "lyrics": "[instrumental]"
+    }
+  ]
 }

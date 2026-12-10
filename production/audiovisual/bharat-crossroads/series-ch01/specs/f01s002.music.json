@@ -1,4 +1,29 @@
 {
   "scene": "f01s002",
-  "seconds": 46.248
+  "items": [
+    {
+      "key": "f01s002-drone-3522400020",
+      "role": "drone",
+      "prompt": "original instrumental, key of D mixolydian, D major, tonic D, ambient bed, sustained bright harmonium and warm bowed strings holding one long D, hopeful, awakening, warm, slow, free time, no melody",
+      "seed": 3522400020,
+      "duration_s": 46.171,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s002-solo-3522400021",
+      "role": "solo",
+      "prompt": "original instrumental, key of D mixolydian, D major, tonic D, 66 bpm, raga-Desh-like, patriotic, hopeful, awakening, warm, an expressive hopeful tenor saxophone melody over acoustic guitar, harmonium and very soft tabla",
+      "seed": 3522400021,
+      "duration_s": 46.171,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s002-phrase-3522400022",
+      "role": "phrase",
+      "prompt": "original instrumental, key of D mixolydian, D major, tonic D, 66 bpm, a rising dignified phrase for warm strings and breathy harmonium, hopeful, awakening, warm, sustained tones, raga-Desh-like",
+      "seed": 3522400022,
+      "duration_s": 46.171,
+      "lyrics": "[instrumental]"
+    }
+  ]
 }
