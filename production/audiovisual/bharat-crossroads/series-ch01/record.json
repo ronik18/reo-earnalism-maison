@@ -289511,6 +289511,20 @@
       },
       "path": "film_clips/bharat-ch01-depth-f01-c5/depth/f01s026-9.depth.png",
       "sha256": "b97004d39084e9262a38e4c0293d0adba6d8c34a2a31d9b13623e0aef15ffcd7"
+    },
+    {
+      "bytes": 29873,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.5333333333333332,
+        "inputs_zip": "jobs/music-752446dd/inputs.zip",
+        "job_id": "music-752446dd",
+        "job_kind": "music",
+        "manifest": "jobs/music-752446dd/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/music-752446dd/music.ipynb",
+      "sha256": "af46f94baad7784d0d2311db8921dca5a4796165d31546287d21dea5b730ef4b"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -303002,6 +303016,52 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-10T04:44:04.182642+00:00",
+      "detail": {
+        "by": "root (re-bind of the owner's recorded decision)",
+        "chosen": null,
+        "proposal_sha256": "0b06f5b3a7de896bbc03ff05c548716fedf8538558d066b628765c4f14b3780f",
+        "quote": "We already decided the voice to be \"Magellan-Deep-Documentary-Narrator\". (owner, 7 Dec 2026; the cast is unchanged, only its bound style-pack hash changed when the owner re-confirmed the style pack on 8 Dec 2026)",
+        "roster_path": "/home/user/reo-earnalism-maison/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+        "slot": "cast"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T04:44:23.427941+00:00",
+      "detail": {
+        "by": "root (owner-delegated)",
+        "chosen": "ace-step",
+        "proposal_sha256": "a8953c23bf74eae3cd14f1088ed3887f1e22e525d1506f3c6de991d1e4550b32",
+        "quote": "Use your own Saxophone or acoustic instrumental Background score generation capability to create and use the instrumentals for the patriotic songs. There should be no copyright needed.",
+        "slot": "score_arc"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-10T04:44:39.585091+00:00",
+      "detail": {
+        "forecast_units": 1.5333333333333332,
+        "job_id": "music-752446dd",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T04:44:39.822157+00:00",
+      "detail": {
+        "job_id": "music-752446dd",
+        "kind": "music",
+        "scene": "f01s001",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../../allowance-ledger.json",

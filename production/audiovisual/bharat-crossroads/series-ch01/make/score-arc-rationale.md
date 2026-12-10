@@ -44,3 +44,17 @@ paragraph; and nothing that fights the voice.
 
 Edge cues unchanged (recap bed 13 s, cliffhanger sting 3 s, end sting 5 s).
 Not a licence or rights clearance: the render is our own synthesis from the CC0 VCSL piano and harp samples.
+
+---
+## Update, 10 Dec 2026: route ace-step (generated acoustic instrumentals), arc sha a8953c23…
+
+Owner: "Use your own Saxophone or acoustic instrumental Background score generation capability to create and use the
+instrumentals for the patriotic songs. There should be no copyright needed." Copyright sits in the tune, so the prompts
+ask for ORIGINAL instrumentals in the idiom and never name a song, artist or film; the quoted-tune slots stay empty.
+
+Four cue banks (all D, so one bank serves every scene of its mood; a scene's cue loops the bank's stems with equal-power
+crossfades): **awake** D mixolydian 66 (f01s002, 014, 015; tenor sax lead, guitar, harmonium, soft tabla), **grave** D aeolian
+46 (003, 011, 013, 018, 019, 020, 024, 025; slow tenor sax, guitar, strings), **tense** D phrygian 56 (005, 007, 010, 012,
+017; guitar, low strings, harmonium drone, restrained), **neutral** D dorian 54 (001, 004, 006, 008, 009, 016, 021,
+022, 023, 026; soft sax or guitar over harmonium and strings). Cost on the current ESTIMATE rates: per-scene jobs US$32.83;
+banks US$3.20 staged (neutral 3 items US$1.26, then 9 items US$1.94), US$2.27 in one 12-item job.

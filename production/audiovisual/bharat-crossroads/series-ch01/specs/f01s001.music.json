@@ -1,4 +1,29 @@
 {
   "scene": "f01s001",
-  "seconds": 75.215
+  "items": [
+    {
+      "key": "f01s001-drone-3522336242",
+      "role": "drone",
+      "prompt": "original instrumental ambient bed: sustained warm harmonium and low bowed strings holding a D drone, no melody, no percussion, slow and dignified, reflective, no vocals",
+      "seed": 3522336242,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s001-solo-3522336243",
+      "role": "solo",
+      "prompt": "original instrumental: a soft warm tenor saxophone melody, raga-Desh-like, patriotic and reflective, over fingerpicked acoustic guitar and harmonium, D dorian, 54 bpm, no drums, no vocals",
+      "seed": 3522336243,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    },
+    {
+      "key": "f01s001-phrase-3522336244",
+      "role": "phrase",
+      "prompt": "original instrumental: a slow dignified phrase for warm strings and harmonium, raga-Desh-like, reflective, D dorian, 54 bpm, no percussion, no vocals",
+      "seed": 3522336244,
+      "duration_s": 80.0,
+      "lyrics": "[instrumental]"
+    }
+  ]
 }

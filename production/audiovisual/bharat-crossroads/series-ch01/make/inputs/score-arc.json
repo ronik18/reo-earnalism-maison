@@ -2,7 +2,7 @@
   "bound": {
     "cast": null,
     "plan": "eff7e2e6e4f62a7bd404746e6068180a9c723d255c597ce74bebbfd9472bc1ca",
-    "style_pack": "622333dcd5901e215e6543e02beb4320d475615a585ad057896384c83f674445"
+    "style_pack": "5d4d6a2d9d18241dc476b0c7c1a30bfe12b47862bc35bab11317be77c9bbf78a"
   },
   "decision": null,
   "edges": {
@@ -28,13 +28,13 @@
     "tempo_bpm": 54,
     "tonic": "D"
   },
-  "prompt_anchor": "slow piano and harp over a low drone, grave and measured; the leitmotif is a raga-Desh contour (an original theme, not a quoted song)",
-  "route": "vcsl",
+  "prompt_anchor": "original instrumental, tenor saxophone and acoustic guitar with harmonium, strings and soft tabla, raga-Desh-like, patriotic and reflective, no vocals",
+  "route": "ace-step",
   "scenes": {
     "f01s001": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone",
+        "instrumentation": "acoustic guitar and harmonium with soft strings",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"
@@ -43,7 +43,7 @@
     "f01s002": {
       "mood": "happy",
       "palette": {
-        "instrumentation": "piano and harp, rising, the raga-Desh colour",
+        "instrumentation": "tenor saxophone lead with acoustic guitar, harmonium and soft tabla",
         "mode": "mixolydian",
         "tempo_bpm": 66,
         "tonic": "D"
@@ -52,16 +52,16 @@
     "f01s003": {
       "mood": "sad",
       "palette": {
-        "instrumentation": "low piano, sparse, held drone",
-        "mode": "phrygian",
-        "tempo_bpm": 48,
-        "tonic": "A"
+        "instrumentation": "slow tenor saxophone with acoustic guitar and strings",
+        "mode": "aeolian",
+        "tempo_bpm": 46,
+        "tonic": "D"
       }
     },
     "f01s004": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone",
+        "instrumentation": "acoustic guitar and harmonium with soft strings",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"
@@ -70,16 +70,16 @@
     "f01s005": {
       "mood": "fear",
       "palette": {
-        "instrumentation": "low piano, tense pulse, held drone",
+        "instrumentation": "acoustic guitar, low strings and a harmonium drone",
         "mode": "phrygian",
-        "tempo_bpm": 60,
-        "tonic": "A"
+        "tempo_bpm": 56,
+        "tonic": "D"
       }
     },
     "f01s006": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "piano with soft harp",
+        "instrumentation": "acoustic guitar and harmonium with soft strings",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"
@@ -88,88 +88,88 @@
     "f01s007": {
       "mood": "fear",
       "palette": {
-        "instrumentation": "low piano, tense pulse, held drone",
+        "instrumentation": "acoustic guitar, low strings and a harmonium drone",
         "mode": "phrygian",
-        "tempo_bpm": 58,
-        "tonic": "A"
+        "tempo_bpm": 56,
+        "tonic": "D"
       }
     },
     "f01s008": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "piano with soft harp",
+        "instrumentation": "acoustic guitar and harmonium with soft strings",
         "mode": "dorian",
-        "tempo_bpm": 52,
+        "tempo_bpm": 54,
         "tonic": "D"
       }
     },
     "f01s009": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "piano and harp, open",
-        "mode": "mixolydian",
-        "tempo_bpm": 60,
-        "tonic": "G"
+        "instrumentation": "acoustic guitar and harmonium with soft strings",
+        "mode": "dorian",
+        "tempo_bpm": 54,
+        "tonic": "D"
       }
     },
     "f01s010": {
       "mood": "fear",
       "palette": {
-        "instrumentation": "low piano, thin, held drone",
+        "instrumentation": "acoustic guitar, low strings and a harmonium drone",
         "mode": "phrygian",
-        "tempo_bpm": 52,
-        "tonic": "A"
+        "tempo_bpm": 56,
+        "tonic": "D"
       }
     },
     "f01s011": {
       "mood": "sad",
       "palette": {
-        "instrumentation": "low piano, sparse, held drone",
+        "instrumentation": "slow tenor saxophone with acoustic guitar and strings",
         "mode": "aeolian",
-        "tempo_bpm": 48,
+        "tempo_bpm": 46,
         "tonic": "D"
       }
     },
     "f01s012": {
       "mood": "fear",
       "palette": {
-        "instrumentation": "low piano, thin, held drone",
+        "instrumentation": "acoustic guitar, low strings and a harmonium drone",
         "mode": "phrygian",
-        "tempo_bpm": 52,
-        "tonic": "A"
+        "tempo_bpm": 56,
+        "tonic": "D"
       }
     },
     "f01s013": {
       "mood": "sad",
       "palette": {
-        "instrumentation": "low piano, sparse, held drone",
+        "instrumentation": "slow tenor saxophone with acoustic guitar and strings",
         "mode": "aeolian",
-        "tempo_bpm": 50,
+        "tempo_bpm": 46,
         "tonic": "D"
       }
     },
     "f01s014": {
       "mood": "happy",
       "palette": {
-        "instrumentation": "piano and harp, flowing",
-        "mode": "ionian",
-        "tempo_bpm": 60,
-        "tonic": "G"
+        "instrumentation": "tenor saxophone lead with acoustic guitar, harmonium and soft tabla",
+        "mode": "mixolydian",
+        "tempo_bpm": 66,
+        "tonic": "D"
       }
     },
     "f01s015": {
-      "mood": "surprise",
+      "mood": "happy",
       "palette": {
-        "instrumentation": "piano and harp, decisive",
+        "instrumentation": "tenor saxophone lead with acoustic guitar, harmonium and soft tabla",
         "mode": "mixolydian",
         "tempo_bpm": 66,
-        "tonic": "G"
+        "tonic": "D"
       }
     },
     "f01s016": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone",
+        "instrumentation": "acoustic guitar and harmonium with soft strings",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"
@@ -178,16 +178,16 @@
     "f01s017": {
       "mood": "fear",
       "palette": {
-        "instrumentation": "low piano, cold, held drone",
+        "instrumentation": "acoustic guitar, low strings and a harmonium drone",
         "mode": "phrygian",
         "tempo_bpm": 56,
-        "tonic": "A"
+        "tonic": "D"
       }
     },
     "f01s018": {
       "mood": "sad",
       "palette": {
-        "instrumentation": "low piano, slow, held drone",
+        "instrumentation": "slow tenor saxophone with acoustic guitar and strings",
         "mode": "aeolian",
         "tempo_bpm": 46,
         "tonic": "D"
@@ -196,16 +196,16 @@
     "f01s019": {
       "mood": "sad",
       "palette": {
-        "instrumentation": "low piano, very slow, held drone",
+        "instrumentation": "slow tenor saxophone with acoustic guitar and strings",
         "mode": "aeolian",
-        "tempo_bpm": 44,
+        "tempo_bpm": 46,
         "tonic": "D"
       }
     },
     "f01s020": {
       "mood": "sad",
       "palette": {
-        "instrumentation": "low piano, slow, held drone",
+        "instrumentation": "slow tenor saxophone with acoustic guitar and strings",
         "mode": "aeolian",
         "tempo_bpm": 46,
         "tonic": "D"
@@ -214,7 +214,7 @@
     "f01s021": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "piano with soft harp",
+        "instrumentation": "acoustic guitar and harmonium with soft strings",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"
@@ -223,7 +223,7 @@
     "f01s022": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "piano with soft harp",
+        "instrumentation": "acoustic guitar and harmonium with soft strings",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"
@@ -232,16 +232,16 @@
     "f01s023": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "piano and harp, open",
-        "mode": "mixolydian",
-        "tempo_bpm": 58,
-        "tonic": "G"
+        "instrumentation": "acoustic guitar and harmonium with soft strings",
+        "mode": "dorian",
+        "tempo_bpm": 54,
+        "tonic": "D"
       }
     },
     "f01s024": {
       "mood": "sad",
       "palette": {
-        "instrumentation": "low piano, slow, held drone",
+        "instrumentation": "slow tenor saxophone with acoustic guitar and strings",
         "mode": "aeolian",
         "tempo_bpm": 46,
         "tonic": "D"
@@ -250,16 +250,16 @@
     "f01s025": {
       "mood": "sad",
       "palette": {
-        "instrumentation": "low piano, very slow, held drone",
+        "instrumentation": "slow tenor saxophone with acoustic guitar and strings",
         "mode": "aeolian",
-        "tempo_bpm": 44,
+        "tempo_bpm": 46,
         "tonic": "D"
       }
     },
     "f01s026": {
       "mood": "calm",
       "palette": {
-        "instrumentation": "low piano with held drone, unresolved",
+        "instrumentation": "acoustic guitar and harmonium with soft strings",
         "mode": "dorian",
         "tempo_bpm": 54,
         "tonic": "D"

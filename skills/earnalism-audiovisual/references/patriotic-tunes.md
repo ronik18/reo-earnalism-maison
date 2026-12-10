@@ -28,3 +28,11 @@ last quarter an octave lower and twice as slow; the drone is unchanged. The scen
 Unverified from a primary source: a May 2026 report of a Supreme Court direction on the anthem in cinemas, and a 2026
 amendment to the Prevention of Insults to National Honour Act protecting Vande Mataram. Check both before any use of
 either song.
+
+## Generated acoustic route (owner, 10 Dec 2026)
+
+Copyright is in the TUNE, not the performer or the synthesiser: a generated rendition of Ravi Shankar's Sare Jahan Se
+tune or Hemant Kumar's Vande Mataram still copies that tune. A generated score therefore asks for ORIGINAL instrumentals
+in the idiom (tenor saxophone lead, acoustic guitar, harmonium or strings, soft tabla; raga-Desh-like, patriotic,
+reflective; no vocals) and never names a song, artist or film in a prompt. A quoted tune still needs a verified
+public-domain notation (the `tune` field above).
