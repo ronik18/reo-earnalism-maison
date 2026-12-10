@@ -228,8 +228,8 @@ class HostedTests(unittest.TestCase):
         self.assertEqual(self.credits.read_bytes(), before)
 
     def test_a_new_vidiq_model_imports_end_to_end_at_its_own_size_and_leaves_the_old_receipt_keys(self):
-        """seedance-2.5 (vidIQ, 720p, 1280x720; accepted 9 Dec 2026) through the whole command. The non-vidIQ tools are
-        covered at unit level in HostedToolsTests: cmd_import_hosted still reads r["vidiq_job_id"] and hosted.PROVIDER."""
+        """seedance-2.5 (vidIQ, 720p, 1280x720; accepted 9 Dec 2026) through the whole command. A non-vidIQ provider goes
+        through the same command in the next test."""
         self.approve(res="1280x720")
         clip = self.d / "clips" / "seed.mp4"
         lavfi(clip, size="1280x720")
@@ -246,6 +246,50 @@ class HostedTests(unittest.TestCase):
         self.assertEqual([(x["provider"], x["model"], x["credits"], x["month"]) for x in rows],
                          [("vidIQ", "seedance-2.5", 220, "2026-12")])
         self.assertIn("220 vidIQ credits", (self.root / "decisions.jsonl").read_text())
+
+    def test_a_non_vidiq_provider_imports_end_to_end_with_its_own_provider_job_id_and_credit_unit(self):
+        """veo-3.1-lite-el (ElevenLabs credits, 720p, 1280x720; 10 Dec 2026) through the whole command: the receipt, the
+        credit row, the licence and the decision row name ElevenLabs and its job id, never vidIQ, and no vidiq_job_id
+        key is written for it."""
+        self.approve(res="1280x720")
+        clip = self.d / "clips" / "el.mp4"
+        lavfi(clip, size="1280x720")
+        self.write_spec(self.entry(provider="ElevenLabs", model="veo-3.1-lite-el", resolution="720p", file="clips/el.mp4",
+                                   sha256=sha(clip), job_id="elgen_test0001", credits=2424))
+        code, out = self.go(now=NOW9)
+        self.assertEqual(code, 0, out)
+        self.assertIn("ElevenLabs job elgen_test0001", out)
+        self.assertNotIn("vidIQ job", out)
+        rec = Record.load(self.root)
+        job = next(j for j in cli._jobs(rec) if j["adopted"] and j["kind"] == "film_clips")
+        doc = json.loads(job["adoption"].read_text())
+        r = doc["binding"]["hosted"]["1"]
+        self.assertEqual((r["provider"], r["model"], r["resolution"], r["job_id"], r["credits"]),
+                         ("ElevenLabs", "veo-3.1-lite-el", "720p", "elgen_test0001", 2424))
+        self.assertNotIn("vidiq_job_id", r)
+        self.assertEqual(r["source"]["size"], "1280x720")
+        lic = doc["binding"]["clips"]["1"]["licence"]
+        self.assertEqual(lic["licence"], "hosted-terms")
+        self.assertIn("ElevenLabs", json.dumps(lic))
+        rows = json.loads(self.credits.read_text())["rows"]
+        self.assertEqual([(x["provider"], x["model"], x["job_id"], x["credits"], x["month"]) for x in rows],
+                         [("ElevenLabs", "veo-3.1-lite-el", "elgen_test0001", 2424, "2026-12")])
+        dec = [json.loads(x) for x in (self.root / "decisions.jsonl").read_text().splitlines()]
+        self.assertEqual((len(dec), dec[0]["kind"], dec[0]["scene"]), (1, "hosted", self.sid))
+        self.assertIn("2424 ElevenLabs credits", dec[0]["what"])
+        self.assertNotIn("vidIQ credits", dec[0]["what"].split("ElevenLabs")[0])
+        self.assertIn("elgen_test0001", json.dumps(dec[0]))
+        # the film reads it through the ordinary clip path, like a vidIQ clip
+        key = f"{self.sid}-1h"
+        items = cli._film_clip_items(rec, "film-01")
+        self.assertEqual(film.pick_wan_clips([c["item"] for c in items.values()], self.sid, 1), [key])
+        # a provider that does not belong to the model is refused and nothing is written for it
+        self.credits.unlink()
+        self.write_spec(self.entry(provider="vidIQ", model="veo-3.1-lite-el", resolution="720p", file="clips/el.mp4",
+                                   sha256=sha(clip), job_id="elgen_test0002", credits=2424))
+        code, out = self.go(now=NOW9)
+        self.assertEqual(code, 2, out)
+        self.assertIn("provider", out)
 
     def test_hosted_clip_is_not_adoptable_by_the_adopt_command_and_not_a_derived_language_media(self):
         (self.d / "adopt2.json").write_text(json.dumps({"scene": self.sid, "sources": {}, "clips": {
