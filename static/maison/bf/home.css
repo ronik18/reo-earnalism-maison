@@ -100,6 +100,37 @@
 .bfh-wall-grid li:nth-child(4n+5){margin-top:12px}
 .bfh-wall-soon{display:flex;gap:32px;flex-wrap:wrap}.bfh-wall-grid.bfh-wall-soon li{width:min(220px,44%);margin:0}
 
+/* learning series shelf: reading guides on a bookcloth band */
+.bfh-learn{padding:88px 0 96px}
+.bfh-learn .bfh-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end}
+.bfh-learn-head{grid-column:1;grid-row:1}
+.bfh-learn-all{grid-column:2;grid-row:1;align-self:end}
+.bfh-learn-intro,.bfh-learn-row,.bfh-learn-note{grid-column:1/-1}
+.bfh .bfh-learn h2{margin:0;font-size:clamp(2.25rem,4.5vw,3.75rem);color:var(--h-paper)}
+.bfh .bfh-learn-intro{max-width:56ch;margin:24px 0 32px;color:var(--h-paper)}
+.bfh-learn-row{display:grid;grid-auto-flow:column;grid-auto-columns:min(220px,calc((100% - 5*24px)/6));gap:24px;align-items:start;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:8px;margin-inline:-8px;padding:10px 8px 18px}
+.bfh-learn-row>li{scroll-snap-align:start;min-width:0}
+.bfh-learn-card{display:block;min-height:44px;text-decoration:none;color:inherit}
+.bfh .bfh-learn-card:focus-visible{outline:3px solid var(--h-gold-on);outline-offset:6px}
+.bfh-learn-art{position:relative;display:block}
+.bfh-learn-art img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.bfh-learn-tags{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.bfh-learn-count,.bfh-learn-free{display:inline-block;padding:3px 8px;font:600 .8125rem/1.3 var(--h-ui);letter-spacing:.01em}
+.bfh-learn-count{background:rgba(58,12,24,.9);color:var(--h-paper);border:1px solid rgba(233,210,154,.55)}
+.bfh-learn-free{background:var(--h-foil);color:var(--h-ink)}
+.bfh-learn-card .t{display:block;overflow-wrap:anywhere;margin-top:14px;font:500 1.125rem/1.3 var(--h-display);color:var(--h-paper)}
+.bfh-learn-card .t[lang=bn]{font-family:var(--h-bn);font-size:1rem;line-height:1.5}
+.bfh-learn-card .a{display:block;font-size:.875rem;color:var(--h-gold-on)}
+.bfh-learn-card .bfh-ph .t{margin:0;color:var(--h-gold-on)}
+.bfh-learn-card .bfh-ph{box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.bfh-learn-soon{overflow:visible;pointer-events:none}
+.bfh-learn-ghost .bfh-ph{border-style:dashed;box-shadow:none;opacity:.75}
+.bfh .bfh-learn-note{margin-top:8px;color:var(--h-gold-on);font-style:italic}
+@media (prefers-reduced-motion:no-preference){
+  .bfh-learn-art{transition:transform .2s}
+  .bfh-learn-card:hover .bfh-learn-art,.bfh-learn-card:focus-visible .bfh-learn-art{transform:translateY(-4px)}
+}
+
 /* essay */
 .bfh-essay{padding:104px 0}
 .bfh-essay-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:56px}
@@ -162,7 +193,7 @@
 }
 @media (max-width:600px){
   .bfh{font-size:1rem}
-  .bfh-wall,.bfh-essay,.bfh-ways,.bfh-steps,.bfh-cta{padding-block:64px}
+  .bfh-wall,.bfh-learn,.bfh-essay,.bfh-ways,.bfh-steps,.bfh-cta{padding-block:64px}
   .bfh-btn{width:100%}
   .bfh .bfh-excerpt{font-size:1.1875rem}
   .bfh-shelf-art{gap:14px}
@@ -172,6 +203,15 @@
   .bfh-wall-grid li:first-child{grid-column:auto;grid-row:auto}
   .bfh-wall-grid li:nth-child(n+9){display:none}
   .bfh-wall-soon{display:flex;overflow:visible;margin-inline:0;padding-inline:0}
+}
+@media (max-width:1024px){
+  .bfh-learn-row{grid-auto-columns:180px;scroll-snap-type:x proximity}
+}
+@media (max-width:700px){
+  .bfh-learn .bfh-wrap{grid-template-columns:minmax(0,1fr)}
+  .bfh-learn-all{grid-column:1;grid-row:auto;justify-self:start;align-self:start;margin-top:8px}
+  .bfh-learn-row{grid-auto-columns:min(70vw,280px);gap:16px;margin-inline:calc(var(--h-gutter)*-1);padding-inline:var(--h-gutter);scroll-padding-inline:var(--h-gutter);scroll-snap-type:x mandatory}
+  .bfh-learn-soon{grid-auto-columns:minmax(0,44%);overflow:visible;margin-inline:0;padding-inline:0}
 }
 @media (max-width:359px){.bfh .bfh-h1{font-size:2.5rem}}
 @media (prefers-reduced-motion:reduce){.bfh *{transition:none!important}}

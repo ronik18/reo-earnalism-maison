@@ -66,11 +66,29 @@
   <p class="bfh-intro">A spare moment can become a doorway. Pick up a story on the page, hear it told in a quiet voice, or learn one idea at a time.</p>
   <div class="bfh-way"><p class="bfh-k"><small>01</small>Read</p><p>Pages that turn like paper, with highlights, notes and bookmarks that follow you.</p><a class="bfh-link" href="{% url 'web:explore' ui_locale %}?format=reader">Open a classic</a></div>
   <div class="bfh-way"><p class="bfh-k"><small>02</small>Listen</p><p>Stories told aloud, chapter by chapter, with speed control and a sleep timer.</p><a class="bfh-link" href="{% url 'web:explore' ui_locale %}?format=audio">Enter the listening room</a></div>
-  <div class="bfh-way"><p class="bfh-k"><small>03</small>Learn</p><p>Knowledge series of short video lessons with subtitles, notes and a quick check.</p><a class="bfh-link" href="{% url 'web:series' ui_locale %}">See the series</a></div>
+  <div class="bfh-way"><p class="bfh-k"><small>03</small>Learn</p><p>Reading guides that take you through a classic one lesson at a time, with notes and a quick check. Video lessons are on the way.</p><a class="bfh-link" href="{% url 'web:learn' ui_locale %}">See the learning series</a></div>
+</div></section>
+
+<section class="bfh-band bfh-learn" aria-labelledby="h-learn"><div class="bfh-wrap">
+  <div class="bfh-learn-head"><p class="bfh-eyebrow">Learning series</p><h2 id="h-learn">Learn one idea at a time.</h2><span class="bfh-matra bfh-matra-lg"></span></div>
+  <p class="bfh-learn-intro">Free reading guides. Pick a series and take it one lesson at a time.</p>
+  {% if learn_cards %}
+  <ul class="bfh-learn-row" tabindex="0" aria-label="Learning series, scrolls sideways on small screens">{% for card in learn_cards %}<li><a class="bfh-learn-card" href="{{ card.url }}">
+    <span class="bfh-learn-art">{% if card.cover %}{% with srcset=card.cover.url|cover_srcset:"160,320,480" %}<img src="{{ card.cover.url|cover_src:320 }}"{% if srcset %} srcset="{{ srcset }}" sizes="(max-width: 700px) 70vw, 180px"{% endif %} alt="{{ card.cover.alt }}" width="320" height="480" loading="lazy" decoding="async">{% endwith %}{% else %}<span class="bfh-ph {% if card.locale == 'bn' %}bn{% endif %}" aria-hidden="true" lang="{{ card.locale }}"><span class="t">{{ card.title }}</span></span>{% endif %}
+      <span class="bfh-learn-tags"><span class="bfh-learn-count">{{ card.lesson_count }} lesson{{ card.lesson_count|pluralize }}</span>{% if card.free %}<span class="bfh-learn-free">Free</span>{% endif %}</span></span>
+    <span class="t" lang="{{ card.locale }}">{{ card.title }}</span><span class="a">{% if card.locale == 'bn' %}Bengali{% else %}English{% endif %}</span></a></li>{% endfor %}</ul>
+  {% else %}
+  <ul class="bfh-learn-row bfh-learn-soon" aria-hidden="true">
+    <li class="bfh-learn-ghost"><span class="bfh-learn-art"><span class="bfh-ph"><span class="t">Learning series</span><span class="rule"></span><span class="a">Arriving soon</span></span></span></li>
+    <li class="bfh-learn-ghost"><span class="bfh-learn-art"><span class="bfh-ph"><span class="t">Learning series</span><span class="rule"></span><span class="a">Arriving soon</span></span></span></li>
+  </ul>
+  <p class="bfh-learn-note">Learning series · Arriving soon</p>
+  {% endif %}
+  <a class="bfh-link bfh-learn-all" href="{% url 'web:learn' ui_locale %}">See every series</a>
 </div></section>
 
 <section class="bfh-steps" aria-labelledby="h-steps"><div class="bfh-wrap bfh-steps-grid">
-  <div class="bfh-lead"><p class="bfh-eyebrow">Knowledge series · Coming soon</p><h2 id="h-steps">One short step at a time.</h2><span class="bfh-matra bfh-matra-sm"></span></div>
+  <div class="bfh-lead"><p class="bfh-eyebrow">Video lessons · Coming soon</p><h2 id="h-steps">One short step at a time.</h2><span class="bfh-matra bfh-matra-sm"></span></div>
   <ol><li><b>Watch a short lesson</b><p>Adjustable speed, subtitles, and a transcript you can search.</p></li><li><b>Read the notes</b><p>Highlight what matters and keep it in your Vault.</p></li><li><b>Check what stuck</b><p>A few questions, with an explanation after each answer.</p></li><li><b>Carry on later</b><p>Your progress follows you to every device you sign in to.</p></li></ol>
 </div></section>
 
