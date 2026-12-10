@@ -410,13 +410,12 @@
       "end": 55.968,
       "framing": "top-down close",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.05,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both",
-        "flat": true
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "a sable brush laying the first band of warm ochre wash along the edge of a small cold-grey coastal enclave on the plain unlettered hand-inked map of the subcontinent, warm aged paper, ink-blue linework, brass, soft north daylight",
       "bible_refs": [],
@@ -429,6 +428,7 @@
       },
       "layer": "present",
       "transition_in": "cut",
+      "hosted_res": "1920x1080",
       "plants": [
         3
       ]
@@ -600,18 +600,19 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
-    "hosted_shots": 1,
+    "hosted_shots": 2,
     "sketch_shots": 1
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-10T06:49:22+00:00",
-    "reviewer": "independent reviewer 2 (read-only, scenes 14-26)",
-    "plan_sha256": "ab1692242056142e5b353487f95c812811177b8a6a4a08a4563a43378d9054b4",
-    "input_sha256": "db40636a41a06c7899859ed751f0c356c3cc7035f18972e0fa757338187eead4",
+    "at": "2026-12-10T15:02:01+00:00",
+    "reviewer": "independent reviewer 3 (read-only Explore agent, 10 Dec: hosted conversion of scenes 10-26, only camera removed and motion/hosted_res added; shot lengths fit clips)",
+    "plan_sha256": "3d594bd2017de3e97da43ea614d41a96ba9b719ebea3e89f6a2e0d964156b64c",
+    "input_sha256": "adeb4b04b9cded717c773c8af0c48faa4f6417696ae64708c1ecb5b3f78b45cc",
     "wan_shots": [],
     "hosted_shots": [
-      6
+      6,
+      17
     ],
     "sketch_shots": [
       12

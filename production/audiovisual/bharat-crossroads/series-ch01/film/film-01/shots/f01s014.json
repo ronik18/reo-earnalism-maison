@@ -159,13 +159,12 @@
       "end": 23.319,
       "framing": "aerial wide",
       "camera": {
-        "move": "pull_out",
-        "zoom": -0.05,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both",
-        "zoom0": 1.17
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "a wide braided river winding through barren brown mountains under a hazy sky seen from high above, teal water, ochre gravel banks",
       "bible_refs": [],
@@ -175,7 +174,8 @@
         "music": "low drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 8,
@@ -183,12 +183,12 @@
       "end": 26.16,
       "framing": "wide",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": -0.03,
-        "ease": "both"
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "a stone canal headworks on the Punjab plains, a row of iron sluice gates letting water into a narrow irrigation canal between green wheat fields, morning light",
       "bible_refs": [],
@@ -200,7 +200,8 @@
         "music": "low drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 9,
@@ -492,19 +493,21 @@
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 0.611,
-    "hosted_shots": 1,
+    "hosted_shots": 3,
     "sketch_shots": 1
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-10T06:49:22+00:00",
-    "reviewer": "independent reviewer 2 (read-only, scenes 14-26)",
-    "plan_sha256": "dad0fd6cd4581aa72f9ec75b644281f36d6b0baa3bf4d83f9c31b2c4fa0cb81a",
-    "input_sha256": "8f951c6c9551dd4b7713aa7686ead9177bb9365210c8b603f2b8710355ab5ae7",
+    "at": "2026-12-10T15:02:17+00:00",
+    "reviewer": "independent reviewer 3 (read-only Explore agent, 10 Dec: hosted conversion of scenes 10-26, only camera removed and motion/hosted_res added; shot lengths fit clips)",
+    "plan_sha256": "ba46323c7dcd7f021745287a3aa4aafb019c952cb6710a750f79e38093aa7cb5",
+    "input_sha256": "d05c2a354401d5d0005937f47e30d62d993010aaa4924e301b6f81008cbcf76c",
     "wan_shots": [
       12
     ],
     "hosted_shots": [
+      7,
+      8,
       13
     ],
     "sketch_shots": [

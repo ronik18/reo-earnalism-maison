@@ -388,14 +388,7 @@
    ],
    "subject": "a sable brush laying the first band of warm ochre wash along the edge of a small cold-grey coastal enclave on the plain unlettered hand-inked map of the subcontinent, warm aged paper, ink-blue linework, brass, soft north daylight",
    "framing": "top-down close",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.05,
-    "pan_x": 0.0,
-    "ease": "both",
-    "flat": true
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -408,7 +401,8 @@
    "plants": [
     3
    ],
-   "cut_at": 51.965
+   "cut_at": 51.965,
+   "hosted_res": "1920x1080"
   },
   {
    "beats": [

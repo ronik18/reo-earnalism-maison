@@ -614,7 +614,8 @@ class HostedTests(unittest.TestCase):
 ALL_MODELS = {"minimax-h3": ("vidIQ", "768p", "1344x768"), "veo-3.1-lite": ("vidIQ", "720p", "1280x720"),
               "veo-3.1-fast": ("vidIQ", "720p", "1280x720"), "seedance-2.5": ("vidIQ", "720p", "1280x720"),
               "kling-4": ("ElevenLabs", "1080p", "1920x1080"), "veo-3.1": ("ElevenLabs", "720p", "1280x720"),
-              "runway-gen4.5": ("ElevenLabs", "720p", "1280x720"), "canva-create-video": ("Canva", "720p", "1280x720"),
+              "runway-gen4.5": ("ElevenLabs", "720p", "1280x720"),
+              "veo-3.1-lite-el": ("ElevenLabs", "720p", "1280x720"), "canva-create-video": ("Canva", "720p", "1280x720"),
               "blender-local": ("Blender (local)", "720p", "1280x720")}
 
 

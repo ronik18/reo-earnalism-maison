@@ -15,21 +15,15 @@
    ],
    "subject": "a broad empty New Delhi avenue at dusk, scattered white flower petals on the road, the domes of Raisina Hill dark against a deep blue sky, stillness",
    "framing": "wide",
-   "motion": "glide",
-   "camera": {
-    "move": "pull_out",
-    "zoom": -0.05,
-    "pan_x": 0.0,
-    "ease": "both",
-    "zoom0": 1.17
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
     "sfx": [],
     "music": "low drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [

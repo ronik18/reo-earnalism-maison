@@ -32,12 +32,12 @@
       "end": 8.316,
       "framing": "wide",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": 0.05,
-        "ease": "both"
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "a vast crowd dressed in white seen from far behind lining a broad New Delhi avenue, a slow procession far ahead in the haze, grey morning light",
       "bible_refs": [
@@ -51,7 +51,8 @@
         "music": "lament"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1920x1080"
     },
     {
       "n": 3,
@@ -274,17 +275,6 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
-    "hosted_shots": 1
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-10T06:49:26+00:00",
-    "reviewer": "independent reviewer 2 (read-only, scenes 14-26)",
-    "plan_sha256": "07ecb394f0093009447385438b04a959ecad40a9e50a24a29dc3eb272f15db1e",
-    "input_sha256": "87670ba799dc5eded21155919512f1b01a5b4f3985345e6d909c456f76a2c39d",
-    "wan_shots": [],
-    "hosted_shots": [
-      9
-    ]
+    "hosted_shots": 2
   }
 }

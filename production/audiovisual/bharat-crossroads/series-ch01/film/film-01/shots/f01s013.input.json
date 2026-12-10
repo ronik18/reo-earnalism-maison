@@ -85,14 +85,7 @@
    ],
    "subject": "the Suez Canal at dawn seen from its desert bank, a line of cargo ships moving in file along the straight channel, warm ochre sand and a pale teal sky",
    "framing": "extreme wide",
-   "motion": "glide",
-   "camera": {
-    "move": "pull_out",
-    "zoom": -0.05,
-    "pan_x": 0.0,
-    "ease": "both",
-    "zoom0": 1.12
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -102,7 +95,8 @@
     ],
     "music": "low drone"
    },
-   "cut_at": 14.006
+   "cut_at": 14.006,
+   "hosted_res": "1280x720"
   },
   {
    "beats": [

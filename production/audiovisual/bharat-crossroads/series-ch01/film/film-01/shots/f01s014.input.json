@@ -152,21 +152,15 @@
    ],
    "subject": "a wide braided river winding through barren brown mountains under a hazy sky seen from high above, teal water, ochre gravel banks",
    "framing": "aerial wide",
-   "motion": "glide",
-   "camera": {
-    "move": "pull_out",
-    "zoom": -0.05,
-    "pan_x": 0.0,
-    "ease": "both",
-    "zoom0": 1.17
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
     "sfx": [],
     "music": "low drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [
@@ -175,13 +169,7 @@
    ],
    "subject": "a stone canal headworks on the Punjab plains, a row of iron sluice gates letting water into a narrow irrigation canal between green wheat fields, morning light",
    "framing": "wide",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": -0.03,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -190,7 +178,8 @@
      "water lapping"
     ],
     "music": "low drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [

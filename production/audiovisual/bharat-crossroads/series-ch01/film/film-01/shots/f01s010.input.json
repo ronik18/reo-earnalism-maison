@@ -149,20 +149,15 @@
    ],
    "subject": "two plain white porcelain teacups of equal size on a low lacquered table, thin steam rising from both, two empty carved chairs facing each other across it, cold blue-grey light through paper screens",
    "framing": "medium close",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": -0.04,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
     "sfx": [],
     "music": "cold drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [

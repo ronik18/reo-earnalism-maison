@@ -1,0 +1,20 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s021",
+ "clips": [
+  {
+   "shot": 6,
+   "provider": "ElevenLabs",
+   "model": "veo-3.1-lite-el",
+   "resolution": "720p",
+   "prompt": "Image-to-video of the picked still, locked-off wide from far behind, single continuous shot: the trucks creep slowly forward, only thin low faint dust trails drift; no explosion, no plume; flat hand-drawn illustration look, no lettering, no faces.",
+   "start_still_sha256": "6a8acdcddfa6d1244b4fedad94421220fedc43f36317fcebaf9fdc6c2e9a686a",
+   "job_id": "92cfe4r0lRtIK9wnLZ8w",
+   "credits": 2424,
+   "file": "f01s021-6-el.mp4",
+   "sha256": "e32fa317b9f283797f3bf0ba1c12ecdecbaf313f9b30f28495e8ec5a6e4e97a0",
+   "retrieved_at": "2026-12-10T13:30:00Z",
+   "provider_file_sha256": "d9773a83fba071cfb07cffc6e67f0a445921a337441eaaf260ad46d119b4131d"
+  }
+ ]
+}

@@ -154,12 +154,12 @@
       "end": 26.761,
       "framing": "medium close",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": -0.04,
-        "ease": "both"
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "two plain white porcelain teacups of equal size on a low lacquered table, thin steam rising from both, two empty carved chairs facing each other across it, cold blue-grey light through paper screens",
       "bible_refs": [],
@@ -169,7 +169,8 @@
         "music": "cold drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 8,
@@ -319,18 +320,19 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
-    "hosted_shots": 2,
+    "hosted_shots": 3,
     "sketch_shots": 1
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-10T06:50:35+00:00",
-    "reviewer": "independent reviewer 1 (read-only, scenes 1-13)",
-    "plan_sha256": "b32cfd45ff292a06e8014d4e95d096a5ae1645f836ecce807d9fb4ecabaa4c6d",
-    "input_sha256": "82b8bd11d12aeae054cdab14d54ba5b754b7ce33ee708ef50dfe48e1e69ce01c",
+    "at": "2026-12-10T15:02:13+00:00",
+    "reviewer": "independent reviewer 3 (read-only Explore agent, 10 Dec: hosted conversion of scenes 10-26, only camera removed and motion/hosted_res added; shot lengths fit clips)",
+    "plan_sha256": "b50ce36c076c857da71e3b7e5e4554886d83f35768e0bd19691ca20cbed5c5d9",
+    "input_sha256": "0a57190135e5dbd91e09c0ba9521ceaa326f447a264115dfc40f7a6c86909bb2",
     "wan_shots": [],
     "hosted_shots": [
       3,
+      7,
       12
     ],
     "sketch_shots": [

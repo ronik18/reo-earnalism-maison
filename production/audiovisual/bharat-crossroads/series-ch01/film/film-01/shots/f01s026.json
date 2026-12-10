@@ -9,13 +9,12 @@
       "end": 3.229,
       "framing": "wide",
       "camera": {
-        "move": "pull_out",
-        "zoom": -0.05,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both",
-        "zoom0": 1.17
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "a broad empty New Delhi avenue at dusk, scattered white flower petals on the road, the domes of Raisina Hill dark against a deep blue sky, stillness",
       "bible_refs": [],
@@ -25,7 +24,8 @@
         "music": "low drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 2,
@@ -266,16 +266,17 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
-    "hosted_shots": 2
+    "hosted_shots": 3
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-10T06:50:37+00:00",
-    "reviewer": "independent reviewer 2 (read-only, scenes 14-26)",
-    "plan_sha256": "947d2a0fbddb7d578d31b09c9e14f7f0bb9475a9441b2eeeabc38a023b2f31f9",
-    "input_sha256": "c35df71b79a8469b5c042e883eba5c9d71f13d13faed1f026e977c6ab2f8543a",
+    "at": "2026-12-10T15:02:30+00:00",
+    "reviewer": "independent reviewer 3 (read-only Explore agent, 10 Dec: hosted conversion of scenes 10-26, only camera removed and motion/hosted_res added; shot lengths fit clips)",
+    "plan_sha256": "3e3983d4bda03fdac8c15b710875bdff3f731fcaa74a2e3b8480b99a083af9a5",
+    "input_sha256": "15cd85ed43cb155c3672ca705147088c9e4c75dd7ad928221150c982d132a476",
     "wan_shots": [],
     "hosted_shots": [
+      1,
       2,
       4
     ]

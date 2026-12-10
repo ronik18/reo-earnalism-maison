@@ -87,13 +87,12 @@
       "end": 17.344,
       "framing": "extreme wide",
       "camera": {
-        "move": "pull_out",
-        "zoom": -0.05,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both",
-        "zoom0": 1.12
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "the Suez Canal at dawn seen from its desert bank, a line of cargo ships moving in file along the straight channel, warm ochre sand and a pale teal sky",
       "bible_refs": [],
@@ -105,7 +104,8 @@
         "music": "low drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 5,
@@ -395,17 +395,18 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
-    "hosted_shots": 1,
+    "hosted_shots": 2,
     "sketch_shots": 1
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-10T06:49:21+00:00",
-    "reviewer": "independent reviewer 1 (read-only, scenes 1-13)",
-    "plan_sha256": "d5fd428ee55aa50693e96cf59cabd3df86ac7547b14a66653dde3a4e4f963ee6",
-    "input_sha256": "12b73303d46e780317e71c7014c1b9d801fd4ee954604a27edf9aa256cb26bf5",
+    "at": "2026-12-10T15:02:25+00:00",
+    "reviewer": "independent reviewer 3 (read-only Explore agent, 10 Dec: hosted conversion of scenes 10-26, only camera removed and motion/hosted_res added; shot lengths fit clips)",
+    "plan_sha256": "bb98d69142303fa38a5543bdd6747be3ab888f5166f31cb815557a88c088cf15",
+    "input_sha256": "d4e13435c58875d300da095f6b97adeb5b86ff04193201d49fb366ec13519019",
     "wan_shots": [],
     "hosted_shots": [
+      4,
       5
     ],
     "sketch_shots": [

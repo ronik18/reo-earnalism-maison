@@ -126,13 +126,7 @@
    ],
    "subject": "a column of Army trucks and soldiers seen from far behind on a dusty road across a dry open plain, ochre dust and haze",
    "framing": "wide",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.05,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
@@ -141,7 +135,8 @@
      "distant truck engines"
     ],
     "music": "tense drone"
-   }
+   },
+   "hosted_res": "1280x720"
   },
   {
    "beats": [

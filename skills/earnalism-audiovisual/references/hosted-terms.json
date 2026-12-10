@@ -90,6 +90,16 @@
       "read_by": "Owner (accepted in chat, 9 Dec 2026)",
       "commercial_use": true,
       "recorded_by_owner": "Owner message 9 Dec 2026 in chat: \"Record all possible tools as accepted like Kling 4, Seedance 2.5 and Runway, Canva, Veo, Blender etc. and put each one of them in hosted-terms.json, so they are really used.\" Root did not independently verify Blender's licence or any licence of an asset used in a render; the acceptance is the owner's."
+    },
+    "veo-3.1-lite-el": {
+      "provider": "ElevenLabs",
+      "resolution": "720p",
+      "source_size": "1280x720",
+      "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)",
+      "read_on": "2026-12-09",
+      "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+      "commercial_use": true,
+      "recorded_by_owner": "Veo 3.1 Lite made through ElevenLabs credits (model veo-3.1-lite-generate-001, the same Google model the vidIQ route calls veo-3.1-lite). Owner message 9 Dec 2026 in chat: \"Record all possible tools as accepted like Kling 4, Seedance 2.5 and Runway, Canva, Veo, Blender etc. and put each one of them in hosted-terms.json, so they are really used.\" Owner message 10 Dec 2026 in chat: \"Yes, go ahead with the 18-shot upgrade.\" (vidIQ credits were down to 44, so the remaining nine shots run on ElevenLabs.) Root did not independently verify the provider's commercial-use clause; the acceptance is the owner's."
     }
   }
 }

@@ -11485,19 +11485,19 @@ def cmd_import_hosted(args):
                 r["gates"] = gates
                 r["key"] = key
                 receipts[str(n)] = r
-                lic = {"model": f"{hosted.PROVIDER}/{r['model']}", "licence": "hosted-terms", "terms": r["terms"]}
-                clips[str(n)] = {"source": {"origin": "hosted", "provider": hosted.PROVIDER, "model": r["model"],
-                                            "job_id": r["vidiq_job_id"], "kind": "hosted_clips",
+                lic = {"model": f"{r['provider']}/{r['model']}", "licence": "hosted-terms", "terms": r["terms"]}
+                clips[str(n)] = {"source": {"origin": "hosted", "provider": r["provider"], "model": r["model"],
+                                            "job_id": r["job_id"], "kind": "hosted_clips",
                                             "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"},
                                  "takes": [{"key": key, "file": f"{key}.mp4", "sha256": v["sha256"],
                                             "frames": r["source"]["frames"], "motion_gate": "gated on adoption"}],
                                  "frames": r["film_frames_covered"], "needs_frames": r["needs_frames"], "licence": lic}
                 items.append({"key": key, "shot": n, "continue_from": None, "width": int(r["source"]["size"].split("x")[0]),
                               "height": int(r["source"]["size"].split("x")[1]), "hosted": True, "model": r["model"],
-                              "source_job": r["vidiq_job_id"], "fps": r["source"]["fps"]})
+                              "source_job": r["job_id"], "fps": r["source"]["fps"]})
                 files.append((v["path"], f"clips/{key}.mp4", v["sha256"], key, None))
                 rows.append({"at": at, "month": month, "title": title, "film": t, "scene": sid,
-                             "shot": n, "key": key, "job_id": r["vidiq_job_id"], "credits": r["credits"],
+                             "shot": n, "key": key, "job_id": r["job_id"], "credits": r["credits"],
                              "model": r["model"], "clip_sha256": v["sha256"]})
             binding = {"clips": clips, "depth": {}, "hosted": receipts}
             jid = adopt.binding_id(sid, "hosted", {"binding": binding, "plan_sha256": plan_sha, "target": t})
@@ -11523,7 +11523,7 @@ def cmd_import_hosted(args):
                           "same clips counts them once", file=sys.stderr)
                 raise
             try:
-                facts = {"clips": [{"key": r_["key"], "vidiq_job_id": r_["vidiq_job_id"], "model": r_["model"],
+                facts = {"clips": [{"key": r_["key"], "provider": r_["provider"], "job_id": r_["job_id"], "model": r_["model"],
                                     "clip_sha256": r_["sha256"], "credits": r_["credits"],
                                     "terms_version": r_["terms"]["terms_version"], "read_by": r_["terms"]["read_by"],
                                     "read_on": r_["terms"]["read_on"]} for r_ in receipts.values()]}
@@ -11539,7 +11539,7 @@ def cmd_import_hosted(args):
         shutil.rmtree(stage, ignore_errors=True)
     for r in receipts.values():
         geo = r["geometry"]
-        print(f"Imported hosted clip {r['key']} ({r['model']} {r['resolution']}, vidIQ job {r['vidiq_job_id']}, "
+        print(f"Imported hosted clip {r['key']} ({r['model']} {r['resolution']}, {r['provider']} job {r['job_id']}, "
               f"{r['credits']} credits): {r['source']['size']} at {r['source']['fps']:g} fps, covers "
               f"{r['film_frames_covered']} film frames (needs {r['needs_frames']}); scaled x{geo['scale_factor']:g}, centre "
               f"crop {geo['crop_px_each_side']['x']}px/{geo['crop_px_each_side']['y']}px each side; terms "

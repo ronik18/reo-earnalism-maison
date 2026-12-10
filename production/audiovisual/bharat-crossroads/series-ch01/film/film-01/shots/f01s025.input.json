@@ -36,13 +36,7 @@
    ],
    "subject": "a vast crowd dressed in white seen from far behind lining a broad New Delhi avenue, a slow procession far ahead in the haze, grey morning light",
    "framing": "wide",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.05,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [
@@ -54,7 +48,8 @@
     ],
     "music": "lament"
    },
-   "cut_at": 2.317
+   "cut_at": 2.317,
+   "hosted_res": "1920x1080"
   },
   {
    "beats": [

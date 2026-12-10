@@ -126,12 +126,12 @@
       "end": 22.144,
       "framing": "wide",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": 0.05,
-        "ease": "both"
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "a column of Army trucks and soldiers seen from far behind on a dusty road across a dry open plain, ochre dust and haze",
       "bible_refs": [],
@@ -143,7 +143,8 @@
         "music": "tense drone"
       },
       "layer": "present",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1280x720"
     },
     {
       "n": 7,
@@ -339,16 +340,17 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0,
-    "hosted_shots": 2
+    "hosted_shots": 3
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-10T06:49:24+00:00",
-    "reviewer": "independent reviewer 2 (read-only, scenes 14-26)",
-    "plan_sha256": "f507957336b9a0e3563ad3ac163bdb789c3eeba66165b0efb177163195ddf880",
-    "input_sha256": "154764e4c95c3aa407fe7f4c2d1a81be63990f35cc305681b6174a58046d8450",
+    "at": "2026-12-10T15:01:53+00:00",
+    "reviewer": "independent reviewer 3 (read-only Explore agent, 10 Dec: hosted conversion of scenes 10-26, only camera removed and motion/hosted_res added; shot lengths fit clips)",
+    "plan_sha256": "6d795b0e026cc37d77efa4c39d6561551070ac83dc8ee7a0e885035db06d827e",
+    "input_sha256": "8264f192953daff89a7ff0d2ad48ed431f1e9cd20b828af9592c98a1561aa330",
     "wan_shots": [],
     "hosted_shots": [
+      6,
       9,
       11
     ]
