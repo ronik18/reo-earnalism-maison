@@ -4673,7 +4673,7 @@
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5333333333333332,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -4681,7 +4681,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-10T04:44:46+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.0657,
+    "cu_equivalent": 0.66
   },
   {
     "modal_spend": "2026-11",
