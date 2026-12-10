@@ -4806,11 +4806,16 @@
     "job_id": "bharat-ch01-stills-f01-v7",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
-    "units": 1.4677333333333333,
+    "units": 0.0,
     "state": "reserved",
     "forecast_units": 1.4677333333333333,
     "edition_id": "x-series-bharat-crossroads-ch01",
-    "root": "bharat-crossroads/series-ch01"
+    "root": "bharat-crossroads/series-ch01",
+    "reserved_units": 1.4677333333333333,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-10T07:26:17+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "music-f01s004-r1",
@@ -6716,6 +6721,14 @@
         "at": "2026-12-10T06:50:38+00:00",
         "status": "ok",
         "settled_at": "2026-12-10T07:24:34.801719+00:00"
+      },
+      {
+        "run_id": "bharat-ch01-stills-f01-v7#1",
+        "job_id": "bharat-ch01-stills-f01-v7",
+        "usd": 1.7283024999999999,
+        "seconds": 0.0,
+        "at": "2026-12-10T07:26:17+00:00",
+        "status": "pending"
       }
     ]
   }
