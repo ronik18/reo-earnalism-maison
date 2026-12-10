@@ -1,0 +1,22 @@
+{
+ "schema": "eav.hosted-clips/1",
+ "scene": "f01s015",
+ "clips": [
+  {
+   "shot": 17,
+   "provider": "ElevenLabs",
+   "model": "kling-4",
+   "resolution": "1080p",
+   "prompt": "Image-to-video of the given still, top-down locked-off camera. The sable brush is pressed on the paper with the tips of its bristles touching the leading edge of the wet orange and teal wash band. It drags slowly and steadily to the right along the coast, the bristle tips always in contact with the wash, and the band extends only from behind the bristle tips, leaving fresh wet colour exactly where the tips have passed. The brush handle stays angled out of the top of the frame for the whole clip. Only the brush and the wash move. The cream paper, the thin coast lines, the paper edges and every blank area stay exactly as they are. No text, no letters, no numerals, no labels appear anywhere. No hands, no people, no new objects. (Kling 4, 5 s, 1080p)",
+   "start_still_sha256": "46f0a3b5da5a7d8374c63ad5c2a3512f768d25d61d61f3e3e6d3f214fc9ddc0f",
+   "job_id": "vLXQkMCIY1he4MKK9qFO",
+   "credits": 7120,
+   "file": "f01s015-17-el3c.mp4",
+   "sha256": "31fea034b511609524eaa8e7e9aff032170ce8222e2878365a612a602d243127",
+   "retrieved_at": "2026-12-10T20:36:58Z",
+   "provider_file_sha256": "2c609e535a1a74e294999f00874708ecfe754e3dfea8aca6a316ab7bae65e86e",
+   "conform": "provider file 1904x1088 (1.75 aspect from the 1344x768 still), centre-cropped to 16:9 and scaled to 1920x1080 by ffmpeg (lanczos, crf 12, audio dropped); provider_file_sha256 names the untouched download",
+   "key": "f01s015-17h3"
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+  "binding": {
+    "clips": {
+      "17": {
+        "frames": 121,
+        "licence": {
+          "licence": "hosted-terms",
+          "model": "ElevenLabs/kling-4",
+          "terms": {
+            "commercial_use": true,
+            "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+            "read_on": "2026-12-09",
+            "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+          }
+        },
+        "needs_frames": 98,
+        "source": {
+          "job_id": "vLXQkMCIY1he4MKK9qFO",
+          "kind": "hosted_clips",
+          "model": "kling-4",
+          "origin": "hosted",
+          "provider": "ElevenLabs",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s015-17h3.mp4",
+            "frames": 121,
+            "key": "f01s015-17h3",
+            "motion_gate": "gated on adoption",
+            "sha256": "31fea034b511609524eaa8e7e9aff032170ce8222e2878365a612a602d243127"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "hosted": {
+      "17": {
+        "credit_unit": "ElevenLabs credits",
+        "credits": 7120,
+        "file": "f01s015-17-el3c.mp4",
+        "film_frames_covered": 121,
+        "gates": {
+          "drift": {
+            "first_mad": 0.0043,
+            "last_hist": 0.0951,
+            "notes": [],
+            "pass": true,
+            "thresholds": {
+              "calibrated": false,
+              "first_mad_max": 0.1,
+              "last_hist_max": 0.45
+            }
+          },
+          "face": {
+            "expect_face": true,
+            "expect_no_face": false,
+            "faces_found": 24,
+            "needs_review": true,
+            "notes": [
+              "REVIEW not judged: frames 0-112 (37 samples); a character is expected (shot plan) but no eye on a face was judged in 37 of 61 sampled frame(s): look at them on the sheet"
+            ],
+            "pass": true
+          }
+        },
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.05,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1920x1080"
+        },
+        "job_id": "vLXQkMCIY1he4MKK9qFO",
+        "key": "f01s015-17h3",
+        "model": "kling-4",
+        "needs_frames": 98,
+        "prompt": "Image-to-video of the given still, top-down locked-off camera. The sable brush is pressed on the paper with the tips of its bristles touching the leading edge of the wet orange and teal wash band. It drags slowly and steadily to the right along the coast, the bristle tips always in contact with the wash, and the band extends only from behind the bristle tips, leaving fresh wet colour exactly where the tips have passed. The brush handle stays angled out of the top of the frame for the whole clip. Only the brush and the wash move. The cream paper, the thin coast lines, the paper edges and every blank area stay exactly as they are. No text, no letters, no numerals, no labels appear anywhere. No hands, no people, no new objects. (Kling 4, 5 s, 1080p)",
+        "provider": "ElevenLabs",
+        "resolution": "1080p",
+        "retrieved_at": "2026-12-10T20:36:58Z",
+        "sha256": "31fea034b511609524eaa8e7e9aff032170ce8222e2878365a612a602d243127",
+        "source": {
+          "fps": 24.0,
+          "frames": 121,
+          "seconds": 5.041667,
+          "size": "1920x1080"
+        },
+        "start_still_sha256": "46f0a3b5da5a7d8374c63ad5c2a3512f768d25d61d61f3e3e6d3f214fc9ddc0f",
+        "terms": {
+          "commercial_use": true,
+          "read_by": "Owner (accepted in chat, 9 Dec 2026)",
+          "read_on": "2026-12-09",
+          "terms_version": "Provider terms as in force on 2026-12-09 (no version label supplied; owner accepted them in chat)"
+        }
+      }
+    }
+  },
+  "files": {
+    "clips/f01s015-17h3.mp4": "31fea034b511609524eaa8e7e9aff032170ce8222e2878365a612a602d243127"
+  },
+  "hosted": {
+    "caps": {
+      "film_cap": 2640,
+      "film_credits_after": 1740,
+      "import_credits": {
+        "ElevenLabs": 7120
+      },
+      "month_cap": 3600,
+      "month_credits_after": {},
+      "providers": {
+        "ElevenLabs": {
+          "cap": {
+            "film": null,
+            "month": null
+          },
+          "checked": false,
+          "film_credits_after": 45872,
+          "month_credits_after": {
+            "2026-12": 45872
+          },
+          "reason": "unchecked: the owner has given no cap for this provider (references/hosted-policy.json provider_caps is null)",
+          "unit": "ElevenLabs credits"
+        }
+      },
+      "usd": {
+        "checked": false,
+        "reason": "unchecked: the owner has not given a credit-to-dollar rate (references/hosted-policy.json usd_per_credit)"
+      }
+    },
+    "credits": 7120
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 1080,
+        "hosted": true,
+        "key": "f01s015-17h3",
+        "model": "kling-4",
+        "shot": 17,
+        "source_job": "vLXQkMCIY1he4MKK9qFO",
+        "width": 1920
+      }
+    ],
+    "scene": "f01s015"
+  },
+  "job_id": "adopt-f01s015-hosted-9f96682188",
+  "kind": "film_clips",
+  "motion_gates": {
+    "f01s015-17h3": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    }
+  },
+  "plan_sha256": "5d2629c7dca6a035c2ac65414e2ed4c641b23a543ff4d69718c9d0c5c6e3ea77",
+  "scene": "f01s015",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "hosted/f01s015/hosted-el3.json",
+    "sha256": "3813a4324d2d063a828eee46abef42353c2fc4dabaad870b867d90675ea93757"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}
