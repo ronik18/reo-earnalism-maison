@@ -320710,6 +320710,20 @@
       },
       "path": "stills/retouch/f01s003-11--c2-5.png",
       "sha256": "bc548fa4d2d6d25ea0522e329375459756e0ac97c77c05950cdca8556d9d52c2"
+    },
+    {
+      "bytes": 58355,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.3621333333333334,
+        "inputs_zip": "jobs/stills-f6bec69d/inputs.zip",
+        "job_id": "stills-f6bec69d",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-f6bec69d/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-f6bec69d/stills.ipynb",
+      "sha256": "d9e2356cc8930fc2af57dfd6aed4d0029056aeb9d4390e208445d807f53133d1"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -358954,6 +358968,29 @@
       },
       "result": "applied",
       "stage": "retouch"
+    },
+    {
+      "at": "2026-12-10T18:19:43.426261+00:00",
+      "detail": {
+        "forecast_units": 1.3621333333333334,
+        "job_id": "stills-f6bec69d",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-10T18:19:43.775413+00:00",
+      "detail": {
+        "job_id": "stills-f6bec69d",
+        "kind": "stills",
+        "scenes": [
+          "f01s015"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../../allowance-ledger.json",
