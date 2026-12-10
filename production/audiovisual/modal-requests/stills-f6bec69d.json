@@ -1,13 +1,77 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 421,
+      "path": "f01s015-17--c1.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1178956,
+      "path": "f01s015-17--c1.png",
+      "sha256": "cc81b2b880ad051320d80908a518f3ca69c1b1fda089c9b55e7dc3603e8274d9"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s015-17--c2.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1472390,
+      "path": "f01s015-17--c2.png",
+      "sha256": "3aaf1b68b26c94e27aa11851e58c248df471681984d64b8f1e58dca4263c7a74"
+    },
+    {
+      "bytes": 421,
+      "path": "f01s015-17--c3.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1354583,
+      "path": "f01s015-17--c3.png",
+      "sha256": "f52d28ac3d50522446f519edd241a4e0314c214f483436fa188beb1e7adf10bc"
+    },
+    {
+      "bytes": 3615,
+      "path": "inputs.zip",
+      "sha256": "3d56f5d52bde9c16cc49544043f64dfd73309cd536ffcdd33b28527d644f81b8"
+    },
+    {
+      "bytes": 2741,
+      "path": "manifest.json",
+      "sha256": "4a579833a24598817b605eef08b83a8b9eb5de659180ca34510d223338ecaf8a"
+    },
+    {
+      "bytes": 672,
+      "path": "progress.jsonl",
+      "sha256": "316ca2ab931c148ab7e06ddc9b338908fceb5f19e944664e12cec6d90cd00787"
+    },
+    {
+      "bytes": 391,
+      "path": "sessions.jsonl",
+      "sha256": "33782c6995d38a29380a30e99b214442f8d4fb9728598230cb3f15ebde777652"
+    }
+  ],
+  "finished_at": "2026-12-10T18:26:23+00:00",
   "gpu": "L40S",
   "job_id": "stills-f6bec69d",
+  "modal_contacted_at": "2026-12-10T18:24:54+00:00",
   "pending_run_id": "stills-f6bec69d#1",
   "r2_prefix": "gpu-jobs/bharat-crossroads-ch01/stills-f6bec69d/run-1/",
   "requested_at": "2026-12-10T18:19:47+00:00",
+  "run": {
+    "error": null,
+    "run_id": "stills-f6bec69d#1",
+    "seconds": 69.505790548,
+    "status": "ok",
+    "usd": 0.04709017309626999
+  },
   "running_at": "2026-12-10T18:24:48+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 69.505790548,
+  "status": "done",
   "title_root": "production/audiovisual/bharat-crossroads/series-ch01",
+  "usd": 0.04709017309626999,
   "worst_case_usd": 1.64768
 }
