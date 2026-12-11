@@ -85,7 +85,7 @@ def context(request, locale, **extra):
         "india_first_launch": bool(getattr(django_settings, "INDIA_FIRST_LAUNCH_ENABLED", False)),
         "adult_only_signup": __import__("accounts.enrollment", fromlist=["account_mode"]).account_mode(getattr(request, "territory", None)) == "adult_only",
         "email_link_enabled": django_settings.FEATURES.get("email_link", False),
-        "google_oauth_enabled": django_settings.FEATURES.get("google_oauth", False),
+        "google_oauth_enabled": django_settings.FEATURES.get("google_oauth", False) and not getattr(request,"in_app",False),
         "app_theme": prefs.theme if prefs and prefs.theme in ("light", "dark", "true_black") else "light",
         "reduced_motion": bool(prefs and prefs.reduced_motion),
         "ui_locale": "en", "ui": catalogue("en"),
@@ -922,9 +922,15 @@ def _purchasable_offer_exists(request):
     return False
 
 
+def in_app_membership(request,locale):
+    """Store apps never sell: say where membership lives, with no price, offer or purchase link."""
+    return page(request,locale,"web/in_app_membership.html",active_nav="")
+
+
 @require_GET
 @domain_view
 def pass_page(request, locale):
+    if getattr(request,"in_app",False):return in_app_membership(request,locale)
     destination = safe_return(request.GET.get("return_to"),locale) if request.GET.get("return_to") else reverse("web:explore",args=[locale])
     context = pass_market(request)
     residence = context.pop("residence")
@@ -1361,6 +1367,7 @@ def _film_bootstrap(request, locale, edition, unit_id=None):
 @member_required
 @domain_view
 def checkout(request,locale,order_id):
+    if getattr(request,"in_app",False):return in_app_membership(request,locale)
     from billing.models import Order
     order=Order.objects.filter(pk=order_id,user=request.user).first()
     if not order:
