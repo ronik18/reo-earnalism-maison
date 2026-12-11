@@ -70,6 +70,7 @@ MIDDLEWARE = [
     'operations.middleware.CookielessBeaconMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'web.middleware.UnifiedJourneyMiddleware',
+    'web.middleware.InAppMiddleware',
     'operations.middleware.OriginMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
