@@ -1,0 +1,38 @@
+{
+ "purpose": "Entry card (series introduction) and End card (Chapter Two preview and stay-tuned appeal) for Bharat at the Crossroads, Chapter One. Not part of the source text; plan.json untouched.",
+ "status": "DRAFT wording for owner approval; no voice take generated, nothing mixed into any film",
+ "owner_brief": "Entry card should contain the brief introduction about the entire series - Bharat at the Crossroads with voiceover and soft instrumental bed. End Card should contain the introduction about the Chapter II and an appeal to the viewers to stay tuned. Then the earnalism's 3 sec logo video.",
+ "voice": {
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "name": "Magellan - Deep Documentary Narrator",
+  "model": "eleven_v4",
+  "source": "narrator-pick.json (owner, 7 Dec 2026)"
+ },
+ "entry": {
+  "text_en": "Bharat at the Crossroads, by Ronik Basak. What happens to a prime minister when the border catches fire? Across sixteen chapters, from 1947 to the present day, this series steps into the war room, where power meets judgement, and asks what kind of India is revealed in the choosing. Chapter One: Jawaharlal Nehru, the Republic and the Ridge.",
+  "approx_seconds": 24,
+  "picture": "title and series name over the moving collage of the film's own approved stills (no plain dark card)",
+  "sound": "soft instrumental bed from the film's own score under the voice, sidechain-ducked, 1.5 s fade in, 2.5 s fade out",
+  "sources": {
+   "question and war-room line": "book front matter, Author's Note, 'Why This Book'",
+   "sixteen chapters, 1947 to present": "book contents (Chapter One 1947 to Chapter Sixteen 2014-Present)",
+   "chapter one title": "Chapter One: Jawaharlal Nehru: The Republic and the Ridge, 1947-1964"
+  }
+ },
+ "end": {
+  "text_en": "That was Chapter One. Next: Chapter Two. Lal Bahadur Shastri, the small man and the long border, 1964 to 1966. A quiet prime minister, a nation still bruised by China, and a Pakistan that believed the bruise had not healed. Stay tuned. Subscribe, and keep the bell ringing, so you do not miss it.",
+  "approx_seconds": 22,
+  "picture": "Chapter Two card over a collage, then the standard Earnalism logo video (3 s, 1920x1080, used unmodified, sha256 443be73b41cbcef6ae53...)",
+  "promises": "no release date, only 'next'",
+  "sources": {
+   "chapter two title": "Chapter Two: Lal Bahadur Shastri: The Small Man and the Long Border, 1964-1966",
+   "bruise line": "Chapter Two opening paragraph"
+  }
+ },
+ "order": "entry card -> story -> end card (Chapter Two preview + appeal) -> 3 s logo video",
+ "open": [
+  "owner approves or edits both texts before any voice is generated",
+  "Bharat title card and logo: the production lockup and the standard logo video are the same brand assets as Thakurda; owner confirms no Bharat-specific lockup is wanted",
+  "music bed passage is chosen from the film's own score and is a draft until the owner listens"
+ ]
+}
