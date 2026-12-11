@@ -238,7 +238,7 @@
     "zoom0": 1.17
    },
    "layer": "imagined",
-   "transition_in": "dissolve",
+   "transition_in": "cut",
    "bible_refs": [],
    "sound": {
     "sfx": [],
@@ -260,7 +260,7 @@
     "ease": "both"
    },
    "layer": "present",
-   "transition_in": "dissolve",
+   "transition_in": "cut",
    "bible_refs": [
     "kailas",
     "friend"

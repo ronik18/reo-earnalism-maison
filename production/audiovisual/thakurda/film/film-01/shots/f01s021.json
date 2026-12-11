@@ -254,7 +254,7 @@
         "music": "drone"
       },
       "layer": "imagined",
-      "transition_in": "dissolve"
+      "transition_in": "cut"
     },
     {
       "n": 11,
@@ -280,7 +280,7 @@
         "music": "drone"
       },
       "layer": "present",
-      "transition_in": "dissolve"
+      "transition_in": "cut"
     }
   ],
   "peak": {
@@ -306,10 +306,10 @@
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-05T09:25:42+00:00",
-    "reviewer": "independent review agent a6fbd62070237ddcf (read-only; fixes applied)",
-    "plan_sha256": "ae73ff7534bd6fb2aa7eefcb689f17848e0c3e64f35f323cac7bfd41e90ca25b",
-    "input_sha256": "25913da0ae486f8bf6755c7264b8e116a9a733cbcc378164a1b62a86bfe53011",
+    "at": "2026-12-11T18:24:20+00:00",
+    "reviewer": "independent review agent a5516d637bac632f3 (read-only)",
+    "plan_sha256": "e75d698dcc7e702495859b8a790d0d23dd4881770add6708a0d3f1af6ac8a5c8",
+    "input_sha256": "5dfa84302e03c7c9b0f039059cf2f94e0513bd04a5b608ce68ce6824c4d6a0bd",
     "wan_shots": [
       3
     ]
