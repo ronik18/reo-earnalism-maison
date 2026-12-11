@@ -1,0 +1,48 @@
+{
+  "schema": "earnalism.book_import_plan.v1",
+  "state": "PREPARED_NO_PROVIDER_REQUESTS",
+  "manifest_sha256": "01df96d83a51afcf9fafdd5f847c705d73a71a9a93a122e403d9088237db4083",
+  "source_sha256": "f1a0f0065309747654eab09dd569daac05fb2490a61646e0e538f73b6c9f4f82",
+  "source_bytes": 42473,
+  "work": {
+    "slug": "kabuliwala",
+    "title": "কাবুলিওয়ালা",
+    "creators": [
+      "রবীন্দ্রনাথ ঠাকুর"
+    ],
+    "house": "golpo"
+  },
+  "edition": {
+    "slug": "kabuliwala",
+    "language": "bn",
+    "title": "কাবুলিওয়ালা",
+    "description": "পাঁচ বছরের মিনি আর কাবুলের মেওয়াওয়ালা রহমতের বন্ধুত্বে ফুটে ওঠে এক পিতার স্নেহ, যা দেশ আর পরিচয়ের সীমা মানে না।"
+  },
+  "unit_count": 1,
+  "paragraph_count": 67,
+  "reader_package_count": 1,
+  "original_source_bytes_preserved": true,
+  "source_transform": {
+    "method": "UNICODE_NFC_READER_DERIVATIVE",
+    "original_source_sha256": "f1a0f0065309747654eab09dd569daac05fb2490a61646e0e538f73b6c9f4f82",
+    "canonical_source_sha256": "a27530e0429044e6d90e01358d8c22343db1d3e306331fab8eb3ffaf2e0db8ad",
+    "normalized_paragraphs": 0,
+    "normalized_unit_titles": 0,
+    "source_unchanged": true
+  },
+  "rights_evidence_is_supplied_not_approved": true,
+  "execution_enabled": false,
+  "provider_requests": 0,
+  "model_calls": 0,
+  "rights_approval_created": false,
+  "publication": false,
+  "limits": {
+    "source_bytes": 4194304,
+    "units": 128,
+    "paragraphs": 50000,
+    "paragraph_utf8_bytes": 49152,
+    "paragraph_characters": 32000,
+    "chunk_paragraphs": 100,
+    "reader_packages": 128
+  }
+}
