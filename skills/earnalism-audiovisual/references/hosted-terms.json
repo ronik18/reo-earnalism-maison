@@ -1,15 +1,16 @@
 {
   "schema": "eav.hosted-terms/1",
-  "note": "One entry per accepted hosted model. Nothing hosted is imported until the owner has read the model's terms and filled terms_version (the version or date label of the terms as read), read_on (YYYY-MM-DD, not in the future), read_by (who read them, not blank) and commercial_use (true only if the terms allow commercial use of the outputs for Maison films; false refuses the model). eav states no provider terms and never fills these fields. Owner approval of the route: 7 Dec 2026; Veo 3.1 Lite/Fast terms recorded 7 Dec 2026 on the owner's acceptance; Kling 4, Veo 3.1, Seedance 2.5, Runway Gen-4.5, Canva Create Video and the local Blender render recorded 9 Dec 2026 on the owner's acceptance (see recorded_by_owner in each entry); minimax-h3 is not covered by either acceptance and stays open.",
+  "note": "One entry per accepted hosted model. Nothing hosted is imported until the owner has read the model's terms and filled terms_version (the version or date label of the terms as read), read_on (YYYY-MM-DD, not in the future), read_by (who read them, not blank) and commercial_use (true only if the terms allow commercial use of the outputs for Maison films; false refuses the model). eav states no provider terms and never fills these fields. Owner approval of the route: 7 Dec 2026; Veo 3.1 Lite/Fast terms recorded 7 Dec 2026 on the owner's acceptance; Kling 4, Veo 3.1, Seedance 2.5, Runway Gen-4.5, Canva Create Video and the local Blender render recorded 9 Dec 2026 on the owner's acceptance (see recorded_by_owner in each entry); minimax-h3 (vidIQ) was recorded on 11 Dec 2026 on the owner's acceptance of the vidIQ Terms of Service, effective 19 Oct 2026.",
   "models": {
     "minimax-h3": {
       "provider": "vidIQ",
       "resolution": "768p",
       "source_size": "1344x768",
-      "terms_version": null,
-      "read_on": null,
-      "read_by": null,
-      "commercial_use": null
+      "terms_version": "vidIQ Terms of Service, effective 2026-10-19, section 14 (User-Generated Content and Third-Party Artifacts), read at vidiq.com/terms on 2026-12-11",
+      "read_on": "2026-12-11",
+      "read_by": "Owner (accepted in chat, 11 Dec 2026); text read by root from vidiq.com/terms",
+      "commercial_use": true,
+      "recorded_by_owner": "Owner message 11 Dec 2026 in chat: \"Accepted, record the vidIQ MiniMax H3 terms.\" Section 14 says: \"As between you and vidIQ, you may use Content Artifacts you create through the Services for personal or commercial purposes, including in monetized and promotional content, subject to these Terms of Service, third-party rights, and applicable platform and vendor terms. vidIQ does not require attribution or an active subscription for continued use of Content Artifacts already generated.\" The vendor terms of MiniMax are not named or reproduced by vidIQ and root did not read them; the owner accepted this caveat. The owner remains responsible for reviewing each clip and for any AI disclosure, and indemnifies vidIQ for claims over generated content (section 14). Unused vidIQ credits are non-refundable."
     },
     "veo-3.1-lite": {
       "provider": "vidIQ",
