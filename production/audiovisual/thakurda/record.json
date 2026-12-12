@@ -298453,6 +298453,2715 @@
       },
       "path": "qc/report.json",
       "sha256": "ae3f361e157e7cd115158d52a58742f352f25c3426ed882d7c0df985b2331541"
+    },
+    {
+      "bytes": 934326,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s016-11--c1",
+        "method": {
+          "changed_pixels_max": 12901,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 146,
+          "masked_pixels": 7726,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 18440263772889345037,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "966547f6eb9a86d3a438fb716936ad7cd9ffd57632cee9d5e4c9a81bc4b84d54",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 74,
+            "shape": "text",
+            "w": 234,
+            "x": 79,
+            "y": 622
+          },
+          {
+            "h": 142,
+            "shape": "text",
+            "w": 114,
+            "x": 168,
+            "y": 449
+          },
+          {
+            "h": 89,
+            "shape": "text",
+            "w": 118,
+            "x": 1034,
+            "y": 141
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s016-11--c1.png",
+        "source_retouch": null,
+        "source_sha256": "ffe8fa336392ec0d299aa413ff21d1f80b4d10cab49517dec0b314cfa9656334",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s016-11--c1-1.png",
+      "sha256": "966547f6eb9a86d3a438fb716936ad7cd9ffd57632cee9d5e4c9a81bc4b84d54"
+    },
+    {
+      "bytes": 932313,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s016-11--c1",
+        "method": {
+          "changed_pixels_max": 3578,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 82,
+          "masked_pixels": 2000,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10837147204177266387,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "f87cdd1bbeb960eb7040ed72362df9fc71e9954b43a996e2fda2a0b1d4e44dc6",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 60,
+            "shape": "text",
+            "w": 86,
+            "x": 1042,
+            "y": 594
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s016-11--c1-1.png",
+        "source_retouch": "stills/retouch/f01s016-11--c1-1.png",
+        "source_sha256": "966547f6eb9a86d3a438fb716936ad7cd9ffd57632cee9d5e4c9a81bc4b84d54",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s016-11--c1-2.png",
+      "sha256": "f87cdd1bbeb960eb7040ed72362df9fc71e9954b43a996e2fda2a0b1d4e44dc6"
+    },
+    {
+      "bytes": 929734,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s016-11--c1",
+        "method": {
+          "changed_pixels_max": 18396,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 99,
+          "masked_pixels": 16800,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 17905429329751924971,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "3295d53bda92a8d325175f6b24723a5ff445637cb985c8c03c9beac7bed5c6d0",
+        "reason": "lettering sweep of film-01 stills: large pseudo-letter A on the wall (ink pass left it; plain plaster, rect fill)",
+        "regions": [
+          {
+            "h": 140,
+            "shape": "rect",
+            "w": 120,
+            "x": 160,
+            "y": 445
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s016-11--c1-2.png",
+        "source_retouch": "stills/retouch/f01s016-11--c1-2.png",
+        "source_sha256": "f87cdd1bbeb960eb7040ed72362df9fc71e9954b43a996e2fda2a0b1d4e44dc6",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s016-11--c1-3.png",
+      "sha256": "3295d53bda92a8d325175f6b24723a5ff445637cb985c8c03c9beac7bed5c6d0"
+    },
+    {
+      "bytes": 1025199,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s002-5--c1",
+        "method": {
+          "changed_pixels_max": 5576,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 112,
+          "masked_pixels": 4712,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12396341218141377581,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "be69c9248600595bf1b1c35fb0b7176d983ce5942e7030fcd81858dce3c597c2",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 62,
+            "shape": "text",
+            "w": 76,
+            "x": 1026,
+            "y": 240
+          }
+        ],
+        "source_job_id": "stills-c6f3e085",
+        "source_path": "stills/stills-c6f3e085/f01s002-5--c1.png",
+        "source_retouch": null,
+        "source_sha256": "ac08a6a8c5d9942da92e191ca451dc908a7d5f98b0b2dd186590068c35d5a1c5",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s002-5--c1-1.png",
+      "sha256": "be69c9248600595bf1b1c35fb0b7176d983ce5942e7030fcd81858dce3c597c2"
+    },
+    {
+      "bytes": 1044399,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s002-13--c1",
+        "method": {
+          "changed_pixels_max": 2971,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 88,
+          "masked_pixels": 1618,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 3500338323944381923,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "84ca4a7acbb1926c8ba2fcd35d227871f31575315007787f4a224f2be6dcaa89",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 303,
+            "shape": "text",
+            "w": 115,
+            "x": 1222,
+            "y": 432
+          }
+        ],
+        "source_job_id": "stills-32209ec9",
+        "source_path": "stills/stills-32209ec9/f01s002-13--c1.png",
+        "source_retouch": null,
+        "source_sha256": "3093b328f8641de34d25cffe0a2a83f84b4ad8dc04585f67441acdbf57d384bf",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s002-13--c1-1.png",
+      "sha256": "84ca4a7acbb1926c8ba2fcd35d227871f31575315007787f4a224f2be6dcaa89"
+    },
+    {
+      "bytes": 1042057,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s002-13--c1",
+        "method": {
+          "changed_pixels_max": 6236,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 131,
+          "masked_pixels": 3526,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9568542249565917804,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "6b3b80c5b989debe87f549a81378192d9dd09879a13ffc368dc5d2462550cba6",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 78,
+            "shape": "text",
+            "w": 158,
+            "x": 74,
+            "y": 559
+          },
+          {
+            "h": 57,
+            "shape": "text",
+            "w": 151,
+            "x": 1193,
+            "y": 309
+          },
+          {
+            "h": 39,
+            "shape": "text",
+            "w": 106,
+            "x": 1101,
+            "y": 237
+          }
+        ],
+        "source_job_id": "stills-32209ec9",
+        "source_path": "stills/retouch/f01s002-13--c1-1.png",
+        "source_retouch": "stills/retouch/f01s002-13--c1-1.png",
+        "source_sha256": "84ca4a7acbb1926c8ba2fcd35d227871f31575315007787f4a224f2be6dcaa89",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s002-13--c1-2.png",
+      "sha256": "6b3b80c5b989debe87f549a81378192d9dd09879a13ffc368dc5d2462550cba6"
+    },
+    {
+      "bytes": 1028166,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s003-2--c3",
+        "method": {
+          "changed_pixels_max": 1330,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 45,
+          "masked_pixels": 693,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 17777905200998196605,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "98c8765c56cf292bf0f1343955a05d9dc60ba61e3845dc168048446530d1a765",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "text",
+            "w": 39,
+            "x": 468,
+            "y": 607
+          }
+        ],
+        "source_job_id": "stills-a5edeb91",
+        "source_path": "stills/stills-a5edeb91/f01s003-2--c3.png",
+        "source_retouch": null,
+        "source_sha256": "f6b7ce96c411257d7b677b9cfaba08f4a6d2661d2c40b8cd7f7cfa6a5286d3b6",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s003-2--c3-1.png",
+      "sha256": "98c8765c56cf292bf0f1343955a05d9dc60ba61e3845dc168048446530d1a765"
+    },
+    {
+      "bytes": 883920,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s003-15--c1",
+        "method": {
+          "changed_pixels_max": 3004,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 108,
+          "masked_pixels": 1866,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10918693822198075816,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "e2637a0915aee2eb8402556320301b17aaef4d603e78df4a6175573c909ece2d",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 37,
+            "shape": "text",
+            "w": 109,
+            "x": 1217,
+            "y": 731
+          }
+        ],
+        "source_job_id": "stills-f0b285c2",
+        "source_path": "stills/stills-f0b285c2/f01s003-15--c1.png",
+        "source_retouch": null,
+        "source_sha256": "9786fe2e7b5e51a875b0beefe62ee8d3b89567e681c1d4607f3a8c8f82d9eff2",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s003-15--c1-1.png",
+      "sha256": "e2637a0915aee2eb8402556320301b17aaef4d603e78df4a6175573c909ece2d"
+    },
+    {
+      "bytes": 1132421,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s003-17--c1",
+        "method": {
+          "changed_pixels_max": 20916,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 332,
+          "masked_pixels": 11539,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 1194859115063372972,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "ec9ca31f68f3d6b31f29140e2646f0fe7e9f7a6974447a990ad233bf00772891",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 147,
+            "shape": "text",
+            "w": 238,
+            "x": 927,
+            "y": 295
+          }
+        ],
+        "source_job_id": "stills-f0b285c2",
+        "source_path": "stills/stills-f0b285c2/f01s003-17--c1.png",
+        "source_retouch": null,
+        "source_sha256": "1094fe08d5fd6cacec212d95e295df245d9aef32bac813114827ad5951738799",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s003-17--c1-1.png",
+      "sha256": "ec9ca31f68f3d6b31f29140e2646f0fe7e9f7a6974447a990ad233bf00772891"
+    },
+    {
+      "bytes": 1129532,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s003-17--c1",
+        "method": {
+          "changed_pixels_max": 9291,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 189,
+          "masked_pixels": 5618,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 17049681644617979571,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "9e2bdda0882caaf392a78a9c65b9405d207f4d0aa3d285095c4e6ae0181d6f99",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 103,
+            "shape": "text",
+            "w": 138,
+            "x": 984,
+            "y": 437
+          }
+        ],
+        "source_job_id": "stills-f0b285c2",
+        "source_path": "stills/retouch/f01s003-17--c1-1.png",
+        "source_retouch": "stills/retouch/f01s003-17--c1-1.png",
+        "source_sha256": "ec9ca31f68f3d6b31f29140e2646f0fe7e9f7a6974447a990ad233bf00772891",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s003-17--c1-2.png",
+      "sha256": "9e2bdda0882caaf392a78a9c65b9405d207f4d0aa3d285095c4e6ae0181d6f99"
+    },
+    {
+      "bytes": 887352,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s004-15--c2",
+        "method": {
+          "changed_pixels_max": 1027,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 85,
+          "masked_pixels": 666,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12368895300424484347,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "295fe9d2f93e4c1172f4b7f329c632f8a3769e9099e2b068cb4ffcf5bb4927fc",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 20,
+            "shape": "text",
+            "w": 73,
+            "x": 1257,
+            "y": 748
+          }
+        ],
+        "source_job_id": "stills-42efe319-c1of2",
+        "source_path": "stills/stills-42efe319-c1of2/f01s004-15--c2.png",
+        "source_retouch": null,
+        "source_sha256": "aba724be15ccc5fb3f504e2ad531fc2cf105379c55e5e3ab8f4a4e9968ee15ed",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s004-15--c2-1.png",
+      "sha256": "295fe9d2f93e4c1172f4b7f329c632f8a3769e9099e2b068cb4ffcf5bb4927fc"
+    },
+    {
+      "bytes": 1000512,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s005-1--c1",
+        "method": {
+          "changed_pixels_max": 2927,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 87,
+          "masked_pixels": 1738,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 6791600944174574234,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "c8756381adec9070ed48ea8d07c6d194703c4788a298f3f90286c893db77193a",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 112,
+            "shape": "text",
+            "w": 92,
+            "x": 45,
+            "y": 135
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s005-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "5e409d1345bbaa9a5233d60ce010df4b31a7620c36d105c76486d75a2239921c",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s005-1--c1-1.png",
+      "sha256": "c8756381adec9070ed48ea8d07c6d194703c4788a298f3f90286c893db77193a"
+    },
+    {
+      "bytes": 1015817,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s005-5--c1",
+        "method": {
+          "changed_pixels_max": 8268,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 399,
+          "masked_pixels": 4974,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 3624785153971072853,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "e3389a5219c16c5b0e8db79c362f389cfd4cc89adc9c16a050720d2bf5928531",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 90,
+            "shape": "text",
+            "w": 245,
+            "x": 1018,
+            "y": 8
+          },
+          {
+            "h": 71,
+            "shape": "text",
+            "w": 279,
+            "x": 517,
+            "y": 511
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s005-5--c1.png",
+        "source_retouch": null,
+        "source_sha256": "324dd2e4818e2f55c90d1e910a0ecbe8f6f153a81690e72b7acce76dd643d759",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s005-5--c1-1.png",
+      "sha256": "e3389a5219c16c5b0e8db79c362f389cfd4cc89adc9c16a050720d2bf5928531"
+    },
+    {
+      "bytes": 1011710,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s005-5--c1",
+        "method": {
+          "changed_pixels_max": 7549,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 406,
+          "masked_pixels": 4813,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 16373006122715540571,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "c5eb279f92975dd9d1352295c62b5a1a66a7bffaf2f92caba747e0628b4c01b9",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 64,
+            "shape": "text",
+            "w": 287,
+            "x": 517,
+            "y": 468
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s005-5--c1-1.png",
+        "source_retouch": "stills/retouch/f01s005-5--c1-1.png",
+        "source_sha256": "e3389a5219c16c5b0e8db79c362f389cfd4cc89adc9c16a050720d2bf5928531",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s005-5--c1-2.png",
+      "sha256": "c5eb279f92975dd9d1352295c62b5a1a66a7bffaf2f92caba747e0628b4c01b9"
+    },
+    {
+      "bytes": 957743,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s005-12--c1",
+        "method": {
+          "changed_pixels_max": 17373,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 188,
+          "masked_pixels": 8496,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 1533841824239919540,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "66e651cb1e3249c7ba6d466acc14310ee5ca980f76d676e37b318ace8948fd15",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 215,
+            "shape": "text",
+            "w": 96,
+            "x": 1248,
+            "y": 192
+          },
+          {
+            "h": 140,
+            "shape": "text",
+            "w": 95,
+            "x": 48,
+            "y": 360
+          },
+          {
+            "h": 120,
+            "shape": "text",
+            "w": 95,
+            "x": 48,
+            "y": 240
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s005-12--c1.png",
+        "source_retouch": null,
+        "source_sha256": "15494d03337521b42bc2c0e4830e6d8809949165f06cf1206536890d536c4f39",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s005-12--c1-1.png",
+      "sha256": "66e651cb1e3249c7ba6d466acc14310ee5ca980f76d676e37b318ace8948fd15"
+    },
+    {
+      "bytes": 958188,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s005-12--c1",
+        "method": {
+          "changed_pixels_max": 795,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 31,
+          "masked_pixels": 297,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7414703769338923463,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "c440dd953f5688d031bca4589020b0c203bbf0d55d3b2b734cda960ab9aea202",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 112,
+            "shape": "text",
+            "w": 92,
+            "x": 52,
+            "y": 40
+          },
+          {
+            "h": 82,
+            "shape": "text",
+            "w": 92,
+            "x": 1168,
+            "y": 108
+          },
+          {
+            "h": 88,
+            "shape": "text",
+            "w": 52,
+            "x": 500,
+            "y": 338
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s005-12--c1-1.png",
+        "source_retouch": "stills/retouch/f01s005-12--c1-1.png",
+        "source_sha256": "66e651cb1e3249c7ba6d466acc14310ee5ca980f76d676e37b318ace8948fd15",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s005-12--c1-2.png",
+      "sha256": "c440dd953f5688d031bca4589020b0c203bbf0d55d3b2b734cda960ab9aea202"
+    },
+    {
+      "bytes": 1064594,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s005-16--c1",
+        "method": {
+          "changed_pixels_max": 3585,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 76,
+          "masked_pixels": 2324,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10968215866459789669,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "edc4720b05ece28b30fda8af4de260d510282e67577d622644827c09b3c77153",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 48,
+            "shape": "text",
+            "w": 146,
+            "x": 812,
+            "y": 242
+          },
+          {
+            "h": 57,
+            "shape": "text",
+            "w": 60,
+            "x": 0,
+            "y": 55
+          },
+          {
+            "h": 19,
+            "shape": "text",
+            "w": 33,
+            "x": 6,
+            "y": 293
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s005-16--c1.png",
+        "source_retouch": null,
+        "source_sha256": "9836ee37ec239965724b1b7f884f3fc971bcf7258ed4f9bd450bf5875e816d4a",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s005-16--c1-1.png",
+      "sha256": "edc4720b05ece28b30fda8af4de260d510282e67577d622644827c09b3c77153"
+    },
+    {
+      "bytes": 1079024,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s006-11--c1",
+        "method": {
+          "changed_pixels_max": 8163,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 123,
+          "masked_pixels": 6044,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8646688507234762956,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "0c2a1c6a0cab5cf8198466ef223de28ea5f19c553138182358f8b2d2c879cdc0",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 106,
+            "shape": "text",
+            "w": 84,
+            "x": 0,
+            "y": 520
+          },
+          {
+            "h": 50,
+            "shape": "text",
+            "w": 100,
+            "x": 15,
+            "y": 45
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s006-11--c1.png",
+        "source_retouch": null,
+        "source_sha256": "77ff35629d2e40cc9817b50d92ffa0380891df6f14725ec96816d2b0087f3412",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s006-11--c1-1.png",
+      "sha256": "0c2a1c6a0cab5cf8198466ef223de28ea5f19c553138182358f8b2d2c879cdc0"
+    },
+    {
+      "bytes": 892225,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s007-8--c1",
+        "method": {
+          "changed_pixels_max": 5568,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 92,
+          "masked_pixels": 3540,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5279890739030689487,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "d797851125898c384a06bc173b7b8cccfb80841060ad9ac00373117eedc85f59",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 128,
+            "shape": "text",
+            "w": 114,
+            "x": 608,
+            "y": 326
+          },
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 39,
+            "x": 735,
+            "y": 401
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s007-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "4945f0a730cc86cf655df7a41943857a92250eedbcfc0ade634a0723f3dd7de0",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s007-8--c1-1.png",
+      "sha256": "d797851125898c384a06bc173b7b8cccfb80841060ad9ac00373117eedc85f59"
+    },
+    {
+      "bytes": 1303064,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s008-3--c1",
+        "method": {
+          "changed_pixels_max": 8412,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 133,
+          "masked_pixels": 4894,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 13618356880411843146,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "f7bcc8d4b75fc34e57e6b40e1f6201ea21b0e2eb310c3802eb7a0be28c9a7f7d",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 110,
+            "shape": "text",
+            "w": 46,
+            "x": 1287,
+            "y": 280
+          },
+          {
+            "h": 50,
+            "shape": "text",
+            "w": 95,
+            "x": 265,
+            "y": 260
+          },
+          {
+            "h": 75,
+            "shape": "text",
+            "w": 42,
+            "x": 499,
+            "y": 315
+          }
+        ],
+        "source_job_id": "stills-thakurda-continuity",
+        "source_path": "stills/stills-thakurda-continuity/f01s008-3--c1.png",
+        "source_retouch": null,
+        "source_sha256": "bcfe1f6df971da4a65c0cf1f68fa4c80804769e95fb3d121bb0ff2c12de30c8a",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s008-3--c1-1.png",
+      "sha256": "f7bcc8d4b75fc34e57e6b40e1f6201ea21b0e2eb310c3802eb7a0be28c9a7f7d"
+    },
+    {
+      "bytes": 1212258,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s008-4--c3",
+        "method": {
+          "changed_pixels_max": 2121,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 95,
+          "masked_pixels": 1117,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 2338831327226396758,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "f8e6a9d18d44abe156c0fa282e36783022b15bad5741bb08ac43c1d6a33d6cf0",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 126,
+            "shape": "text",
+            "w": 44,
+            "x": 291,
+            "y": 252
+          }
+        ],
+        "source_job_id": "stills-42efe319-c1of2",
+        "source_path": "stills/stills-42efe319-c1of2/f01s008-4--c3.png",
+        "source_retouch": null,
+        "source_sha256": "207532b350e2805697a78e05682266d14688df5ec6c608a383770d150399a86b",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s008-4--c3-1.png",
+      "sha256": "f8e6a9d18d44abe156c0fa282e36783022b15bad5741bb08ac43c1d6a33d6cf0"
+    },
+    {
+      "bytes": 1176887,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s009-7--c1",
+        "method": {
+          "changed_pixels_max": 20758,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 171,
+          "masked_pixels": 13192,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 4935120415083796741,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "b11c9fa7cb7dc3c72554017b4cf3449f440179515ef226d830c100802e6ce74b",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 112,
+            "shape": "text",
+            "w": 94,
+            "x": 128,
+            "y": 4
+          },
+          {
+            "h": 85,
+            "shape": "text",
+            "w": 105,
+            "x": 74,
+            "y": 269
+          },
+          {
+            "h": 134,
+            "shape": "text",
+            "w": 59,
+            "x": 1247,
+            "y": 6
+          },
+          {
+            "h": 103,
+            "shape": "text",
+            "w": 70,
+            "x": 868,
+            "y": 107
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s009-7--c1.png",
+        "source_retouch": null,
+        "source_sha256": "447d11dec0d9190591142e9e29539a09bc8bacabc624fd4bd2fd77c54b97d3b8",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s009-7--c1-1.png",
+      "sha256": "b11c9fa7cb7dc3c72554017b4cf3449f440179515ef226d830c100802e6ce74b"
+    },
+    {
+      "bytes": 1051005,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s009-14--c1",
+        "method": {
+          "changed_pixels_max": 18436,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 271,
+          "masked_pixels": 9373,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11556873407929526264,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "fb759db2c18dbc4c5a1a414138c4b708a177ec7550a57eb20f0863dc41a2b94a",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 220,
+            "shape": "text",
+            "w": 130,
+            "x": 208,
+            "y": 4
+          },
+          {
+            "h": 61,
+            "shape": "text",
+            "w": 124,
+            "x": 0,
+            "y": 630
+          },
+          {
+            "h": 29,
+            "shape": "text",
+            "w": 77,
+            "x": 1227,
+            "y": 711
+          },
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 64,
+            "x": 518,
+            "y": 343
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s009-14--c1.png",
+        "source_retouch": null,
+        "source_sha256": "a062432231cc27f8a8886fec696ef98d470ce43946f1499aa5c10ef7382f1864",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s009-14--c1-1.png",
+      "sha256": "fb759db2c18dbc4c5a1a414138c4b708a177ec7550a57eb20f0863dc41a2b94a"
+    },
+    {
+      "bytes": 1199140,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s010-10--c1",
+        "method": {
+          "changed_pixels_max": 7221,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 142,
+          "masked_pixels": 5429,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8117218749185526279,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "cd641f450bce154d1a39c3038233ed99a40fb290f0a471cbe35115d3c697a951",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 56,
+            "shape": "text",
+            "w": 108,
+            "x": 616,
+            "y": 148
+          },
+          {
+            "h": 38,
+            "shape": "text",
+            "w": 19,
+            "x": 1311,
+            "y": 681
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s010-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "70a627720d580a0774795a04162ad74775ee521f76f13106e74a854bf7d2b6cb",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s010-10--c1-1.png",
+      "sha256": "cd641f450bce154d1a39c3038233ed99a40fb290f0a471cbe35115d3c697a951"
+    },
+    {
+      "bytes": 1374605,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s011-3--c1",
+        "method": {
+          "changed_pixels_max": 14817,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 183,
+          "masked_pixels": 12048,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7114707357270355816,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "1b440321a3299f8e56468a2d068d3343729a582e8287894fe871b3b54ad26eae",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 137,
+            "shape": "text",
+            "w": 75,
+            "x": 992,
+            "y": 122
+          },
+          {
+            "h": 61,
+            "shape": "text",
+            "w": 127,
+            "x": 1191,
+            "y": 372
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s011-3--c1.png",
+        "source_retouch": null,
+        "source_sha256": "62bc84a566f52f682f854480311654bfc3193dfbc53a2fe7582c0aecb0b15a26",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s011-3--c1-1.png",
+      "sha256": "1b440321a3299f8e56468a2d068d3343729a582e8287894fe871b3b54ad26eae"
+    },
+    {
+      "bytes": 895741,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s012-18--c2",
+        "method": {
+          "changed_pixels_max": 3351,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 82,
+          "masked_pixels": 2246,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 17070526444082598947,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "6b171dbffb7297920db81b6b9d935e928f23ea750b7eaa5d9523ee8bfb3d0bff",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 54,
+            "shape": "text",
+            "w": 54,
+            "x": 316,
+            "y": 408
+          }
+        ],
+        "source_job_id": "stills-491105ce",
+        "source_path": "stills/stills-491105ce/f01s012-18--c2.png",
+        "source_retouch": null,
+        "source_sha256": "ece6b15b7c749423890c2e59e50781fdcb8f6d2e119d5790618f54f10d091858",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s012-18--c2-1.png",
+      "sha256": "6b171dbffb7297920db81b6b9d935e928f23ea750b7eaa5d9523ee8bfb3d0bff"
+    },
+    {
+      "bytes": 784721,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s013-1--c1",
+        "method": {
+          "changed_pixels_max": 3380,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 76,
+          "masked_pixels": 2618,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8763112833297369663,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "65b2043399eba6835964e70ede25060953e922e4654b3f7e42e5d5534bb5bc26",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "text",
+            "w": 59,
+            "x": 886,
+            "y": 516
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s013-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "799cd4b1635b4a3fd32be688d9ba3a1e6cf8b86eb53c209ba96d8cf7f55941a3",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s013-1--c1-1.png",
+      "sha256": "65b2043399eba6835964e70ede25060953e922e4654b3f7e42e5d5534bb5bc26"
+    },
+    {
+      "bytes": 1022464,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s013-12--c1",
+        "method": {
+          "changed_pixels_max": 5899,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 130,
+          "masked_pixels": 3768,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5789041408359489924,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "d386da01a6adcb6179585453a890413b60c5501076532d1891738d3b92eb5d8e",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 64,
+            "shape": "text",
+            "w": 114,
+            "x": 658,
+            "y": 173
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s013-12--c1.png",
+        "source_retouch": null,
+        "source_sha256": "5056ce7d3f4b6184b3e8373c06cec580c05e311e575af6ae81eb1431ab67d94b",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s013-12--c1-1.png",
+      "sha256": "d386da01a6adcb6179585453a890413b60c5501076532d1891738d3b92eb5d8e"
+    },
+    {
+      "bytes": 1340777,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s014-2--c1",
+        "method": {
+          "changed_pixels_max": 17891,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 175,
+          "masked_pixels": 11412,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 209345896179765287,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "7e82bc6cc3b90e6ddc7e2572bc875e26791f819e36176906bb5ca98cd64b5486",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 178,
+            "shape": "text",
+            "w": 134,
+            "x": 136,
+            "y": 66
+          },
+          {
+            "h": 132,
+            "shape": "text",
+            "w": 102,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 50,
+            "shape": "text",
+            "w": 58,
+            "x": 0,
+            "y": 322
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s014-2--c1.png",
+        "source_retouch": null,
+        "source_sha256": "02e7befbc0fb10270c19b942117ea93ad0a93fed1424858d977bfdd94c86e699",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s014-2--c1-1.png",
+      "sha256": "7e82bc6cc3b90e6ddc7e2572bc875e26791f819e36176906bb5ca98cd64b5486"
+    },
+    {
+      "bytes": 999777,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s014-4--c1",
+        "method": {
+          "changed_pixels_max": 2339,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 68,
+          "masked_pixels": 1393,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 16917558595048830523,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "959c5293f8423e13f9f3b9f88f560984c8ed57b19db5eeaadb88d7f7fdcc804a",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 96,
+            "shape": "text",
+            "w": 31,
+            "x": 1101,
+            "y": 290
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s014-4--c1.png",
+        "source_retouch": null,
+        "source_sha256": "eac73de8bcbdf63b8d7c4aa7a96c64e218d1744496ea1af88844597c9a300d16",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s014-4--c1-1.png",
+      "sha256": "959c5293f8423e13f9f3b9f88f560984c8ed57b19db5eeaadb88d7f7fdcc804a"
+    },
+    {
+      "bytes": 856835,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s016-2--c3",
+        "method": {
+          "changed_pixels_max": 2398,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 83,
+          "masked_pixels": 1733,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7150179843007520709,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "23d86c5c2429203c44ff83e7f233b5e8561b1443d521ec693646f0e9b224deb3",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 64,
+            "shape": "text",
+            "w": 38,
+            "x": 278,
+            "y": 16
+          }
+        ],
+        "source_job_id": "stills-42efe319-c2of2",
+        "source_path": "stills/stills-42efe319-c2of2/f01s016-2--c3.png",
+        "source_retouch": null,
+        "source_sha256": "633a8aaf169f1fc5f8acad5f5e33bb3e219876aa839908975bebf1a97a6fa48a",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s016-2--c3-1.png",
+      "sha256": "23d86c5c2429203c44ff83e7f233b5e8561b1443d521ec693646f0e9b224deb3"
+    },
+    {
+      "bytes": 851524,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s017-2--c1",
+        "method": {
+          "changed_pixels_max": 1863,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 125,
+          "masked_pixels": 850,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8407095535045005877,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "bb864e3e8ca416f729f9518d08da070943598155cf9742fc9d96e1964bb41e8d",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 39,
+            "shape": "text",
+            "w": 111,
+            "x": 1222,
+            "y": 718
+          }
+        ],
+        "source_job_id": "stills-aa0a82b3",
+        "source_path": "stills/stills-aa0a82b3/f01s017-2--c1.png",
+        "source_retouch": null,
+        "source_sha256": "74ac00d8af215235bf7d56dfd375a2282bfda3958119274defe0c0042788276c",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s017-2--c1-1.png",
+      "sha256": "bb864e3e8ca416f729f9518d08da070943598155cf9742fc9d96e1964bb41e8d"
+    },
+    {
+      "bytes": 881980,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-3--c1",
+        "method": {
+          "changed_pixels_max": 15065,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 234,
+          "masked_pixels": 9098,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9478034678661959385,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "3b970d7286475a5585dcc494eeb076516a6999cd0f94634646cf5c7355be7d97",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 207,
+            "shape": "text",
+            "w": 158,
+            "x": 1057,
+            "y": 337
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s018-3--c1.png",
+        "source_retouch": null,
+        "source_sha256": "8388be52ce7aced993206404850e0fa055fddc6142cad49450da167d56b56554",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-3--c1-1.png",
+      "sha256": "3b970d7286475a5585dcc494eeb076516a6999cd0f94634646cf5c7355be7d97"
+    },
+    {
+      "bytes": 871461,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-3--c1",
+        "method": {
+          "changed_pixels_max": 16364,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 159,
+          "masked_pixels": 10064,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 4293915555251313237,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "47b23fc8d66976728626c271e4d490bb4387656010238945b57ddfdf940b07e6",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 135,
+            "shape": "text",
+            "w": 154,
+            "x": 1065,
+            "y": 515
+          },
+          {
+            "h": 166,
+            "shape": "text",
+            "w": 113,
+            "x": 1227,
+            "y": 292
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s018-3--c1-1.png",
+        "source_retouch": "stills/retouch/f01s018-3--c1-1.png",
+        "source_sha256": "3b970d7286475a5585dcc494eeb076516a6999cd0f94634646cf5c7355be7d97",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-3--c1-2.png",
+      "sha256": "47b23fc8d66976728626c271e4d490bb4387656010238945b57ddfdf940b07e6"
+    },
+    {
+      "bytes": 860094,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-3--c1",
+        "method": {
+          "changed_pixels_max": 17178,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 111,
+          "masked_pixels": 10963,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5166261854370625138,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "d249e00f9ef66e5d639a036d5f500c43f286f350167df946026849c21170dfbe",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 122,
+            "shape": "text",
+            "w": 113,
+            "x": 1060,
+            "y": 258
+          },
+          {
+            "h": 83,
+            "shape": "text",
+            "w": 129,
+            "x": 984,
+            "y": 0
+          },
+          {
+            "h": 94,
+            "shape": "text",
+            "w": 108,
+            "x": 992,
+            "y": 178
+          },
+          {
+            "h": 74,
+            "shape": "text",
+            "w": 48,
+            "x": 980,
+            "y": 91
+          },
+          {
+            "h": 47,
+            "shape": "text",
+            "w": 47,
+            "x": 995,
+            "y": 621
+          },
+          {
+            "h": 44,
+            "shape": "text",
+            "w": 37,
+            "x": 1049,
+            "y": 716
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s018-3--c1-2.png",
+        "source_retouch": "stills/retouch/f01s018-3--c1-2.png",
+        "source_sha256": "47b23fc8d66976728626c271e4d490bb4387656010238945b57ddfdf940b07e6",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-3--c1-3.png",
+      "sha256": "d249e00f9ef66e5d639a036d5f500c43f286f350167df946026849c21170dfbe"
+    },
+    {
+      "bytes": 902023,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s019-18--c1",
+        "method": {
+          "changed_pixels_max": 3089,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 76,
+          "masked_pixels": 2044,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12125684841395325957,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "d5504d7c4f1ea05f688cecda48c189452bb06df850b8df2bd5deecaffc81deb3",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 60,
+            "shape": "text",
+            "w": 30,
+            "x": 32,
+            "y": 662
+          },
+          {
+            "h": 60,
+            "shape": "text",
+            "w": 25,
+            "x": 1231,
+            "y": 410
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s019-18--c1.png",
+        "source_retouch": null,
+        "source_sha256": "a847161e5db50c05499a01f44ddbef03479fd432d9e8ce653bc788894a784a05",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s019-18--c1-1.png",
+      "sha256": "d5504d7c4f1ea05f688cecda48c189452bb06df850b8df2bd5deecaffc81deb3"
+    },
+    {
+      "bytes": 1156941,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s020-6--c1",
+        "method": {
+          "changed_pixels_max": 14494,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 331,
+          "masked_pixels": 8470,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15067783799090058365,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "3c736cfd507a99924009d73ed600c46b4e033f9e7bd4b8c8ecf8eba0d3415f0b",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 147,
+            "shape": "text",
+            "w": 143,
+            "x": 0,
+            "y": 107
+          },
+          {
+            "h": 132,
+            "shape": "text",
+            "w": 146,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s020-6--c1.png",
+        "source_retouch": null,
+        "source_sha256": "d11b85886126147da1a91bd1b70347b54142bf53b8eb949e9f087c98736a5c29",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s020-6--c1-1.png",
+      "sha256": "3c736cfd507a99924009d73ed600c46b4e033f9e7bd4b8c8ecf8eba0d3415f0b"
+    },
+    {
+      "bytes": 968443,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 15585,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 188,
+          "masked_pixels": 8949,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7419428834380846570,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "1b735056d887b46b0459145ea217b61ee019347f7a3d77e22758ebfa155b3948",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 375,
+            "shape": "text",
+            "w": 92,
+            "x": 89,
+            "y": 109
+          },
+          {
+            "h": 80,
+            "shape": "text",
+            "w": 95,
+            "x": 1156,
+            "y": 227
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s020-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "66f71b370d8f95eae232567f162599fa91e2602a13c73755ac72349a0c056dff",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s020-8--c1-1.png",
+      "sha256": "1b735056d887b46b0459145ea217b61ee019347f7a3d77e22758ebfa155b3948"
+    },
+    {
+      "bytes": 968060,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 2532,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 90,
+          "masked_pixels": 1607,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 1978012995275961451,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "3d5a0d5099e06e18526e006d3bcdb61dc8aea3b05c624321de3cee31f6c531f3",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 64,
+            "shape": "text",
+            "w": 92,
+            "x": 1161,
+            "y": 185
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s020-8--c1-1.png",
+        "source_retouch": "stills/retouch/f01s020-8--c1-1.png",
+        "source_sha256": "1b735056d887b46b0459145ea217b61ee019347f7a3d77e22758ebfa155b3948",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s020-8--c1-2.png",
+      "sha256": "3d5a0d5099e06e18526e006d3bcdb61dc8aea3b05c624321de3cee31f6c531f3"
+    },
+    {
+      "bytes": 809490,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s020-10--c1",
+        "method": {
+          "changed_pixels_max": 874,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 48,
+          "masked_pixels": 284,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12689164648843309541,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "22acfe15b1a74c85775162e8bdef9da25ae86cbd76a2c5868f30f398ed60de97",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 69,
+            "shape": "text",
+            "w": 76,
+            "x": 118,
+            "y": 596
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s020-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "b018f8049ebff1e550ffbba4b18ef22a47ed504b972b0534eba81036610a0910",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s020-10--c1-1.png",
+      "sha256": "22acfe15b1a74c85775162e8bdef9da25ae86cbd76a2c5868f30f398ed60de97"
+    },
+    {
+      "bytes": 1085207,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s021-1--c1",
+        "method": {
+          "changed_pixels_max": 1345,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 73,
+          "masked_pixels": 654,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8006877672284076712,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "1abe330d5593e4441542d2aa81e796b5f3456a21a33834ceda3438ce34832fbe",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 38,
+            "shape": "text",
+            "w": 48,
+            "x": 1187,
+            "y": 593
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s021-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "6f1e24d2187fbaa8d61bb6600355bf1b2dc9448fa804383203e08ed4c129917c",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s021-1--c1-1.png",
+      "sha256": "1abe330d5593e4441542d2aa81e796b5f3456a21a33834ceda3438ce34832fbe"
+    },
+    {
+      "bytes": 1192862,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s021-8--c1",
+        "method": {
+          "changed_pixels_max": 2214,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 97,
+          "masked_pixels": 1476,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7620344348125536835,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "157bbd7eeacd5f67ddf661792dd99aaab569d1dc26301bae08d6cc7cff0bfba8",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 43,
+            "shape": "text",
+            "w": 112,
+            "x": 1232,
+            "y": 723
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s021-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "69c0e6cf702da243cf762972526e14468a2f6b01b8a6468b8374549aa2100d5c",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s021-8--c1-1.png",
+      "sha256": "157bbd7eeacd5f67ddf661792dd99aaab569d1dc26301bae08d6cc7cff0bfba8"
+    },
+    {
+      "bytes": 848282,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s022-12--c1",
+        "method": {
+          "changed_pixels_max": 1726,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 46,
+          "masked_pixels": 982,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10940987252752674022,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "88b4eac4aad5ca4b178be1a446dcb8469464998662358d393f5e2e2847a39bb3",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 94,
+            "shape": "text",
+            "w": 39,
+            "x": 1113,
+            "y": 248
+          }
+        ],
+        "source_job_id": "stills-thakurda-defects5",
+        "source_path": "stills/stills-thakurda-defects5/f01s022-12--c1.png",
+        "source_retouch": null,
+        "source_sha256": "97d631f044666ce664fa6595f99e11766f7582e5368bc16cc73d3b9cb9a3babb",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s022-12--c1-1.png",
+      "sha256": "88b4eac4aad5ca4b178be1a446dcb8469464998662358d393f5e2e2847a39bb3"
+    },
+    {
+      "bytes": 1005679,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s023-7--c1",
+        "method": {
+          "changed_pixels_max": 423,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 29,
+          "masked_pixels": 189,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15193022526847440560,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "254f1b0f9fac239a461bfa674ae8533daf496efa9879e55cbcbaa5a9c7fdfd4d",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 28,
+            "shape": "text",
+            "w": 52,
+            "x": 0,
+            "y": 732
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s023-7--c1.png",
+        "source_retouch": null,
+        "source_sha256": "d2d8757df93fd6b0fe440cc7a2653c5f92d4f646840e66ebec5d5921b93f12d0",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s023-7--c1-1.png",
+      "sha256": "254f1b0f9fac239a461bfa674ae8533daf496efa9879e55cbcbaa5a9c7fdfd4d"
+    },
+    {
+      "bytes": 1058442,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s024-8--c1",
+        "method": {
+          "changed_pixels_max": 2434,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 69,
+          "masked_pixels": 1161,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 3112596572390873970,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "ef5ec810ae1ea232557d90cb83a8d404af4e9823448746002a0aaa11a6a1e1a0",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 136,
+            "shape": "text",
+            "w": 70,
+            "x": 1192,
+            "y": 361
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s024-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "2b322a176274db72d825c9e82634d37f5d5bb1526c57489ffea799087aae0952",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s024-8--c1-1.png",
+      "sha256": "ef5ec810ae1ea232557d90cb83a8d404af4e9823448746002a0aaa11a6a1e1a0"
+    },
+    {
+      "bytes": 928870,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s025-13--c1",
+        "method": {
+          "changed_pixels_max": 8544,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 250,
+          "masked_pixels": 3911,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 4009705324902840123,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "29c01815f5a1e5720e061c9adcc3015eb9921d4a1b4f08e5f3bb28a4f153363d",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 192,
+            "shape": "text",
+            "w": 81,
+            "x": 106,
+            "y": 0
+          },
+          {
+            "h": 103,
+            "shape": "text",
+            "w": 81,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s025-13--c1.png",
+        "source_retouch": null,
+        "source_sha256": "37a555bfa8d3773bc8395048f27e36b87d8ca14e1d4c2cbdfc4c0de06c7611c6",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s025-13--c1-1.png",
+      "sha256": "29c01815f5a1e5720e061c9adcc3015eb9921d4a1b4f08e5f3bb28a4f153363d"
+    },
+    {
+      "bytes": 801155,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s026-13--c1",
+        "method": {
+          "changed_pixels_max": 4587,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 135,
+          "masked_pixels": 2488,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5132582300101847220,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "bfe8ab6a6a5ee6297a1772878e265603af8277bd16b34d8769d5e87ce5c2718b",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 137,
+            "shape": "text",
+            "w": 58,
+            "x": 991,
+            "y": 287
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s026-13--c1.png",
+        "source_retouch": null,
+        "source_sha256": "473a98688a0728b4e6a5fe7d64b908baced28dda3f9cf9b030adf26afcabca4f",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s026-13--c1-1.png",
+      "sha256": "bfe8ab6a6a5ee6297a1772878e265603af8277bd16b34d8769d5e87ce5c2718b"
+    },
+    {
+      "bytes": 1002274,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s027-1--c3",
+        "method": {
+          "changed_pixels_max": 2219,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 82,
+          "masked_pixels": 1063,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14387799102609198582,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "7732164f8e1edbfc0ac963a632bc60de71406a67ba95e7db4af2d2d9a34e6830",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "text",
+            "w": 59,
+            "x": 1158,
+            "y": 366
+          }
+        ],
+        "source_job_id": "stills-thakurda-identity-redo",
+        "source_path": "stills/stills-thakurda-identity-redo/f01s027-1--c3.png",
+        "source_retouch": null,
+        "source_sha256": "c7abbb0dd2b48df634232a4aa368bf0579c0efa36ff6716c06c85ccd7d708f0d",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s027-1--c3-1.png",
+      "sha256": "7732164f8e1edbfc0ac963a632bc60de71406a67ba95e7db4af2d2d9a34e6830"
+    },
+    {
+      "bytes": 1082638,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s027-4--c1",
+        "method": {
+          "changed_pixels_max": 8993,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 285,
+          "masked_pixels": 6086,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15021654079167363879,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "e7db5b37cb04661cc03f713adb4ede191eec4b3740033c144c0dad87245dddfa",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 63,
+            "shape": "text",
+            "w": 219,
+            "x": 1009,
+            "y": 531
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s027-4--c1.png",
+        "source_retouch": null,
+        "source_sha256": "d077a2cbff917b2767052405263be00f40402c65dc2c43cd0fbf4fd34e4de0fa",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s027-4--c1-1.png",
+      "sha256": "e7db5b37cb04661cc03f713adb4ede191eec4b3740033c144c0dad87245dddfa"
+    },
+    {
+      "bytes": 1037569,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s027-18--c1",
+        "method": {
+          "changed_pixels_max": 12581,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 266,
+          "masked_pixels": 5824,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10079061874520092749,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "256e3e79707a7032618c67ed79a189bb240db5130f7ea8051248c7fe0cb11ae5",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 216,
+            "shape": "text",
+            "w": 126,
+            "x": 163,
+            "y": 83
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s027-18--c1.png",
+        "source_retouch": null,
+        "source_sha256": "8be0055fabf3f04dc7e273a1559db2fb8c9d3e1ece81423249134c9f8473c25f",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s027-18--c1-1.png",
+      "sha256": "256e3e79707a7032618c67ed79a189bb240db5130f7ea8051248c7fe0cb11ae5"
+    },
+    {
+      "bytes": 986832,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s028-8--c1",
+        "method": {
+          "changed_pixels_max": 3817,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 111,
+          "masked_pixels": 2132,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 2162737022730626030,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "30daf92b0bbab69d52829d08a318d71a6e4f43b100427102895bee7f639c25bd",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 80,
+            "shape": "text",
+            "w": 86,
+            "x": 847,
+            "y": 612
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s028-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "1e0395dd0e71e3eec7ad81f86004a374193cf6812aa6d6a9c776d2dcbf115d0d",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s028-8--c1-1.png",
+      "sha256": "30daf92b0bbab69d52829d08a318d71a6e4f43b100427102895bee7f639c25bd"
+    },
+    {
+      "bytes": 1339709,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s028-16--c3",
+        "method": {
+          "changed_pixels_max": 11994,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 124,
+          "masked_pixels": 6196,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15954901116640601700,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "26dee03e8e59c7745bb40a86125f7aed3108f6abf7b80a1e0371db3341aeb5bc",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 122,
+            "shape": "text",
+            "w": 112,
+            "x": 1192,
+            "y": 152
+          },
+          {
+            "h": 72,
+            "shape": "text",
+            "w": 75,
+            "x": 264,
+            "y": 427
+          },
+          {
+            "h": 67,
+            "shape": "text",
+            "w": 65,
+            "x": 867,
+            "y": 227
+          },
+          {
+            "h": 24,
+            "shape": "text",
+            "w": 62,
+            "x": 616,
+            "y": 556
+          }
+        ],
+        "source_job_id": "stills-42efe319-c2of2",
+        "source_path": "stills/stills-42efe319-c2of2/f01s028-16--c3.png",
+        "source_retouch": null,
+        "source_sha256": "dd6b32086bd8a66445bb81c9f3881d3f242b6c5f5ab724078c795500111652b5",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s028-16--c3-1.png",
+      "sha256": "26dee03e8e59c7745bb40a86125f7aed3108f6abf7b80a1e0371db3341aeb5bc"
+    },
+    {
+      "bytes": 1037263,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s002-13--c1",
+        "method": {
+          "changed_pixels_max": 31906,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 233,
+          "masked_pixels": 29500,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7726911172393950910,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "cbd69506ed02a25d162349dd53f33aca3b9f04aceb488f51ea34717d7be8a834",
+        "reason": "lettering sweep of film-01 stills: residual lettering the ink pass left (rect fill on plain ground)",
+        "regions": [
+          {
+            "h": 295,
+            "shape": "rect",
+            "w": 100,
+            "x": 1225,
+            "y": 430
+          }
+        ],
+        "source_job_id": "stills-32209ec9",
+        "source_path": "stills/retouch/f01s002-13--c1-2.png",
+        "source_retouch": "stills/retouch/f01s002-13--c1-2.png",
+        "source_sha256": "6b3b80c5b989debe87f549a81378192d9dd09879a13ffc368dc5d2462550cba6",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s002-13--c1-3.png",
+      "sha256": "cbd69506ed02a25d162349dd53f33aca3b9f04aceb488f51ea34717d7be8a834"
+    },
+    {
+      "bytes": 999266,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s005-1--c1",
+        "method": {
+          "changed_pixels_max": 11564,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 115,
+          "masked_pixels": 10304,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14444560788480626800,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "b08babaaab42d2cc942d9ff55f79d14494417be7ec75e33c4119d6d561af7919",
+        "reason": "lettering sweep of film-01 stills: residual lettering the ink pass left (rect fill on plain ground)",
+        "regions": [
+          {
+            "h": 112,
+            "shape": "rect",
+            "w": 92,
+            "x": 45,
+            "y": 135
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s005-1--c1-1.png",
+        "source_retouch": "stills/retouch/f01s005-1--c1-1.png",
+        "source_sha256": "c8756381adec9070ed48ea8d07c6d194703c4788a298f3f90286c893db77193a",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s005-1--c1-2.png",
+      "sha256": "b08babaaab42d2cc942d9ff55f79d14494417be7ec75e33c4119d6d561af7919"
+    },
+    {
+      "bytes": 1012285,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s005-5--c1",
+        "method": {
+          "changed_pixels_max": 24096,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 251,
+          "masked_pixels": 22050,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14261536211311484377,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "06ea4afa9dc4c6b9e48d14a3d8ff7d1c8106ea81c0966951d1525237ad1ea76f",
+        "reason": "lettering sweep of film-01 stills: residual lettering the ink pass left (rect fill on plain ground)",
+        "regions": [
+          {
+            "h": 90,
+            "shape": "rect",
+            "w": 245,
+            "x": 1018,
+            "y": 8
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s005-5--c1-2.png",
+        "source_retouch": "stills/retouch/f01s005-5--c1-2.png",
+        "source_sha256": "c5eb279f92975dd9d1352295c62b5a1a66a7bffaf2f92caba747e0628b4c01b9",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s005-5--c1-3.png",
+      "sha256": "06ea4afa9dc4c6b9e48d14a3d8ff7d1c8106ea81c0966951d1525237ad1ea76f"
+    },
+    {
+      "bytes": 961024,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s005-12--c1",
+        "method": {
+          "changed_pixels_max": 33443,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 219,
+          "masked_pixels": 30944,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14141546463025858768,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "3e464af0c0dc1e532de7130533ee5bc76f665d94ce9df3dafb5205dfc9348d9b",
+        "reason": "lettering sweep of film-01 stills: residual lettering the ink pass left (rect fill on plain ground)",
+        "regions": [
+          {
+            "h": 215,
+            "shape": "rect",
+            "w": 96,
+            "x": 1248,
+            "y": 192
+          },
+          {
+            "h": 112,
+            "shape": "rect",
+            "w": 92,
+            "x": 52,
+            "y": 40
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s005-12--c1-2.png",
+        "source_retouch": "stills/retouch/f01s005-12--c1-2.png",
+        "source_sha256": "c440dd953f5688d031bca4589020b0c203bbf0d55d3b2b734cda960ab9aea202",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s005-12--c1-3.png",
+      "sha256": "3e464af0c0dc1e532de7130533ee5bc76f665d94ce9df3dafb5205dfc9348d9b"
+    },
+    {
+      "bytes": 1179565,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s009-7--c1",
+        "method": {
+          "changed_pixels_max": 11800,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 156,
+          "masked_pixels": 10528,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12762250987083514823,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "0281f0829f1540e148df5268ad6afbc7b48f3ceef374fba255c1a863e189c625",
+        "reason": "lettering sweep of film-01 stills: residual lettering the ink pass left (rect fill on plain ground)",
+        "regions": [
+          {
+            "h": 112,
+            "shape": "rect",
+            "w": 94,
+            "x": 128,
+            "y": 4
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s009-7--c1-1.png",
+        "source_retouch": "stills/retouch/f01s009-7--c1-1.png",
+        "source_sha256": "b11c9fa7cb7dc3c72554017b4cf3449f440179515ef226d830c100802e6ce74b",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s009-7--c1-2.png",
+      "sha256": "0281f0829f1540e148df5268ad6afbc7b48f3ceef374fba255c1a863e189c625"
+    },
+    {
+      "bytes": 859056,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-3--c1",
+        "method": {
+          "changed_pixels_max": 11921,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 104,
+          "masked_pixels": 10625,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15152888778960825949,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "c95cdb4bb6d3cd0507270d0362319de9141ff0286047012ba3b341ef29a7ab65",
+        "reason": "lettering sweep of film-01 stills: residual 'Neighord' fragment on the wall board (rect fill)",
+        "regions": [
+          {
+            "h": 85,
+            "shape": "rect",
+            "w": 125,
+            "x": 1058,
+            "y": 250
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s018-3--c1-3.png",
+        "source_retouch": "stills/retouch/f01s018-3--c1-3.png",
+        "source_sha256": "d249e00f9ef66e5d639a036d5f500c43f286f350167df946026849c21170dfbe",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-3--c1-4.png",
+      "sha256": "c95cdb4bb6d3cd0507270d0362319de9141ff0286047012ba3b341ef29a7ab65"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -320284,6 +322993,2715 @@
       },
       "result": "round",
       "stage": "critique"
+    },
+    {
+      "at": "2026-12-12T04:56:18.292699+00:00",
+      "detail": {
+        "key": "f01s016-11--c1",
+        "method": {
+          "changed_pixels_max": 12901,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 146,
+          "masked_pixels": 7726,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 18440263772889345037,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "966547f6eb9a86d3a438fb716936ad7cd9ffd57632cee9d5e4c9a81bc4b84d54",
+        "path": "stills/retouch/f01s016-11--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 74,
+            "shape": "text",
+            "w": 234,
+            "x": 79,
+            "y": 622
+          },
+          {
+            "h": 142,
+            "shape": "text",
+            "w": 114,
+            "x": 168,
+            "y": 449
+          },
+          {
+            "h": 89,
+            "shape": "text",
+            "w": 118,
+            "x": 1034,
+            "y": 141
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s016-11--c1.png",
+        "source_retouch": null,
+        "source_sha256": "ffe8fa336392ec0d299aa413ff21d1f80b4d10cab49517dec0b314cfa9656334",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:19.875035+00:00",
+      "detail": {
+        "key": "f01s016-11--c1",
+        "method": {
+          "changed_pixels_max": 3578,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 82,
+          "masked_pixels": 2000,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10837147204177266387,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "f87cdd1bbeb960eb7040ed72362df9fc71e9954b43a996e2fda2a0b1d4e44dc6",
+        "path": "stills/retouch/f01s016-11--c1-2.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 60,
+            "shape": "text",
+            "w": 86,
+            "x": 1042,
+            "y": 594
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s016-11--c1-1.png",
+        "source_retouch": "stills/retouch/f01s016-11--c1-1.png",
+        "source_sha256": "966547f6eb9a86d3a438fb716936ad7cd9ffd57632cee9d5e4c9a81bc4b84d54",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:37.250138+00:00",
+      "detail": {
+        "key": "f01s016-11--c1",
+        "method": {
+          "changed_pixels_max": 18396,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 99,
+          "masked_pixels": 16800,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 17905429329751924971,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "3295d53bda92a8d325175f6b24723a5ff445637cb985c8c03c9beac7bed5c6d0",
+        "path": "stills/retouch/f01s016-11--c1-3.png",
+        "reason": "lettering sweep of film-01 stills: large pseudo-letter A on the wall (ink pass left it; plain plaster, rect fill)",
+        "regions": [
+          {
+            "h": 140,
+            "shape": "rect",
+            "w": 120,
+            "x": 160,
+            "y": 445
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s016-11--c1-2.png",
+        "source_retouch": "stills/retouch/f01s016-11--c1-2.png",
+        "source_sha256": "f87cdd1bbeb960eb7040ed72362df9fc71e9954b43a996e2fda2a0b1d4e44dc6",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:44.808160+00:00",
+      "detail": {
+        "key": "f01s002-5--c1",
+        "method": {
+          "changed_pixels_max": 5576,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 112,
+          "masked_pixels": 4712,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12396341218141377581,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "be69c9248600595bf1b1c35fb0b7176d983ce5942e7030fcd81858dce3c597c2",
+        "path": "stills/retouch/f01s002-5--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 62,
+            "shape": "text",
+            "w": 76,
+            "x": 1026,
+            "y": 240
+          }
+        ],
+        "source_job_id": "stills-c6f3e085",
+        "source_path": "stills/stills-c6f3e085/f01s002-5--c1.png",
+        "source_retouch": null,
+        "source_sha256": "ac08a6a8c5d9942da92e191ca451dc908a7d5f98b0b2dd186590068c35d5a1c5",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:46.620591+00:00",
+      "detail": {
+        "key": "f01s002-13--c1",
+        "method": {
+          "changed_pixels_max": 2971,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 88,
+          "masked_pixels": 1618,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 3500338323944381923,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "84ca4a7acbb1926c8ba2fcd35d227871f31575315007787f4a224f2be6dcaa89",
+        "path": "stills/retouch/f01s002-13--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 303,
+            "shape": "text",
+            "w": 115,
+            "x": 1222,
+            "y": 432
+          }
+        ],
+        "source_job_id": "stills-32209ec9",
+        "source_path": "stills/stills-32209ec9/f01s002-13--c1.png",
+        "source_retouch": null,
+        "source_sha256": "3093b328f8641de34d25cffe0a2a83f84b4ad8dc04585f67441acdbf57d384bf",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:48.498307+00:00",
+      "detail": {
+        "key": "f01s002-13--c1",
+        "method": {
+          "changed_pixels_max": 6236,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 131,
+          "masked_pixels": 3526,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9568542249565917804,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "6b3b80c5b989debe87f549a81378192d9dd09879a13ffc368dc5d2462550cba6",
+        "path": "stills/retouch/f01s002-13--c1-2.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 78,
+            "shape": "text",
+            "w": 158,
+            "x": 74,
+            "y": 559
+          },
+          {
+            "h": 57,
+            "shape": "text",
+            "w": 151,
+            "x": 1193,
+            "y": 309
+          },
+          {
+            "h": 39,
+            "shape": "text",
+            "w": 106,
+            "x": 1101,
+            "y": 237
+          }
+        ],
+        "source_job_id": "stills-32209ec9",
+        "source_path": "stills/retouch/f01s002-13--c1-1.png",
+        "source_retouch": "stills/retouch/f01s002-13--c1-1.png",
+        "source_sha256": "84ca4a7acbb1926c8ba2fcd35d227871f31575315007787f4a224f2be6dcaa89",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:50.087737+00:00",
+      "detail": {
+        "key": "f01s003-2--c3",
+        "method": {
+          "changed_pixels_max": 1330,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 45,
+          "masked_pixels": 693,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 17777905200998196605,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "98c8765c56cf292bf0f1343955a05d9dc60ba61e3845dc168048446530d1a765",
+        "path": "stills/retouch/f01s003-2--c3-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "text",
+            "w": 39,
+            "x": 468,
+            "y": 607
+          }
+        ],
+        "source_job_id": "stills-a5edeb91",
+        "source_path": "stills/stills-a5edeb91/f01s003-2--c3.png",
+        "source_retouch": null,
+        "source_sha256": "f6b7ce96c411257d7b677b9cfaba08f4a6d2661d2c40b8cd7f7cfa6a5286d3b6",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:51.514893+00:00",
+      "detail": {
+        "key": "f01s003-15--c1",
+        "method": {
+          "changed_pixels_max": 3004,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 108,
+          "masked_pixels": 1866,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10918693822198075816,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "e2637a0915aee2eb8402556320301b17aaef4d603e78df4a6175573c909ece2d",
+        "path": "stills/retouch/f01s003-15--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 37,
+            "shape": "text",
+            "w": 109,
+            "x": 1217,
+            "y": 731
+          }
+        ],
+        "source_job_id": "stills-f0b285c2",
+        "source_path": "stills/stills-f0b285c2/f01s003-15--c1.png",
+        "source_retouch": null,
+        "source_sha256": "9786fe2e7b5e51a875b0beefe62ee8d3b89567e681c1d4607f3a8c8f82d9eff2",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:54.069987+00:00",
+      "detail": {
+        "key": "f01s003-17--c1",
+        "method": {
+          "changed_pixels_max": 20916,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 332,
+          "masked_pixels": 11539,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 1194859115063372972,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "ec9ca31f68f3d6b31f29140e2646f0fe7e9f7a6974447a990ad233bf00772891",
+        "path": "stills/retouch/f01s003-17--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 147,
+            "shape": "text",
+            "w": 238,
+            "x": 927,
+            "y": 295
+          }
+        ],
+        "source_job_id": "stills-f0b285c2",
+        "source_path": "stills/stills-f0b285c2/f01s003-17--c1.png",
+        "source_retouch": null,
+        "source_sha256": "1094fe08d5fd6cacec212d95e295df245d9aef32bac813114827ad5951738799",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:55.910651+00:00",
+      "detail": {
+        "key": "f01s003-17--c1",
+        "method": {
+          "changed_pixels_max": 9291,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 189,
+          "masked_pixels": 5618,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 17049681644617979571,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "9e2bdda0882caaf392a78a9c65b9405d207f4d0aa3d285095c4e6ae0181d6f99",
+        "path": "stills/retouch/f01s003-17--c1-2.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 103,
+            "shape": "text",
+            "w": 138,
+            "x": 984,
+            "y": 437
+          }
+        ],
+        "source_job_id": "stills-f0b285c2",
+        "source_path": "stills/retouch/f01s003-17--c1-1.png",
+        "source_retouch": "stills/retouch/f01s003-17--c1-1.png",
+        "source_sha256": "ec9ca31f68f3d6b31f29140e2646f0fe7e9f7a6974447a990ad233bf00772891",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:57.523687+00:00",
+      "detail": {
+        "key": "f01s004-15--c2",
+        "method": {
+          "changed_pixels_max": 1027,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 85,
+          "masked_pixels": 666,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12368895300424484347,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "295fe9d2f93e4c1172f4b7f329c632f8a3769e9099e2b068cb4ffcf5bb4927fc",
+        "path": "stills/retouch/f01s004-15--c2-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 20,
+            "shape": "text",
+            "w": 73,
+            "x": 1257,
+            "y": 748
+          }
+        ],
+        "source_job_id": "stills-42efe319-c1of2",
+        "source_path": "stills/stills-42efe319-c1of2/f01s004-15--c2.png",
+        "source_retouch": null,
+        "source_sha256": "aba724be15ccc5fb3f504e2ad531fc2cf105379c55e5e3ab8f4a4e9968ee15ed",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:56:59.121916+00:00",
+      "detail": {
+        "key": "f01s005-1--c1",
+        "method": {
+          "changed_pixels_max": 2927,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 87,
+          "masked_pixels": 1738,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 6791600944174574234,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "c8756381adec9070ed48ea8d07c6d194703c4788a298f3f90286c893db77193a",
+        "path": "stills/retouch/f01s005-1--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 112,
+            "shape": "text",
+            "w": 92,
+            "x": 45,
+            "y": 135
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s005-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "5e409d1345bbaa9a5233d60ce010df4b31a7620c36d105c76486d75a2239921c",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:01.240342+00:00",
+      "detail": {
+        "key": "f01s005-5--c1",
+        "method": {
+          "changed_pixels_max": 8268,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 399,
+          "masked_pixels": 4974,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 3624785153971072853,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "e3389a5219c16c5b0e8db79c362f389cfd4cc89adc9c16a050720d2bf5928531",
+        "path": "stills/retouch/f01s005-5--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 90,
+            "shape": "text",
+            "w": 245,
+            "x": 1018,
+            "y": 8
+          },
+          {
+            "h": 71,
+            "shape": "text",
+            "w": 279,
+            "x": 517,
+            "y": 511
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s005-5--c1.png",
+        "source_retouch": null,
+        "source_sha256": "324dd2e4818e2f55c90d1e910a0ecbe8f6f153a81690e72b7acce76dd643d759",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:03.338256+00:00",
+      "detail": {
+        "key": "f01s005-5--c1",
+        "method": {
+          "changed_pixels_max": 7549,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 406,
+          "masked_pixels": 4813,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 16373006122715540571,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "c5eb279f92975dd9d1352295c62b5a1a66a7bffaf2f92caba747e0628b4c01b9",
+        "path": "stills/retouch/f01s005-5--c1-2.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 64,
+            "shape": "text",
+            "w": 287,
+            "x": 517,
+            "y": 468
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s005-5--c1-1.png",
+        "source_retouch": "stills/retouch/f01s005-5--c1-1.png",
+        "source_sha256": "e3389a5219c16c5b0e8db79c362f389cfd4cc89adc9c16a050720d2bf5928531",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:05.399957+00:00",
+      "detail": {
+        "key": "f01s005-12--c1",
+        "method": {
+          "changed_pixels_max": 17373,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 188,
+          "masked_pixels": 8496,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 1533841824239919540,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "66e651cb1e3249c7ba6d466acc14310ee5ca980f76d676e37b318ace8948fd15",
+        "path": "stills/retouch/f01s005-12--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 215,
+            "shape": "text",
+            "w": 96,
+            "x": 1248,
+            "y": 192
+          },
+          {
+            "h": 140,
+            "shape": "text",
+            "w": 95,
+            "x": 48,
+            "y": 360
+          },
+          {
+            "h": 120,
+            "shape": "text",
+            "w": 95,
+            "x": 48,
+            "y": 240
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s005-12--c1.png",
+        "source_retouch": null,
+        "source_sha256": "15494d03337521b42bc2c0e4830e6d8809949165f06cf1206536890d536c4f39",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:07.008938+00:00",
+      "detail": {
+        "key": "f01s005-12--c1",
+        "method": {
+          "changed_pixels_max": 795,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 31,
+          "masked_pixels": 297,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7414703769338923463,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "c440dd953f5688d031bca4589020b0c203bbf0d55d3b2b734cda960ab9aea202",
+        "path": "stills/retouch/f01s005-12--c1-2.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 112,
+            "shape": "text",
+            "w": 92,
+            "x": 52,
+            "y": 40
+          },
+          {
+            "h": 82,
+            "shape": "text",
+            "w": 92,
+            "x": 1168,
+            "y": 108
+          },
+          {
+            "h": 88,
+            "shape": "text",
+            "w": 52,
+            "x": 500,
+            "y": 338
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s005-12--c1-1.png",
+        "source_retouch": "stills/retouch/f01s005-12--c1-1.png",
+        "source_sha256": "66e651cb1e3249c7ba6d466acc14310ee5ca980f76d676e37b318ace8948fd15",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:08.616171+00:00",
+      "detail": {
+        "key": "f01s005-16--c1",
+        "method": {
+          "changed_pixels_max": 3585,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 76,
+          "masked_pixels": 2324,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10968215866459789669,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "edc4720b05ece28b30fda8af4de260d510282e67577d622644827c09b3c77153",
+        "path": "stills/retouch/f01s005-16--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 48,
+            "shape": "text",
+            "w": 146,
+            "x": 812,
+            "y": 242
+          },
+          {
+            "h": 57,
+            "shape": "text",
+            "w": 60,
+            "x": 0,
+            "y": 55
+          },
+          {
+            "h": 19,
+            "shape": "text",
+            "w": 33,
+            "x": 6,
+            "y": 293
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s005-16--c1.png",
+        "source_retouch": null,
+        "source_sha256": "9836ee37ec239965724b1b7f884f3fc971bcf7258ed4f9bd450bf5875e816d4a",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:10.162333+00:00",
+      "detail": {
+        "key": "f01s006-11--c1",
+        "method": {
+          "changed_pixels_max": 8163,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 123,
+          "masked_pixels": 6044,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8646688507234762956,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "0c2a1c6a0cab5cf8198466ef223de28ea5f19c553138182358f8b2d2c879cdc0",
+        "path": "stills/retouch/f01s006-11--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 106,
+            "shape": "text",
+            "w": 84,
+            "x": 0,
+            "y": 520
+          },
+          {
+            "h": 50,
+            "shape": "text",
+            "w": 100,
+            "x": 15,
+            "y": 45
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s006-11--c1.png",
+        "source_retouch": null,
+        "source_sha256": "77ff35629d2e40cc9817b50d92ffa0380891df6f14725ec96816d2b0087f3412",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:11.544324+00:00",
+      "detail": {
+        "key": "f01s007-8--c1",
+        "method": {
+          "changed_pixels_max": 5568,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 92,
+          "masked_pixels": 3540,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5279890739030689487,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "d797851125898c384a06bc173b7b8cccfb80841060ad9ac00373117eedc85f59",
+        "path": "stills/retouch/f01s007-8--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 128,
+            "shape": "text",
+            "w": 114,
+            "x": 608,
+            "y": 326
+          },
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 39,
+            "x": 735,
+            "y": 401
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s007-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "4945f0a730cc86cf655df7a41943857a92250eedbcfc0ade634a0723f3dd7de0",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:13.319955+00:00",
+      "detail": {
+        "key": "f01s008-3--c1",
+        "method": {
+          "changed_pixels_max": 8412,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 133,
+          "masked_pixels": 4894,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 13618356880411843146,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "f7bcc8d4b75fc34e57e6b40e1f6201ea21b0e2eb310c3802eb7a0be28c9a7f7d",
+        "path": "stills/retouch/f01s008-3--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 110,
+            "shape": "text",
+            "w": 46,
+            "x": 1287,
+            "y": 280
+          },
+          {
+            "h": 50,
+            "shape": "text",
+            "w": 95,
+            "x": 265,
+            "y": 260
+          },
+          {
+            "h": 75,
+            "shape": "text",
+            "w": 42,
+            "x": 499,
+            "y": 315
+          }
+        ],
+        "source_job_id": "stills-thakurda-continuity",
+        "source_path": "stills/stills-thakurda-continuity/f01s008-3--c1.png",
+        "source_retouch": null,
+        "source_sha256": "bcfe1f6df971da4a65c0cf1f68fa4c80804769e95fb3d121bb0ff2c12de30c8a",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:14.903018+00:00",
+      "detail": {
+        "key": "f01s008-4--c3",
+        "method": {
+          "changed_pixels_max": 2121,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 95,
+          "masked_pixels": 1117,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 2338831327226396758,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "f8e6a9d18d44abe156c0fa282e36783022b15bad5741bb08ac43c1d6a33d6cf0",
+        "path": "stills/retouch/f01s008-4--c3-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 126,
+            "shape": "text",
+            "w": 44,
+            "x": 291,
+            "y": 252
+          }
+        ],
+        "source_job_id": "stills-42efe319-c1of2",
+        "source_path": "stills/stills-42efe319-c1of2/f01s008-4--c3.png",
+        "source_retouch": null,
+        "source_sha256": "207532b350e2805697a78e05682266d14688df5ec6c608a383770d150399a86b",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:17.037429+00:00",
+      "detail": {
+        "key": "f01s009-7--c1",
+        "method": {
+          "changed_pixels_max": 20758,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 171,
+          "masked_pixels": 13192,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 4935120415083796741,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "b11c9fa7cb7dc3c72554017b4cf3449f440179515ef226d830c100802e6ce74b",
+        "path": "stills/retouch/f01s009-7--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 112,
+            "shape": "text",
+            "w": 94,
+            "x": 128,
+            "y": 4
+          },
+          {
+            "h": 85,
+            "shape": "text",
+            "w": 105,
+            "x": 74,
+            "y": 269
+          },
+          {
+            "h": 134,
+            "shape": "text",
+            "w": 59,
+            "x": 1247,
+            "y": 6
+          },
+          {
+            "h": 103,
+            "shape": "text",
+            "w": 70,
+            "x": 868,
+            "y": 107
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s009-7--c1.png",
+        "source_retouch": null,
+        "source_sha256": "447d11dec0d9190591142e9e29539a09bc8bacabc624fd4bd2fd77c54b97d3b8",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:19.436204+00:00",
+      "detail": {
+        "key": "f01s009-14--c1",
+        "method": {
+          "changed_pixels_max": 18436,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 271,
+          "masked_pixels": 9373,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11556873407929526264,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "fb759db2c18dbc4c5a1a414138c4b708a177ec7550a57eb20f0863dc41a2b94a",
+        "path": "stills/retouch/f01s009-14--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 220,
+            "shape": "text",
+            "w": 130,
+            "x": 208,
+            "y": 4
+          },
+          {
+            "h": 61,
+            "shape": "text",
+            "w": 124,
+            "x": 0,
+            "y": 630
+          },
+          {
+            "h": 29,
+            "shape": "text",
+            "w": 77,
+            "x": 1227,
+            "y": 711
+          },
+          {
+            "h": 32,
+            "shape": "text",
+            "w": 64,
+            "x": 518,
+            "y": 343
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/stills-ed96d9b7-c1of4/f01s009-14--c1.png",
+        "source_retouch": null,
+        "source_sha256": "a062432231cc27f8a8886fec696ef98d470ce43946f1499aa5c10ef7382f1864",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:21.278450+00:00",
+      "detail": {
+        "key": "f01s010-10--c1",
+        "method": {
+          "changed_pixels_max": 7221,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 142,
+          "masked_pixels": 5429,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8117218749185526279,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "cd641f450bce154d1a39c3038233ed99a40fb290f0a471cbe35115d3c697a951",
+        "path": "stills/retouch/f01s010-10--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 56,
+            "shape": "text",
+            "w": 108,
+            "x": 616,
+            "y": 148
+          },
+          {
+            "h": 38,
+            "shape": "text",
+            "w": 19,
+            "x": 1311,
+            "y": 681
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s010-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "70a627720d580a0774795a04162ad74775ee521f76f13106e74a854bf7d2b6cb",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:23.399893+00:00",
+      "detail": {
+        "key": "f01s011-3--c1",
+        "method": {
+          "changed_pixels_max": 14817,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 183,
+          "masked_pixels": 12048,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7114707357270355816,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "1b440321a3299f8e56468a2d068d3343729a582e8287894fe871b3b54ad26eae",
+        "path": "stills/retouch/f01s011-3--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 137,
+            "shape": "text",
+            "w": 75,
+            "x": 992,
+            "y": 122
+          },
+          {
+            "h": 61,
+            "shape": "text",
+            "w": 127,
+            "x": 1191,
+            "y": 372
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s011-3--c1.png",
+        "source_retouch": null,
+        "source_sha256": "62bc84a566f52f682f854480311654bfc3193dfbc53a2fe7582c0aecb0b15a26",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:24.866558+00:00",
+      "detail": {
+        "key": "f01s012-18--c2",
+        "method": {
+          "changed_pixels_max": 3351,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 82,
+          "masked_pixels": 2246,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 17070526444082598947,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "6b171dbffb7297920db81b6b9d935e928f23ea750b7eaa5d9523ee8bfb3d0bff",
+        "path": "stills/retouch/f01s012-18--c2-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 54,
+            "shape": "text",
+            "w": 54,
+            "x": 316,
+            "y": 408
+          }
+        ],
+        "source_job_id": "stills-491105ce",
+        "source_path": "stills/stills-491105ce/f01s012-18--c2.png",
+        "source_retouch": null,
+        "source_sha256": "ece6b15b7c749423890c2e59e50781fdcb8f6d2e119d5790618f54f10d091858",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:26.438935+00:00",
+      "detail": {
+        "key": "f01s013-1--c1",
+        "method": {
+          "changed_pixels_max": 3380,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 76,
+          "masked_pixels": 2618,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8763112833297369663,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "65b2043399eba6835964e70ede25060953e922e4654b3f7e42e5d5534bb5bc26",
+        "path": "stills/retouch/f01s013-1--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "text",
+            "w": 59,
+            "x": 886,
+            "y": 516
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s013-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "799cd4b1635b4a3fd32be688d9ba3a1e6cf8b86eb53c209ba96d8cf7f55941a3",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:28.095206+00:00",
+      "detail": {
+        "key": "f01s013-12--c1",
+        "method": {
+          "changed_pixels_max": 5899,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 130,
+          "masked_pixels": 3768,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5789041408359489924,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "d386da01a6adcb6179585453a890413b60c5501076532d1891738d3b92eb5d8e",
+        "path": "stills/retouch/f01s013-12--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 64,
+            "shape": "text",
+            "w": 114,
+            "x": 658,
+            "y": 173
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s013-12--c1.png",
+        "source_retouch": null,
+        "source_sha256": "5056ce7d3f4b6184b3e8373c06cec580c05e311e575af6ae81eb1431ab67d94b",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:30.165643+00:00",
+      "detail": {
+        "key": "f01s014-2--c1",
+        "method": {
+          "changed_pixels_max": 17891,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 175,
+          "masked_pixels": 11412,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 209345896179765287,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "7e82bc6cc3b90e6ddc7e2572bc875e26791f819e36176906bb5ca98cd64b5486",
+        "path": "stills/retouch/f01s014-2--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 178,
+            "shape": "text",
+            "w": 134,
+            "x": 136,
+            "y": 66
+          },
+          {
+            "h": 132,
+            "shape": "text",
+            "w": 102,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 50,
+            "shape": "text",
+            "w": 58,
+            "x": 0,
+            "y": 322
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s014-2--c1.png",
+        "source_retouch": null,
+        "source_sha256": "02e7befbc0fb10270c19b942117ea93ad0a93fed1424858d977bfdd94c86e699",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:31.644765+00:00",
+      "detail": {
+        "key": "f01s014-4--c1",
+        "method": {
+          "changed_pixels_max": 2339,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 68,
+          "masked_pixels": 1393,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 16917558595048830523,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "959c5293f8423e13f9f3b9f88f560984c8ed57b19db5eeaadb88d7f7fdcc804a",
+        "path": "stills/retouch/f01s014-4--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 96,
+            "shape": "text",
+            "w": 31,
+            "x": 1101,
+            "y": 290
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c2of4",
+        "source_path": "stills/stills-ed96d9b7-c2of4/f01s014-4--c1.png",
+        "source_retouch": null,
+        "source_sha256": "eac73de8bcbdf63b8d7c4aa7a96c64e218d1744496ea1af88844597c9a300d16",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:33.217843+00:00",
+      "detail": {
+        "key": "f01s016-2--c3",
+        "method": {
+          "changed_pixels_max": 2398,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 83,
+          "masked_pixels": 1733,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7150179843007520709,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "23d86c5c2429203c44ff83e7f233b5e8561b1443d521ec693646f0e9b224deb3",
+        "path": "stills/retouch/f01s016-2--c3-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 64,
+            "shape": "text",
+            "w": 38,
+            "x": 278,
+            "y": 16
+          }
+        ],
+        "source_job_id": "stills-42efe319-c2of2",
+        "source_path": "stills/stills-42efe319-c2of2/f01s016-2--c3.png",
+        "source_retouch": null,
+        "source_sha256": "633a8aaf169f1fc5f8acad5f5e33bb3e219876aa839908975bebf1a97a6fa48a",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:34.807924+00:00",
+      "detail": {
+        "key": "f01s017-2--c1",
+        "method": {
+          "changed_pixels_max": 1863,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 125,
+          "masked_pixels": 850,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8407095535045005877,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "bb864e3e8ca416f729f9518d08da070943598155cf9742fc9d96e1964bb41e8d",
+        "path": "stills/retouch/f01s017-2--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 39,
+            "shape": "text",
+            "w": 111,
+            "x": 1222,
+            "y": 718
+          }
+        ],
+        "source_job_id": "stills-aa0a82b3",
+        "source_path": "stills/stills-aa0a82b3/f01s017-2--c1.png",
+        "source_retouch": null,
+        "source_sha256": "74ac00d8af215235bf7d56dfd375a2282bfda3958119274defe0c0042788276c",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:36.898200+00:00",
+      "detail": {
+        "key": "f01s018-3--c1",
+        "method": {
+          "changed_pixels_max": 15065,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 234,
+          "masked_pixels": 9098,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9478034678661959385,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "3b970d7286475a5585dcc494eeb076516a6999cd0f94634646cf5c7355be7d97",
+        "path": "stills/retouch/f01s018-3--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 207,
+            "shape": "text",
+            "w": 158,
+            "x": 1057,
+            "y": 337
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s018-3--c1.png",
+        "source_retouch": null,
+        "source_sha256": "8388be52ce7aced993206404850e0fa055fddc6142cad49450da167d56b56554",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:38.714284+00:00",
+      "detail": {
+        "key": "f01s018-3--c1",
+        "method": {
+          "changed_pixels_max": 16364,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 159,
+          "masked_pixels": 10064,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 4293915555251313237,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "47b23fc8d66976728626c271e4d490bb4387656010238945b57ddfdf940b07e6",
+        "path": "stills/retouch/f01s018-3--c1-2.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 135,
+            "shape": "text",
+            "w": 154,
+            "x": 1065,
+            "y": 515
+          },
+          {
+            "h": 166,
+            "shape": "text",
+            "w": 113,
+            "x": 1227,
+            "y": 292
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s018-3--c1-1.png",
+        "source_retouch": "stills/retouch/f01s018-3--c1-1.png",
+        "source_sha256": "3b970d7286475a5585dcc494eeb076516a6999cd0f94634646cf5c7355be7d97",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:40.548607+00:00",
+      "detail": {
+        "key": "f01s018-3--c1",
+        "method": {
+          "changed_pixels_max": 17178,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 111,
+          "masked_pixels": 10963,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5166261854370625138,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "d249e00f9ef66e5d639a036d5f500c43f286f350167df946026849c21170dfbe",
+        "path": "stills/retouch/f01s018-3--c1-3.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 122,
+            "shape": "text",
+            "w": 113,
+            "x": 1060,
+            "y": 258
+          },
+          {
+            "h": 83,
+            "shape": "text",
+            "w": 129,
+            "x": 984,
+            "y": 0
+          },
+          {
+            "h": 94,
+            "shape": "text",
+            "w": 108,
+            "x": 992,
+            "y": 178
+          },
+          {
+            "h": 74,
+            "shape": "text",
+            "w": 48,
+            "x": 980,
+            "y": 91
+          },
+          {
+            "h": 47,
+            "shape": "text",
+            "w": 47,
+            "x": 995,
+            "y": 621
+          },
+          {
+            "h": 44,
+            "shape": "text",
+            "w": 37,
+            "x": 1049,
+            "y": 716
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s018-3--c1-2.png",
+        "source_retouch": "stills/retouch/f01s018-3--c1-2.png",
+        "source_sha256": "47b23fc8d66976728626c271e4d490bb4387656010238945b57ddfdf940b07e6",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:42.228151+00:00",
+      "detail": {
+        "key": "f01s019-18--c1",
+        "method": {
+          "changed_pixels_max": 3089,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 76,
+          "masked_pixels": 2044,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12125684841395325957,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "d5504d7c4f1ea05f688cecda48c189452bb06df850b8df2bd5deecaffc81deb3",
+        "path": "stills/retouch/f01s019-18--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 60,
+            "shape": "text",
+            "w": 30,
+            "x": 32,
+            "y": 662
+          },
+          {
+            "h": 60,
+            "shape": "text",
+            "w": 25,
+            "x": 1231,
+            "y": 410
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s019-18--c1.png",
+        "source_retouch": null,
+        "source_sha256": "a847161e5db50c05499a01f44ddbef03479fd432d9e8ce653bc788894a784a05",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:44.605533+00:00",
+      "detail": {
+        "key": "f01s020-6--c1",
+        "method": {
+          "changed_pixels_max": 14494,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 331,
+          "masked_pixels": 8470,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15067783799090058365,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "3c736cfd507a99924009d73ed600c46b4e033f9e7bd4b8c8ecf8eba0d3415f0b",
+        "path": "stills/retouch/f01s020-6--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 147,
+            "shape": "text",
+            "w": 143,
+            "x": 0,
+            "y": 107
+          },
+          {
+            "h": 132,
+            "shape": "text",
+            "w": 146,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s020-6--c1.png",
+        "source_retouch": null,
+        "source_sha256": "d11b85886126147da1a91bd1b70347b54142bf53b8eb949e9f087c98736a5c29",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:46.753938+00:00",
+      "detail": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 15585,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 188,
+          "masked_pixels": 8949,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7419428834380846570,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "1b735056d887b46b0459145ea217b61ee019347f7a3d77e22758ebfa155b3948",
+        "path": "stills/retouch/f01s020-8--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 375,
+            "shape": "text",
+            "w": 92,
+            "x": 89,
+            "y": 109
+          },
+          {
+            "h": 80,
+            "shape": "text",
+            "w": 95,
+            "x": 1156,
+            "y": 227
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s020-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "66f71b370d8f95eae232567f162599fa91e2602a13c73755ac72349a0c056dff",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:48.267768+00:00",
+      "detail": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 2532,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 90,
+          "masked_pixels": 1607,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 1978012995275961451,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "3d5a0d5099e06e18526e006d3bcdb61dc8aea3b05c624321de3cee31f6c531f3",
+        "path": "stills/retouch/f01s020-8--c1-2.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 64,
+            "shape": "text",
+            "w": 92,
+            "x": 1161,
+            "y": 185
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s020-8--c1-1.png",
+        "source_retouch": "stills/retouch/f01s020-8--c1-1.png",
+        "source_sha256": "1b735056d887b46b0459145ea217b61ee019347f7a3d77e22758ebfa155b3948",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:49.768571+00:00",
+      "detail": {
+        "key": "f01s020-10--c1",
+        "method": {
+          "changed_pixels_max": 874,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 48,
+          "masked_pixels": 284,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12689164648843309541,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "22acfe15b1a74c85775162e8bdef9da25ae86cbd76a2c5868f30f398ed60de97",
+        "path": "stills/retouch/f01s020-10--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 69,
+            "shape": "text",
+            "w": 76,
+            "x": 118,
+            "y": 596
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s020-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "b018f8049ebff1e550ffbba4b18ef22a47ed504b972b0534eba81036610a0910",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:51.378083+00:00",
+      "detail": {
+        "key": "f01s021-1--c1",
+        "method": {
+          "changed_pixels_max": 1345,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 73,
+          "masked_pixels": 654,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 8006877672284076712,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "1abe330d5593e4441542d2aa81e796b5f3456a21a33834ceda3438ce34832fbe",
+        "path": "stills/retouch/f01s021-1--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 38,
+            "shape": "text",
+            "w": 48,
+            "x": 1187,
+            "y": 593
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s021-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "6f1e24d2187fbaa8d61bb6600355bf1b2dc9448fa804383203e08ed4c129917c",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:53.016118+00:00",
+      "detail": {
+        "key": "f01s021-8--c1",
+        "method": {
+          "changed_pixels_max": 2214,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 97,
+          "masked_pixels": 1476,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7620344348125536835,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "157bbd7eeacd5f67ddf661792dd99aaab569d1dc26301bae08d6cc7cff0bfba8",
+        "path": "stills/retouch/f01s021-8--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 43,
+            "shape": "text",
+            "w": 112,
+            "x": 1232,
+            "y": 723
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/stills-ed96d9b7-c3of4/f01s021-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "69c0e6cf702da243cf762972526e14468a2f6b01b8a6468b8374549aa2100d5c",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:54.592384+00:00",
+      "detail": {
+        "key": "f01s022-12--c1",
+        "method": {
+          "changed_pixels_max": 1726,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 46,
+          "masked_pixels": 982,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10940987252752674022,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "88b4eac4aad5ca4b178be1a446dcb8469464998662358d393f5e2e2847a39bb3",
+        "path": "stills/retouch/f01s022-12--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 94,
+            "shape": "text",
+            "w": 39,
+            "x": 1113,
+            "y": 248
+          }
+        ],
+        "source_job_id": "stills-thakurda-defects5",
+        "source_path": "stills/stills-thakurda-defects5/f01s022-12--c1.png",
+        "source_retouch": null,
+        "source_sha256": "97d631f044666ce664fa6595f99e11766f7582e5368bc16cc73d3b9cb9a3babb",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:56.158623+00:00",
+      "detail": {
+        "key": "f01s023-7--c1",
+        "method": {
+          "changed_pixels_max": 423,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 29,
+          "masked_pixels": 189,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15193022526847440560,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "254f1b0f9fac239a461bfa674ae8533daf496efa9879e55cbcbaa5a9c7fdfd4d",
+        "path": "stills/retouch/f01s023-7--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 28,
+            "shape": "text",
+            "w": 52,
+            "x": 0,
+            "y": 732
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s023-7--c1.png",
+        "source_retouch": null,
+        "source_sha256": "d2d8757df93fd6b0fe440cc7a2653c5f92d4f646840e66ebec5d5921b93f12d0",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:57.627145+00:00",
+      "detail": {
+        "key": "f01s024-8--c1",
+        "method": {
+          "changed_pixels_max": 2434,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 69,
+          "masked_pixels": 1161,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 3112596572390873970,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "ef5ec810ae1ea232557d90cb83a8d404af4e9823448746002a0aaa11a6a1e1a0",
+        "path": "stills/retouch/f01s024-8--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 136,
+            "shape": "text",
+            "w": 70,
+            "x": 1192,
+            "y": 361
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s024-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "2b322a176274db72d825c9e82634d37f5d5bb1526c57489ffea799087aae0952",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:57:59.566176+00:00",
+      "detail": {
+        "key": "f01s025-13--c1",
+        "method": {
+          "changed_pixels_max": 8544,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 250,
+          "masked_pixels": 3911,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 4009705324902840123,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "29c01815f5a1e5720e061c9adcc3015eb9921d4a1b4f08e5f3bb28a4f153363d",
+        "path": "stills/retouch/f01s025-13--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 192,
+            "shape": "text",
+            "w": 81,
+            "x": 106,
+            "y": 0
+          },
+          {
+            "h": 103,
+            "shape": "text",
+            "w": 81,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s025-13--c1.png",
+        "source_retouch": null,
+        "source_sha256": "37a555bfa8d3773bc8395048f27e36b87d8ca14e1d4c2cbdfc4c0de06c7611c6",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:01.169728+00:00",
+      "detail": {
+        "key": "f01s026-13--c1",
+        "method": {
+          "changed_pixels_max": 4587,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 135,
+          "masked_pixels": 2488,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5132582300101847220,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "bfe8ab6a6a5ee6297a1772878e265603af8277bd16b34d8769d5e87ce5c2718b",
+        "path": "stills/retouch/f01s026-13--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 137,
+            "shape": "text",
+            "w": 58,
+            "x": 991,
+            "y": 287
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s026-13--c1.png",
+        "source_retouch": null,
+        "source_sha256": "473a98688a0728b4e6a5fe7d64b908baced28dda3f9cf9b030adf26afcabca4f",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:02.681561+00:00",
+      "detail": {
+        "key": "f01s027-1--c3",
+        "method": {
+          "changed_pixels_max": 2219,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 82,
+          "masked_pixels": 1063,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14387799102609198582,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "7732164f8e1edbfc0ac963a632bc60de71406a67ba95e7db4af2d2d9a34e6830",
+        "path": "stills/retouch/f01s027-1--c3-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "text",
+            "w": 59,
+            "x": 1158,
+            "y": 366
+          }
+        ],
+        "source_job_id": "stills-thakurda-identity-redo",
+        "source_path": "stills/stills-thakurda-identity-redo/f01s027-1--c3.png",
+        "source_retouch": null,
+        "source_sha256": "c7abbb0dd2b48df634232a4aa368bf0579c0efa36ff6716c06c85ccd7d708f0d",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:04.673510+00:00",
+      "detail": {
+        "key": "f01s027-4--c1",
+        "method": {
+          "changed_pixels_max": 8993,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 285,
+          "masked_pixels": 6086,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15021654079167363879,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "e7db5b37cb04661cc03f713adb4ede191eec4b3740033c144c0dad87245dddfa",
+        "path": "stills/retouch/f01s027-4--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 63,
+            "shape": "text",
+            "w": 219,
+            "x": 1009,
+            "y": 531
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s027-4--c1.png",
+        "source_retouch": null,
+        "source_sha256": "d077a2cbff917b2767052405263be00f40402c65dc2c43cd0fbf4fd34e4de0fa",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:07.018607+00:00",
+      "detail": {
+        "key": "f01s027-18--c1",
+        "method": {
+          "changed_pixels_max": 12581,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 266,
+          "masked_pixels": 5824,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10079061874520092749,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "256e3e79707a7032618c67ed79a189bb240db5130f7ea8051248c7fe0cb11ae5",
+        "path": "stills/retouch/f01s027-18--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 216,
+            "shape": "text",
+            "w": 126,
+            "x": 163,
+            "y": 83
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s027-18--c1.png",
+        "source_retouch": null,
+        "source_sha256": "8be0055fabf3f04dc7e273a1559db2fb8c9d3e1ece81423249134c9f8473c25f",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:09.169695+00:00",
+      "detail": {
+        "key": "f01s028-8--c1",
+        "method": {
+          "changed_pixels_max": 3817,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 111,
+          "masked_pixels": 2132,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 2162737022730626030,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "30daf92b0bbab69d52829d08a318d71a6e4f43b100427102895bee7f639c25bd",
+        "path": "stills/retouch/f01s028-8--c1-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 80,
+            "shape": "text",
+            "w": 86,
+            "x": 847,
+            "y": 612
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c4of4",
+        "source_path": "stills/stills-ed96d9b7-c4of4/f01s028-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "1e0395dd0e71e3eec7ad81f86004a374193cf6812aa6d6a9c776d2dcbf115d0d",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:11.826429+00:00",
+      "detail": {
+        "key": "f01s028-16--c3",
+        "method": {
+          "changed_pixels_max": 11994,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 124,
+          "masked_pixels": 6196,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15954901116640601700,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "26dee03e8e59c7745bb40a86125f7aed3108f6abf7b80a1e0371db3341aeb5bc",
+        "path": "stills/retouch/f01s028-16--c3-1.png",
+        "reason": "lettering sweep of film-01 stills: AI pseudo-text, numerals and signatures removed (full-size review, ink-snapped :text boxes)",
+        "regions": [
+          {
+            "h": 122,
+            "shape": "text",
+            "w": 112,
+            "x": 1192,
+            "y": 152
+          },
+          {
+            "h": 72,
+            "shape": "text",
+            "w": 75,
+            "x": 264,
+            "y": 427
+          },
+          {
+            "h": 67,
+            "shape": "text",
+            "w": 65,
+            "x": 867,
+            "y": 227
+          },
+          {
+            "h": 24,
+            "shape": "text",
+            "w": 62,
+            "x": 616,
+            "y": 556
+          }
+        ],
+        "source_job_id": "stills-42efe319-c2of2",
+        "source_path": "stills/stills-42efe319-c2of2/f01s028-16--c3.png",
+        "source_retouch": null,
+        "source_sha256": "dd6b32086bd8a66445bb81c9f3881d3f242b6c5f5ab724078c795500111652b5",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:42.872291+00:00",
+      "detail": {
+        "key": "f01s002-13--c1",
+        "method": {
+          "changed_pixels_max": 31906,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 233,
+          "masked_pixels": 29500,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7726911172393950910,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "cbd69506ed02a25d162349dd53f33aca3b9f04aceb488f51ea34717d7be8a834",
+        "path": "stills/retouch/f01s002-13--c1-3.png",
+        "reason": "lettering sweep of film-01 stills: residual lettering the ink pass left (rect fill on plain ground)",
+        "regions": [
+          {
+            "h": 295,
+            "shape": "rect",
+            "w": 100,
+            "x": 1225,
+            "y": 430
+          }
+        ],
+        "source_job_id": "stills-32209ec9",
+        "source_path": "stills/retouch/f01s002-13--c1-2.png",
+        "source_retouch": "stills/retouch/f01s002-13--c1-2.png",
+        "source_sha256": "6b3b80c5b989debe87f549a81378192d9dd09879a13ffc368dc5d2462550cba6",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:44.553708+00:00",
+      "detail": {
+        "key": "f01s005-1--c1",
+        "method": {
+          "changed_pixels_max": 11564,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 115,
+          "masked_pixels": 10304,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14444560788480626800,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "b08babaaab42d2cc942d9ff55f79d14494417be7ec75e33c4119d6d561af7919",
+        "path": "stills/retouch/f01s005-1--c1-2.png",
+        "reason": "lettering sweep of film-01 stills: residual lettering the ink pass left (rect fill on plain ground)",
+        "regions": [
+          {
+            "h": 112,
+            "shape": "rect",
+            "w": 92,
+            "x": 45,
+            "y": 135
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s005-1--c1-1.png",
+        "source_retouch": "stills/retouch/f01s005-1--c1-1.png",
+        "source_sha256": "c8756381adec9070ed48ea8d07c6d194703c4788a298f3f90286c893db77193a",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:46.702777+00:00",
+      "detail": {
+        "key": "f01s005-5--c1",
+        "method": {
+          "changed_pixels_max": 24096,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 251,
+          "masked_pixels": 22050,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14261536211311484377,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "06ea4afa9dc4c6b9e48d14a3d8ff7d1c8106ea81c0966951d1525237ad1ea76f",
+        "path": "stills/retouch/f01s005-5--c1-3.png",
+        "reason": "lettering sweep of film-01 stills: residual lettering the ink pass left (rect fill on plain ground)",
+        "regions": [
+          {
+            "h": 90,
+            "shape": "rect",
+            "w": 245,
+            "x": 1018,
+            "y": 8
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s005-5--c1-2.png",
+        "source_retouch": "stills/retouch/f01s005-5--c1-2.png",
+        "source_sha256": "c5eb279f92975dd9d1352295c62b5a1a66a7bffaf2f92caba747e0628b4c01b9",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:48.942020+00:00",
+      "detail": {
+        "key": "f01s005-12--c1",
+        "method": {
+          "changed_pixels_max": 33443,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 219,
+          "masked_pixels": 30944,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14141546463025858768,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "3e464af0c0dc1e532de7130533ee5bc76f665d94ce9df3dafb5205dfc9348d9b",
+        "path": "stills/retouch/f01s005-12--c1-3.png",
+        "reason": "lettering sweep of film-01 stills: residual lettering the ink pass left (rect fill on plain ground)",
+        "regions": [
+          {
+            "h": 215,
+            "shape": "rect",
+            "w": 96,
+            "x": 1248,
+            "y": 192
+          },
+          {
+            "h": 112,
+            "shape": "rect",
+            "w": 92,
+            "x": 52,
+            "y": 40
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s005-12--c1-2.png",
+        "source_retouch": "stills/retouch/f01s005-12--c1-2.png",
+        "source_sha256": "c440dd953f5688d031bca4589020b0c203bbf0d55d3b2b734cda960ab9aea202",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:58:50.589191+00:00",
+      "detail": {
+        "key": "f01s009-7--c1",
+        "method": {
+          "changed_pixels_max": 11800,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 156,
+          "masked_pixels": 10528,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12762250987083514823,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "0281f0829f1540e148df5268ad6afbc7b48f3ceef374fba255c1a863e189c625",
+        "path": "stills/retouch/f01s009-7--c1-2.png",
+        "reason": "lettering sweep of film-01 stills: residual lettering the ink pass left (rect fill on plain ground)",
+        "regions": [
+          {
+            "h": 112,
+            "shape": "rect",
+            "w": 94,
+            "x": 128,
+            "y": 4
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c1of4",
+        "source_path": "stills/retouch/f01s009-7--c1-1.png",
+        "source_retouch": "stills/retouch/f01s009-7--c1-1.png",
+        "source_sha256": "b11c9fa7cb7dc3c72554017b4cf3449f440179515ef226d830c100802e6ce74b",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T04:59:09.005417+00:00",
+      "detail": {
+        "key": "f01s018-3--c1",
+        "method": {
+          "changed_pixels_max": 11921,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 104,
+          "masked_pixels": 10625,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 15152888778960825949,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "c95cdb4bb6d3cd0507270d0362319de9141ff0286047012ba3b341ef29a7ab65",
+        "path": "stills/retouch/f01s018-3--c1-4.png",
+        "reason": "lettering sweep of film-01 stills: residual 'Neighord' fragment on the wall board (rect fill)",
+        "regions": [
+          {
+            "h": 85,
+            "shape": "rect",
+            "w": 125,
+            "x": 1058,
+            "y": 250
+          }
+        ],
+        "source_job_id": "stills-ed96d9b7-c3of4",
+        "source_path": "stills/retouch/f01s018-3--c1-3.png",
+        "source_retouch": "stills/retouch/f01s018-3--c1-3.png",
+        "source_sha256": "d249e00f9ef66e5d639a036d5f500c43f286f350167df946026849c21170dfbe",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
     }
   ],
   "ledger": "../allowance-ledger.json",
