@@ -265,6 +265,12 @@ def arrange_cues(cues: list, boundaries_s: list, total_s: float, out: Path):
 AUDIOBOOK_LUFS = -18.0          # +-1 LU
 AUDIOBOOK_TP_MAX = -2.0         # dBTP, measured on the encoded file
 AUDIOBOOK_PRE_TP = -3.0         # loudnorm ceiling before the lossy encode (mp3 overshoots a little)
+MASTER_PASSES = 6               # encode passes of the audiobook master (each re-encoded from the PCM)
+MASTER_DIP_PASSES = 3           # passes that may dip the voice where the encode overshoots the true-peak ceiling
+MASTER_DIP_MAX_SHARE = 0.01     # dips may touch at most this share of the 10 ms frames (more is a limiter's job)
+MASTER_DIP_SPREAD = 2           # frames either side of an overshooting 10 ms frame that dip with it
+MASTER_GUARD_LU = 0.1           # the trim keeps this far inside -18 +-1 LUFS
+MASTER_TP_GUARD = 0.1           # and this far under the -2 dBTP ceiling
 LRA_LU = (4.0, 8.0)             # loudness range gate on the encoded file
 AUDIOBOOK_KBPS = 64             # mono, encoded once from PCM
 BED_UNDER_VOICE_LU = 24.0       # an unducked bed sits at least this far under the voice
@@ -325,8 +331,85 @@ MASTER_CHUNK = 10 * RATE  # samples per step of the audiobook master (a multiple
 
 
 def _mono_chunks(path):
-    for c in _stream(path, MASTER_CHUNK):
-        yield np.ascontiguousarray(c[:, 0])
+    """MASTER_CHUNK float32 mono chunks of path, decoded as mono. Reading channel 0 of ffmpeg's -ac 2 upmix put a mono
+    file 3 dB low (the upmix spreads a centre channel at -3 dB): the master's first encode pass measured -21.4 LUFS
+    for a -18.0 LUFS voice (kabuliwala-en, 12 Dec 2026), and the title, author and closing frames, read at their
+    true level by retime.read, sat 3 dB louder against the body than their files are."""
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(RATE), "-"],
+                         stdout=subprocess.PIPE)
+    try:
+        while True:
+            buf = p.stdout.read(MASTER_CHUNK * 4)
+            if not buf:
+                break
+            yield np.frombuffer(buf[:len(buf) // 4 * 4], dtype=np.float32).copy()
+    finally:
+        p.stdout.close()
+        if p.wait() != 0:
+            raise RuntimeError(f"ffmpeg failed decoding {path}")
+
+
+def _encode_overshoots(encoded: Path, ceiling_db: float) -> dict:
+    """{10 ms frame index: dB over ceiling_db} for each frame of the decoded encode whose 4x-oversampled peak (the
+    true-peak measure's oversampling) is over ceiling_db. Streamed, so memory does not grow with the part."""
+    thr, frame4 = 10 ** (ceiling_db / 20), FRAME * 4
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(encoded), "-af", f"aresample={RATE * 4}", "-f", "f32le",
+                          "-ac", "1", "-"], stdout=subprocess.PIPE)
+    over, base, rest = {}, 0, np.zeros(0, np.float32)
+    try:
+        while True:
+            buf = p.stdout.read(MASTER_CHUNK * 4 * 4)
+            if not buf:
+                break
+            y = np.concatenate([rest, np.frombuffer(buf[:len(buf) // 4 * 4], dtype=np.float32)])
+            k = len(y) // frame4
+            peaks = np.abs(y[:k * frame4]).reshape(k, frame4).max(axis=1)
+            for i in np.flatnonzero(peaks > thr):
+                over[base + int(i)] = float(20 * np.log10(peaks[i] / thr))
+            rest, base = y[k * frame4:], base + k
+        if len(rest) and np.abs(rest).max() > thr:
+            over[base] = float(20 * np.log10(np.abs(rest).max() / thr))
+    finally:
+        p.stdout.close()
+        if p.wait() != 0:
+            raise RuntimeError(f"ffmpeg failed decoding {encoded}")
+    return over
+
+
+def _dip_voice(voice: Path, over: dict) -> float:
+    """Lower the voice, in place, by each overshoot (plus MASTER_TP_GUARD) over its frame and MASTER_DIP_SPREAD
+    frames either side, ramped linearly between 10 ms frame centres (_gain_for): only the few syllables the encoder
+    pushed over the ceiling move, so the loudness and its range stay. Returns the deepest dip in dB."""
+    n = max(over) + MASTER_DIP_SPREAD + 2
+    dip = np.zeros(n, np.float32)
+    for f, db in over.items():
+        lo, hi = max(0, f - MASTER_DIP_SPREAD), f + MASTER_DIP_SPREAD + 1
+        dip[lo:hi] = np.minimum(dip[lo:hi], -(db + MASTER_TP_GUARD))
+    tmp, pos = voice.with_name(voice.stem + "-dip.wav"), 0
+    w = _mono_writer(tmp)
+    try:
+        for c in _mono_chunks(voice):
+            g = _gain_for(pos, len(c), dip) if pos < n * FRAME else np.ones(len(c), np.float32)
+            w.stdin.write((c * g).astype(np.float32).tobytes())
+            pos += len(c)
+    finally:
+        _close(w)
+    tmp.replace(voice)
+    return float(-dip.min())
+
+
+def _encode_trim(res: dict, target_lufs: float = AUDIOBOOK_LUFS, tp_max: float = AUDIOBOOK_TP_MAX):
+    """The dB to add to the master's gain after an encode measured `res` ({"lufs", "true_peak"}): toward
+    target_lufs, never past what the true peak allows (MASTER_TP_GUARD under tp_max), and kept MASTER_GUARD_LU
+    inside target +-1 LU. None when the true peak needs the loudness below that window: a gain cannot fix it,
+    the peaks must come down."""
+    lo = target_lufs - 1 + MASTER_GUARD_LU - res["lufs"]
+    hi = target_lufs + 1 - MASTER_GUARD_LU - res["lufs"]
+    room = tp_max - MASTER_TP_GUARD - res["true_peak"]
+    step = min(target_lufs - res["lufs"], room)
+    if step < lo:
+        return None
+    return min(step, hi)
 
 
 def _quiet_seed(path) -> np.ndarray:
@@ -551,26 +634,42 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
                 _close(wm)
                 _close(ws)
 
-        gain_db, res = 0.0, {}
+        gain_db, res, overshoot, dips, dip_db, dipped = 0.0, {}, None, 0, 0.0, set()
         stem = out.with_name(out.stem + ".bed.wav")
-        for _ in range(4):  # a lossy encode can overshoot: trim the level and re-encode from the PCM
-            mixed = td / "mixed.wav"
+        mixed = td / "mixed.wav"
+        n_frames = max(1, total // FRAME)
+        for _ in range(MASTER_PASSES):
+            # A lossy encode lifts the true peak over the PCM's (64 kbps mp3: from nothing to 2 dB, chaotically, on a
+            # few syllables; kabuliwala-en 12 Dec 2026: 2.1 dB). Where the decoded encode is over the ceiling, dip the
+            # voice by the measured overshoot at those 10 ms frames only, and re-encode from the PCM; a loudness off
+            # target is trimmed inside -18 +-1 LUFS. No limiter runs here, so the loudness range stays.
             mix_pass(gain_db, mixed, stem)
             _run(["-i", str(mixed), "-ac", "1", "-ar", str(RATE), "-c:a", "libmp3lame",
                   "-b:a", f"{AUDIOBOOK_KBPS}k", *disclosure_metadata(), str(out)])
             res = measure(out)
-            if res["true_peak"] > AUDIOBOOK_TP_MAX:
-                gain_db -= res["true_peak"] - AUDIOBOOK_TP_MAX + 0.2
-            elif abs(res["lufs"] - AUDIOBOOK_LUFS) > 1:
-                gain_db += AUDIOBOOK_LUFS - res["lufs"]
-            else:
+            if res["true_peak"] <= AUDIOBOOK_TP_MAX and abs(res["lufs"] - AUDIOBOOK_LUFS) <= 1:
                 break
+            if res["true_peak"] > AUDIOBOOK_TP_MAX:
+                if overshoot is None:   # what the encode added over this pass's PCM, measured
+                    overshoot = res["true_peak"] - measure(mixed)["true_peak"]
+                over = _encode_overshoots(out, AUDIOBOOK_TP_MAX - MASTER_TP_GUARD)
+                if over and dips < MASTER_DIP_PASSES and len(over) <= MASTER_DIP_MAX_SHARE * n_frames:
+                    dip_db = max(dip_db, _dip_voice(voice, over))   # voice.wav runs on the master's own timeline
+                    dipped |= set(over)
+                    dips += 1
+                    continue
+            step = _encode_trim(res)
+            if step is None:
+                break
+            gain_db += step
         if res["true_peak"] > AUDIOBOOK_TP_MAX or abs(res["lufs"] - AUDIOBOOK_LUFS) > 1:
             raise ValueError(f"master misses gate: {res} (target {AUDIOBOOK_LUFS} LUFS, TP <= {AUDIOBOOK_TP_MAX})")
         if res["lra"] is None or not LRA_LU[0] <= res["lra"] <= LRA_LU[1]:
             raise ValueError(f"master misses gate: LRA {res['lra']} LU outside {LRA_LU[0]}-{LRA_LU[1]} LU")
     res.update({"voice_lufs": round(voice_lufs + gain_db, 2), "bed_under_voice_lu": bed_under,
                 "peak_limited_db": round(limited_db, 2),
+                "encode_overshoot_db": None if overshoot is None else round(overshoot, 2),
+                "encode_dip_passes": dips, "encode_dip_max_db": round(dip_db, 2), "encode_dip_frames": len(dipped),
                 "duck_db": BED_DUCK_DB, "release_s": BED_RELEASE_S, "bed_stem": str(stem),
                 "voice_offset_s": round(voice_start / RATE, 3),
                 "bed_throughout": under_span is not None,
