@@ -129,6 +129,10 @@ replace path is a future design change for the owner, not something to promise.
   the book's own unit titles, omitted when YouTube would reject them), `<platform>-reel-N.txt`
   per finished reel, and 1080×1080 `quote-N.png` cards. A quote must be the book's exact
   words or the command refuses it. Writing the kit posts nothing.
+  Each film description ends with the AI credits and the specific `HOW_MADE` line, and
+  `youtube-film-NN-checklist.md` lists the upload steps (AI toggle Yes on every upload, not made
+  for kids, packaging pick, chapters, captions, playlist and end screen, two Shorts). Cadence,
+  Shorts and reach rules: [distribution strategy](distribution-strategy.md).
 - Caption: the reel's `caption.txt` (it ends "AI-generated visuals and narration."). Turn on
   each platform's AI-content label; nothing is burned into the reel. Cover = frame 1. Music: "Original
   audio", licence recorded in the production record.

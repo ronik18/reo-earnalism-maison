@@ -11810,7 +11810,8 @@ def cmd_social(args):
         credits = [f"Text: {args.author}, public domain in our publishing regions.",
                    "Narration: Earnalism Voice (AI narration).",
                    f"Music: {music['source_and_licence'].split(',')[0]}, {music['licence']}.",
-                   "Visuals: AI-generated illustrations."]
+                   "Visuals: AI-generated illustrations.",
+                   social.HOW_MADE]
         link = url("youtube", t)
         if link:
             links[f"youtube-{t}"] = link
@@ -11819,6 +11820,9 @@ def cmd_social(args):
         path.write_text(_public_text(social.film_description(args.title, args.author, link, marks, credits, tags),
                                      path.name), encoding="utf-8")
         written.append((path, {"target": t, "chapters": len(marks)}))
+        checklist = out / f"youtube-{t}-checklist.md"
+        checklist.write_text(_public_text(social.upload_checklist(t, path.name), checklist.name), encoding="utf-8")
+        written.append((checklist, {"target": t, "kind": "upload_checklist"}))
     for folder in sorted((rec.root / "reels").glob("reel-*")) if (rec.root / "reels").is_dir() else []:
         caption = folder / "caption.txt"
         if not (caption.is_file() and (folder / f"{folder.name}.mp4").is_file()):

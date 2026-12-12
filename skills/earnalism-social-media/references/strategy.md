@@ -23,7 +23,7 @@ The obstacle today is not the page. It is **that readers never see the page**, w
 
 | Channel | Role | Cadence | Format strength |
 |---|---|---|---|
-| YouTube (film, Shorts, Podcasts) | Primary: revenue and search | each finished film plus 2 Shorts; podcast preview episodes (D10) | long audiobook films, chapters, captions |
+| YouTube (film, Shorts, Podcasts) | Primary: revenue and search | each finished film plus exactly 2 distinct Shorts; films every two weeks (weekly only with two qualified films queued; launch with three); AI toggle on every upload; podcast preview episodes (D10) | long audiobook films, chapters, captions; rules: earnalism-audiovisual `references/distribution-strategy.md` |
 | Facebook Page and Bengali literature groups | Primary discovery | 1 post a day | quote cards, text posts with the full story link, later Reels |
 | Instagram | Secondary | 4 posts a week | quote cards and carousels; Reels when films exist |
 | WhatsApp Channel | Share loop | 3 posts a week | one quote plus a link; forwarded by readers |

@@ -146,10 +146,15 @@ class SocialCommandTests(unittest.TestCase):
         self.assertIn("The Selfish Giant — Oscar Wilde", text)
         self.assertIn("CC0-1.0", text)
         self.assertIn("AI-generated", text)
+        self.assertIn(social.HOW_MADE, text)   # the specific, effort-signalling disclosure (distribution strategy)
+        checklist = (kit / "youtube-film-01-checklist.md").read_text()
+        self.assertIn("Altered or synthetic content: **Yes**", checklist)
+        self.assertIn("not made for kids", checklist)
+        self.assertIn("youtube-film-01.txt", checklist)
         self.assertNotIn("Chapters", text)  # two short units: YouTube would reject them
         self.assertTrue((kit / "quote-1.png").is_file())
         kinds = [a["kind"] for a in Record.load(self.root).data["artifacts"]]
-        self.assertEqual(kinds.count("social_kit"), 3)
+        self.assertEqual(kinds.count("social_kit"), 4)
         hidden = self.d / "hidden-site.json"   # the switch off (contracts/public-site.json, 12 Dec 2026)
         hidden.write_text(public.read_text().replace('"website_public": true', '"website_public": false'))
         with mock.patch.object(site, "CONTRACT", hidden):
