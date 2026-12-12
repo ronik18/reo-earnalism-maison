@@ -41,12 +41,10 @@ Featured: আপদ (apad), মধ্যবর্ত্তিনী (madhyabarti
 “তাহাকে সকলে ছোটই দেখিত, আপনাকেও সে ছোটই জ্ঞান করিত, বয়সের উপযুক্ত সম্মান সে কাহারও কাছে পাইত না।”
 — রবীন্দ্রনাথ ঠাকুর, আপদ
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=facebook&utm_campaign=apad&utm_content=quote-01
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=facebook&utm_campaign=apad&utm_content=quote-01
+Link: None
 Card: cards/apad-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -57,12 +55,10 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 “তাহাকে সকলে ছোটই দেখিত, আপনাকেও সে ছোটই জ্ঞান করিত, বয়সের উপযুক্ত সম্মান সে কাহারও কাছে পাইত না।”
 — রবীন্দ্রনাথ ঠাকুর, আপদ
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=instagram&utm_campaign=apad&utm_content=quote-02
+Link: None
 Card: cards/apad-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -73,16 +69,10 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 “তাহাকে সকলে ছোটই দেখিত, আপনাকেও সে ছোটই জ্ঞান করিত, বয়সের উপযুক্ত সম্মান সে কাহারও কাছে পাইত না।”
 — রবীন্দ্রনাথ ঠাকুর, আপদ
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=instagram&utm_campaign=apad&utm_content=threads-quote-03
-```
-
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=instagram&utm_campaign=apad&utm_content=threads-quote-03
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -92,16 +82,10 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 “তাহাকে সকলে ছোটই দেখিত, আপনাকেও সে ছোটই জ্ঞান করিত, বয়সের উপযুক্ত সম্মান সে কাহারও কাছে পাইত না।”
 — রবীন্দ্রনাথ ঠাকুর, আপদ
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=x&utm_campaign=apad&utm_content=quote-04
-```
-
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=x&utm_campaign=apad&utm_content=quote-04
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -110,12 +94,10 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 ```
 রবীন্দ্রনাথ ঠাকুরের «মধ্যবর্ত্তিনী» — সম্পূর্ণ গল্প
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=facebook&utm_campaign=madhyabartini&utm_content=intro-05
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=facebook&utm_campaign=madhyabartini&utm_content=intro-05
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্ত্তিনী golpo, মধ্যবর্ত্তিনী রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -124,16 +106,10 @@ Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্�
 ```
 রবীন্দ্রনাথ ঠাকুরের «মধ্যবর্ত্তিনী» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=instagram&utm_campaign=madhyabartini&utm_content=threads-intro-06
-```
-
-Link: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=instagram&utm_campaign=madhyabartini&utm_content=threads-intro-06
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্ত্তিনী golpo, মধ্যবর্ত্তিনী রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -141,11 +117,9 @@ Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্�
 
 ```
 রবীন্দ্রনাথ ঠাকুরের «মধ্যবর্ত্তিনী» — সম্পূর্ণ গল্প
-
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=whatsapp&utm_campaign=madhyabartini&utm_content=intro-07
 ```
 
-Link: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=whatsapp&utm_campaign=madhyabartini&utm_content=intro-07
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্ত্তিনী golpo, মধ্যবর্ত্তিনী রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -154,16 +128,10 @@ Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্�
 ```
 রবীন্দ্রনাথ ঠাকুরের «মধ্যবর্ত্তিনী» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=x&utm_campaign=madhyabartini&utm_content=intro-08
-```
-
-Link: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=x&utm_campaign=madhyabartini&utm_content=intro-08
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্ত্তিনী golpo, মধ্যবর্ত্তিনী রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -173,12 +141,10 @@ Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্�
 “তাহার অভিসন্ধি বুঝিয়া তাহাকে খাওয়াইবার জন্য বিশেষ পীড়াপীড়ি করা হইয়াছিল কিন্তু ইন্দ্রাণী পরাস্ত হইবার মেয়ে নহে, তাহাকে কিছুতেই খাওয়ান গেল না।”
 — রবীন্দ্রনাথ ঠাকুর, প্রতিহিংসা
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=facebook&utm_campaign=pratihingsa&utm_content=quote-09
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=facebook&utm_campaign=pratihingsa&utm_content=quote-09
+Link: None
 Card: cards/pratihingsa-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, প্রতিহিংসা golpo, প্রতিহিংসা রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -189,12 +155,10 @@ Search keywords (unverified): rabindranath tagore golpo, প্রতিহি�
 “তাহার অভিসন্ধি বুঝিয়া তাহাকে খাওয়াইবার জন্য বিশেষ পীড়াপীড়ি করা হইয়াছিল কিন্তু ইন্দ্রাণী পরাস্ত হইবার মেয়ে নহে, তাহাকে কিছুতেই খাওয়ান গেল না।”
 — রবীন্দ্রনাথ ঠাকুর, প্রতিহিংসা
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=instagram&utm_campaign=pratihingsa&utm_content=quote-10
+Link: None
 Card: cards/pratihingsa-1.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, প্রতিহিংসা golpo, প্রতিহিংসা রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -205,16 +169,10 @@ Search keywords (unverified): rabindranath tagore golpo, প্রতিহি�
 “তাহার অভিসন্ধি বুঝিয়া তাহাকে খাওয়াইবার জন্য বিশেষ পীড়াপীড়ি করা হইয়াছিল কিন্তু ইন্দ্রাণী পরাস্ত হইবার মেয়ে নহে, তাহাকে কিছুতেই খাওয়ান গেল না।”
 — রবীন্দ্রনাথ ঠাকুর, প্রতিহিংসা
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=instagram&utm_campaign=pratihingsa&utm_content=threads-quote-11
-```
-
-Link: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=instagram&utm_campaign=pratihingsa&utm_content=threads-quote-11
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, প্রতিহিংসা golpo, প্রতিহিংসা রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -223,16 +181,10 @@ Search keywords (unverified): rabindranath tagore golpo, প্রতিহি�
 ```
 রবীন্দ্রনাথ ঠাকুরের «প্রতিহিংসা» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=x&utm_campaign=pratihingsa&utm_content=intro-12
-```
-
-Link: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=x&utm_campaign=pratihingsa&utm_content=intro-12
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, প্রতিহিংসা golpo, প্রতিহিংসা রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -241,12 +193,10 @@ Search keywords (unverified): rabindranath tagore golpo, প্রতিহি�
 ```
 রবীন্দ্রনাথ ঠাকুরের «আপদ» — সম্পূর্ণ গল্প
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=facebook&utm_campaign=apad&utm_content=intro-13
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=facebook&utm_campaign=apad&utm_content=intro-13
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -255,16 +205,10 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 ```
 রবীন্দ্রনাথ ঠাকুরের «আপদ» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=instagram&utm_campaign=apad&utm_content=threads-intro-14
-```
-
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=instagram&utm_campaign=apad&utm_content=threads-intro-14
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -272,11 +216,9 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 
 ```
 রবীন্দ্রনাথ ঠাকুরের «আপদ» — সম্পূর্ণ গল্প
-
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=whatsapp&utm_campaign=apad&utm_content=intro-15
 ```
 
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=whatsapp&utm_campaign=apad&utm_content=intro-15
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -285,16 +227,10 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 ```
 রবীন্দ্রনাথ ঠাকুরের «আপদ» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=x&utm_campaign=apad&utm_content=intro-16
-```
-
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=x&utm_campaign=apad&utm_content=intro-16
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -304,12 +240,10 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 “মন এখন যাহা চায়, কখনও ত তাহা চাহেও নাই, কখনও ত তাহা পায়ও নাই।”
 — রবীন্দ্রনাথ ঠাকুর, মধ্যবর্ত্তিনী
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=facebook&utm_campaign=madhyabartini&utm_content=quote-17
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=facebook&utm_campaign=madhyabartini&utm_content=quote-17
+Link: None
 Card: cards/madhyabartini-2.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্ত্তিনী golpo, মধ্যবর্ত্তিনী রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -320,12 +254,10 @@ Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্�
 “মন এখন যাহা চায়, কখনও ত তাহা চাহেও নাই, কখনও ত তাহা পায়ও নাই।”
 — রবীন্দ্রনাথ ঠাকুর, মধ্যবর্ত্তিনী
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=instagram&utm_campaign=madhyabartini&utm_content=quote-18
+Link: None
 Card: cards/madhyabartini-2.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্ত্তিনী golpo, মধ্যবর্ত্তিনী রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -336,16 +268,10 @@ Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্�
 “মন এখন যাহা চায়, কখনও ত তাহা চাহেও নাই, কখনও ত তাহা পায়ও নাই।”
 — রবীন্দ্রনাথ ঠাকুর, মধ্যবর্ত্তিনী
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=instagram&utm_campaign=madhyabartini&utm_content=threads-quote-19
-```
-
-Link: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=instagram&utm_campaign=madhyabartini&utm_content=threads-quote-19
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্ত্তিনী golpo, মধ্যবর্ত্তিনী রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -355,16 +281,10 @@ Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্�
 “মন এখন যাহা চায়, কখনও ত তাহা চাহেও নাই, কখনও ত তাহা পায়ও নাই।”
 — রবীন্দ্রনাথ ঠাকুর, মধ্যবর্ত্তিনী
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=x&utm_campaign=madhyabartini&utm_content=quote-20
-```
-
-Link: https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/?utm_source=x&utm_campaign=madhyabartini&utm_content=quote-20
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্ত্তিনী golpo, মধ্যবর্ত্তিনী রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -373,12 +293,10 @@ Search keywords (unverified): rabindranath tagore golpo, মধ্যবর্�
 ```
 রবীন্দ্রনাথ ঠাকুরের «প্রতিহিংসা» — সম্পূর্ণ গল্প
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=facebook&utm_campaign=pratihingsa&utm_content=intro-21
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=facebook&utm_campaign=pratihingsa&utm_content=intro-21
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, প্রতিহিংসা golpo, প্রতিহিংসা রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -387,16 +305,10 @@ Search keywords (unverified): rabindranath tagore golpo, প্রতিহি�
 ```
 রবীন্দ্রনাথ ঠাকুরের «প্রতিহিংসা» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=instagram&utm_campaign=pratihingsa&utm_content=threads-intro-22
-```
-
-Link: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=instagram&utm_campaign=pratihingsa&utm_content=threads-intro-22
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, প্রতিহিংসা golpo, প্রতিহিংসা রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -404,11 +316,9 @@ Search keywords (unverified): rabindranath tagore golpo, প্রতিহি�
 
 ```
 রবীন্দ্রনাথ ঠাকুরের «প্রতিহিংসা» — সম্পূর্ণ গল্প
-
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=whatsapp&utm_campaign=pratihingsa&utm_content=intro-23
 ```
 
-Link: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=whatsapp&utm_campaign=pratihingsa&utm_content=intro-23
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, প্রতিহিংসা golpo, প্রতিহিংসা রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -417,16 +327,10 @@ Search keywords (unverified): rabindranath tagore golpo, প্রতিহি�
 ```
 রবীন্দ্রনাথ ঠাকুরের «প্রতিহিংসা» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=x&utm_campaign=pratihingsa&utm_content=intro-24
-```
-
-Link: https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/?utm_source=x&utm_campaign=pratihingsa&utm_content=intro-24
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, প্রতিহিংসা golpo, প্রতিহিংসা রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -436,12 +340,10 @@ Search keywords (unverified): rabindranath tagore golpo, প্রতিহি�
 “সে এতদিন যে একটা বয়ঃসন্ধিস্থলে অস্বাভাবিকভাবে দীর্ঘকাল থামিয়া ছিল, এখানে আসিয়া সেটা কখন এক সময় নিঃশব্দে পার হইয়া গেল।”
 — রবীন্দ্রনাথ ঠাকুর, আপদ
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=facebook&utm_campaign=apad&utm_content=quote-25
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=facebook&utm_campaign=apad&utm_content=quote-25
+Link: None
 Card: cards/apad-3.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -452,12 +354,10 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 “সে এতদিন যে একটা বয়ঃসন্ধিস্থলে অস্বাভাবিকভাবে দীর্ঘকাল থামিয়া ছিল, এখানে আসিয়া সেটা কখন এক সময় নিঃশব্দে পার হইয়া গেল।”
 — রবীন্দ্রনাথ ঠাকুর, আপদ
 
-বিনামূল্যে পড়ুন — লিংক বায়োতে
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=instagram&utm_campaign=apad&utm_content=quote-26
+Link: None
 Card: cards/apad-3.png
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
@@ -468,16 +368,10 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 “সে এতদিন যে একটা বয়ঃসন্ধিস্থলে অস্বাভাবিকভাবে দীর্ঘকাল থামিয়া ছিল, এখানে আসিয়া সেটা কখন এক সময় নিঃশব্দে পার হইয়া গেল।”
 — রবীন্দ্রনাথ ঠাকুর, আপদ
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=instagram&utm_campaign=apad&utm_content=threads-quote-27
-```
-
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=instagram&utm_campaign=apad&utm_content=threads-quote-27
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
 
@@ -487,15 +381,9 @@ Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপ
 “সে এতদিন যে একটা বয়ঃসন্ধিস্থলে অস্বাভাবিকভাবে দীর্ঘকাল থামিয়া ছিল, এখানে আসিয়া সেটা কখন এক সময় নিঃশব্দে পার হইয়া গেল।”
 — রবীন্দ্রনাথ ঠাকুর, আপদ
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+#earnalism #learnalism #রবীন্দ্রনাথ
 ```
 
-Reply with the link:
-
-```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=x&utm_campaign=apad&utm_content=quote-28
-```
-
-Link: https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/?utm_source=x&utm_campaign=apad&utm_content=quote-28
+Link: None
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, আপদ golpo, আপদ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online
