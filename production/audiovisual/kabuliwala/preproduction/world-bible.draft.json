@@ -1,0 +1,179 @@
+{
+  "draft_status": "DRAFT for review, nothing approved, zero spend. Not a title-root file: copy to <title root>/specs/world-bible.json only after eav init, then run lookbook-check there. Every anchor_file is null until the anchor stills are generated, gated and picked by the owner. Written 12 Dec 2026 from library/intake/kabuliwala/source.json (69 paragraphs) on the pattern of production/audiovisual/thakurda/specs/world-bible.json.",
+  "title": "কাবুলিওয়ালা (Rabindranath Tagore), intake source library/intake/kabuliwala/source.json sha256 491d30c155c24e662076e3abcb396de275cbb1816b0ce665d17c519cb9f8c820; Maison revision pending (no edition imported yet)",
+  "period": "bengal-1880s",
+  "period_note": "The story was first published in Sadhana, Agrahayan 1299 BS (late 1892) and is set in the Calcutta of its own day; the story spans about eight years (the narrator says 'these eight years' in paragraph 66), so the wedding falls around 1900, still the oil-lamp look of the lexicon's bengal-1880s entry (the only Bengal entry). Paragraph 68 says the narrator could not afford the new lighting he had planned for the wedding and the Fort band did not come: the wedding is lit by the auspicious oil lamps only, so the frame never shows any other light. The arrest (paragraphs 34-36) is a winter morning in Magh; every other present-day scene is an autumn (sharat) morning.",
+  "period_and_place": "Calcutta, 1890s. The narrator's house in a North Calcutta lane: a two-storey lime-plastered house with a flat roof and parapet, an arched street door with a plain wooden bench beside it, louvred wooden shutters in muted ochre and brown, iron-barred windows straight onto a narrow brick lane. The narrator's small front study on the street side: whitewashed walls, a red-oxide floor, a plain teak writing table with an inkpot, a dip pen and a stack of blank cream manuscript pages, a cane-backed chair, a low shelf of plain dark cloth-bound books, a barred window with a wooden shutter. The inner apartments (andarmahal) round a small paved courtyard with a tulsi platform. The lane: brick paving, flat roofs and parapets against a clear sky, kerosene lamps on wall brackets, morning walkers wrapped in woollen shawls and mufflers in winter. Rahamat's homeland, only in the narrator's and Rahamat's imagination: high burnt red-brown mountain ranges, a narrow desert pass, a laden camel caravan, flat-roofed mud-brick hill houses.",
+  "palette_and_light": "warm autumn gold, apricot, faded indigo, ivory and terracotta red; one light family per run: soft gold autumn-morning sunlight in Calcutta, cool pale winter haze on the arrest morning, warm oil-lamp amber at dusk, and for the homeland visions the dry red-brown and ochre of sunlit mountains under a pale blue sky",
+  "light_by_time": "autumn-morning shots (f01s001-f01s013, f01s019-f01s027): clear soft gold morning light slanting through barred windows and across the lane; evening visits (f01s014): warm kerosene-lamp light in a dim room against deep blue dusk; winter-morning shots (f01s015-f01s017): thin pale sun through the study window, a cool blue-grey haze in the lane, breath-cold air, people in shawls; the wedding morning (f01s019-f01s027): rich molten-gold sunlight over crowded brick houses, the courtyard under a cream canvas awning; the closing (f01s028): rows of small clay oil lamps glowing gold at dusk; homeland visions (f01s012, f01s027): bright dry sunlight on red-brown mountains, long shadows in the pass",
+  "lens_and_look": "Earnalism house style (references/visual-style.md): 2D animated feature-film illustration, appended by the job builder; this bible adds no second style and no style pack (as Thakurda: treatment pack left unchosen, house style only; the owner may still confirm a pack with make-confirm)",
+  "clean_frame": "a clean picture surface with plain unlettered walls and clean corners, five natural fingers per hand, blank-faced coins and blank cream paper, plain unlettered cloth bags and boxes, period objects of the oil-lamp era: clay oil lamps, kerosene lamps on wall brackets, brass water pots, dip pens and inkpots, cane chairs, wooden benches, brick lanes, flat roofs with parapets, a clear sky above the parapets",
+  "prompt_order": "the character appearance lines first, word for word from this bible, then what the text shows at that beat, then the place and the shot's own light, then the palette; the house style is appended by the job builder; every prompt describes what is present, positively; at most two bible characters in one still (a two-character still must use the shorter lines and keep the action to one clause, T5 estimate limit 180)",
+  "depiction_rules": {
+    "mini": "Mini is a story character and a child. She is drawn only in the house style (never photoreal), always fully dressed in her character line's sari, in daylight, in open places of the house (the study, the street door and bench, the courtyard), with her father or the household near where the text puts them. Medium and wide shots; close-ups only of her face for an expression the text names (laughing, suspicious, tearful, shy). Rahamat and Mini never touch in any shot: the text gives them none (she clings to her father's knee; he hands dried fruit at arm's length and sits at her feet on the ground). No still or clip of Mini is retouched, touched up or edited except to restore her bible dress (references/model-licences.md, minors clause).",
+    "mini_bride": "At the wedding (about 13, eight years on) Mini is drawn decorously as the text has her: in the red silk wedding sari with sandal-paste dots on the forehead, the sari's end over her head, eyes lowered, then turning her face away in shyness. Never glamorised, never a groom, no ceremony, no body-focused framing; medium shots from the narrator's side of the room only. Owner decision pending: draw her at the text's age, or as a 'young girl' with no age stated in prompts (recommended: the text's age, decorous framing, as above).",
+    "rahamat": "Rahamat and every Afghan figure is drawn with the same dignity and the same design care as the Bengali characters: a kind, specific face, natural proportions, never a menacing or comic stereotype, never exaggerated features, clothes faded and travel-worn rather than filthy. His big frame and loud laugh are warmth, not threat. The arrest is shown with the constables leading him by a rope at the wrists; the stabbing is never shown, the knife and any blood are never drawn (the narration reports them over the faces and the lane), and the prison is never shown from inside (time passes over the empty bench, the lane and the seasons).",
+    "rahamat_daughter": "Rahamat's daughter is never given a face: she exists in the film as the soot handprint and as the empty mountain home in his imagination.",
+    "named_but_undrawn": "Bhola, Ramdayal the doorkeeper, Nabi the groom (syce), the neighbour who owed money, Abdur Rahman, and the novel's Pratapsingha and Kanchanmala are named in the text but carry no bible line; if a shot frames one of them, an entry and an anchor are added first and the plan names it in bible_refs."
+  },
+  "characters": {
+    "mini_child": {
+      "speaker": "মিনি",
+      "description": "Mini, the narrator's five-year-old daughter, a ceaseless chatterbox, first afraid of the Kabuliwala's bag, then his fast friend (scenes f01s001-f01s017)",
+      "appearance": "Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, black hair in two short plaits tied with red thread, a small faded marigold-yellow cotton sari with a narrow red border, its end over one shoulder, two thin red glass bangles",
+      "anchor": "anchor-mini-1 (laughing, standing), anchor-mini-2 (suspicious, half hidden behind her father's knee)",
+      "anchor_file": null,
+      "seed_family": "1100 series"
+    },
+    "mini_bride": {
+      "speaker": "মিনি (বধূ)",
+      "description": "Mini about eight years later on her wedding morning, shy, grown, understanding at last what 'going to the father-in-law's house' means (f01s025-f01s026 only)",
+      "appearance": "Mini, a slender Bengali girl dressed as a bride, a gentle oval face with lowered eyes, a red silk wedding sari with a gold border, its end drawn over her head, a curved row of small white sandal-paste dots above the brows, thin gold bangles",
+      "anchor": "anchor-mini-bride-1 (standing shyly, face turned away)",
+      "anchor_file": null,
+      "seed_family": "1200 series",
+      "depiction": "see depiction_rules.mini_bride; the owner decides the on-screen age before the anchor is generated"
+    },
+    "rahamat": {
+      "speaker": "রহমত",
+      "description": "Rahamat the Kabuliwala, a tall Afghan dried-fruit seller who comes to Calcutta every autumn and goes home in mid-Magh; warm, loud-laughing, patient with Mini (scenes f01s004-f01s017)",
+      "appearance": "Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a long loose off-white shirt, wide trousers, a brown wool waistcoat",
+      "appearance_props": "a large striped brown-and-ochre woven cloth bag on a strap over his left shoulder; in f01s004 two or three small plain wooden grape boxes in one hand; in winter (f01s014-f01s017) a brown woollen shawl over the shoulders",
+      "anchor": "anchor-rahamat-1 (smiling, bag on shoulder), anchor-rahamat-2 (seated on the ground, laughing)",
+      "anchor_file": null,
+      "seed_family": "2100 series"
+    },
+    "rahamat_after": {
+      "speaker": "রহমত",
+      "description": "Rahamat on the wedding morning, released from jail the evening before after some eight years: no bag, no long hair, the old vigour gone, recognised only by his smile (f01s021-f01s028)",
+      "appearance": "Rahamat, a gaunt 48-year-old Afghan man, a lined sun-browned face with a gentle tired smile, a short grey-streaked beard, cropped hair under a small plain off-white turban, a faded loose off-white shirt and loose trousers, a thin grey shawl",
+      "appearance_props": "empty-handed at first; then a small plain wooden box of grapes and a twist of brown paper with raisins and almonds (f01s022-f01s024); the folded handprint paper from inside his shirt (f01s024-f01s025)",
+      "anchor": "anchor-rahamat-after-1 (standing at the study door, smiling)",
+      "anchor_file": null,
+      "seed_family": "2200 series",
+      "identity_note": "The identity gate compares rahamat_after with its own anchor only, never with rahamat: the text says the narrator could not recognise him."
+    },
+    "narrator": {
+      "speaker": "আমি (কথক)",
+      "description": "the narrator, Mini's father, a Calcutta writer of novels who has never left the city and travels the world in his mind; gentle, wry, indulgent to Mini; humbled at the end",
+      "appearance": "the narrator, a 35-year-old Bengali writer, a calm oval face, a neat black moustache, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over one shoulder",
+      "appearance_later": "the narrator, a 43-year-old Bengali writer, a calm oval face, a neat black moustache with grey at the temples, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over one shoulder",
+      "later_when": "the wedding scenes f01s019-f01s028",
+      "anchor": "anchor-narrator-1 (at his writing table), anchor-narrator-2 (the later look)",
+      "anchor_file": null,
+      "seed_family": "3100 series"
+    },
+    "mother": {
+      "speaker": "মিনির মা",
+      "description": "Mini's mother, a fearful soul who suspects every street noise and every stranger; scolds Mini over the half-rupee (f01s008) and asks whether a Kabuli might steal a child (f01s013); in the wedding scenes she is the inner apartments' objection, heard of rather than seen",
+      "appearance": "Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, white conch-shell and red bangles",
+      "anchor": "anchor-mother-1",
+      "anchor_file": null,
+      "seed_family": "4100 series"
+    },
+    "constables": {
+      "speaker": null,
+      "description": "two Calcutta police constables leading Rahamat bound along the lane on the winter morning (f01s016-f01s017)",
+      "appearance": "two Calcutta police constables of the 1890s, lean men of about 35 with black moustaches, flat-wound red turbans, dark blue serge tunics belted at the waist, white trousers, short bamboo staffs",
+      "anchor": "none: a pair seen at a middle distance or from behind; if a shot frames a constable's face, an anchor is added first",
+      "anchor_file": null,
+      "seed_family": "5100 series",
+      "identity": "group",
+      "period_check": "uniform colours to be confirmed by the plan reviewer against a period source before the first still (red turbans are the documented Calcutta constable mark; winter serge colour is an assumption)"
+    },
+    "lane_boys": {
+      "speaker": null,
+      "description": "the band of curious boys following the constables (f01s016)",
+      "appearance": "a few small Bengali boys in white dhotis and plain vests, seen from behind at a distance",
+      "anchor": "none: small distant back views only",
+      "anchor_file": null,
+      "seed_family": "5200 series",
+      "identity": "group"
+    },
+    "caravan": {
+      "speaker": null,
+      "description": "merchants and travellers of the Afghan pass in the narrator's imagination (f01s012): some on camels, some on foot, a spear here, an old flintlock gun there",
+      "appearance": "a line of Afghan merchants and travellers in large turbans and long loose shirts, some riding laden camels, some walking, one with a tall spear, one with a long old flintlock gun on his shoulder, small figures far off",
+      "anchor": "none: distant group in an imagined landscape",
+      "anchor_file": null,
+      "seed_family": "6100 series",
+      "identity": "group"
+    },
+    "wedding_household": {
+      "speaker": null,
+      "description": "people coming and going on the wedding morning, workmen tying the bamboo frame of the awning and hanging glass chandeliers, the shehnai players (f01s020)",
+      "appearance": "Bengali household men and workmen in white dhotis and vests tying a bamboo frame and a cream canvas awning over a courtyard, small figures, seen at a distance",
+      "anchor": "none: a busy group at a distance",
+      "anchor_file": null,
+      "seed_family": "7100 series",
+      "identity": "group"
+    },
+    "shehnai_players": {
+      "speaker": null,
+      "description": "the shehnai (wedding shawm) players on a small raised platform over the gate, playing raga Bhairavi from before dawn",
+      "appearance": "two Bengali musicians in white dhotis and white shawls seated cross-legged on a small raised platform, each playing a long wooden shehnai with a flared brass bell",
+      "anchor": "none: two musicians at a distance",
+      "anchor_file": null,
+      "seed_family": "7200 series",
+      "identity": "group"
+    }
+  },
+  "anchor_stills": [
+    "anchor-mini-1 (Mini at five, laughing)",
+    "anchor-mini-2 (Mini at five, suspicious, half behind her father's knee)",
+    "anchor-mini-bride-1 (Mini the bride, face turned away; after the owner's age decision)",
+    "anchor-rahamat-1 (Rahamat, smiling, bag on shoulder)",
+    "anchor-rahamat-2 (Rahamat seated on the ground, laughing)",
+    "anchor-rahamat-after-1 (Rahamat after prison, at the study door)",
+    "anchor-narrator-1 (the narrator at his writing table)",
+    "anchor-narrator-2 (the narrator, later look)",
+    "anchor-mother-1 (Mini's mother)"
+  ],
+  "anchors_pending": "Every anchor_file is null until the anchor stills job is imported and the owner picks; until then the identity gate reports not_run, never a pass, for every character a shot names in bible_refs. Identity prerequisites (anchors picked, face boxes recorded) belong at plan approval (lessons.md, 8 Dec 2026).",
+  "places": {
+    "study": "the narrator's small front study on the lane: whitewashed walls, a red-oxide floor, a plain teak writing table with an inkpot, a dip pen and blank cream pages, a cane-backed chair, a low shelf of plain dark cloth-bound books, an iron-barred window with a wooden shutter onto the lane",
+    "street_door": "the arched street door of the narrator's house with a plain wooden bench beside it, the brick lane in front, ochre louvred shutters",
+    "lane": "a narrow North Calcutta brick lane of two-storey lime-plastered houses with flat roofs and parapets, louvred shutters in muted ochre and brown, kerosene lamps on wall brackets, a clear sky above the parapets",
+    "inner_courtyard": "the inner apartments round a small paved courtyard, a tulsi platform, a brass water pot, a doorway curtained with a plain cotton cloth",
+    "winter_lane": "the same lane on a winter morning about eight o'clock: pale low sun, a cool blue-grey haze, a few walkers wrapped in woollen shawls and mufflers heading home",
+    "wedding_courtyard": "the courtyard on the wedding morning under a cream canvas awning on a bamboo frame, glass chandeliers being hung on the verandas, garlands of mango leaves on the doorframes, people coming and going",
+    "gate_platform": "a small raised platform over the house gate where two shehnai players sit",
+    "pass_vision": "an imagined Afghan mountain pass: high burnt red-brown ranges on either side, a narrow sandy track between, a long line of laden camels and turbaned travellers",
+    "homeland_vision": "an imagined Afghan hill village in a dry mountain valley: flat-roofed mud-brick houses stepped up a red-brown slope, a single apricot tree, a pale blue sky",
+    "novel_vision": "the narrator's novel in his imagination: a dark stone prison tower above a moonlit river, two tiny figures leaping from a high window toward the water"
+  },
+  "props": {
+    "bag": "Rahamat's jhuli: a large striped brown-and-ochre woven cloth bag on a strap over his left shoulder, sagging with dried fruit; gone after prison",
+    "grape_boxes": "two or three small plain wooden boxes of grapes carried in one hand (f01s004); one small box of grapes on the wedding day (f01s022-f01s024)",
+    "dried_fruit": "raisins, dried apricots, almonds and pistachios: offered in Rahamat's open palm, heaped in the end of Mini's little sari (f01s007), in a twist of brown paper (f01s022-f01s024)",
+    "half_rupee": "a small shiny blank-faced silver coin, seen small in a hand or held up by Mini's mother at a distance (f01s007-f01s008)",
+    "handprint": "a small square of creased, soot-smudged brown paper folded many times, opened on the writing table to show one small child's handprint pressed in lamp-black soot, five small fingers, soft edges; kept in a fold of his shirt over his heart (f01s024-f01s025)",
+    "banknote": "a folded plain cream paper note passed from the narrator's hand to Rahamat's (f01s028)",
+    "rope": "a coarse rope tying Rahamat's wrists in front of him, held by a constable (f01s016-f01s017)",
+    "wedding": "the red silk wedding sari with a gold border, a cream canvas awning on a bamboo frame, glass chandeliers, rows of small clay oil lamps (f01s019-f01s028)",
+    "account_book": "a plain cloth-bound account book open on the writing table, its pages blank cream (f01s021)"
+  },
+  "review_list": "checked on imported stills, never written into a prompt: text, letters, numbers, logos, watermarks, lettering on coins, paper, books or banknotes, extra or fused fingers (especially the soot handprint: exactly five small fingers), wires or poles, modern objects, light sources other than oil or kerosene lamps, a knife or blood anywhere, Rahamat and Mini touching, Mini in anything but her bible sari, a caricatured or menacing Afghan face, spectacles or a beard on the narrator, a groom or wedding ritual",
+  "palette_by_layer": {
+    "present_autumn": "warm autumn gold, apricot, ivory and faded indigo",
+    "present_winter": "cool blue-grey, ivory and pale gold",
+    "wedding": "molten gold, wedding red and ivory; oil-lamp amber at the close",
+    "vision": "burnt red-brown, ochre and pale sky blue, dissolved in and out as imagined layers"
+  },
+  "stills_style_draft": {
+    "note": "Proposed tail for specs/stills-style.json (read by software/scripts/stills_specs.py), on Thakurda's pattern; keep the tail near Thakurda's 29 tokens.",
+    "present": {"place": "Calcutta, 1890s.", "palette": "Warm autumn gold, apricot, faded indigo."},
+    "winter": {"place": "Calcutta, 1890s.", "palette": "Cool blue-grey, ivory and pale gold.", "light": "Pale low winter sun, cool haze."},
+    "vision": {"place": "Afghan mountains, 1890s.", "palette": "Burnt red-brown, ochre, pale sky blue.", "light": "Bright dry mountain sunlight."},
+    "lights": [
+      {"words": ["dusk", "evening", "lamp", "lantern"], "light": "Warm oil-lamp light, deep blue dusk."},
+      {"words": ["winter"], "light": "Pale low winter sun, cool haze."},
+      {"words": ["wedding", "awning"], "light": "Rich molten-gold morning sunlight."},
+      {"words": ["morning", "dawn"], "light": "Soft gold autumn-morning light."}
+    ],
+    "default_light": "Soft gold autumn-morning light.",
+    "size": [1344, 768]
+  },
+  "music": "proposed: VCSL editorial score (local, US$0) as Thakurda, plus at most one title-level ACE-Step bed job (Thakurda's 8-bed job settled US$0.18); see ../preproduction/scenes.md for the per-scene mood and cue suggestions",
+  "peaks": "proposed in scenes.json (wan_peak per scene); becomes specs/peaks.json after the paper edits are approved"
+}
