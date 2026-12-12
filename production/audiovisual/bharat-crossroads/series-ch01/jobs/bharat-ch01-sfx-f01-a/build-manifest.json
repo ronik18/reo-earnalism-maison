@@ -1,0 +1,28 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 827,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-sfx-f01-a",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "cpu"
+  },
+  "inputs_sha256": "9be49c9605dcc9d42f8d8641ba3b9bfbf066bb890af7dec865e44e6c09b3b6df",
+  "job_id": "bharat-ch01-sfx-f01-a",
+  "kind": "sfx",
+  "licences": {
+    "allowlist": [
+      "CC0",
+      "public domain by the author's own release"
+    ],
+    "recorded": {}
+  },
+  "min_vram_gib": 0,
+  "model": {
+    "repo": "commons.wikimedia.org (no model)",
+    "revision": "none"
+  },
+  "notebook_sha256": "c485cbe66e298b6e1da9d1d9f766bbccfa88009fff75868dbfdd19f0f62f7bf9",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "bharat-crossroads-ch01"
+}

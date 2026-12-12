@@ -345707,6 +345707,34 @@
       },
       "path": "jobs/bharat-ch01-film-clips-f01-g3/film_clips.ipynb",
       "sha256": "e242822156fbd819937caec91c5d1f72c03c0b5692e1c99bd0f5546928cb2c32"
+    },
+    {
+      "bytes": 43608,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0161,
+        "inputs_zip": "jobs/bharat-ch01-sfx-f01-a/inputs.zip",
+        "job_id": "bharat-ch01-sfx-f01-a",
+        "job_kind": "sfx",
+        "manifest": "jobs/bharat-ch01-sfx-f01-a/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-sfx-f01-a/sfx.ipynb",
+      "sha256": "c485cbe66e298b6e1da9d1d9f766bbccfa88009fff75868dbfdd19f0f62f7bf9"
+    },
+    {
+      "bytes": 43608,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0161,
+        "inputs_zip": "jobs/bharat-ch01-sfx-f01-b/inputs.zip",
+        "job_id": "bharat-ch01-sfx-f01-b",
+        "job_kind": "sfx",
+        "manifest": "jobs/bharat-ch01-sfx-f01-b/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-sfx-f01-b/sfx.ipynb",
+      "sha256": "9e7c062ab8753b0f1a7f36db1bcb3d1331e17f51c7698737a05331f0e2945cd3"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -408223,6 +408251,90 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T04:51:30.731476+00:00",
+      "detail": {
+        "forecast_units": 0.0161,
+        "job_id": "bharat-ch01-sfx-f01-a",
+        "kind": "sfx"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T04:51:31.055058+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sfx-f01-a",
+        "kind": "sfx",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T04:51:36.347175+00:00",
+      "detail": {
+        "forecast_units": 0.0161,
+        "job_id": "bharat-ch01-sfx-f01-b",
+        "kind": "sfx"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T04:51:36.662740+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sfx-f01-b",
+        "kind": "sfx",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T04:56:44.798112+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sfx-f01-a",
+        "reason": "Not run on Colab (0 CU): Wikimedia Commons rate-limits this container's egress (HTTP 429 on every API call, 12 Dec 2026); replaced by original CC0 synthesis in the title's sfx folder (rule cc0-synthesis), zero spend.",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T04:56:45.207526+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "bharat-ch01-sfx-f01-a",
+        "ran": true,
+        "reason": "Not run on Colab (0 CU): Wikimedia Commons rate-limits this container's egress (HTTP 429 on every API call, 12 Dec 2026); replaced by original CC0 synthesis in the title's sfx folder (rule cc0-synthesis), zero spend.",
+        "units": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T04:56:46.112627+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sfx-f01-b",
+        "reason": "Not run on Colab (0 CU): Wikimedia Commons rate-limits this container's egress (HTTP 429 on every API call, 12 Dec 2026); replaced by original CC0 synthesis in the title's sfx folder (rule cc0-synthesis), zero spend.",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T04:56:46.527342+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "bharat-ch01-sfx-f01-b",
+        "ran": true,
+        "reason": "Not run on Colab (0 CU): Wikimedia Commons rate-limits this container's egress (HTTP 429 on every API call, 12 Dec 2026); replaced by original CC0 synthesis in the title's sfx folder (rule cc0-synthesis), zero spend.",
+        "units": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
     }
   ],
   "ledger": "../../allowance-ledger.json",
