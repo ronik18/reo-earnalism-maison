@@ -87,3 +87,42 @@ Found there: f01s021-3 (rank 1 above), covered by hosted lane. The other shots o
 - **f01s005-20** (new still c1): thin overhead wires cross the sky at the end of the lane.
 - **f01s005-11** (item 4, chain t5 + t5-c1): Kailas has a full head of white hair rather than the bald crown; this comes
   from the start still, not the clip.
+
+## Picks for the next rebuild (visual lane, 12 Dec 2026)
+
+Jobs film-clips-thakurda-ownerfix-20261212-7-1 (settled US$2.3450) and -7-2 (settled US$2.4361), keys `<shot>-r13`
+and `-r13-c1`. Every shot here is longer than 121 frames, so a take is usable only as the full two-clip chain. The film
+resolves a chain by its end key. Checked from contact sheets every 16 frames, plus full-resolution crops of the hand,
+face and prop areas every 8-15 frames. Root applies these picks after the current rebuild; the visual lane has not edited
+clip-picks.json, clip-in.json, clip-sources or shots.
+
+Recommended (swap in):
+- **f01s011-16** -> `"f01s011/16": "f01s011-16-r13-c1"` (chain r13 + r13-c1). This fixes row 11: Kailas keeps
+  one face throughout, the white moustache and the clean chin. The neighbour's hands stay whole (two hands, five
+  fingers) through the open-armed gesture and the raised hand. Kailas's hands stay still on his knees. Left as they
+  are, from the start still: white hair over Kailas's crown, the neighbour's black beard, and a worried rather than
+  smiling Kailas.
+- **f01s014-9** -> `"f01s014/9": "f01s014-9-r13-c1"` (chain r13 + r13-c1). This fixes row 13: the narrator's hand,
+  ring, coins and balance hold steady in every crop, with no blur over the coins. In the second clip his face moves
+  from worry to a heavier frown, with no identity drift.
+
+Rejected (keep the current pick):
+- **f01s007-1**: in r13 his arms over-reach to the cloth corners (frames 32-96). In r13-c1 he lifts the cloth into a
+  sheet that hides him completely at frame 32 and grows several times its size, which repeats the row 9 defect.
+- **f01s008-7**: in r13 the neighbour's paper packet vanishes by frame 16. In r13-c1 the neighbour turns to the camera
+  with blank white eyes (frames 84-120), his identity drifts and the camera pushes in.
+- **f01s017-5**: r13 is clean, but in r13-c1 the mouth flickers between closed lips and odd single teeth from frame 72
+  to 120, which repeats the row 12 defect.
+- **f01s020-12**: in r13 Kailas's hands turn into grey-green multi-finger blobs (frames 44-52). A black band appears
+  at his coat hem, and from frame 96 into the c1 clip a black shoe trails detached from his foot. In r13-c1 he crouches
+  at the door instead of bowing.
+- **f01s022-11**: in r13 the shawl appears from nowhere at frame 16, and the gold plate never reads as a plate. In
+  r13-c1 the picture turns photoreal, the peons become different people, and a horse and an extra figure appear in the
+  doorway.
+- **f01s023-10**: in r13 Kusum walks away from the narrator toward the bed, shrinking, instead of stepping toward him.
+  r13-c1 continues from that wrong position.
+- **f01s024-6**: the narrator's head turns fully away from frame 36, so only the back of his head shows for about 70
+  frames. His hand on the door frame has twisted, crossed fingers. In r13-c1 the face returns only in profile.
+
+Net: 2 of 9 shots are fixed this round. Of the 7 rejected, f01s017-5 has a clean first clip. Any re-roll is a new
+spending decision for root.
