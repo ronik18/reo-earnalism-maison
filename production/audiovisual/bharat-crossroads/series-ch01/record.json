@@ -367852,6 +367852,500 @@
       },
       "path": "qc/report.json",
       "sha256": "b1e695616b4f32dc61901a0a5456fb67133499f7c24f99a36446f3a28ab7f75f"
+    },
+    {
+      "bytes": 1328746,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s007-2--c1",
+        "method": {
+          "changed_pixels_max": 4707,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 102,
+          "masked_pixels": 2853,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11522615942587148907,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "ffb86c657cec90c90bd5a3baf4e533fd3313cb3653b921db437af4e1e8bd1400",
+        "reason": "pseudo-lettering on the open book at top left removed: red rotated heading and '1066'-like digits (independent review of the f01s007 re-plan, 12 Dec 2026), plus the two dark heading-size words beside them; the small handwritten lines stay as texture",
+        "regions": [
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 26,
+            "x": 85,
+            "y": 0
+          },
+          {
+            "h": 24,
+            "shape": "rect",
+            "w": 28,
+            "x": 106,
+            "y": 12
+          },
+          {
+            "h": 24,
+            "shape": "rect",
+            "w": 30,
+            "x": 128,
+            "y": 27
+          },
+          {
+            "h": 27,
+            "shape": "text",
+            "w": 33,
+            "x": 101,
+            "y": 52
+          },
+          {
+            "h": 28,
+            "shape": "text",
+            "w": 64,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 33,
+            "shape": "text",
+            "w": 44,
+            "x": 0,
+            "y": 40
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v2-c2of7",
+        "source_path": "stills/retouch/f01s007-2--c1-5.png",
+        "source_retouch": "stills/retouch/f01s007-2--c1-5.png",
+        "source_sha256": "9fe88e267d28ea6b547052dee0e0161fe4330b9f888bbe3cca6f87f4968b9ee8",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s007-2--c1-6.png",
+      "sha256": "ffb86c657cec90c90bd5a3baf4e533fd3313cb3653b921db437af4e1e8bd1400"
+    },
+    {
+      "bytes": 21440114,
+      "kind": "scene_mix",
+      "meta": {
+        "scene": "f01s007",
+        "target": "film-01"
+      },
+      "path": "film/film-01/audio/film-01-f01s007.film-mix.wav",
+      "sha256": "24d6e8226309649c9bc75a97a8308aaed072b31201eb53f35b89289dd50d2ccc"
+    },
+    {
+      "bytes": 1273,
+      "kind": "scene_captions",
+      "meta": {
+        "scene": "f01s007",
+        "target": "film-01"
+      },
+      "path": "film/film-01/film-01-f01s007.vtt",
+      "sha256": "b5366248b3a4f51b6417c21404681a450eaffc240ba0f83fa4bdaad2a3ab852d"
+    },
+    {
+      "bytes": 1307,
+      "kind": "scene_subtitles",
+      "meta": {
+        "scene": "f01s007",
+        "target": "film-01"
+      },
+      "path": "film/film-01/film-01-f01s007.srt",
+      "sha256": "b0c0cc84b9898be2bcd1d3ed69ff9c298d4c7905fd9485a7a377ee3f2de995d9"
+    },
+    {
+      "bytes": 52827962,
+      "kind": "scene_film",
+      "meta": {
+        "body_ceiling_db": -2.6,
+        "body_gain_db": 0.0,
+        "body_gain_fallback": false,
+        "burned": false,
+        "captions": true,
+        "captions_sha256": "b5366248b3a4f51b6417c21404681a450eaffc240ba0f83fa4bdaad2a3ab852d",
+        "cards_sha256": "c3d41fa9d396959311570f2281f19c98beb94d629ba3c9708d53ca07a95e81b3",
+        "duration": 94.36866633333335,
+        "face_media": [
+          {
+            "expect_face": false,
+            "key": "f01s007-1",
+            "kind": "still",
+            "path": "stills/retouch/f01s007-1--c2-6.png",
+            "scene": "f01s007",
+            "sha256": "feacf05ab7fda54d93544b2748ee78a37a8a70c8a9dabfb651d6039532ebfbde",
+            "shot": 1
+          },
+          {
+            "expect_face": false,
+            "key": "f01s007-2",
+            "kind": "still",
+            "path": "stills/retouch/f01s007-2--c1-6.png",
+            "scene": "f01s007",
+            "sha256": "ffb86c657cec90c90bd5a3baf4e533fd3313cb3653b921db437af4e1e8bd1400",
+            "shot": 2
+          },
+          {
+            "expect_face": false,
+            "key": "f01s007-3",
+            "kind": "clip",
+            "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3.mp4",
+            "scene": "f01s007",
+            "sha256": "49659ee44d6e03ca4f75341c987a0f36290132155455629fbeeb3cf74d4ca1e6",
+            "shot": 3
+          },
+          {
+            "expect_face": false,
+            "key": "f01s007-3-c1",
+            "kind": "clip",
+            "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-c1.mp4",
+            "scene": "f01s007",
+            "sha256": "44ea65ebfb37278cb1fbe18513aeb400b3266181f90a008636548b3fe8effe4e",
+            "shot": 3
+          },
+          {
+            "expect_face": false,
+            "illustration": true,
+            "key": "f01s007-4s",
+            "kind": "clip",
+            "path": "film_clips/adopt-f01s007-sketch-621b620e80/clips/f01s007-4s.mp4",
+            "scene": "f01s007",
+            "sha256": "492b1f6236de4ac1a898fe071fe24020766073deb2670e4536c4507f8ecc3618",
+            "shot": 4
+          },
+          {
+            "expect_face": false,
+            "key": "f01s007-5",
+            "kind": "still",
+            "path": "stills/bharat-ch01-stills-f01-v2-c2of7/f01s007-5--c1.png",
+            "scene": "f01s007",
+            "sha256": "86a06f9612f207d9ca3668660c6c129c2a06622f05a5d1571ef0424c203628db",
+            "shot": 5
+          },
+          {
+            "expect_face": true,
+            "key": "f01s007-6",
+            "kind": "still",
+            "path": "stills/retouch/f01s007-6--c2-5.png",
+            "scene": "f01s007",
+            "sha256": "4e9d2563bfb0b87af77876bb1a99c2671cc2f8218767bc17db2e03b1fd33bc08",
+            "shot": 6
+          },
+          {
+            "expect_face": false,
+            "key": "f01s007-7h",
+            "kind": "clip",
+            "path": "film_clips/adopt-f01s007-hosted-512945c19b/clips/f01s007-7h.mp4",
+            "scene": "f01s007",
+            "sha256": "48d730c3b2217e09acda7c17bfec6b71bb85f0b38ab2f2bdfa1c81600a058a21",
+            "shot": 7
+          },
+          {
+            "expect_face": false,
+            "key": "f01s007-8",
+            "kind": "still",
+            "path": "stills/retouch/f01s007-8--c2-11.png",
+            "scene": "f01s007",
+            "sha256": "90649ef47de230f19bb8d88312b9b72560f03036763f97524358c83a3266e96a",
+            "shot": 8
+          },
+          {
+            "expect_face": true,
+            "key": "f01s007-9",
+            "kind": "still",
+            "path": "stills/retouch/f01s007-9--c1-1.png",
+            "scene": "f01s007",
+            "sha256": "7495443863ee3825bbde05daec57e2b4ad7d8cbb6916dcbebfe26776727faeee",
+            "shot": 9
+          },
+          {
+            "expect_face": false,
+            "key": "f01s007-10",
+            "kind": "still",
+            "path": "stills/retouch/f01s007-10--c2-1.png",
+            "scene": "f01s007",
+            "sha256": "968509e13534210d4ee8068b43ffdf45653ade8b32bf0d8db217ce8f94f2b0fb",
+            "shot": 10
+          },
+          {
+            "expect_face": true,
+            "key": "f01s007-11",
+            "kind": "still",
+            "path": "stills/bharat-ch01-stills-f01-v3-c1of3/f01s007-11--c1.png",
+            "scene": "f01s007",
+            "sha256": "a289f98e6d02f93042d663f876f741c52c251009afc40580c802e97f595ad231",
+            "shot": 11
+          },
+          {
+            "expect_face": true,
+            "key": "f01s007-12",
+            "kind": "still",
+            "path": "stills/retouch/f01s007-12--c2-1.png",
+            "scene": "f01s007",
+            "sha256": "ae7da328b2f7ea70fbd553a5d85447db773bacb3a1d6bcd223f65b26bf14cc74",
+            "shot": 12
+          },
+          {
+            "expect_face": false,
+            "key": "f01s007-13",
+            "kind": "still",
+            "path": "stills/retouch/f01s007-13--c2-8.png",
+            "scene": "f01s007",
+            "sha256": "d719fb294e9cbe8759d84fa720bae6b7b811cbb06139a67afebb98b432f6a5a9",
+            "shot": 13
+          },
+          {
+            "expect_face": true,
+            "key": "f01s007-14",
+            "kind": "still",
+            "path": "stills/retouch/f01s007-14--c1-10.png",
+            "scene": "f01s007",
+            "sha256": "5e593fda40390f8dae7b014e8d41db4c1f567f685e5fc70d82c4ebe94dc3e026",
+            "shot": 14
+          },
+          {
+            "expect_face": false,
+            "key": "f01s007-15",
+            "kind": "still",
+            "path": "stills/retouch/f01s007-15--c2-4.png",
+            "scene": "f01s007",
+            "sha256": "748dd8366d2f1086087e4ccff81e99e1e03376051c26219063796d74ae201c09",
+            "shot": 15
+          }
+        ],
+        "fps": 24,
+        "frames": 1340,
+        "lead_s": 4.0,
+        "lufs": -16.2,
+        "mix_sha256": "cbc327f95397e4498ed5f55e162c2881946db01b7b6bc64f8aa016e19477b52a",
+        "mode": "shots",
+        "motion_review": {},
+        "overlap_frames": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/film-01-f01s007.mp4",
+        "picture_s": 55.833333333333336,
+        "scene": "f01s007",
+        "scenes": [
+          "f01s007"
+        ],
+        "shot_spans": [
+          {
+            "end": 6.691,
+            "key": "f01s007-1",
+            "motion": "glide",
+            "n": 1,
+            "scene_id": "f01s007",
+            "start": 4.0
+          },
+          {
+            "end": 11.82,
+            "key": "f01s007-2",
+            "motion": "glide",
+            "n": 2,
+            "scene_id": "f01s007",
+            "start": 6.691
+          },
+          {
+            "end": 16.849,
+            "motion": "wan",
+            "n": 3,
+            "scene_id": "f01s007",
+            "start": 11.82
+          },
+          {
+            "end": 21.52,
+            "motion": "sketch",
+            "n": 4,
+            "scene_id": "f01s007",
+            "start": 16.849
+          },
+          {
+            "end": 24.349,
+            "key": "f01s007-5",
+            "motion": "glide",
+            "n": 5,
+            "scene_id": "f01s007",
+            "start": 21.52
+          },
+          {
+            "end": 25.925,
+            "key": "f01s007-6",
+            "motion": "glide",
+            "n": 6,
+            "scene_id": "f01s007",
+            "start": 24.349
+          },
+          {
+            "end": 31.472,
+            "motion": "hosted",
+            "n": 7,
+            "scene_id": "f01s007",
+            "start": 25.925
+          },
+          {
+            "end": 34.618,
+            "key": "f01s007-8",
+            "motion": "glide",
+            "n": 8,
+            "scene_id": "f01s007",
+            "start": 31.472
+          },
+          {
+            "end": 39.419,
+            "key": "f01s007-9",
+            "motion": "glide",
+            "n": 9,
+            "scene_id": "f01s007",
+            "start": 34.618
+          },
+          {
+            "end": 43.843,
+            "key": "f01s007-10",
+            "motion": "glide",
+            "n": 10,
+            "scene_id": "f01s007",
+            "start": 39.419
+          },
+          {
+            "end": 46.165,
+            "key": "f01s007-11",
+            "motion": "glide",
+            "n": 11,
+            "scene_id": "f01s007",
+            "start": 43.843
+          },
+          {
+            "end": 52.163,
+            "key": "f01s007-12",
+            "motion": "glide",
+            "n": 12,
+            "scene_id": "f01s007",
+            "start": 46.165
+          },
+          {
+            "end": 54.698,
+            "key": "f01s007-13",
+            "motion": "glide",
+            "n": 13,
+            "scene_id": "f01s007",
+            "start": 52.163
+          },
+          {
+            "end": 58.14,
+            "key": "f01s007-14",
+            "motion": "glide",
+            "n": 14,
+            "scene_id": "f01s007",
+            "start": 54.698
+          },
+          {
+            "end": 59.84,
+            "key": "f01s007-15",
+            "motion": "glide",
+            "n": 15,
+            "scene_id": "f01s007",
+            "start": 58.14
+          }
+        ],
+        "shots": 15,
+        "size": [
+          1920,
+          1080
+        ],
+        "stills": {
+          "picks": {
+            "f01s007-1": {
+              "candidate": 2,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "feacf05ab7fda54d93544b2748ee78a37a8a70c8a9dabfb651d6039532ebfbde"
+            },
+            "f01s007-10": {
+              "candidate": 2,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "968509e13534210d4ee8068b43ffdf45653ade8b32bf0d8db217ce8f94f2b0fb"
+            },
+            "f01s007-11": {
+              "candidate": 1,
+              "job_id": "bharat-ch01-stills-f01-v3-c1of3",
+              "sha256": "a289f98e6d02f93042d663f876f741c52c251009afc40580c802e97f595ad231"
+            },
+            "f01s007-12": {
+              "candidate": 2,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "ae7da328b2f7ea70fbd553a5d85447db773bacb3a1d6bcd223f65b26bf14cc74"
+            },
+            "f01s007-13": {
+              "candidate": 2,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "d719fb294e9cbe8759d84fa720bae6b7b811cbb06139a67afebb98b432f6a5a9"
+            },
+            "f01s007-14": {
+              "candidate": 1,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "5e593fda40390f8dae7b014e8d41db4c1f567f685e5fc70d82c4ebe94dc3e026"
+            },
+            "f01s007-15": {
+              "candidate": 2,
+              "job_id": "bharat-ch01-stills-f01-v2-c3of7",
+              "sha256": "748dd8366d2f1086087e4ccff81e99e1e03376051c26219063796d74ae201c09"
+            },
+            "f01s007-2": {
+              "candidate": 1,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "ffb86c657cec90c90bd5a3baf4e533fd3313cb3653b921db437af4e1e8bd1400"
+            },
+            "f01s007-5": {
+              "candidate": 1,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "86a06f9612f207d9ca3668660c6c129c2a06622f05a5d1571ef0424c203628db"
+            },
+            "f01s007-6": {
+              "candidate": 2,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "4e9d2563bfb0b87af77876bb1a99c2671cc2f8218767bc17db2e03b1fd33bc08"
+            },
+            "f01s007-7": {
+              "candidate": 2,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "ac0209737cae0c8f393019b62b197ac01f29c361563851305d84a23cf3cc5a42"
+            },
+            "f01s007-8": {
+              "candidate": 2,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "90649ef47de230f19bb8d88312b9b72560f03036763f97524358c83a3266e96a"
+            },
+            "f01s007-9": {
+              "candidate": 1,
+              "job_id": "bharat-ch01-stills-f01-v2-c2of7",
+              "sha256": "7495443863ee3825bbde05daec57e2b4ad7d8cbb6916dcbebfe26776727faeee"
+            }
+          }
+        },
+        "target": "film-01",
+        "true_peak": -1.6
+      },
+      "path": "film/film-01/film-01-f01s007.mp4",
+      "sha256": "61f4e153a56859439ce9c6192897aa5a3c0a08b3a57bb1432ebfbf86e8186928"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -431114,6 +431608,94 @@
       },
       "result": "fail",
       "stage": "qc"
+    },
+    {
+      "at": "2026-12-12T18:22:21.823805+00:00",
+      "detail": {
+        "key": "f01s007-2--c1",
+        "method": {
+          "changed_pixels_max": 4707,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 102,
+          "masked_pixels": 2853,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11522615942587148907,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "ffb86c657cec90c90bd5a3baf4e533fd3313cb3653b921db437af4e1e8bd1400",
+        "path": "stills/retouch/f01s007-2--c1-6.png",
+        "reason": "pseudo-lettering on the open book at top left removed: red rotated heading and '1066'-like digits (independent review of the f01s007 re-plan, 12 Dec 2026), plus the two dark heading-size words beside them; the small handwritten lines stay as texture",
+        "regions": [
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 26,
+            "x": 85,
+            "y": 0
+          },
+          {
+            "h": 24,
+            "shape": "rect",
+            "w": 28,
+            "x": 106,
+            "y": 12
+          },
+          {
+            "h": 24,
+            "shape": "rect",
+            "w": 30,
+            "x": 128,
+            "y": 27
+          },
+          {
+            "h": 27,
+            "shape": "text",
+            "w": 33,
+            "x": 101,
+            "y": 52
+          },
+          {
+            "h": 28,
+            "shape": "text",
+            "w": 64,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 33,
+            "shape": "text",
+            "w": 44,
+            "x": 0,
+            "y": 40
+          }
+        ],
+        "source_job_id": "bharat-ch01-stills-f01-v2-c2of7",
+        "source_path": "stills/retouch/f01s007-2--c1-5.png",
+        "source_retouch": "stills/retouch/f01s007-2--c1-5.png",
+        "source_sha256": "9fe88e267d28ea6b547052dee0e0161fe4330b9f888bbe3cca6f87f4968b9ee8",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T18:31:44.432795+00:00",
+      "detail": {
+        "duration": 94.36866633333335,
+        "mode": "shots",
+        "scene": "f01s007",
+        "target": "film-01"
+      },
+      "result": "scene_assembled",
+      "stage": "film"
     }
   ],
   "ledger": "../../allowance-ledger.json",

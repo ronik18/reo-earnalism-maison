@@ -30,7 +30,7 @@
     {
       "n": 2,
       "start": 2.691,
-      "end": 6.111,
+      "end": 7.82,
       "framing": "top-down",
       "camera": {
         "move": "drift",
@@ -44,7 +44,7 @@
       "subject": "Brass dividers standing open on a hand-inked coastal map of ochre and teal washes fading into blank paper, one point near the top of the sheet and the other reaching toward two ochre-washed patches, warm cream paper, ink-blue lines, brass, muted teal and ochre washes, plain unlettered paper, warm electric light",
       "bible_refs": [],
       "sound": {
-        "vo": "New Delhi moved on Junagadh and Hyderabad.",
+        "vo": "New Delhi moved on Junagadh and Hyderabad. Junagadh’s accession to",
         "sfx": [],
         "music": "low drone"
       },
@@ -53,7 +53,7 @@
     },
     {
       "n": 3,
-      "start": 6.111,
+      "start": 7.82,
       "end": 12.849,
       "framing": "wide",
       "camera": {
@@ -67,7 +67,7 @@
       "subject": "The Girnar hills rising steeply above flat fields and a pale walled hill-fort, hot hazy light",
       "bible_refs": [],
       "sound": {
-        "vo": "Junagadh’s accession to Pakistan was rejected by India on grounds of geography and popular will.",
+        "vo": "Pakistan was rejected by India on grounds of geography and popular will.",
         "sfx": [],
         "music": "low drone"
       },
@@ -384,10 +384,10 @@
     "the file from f01s001 and f01s004, now the tidy official story beside a shadow",
     "the oil lamp of f01s002 and f01s006, now burning beside a closed register"
   ],
-  "fidelity": "Checked against f01s007's text, f01s006's end (smoke over Kashmir at dusk) and f01s008's text (Nehru pulled between moral voice and hard state; 'Hyderabad required force'). 'Kashmir burned' is a scorched map corner, not a burning place. Junagadh is its domed mausoleums, no claim beyond the narration; Hyderabad's ruler appears only as the NIZAM OF HYDERABAD pencil sketch (shot 4, on 'ruled by the Nizam'); 'what it called a police action, Operation Polo' is a distant armoured column on a road (hosted; no firing, no casualties). Sensitivity: the communal violence (peak shot 10, 39.7 s, planted by the column, shot 7) is a deserted lane with shut doors and an old scorched wall, then left sandals and a lamp beside a closed register for 'demanding care rather than rhetorical certainty': no bodies, no numbers, no attribution of blame, nothing beyond the book's words. The mended map closes the torn-map motif honestly: whole, seams showing ('not without scars'). No lettering, no faces. Timing: rows position-split at the -38 dB breaths plus grant_breath pauses 11.923-12.092 and 40.195-40.324 (breath_min 0.12); pictures may sit up to about 1 s off. Review fixes 7 Dec 2026: no digits in still prompts; maps are fragments with edges fading to blank paper (no Kashmir or India outline); shot 3 is the Girnar hills and a pale walled hill-fort (no domed mausoleums); the peak shot 10 is a deserted whitewashed lane at dusk with shut doors and long shadows (no scorch marks, so no arson beyond the book); shot 11 is a pair of worn leather sandals (no implied children); shot 5 is a dry stone fountain basin; shot 15 is a low angle toward the window so shots 13-15 are not three top-down maps. Tail morning light and f01s008's morning opener match. Retime fix 10 Dec 2026: shot 3 (6.2 s of speech, no pause of 0.12 s or more inside) is a planned Wan beat (landscape motion only: no people, hands, faces or lettering; the picked still is its first frame); no clip is requested.",
+  "fidelity": "Checked against f01s007's text, f01s006's end (smoke over Kashmir at dusk) and f01s008's text (Nehru pulled between moral voice and hard state; 'Hyderabad required force'). 'Kashmir burned' is a scorched map corner, not a burning place. Junagadh: no claim beyond the narration; Hyderabad's ruler appears only as the NIZAM OF HYDERABAD pencil sketch (shot 4, on 'ruled by the Nizam'); 'what it called a police action, Operation Polo' is a distant armoured column on a road (hosted; no firing, no casualties). Sensitivity: the communal violence (peak shot 10, 39.28 s, planted by the column, shot 7) is a deserted lane with shut doors, then left sandals and a lamp beside a closed register for 'demanding care rather than rhetorical certainty': no bodies, no numbers, no attribution of blame, nothing beyond the book's words. The mended map closes the torn-map motif honestly: whole, seams showing ('not without scars'). No lettering, no faces. Timing: shots 2/3 cut at 7.82 s in the measured pause 7.765-7.875 s (between 'to' and 'Pakistan'); shot 10/11 at 39.779-39.906 s (breath_min 0.10, -30 dB); other split rows are even-rate estimates, up to about 1 s off. Re-plan 12 Dec 2026: shot 3 is 5.03 s and plays only the first clip of take f01s007-3-c1 (haze; the truck roll is not seen). It shows a uniformed man with a gun, six small figures, a green tanker truck, a teal hut and domed buildings. Review fixes 7 Dec 2026: no digits in still prompts; maps are fragments with edges fading to blank paper (no Kashmir or India outline); shot 3 is the Girnar hills and a pale walled hill-fort; the peak shot 10 is a deserted whitewashed lane at dusk with shut doors and long shadows (no scorch marks, so no arson beyond the book); shot 11 is a pair of worn leather sandals (no implied children); shot 5 is a dry stone fountain basin; shot 15 is a low angle toward the window so shots 13-15 are not three top-down maps. Tail morning light and f01s008's morning opener match.",
   "breath_min": {
-    "seconds": 0.12,
-    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 39.7789-39.9059 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.1,
+    "reason": "Owner, 12 Dec 2026, \"Go ahead with the free scene 7 cut change.\" (the 7.765-7.875 s cut; the 39.7789-39.9059 s cut of the 9 Dec 2026 re-time stays under the standing delegation, owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 7.765-7.875 s, 39.7789-39.9059 s inside unpunctuated clauses, measured on voice/f01s007.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words. The 7.765-7.875 s split was checked acoustically (12 Dec 2026, 5 ms spectral frames on voice/f01s007.wav): before the pause the /ks/ of 'accession' (closure 7.14-7.17 s, sibilant 7.18-7.33 s), /ʃn/ 7.42-7.66 s, a /t/ closure and aspiration (7.665-7.72 s) and a short vowel (7.725-7.765 s) give 'accession to'; after it a /p/ release (7.84-7.87 s) and a vowel (7.875-8.00 s), a /k/ closure (8.00-8.04 s), a sibilant (8.125-8.24 s) and a /t/ closure (8.245-8.255 s) give 'Pakistan', so the pause is the gap between 'to' and 'Pakistan', no word is cut; the pause is 0.110 s at -30 dB and 0.056 s at -38 dB."
   },
   "speech_end": 53.84,
   "compute": {
@@ -399,11 +399,11 @@
     "sketch_shots": 1
   },
   "approved": {
-    "by": "Claude",
-    "at": "2026-12-10T06:49:19+00:00",
-    "reviewer": "independent reviewer 1 (read-only, scenes 1-13)",
-    "plan_sha256": "c779bc7ee2de498d56381cb08cc230bfd111f34797fba69dd871679c8e9babb8",
-    "input_sha256": "f81e7aed8e33fc50ea00c2bae398e4e607d7615b7ef4f9e7d15453102e8c2c88",
+    "by": "Claude (root) after independent review; owner 12 Dec 2026: 'Go ahead with the free scene 7 cut change.'",
+    "at": "2026-12-12T18:22:55+00:00",
+    "reviewer": "independent reviewer (read-only, f01s007 re-plan, 12 Dec 2026)",
+    "plan_sha256": "4f4a7c761332b4f7568ee9f9068ec8bd122546d7cddae3ed00862138af088eb4",
+    "input_sha256": "e7f9fd175bc8158eedfd728cc5f1565dff7027efb7b39e3c094543043d5e3655",
     "wan_shots": [
       3
     ],
