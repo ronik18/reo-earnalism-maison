@@ -4,8 +4,8 @@
  "jobs": [
   {
    "job_id": "narration-elevenlabs-4c5a4e84",
-   "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
-   "score": 74.1
+   "takes_set_sha256": "293c6fb0d4593272af34a839dbe0fb2f44700d94555d05adab6adee29a6c5c22",
+   "score": 86.0
   }
  ],
  "engine": "elevenlabs",
@@ -28,18 +28,42 @@
  },
  "owner_listen": {
   "listened_in_full": true,
-  "review_item": "owner chat, 2 Dec 2026: the themed scored review mix was sent to the owner as a file and approved",
-  "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85"
+  "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points.",
+  "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
+  "changed_takes_listen": "production/audiovisual/thakurda/review/owner-listen-20261212c"
  },
  "narration_approval": {
-  "quote": "Themed mix approved, build the bundle.",
-  "recorded_in": "docs/OWNER_TASKS.md"
+  "quote": "Yes, approve the five narration takes for this rebuild.",
+  "recorded_in": "docs/OWNER_TASKS.md",
+  "scope": "film-01 rebuild (owner feedback items 6 and 8a-8e, 12 Dec 2026)"
  },
  "by": "owner (Earnalism)",
- "at": "2026-12-02",
+ "at": "2026-12-12",
  "release_decision": {
   "quote": "Quiet bed throughout",
   "option": "ElevenLabs narration plan answers, 30 Nov 2026: the before-film audiobook with a continuous ducked score under the narration. This record releases nothing: bundling, clearance, staging and publishing each stay on the owner's word.",
   "recorded_in": "docs/OWNER_TASKS.md"
- }
+ },
+ "history": [
+  {
+   "jobs": [
+    {
+     "job_id": "narration-elevenlabs-4c5a4e84",
+     "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+     "score": 74.1
+    }
+   ],
+   "owner_listen": {
+    "listened_in_full": true,
+    "review_item": "owner chat, 2 Dec 2026: the themed scored review mix was sent to the owner as a file and approved",
+    "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85"
+   },
+   "narration_approval": {
+    "quote": "Themed mix approved, build the bundle.",
+    "recorded_in": "docs/OWNER_TASKS.md"
+   },
+   "at": "2026-12-02"
+  }
+ ],
+ "note": "Recorded by root from the owner's chat words of 12 Dec 2026. The audiobook bundle evidence of 2 Dec (themed review mix) names the earlier take set; a new audiobook bundle needs the owner's word."
 }
