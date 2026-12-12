@@ -5578,7 +5578,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 5.189375,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -5586,7 +5586,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T16:35:45+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 1.23074,
+    "cu_equivalent": 12.31
   },
   {
     "job_id": "film-clips-thakurda-ownerfix-20261212-2",
