@@ -5400,7 +5400,7 @@
     "title": "kabuliwala",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.9429333333333336,
     "edition_id": "x-text-kabuliwala",
     "root": "kabuliwala",
@@ -5408,7 +5408,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T08:58:04+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.107531,
+    "cu_equivalent": 1.08
   },
   {
     "modal_spend": "2026-11",

@@ -1,0 +1,88 @@
+{
+  "advisories": {
+    "anchor-mini-1": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "anchor-mini-2": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "anchor-mini-bride-1": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "anchor-mother-1": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "anchor-narrator-1": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "anchor-narrator-2": {
+      "candidate": 4,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "anchor-rahamat-1": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "anchor-rahamat-2": {
+      "candidate": 2,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "anchor-rahamat-after-1": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    }
+  },
+  "choices": {
+    "anchor-mini-1": {
+      "candidate": 1,
+      "file": "stills/stills-a5e8d8f7/anchor-mini-1--c1.png",
+      "sha256": "12a560a927bdced4d60b1f71d786c77d4ff5da8477aeea55731f43bafe2c61fb"
+    },
+    "anchor-mini-2": {
+      "candidate": 3,
+      "file": "stills/stills-a5e8d8f7/anchor-mini-2--c3.png",
+      "sha256": "5f4b05f3a0c6394111a616007fbd56000ed6824b335d0d19621c629ed16135a6"
+    },
+    "anchor-mini-bride-1": {
+      "candidate": 3,
+      "file": "stills/stills-a5e8d8f7/anchor-mini-bride-1--c3.png",
+      "sha256": "1fd1dd1f7f0b71ea64ebd27844e4c84bf8af82995035085bd2a5b89613732657"
+    },
+    "anchor-mother-1": {
+      "candidate": 2,
+      "file": "stills/stills-a5e8d8f7/anchor-mother-1--c2.png",
+      "sha256": "7a4c6d381ae3936e5f08ea5b9c74b368943a0b7fe894ed9885b8928c0f062bfe"
+    },
+    "anchor-narrator-1": {
+      "candidate": 1,
+      "file": "stills/stills-a5e8d8f7/anchor-narrator-1--c1.png",
+      "sha256": "7717cea99511a428ee9756d901cf79bb782a6c851fdcefa61e1490ada70b8691"
+    },
+    "anchor-narrator-2": {
+      "candidate": 4,
+      "file": "stills/stills-a5e8d8f7/anchor-narrator-2--c4.png",
+      "sha256": "86fbcc5c42fce7c5dcb4083e9ae34ee9b1d5478f655ac93c40b80e449e618674"
+    },
+    "anchor-rahamat-1": {
+      "candidate": 1,
+      "file": "stills/stills-a5e8d8f7/anchor-rahamat-1--c1.png",
+      "sha256": "6f64465fb82c501ed6f5c96cc11393b8f2ec7fde314fe9e14f4b851974a2212e"
+    },
+    "anchor-rahamat-2": {
+      "candidate": 2,
+      "file": "stills/stills-a5e8d8f7/anchor-rahamat-2--c2.png",
+      "sha256": "25b7b768c49953f2a4fda5fe66d1d5ad748f50306df4839f421c4fd83f05d1d7"
+    },
+    "anchor-rahamat-after-1": {
+      "candidate": 1,
+      "file": "stills/stills-a5e8d8f7/anchor-rahamat-after-1--c1.png",
+      "sha256": "790c1d6fa37a07bbcdba1ed9f669deb1a589182fad81bbf402a575c0ec0b1f5d"
+    }
+  },
+  "job_id": "stills-a5e8d8f7"
+}
