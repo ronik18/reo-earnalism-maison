@@ -11,3 +11,10 @@ link-free weeks."). The link-free weeks now live in `production/social/<week>/` 
 `approval.json` files bound to their `posts.json`. The 29 Nov batches with links are kept unchanged
 in `production/social/archive/2026-11-29-with-links/<week>/` and must not be posted while the
 website is hidden.
+
+**2026-W50 remaining posts (draft, 12 Dec 2026).** `2026-W50-remaining/` holds link-free versions of the
+approved W50's last eight posts (2026-W50-21 to -28, 12 and 13 Dec), rebuilt by `esm week` with the
+same titles (samapti, shasti, the-selfish-giant-en) and `quotes.json`: same ids, days, platforms,
+kinds and quotes; no link line, no `link` or link `reply`, no `#theearnalism`; card
+`samapti-3.png` with the "Earnalism" footer (private R2). Approved W50 stays unchanged in
+`production/social/2026-W50/`. Nothing here is approved until the owner approves this batch.
