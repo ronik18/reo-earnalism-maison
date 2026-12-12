@@ -5660,7 +5660,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 2.020625,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -5668,7 +5668,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T19:15:14+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 1.080154,
+    "cu_equivalent": 10.8
   },
   {
     "job_id": "film-clips-thakurda-ownerfix-20261212-5-1",
@@ -5703,7 +5705,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.5733333333333333,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -5711,7 +5713,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T19:26:52+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.073148,
+    "cu_equivalent": 0.73
   },
   {
     "job_id": "film-clips-thakurda-depth-ownerfix-20261212e",
@@ -5735,7 +5739,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 4.5525,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -5743,7 +5747,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T19:26:57+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.929643,
+    "cu_equivalent": 9.3
   },
   {
     "job_id": "stills-thakurda-ownerfix-20261212d",
@@ -5779,6 +5785,51 @@
     "forecast_units": 0,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda"
+  },
+  {
+    "job_id": "film-clips-thakurda-ownerfix-20261212-7-1",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 5.185625,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 5.185625,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-12T19:51:18+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "film-clips-thakurda-ownerfix-20261212-7-2",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 3.92,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 3.92,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-12T19:51:20+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "stills-thakurda-ownerfix-20261212e",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 1.4677333333333333,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 1.4677333333333333,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-12T19:51:23+00:00",
+    "modal_runs_issued": 1
   },
   {
     "modal_spend": "2026-11",
@@ -7917,6 +7968,30 @@
         "at": "2026-12-12T19:26:57+00:00",
         "status": "restarted",
         "settled_at": "2026-12-12T19:40:27.360367+00:00"
+      },
+      {
+        "run_id": "film-clips-thakurda-ownerfix-20261212-7-1#1",
+        "job_id": "film-clips-thakurda-ownerfix-20261212-7-1",
+        "usd": 5.616622222222222,
+        "seconds": 0.0,
+        "at": "2026-12-12T19:51:18+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "film-clips-thakurda-ownerfix-20261212-7-2#1",
+        "job_id": "film-clips-thakurda-ownerfix-20261212-7-2",
+        "usd": 4.610244444444445,
+        "seconds": 0.0,
+        "at": "2026-12-12T19:51:20+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "stills-thakurda-ownerfix-20261212e#1",
+        "job_id": "stills-thakurda-ownerfix-20261212e",
+        "usd": 1.7283024999999999,
+        "seconds": 0.0,
+        "at": "2026-12-12T19:51:23+00:00",
+        "status": "pending"
       }
     ]
   }
