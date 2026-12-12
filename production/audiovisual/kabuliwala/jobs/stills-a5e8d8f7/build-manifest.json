@@ -1,0 +1,26 @@
+{
+  "authority_created": false,
+  "checked_lexicon": {
+    "bible": "specs/world-bible.json",
+    "period": "bengal-1880s",
+    "sha256": "5725dc412148c36f8b4f386688c84b93bb1164732325dcad8d33ba0c370d95f1"
+  },
+  "deadline_seconds": 2185,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/stills-a5e8d8f7",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "l4"
+  },
+  "inputs_sha256": "598cef496d37dce9ab2b96e724f2e957a38e7ef675c4b7efb144524464aebbba",
+  "job_id": "stills-a5e8d8f7",
+  "kind": "stills",
+  "min_vram_gib": 0,
+  "model": {
+    "repo": "black-forest-labs/FLUX.1-schnell",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "ce64efe44af21a758c169aca536b68bc04a946c19c946c8bce72914ffef37377",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "kabuliwala"
+}

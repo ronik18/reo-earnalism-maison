@@ -5396,6 +5396,21 @@
     "cu_equivalent": 19.88
   },
   {
+    "job_id": "stills-a5e8d8f7",
+    "title": "kabuliwala",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 1.9429333333333336,
+    "edition_id": "x-text-kabuliwala",
+    "root": "kabuliwala",
+    "reserved_units": 1.9429333333333336,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-12T08:58:04+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -7407,6 +7422,14 @@
         "at": "2026-12-12T06:05:55+00:00",
         "status": "ok",
         "settled_at": "2026-12-12T06:38:04.697622+00:00"
+      },
+      {
+        "run_id": "stills-a5e8d8f7#1",
+        "job_id": "stills-a5e8d8f7",
+        "usd": 2.0900875,
+        "seconds": 0.0,
+        "at": "2026-12-12T08:58:04+00:00",
+        "status": "pending"
       }
     ]
   }

@@ -18,6 +18,20 @@
       },
       "path": "plan.json",
       "sha256": "3d56a9a05adcfa57eccf1e55fa622484d3ecf5d031f452c8eb84da60f2fbd05e"
+    },
+    {
+      "bytes": 58319,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.9429333333333336,
+        "inputs_zip": "jobs/stills-a5e8d8f7/inputs.zip",
+        "job_id": "stills-a5e8d8f7",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-a5e8d8f7/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-a5e8d8f7/stills.ipynb",
+      "sha256": "ce64efe44af21a758c169aca536b68bc04a946c19c946c8bce72914ffef37377"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -327,6 +341,39 @@
       },
       "result": "run_finished",
       "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:51:34.055002+00:00",
+      "detail": {
+        "by": "the owner (instruction in chat 12 Dec 2026, recorded by Claude)",
+        "chosen": null,
+        "proposal_sha256": "4862c1e3b2412b6db9577591b601af9d5a26133237621a24b37295a019b65b56",
+        "quote": "Use a single narrator voice for Kabuliwala.",
+        "roster_path": "/home/user/reo-earnalism-maison/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+        "slot": "cast"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:56:54.670429+00:00",
+      "detail": {
+        "forecast_units": 1.9429333333333336,
+        "job_id": "stills-a5e8d8f7",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T08:56:54.671323+00:00",
+      "detail": {
+        "job_id": "stills-a5e8d8f7",
+        "kind": "stills",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
