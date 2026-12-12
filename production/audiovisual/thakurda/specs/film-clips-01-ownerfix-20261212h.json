@@ -1,0 +1,30 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-thakurda-ownerfix-20261212g",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s026"
+ ],
+ "items": [
+  {
+   "key": "f01s026-10-r14",
+   "shot": 10,
+   "image": "f01s026-10--c3.png",
+   "continue_from": null,
+   "seed": 78261,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu, seated, lifts his right hand in a slow grand arc as he speaks, his chin lifted, beaming; Kusum seated beside him tilts her head and widens her shining eyes, her hands resting in her lap. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s026-10-r14-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s026-10-r14",
+   "seed": 78262,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum raises her hands and claps them softly twice, her shoulders lifting with delight, while Kailas babu nods proudly, his hand back on his knee; both stay seated in place. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

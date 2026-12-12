@@ -126,3 +126,35 @@ Rejected (keep the current pick):
 
 Net: 2 of 9 shots are fixed this round. Of the 7 rejected, f01s017-5 has a clean first clip. Any re-roll is a new
 spending decision for root.
+
+### Canon start stills, stills-f and stills-g (visual lane, 12 Dec 2026)
+
+Jobs stills-thakurda-ownerfix-20261212f (f01s006-5, settled US$0.0575) and -20261212g (f01s026-10, f01s027-14 and
+f01s028-5, settled US$0.0543). Each candidate was checked at full resolution against the Kailas canon (bald crown,
+white side hair, white moustache, clean-shaven chin, no goatee, right cast count, no lettering) and, in 026/027/028,
+the narrator canon (young, clean-shaven, thin black moustache).
+
+- **f01s026-10: pick stills-g c3** (`stills/stills-thakurda-ownerfix-20261212g/f01s026-10--c3.png`). Kailas: bald
+  crown with a thin white forelock wisp at the front, white side hair, white moustache, clean-shaven chin. Kusum is
+  young, in a blue sari, hands in her lap. Two figures, no lettering. Unlike the plan, the pair sit on the floor beside
+  a water pot rather than on the chouki, and Kailas wears a white jacket and dhoti. The current start still has a goatee
+  and a signature mark, so this is a clear improvement. Root action after the rebuild: archive
+  `clip-sources/f01s026-10.png` (a tracked file), overwrite it in place with this still, then modal-request
+  film-clips-thakurda-ownerfix-20261212h. That job is already built from this still (chain `f01s026-10-r14` +
+  `-r14-c1`, 1280x704, worst case US$3.10). Its spec reads the still from the stills folder, so the job does not
+  depend on the overwrite. The clip pick follows only after its frame check.
+  - Rejected for this shot: c1 has a goatee and pseudo-text ("kailas babu 1077") on the wall. In c2, Kailas passes,
+    but Kusum has silver hair and reads as an old woman.
+- **f01s027-14: no pick.** c1 has a goatee. c3 has a full white beard. c2 is the closest: clean chin, white moustache,
+  and a narrator who matches his canon exactly. But Kailas has a full head of swept-back white hair (no bald crown),
+  so it fails the crown rule.
+- **f01s028-5: no pick.** c1's moustache runs down into side whiskers, with stubble hatching across the chin and jaw,
+  which reads as a beard. c2 and c3 have a goatee or beard. The narrator stands with his back to the camera in all
+  three.
+- **f01s006-5: no pick.** c1 is canon in the face (bald crown with a small tuft, white side hair, white moustache,
+  clean chin), but it shows three hands: two fists on the face of the rug plus a third hand at the top right corner.
+  c2 and c3 have full white beards.
+
+After three rounds the model keeps putting a beard on Kailas in these three shots. Another reroll is a spending
+decision for root. A fix by hand (painting out the chin hair on 027-14 c2, or the third hand on 006-5 c1) would be a
+retouch job, and that is root's call.
