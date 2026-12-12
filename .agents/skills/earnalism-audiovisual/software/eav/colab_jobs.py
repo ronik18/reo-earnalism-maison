@@ -85,6 +85,36 @@ MAX_INSTRUCTION = 900
 # Appended to every edit instruction: the edit changes only what it names.
 EDIT_KEEP = ("Keep everything else unchanged: the same 2D animated feature-film illustration style, "
              "line art, cel shading, colours, faces, composition and framing.")
+# Portrait outpaint (owner 2026-12-12, "Make the Shorts your way, with the portrait pictures."): an item with
+# "canvas": {"width", "height", "mode": "outpaint"} turns a landscape picked still into a 9:16 picture. The cell
+# trims baked letterbox rows/columns off the source, scales it to the canvas width and centres it, then runs a
+# true masked outpaint (QwenImageEditInpaintPipeline built from the loaded 2511 components, strength 1.0): the
+# repaint mask is the bands above and below plus EDIT_CANVAS_OVERLAP_PX into the band; the start picture's bands
+# are a blurred edge-continuation of the band (no darkened edge the model could copy as a line). The source
+# pixels are pasted back over the band with a feathered edge, so the middle stays exactly the picked still.
+# Appended instead of EDIT_KEEP. The first run (22 outputs, 2026-12-12: an edit-model pass over a darkened pad,
+# 24 px feather, no trim) gave black letterbox lines, soft dark strips and re-framed, duplicated objects.
+EDIT_CANVAS_MODES = ("outpaint",)
+EDIT_CANVAS_ASPECT = 9 / 16           # width / height
+EDIT_CANVAS_ASPECT_TOL = 0.01         # within 1% of 9:16
+EDIT_CANVAS_MULTIPLE = 16             # the pipeline works in multiples of 16 (VAE x2 packing)
+EDIT_CANVAS_PIXELS = (512 * 896, 1024 * 1024)   # area range: the edit rate is measured near one megapixel
+EDIT_CANVAS_FEATHER_PX = 64           # paste-back ramp inside the band at its top and bottom edges
+EDIT_CANVAS_OVERLAP_PX = 48           # the repaint mask reaches this far into the band
+EDIT_CANVAS_BLUR_PX = 48              # blur of the start picture's bands (the masked region; strength 1.0)
+EDIT_CANVAS_STRENGTH = 1.0
+# Letterbox trim: near-black, near-uniform rows/columns counted from each edge (mean luminance below 10 and
+# standard deviation below 6), at most 15% of the side per edge.
+EDIT_CANVAS_TRIM = {"mean_below": 10, "std_below": 6, "max_share": 0.15}
+EDIT_INPAINT_PIPELINE = "QwenImageEditInpaintPipeline"
+# seam_score above this flags a canvas output for review (calibrated on the first run's 22 outputs at their 24 px
+# feather: the clean f01s012-3 and -7 takes 5.7-7.2, letterbox lines and dark strips 8.8-289; 16 of 22 flag;
+# references/visual-style.md, Edit).
+EDIT_SEAM_FLAG = 8.0
+EDIT_OUTPAINT_KEEP = ("The sharp picture in the middle band is the finished scene; the soft, blurred bands "
+                      "above and below it are only placeholders: paint them as a natural continuation of that "
+                      "scene. Keep the middle band unchanged: the same 2D animated feature-film illustration "
+                      "style, line art, cel shading, colours, light and faces.")
 REEL_PROFILE = "l4-balanced-v2"
 # One reel_clips batch must fit one Wan job (batch.MAX_WALL_SECONDS = 2700 s) at the measured
 # ~500 s per finished clip, and the owner's metered Wan authority approves at most 5 CU.
@@ -414,7 +444,10 @@ if not hasattr(diffusers, EDIT_PIPELINE):
 if "zero_cond_t" not in inspect.signature(diffusers.QwenImageTransformer2DModel.__init__).parameters:
     raise RuntimeError("diffusers " + diffusers.__version__ + " QwenImageTransformer2DModel lacks "
                        "zero_cond_t (needed by " + MODEL_REPO + "); install " + DIFFUSERS_PIN)
-print("pipeline OK:", EDIT_PIPELINE)
+if not hasattr(diffusers, INPAINT_PIPELINE):   # canvas items (portrait outpaint) run the masked inpaint pipeline
+    raise RuntimeError("diffusers " + diffusers.__version__ + " has no " + INPAINT_PIPELINE + "; install "
+                       + DIFFUSERS_PIN + " (Runtime > Restart session, Run all); nothing downloaded")
+print("pipeline OK:", EDIT_PIPELINE, "and", INPAINT_PIPELINE)
 '''
 
 # film_clips only: install the pinned diffusers before the clock and refuse a build without the Wan
@@ -724,6 +757,20 @@ def gpu_plan(kind: str, spec: dict, min_vram: int, compute: dict, rates: dict) -
     return out
 
 
+_EDIT_HELPERS = {}
+
+
+def edit_cell_helpers() -> dict:
+    """The edit cell's pure PIL/numpy helper block, executed once: the importer trims and scores canvas outputs
+    with the very functions the notebook ran (letterbox_trim, trim_image, canvas_box, seam_score)."""
+    if not _EDIT_HELPERS:
+        text = (_TEMPLATES / "edit_cell.py.txt").read_text(encoding="utf-8")
+        ns = {}
+        exec(text[text.index("# --- helpers"):text.index("# --- end helpers")], ns)
+        _EDIT_HELPERS.update(ns)
+    return _EDIT_HELPERS
+
+
 def _template_cells(kind, template: Path) -> list:
     """The job's own cells: a stills template carries its gate cell after the stills, split at the marker
     (the gate's licence allowlist and anchor threshold are baked in from this module)."""
@@ -772,7 +819,8 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
                    f"GUIDANCE = {RETOUCH_GUIDANCE!r}\nMASK = {RETOUCH_MASK!r}\n")
     if edit:
         config += (f"LICENCE_ALLOWLIST = {EDIT_LICENCE_ALLOWLIST!r}\nLICENCE_REPOS = (MODEL_REPO,)\n"
-                   f"EDIT_PIPELINE = {EDIT_PIPELINE!r}\nDIFFUSERS_PIN = {EDIT_DIFFUSERS!r}\n"
+                   f"EDIT_PIPELINE = {EDIT_PIPELINE!r}\nINPAINT_PIPELINE = {EDIT_INPAINT_PIPELINE!r}\n"
+                   f"DIFFUSERS_PIN = {EDIT_DIFFUSERS!r}\n"
                    f"# transformer bf16 from BF16_FROM_GIB of VRAM, 8-bit from INT8_FROM_GIB, else NF4;\n"
                    f"# quantized loads keep SKIP_MODULES bf16\n"
                    f"BF16_FROM_GIB = {EDIT_BF16_FROM_GIB}\nINT8_FROM_GIB = {EDIT_INT8_FROM_GIB}\n"
@@ -1214,6 +1262,46 @@ def _edit_text(key, field, value, allow_empty=False) -> str:
     return value.strip()
 
 
+def _edit_canvas(key, raw) -> dict:
+    """An edit item's optional portrait canvas, normalised: {"width", "height", "mode": "outpaint"}, both sides
+    multiples of 16, portrait 9:16 within 1%, about one megapixel or less."""
+    if not isinstance(raw, dict) or set(raw) != {"width", "height", "mode"}:
+        raise ValueError(f"edit {key!r} canvas must be {{\"width\", \"height\", \"mode\": \"outpaint\"}}, not {raw!r}")
+    w, h, mode = raw["width"], raw["height"], raw["mode"]
+    if mode not in EDIT_CANVAS_MODES:
+        raise ValueError(f"edit {key!r} canvas mode must be one of {EDIT_CANVAS_MODES}, not {mode!r}")
+    m = EDIT_CANVAS_MULTIPLE
+    for side, v in (("width", w), ("height", h)):
+        if isinstance(v, bool) or not isinstance(v, int) or v <= 0 or v % m:
+            raise ValueError(f"edit {key!r} canvas {side} must be a positive multiple of {m}, not {v!r}")
+    if abs((w / h) / EDIT_CANVAS_ASPECT - 1) > EDIT_CANVAS_ASPECT_TOL:
+        raise ValueError(f"edit {key!r} canvas {w}x{h} is not a portrait 9:16 frame (within "
+                         f"{EDIT_CANVAS_ASPECT_TOL:.0%}); e.g. 720x1280")
+    lo, hi = EDIT_CANVAS_PIXELS
+    if not lo <= w * h <= hi:
+        raise ValueError(f"edit {key!r} canvas {w}x{h} has {w * h} pixels; it must have {lo} to {hi} "
+                         "(the edit rate is measured near one megapixel)")
+    return {"width": w, "height": h, "mode": mode}
+
+
+def _live_still_retouches(record, jobs) -> dict:
+    """{(source job, file name): (path, recorded sha256, still key)} of the record's live local retouches
+    (artifact still_retouch, `retouch`; not retired by retouch-undo) of an image of an imported job: the film
+    uses such a retouch in place of its pick, so an edit may start from it. Named {job: the picked image's job,
+    file: the retouch's own file name}."""
+    undone = {e["detail"].get("path") for e in record.data["events"]
+              if e["stage"] == "retouch" and e["result"] == "undone"}
+    out = {}
+    for a in record.data["artifacts"]:
+        m = a["meta"]
+        if a["kind"] != "still_retouch" or a["path"] in undone or m.get("source_job_id") not in jobs \
+                or m.get("target") != jobs[m["source_job_id"]][1] or not isinstance(m.get("key"), str):
+            continue
+        out[(m["source_job_id"], Path(a["path"]).name)] = (record.root / a["path"], a["sha256"],
+                                                           CANDIDATE_SUFFIX.sub("", m["key"]))
+    return out
+
+
 def _edit_items(record, spec: dict) -> tuple:
     """Validate an edit spec against the record; returns (job items, zip members).
 
@@ -1226,6 +1314,7 @@ def _edit_items(record, spec: dict) -> tuple:
                  if jobs[jid] == ("stills", target)}
     if not film_keys:
         raise ValueError(f"{target!r} has no imported stills to edit")
+    retouched = _live_still_retouches(record, jobs)
 
     def recorded(key, what, ref, film=None):
         if not isinstance(ref, dict):
@@ -1234,10 +1323,11 @@ def _edit_items(record, spec: dict) -> tuple:
         if job not in jobs or (film is not None and jobs[job][1] != film):
             raise ValueError(f"edit {key!r}: {what} job {job!r} is not an imported stills, retouch or "
                              f"touchup job{' of ' + film if film else ''}")
-        if not isinstance(name, str) or Path(name).name != name or (job, name) not in files:
+        if not isinstance(name, str) or Path(name).name != name or ((job, name) not in files
+                                                                     and (job, name) not in retouched):
             raise ValueError(f"edit {key!r}: {what} {name!r} is not a recorded image of {job} "
                              "(review --mask files never count)")
-        path, digest_rec = files[(job, name)]
+        path, digest_rec = files[(job, name)] if (job, name) in files else retouched[(job, name)][:2]
         data = path.read_bytes() if path.is_file() else b""
         digest = hashlib.sha256(data).hexdigest()
         if digest != digest_rec:
@@ -1256,8 +1346,11 @@ def _edit_items(record, spec: dict) -> tuple:
         if key not in film_keys:
             raise ValueError(f"edit key {key!r} is not a still of {target}")
         job, name, data, digest = recorded(key, "source", s.get("source"), film=target)
-        if CANDIDATE_SUFFIX.sub("", Path(name).stem) != key:
+        own = retouched[(job, name)][2] if (job, name) in retouched and (job, name) not in files \
+            else CANDIDATE_SUFFIX.sub("", Path(name).stem)
+        if own != key:
             raise ValueError(f"edit {key!r}: source {name!r} is another still's file")
+        canvas = _edit_canvas(key, s["canvas"]) if s.get("canvas") is not None else None
         source = f"sources/{job}--{name}"
         members[source] = data
         raw_refs = s.get("refs") if s.get("refs") is not None else []
@@ -1283,10 +1376,14 @@ def _edit_items(record, spec: dict) -> tuple:
         if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
             raise ValueError(f"edit {key!r} seed must be a non-negative integer, not {seed!r}")
         n, steps = _candidates(s, "edit"), _edit_steps(s)
+        keep = EDIT_OUTPAINT_KEEP if canvas else EDIT_KEEP
+        extra = {"canvas": {**canvas, "feather_px": EDIT_CANVAS_FEATHER_PX, "overlap_px": EDIT_CANVAS_OVERLAP_PX,
+                            "blur_px": EDIT_CANVAS_BLUR_PX, "strength": EDIT_CANVAS_STRENGTH,
+                            "trim": dict(EDIT_CANVAS_TRIM)}} if canvas else {}
         items += [{"key": f"{key}--c{c}", "base": key, "candidate": c, "seed": seed + c - 1,
                    "source": source, "source_job": job, "source_file": name, "source_sha256": digest,
-                   "refs": refs, "instruction": instruction + " " + EDIT_KEEP, "negative": negative,
-                   "steps": steps, "true_cfg_scale": float(cfg)} for c in range(1, n + 1)]
+                   "refs": refs, "instruction": instruction + " " + keep, "negative": negative,
+                   "steps": steps, "true_cfg_scale": float(cfg), **extra} for c in range(1, n + 1)]
     if not items:
         raise ValueError("no stills to edit")
     return items, members

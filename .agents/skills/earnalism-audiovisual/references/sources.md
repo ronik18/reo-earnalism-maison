@@ -59,7 +59,12 @@ text that is not in the language given by `--source-lang`.
 ## The owner's rights evidence (`eav.source-rights/1`)
 
 **The owner writes this file. Claude never fills `basis`, `by`, `quote`, `at` or `input_sha256` for the owner, never
-writes a sign-off, and never copies an example into a title.** `make` prints the input's sha256 and what is missing.
+writes a sign-off, and never copies an example into a title.** One exception (owner, 12 Dec 2026: "Write the
+Kabuliwala rights file for me."): when the owner, in their own message, tells Claude to write the rights file of a
+named title, Claude may write it from the owner's own words already given (their clearance approval as `quote`, the
+instruction as `owner_approval`), with `by` stating that Claude wrote it on the owner's explicit instruction, and logs
+the instruction in that title's decisions.jsonl. Never without such a message, never for a title it does not name,
+never with words the owner did not write. `make` prints the input's sha256 and what is missing.
 The file is a template here (`sourcerights.TEMPLATE_FIELDS`: schema, basis, by, quote, at, input_sha256, regions,
 evidence, licence, owner_approval):
 

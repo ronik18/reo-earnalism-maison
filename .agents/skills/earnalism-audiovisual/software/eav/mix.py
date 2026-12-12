@@ -180,6 +180,23 @@ def _loudnorm_gated(pre: Path, out: Path, target_lufs: float, tp: float = TRUE_P
     return res
 
 
+def linear_gain_gated(pre: Path, out: Path, target_lufs: float, tp_max: float = -1.0, channels: int = 2) -> dict:
+    """One measured gain to target_lufs, with the same gate as _loudnorm_gated (target +-1 LU, true peak <= tp_max).
+    Two-pass loudnorm with linear=true promises this, but ffmpeg (6.1) leaves linear mode for its dynamic compressor
+    whenever the measured LRA is over its LRA target (11 LU), whatever the peaks, so a scene that runs from a hush to full
+    voice came back compressed and its music margin unverifiable. The true-peak ceiling is the caller's to meet before
+    this (cue._limit_peaks_for_one_gain); the gate refuses it otherwise."""
+    m = measure(pre)
+    if m["lufs"] == float("-inf") or m["true_peak"] == float("-inf"):
+        raise ValueError("master misses gate: input is silent or unmeasurable")
+    _run(["-i", str(pre), "-af", f"volume={target_lufs - m['lufs']:.4f}dB", "-ar", str(RATE), "-ac", str(channels),
+          "-c:a", "pcm_s16le", str(out)])
+    res = measure(out)
+    if res["true_peak"] > tp_max or abs(res["lufs"] - target_lufs) > 1:
+        raise ValueError(f"master misses gate: {res} (target {target_lufs} LUFS, TP <= {tp_max})")
+    return res
+
+
 def master(speech: Path, out: Path, target_lufs: float) -> dict:
     """Narration-only master with the same gate as duck_and_master (no score)."""
     res = _loudnorm_gated(Path(speech), Path(out), target_lufs)

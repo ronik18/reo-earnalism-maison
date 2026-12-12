@@ -179,3 +179,50 @@ def test_ambience_share_is_the_union_of_the_beds(tmp_path):
     full = two + [{"path": str(wav), "at": 6.0}]                     # 6-10: the whole scene
     assert cue.ambience_share(full, 10.0) == {"share": 1.0, "ok": True}
     assert cue.ambience_share([], 10.0) == {"share": 0.0, "ok": False}
+
+
+def test_level_gap_glides_a_bed_step_across_the_pause_and_touches_nothing_outside():
+    """Thakurda critique round 4: the bed stepped 6-9 LU at 8 of 27 scene joins. level_gap spreads the step over the
+    voice-free pause, so the bed meets itself at the cut and is unscaled where a word could be."""
+    from eav import film
+    rng = np.random.default_rng(7)
+    y = (0.01 * rng.standard_normal((6 * SR, 2))).astype(np.float32)
+    y[3 * SR:] *= 10 ** (9 / 20)                       # +9 dB of bed from the cut at 3 s
+    ref = y.copy()
+    start, cut, end = int(1.0 * SR), 3 * SR, int(3.8 * SR)
+    d = film.level_gap(y, cut, start, end)
+    assert abs(d - 9.0) < 0.3
+    rms = lambda a: 20 * np.log10(float(np.sqrt(np.mean(a.astype(np.float64) ** 2))))
+    assert abs(rms(y[cut - SR // 10:cut]) - rms(y[cut:cut + SR // 10])) < 1.0     # no step at the cut
+    assert np.array_equal(y[:start], ref[:start]) and np.array_equal(y[end:], ref[end:])   # words untouched
+    assert film.level_gap(y, cut, cut - SR // 10, end) == 0.0                   # a pause under 0.2 s is left alone
+
+
+def test_join_levels_the_pause_between_two_scenes_and_keeps_the_speech(tmp_path):
+    import wave
+    from eav import film
+
+    def wav(path, arr):
+        with wave.open(str(path), "wb") as w:
+            w.setnchannels(arr.shape[1]), w.setsampwidth(2), w.setframerate(SR)
+            w.writeframes((np.clip(arr, -1, 1) * 32000).astype(np.int16).tobytes())
+    rng = np.random.default_rng(3)
+    v0, v1 = np.zeros((2 * SR, 1)), np.zeros((2 * SR, 1))
+    v0[:SR] = 0.3 * rng.standard_normal((SR, 1))          # scene 0 speaks for 1 s, then a 1 s pause
+    v1[SR // 2:] = 0.3 * rng.standard_normal((2 * SR - SR // 2, 1))   # scene 1 is silent for 0.5 s, then speaks
+    m0 = np.repeat(v0, 2, 1) + 0.01 * rng.standard_normal((2 * SR, 2))
+    m1 = np.repeat(v1, 2, 1) + 0.025 * rng.standard_normal((2 * SR, 2))   # a bed 8 dB louder after the cut
+    paths = [tmp_path / n for n in ("m0.wav", "m1.wav", "v0.wav", "v1.wav")]
+    for p, a in zip(paths, (m0, m1, v0, v1)):
+        wav(p, a)
+    plain, levelled = tmp_path / "plain.wav", tmp_path / "levelled.wav"
+    film.join_scene_mixes(paths[:2], [48, 48], plain, 24)
+    film.join_scene_mixes(paths[:2], [48, 48], levelled, 24, tails=[None, None], voices=paths[2:])
+    a, b = cue.read(plain), cue.read(levelled)
+    assert len(a) == len(b) == 4 * SR
+    rms = lambda x: 20 * np.log10(float(np.sqrt(np.mean(x.astype(np.float64) ** 2))))
+    cut = 2 * SR
+    assert rms(a[cut:cut + SR // 10]) - rms(a[cut - SR // 10:cut]) > 6            # the plain join steps
+    assert abs(rms(b[cut:cut + SR // 10]) - rms(b[cut - SR // 10:cut])) < 2.0       # the levelled one does not
+    assert np.allclose(a[:SR - 100], b[:SR - 100], atol=1e-6)                     # scene 0's words are the same
+    assert np.allclose(a[cut + SR // 2 + 100:], b[cut + SR // 2 + 100:], atol=1e-6)  # and scene 1's

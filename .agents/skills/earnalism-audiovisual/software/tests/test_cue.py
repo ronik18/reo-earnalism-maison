@@ -129,8 +129,8 @@ def test_margin_holds_for_quiet_and_loud_voices(tmp_path):
 def test_true_peak_over_limit_is_refused(tmp_path, monkeypatch):
     import pytest
     from eav import mix
-    real = mix._loudnorm_gated
-    monkeypatch.setattr(mix, "_loudnorm_gated", lambda pre, out, t: {**real(pre, out, t), "true_peak": -1.2})
+    real = mix.linear_gain_gated
+    monkeypatch.setattr(mix, "linear_gain_gated", lambda pre, out, t: {**real(pre, out, t), "true_peak": -1.2})
     with pytest.raises(ValueError, match="true peak"):
         _mix(tmp_path)
 
@@ -696,3 +696,22 @@ def test_limiter_does_nothing_when_one_gain_already_fits(tmp_path):
     before = p.read_bytes()
     assert cue._limit_peaks_for_one_gain(p, -16.0) == 0.0
     assert p.read_bytes() == before
+
+
+def test_wide_range_scene_masters_by_one_gain(tmp_path):
+    """Bharat Ch1 12 Dec 2026: six scenes whose narration runs from a hush to full voice (loudness range over 11 LU) were
+    refused ("not a single linear gain", residual 0.025-0.040) with the peaks already limited: ffmpeg 6.1's loudnorm
+    leaves linear mode whenever the measured LRA is over its LRA target, whatever the peaks. The scene master is now one
+    measured gain, so a wide-range scene masters and keeps its margin."""
+    stems = _stems(tmp_path / "stems")
+    t = _t(TOTAL)
+    gate = ((t % 3.0) < 1.8).astype(float)
+    level = np.where(t < TOTAL / 2, 0.012, 0.2)            # a hushed first half, full voice after
+    v = level * np.sin(2 * np.pi * 220 * t) * gate
+    voice = tmp_path / "wide.wav"
+    _wav(voice, v)
+    out = tmp_path / "scene.wav"
+    r = cue.scene_mix(voice, [0.0, 2.5, 5.0, 6.0], 7.0, {"drone": stems / "drone.wav", "solo": stems / "pluck.wav",
+                      "phrase": stems / "chord.wav"}, [], [], out, TOTAL)
+    assert 16.0 <= r["voice_over_music_db"] <= 18.0, r
+    assert abs(r["lufs"] + 16) <= 1.0 and r["true_peak"] <= cue.TRUE_PEAK_MAX, r

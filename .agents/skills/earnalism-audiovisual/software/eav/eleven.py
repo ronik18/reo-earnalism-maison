@@ -777,7 +777,10 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
                 kept.append(tid)
                 continue
             done = [r for r in same if r["status"] == "generated"]
-            key_done = any(r["key"] == key and r["status"] == "generated" for r in rows)
+            # the same script in the same voice is "already generated" only within this title and edition: another
+            # title saying the same words (a shared author or closing frame) owns its own take and ledger rows
+            key_done = any(r["key"] == key and r["status"] == "generated" and r.get("title") == plan["title_slug"]
+                           and r.get("edition_id") == plan["edition_id"] for r in rows)
             words = words_sha256(script, entry["text"])
             moved = [r for r in rows if r["take_id"] != tid and r["status"] in ("generated", "issued")
                      and r.get("title") == plan["title_slug"] and r["voice"] == entry["voice"]

@@ -386,7 +386,7 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", str(pre)],
                        input=mixed.astype(np.float32).tobytes(), check=True)
         limited_db = _limit_peaks_for_one_gain(pre, -16.0)   # a peaky narration cannot reach -16 LUFS by gain alone
-        res = mix._loudnorm_gated(pre, tmp_out, -16.0)
+        res = mix.linear_gain_gated(pre, tmp_out, -16.0)     # loudnorm leaves linear mode when the LRA is over 11 LU
         res["peak_limited_db"] = round(limited_db, 2)
         # the master must be one gain on the bus (linear loudnorm), which keeps the margin; verify on the written file
         a, w = read(pre).ravel(), read(tmp_out).ravel()

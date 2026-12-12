@@ -462,7 +462,9 @@ shot, its input files and the code version, so a rerun re-renders only what chan
 film for one shot). The cut also writes `timing.json` (clause timing on the film's timeline, as section 14) and
 `film.episodes.json` (each episode's names, start/end markers and recap, measured on the cut; `bundle-film`
 carries it, checked against `contracts/film-episodes.schema.json`). A Wan shot with several takes needs `film/film-NN/clip-picks.json`
-(`{"<scene>/<n>": "<take's last key>"}`). A still whose `gate.json` is a certain fail is refused
+(`{"<scene>/<n>": "<take's last key>"}`). A Wan take that holds still before it acts (qc `new_info` over its
+first seconds) can play from later in its chain: `film/film-NN/clip-in.json` `{"<scene>/<n>": seconds}` (root's
+call, logged) skips that much of the chain's start; the rest must still cover the shot, or film stops. A still whose `gate.json` is a certain fail is refused
 unless a pick/override records a reason.
 
 `assemble_shots` joins at 24 fps with one xfade per transition (dissolve 0.8 s; a cut or match is a

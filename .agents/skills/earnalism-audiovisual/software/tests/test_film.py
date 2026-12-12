@@ -681,6 +681,27 @@ class ShotFilmTests(unittest.TestCase):
             film.render_shot({"n": 2, "scene_id": "s", "motion": "wan", "seconds": 1.0, "camera": {}},
                              {"clips": []}, self.d / "cache")
 
+    def test_wan_clip_in_skips_the_chain_start_and_still_must_cover_the_shot(self):
+        a, b = self.d / "i1.mp4", self.d / "i2.mp4"
+        lavfi_clip(a, 1, size="1280x704")
+        lavfi_clip(b, 1, size="1280x704")
+        shot = {"n": 2, "scene_id": "s", "motion": "wan", "wan_res": "1280x704", "seconds": 1.25,
+                "camera": {"move": "none", "zoom": 0.0, "pan_x": 0.0, "ease": "none"}}
+        plain = film.render_shot(shot, {"clips": [a, b]}, self.d / "cache")
+        late = film.render_shot({**shot, "clip_in": 0.5}, {"clips": [a, b]}, self.d / "cache")
+        self.assertEqual(frame_count(late), 30)
+        self.assertNotEqual(plain, late)              # the in-point is part of the cache key
+        self.assertEqual(film.clip_in_frames({"clip_in": 0.5}), 12)
+        self.assertEqual(film.clip_in_frames({}), 0)
+        with self.assertRaisesRegex(ValueError, "continuation"):   # 47 frames less 18 skipped cannot cover 30
+            film.render_shot({**shot, "clip_in": 0.75}, {"clips": [a, b]}, self.d / "cache")
+        with self.assertRaisesRegex(ValueError, "clip_in"):
+            film.render_shot({**shot, "clip_in": -1}, {"clips": [a, b]}, self.d / "cache")
+        with self.assertRaisesRegex(ValueError, "wan shot only"):
+            film.render_shot({"n": 1, "scene_id": "s", "motion": "static", "seconds": 1.0, "clip_in": 0.5,
+                              "camera": {"move": "none", "zoom": 0.0, "pan_x": 0.0, "ease": "none"}},
+                             {"image": self._image()}, self.d / "cache")
+
     def test_pumping_clip_is_deflickered_and_a_clean_one_keeps_its_cache_key(self):
         flick, steady = self.d / "flick.mp4", self.d / "steady.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x606060:s=128x72:r=24:d=3",
@@ -1340,3 +1361,47 @@ class FilmLabelCliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LogoGlowTests(unittest.TestCase):
+    """Critique round 4 (12 Dec 2026): the 50 % ivory overlay behind the lockup read as a grey smoky scrim on
+    bright frames. The light is now lighten-only and luma-only: it never darkens a pixel nor shifts its colour."""
+
+    def _render(self, rgb, size=(640, 360)):
+        W, H = size
+        lw, mg = int(W * film.LOGO_WIDTH_FRAC), int(W * film.LOGO_MARGIN_FRAC)
+        lh = int(lw * film.LOGO_ASPECT)
+        with tempfile.TemporaryDirectory() as td:
+            box = film._logo_glow_parts(W, H, lw, lh, mg, td)
+            graph = ";".join(film._logo_glow_graph("0:v", 1, "o", box))
+            out = Path(td) / "o.rgb"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                            "color=c=0x%02X%02X%02X:s=%dx%d:d=1:r=4,format=yuv420p" % (*rgb, W, H),
+                            "-loop", "1", "-framerate", "4", "-i", str(box[0]), "-filter_complex", graph,
+                            "-map", "[o]", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", str(out)],
+                           check=True)
+            import numpy as np
+            img = np.frombuffer(out.read_bytes(), np.uint8).reshape(H, W, 3).astype(int)
+        return img, (W - mg - lw // 2, mg + lh // 2)
+
+    def test_bright_frame_is_never_darkened_or_tinted(self):
+        img, (cx, cy) = self._render((250, 244, 230))   # brighter than the ivory: must be left as it is
+        corner = img[img.shape[0] - 5, 5]
+        centre = img[cy, cx]
+        self.assertTrue(all(abs(int(c) - int(k)) <= 2 for c, k in zip(centre, corner)), (centre, corner))
+
+    def test_dark_frame_is_lifted_without_a_box(self):
+        img, (cx, cy) = self._render((40, 36, 30))
+        corner, centre = img[img.shape[0] - 5, 5], img[cy, cx]
+        self.assertGreater(centre.mean(), corner.mean() + 40)      # the light is there
+        x0 = film._logo_glow_parts(640, 360, int(640 * film.LOGO_WIDTH_FRAC), int(int(640 * film.LOGO_WIDTH_FRAC)
+                                   * film.LOGO_ASPECT), int(640 * film.LOGO_MARGIN_FRAC), tempfile.mkdtemp())[1]
+        edge = img[cy, max(0, x0 - 2):x0 + 2].mean(axis=1)          # no step at the crop box's left edge
+        self.assertLess(abs(edge.max() - edge.min()), 4)
+
+    def test_mid_frame_keeps_its_hue(self):
+        img, (cx, cy) = self._render((200, 150, 90))
+        corner, centre = img[img.shape[0] - 5, 5], img[cy, cx]
+        self.assertGreaterEqual(centre.mean(), corner.mean())       # lighter or equal, never darker
+        # warm stays warm: R > G > B ordering kept
+        self.assertTrue(centre[0] > centre[1] > centre[2], centre)

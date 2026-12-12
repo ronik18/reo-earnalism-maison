@@ -45,14 +45,14 @@ def strip(stills: Path, names, out: Path, tw=960, th=540, gap=10):
     im.save(out)
 
 
-def overlay(out: Path, title: str, author: str):
+def overlay(out: Path, title: str, author: str, line3: str = ""):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     for x in range(W):  # soft dark panel, fading at both sides
         edge = min(x, W - 1 - x) / (W * 0.18)
         a = int(184 * min(1.0, edge))
         d.line([(x, 300), (x, 780)], fill=(28, 10, 12, a))
-    big, small = _font(170 if author else 104), _font(58)
+    big, small = _font(int(os.environ.get("EAV_TITLE_SIZE", 170 if author else 104))), _font(58)
 
     def centred(text, y, font, fill):
         w = d.textlength(text, font=font, language="bn")
@@ -64,6 +64,8 @@ def overlay(out: Path, title: str, author: str):
     d.rectangle([760, 575 if author else 600, 1160, 578 if author else 603], fill=GOLD)
     if author:
         centred(author, 610, small, GOLD)
+    if line3:
+        centred(line3, 700, _font(46), CREAM)
     im.save(out)
 
 
@@ -75,6 +77,7 @@ def main():
     ap.add_argument("--row2", required=True, help="comma list of still names, places")
     ap.add_argument("--title", required=True)
     ap.add_argument("--author", default="")
+    ap.add_argument("--line3", default="", help="optional third line (cream, below the author line)")
     ap.add_argument("--seconds", type=float, required=True)
     ap.add_argument("--direction", choices=("L", "R"), default="L")
     ap.add_argument("--speed", type=float, default=60.0, help="pixels per second")
@@ -87,7 +90,7 @@ def main():
     stills = Path(a.stills)
     strip(stills, a.row1.split(","), work / "row1.png")
     strip(stills, a.row2.split(","), work / "row2.png")
-    overlay(work / "text.png", a.title, a.author)
+    overlay(work / "text.png", a.title, a.author, a.line3)
     v, d = a.speed, a.seconds
     x1, x2 = ("t*%s" % v, "in_w-1920-t*%s" % v) if a.direction == "L" else ("in_w-1920-t*%s" % v, "t*%s" % v)
     cmd = ["ffmpeg", "-v", "error", "-y"]

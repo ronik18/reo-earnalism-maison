@@ -53,13 +53,14 @@ ELEVENLABS, CANVA, BLENDER = "ElevenLabs", "Canva", "Blender (local)"
 # quoted in references/hosted-terms.json) added every model below the three of 7 Dec 2026 and seedance-2.5.
 MODEL_PROVIDER = {"minimax-h3": PROVIDER, "veo-3.1-lite": PROVIDER, "veo-3.1-fast": PROVIDER, "seedance-2.5": PROVIDER,
                   "kling-4": ELEVENLABS, "veo-3.1": ELEVENLABS, "runway-gen4.5": ELEVENLABS,
+                  "veo-3.1-lite-el": ELEVENLABS,   # Veo 3.1 Lite bought with ElevenLabs credits (10 Dec 2026, vidIQ credits spent)
                   "canva-create-video": CANVA, "blender-local": BLENDER}
 PROVIDERS = tuple(dict.fromkeys(MODEL_PROVIDER.values()))
 # model -> (resolution label, source size): native sizes of references/tool-routing.json. A model is accepted at that one
 # resolution only; Blender is a local render by root at the film's own 720p geometry.
 MODELS = {"minimax-h3": ("768p", "1344x768"), "veo-3.1-lite": ("720p", "1280x720"), "veo-3.1-fast": ("720p", "1280x720"),
           "seedance-2.5": ("720p", "1280x720"), "kling-4": ("1080p", "1920x1080"), "veo-3.1": ("720p", "1280x720"),
-          "runway-gen4.5": ("720p", "1280x720"), "canva-create-video": ("720p", "1280x720"),
+          "runway-gen4.5": ("720p", "1280x720"), "veo-3.1-lite-el": ("720p", "1280x720"), "canva-create-video": ("720p", "1280x720"),
           "blender-local": ("720p", "1280x720")}
 # Providers whose credits are metered and so must be a whole number above 0; Canva (plan AI limit, which eav does not price)
 # and a local Blender render may record 0 (unmetered).

@@ -443,15 +443,12 @@ def assemble(plan, timing, stills_dir, mixed_audio, logo: Path, end_card: Path,
         "-loop", "1", "-framerate", str(FPS), "-t", f"{END_CARD_S:.3f}", "-i", str(end_card)]
     args += ["-i", str(logo), *end_input, "-i", str(mixed_audio)]
     lh = int(lw * LOGO_ASPECT)
-    gx, gy = W - mg - lw // 2, mg + lh // 2  # the lockup's centre
-    glow_png = Path(tempfile.mkdtemp()) / "logo-glow.png"
-    glow = _logo_glow(lw, lh)
-    glow.save(glow_png)
+    box = _logo_glow_parts(W, H, lw, lh, mg, tempfile.mkdtemp())
+    glow_png = box[0]
     args += ["-loop", "1", "-framerate", str(FPS), "-i", str(glow_png)]
     graph.append(f"[{base}:v]scale={lw}:-1[lg]")
-    # A soft oval of ivory light under the lockup, fading into the scene (never a box).
-    graph.append(f"[{cur}][{base + 3}:v]overlay=x={gx - glow.width // 2}:y={gy - glow.height // 2}"
-                 f":format=auto:shortest=1[lit]")
+    # A soft oval of light under the lockup, fading into the scene (never a box); lighten-only, luma-only.
+    graph += _logo_glow_graph(cur, base + 3, "lit", box)
     graph.append(f"[lit][lg]overlay=x=W-w-{mg}:y={mg}:format=auto,fps={FPS},"
                  f"trim=0:{total:.3f},setpts=PTS-STARTPTS[main]")
     graph.append(f"[{base + 1}:v]trim=0:{END_CARD_S:.3f},setpts=PTS-STARTPTS,"
@@ -478,19 +475,52 @@ def assemble(plan, timing, stills_dir, mixed_audio, logo: Path, end_card: Path,
 
 
 def _logo_glow(lw: int, lh: int):
-    """Owner 2026-11-24: lighten the scene behind the lockup. A Gaussian oval of warm ivory,
-    strongest at the lockup's centre and fading to nothing well before the image edge, so
-    there is no rectangle, plate or feathered box (earnalism-video EDITORIAL_PRESENTATION)."""
+    """Owner 2026-11-24: lighten the scene behind the lockup. The strength map of that light: a Gaussian oval,
+    strongest at the lockup's centre and fading to nothing well before the image edge, so there is no rectangle,
+    plate or feathered box (earnalism-video EDITORIAL_PRESENTATION). A greyscale ("L") image, 255 = full strength."""
     import numpy as np
     from PIL import Image
     gw, gh = max(4, 4 * lw), max(4, int(2.2 * lw))
     rx, ry = 0.8 * lw, 1.4 * lh
     y, x = np.mgrid[0:gh, 0:gw]
     a = GLOW_ALPHA * np.exp(-(((x - gw / 2) / rx) ** 2 + ((y - gh / 2) / ry) ** 2))
-    rgba = np.zeros((gh, gw, 4), np.uint8)
-    rgba[..., :3] = GLOW_RGB
-    rgba[..., 3] = np.round(a * 255).astype(np.uint8)
-    return Image.fromarray(rgba, "RGBA")
+    return Image.fromarray(np.round(a * 255).astype(np.uint8), "L")
+
+
+def _glow_luma() -> int:
+    """The limited-range (BT.709) luma of the ivory the light lifts the scene towards."""
+    r, g, b = GLOW_RGB
+    return round(16 + 219 * (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255)
+
+
+def _logo_glow_parts(W: int, H: int, lw: int, lh: int, mg: int, work: Path):
+    """The light behind the lockup as a lighten-only, luma-only lift (critique round 4, 12 Dec 2026: the old
+    50 % ivory overlay mixed ivory INTO bright frames and read as a grey smoky scrim behind the logo at 1172 and
+    1490 s). Each pixel's luma rises towards the ivory's luma by the oval's strength, never falls, and its colour
+    (U, V) is untouched, so a frame already as bright as ivory is left exactly as it was and no tint or veil is
+    added; dark frames still get the soft light the owner asked for. Returns (mask_png, x0, y0, w, h): the oval
+    cropped to the frame (even box, for 4:2:0) and saved to `work`."""
+    glow = _logo_glow(lw, lh)
+    cx, cy = W - mg - lw // 2, mg + lh // 2   # the lockup's centre
+    gx0, gy0 = cx - glow.width // 2, cy - glow.height // 2
+    x0, y0 = max(0, gx0) // 2 * 2, max(0, gy0) // 2 * 2
+    x1, y1 = min(W, gx0 + glow.width) // 2 * 2, min(H, gy0 + glow.height) // 2 * 2
+    mask = glow.crop((x0 - gx0, y0 - gy0, x1 - gx0, y1 - gy0))
+    png = Path(work) / "logo-glow.png"
+    mask.save(png)
+    return png, x0, y0, x1 - x0, y1 - y0
+
+
+def _logo_glow_graph(src: str, mask_idx: int, out: str, box) -> list:
+    """Filtergraph lines that apply the lighten-only light of `_logo_glow_parts` to stream [src] (mask = input
+    `mask_idx`, a looped greyscale PNG) and label the result [out]; it ends with [src]."""
+    _, x0, y0, w, h = box
+    return [f"[{src}]split=2[glm][glr]",
+            f"[glr]crop={w}:{h}:{x0}:{y0},format=yuv420p,split=2[glb][glc]",
+            f"[glc]lutyuv=y='max(val,{_glow_luma()})'[gll]",
+            f"[{mask_idx}:v]scale=in_range=full:out_range=full,format=yuv420p[glk]",
+            "[glb][gll][glk]maskedmerge=planes=1[glo]",
+            f"[glm][glo]overlay=x={x0}:y={y0}:format=auto:shortest=1[{out}]"]
 
 
 def _audio_graph(mixed_idx, end_idx, total, end_s, ceiling_db=None, gain_db=0.0, shape=None):
@@ -732,10 +762,20 @@ def _encode_still(image: Path, n: int, out: Path, fps: int):
              "-pix_fmt", "yuv420p", "-r", str(fps), str(out)])
 
 
-def _encode_wan(clips, n: int, out: Path, fps: int):
+def clip_in_frames(shot: dict) -> int:
+    """The source frames a wan shot skips at the start of its chain: shot["clip_in"] seconds at the 24 fps Wan
+    rate (0 when absent). A negative or non-number in-point is refused."""
+    v = shot.get("clip_in") or 0
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
+        raise ValueError(f"shot {shot.get('n')}: clip_in must be a number of seconds >= 0, not {v!r}")
+    return int(round(v * SHOT_FPS))
+
+
+def _encode_wan(clips, n: int, out: Path, fps: int, skip: int = 0):
     """Native 24 fps Wan footage (no interpolation), black edge rows cropped away by a slight overscale, clips
     joined end to end (a continuation starts on the previous clip's last frame, so its first frame is dropped).
-    The chain must cover the shot: render_shot refuses a shorter one, so a take never freezes on its last frame."""
+    `skip` source frames of the joined chain are dropped first (a shot's clip_in). The chain must cover the shot:
+    render_shot refuses a shorter one, so a take never freezes on its last frame."""
     W, H = FRAME
     args, chain = [], []
     for k, c in enumerate(clips):
@@ -752,7 +792,8 @@ def _encode_wan(clips, n: int, out: Path, fps: int):
         chain.append(f"[{k}:v]{defl}{trim}setpts=PTS-STARTPTS,{scale},crop={W}:{H},"
                      f"fps={fps},setsar=1,format=yuv420p[c{k}]")
     chain.append("".join(f"[c{k}]" for k in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[cat]")
-    chain.append(f"[cat]trim=end_frame={n},setpts=PTS-STARTPTS[v]")
+    chain.append(f"[cat]trim=start_frame={skip}:end_frame={skip + n},setpts=PTS-STARTPTS[v]" if skip
+                 else f"[cat]trim=end_frame={n},setpts=PTS-STARTPTS[v]")
     with tempfile.TemporaryDirectory() as td:
         script = Path(td) / "graph.txt"
         script.write_text(";".join(chain))
@@ -788,7 +829,10 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
             "seconds", the render length (the shot's span plus its dissolve halves, see edit_lengths); a glide
             may also carry camera zoom0/near_gain/pan_y/flat/sweep/drain (or a "glide" dict of the same).
     assets  glide: {"image", "depth"} (depth omitted with flat); static: {"image"}; wan: {"clips": [paths]},
-            a take and its continuations in order; hosted and sketch: {"clips": [one path]} (encoded as a wan clip)."""
+            a take and its continuations in order; hosted and sketch: {"clips": [one path]} (encoded as a wan clip).
+            A wan shot may carry "clip_in" (seconds, root's in-point from <film dir>/clip-in.json): that much of the
+            chain's first clip is skipped, so a take that holds still before it acts plays from nearer its action;
+            the rest of the chain must still cover the shot."""
     motion = shot.get("motion")
     seconds = shot.get("seconds")
     if not isinstance(seconds, (int, float)) or seconds <= 0:
@@ -820,13 +864,16 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
     elif motion == "wan":
         if not assets.get("clips"):
             raise ValueError(f"wan shot {shot.get('n')} has no imported clip; never replaced by a still")
-        have = sum(_probe_video(c)["frames"] for c in assets["clips"]) - (len(assets["clips"]) - 1)
+        skip = clip_in_frames(shot)
+        have = sum(_probe_video(c)["frames"] for c in assets["clips"]) - (len(assets["clips"]) - 1) - skip
         if have < n:   # I3: never a frozen last frame (an R1 static hold the plan did not approve)
             raise ValueError(f"wan shot {shot.get('n')} renders {n} frames but its clip chain ({len(assets['clips'])} "
                              f"clip(s)) plays only {have}: add a continuation item (continue_from) to the shot's "
                              "film_clips chain, or re-plan the shot shorter; a take never freezes on its last frame")
     else:
         raise ValueError(f"shot {shot.get('n')} motion must be wan, glide, static, hosted or sketch, not {motion!r}")
+    if motion != "wan" and shot.get("clip_in"):
+        raise ValueError(f"shot {shot.get('n')}: clip_in applies to a wan shot only, not {motion!r}")
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
     out = cache_dir / f"{_shot_key(shot, assets, fps)}.mp4"
@@ -843,7 +890,7 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
         elif motion == "static":
             _encode_still(Path(assets["image"]), n, tmp, fps)
         else:
-            _encode_wan([Path(c) for c in assets["clips"]], n, tmp, fps)
+            _encode_wan([Path(c) for c in assets["clips"]], n, tmp, fps, skip=clip_in_frames(shot) if motion == "wan" else 0)
         grade = layer_grades().get(shot.get("layer"), "")
         if grade:   # the layer's colour grade (references/layer-grades.json), after the shot is rendered
             graded = out.with_name(out.stem + ".graded.mp4")
@@ -1167,13 +1214,11 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
     if logo is not None:
         lw, mg = int(W * LOGO_WIDTH_FRAC), int(W * LOGO_MARGIN_FRAC)
         lh = int(lw * LOGO_ASPECT)
-        glow = _logo_glow(lw, lh)
-        glow_png = Path(tempfile.mkdtemp()) / "logo-glow.png"
-        glow.save(glow_png)
+        box = _logo_glow_parts(W, H, lw, lh, mg, tempfile.mkdtemp())
+        glow_png = box[0]
         args += ["-i", str(logo), "-loop", "1", "-framerate", str(fps), "-i", str(glow_png)]
         graph.append(f"[{nxt}:v]scale={lw}:-1[lg]")
-        graph.append(f"[{cur}][{nxt + 1}:v]overlay=x={W - mg - lw // 2 - glow.width // 2}"
-                     f":y={mg + lh // 2 - glow.height // 2}:format=auto:shortest=1[lit]")
+        graph += _logo_glow_graph(cur, nxt + 1, "lit", box)
         graph.append(f"[lit][lg]overlay=x=W-w-{mg}:y={mg}:format=auto,format=yuv420p[lgo]")
         cur, nxt = "lgo", nxt + 2
     if fade_f:   # faded at 16 bits and rounded once (see card()), so every frame of the fade moves evenly
@@ -1553,24 +1598,59 @@ def join_scene_mixes(mixes: list, frames: list, out: Path, fps: int = SHOT_FPS, 
     return Path(out)
 
 
+JOIN_LEVEL_GUARD_S = 0.1   # the level glide stays this far from the last word before a cut and the first after it
+JOIN_LEVEL_REF_S = 2.0     # the bed before the cut is measured over at most this much of the pause
+JOIN_LEVEL_MAX_DB = 9.0    # the largest bed step one join levels
+
+
+def level_gap(y, cut: int, start: int, end: int, ref_s: float = JOIN_LEVEL_REF_S,
+              max_db: float = JOIN_LEVEL_MAX_DB, sr: int = 48000) -> float:
+    """Glide the bed across the voice-free pause [start, end) (samples) around a scene cut so it does not step at
+    `cut`. The bed before the cut (at most ref_s of the pause) and after it (cut to end) are measured by RMS; their
+    difference d (clamped to +-max_db) is spread as a gain linear in dB over the whole pause: 0 dB at `start`,
+    meeting at the cut, 0 dB again at `end`. Only the pause is scaled, so a word is never touched; in place on `y`
+    ((n, 2)). Returns d, or 0.0 for a pause too short (under 0.2 s either side) or silent on one side."""
+    import numpy as np
+    m = int(0.2 * sr)
+    if not (0 <= start and start + m <= cut and cut + m <= end <= len(y)):
+        return 0.0
+    rms = lambda a: float(np.sqrt(np.mean(np.square(a, dtype=np.float64))))
+    pre, post = rms(y[max(start, cut - int(round(ref_s * sr))):cut]), rms(y[cut:end])
+    if pre < 1e-6 or post < 1e-6:
+        return 0.0
+    d = float(np.clip(20 * np.log10(post / pre), -max_db, max_db))
+    t = np.arange(start, end, dtype=np.float64)
+    gdb = np.where(t < cut, d * (t - start), -d * (end - t)) / (end - start)
+    y[start:end] *= (10 ** (gdb / 20))[:, None].astype(y.dtype)
+    return d
+
+
 def _carry_tails(out: Path, frames: list, fps: int, tails: list, voices: list) -> None:
     """Carry the score across scene joins. `tails[i]` is the continuation of scene i's score past its end (cue
     carry_s, already at the scene master's gain); it is laid over the start of scene i+1, shaped by that scene's own
     speech duck (cue.duck_env of voices[i+1]), so the outgoing score crosses into the incoming one instead of
-    dipping to silence between them. A missing tail or voice leaves that join as it was. Length is unchanged."""
+    dipping to silence between them. Then the bed level is glided across the voice-free pause around each cut
+    (level_gap), so the score does not step up or down at the join (Thakurda critique round 4: 8 of 27 joins stepped
+    by 6 LU or more). A missing tail or voice leaves that join as it was. Length is unchanged."""
     import numpy as np
     from . import cue
     y = cue.read(out).astype(np.float32)
     edges = np.cumsum([0] + [int(round(f / fps * cue.SR)) for f in frames])
+    vs = [cue.read(Path(v), ch=1)[:, 0] if v and Path(v).is_file() else None for v in voices]
     for i in range(len(frames) - 1):
-        t, v = tails[i], voices[i + 1]
-        if not t or not v or not Path(t).is_file() or not Path(v).is_file():
-            continue
-        tail = cue.read(Path(t)).astype(np.float32)
-        g = cue.duck_env(cue.read(Path(v), ch=1)[:, 0])
-        n = min(len(tail), len(g), len(y) - edges[i + 1])
-        if n > 0:
-            y[edges[i + 1]:edges[i + 1] + n] += tail[:n] * g[:n, None].astype(np.float32)
+        t, v = tails[i], vs[i + 1]
+        if t and v is not None and Path(t).is_file():
+            tail = cue.read(Path(t)).astype(np.float32)
+            g = cue.duck_env(v)
+            n = min(len(tail), len(g), len(y) - edges[i + 1])
+            if n > 0:
+                y[edges[i + 1]:edges[i + 1] + n] += tail[:n] * g[:n, None].astype(np.float32)
+        if vs[i] is not None and v is not None:   # the pause around the cut: last word of scene i to first of i+1
+            hop, guard = cue.SR // 100, int(round(JOIN_LEVEL_GUARD_S * cue.SR))
+            last, first = np.flatnonzero(cue._active(vs[i], hop)[1]), np.flatnonzero(cue._active(v, hop)[1])
+            if len(last) and len(first):
+                level_gap(y, int(edges[i + 1]), int(edges[i] + (last[-1] + 1) * hop + guard),
+                          int(edges[i + 1] + first[0] * hop - guard))
     import subprocess
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(cue.SR), "-ac", "2", "-i", "-",
                     "-c:a", "pcm_f32le", str(out)], input=y.astype(np.float32).tobytes(), check=True)

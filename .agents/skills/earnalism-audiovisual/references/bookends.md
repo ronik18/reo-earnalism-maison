@@ -12,6 +12,9 @@ Every Earnalism film opens and closes the same way, whatever tool made the middl
 **Logo.** The approved production lockup (2400×720 PNG, `thumbnail/lockup.png`) sits top-right on every card, in the
 film, and in the thumbnail: 19% of the frame width, 2.5% margin, no backing box, the soft ivory glow behind it
 (`thumbnail/glow.png`). Never a redrawn logo: a generator that redraws it is rejected and the asset inserted.
+In the film the glow is **lighten-only and luma-only** (`film._logo_glow_graph`): luma rises towards the ivory's
+luma by the oval's strength, never falls, and colour is untouched. An alpha overlay of ivory mixed into bright
+frames reads as a grey smoky scrim behind the lockup (Thakurda critique round 4, 12 Dec 2026); never go back to it.
 
 **Palette.** Maison maroon `#7a0a0a`, cream `#fff7ea`, gold `#e6c27a`; Subscribe pill `#c8102e`. Bengali text
 always checked in the render (shaping), in the Maison font, not a generic fallback.

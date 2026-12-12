@@ -37,6 +37,14 @@ The session cannot reach Modal (its proxy carries no gRPC), so a run is a reques
    `running_at`) and push, probe R2, `modal-run --request` (the caps re-checked now, from the checkout's rates.json;
    `modal_contacted_at` written immediately before Modal is contacted), upload to the private R2 bucket, push back.
    Anything that fails before Modal was contacted ends the request `refused` (row released, reservation restored).
+   Since 12 Dec 2026 `modal-request` first stores the job's `inputs.zip` in the private R2 media store
+   (`media/sha256/<2 hex>/<sha256>.zip`, read back and compared before anything is reserved; a failure writes no
+   request and no row) and records `inputs: {key, sha256, bytes}` in the request and in the job folder's
+   `.media.json`; `inputs.zip` itself is gitignored ([production record](production-record.md#media-store-private-r2-by-sha256)).
+   The workflow's **Fetch the job inputs from R2** step (`eav modal-inputs <job_id> --root R`, with only the
+   CLOUDFLARE_R2_TOKEN secret, after the probe and before `modal-run`) puts it at the job's `inputs.zip` path and
+   verifies its sha256; a failure refuses the request before Modal is contacted (row released, reservation restored).
+   A request written before 12 Dec 2026 has no `inputs` record and runs on the checkout's file, as before.
 3. **Fetch and import** (session): `eav modal-fetch <job_id> --root R`, then `eav import` as usual.
 4. **Settle and reconcile**: `eav modal-settle <job_id> --root R --usd <billed> [--run <run_id>]` replaces a run's
    estimate with what Modal billed; `eav modal-reconcile --root R --usd <month to date> --month YYYY-MM` records the
@@ -57,6 +65,7 @@ The session cannot reach Modal (its proxy carries no gRPC), so a run is a reques
 | **Re-run guard**: a job id settled on the ledger, or imported or collected in that title's record.json, is refused before anything is written, naming the next fix id | `cli._modal_job` → `_refuse_done` / `_already_done` |
 | **One runner at a time**: a job staged or uploaded for the Colab exchange is never requested on Modal, and `exchange-stage` refuses a job with a request file, a move to Modal or a Modal run; `supersede` refuses a job with an open request | `cli._modal_job`, `cmd_exchange_stage`, `_end_job` |
 | **Built bundle unchanged**: `inputs.zip` (and, for film_clips/retouch/edit, the notebook) must match the build manifest | `cli._modal_job`, `modal_run.plan` |
+| **Inputs from the store, verified**: the request's `inputs` sha256 equals the build manifest's at request time; the workflow fetches that object and checks sha256 and size before `modal-run`, whose own built-bundle check then runs on the fetched file | `cli.cmd_modal_request`, `cli.cmd_modal_inputs`, `mediastore.push_inputs` / `fetch_inputs`, `modal-jobs.yml` (step `inputs`) |
 | **"-r1 means a fix"**: a request id carrying `-rN` needs its earlier job on the ledger or in record.json | `cli._modal_job` → `_require_fix_base`, `budget.earlier_attempt` |
 | **Archived records** (`<id>~archived-colab-20261126`) count toward the caps and are never jobs or fixes | `budget.archived`, `modal_title_usd`, `cost_summary` |
 

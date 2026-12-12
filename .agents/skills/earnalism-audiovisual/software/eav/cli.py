@@ -5830,6 +5830,17 @@ def cmd_modal_request(args):
         raise Stop(f"title root {title_root} is not under production/audiovisual/; the workflow "
                    "refuses such a request and nothing was written",
                    "Run modal-request on a title root under production/audiovisual/")
+    # 12 Dec 2026: the job's inputs.zip goes to the private R2 media store (content-addressed, read
+    # back) before anything is reserved; the workflow fetches it by this record (modal-inputs).
+    from . import mediastore
+    try:
+        inputs = mediastore.push_inputs(job["inputs_zip"], mediastore.Bucket())
+    except (mediastore.MediaError, modal_requests.R2Error, OSError) as e:
+        raise Stop(f"inputs.zip of {args.job_id} could not be stored in R2: {e}. Nothing was "
+                   "requested or reserved.", "Fix the R2 access, then rerun modal-request")
+    if inputs["sha256"] != job["built_sha256"]:
+        raise Stop(f"inputs.zip of {args.job_id} changed while it was stored; nothing was requested",
+                   "Never run a bundle that changed since it was built; supersede it and rebuild")
     ledger, run_id, worst, plan = _reserve_modal(args, rec, job, colab_units)
     try:
         modal_requests.write_request(path, {
@@ -5837,7 +5848,7 @@ def cmd_modal_request(args):
             "requested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "status": "requested", "colab_units": colab_units, "pending_run_id": run_id,
             "worst_case_usd": round(worst, 6),
-            "gpu": plan["gpu"],
+            "gpu": plan["gpu"], "inputs": inputs,
             "r2_prefix": modal_requests.r2_prefix(rec.data["title_slug"], args.job_id, run_id)})
     except BaseException:  # no request file: the row it would carry must not stay pending
         try:
@@ -5983,6 +5994,36 @@ def cmd_r2_probe(args):
         raise Stop(f"R2 probe failed: {e}. The request is refused, its pending row released and the "
                    "job's CU reservation restored; Modal was not contacted.", "Fix the R2 token or API access, then modal-request again")
     print(f"R2 probe ok: put, listed, read back and deleted r2://{modal_requests.R2_BUCKET}/{key}")
+
+
+def cmd_modal_inputs(args):
+    """The workflow, before modal-run: put the request's inputs.zip (recorded by modal-request as
+    `inputs`: {key, sha256, bytes} in the private R2 media store) at the job's inputs.zip path and
+    verify its sha256. A request without `inputs` (written before 12 Dec 2026) uses the checkout's
+    file as before. On failure the request is refused before Modal is contacted."""
+    from . import mediastore
+    rec = _record(args.root)
+    path = modal_requests.request_path(rec.root, args.job_id)
+    req = modal_requests.read_request(path)
+    if req["status"] not in modal_requests.OPEN:
+        raise Stop(f"request {path} is {req['status']}; only an open request gets its inputs",
+                   f"{PROG} status --root {rec.root}")
+    if "inputs" not in req:
+        print(f"Request {args.job_id} records no inputs in R2 (an older request): modal-run uses the "
+              "checkout's inputs.zip")
+        return
+    job = next((j for j in _jobs(rec) if j["job_id"] == args.job_id), None)
+    try:
+        if job is None or not job.get("inputs_zip"):
+            raise mediastore.MediaError(f"job {args.job_id} has no inputs.zip on record")
+        how = mediastore.fetch_inputs(req["inputs"], job["inputs_zip"], mediastore.Bucket())
+    except (mediastore.MediaError, modal_requests.R2Error, OSError) as e:
+        _refuse_request(_ledger(rec, args), path, f"inputs fetch failed: {e}")
+        raise Stop(f"inputs fetch failed: {e}. The request is refused, its pending row released and the "
+                   "job's CU reservation restored; Modal was not contacted.",
+                   "Check the media store (media-check), then modal-request again")
+    print(f"Inputs {how}: {job['inputs_zip']} ({req['inputs']['bytes']} bytes, sha256 "
+          f"{req['inputs']['sha256']}) from r2://{modal_requests.R2_BUCKET}/{req['inputs']['key']}")
 
 
 def cmd_modal_replay(args):
@@ -6823,6 +6864,24 @@ def _shot_face_media(rec, t, sid, shot, asset, scene_picks) -> list:
              "sha256": sha256_file(src if Path(src).is_absolute() else rec.root / src), "expect_face": expect}]
 
 
+def _film_clip_in(film_dir, shots) -> dict:
+    """Root's in-points for Wan shots, <film dir>/clip-in.json {"<scene>/<n>": seconds}: film --shots skips that much
+    of the shot's clip chain (film.render_shot clip_in), so a take that holds still before it acts plays from nearer
+    its action. A key that names no wan shot of this cut, or a value that is not seconds >= 0, stops the build."""
+    path = Path(film_dir) / "clip-in.json"
+    if not path.is_file():
+        return {}
+    data = _json(path)
+    wan = {f"{s['scene_id']}/{s['n']}" for s in shots if s.get("motion") == "wan"}
+    if not isinstance(data, dict):
+        raise Stop(f"{path} must be an object {{\"<scene>/<n>\": seconds}}", f"Fix {path}")
+    for k, v in data.items():
+        if k not in wan or isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
+            raise Stop(f"{path}: {k!r}: {v!r} is not an in-point (seconds >= 0) of a wan shot in this cut",
+                       f"Fix or remove the entry in {path}")
+    return data
+
+
 def _shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps=None, review=None) -> dict:
     """Inputs of one shot: its imported Wan clip(s), or its picked still (C2: the scene's picks only, linked into
     stills_dir as <scene>-<n>) and, for a layered glide, the depth map made of exactly that still (C1)."""
@@ -7122,10 +7181,12 @@ def _film_shots(args, rec, plan, t, scs):
     trans = [film.transition_seconds(s["transition_in"]) for s in shots[1:]]
     lens, overlaps = film.edit_lengths(durations, trans)
     cache = film_dir / "shots-cache"
+    clip_in = _film_clip_in(film_dir, shots)
     clips = []
     for shot, a, ln in zip(shots, assets, lens):
+        extra = {"clip_in": clip_in[f"{shot['scene_id']}/{shot['n']}"]} if f"{shot['scene_id']}/{shot['n']}" in clip_in else {}
         try:
-            clips.append(film.render_shot({**shot, "seconds": ln}, a, cache))
+            clips.append(film.render_shot({**shot, "seconds": ln, **extra}, a, cache))
         except ValueError as e:
             raise Stop(f"scene {shot['scene_id']} shot {shot['n']}: {e}", "Fix the shot plan's camera or the inputs")
     mixed = film_dir / "audio" / (f"{stem}.film-mix.wav" if only else "film.mix.wav")
@@ -8020,7 +8081,7 @@ def cmd_touchup(args):
             with Image.open(path) as im:
                 img = np.asarray(im.convert("RGB"))
             try:
-                edited, mask = touchup.apply(img, ops)
+                edited, mask = touchup.apply(img, ops, rec.root)
             except ValueError as e:
                 raise Stop(f"touchup {key!r}: {e}", "Fix the item's ops") from None
             Image.fromarray(edited, "RGB").save(stage / "out" / f"{key}--c1.png")
@@ -12173,7 +12234,8 @@ def cmd_sound_cues(args):
 
 
 SELF_NEXT = ("sound-cues", "make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
-             "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve")   # these print their own single Next: line (main adds none)
+             "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve",
+             "modal-inputs", "media-push", "media-pull", "media-check")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -12190,6 +12252,10 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "modal-run": cmd_modal_run, "modal-settle": cmd_modal_settle,
             "modal-request": cmd_modal_request, "r2-upload": cmd_r2_upload,
             "modal-fetch": cmd_modal_fetch, "r2-probe": cmd_r2_probe, "modal-replay": cmd_modal_replay,
+            "modal-inputs": cmd_modal_inputs,
+            "media-push": lambda a: _growth("mediastore", "cmd_media_push", a),
+            "media-pull": lambda a: _growth("mediastore", "cmd_media_pull", a),
+            "media-check": lambda a: _growth("mediastore", "cmd_media_check", a),
             "film": cmd_film, "reel": cmd_reel, "qc": cmd_qc, "status": cmd_status,
             "bundle-audio": cmd_bundle_audio,
             "bundle-film": cmd_bundle_film, "adopt": cmd_adopt, "import-hosted": cmd_import_hosted, "import-sketch": cmd_import_sketch, "preview": cmd_preview, "social": cmd_social,
@@ -12431,6 +12497,10 @@ def _parser():
     s.add_argument("--from", dest="source", required=True, help="the downloaded job folder")
     s = add("r2-probe")
     s.add_argument("job_id")
+    s = add("modal-inputs")
+    s.add_argument("job_id")
+    from . import mediastore
+    mediastore.add_parsers(add)
     s = add("modal-replay")
     s.add_argument("job_id")
     s.add_argument("--saved", required=True, help="folder with this run's request.json and ledger.json")
