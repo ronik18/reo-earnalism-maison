@@ -97,22 +97,22 @@
       "checks": [
         {
           "check": "one_subject",
-          "detail": "1 subject(s): Kusum",
+          "detail": "1 subject(s): the false fortress and its two cannons",
           "status": "pass"
         },
         {
           "check": "words",
-          "detail": "3 word(s), at most 4",
+          "detail": "2 word(s), at most 4",
           "status": "pass"
         },
         {
           "check": "legible_168",
-          "detail": "12.34 px em and 12 px of ink at 168 px (at least 10 and 6)",
+          "detail": "12.34 px em and 14 px of ink at 168 px (at least 10 and 6)",
           "status": "pass"
         },
         {
           "check": "bengali_shaping",
-          "detail": "0 of 0 conjunct(s) fused",
+          "detail": "2 of 2 conjunct(s) fused",
           "status": "pass"
         },
         {
@@ -123,15 +123,15 @@
       ],
       "logo": null,
       "n": 3,
-      "reason": "the emotional turn: Kusum's own words (s023, shortened from কেন তোমরা তাঁকে ঠকাতে এসেচ) over her tearful face; a question the film answers, not its ending",
+      "reason": "the narrator's own image for Kailas's pride (s012, 'মিথ্যা দুর্গ' verbatim; 'দুই তোপে' gives the cannons): a concept thumbnail with no face, a question the film answers, and the same moment as Short A",
       "still": {
-        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-ed96d9b7-c4of4/f01s023-8--c1.png",
-        "sha256": "6aedb86fc0c77ea40f0ed05caa4018c5f7aa812a70c38770128a13e6d5efe23a"
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-42efe319-c1of2/f01s012-4--c2.png",
+        "sha256": "9eb96f1cab5ae63e4f9270f5e407b63216d6ed94b2f8ec951f66c532f5e497bc"
       },
       "subjects": [
-        "Kusum"
+        "the false fortress and its two cannons"
       ],
-      "text": "কেন ঠকাতে এসেচ?"
+      "text": "মিথ্যা দুর্গ"
     }
   ],
   "titles": [
