@@ -1,0 +1,114 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s002",
+  "f01s005",
+  "f01s006",
+  "f01s021",
+  "f01s028"
+ ],
+ "items": [
+  {
+   "key": "f01s005-11-t5",
+   "shot": 11,
+   "image": "f01s005-11.png",
+   "continue_from": null,
+   "seed": 71700,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu, smiling warmly, keeps his palms joined in namaskar at his chest and gives a small, slow bow of greeting toward the young lad; the lad grins back at him. His joined hands stay still and together. Static locked-off camera, smooth gentle motion."
+  },
+  {
+   "key": "f01s005-11-t5-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11-t5",
+   "seed": 71811,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu keeps his palms joined in namaskar at his chest and slowly nods once more with a warm smile. The old man at right stands perfectly still, both hands resting on his single bamboo stick; the young lad at left stands still. Static locked-off camera, smooth gentle motion."
+  },
+  {
+   "key": "f01s005-11-t5-c2",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11-t5",
+   "seed": 71822,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu holds his joined palms still at his chest and smiles kindly at the young lad, who smiles back. The old man at right stays motionless, leaning on his one bamboo stick with both hands. Static locked-off camera, smooth gentle motion."
+  },
+  {
+   "key": "f01s021-3-t4",
+   "shot": 3,
+   "image": "f01s021-3.png",
+   "continue_from": null,
+   "seed": 75204,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu stands at the left holding the blank sheet at chest height in both hands, reading it, his head dipping slightly in time; he stays at the left of the frame the whole time. The friend sits perfectly still at right on the draped seat, his one top hat on his head. Static locked-off camera, smooth gentle motion."
+  },
+  {
+   "key": "f01s021-3-t4-c1",
+   "shot": 3,
+   "image": null,
+   "continue_from": "f01s021-3-t4",
+   "seed": 75205,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Still standing at the left and holding the sheet in his left hand, Kailas babu opens his right hand outward in one slow sweep, then bows his head and shoulders low toward the seated friend. The friend sits perfectly still at right, his one top hat on his head. Static locked-off camera, smooth gentle motion."
+  },
+  {
+   "key": "f01s006-5-t3",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71633,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu holds the small striped rug out in front of his chest by its two top corners and gives it two gentle shakes so it ripples softly; his face stays clear and visible above the rug the whole time and the rug keeps its shape and stripes. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-t3",
+   "shot": 9,
+   "image": "f01s002-9.png",
+   "continue_from": null,
+   "seed": 71336,
+   "width": 896,
+   "height": 512,
+   "prompt": "In the still courtyard the lamps along the balconies and pillars flare up brighter one after another around the rows of brass trays; the few small figures far in the background and the man at the left edge stay in place. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-t3-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s002-9-t3",
+   "seed": 71337,
+   "width": 896,
+   "height": 512,
+   "prompt": "Every lamp burns at its fullest over the rows of brass trays, the flames flickering gently and the gold light glowing across the arches; the small figures far in the background stay in place. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s028-5-t5",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 75405,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu's face breaks into joy; he rises from the edge of the divan and folds both arms around the narrator's back in a warm embrace, his chin over the narrator's shoulder, eyes shining. Both men stay in the middle of the room. Static locked-off camera, smooth gentle motion."
+  },
+  {
+   "key": "f01s028-5-t5-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5-t5",
+   "seed": 75406,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Holding the embrace in the middle of the room, Kailas babu throws his head back in a joyful laugh, eyes shining, the narrator's bowed head resting against his shoulder; both men stay in place in the warm morning light. Static locked-off camera, smooth gentle motion."
+  }
+ ]
+}
