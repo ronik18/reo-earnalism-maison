@@ -19,6 +19,7 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
+import numpy as np
 from PIL import Image, ImageStat
 
 from eav import cli, colab_jobs, exchange, importer
@@ -357,7 +358,7 @@ class EditBuildTests(unittest.TestCase):
             exec(cell, g)
         return calls, out.getvalue()
 
-    def fake_diffusers(self, pipeline=True, zero_cond_t=True):
+    def fake_diffusers(self, pipeline=True, zero_cond_t=True, inpaint=True):
         mod = types.ModuleType("diffusers")
         mod.__version__ = "0.37.0"
 
@@ -371,6 +372,8 @@ class EditBuildTests(unittest.TestCase):
         mod.QwenImageTransformer2DModel = Transformer
         if pipeline:
             mod.QwenImageEditPlusPipeline = type("QwenImageEditPlusPipeline", (), {})
+        if inpaint:
+            mod.QwenImageEditInpaintPipeline = type("QwenImageEditInpaintPipeline", (), {})
         return mod
 
     def test_the_pipeline_preflight_installs_the_pin_and_refuses_a_diffusers_without_the_class(self):
@@ -383,6 +386,9 @@ class EditBuildTests(unittest.TestCase):
         with self.assertRaises(RuntimeError) as caught:
             self.run_preflight(self.fake_diffusers(zero_cond_t=False))
         self.assertIn("zero_cond_t", str(caught.exception))
+        with self.assertRaises(RuntimeError) as caught:   # the canvas outpaint's pipeline, before any download
+            self.run_preflight(self.fake_diffusers(inpaint=False))
+        self.assertIn("QwenImageEditInpaintPipeline", str(caught.exception))
 
     def helpers(self):
         template = (colab_jobs._TEMPLATES / "edit_cell.py.txt").read_text()
@@ -550,6 +556,10 @@ class EditImportTests(unittest.TestCase):
 
 
 CANVAS = {"width": 720, "height": 1280, "mode": "outpaint"}
+# what a canvas item carries into job.json: feather 64 inside the band, the repaint mask 48 px into it, a 48 px
+# blurred start in the bands, strength 1.0 and the letterbox trim thresholds (the 2026-12-12 seam fix)
+CANVAS_ITEM = {**CANVAS, "feather_px": 64, "overlap_px": 48, "blur_px": 48, "strength": 1.0,
+               "trim": {"mean_below": 10, "std_below": 6, "max_share": 0.15}}
 OUTPAINT = ("Extend the scene upward and downward in the same flat cel style and the same light; "
             "no new people, no text or lettering.")
 
@@ -571,8 +581,7 @@ class EditCanvasBuildTests(unittest.TestCase):
         by_key = {i["key"]: i for i in job["items"]}
         for c in (1, 2):
             it = by_key[f"f01s007-4--c{c}"]
-            self.assertEqual(it["canvas"], {**CANVAS, "feather_px": colab_jobs.EDIT_CANVAS_FEATHER_PX})
-            self.assertEqual(colab_jobs.EDIT_CANVAS_FEATHER_PX, 24)
+            self.assertEqual(it["canvas"], CANVAS_ITEM)
             self.assertTrue(it["instruction"].startswith(OUTPAINT))
             self.assertTrue(it["instruction"].endswith(colab_jobs.EDIT_OUTPAINT_KEEP))
             self.assertNotIn(colab_jobs.EDIT_KEEP, it["instruction"])
@@ -605,36 +614,151 @@ class EditCanvasBuildTests(unittest.TestCase):
         job, _ = self.payload(self.build(self.canvas_item(refs=[ref] * 2)))
         self.assertEqual(len(job["items"][0]["refs"]), 2)
 
-    def test_the_notebook_pads_generates_at_the_canvas_and_pastes_back_without_fit_back(self):
+    def test_the_notebook_trims_pads_and_outpaints_canvas_items_with_the_inpaint_pipeline(self):
         cells = self.src(self.build(self.canvas_item()))
         for c in cells:
             compile(c, "<cell>", "exec")
         gen = next(c for c in cells if "decode_f32" in c and "paste_back(" in c)
-        self.assertIn("first = pad_to_canvas(src, (canvas[\"width\"], canvas[\"height\"]))", gen)
-        self.assertIn("width, height = canvas[\"width\"], canvas[\"height\"]", gen)
-        self.assertIn("latents = pipe(image=[first]", gen)
+        self.assertIn(f"INPAINT_PIPELINE = {colab_jobs.EDIT_INPAINT_PIPELINE!r}", self.config_cell(cells))
+        self.assertEqual(colab_jobs.EDIT_INPAINT_PIPELINE, "QwenImageEditInpaintPipeline")
+        # one load: the inpaint pipeline is built from the Edit Plus pipeline's own components
+        self.assertEqual(gen.count(".from_pretrained("), 2)   # the transformer, then the Edit Plus pipeline
+        self.assertIn("inpaint = QwenImageEditInpaintPipeline(**pipe.components)", gen)
+        self.assertIn("inpaint.enable_model_cpu_offload()", gen)
+        prep = gen[gen.index("    if canvas:   # portrait"):gen.index("    else:\n        first = src")]
+        for line in ('trim = letterbox_trim(src, **canvas["trim"])', "src = trim_image(src, trim)",
+                     'first = pad_to_canvas(src, size, canvas["blur_px"])',
+                     'mask = repaint_mask(size, box, canvas["overlap_px"])',
+                     "width, height = edit_size(*size)"):
+            self.assertIn(line, prep)
+        self.assertLess(prep.index("trim_image"), prep.index("pad_to_canvas"))   # pad and paste use the trimmed source
+        call = gen[gen.index("def outpaint("):gen.index("import diffusers")]
+        for arg in ("image=first", "mask_image=mask", "strength=strength", "prompt_embeds=pe",
+                    "negative_prompt_embeds=ne", "true_cfg_scale=item[\"true_cfg_scale\"]",
+                    "num_inference_steps=item[\"steps\"]", "generator=gen", 'output_type="latent"'):
+            self.assertIn(arg, call)
+        self.assertIn("return inpaint(", call)
+        self.assertIn("latents = outpaint(first, mask,", gen)
+        self.assertIn("latents = pipe(image=[first]", gen)   # items without canvas: the Edit Plus call as before
         branch = gen[gen.index("    if canvas:\n        final ="):gen.index("    else:\n        final = fit_back")]
-        self.assertIn("paste_back(out, src, (width, height), canvas[\"feather_px\"])", branch)
-        self.assertNotIn("fit_back", branch)
-        self.assertNotIn("edit_size", gen[gen.index("    if canvas:   # portrait"):gen.index("    else:\n        first")])
+        self.assertIn('paste_back(fit_back(out, size), src, size, canvas["feather_px"])', branch)
+        self.assertIn('"seam_score": round(seam_score(final, box, canvas["feather_px"]), 2)', branch)
+        self.assertIn('MODEL_INFO["canvas_items"] = CANVAS_ITEMS', gen)
+
+    def test_a_job_without_canvas_never_builds_the_inpaint_pipeline(self):
+        job, _ = self.payload(self.build())
+        self.assertFalse(any("canvas" in i for i in job["items"]))
+        gen = next(c for c in self.src(self.build()) if "decode_f32" in c)
+        guard = gen[gen.index("inpaint = None"):gen.index("inpaint = QwenImageEditInpaintPipeline")]
+        self.assertIn('if any(i.get("canvas") for i in JOB["items"]):', guard)
+
+    def config_cell(self, cells):
+        return next(c for c in cells if "DRIVE_JOB_DIR =" in c)
+
+    def test_the_inpaint_working_size_is_the_pipelines_own(self):
+        # QwenImageEditInpaintPipeline (diffusers 0.37.0) ignores width/height and works at
+        # calculate_dimensions(1024 * 1024, aspect), floored to multiples of 16; decode_f32 must unpack that size
+        def calculate_dimensions(target_area, ratio):   # copied from pipeline_qwenimage_edit_inpaint.py
+            width = math.sqrt(target_area * ratio)
+            height = width / ratio
+            return round(width / 32) * 32, round(height / 32) * 32
+        ns = self.helpers()
+        for size in ((720, 1280), (768, 1360), (576, 1024), (752, 1328)):
+            w, h = calculate_dimensions(1024 * 1024, size[0] / size[1])
+            self.assertEqual(ns["edit_size"](*size), (w // 16 * 16, h // 16 * 16), size)
+        self.assertEqual(ns["edit_size"](720, 1280), (768, 1376))
+        # and the Edit Plus prompt format's picture size (CONDITION_IMAGE_SIZE = 384 * 384)
+        self.assertEqual(ns["edit_size"](720, 1280, area=384 * 384), calculate_dimensions(384 * 384, 720 / 1280))
 
     def helpers(self):
         return EditBuildTests.helpers(self)
 
-    def test_padding_fills_the_bands_with_a_dark_blur_and_keeps_the_source_in_the_centre(self):
+    def test_padding_continues_the_band_edges_blurred_without_a_darkened_edge(self):
         ns = self.helpers()
         self.assertEqual(ns["canvas_box"]((1344, 768), (720, 1280)), (0, 434, 720, 845))
         src = Image.new("RGB", (1344, 768), (200, 160, 120))
         for x in range(0, 1344, 96):   # some structure for the blur to spread
             Image.Image.paste(src, (20, 40, 220), (x, 0, x + 48, 768))
-        padded = ns["pad_to_canvas"](src, (720, 1280))
+        Image.Image.paste(src, (40, 30, 20), (0, 700, 1344, 768))   # a dark floor: the bottom band continues it
+        padded = ns["pad_to_canvas"](src, (720, 1280), 48)
         self.assertEqual(padded.size, (720, 1280))
         band = src.resize((720, 411), Image.LANCZOS)
         self.assertEqual(padded.crop((0, 434, 720, 845)).tobytes(), band.tobytes())
+        lum = np.asarray(padded.convert("L"), dtype=float)
+        rows = lum.mean(axis=1)
+        for edge_out, edge_in in ((433, 434), (845, 844)):   # the band edge meets its own colour: no line to copy
+            self.assertLess(abs(rows[edge_out] - rows[edge_in]), 4)
+        self.assertGreater(rows[:434].mean(), 0.9 * rows[434:845].mean())   # not darkened
+        self.assertLess(rows[845:].mean(), 0.6 * rows[434:600].mean())      # the dark floor goes on, not the sky
         top = ImageStat.Stat(padded.crop((0, 0, 720, 434)).convert("L"))
-        self.assertGreater(top.mean[0], 20)                                     # not black
-        self.assertLess(top.mean[0], ImageStat.Stat(band.convert("L")).mean[0])   # darker than the scene
         self.assertLess(top.extrema[0][1] - top.extrema[0][0], 120)   # heavily blurred: no hard stripes
+
+    def test_letterbox_rows_and_columns_are_trimmed_from_each_edge_up_to_15_percent(self):
+        ns = self.helpers()
+        scene = Image.effect_noise((200, 120), 40).convert("RGB")
+        boxed = Image.new("RGB", (200, 120), (3, 3, 3))
+        boxed.paste(scene.crop((6, 9, 196, 113)), (6, 9))          # 9 rows top, 7 bottom, 6 left, 4 right
+        trim = ns["letterbox_trim"](boxed, **colab_jobs.EDIT_CANVAS_TRIM)
+        self.assertEqual(trim, {"top": 9, "bottom": 7, "left": 6, "right": 4})
+        self.assertEqual(ns["trim_image"](boxed, trim).size, (190, 104))
+        self.assertEqual(ns["letterbox_trim"](scene, **colab_jobs.EDIT_CANVAS_TRIM),
+                         {"top": 0, "bottom": 0, "left": 0, "right": 0})
+        night = Image.new("RGB", (200, 120), (4, 4, 4))   # a dark picture is cut at 15% per side, never to nothing
+        self.assertEqual(ns["letterbox_trim"](night, **colab_jobs.EDIT_CANVAS_TRIM),
+                         {"top": 18, "bottom": 18, "left": 30, "right": 30})
+        textured = boxed.copy()   # a dark row with detail (std 6 or more) is picture, not letterbox
+        for x in range(0, 200, 2):
+            textured.putpixel((x, 0), (30, 30, 30))
+        self.assertEqual(ns["letterbox_trim"](textured, **colab_jobs.EDIT_CANVAS_TRIM)["top"], 0)
+
+    def test_the_repaint_mask_is_white_in_the_bands_and_48_px_into_the_band(self):
+        # diffusers 0.37.0 QwenImageEditInpaintPipeline: "White pixels in the mask are repainted while black
+        # pixels are preserved" (binarized at 0.5)
+        ns = self.helpers()
+        mask = ns["repaint_mask"]((720, 1280), (0, 434, 720, 845), colab_jobs.EDIT_CANVAS_OVERLAP_PX)
+        self.assertEqual((mask.mode, mask.size), ("L", (720, 1280)))
+        col = [mask.getpixel((300, y)) for y in range(1280)]
+        self.assertEqual(set(col[:434 + 48]), {255})
+        self.assertEqual(set(col[434 + 48:845 - 48]), {0})
+        self.assertEqual(set(col[845 - 48:]), {255})
+        self.assertEqual(mask.getpixel((0, 600)), 0)
+        self.assertEqual(mask.getpixel((719, 600)), 0)
+        full = ns["repaint_mask"]((720, 1280), (0, 0, 720, 1280), 48)   # a band touching the edges keeps them
+        self.assertEqual(full.getextrema(), (0, 0))
+
+    def test_paste_back_feathers_64_px_inside_the_band(self):
+        ns = self.helpers()
+        self.assertEqual(colab_jobs.EDIT_CANVAS_FEATHER_PX, 64)
+        mask = ns["band_mask"]((720, 1280), (0, 434, 720, 845), 64)
+        ramp = [mask.getpixel((5, 434 + i)) for i in range(66)]
+        self.assertEqual(ramp, sorted(ramp))
+        self.assertTrue(0 < ramp[0] < 8 and 190 < ramp[50] < 255 and ramp[63] < 255 and ramp[64] == 255)
+        down = [mask.getpixel((5, 844 - i)) for i in range(66)]
+        self.assertTrue(down[0] < 8 and down[64] == 255)
+        self.assertEqual(mask.getpixel((5, 433)), 0)
+
+    def test_seam_score_flags_a_line_or_step_and_passes_a_smooth_gradient(self):
+        ns = self.helpers()
+        box = (0, 434, 720, 845)
+        grad = Image.fromarray(np.tile(np.linspace(30, 220, 1280)[:, None], (1, 720)).astype(np.uint8))
+        self.assertLess(ns["seam_score"](grad, box, 64), colab_jobs.EDIT_SEAM_FLAG / 2)
+        self.assertLess(ns["seam_score"](grad, box, 0), colab_jobs.EDIT_SEAM_FLAG / 2)
+        noisy = np.random.default_rng(7).normal(128, 4, (1280, 720))   # flat cel colour with grain
+        lined = noisy.copy()
+        lined[454:456] = 25                       # a pasted letterbox row inside the blend
+        stepped = noisy.copy()
+        stepped[:434] += 60                       # a brightness step at the band edge
+        for img in (lined, stepped):
+            pic = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+            self.assertGreater(ns["seam_score"](pic, box, 64), colab_jobs.EDIT_SEAM_FLAG)
+        self.assertLess(ns["seam_score"](Image.fromarray(np.clip(noisy, 0, 255).astype(np.uint8)), box, 64),
+                        colab_jobs.EDIT_SEAM_FLAG)
+        self.assertEqual(ns["seam_score"](grad, (0, 0, 720, 1280), 64), 0.0)   # no band edge, no seam
+        # one object's own horizontal edge in a few x-blocks is not a seam
+        roof = noisy.copy()
+        roof[:440, :96] += 90
+        self.assertLess(ns["seam_score"](Image.fromarray(np.clip(roof, 0, 255).astype(np.uint8)), box, 64),
+                        colab_jobs.EDIT_SEAM_FLAG)
 
     def test_paste_back_keeps_the_source_pixels_in_the_centre_and_the_model_in_the_bands(self):
         ns = self.helpers()
@@ -698,12 +822,60 @@ class EditCanvasImportTests(unittest.TestCase):
         names = ["f01s007-4--c1.png", "f01s007-4--c2.png"]
         self.write({n: (720, 1280) for n in names})
         arts = importer.import_job(self.record, self.job, self.dl, self.ledger, 0.6)
-        want = {**CANVAS, "feather_px": 24}
-        self.assertEqual([a["meta"]["canvas"] for a in arts], [want, want])
+        self.assertEqual([a["meta"]["canvas"] for a in arts], [CANVAS_ITEM, CANVAS_ITEM])
         self.assertEqual({a["kind"] for a in arts}, {"edit"})
+        none = {"top": 0, "bottom": 0, "left": 0, "right": 0}
+        self.assertEqual([a["meta"]["trim"] for a in arts], [none, none])
+        self.assertTrue(all(a["meta"]["seam_score"] == 0.0 and a["meta"]["seam_flag"] is False for a in arts))
         ev = [e for e in Record.load(self.record.root).data["events"]
               if e["stage"] == "import" and e["detail"].get("job_id") == self.job["job_id"]][-1]
-        self.assertEqual(ev["detail"]["canvas"], {n: want for n in names})
+        self.assertEqual(ev["detail"]["canvas"], {n: CANVAS_ITEM for n in names})
+        self.assertEqual(ev["detail"]["seam_scores"], {n: 0.0 for n in names})
+        self.assertEqual(ev["detail"]["seam_flagged"], [])
+
+    def test_canvas_outputs_record_the_sources_letterbox_trim_and_flag_a_seam(self):
+        source = self.letterboxed_source()
+        self.job = self.build(item(canvas=CANVAS, refs=[], source=source))
+        ns = colab_jobs.edit_cell_helpers()
+        trimmed = (64, 48 - 5 - 3)
+        box = ns["canvas_box"](trimmed, (720, 1280))
+        clean = Image.new("RGB", (720, 1280), (120, 100, 80))
+        lined = clean.copy()
+        Image.Image.paste(lined, (0, 0, 0), (0, box[1] + 10, 720, box[1] + 13))   # a black line inside the blend
+        self.write_images({"f01s007-4--c1.png": clean, "f01s007-4--c2.png": lined})
+        arts = {Path(a["path"]).name: a["meta"] for a in
+                importer.import_job(self.record, self.job, self.dl, self.ledger, 0.6)}
+        want = {"top": 5, "bottom": 3, "left": 0, "right": 0}
+        self.assertEqual([m["trim"] for m in arts.values()], [want, want])
+        self.assertFalse(arts["f01s007-4--c1.png"]["seam_flag"])
+        self.assertTrue(arts["f01s007-4--c2.png"]["seam_flag"])
+        self.assertGreater(arts["f01s007-4--c2.png"]["seam_score"], colab_jobs.EDIT_SEAM_FLAG)
+        ev = [e for e in Record.load(self.record.root).data["events"]
+              if e["stage"] == "import" and e["detail"].get("job_id") == self.job["job_id"]][-1]
+        self.assertEqual(ev["detail"]["seam_flagged"], ["f01s007-4--c2.png"])
+
+    def letterboxed_source(self):
+        """A recorded still of f01s007-4 with 5 black rows baked in at the top and 3 at the bottom."""
+        im = Image.effect_noise((64, 48), 50).convert("RGB")
+        Image.Image.paste(im, (0, 0, 0), (0, 0, 64, 5))
+        Image.Image.paste(im, (0, 0, 0), (0, 45, 64, 48))
+        buf = io.BytesIO()
+        im.save(buf, format="PNG")
+        imported(self.record, "stills", "stills-film-01-lb", "film-01", {"f01s007-4--c3.png": buf.getvalue()})
+        return {"job": "stills-film-01-lb", "file": "f01s007-4--c3.png"}
+
+    def write_images(self, images: dict):
+        files = {}
+        for n, im in images.items():
+            buf = io.BytesIO()
+            im.save(buf, format="PNG")
+            files[n] = buf.getvalue()
+            (self.dl / n).write_bytes(files[n])
+        (self.dl / "manifest.json").write_text(json.dumps({
+            "schema": "earnalism.audiovisual-outputs.v1", "job_id": self.job["job_id"],
+            "kind": "edit", "input_zip_sha256": sha(Path(self.job["inputs_zip"]).read_bytes()),
+            "model": {"repo": colab_jobs.EDIT_REPO}, "status": "COMPLETE",
+            "packages": {"diffusers": "0.37.0"}, "outputs": {n: sha(d) for n, d in files.items()}}))
 
     def test_a_canvas_item_at_the_source_size_is_held(self):
         self.job = self.build(item(canvas=CANVAS, refs=[]))

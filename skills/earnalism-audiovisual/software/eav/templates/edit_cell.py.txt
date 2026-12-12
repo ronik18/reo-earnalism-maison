@@ -7,9 +7,10 @@ import os, gc, hashlib, io, logging, math, warnings, zipfile
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 
-# --- helpers (pure PIL; unit-tested by the skill)
+# --- helpers (pure PIL/numpy; unit-tested by the skill, and run by its importer to score canvas outputs)
 import math
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 
 
 def precision_for(vram_gib, bf16_from_gib, int8_from_gib):
@@ -40,6 +41,28 @@ def fit_back(image, size):
     return image if image.size == tuple(size) else image.resize(tuple(size), Image.LANCZOS)
 
 
+def letterbox_trim(image, mean_below=10, std_below=6, max_share=0.15):
+    """Baked letterbox bars of a still: {"top", "bottom", "left", "right"} px of near-black, near-uniform rows or
+    columns (luminance mean below mean_below and standard deviation below std_below), counted from each edge and
+    capped at max_share of that side."""
+    lum = np.asarray(image.convert("L"), dtype=np.float64)
+
+    def run(lines, cap):
+        n = 0
+        while n < cap and lines[n].mean() < mean_below and lines[n].std() < std_below:
+            n += 1
+        return n
+    h, w = lum.shape
+    return {"top": run(lum, int(h * max_share)), "bottom": run(lum[::-1], int(h * max_share)),
+            "left": run(lum.T, int(w * max_share)), "right": run(lum.T[::-1], int(w * max_share))}
+
+
+def trim_image(image, trim):
+    """The still without its letterbox bars (letterbox_trim)."""
+    w, h = image.size
+    return image.crop((trim["left"], trim["top"], w - trim["right"], h - trim["bottom"]))
+
+
 def canvas_box(src_size, canvas_size):
     """Where the source sits on a portrait canvas: scaled to the canvas WIDTH and centred vertically.
     Returns (left, top, right, bottom) of that centre band."""
@@ -49,16 +72,37 @@ def canvas_box(src_size, canvas_size):
     return 0, top, cw, top + bh
 
 
-def pad_to_canvas(src, canvas_size, blur_radius=48, darken=0.55):
-    """The model's input for an outpaint: the source scaled into the centre band, the empty bands above and
-    below filled with a heavily blurred, darkened stretch of the whole source (a neutral start, not black)."""
+def pad_to_canvas(src, canvas_size, blur_radius=48, edge_rows=16):
+    """The outpaint's start picture: the source scaled into the centre band (the full canvas width); each band
+    above and below is the band's own edge colour (the mean of its first or last edge_rows rows) carried outward
+    and blurred across. The colours meet at the band edge (no darkened or black edge the model could copy as a
+    line) and no object of the source is repeated in the bands."""
     src = src.convert("RGB")
     box = canvas_box(src.size, canvas_size)
     band = src.resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS)
-    fill = src.resize(tuple(canvas_size), Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur_radius))
-    fill = ImageEnhance.Brightness(fill).enhance(darken)
+    (cw, ch), (left, top, right, bottom) = canvas_size, box
+    rows = np.asarray(band, dtype=np.float64)
+    n = max(1, min(int(edge_rows), rows.shape[0]))
+    fill = Image.new("RGB", (cw, ch))
+    for y0, y1, edge in ((0, top, rows[:n]), (bottom, ch, rows[-n:])):
+        if y1 > y0:
+            strip = np.repeat(np.round(edge.mean(axis=0))[None].astype(np.uint8), y1 - y0, axis=0)
+            fill.paste(Image.fromarray(strip).filter(ImageFilter.GaussianBlur(blur_radius)), (left, y0))
     fill.paste(band, box[:2])
     return fill
+
+
+def repaint_mask(canvas_size, box, overlap_px):
+    """The outpaint's mask in diffusers' inpaint convention (L; 255 = repaint, 0 = keep): the bands above and below
+    the centre band plus overlap_px into the band at each edge that does not touch the canvas edge."""
+    cw, ch = canvas_size
+    left, top, right, bottom = box
+    o = max(0, int(overlap_px))
+    keep_top, keep_bottom = (top + o if top > 0 else 0), (bottom - o if bottom < ch else ch)
+    mask = Image.new("L", (cw, ch), 255)
+    if keep_bottom > keep_top:
+        ImageDraw.Draw(mask).rectangle([left, keep_top, right - 1, keep_bottom - 1], fill=0)
+    return mask
 
 
 def band_mask(canvas_size, box, feather_px):
@@ -90,11 +134,45 @@ def paste_back(generated, src, canvas_size, feather_px):
     layer = generated.copy()
     layer.paste(band, box[:2])
     return Image.composite(layer, generated, band_mask(canvas_size, box, feather_px))
+
+
+def seam_score(image, box, feather_px=0, block=32):
+    """How visible the joins at the centre band's top and bottom edges are (the larger edge; 0.0 when the band
+    fills the canvas). On luminance in x-blocks of `block` px, over the rows edge-2 .. edge+feather_px+2 (the
+    paste-back blend; edge-2 .. edge+2 without one), the larger of two ratios:
+    line: the largest row-to-row jump there, as the median over the x-blocks (a line across the width, such as a
+    pasted letterbox row or a hard seam), over the picture's median row-to-row jump;
+    mismatch: the change from the window's first row to its last, as the median over the x-blocks (a different
+    brightness or content on the two sides of the blend), over the picture's median change across that many rows.
+    The median over x-blocks keeps a natural horizontal edge of one object from scoring as a seam."""
+    lum = np.asarray(image.convert("L"), dtype=np.float64)
+    h, w = lum.shape
+    block = max(1, min(int(block), w))
+    nb = w // block
+    cols = lum[:, :nb * block].reshape(h, nb, block)
+    jumps = np.abs(np.diff(cols, axis=0)).mean(axis=2)            # [row pair, x-block]
+    line_base = max(float(np.median(jumps)), 0.5)
+    gap = int(feather_px) + 3
+    if gap < h:
+        across = np.abs(cols[gap:] - cols[:-gap]).mean(axis=2)    # rows y and y+gap, [y, x-block]
+        across_base = max(float(np.median(across)), 1.0)
+    left, top, right, bottom = box
+    score = 0.0
+    for lo, hi, edge in ((top - 2, top + feather_px + 2, top > 0), (bottom - feather_px - 2, bottom + 2, bottom < h)):
+        lo, hi = max(0, lo), min(h, hi)
+        if not edge or hi - lo < 2:
+            continue
+        score = max(score, float(np.median(jumps[lo:hi - 1], axis=1).max()) / line_base)
+        if gap < h and hi - 1 - lo == gap:
+            score = max(score, float(np.median(across[lo])) / across_base)
+    return score
 # --- end helpers
 
 
 import torch
-from diffusers import BitsAndBytesConfig, QwenImageEditPlusPipeline, QwenImageTransformer2DModel
+from diffusers import (BitsAndBytesConfig, QwenImageEditInpaintPipeline, QwenImageEditPlusPipeline,
+                       QwenImageTransformer2DModel)
+from diffusers.pipelines.qwenimage.pipeline_qwenimage_edit_plus import CONDITION_IMAGE_SIZE
 from huggingface_hub import HfApi
 
 revision = HfApi().model_info(MODEL_REPO).sha
@@ -139,6 +217,39 @@ pipe = QwenImageEditPlusPipeline.from_pretrained(MODEL_REPO, revision=revision, 
                                                  torch_dtype=torch.bfloat16)
 pipe.enable_model_cpu_offload()
 pipe.set_progress_bar_config(disable=True)
+inpaint = None
+if any(i.get("canvas") for i in JOB["items"]):
+    # Canvas items: a true masked outpaint. QwenImageEditInpaintPipeline takes exactly the components loaded above
+    # (scheduler, vae, text_encoder, tokenizer, processor, transformer; same repo and revision), so nothing loads
+    # twice; the transformer reads zero_cond_t from img_shapes in either pipeline. Its own offload hooks go on the
+    # same modules (each pipeline re-installs them after every call).
+    inpaint = QwenImageEditInpaintPipeline(**pipe.components)
+    inpaint.enable_model_cpu_offload()
+    inpaint.set_progress_bar_config(disable=True)
+
+
+def edit_plus_embeds(text, images):
+    """The prompt embedding in 2511's own format (QwenImageEditPlusPipeline at diffusers 0.37.0): each picture at
+    about CONDITION_IMAGE_SIZE pixels for the vision-language encoder, as "Picture N:". The inpaint pipeline's
+    own encoder is the older single-picture Qwen-Image-Edit template, so the canvas path passes these instead."""
+    conds = []
+    for im in images:
+        w, h = edit_size(*im.size, area=CONDITION_IMAGE_SIZE)
+        conds.append(pipe.image_processor.resize(im, h, w))
+    return pipe._get_qwen_prompt_embeds(text, conds, pipe._execution_device)
+
+
+def outpaint(first, mask, refs, item, strength, gen):
+    """Latents of the masked outpaint (white = repaint; strength 1.0 starts the masked bands from pure noise). The
+    pipeline works at about one megapixel at the canvas's aspect ratio (it ignores width/height): edit_size."""
+    images = [first] + refs
+    pe, pm = edit_plus_embeds(item["instruction"], images)
+    ne, nm = edit_plus_embeds(item["negative"], images)
+    return inpaint(image=first, mask_image=mask, prompt_embeds=pe, prompt_embeds_mask=pm,
+                   negative_prompt_embeds=ne, negative_prompt_embeds_mask=nm,
+                   true_cfg_scale=item["true_cfg_scale"], guidance_scale=1.0, strength=strength,
+                   num_inference_steps=item["steps"], num_images_per_prompt=1, generator=gen,
+                   output_type="latent").images
 
 
 def decode_f32(latents, width, height):
@@ -171,9 +282,14 @@ MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELIN
               "text_encoder_precision": "bf16", "vae_decode": "float32",
               "offload": "enable_model_cpu_offload", "output_size": "source size (LANCZOS)",
               "seconds_per_image": SECONDS}
-if any(i.get("canvas") for i in JOB["items"]):
-    MODEL_INFO["canvas_output"] = ("canvas items: generated at the canvas size (no fit_back); source scaled to the "
-                                   "canvas width, centred, its pixels pasted back over the centre band (feathered)")
+CANVAS_ITEMS = {}   # per canvas item: the letterbox trim, the band box and the seam score (manifest model)
+if inpaint is not None:
+    MODEL_INFO["canvas_pipeline"] = INPAINT_PIPELINE
+    MODEL_INFO["canvas_output"] = ("canvas items: letterbox-trimmed source scaled to the canvas width and centred; "
+                                   "masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at "
+                                   "about one megapixel, resized to the canvas; source pixels pasted back over the "
+                                   "band (feather_px); prompt embedded in the 2511 Edit Plus format")
+    MODEL_INFO["canvas_items"] = CANVAS_ITEMS
 EXPECTED = [i["key"] + ".png" for i in JOB["items"]]
 last = 0.0  # seconds the previous candidate took; the next starts only if it fits (R25)
 for item in JOB["items"]:
@@ -182,22 +298,34 @@ for item in JOB["items"]:
     started = time.time()
     src = IMAGES[item["source"]]
     canvas = item.get("canvas")
-    if canvas:   # portrait outpaint: the padded canvas is the picture to edit, generated at its own size
-        first = pad_to_canvas(src, (canvas["width"], canvas["height"]))
-        width, height = canvas["width"], canvas["height"]
+    if canvas:   # portrait outpaint: trim baked letterbox bars, pad onto the canvas, repaint the bands only
+        size = (canvas["width"], canvas["height"])
+        trim = letterbox_trim(src, **canvas["trim"])
+        src = trim_image(src, trim)
+        box = canvas_box(src.size, size)
+        first = pad_to_canvas(src, size, canvas["blur_px"])
+        mask = repaint_mask(size, box, canvas["overlap_px"])
+        width, height = edit_size(*size)   # the inpaint pipeline's working size
     else:
         first = src
         width, height = edit_size(*src.size)
     gen = torch.Generator("cpu").manual_seed(item["seed"])
     with torch.inference_mode():
-        latents = pipe(image=[first] + [IMAGES[r["member"]] for r in item["refs"]],
-                       prompt=item["instruction"], negative_prompt=item["negative"],
-                       true_cfg_scale=item["true_cfg_scale"], guidance_scale=1.0,
-                       num_inference_steps=item["steps"], width=width, height=height,
-                       num_images_per_prompt=1, generator=gen, output_type="latent").images
+        if canvas:
+            latents = outpaint(first, mask, [IMAGES[r["member"]] for r in item["refs"]], item,
+                               canvas["strength"], gen)
+        else:
+            latents = pipe(image=[first] + [IMAGES[r["member"]] for r in item["refs"]],
+                           prompt=item["instruction"], negative_prompt=item["negative"],
+                           true_cfg_scale=item["true_cfg_scale"], guidance_scale=1.0,
+                           num_inference_steps=item["steps"], width=width, height=height,
+                           num_images_per_prompt=1, generator=gen, output_type="latent").images
     out = decode_f32(latents, width, height)
     if canvas:
-        final = paste_back(out, src, (width, height), canvas["feather_px"])
+        final = paste_back(fit_back(out, size), src, size, canvas["feather_px"])
+        CANVAS_ITEMS[item["key"]] = {"trim": trim, "box": list(box),
+                                     "seam_score": round(seam_score(final, box, canvas["feather_px"]), 2)}
+        print(item["key"], "letterbox trim", trim, "seam score", CANVAS_ITEMS[item["key"]]["seam_score"])
     else:
         final = fit_back(out, src.size)
     final.save(OUT_DIR / (item["key"] + ".png"))

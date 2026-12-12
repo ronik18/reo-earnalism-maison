@@ -16,7 +16,7 @@ from pathlib import Path
 
 from . import compose, cue, motiongate
 from .budget import _check_units
-from .colab_jobs import _load_wan_batch
+from .colab_jobs import EDIT_SEAM_FLAG, _load_wan_batch, edit_cell_helpers
 from .record import sha256_file
 
 OUTPUTS_SCHEMA = "earnalism.audiovisual-outputs.v1"
@@ -165,6 +165,32 @@ def _edit_check_sizes(present: dict, outputs: dict, inputs_zip) -> dict:
         if canvas:
             canvases[name] = canvas
     return canvases
+
+
+def _edit_canvas_quality(present: dict, canvases: dict, inputs_zip) -> dict:
+    """{output name: {"trim", "seam_score", "seam_flag"}} of the canvas outputs, measured here with the notebook's own
+    helpers: the source's letterbox trim (when the job's canvas asked for one) fixes the centre band, and the seam
+    score of the output across that band's blended edges flags it for review above EDIT_SEAM_FLAG."""
+    from PIL import Image
+    if not canvases:
+        return {}
+    ns = edit_cell_helpers()
+    none = {"top": 0, "bottom": 0, "left": 0, "right": 0}
+    try:
+        with zipfile.ZipFile(inputs_zip) as z:
+            sources = {it["key"]: it["source"] for it in json.loads(z.read("job.json")).get("items") or []}
+            out = {}
+            for name, canvas in sorted(canvases.items()):
+                with Image.open(io.BytesIO(z.read(sources[Path(name).stem]))) as src:
+                    trim = ns["letterbox_trim"](src, **canvas["trim"]) if canvas.get("trim") else dict(none)
+                    size = ns["trim_image"](src, trim).size
+                box = ns["canvas_box"](size, (int(canvas["width"]), int(canvas["height"])))
+                with Image.open(present[name]) as im:
+                    score = round(ns["seam_score"](im, box, int(canvas.get("feather_px", 0))), 2)
+                out[name] = {"trim": trim, "seam_score": score, "seam_flag": score > EDIT_SEAM_FLAG}
+            return out
+    except (OSError, KeyError, ValueError, TypeError, zipfile.BadZipFile) as e:
+        raise ImportHeld(f"cannot score the canvas outputs against their sources: {e}") from None
 
 
 def _depth_names(inputs_zip) -> list:
@@ -356,6 +382,7 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     if missing:
         raise ImportHeld(f"outputs miss job item(s): {', '.join(missing)}")
     canvases = _edit_check_sizes(present, outputs, job["inputs_zip"]) if kind == "edit" else {}
+    quality = _edit_canvas_quality(present, canvases, job["inputs_zip"])
     segments = _segment_seconds(job["inputs_zip"], manifest) if kind == "narration" else None
     staging = Path(tempfile.mkdtemp(dir=record.root, prefix=".import-"))
     try:
@@ -385,8 +412,8 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
         return dest / sub / final
 
     def meta_of(name):
-        if name in canvases:   # a portrait outpaint: the canvas it was made at travels with the file
-            return {**meta, "canvas": canvases[name]}
+        if name in canvases:   # a portrait outpaint: its canvas, letterbox trim and seam score travel with the file
+            return {**meta, "canvas": canvases[name], **quality[name]}
         if sfx_info is None or name == "sfx-licences.json":
             return meta
         rec = sfx_records[name]   # the sound's own licence basis and review flag travel with the file
@@ -403,8 +430,10 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     detail = {"model": model, "packages": packages, "input_zip_sha256": zip_sha}
     if sfx_info is not None:   # sounds whose title/description miss the query are imported but flagged for the owner
         detail.update(sfx_review=sfx_info["review"], sfx_missing=sfx_info["missing"])
-    if canvases:  # edit outputs made on a portrait canvas, by output file
+    if canvases:  # edit outputs made on a portrait canvas, by output file; seam-flagged ones need a full-size look
         detail["canvas"] = canvases
+        detail["seam_scores"] = {n: q["seam_score"] for n, q in quality.items()}
+        detail["seam_flagged"] = sorted(n for n, q in quality.items() if q["seam_flag"])
     if segments:  # multi-voice units: per-segment seconds for the truncation check (eav.qc)
         detail["segment_seconds"] = segments
     return artifacts, detail

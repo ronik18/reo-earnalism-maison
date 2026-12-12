@@ -184,7 +184,8 @@ images (for example a correct still of the same character or setting).
   instruction (it is allowed in `negative`), and every instruction ends with the builder's "Keep
   everything else unchanged: the same 2D animated feature-film illustration style, …".
 - Runs: the notebook checks the GPU, model access and the card licence (apache-2.0 only), installs
-  the pinned diffusers and refuses one without `QwenImageEditPlusPipeline`, then loads the
+  the pinned diffusers and refuses one without `QwenImageEditPlusPipeline` or
+  `QwenImageEditInpaintPipeline`, then loads the
   transformer by total VRAM: bf16 from 70 GiB (A100 80 GB), 8-bit LLM.int8 from 30 GiB (A100
   40 GB), else 4-bit NF4 (L4; the first NF4 run came out grainy and washed, so NF4 is the last
   resort). Both quantized loads keep `img_in`, `txt_in`, `time_text_embed`, `norm_out` and
@@ -192,6 +193,22 @@ images (for example a correct still of the same character or setting).
   model CPU offload, VAE decode in float32 (rules out decode banding). It edits at about one megapixel at the source's aspect ratio and
   writes `<key>--c1.png` … `<key>--cN.png` resized back to exactly the source's size; it prints the
   GPU, precision, the modules kept bf16 and seconds per image.
+- **Portrait canvas (outpaint).** An item may add `"canvas": {"width": 720, "height": 1280, "mode":
+  "outpaint"}` (portrait 9:16 within 1%, multiples of 16, 512x896 to one megapixel) to turn a
+  landscape pick into a native 9:16 picture. The cell trims baked letterbox bars off the source
+  (rows/columns from each edge with luminance mean < 10 and std < 6, at most 15% per edge), scales
+  it to the canvas width and centres it, and fills the bands above and below with a blurred
+  continuation of the band's own edge colour (never darkened). `QwenImageEditInpaintPipeline`,
+  built from the already loaded 2511 components (one load; the prompt is embedded in 2511's Edit
+  Plus format, refs included), repaints only the mask (white = repaint): both bands plus 48 px
+  into the band, strength 1.0, about one megapixel, resized to the canvas. The trimmed source is
+  pasted back over the band with a 64 px feather, so the middle stays the picked still. Import
+  checks the canvas size and records per output `canvas`, `trim` and `seam_score` (row-jump and
+  across-the-blend change at the band edges, each against the picture's own median; above 8.0 sets
+  `seam_flag` and lists the file in the import's `seam_flagged`). The first run (2026-12-12, an
+  edit pass over a darkened pad, 24 px feather, no trim) scored 1.2 to 289; the clean takes
+  (f01s012-3, -7) 5.7 to 7.2. A flag is a full-size look, not a hold; the score misses a cut that
+  runs vertically in a few blocks (f01s012-5--c1 scored 2.5).
 - Review each candidate at full size (faithfulness, identity against the refs, nothing else
   changed, the child-depiction rule of `model-licences.md`), then `pick --job <edit job>` exactly
   as for stills. `film` patches only the pick, as `<key>.png`.
