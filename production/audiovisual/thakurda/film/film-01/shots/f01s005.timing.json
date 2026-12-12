@@ -165,78 +165,71 @@
       "unit_key": "f01s005-008"
     },
     {
-      "start": 64.729,
-      "end": 65.721,
+      "start": 64.728,
+      "end": 65.526,
       "text": "ভাল ত?",
       "split": "pause",
       "unit_key": "f01s005-008"
     },
     {
-      "start": 65.721,
-      "end": 67.337,
-      "text": "শশি ভাল",
+      "start": 65.526,
+      "end": 67.426,
+      "text": "শশি ভাল আছে?",
       "split": "pause",
       "unit_key": "f01s005-009"
     },
     {
-      "start": 67.623,
-      "end": 67.686,
-      "text": "আছে?",
-      "split": "position",
-      "unit_key": "f01s005-009"
-    },
-    {
-      "start": 67.686,
-      "end": 70.056,
+      "start": 67.426,
+      "end": 69.821,
       "text": "আমাদের বড় বাবু ভাল আছেন?",
       "split": "pause",
       "unit_key": "f01s005-010"
     },
     {
-      "start": 70.056,
-      "end": 72.517,
+      "start": 69.821,
+      "end": 72.489,
       "text": "মধুর ছেলেটির জ্বর হয়েছিল শুনে",
       "split": "pause",
       "unit_key": "f01s005-011"
     },
     {
-      "start": 73.008,
-      "end": 75.361,
+      "start": 73.202,
+      "end": 75.081,
       "text": "ছিলুম সে এখন ভাল আছে ত?",
       "split": "position",
       "unit_key": "f01s005-011"
     },
     {
-      "start": 75.361,
-      "end": 78.025,
-      "text": "হরিচরণ বাবুকে অনেককাল দেখিনি তাঁর",
+      "start": 75.081,
+      "end": 78.01,
+      "text": "হরিচরণ বাবুকে অনেককাল দেখিনি",
       "split": "pause",
       "unit_key": "f01s005-012"
     },
     {
-      "start": 78.749,
-      "end": 80.921,
-      "text": "অসুখ বিসুখ কিছু হয় নি?",
+      "start": 78.192,
+      "end": 80.761,
+      "text": "তাঁর অসুখ বিসুখ কিছু হয় নি?",
       "split": "position",
       "unit_key": "f01s005-012"
     },
     {
-      "start": 80.921,
-      "end": 83.106,
+      "start": 80.761,
+      "end": 83.351,
       "text": "তোমাদের রাখালের খবর কি?",
       "split": "pause",
       "unit_key": "f01s005-013"
     },
     {
-      "start": 83.106,
-      "end": 85.336,
+      "start": 83.351,
+      "end": 85.641,
       "text": "বাড়ির এঁয়ারা সকলে ভাল আছেন?",
       "split": "pause",
       "unit_key": "f01s005-014"
     },
     {
-      "start": 86.189,
-      "end": 88.589,
+      "start": 86.494,
+      "end": 88.894,
       "text": "ইত্যাদি।",
       "split": "pause",
       "unit_key": "f01s005-015"
@@ -284,18 +277,13 @@
       "unit_key": "f01s005-008"
     },
     {
-      "start": 67.337,
-      "end": 67.623,
-      "unit_key": "f01s005-009"
-    },
-    {
-      "start": 72.517,
-      "end": 73.008,
+      "start": 72.489,
+      "end": 73.202,
       "unit_key": "f01s005-011"
     },
     {
-      "start": 78.025,
-      "end": 78.749,
+      "start": 78.01,
+      "end": 78.192,
       "unit_key": "f01s005-012"
     }
   ],
@@ -338,52 +326,52 @@
     {
       "unit_key": "f01s005-008",
       "start": 56.613,
-      "end": 65.721
+      "end": 65.526
     },
     {
       "unit_key": "f01s005-009",
-      "start": 65.721,
-      "end": 67.686
+      "start": 65.526,
+      "end": 67.426
     },
     {
       "unit_key": "f01s005-010",
-      "start": 67.686,
-      "end": 70.056
+      "start": 67.426,
+      "end": 69.821
     },
     {
       "unit_key": "f01s005-011",
-      "start": 70.056,
-      "end": 75.361
+      "start": 69.821,
+      "end": 75.081
     },
     {
       "unit_key": "f01s005-012",
-      "start": 75.361,
-      "end": 80.921
+      "start": 75.081,
+      "end": 80.761
     },
     {
       "unit_key": "f01s005-013",
-      "start": 80.921,
-      "end": 83.106
+      "start": 80.761,
+      "end": 83.351
     },
     {
       "unit_key": "f01s005-014",
-      "start": 83.106,
-      "end": 85.336
+      "start": 83.351,
+      "end": 85.641
     },
     {
       "unit_key": "f01s005-015",
-      "start": 86.189,
-      "end": 88.589
+      "start": 86.494,
+      "end": 88.894
     }
   ],
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
-  "length_s": 90.589,
+  "length_s": 90.894,
   "speech_start": 0.85,
-  "speech_end": 88.589,
+  "speech_end": 88.894,
   "lead_in_s": 0.85,
   "tail_s": 2.0,
   "r9_lead_in_ok": true,
-  "voice_sha256": "10b4826a2a060e9943b82dc27a55de091b6c28e6bc670e8885188719d2dd1354",
+  "voice_sha256": "c6fecd589613d35fb06721df57b2c4f099dab0c2474a5fff1a3068102652e58e",
   "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
   "threshold_db": -38.0,
   "min_pause_s": 0.15

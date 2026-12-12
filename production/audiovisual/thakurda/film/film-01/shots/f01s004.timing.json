@@ -68,30 +68,44 @@
     },
     {
       "start": 28.646,
-      "end": 29.711,
-      "text": "যে লোক সমস্ত জীবন কঠোর ত্যাগস্বীকার করিয়া, নানা প্রলোভন অতিক্রম করিয়া, লোকমুখের তুচ্ছ খ্যাতি অবহেলা করিয়া,",
+      "end": 29.625,
+      "text": "যে লোক সমস্ত",
       "split": "pause",
       "unit_key": "f01s004-004"
     },
     {
-      "start": 29.711,
-      "end": 56.356,
+      "start": 29.794,
+      "end": 38.136,
+      "text": "জীবন কঠোর ত্যাগস্বীকার করিয়া, নানা প্রলোভন অতিক্রম করিয়া, লোকমুখের তুচ্ছ খ্যাতি অবহেলা করিয়া,",
+      "split": "position",
+      "unit_key": "f01s004-004"
+    },
+    {
+      "start": 38.136,
+      "end": 47.966,
       "text": "অশ্রান্ত এবং সতর্ক বুদ্ধিকৌশলে সমস্ত প্রতিকূল বাধা প্রতিহত করিয়া সমস্ত অনুকূল অবসরগুলিকে আপনার আয়ত্তগত",
       "split": "pause",
       "unit_key": "f01s004-005"
     },
     {
-      "start": 56.356,
-      "end": 59.516,
+      "start": 47.966,
+      "end": 56.356,
       "text": "করিয়া একটি একটি রৌপ্যের স্তরে সম্পদের একটি সমুচ্চ পিরামি্ড্‌ একাকী স্বহস্তে নির্মাণ করিয়া গিয়াছেন,",
       "split": "pause",
       "unit_key": "f01s004-006"
     },
     {
-      "start": 59.516,
-      "end": 61.751,
-      "text": "তিনি হাঁটুর নীচে কাপড় পরিতেন না বলিয়া যে কম লোক ছিলেন তাহা নয়!",
+      "start": 56.356,
+      "end": 59.337,
+      "text": "তিনি হাঁটুর নীচে কাপড় পরিতেন না বলিয়া",
       "split": "pause",
+      "unit_key": "f01s004-007"
+    },
+    {
+      "start": 59.785,
+      "end": 62.051,
+      "text": "যে কম লোক ছিলেন তাহা নয়!",
+      "split": "position",
       "unit_key": "f01s004-007"
     }
   ],
@@ -120,6 +134,16 @@
       "start": 25.89,
       "end": 26.109,
       "unit_key": "f01s004-003"
+    },
+    {
+      "start": 29.625,
+      "end": 29.794,
+      "unit_key": "f01s004-004"
+    },
+    {
+      "start": 59.337,
+      "end": 59.785,
+      "unit_key": "f01s004-007"
     }
   ],
   "boundaries": [
@@ -141,32 +165,32 @@
     {
       "unit_key": "f01s004-004",
       "start": 28.646,
-      "end": 29.711
+      "end": 38.136
     },
     {
       "unit_key": "f01s004-005",
-      "start": 29.711,
-      "end": 56.356
+      "start": 38.136,
+      "end": 47.966
     },
     {
       "unit_key": "f01s004-006",
-      "start": 56.356,
-      "end": 59.516
+      "start": 47.966,
+      "end": 56.356
     },
     {
       "unit_key": "f01s004-007",
-      "start": 59.516,
-      "end": 61.751
+      "start": 56.356,
+      "end": 62.051
     }
   ],
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
-  "length_s": 63.751,
+  "length_s": 64.051,
   "speech_start": 0.85,
-  "speech_end": 61.751,
+  "speech_end": 62.051,
   "lead_in_s": 0.85,
   "tail_s": 2.0,
   "r9_lead_in_ok": true,
-  "voice_sha256": "0fbf3eb7c8525f9b16e5dee56f253c9045e243ba14a2017e656f06c9af74a561",
+  "voice_sha256": "732d6b06061717a4fa20fb651e7311abc5f2ef48748897a1a7a1c476608362ae",
   "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
   "threshold_db": -38.0,
   "min_pause_s": 0.15
