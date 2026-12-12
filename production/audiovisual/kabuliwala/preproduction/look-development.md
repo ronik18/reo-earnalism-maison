@@ -207,11 +207,11 @@ about 9 images (cents on the stills route).
 
 ## Owner choices
 
-- **O1 Medium.** Choose one:
-  - (a) Keep the house style: 2D feature-film illustration. This is recommended for one look across the catalogue, and
-    Q1–Q9 are met within it.
-  - (b) Approve a watercolour storybook look as a Kabuliwala exception. That changes the 24 Nov 2026 house-style
-    decision for this title, needs a style-pack and `HOUSE_STYLE` change, and needs a look test before any scene work.
-- **O2 Clearance and rights file** for Kabuliwala (already pending).
+- **O1 Medium: decided by the owner, 12 Dec 2026: house style.** Owner's words: "Keep the house style, and I approve
+  the Kabuliwala clearance." 2D feature-film illustration with painterly backgrounds, as §3.1 sets out; no watercolour
+  exception and no style-pack or `HOUSE_STYLE` change.
+- **O2 Clearance and rights file.** The owner approved the clearance in chat on 12 Dec 2026 (same words as O1). Gate G1
+  still needs the owner's own `rights/source-rights.json`: the owner writes `basis`, `by`, `quote`, `at` and
+  `input_sha256` (sources.md; Claude never fills them). Then `make ... --rights` opens the title root.
 - **O3** Mini's on-screen age as a bride (already pending in `depiction_rules.mini_bride`).
 - **O4** The anchor picks after step 3.
