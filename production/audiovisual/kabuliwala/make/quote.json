@@ -10,7 +10,7 @@
   "complete": false,
   "edition_id": "x-text-kabuliwala",
   "eleven": {
-    "available": 97051.0,
+    "available": 94182.0,
     "basis": "untagged_chars",
     "credits": 15144,
     "fits": true,
@@ -19,7 +19,7 @@
     "open": 0,
     "reserve": 2272,
     "used_known": true,
-    "used_this_month": 329599.0,
+    "used_this_month": 332468.0,
     "with_reserve": 17416
   },
   "films": [
@@ -96,7 +96,7 @@
     "fits": true,
     "minimum_usd": 0.0,
     "month_cap": 100000.0,
-    "month_spent": 75.1909,
+    "month_spent": 82.1303,
     "own_spent": 0.1075,
     "title_cap": 100000.0,
     "title_spent": 0.1075,
@@ -105,7 +105,7 @@
   },
   "month": "2026-12",
   "schema": "eav.make-quote/1",
-  "sha256": "fb62e9df9bb7f2615f2c26ff6bc06c24a369717480e642601b4c7dc3ccdd0e83",
+  "sha256": "ef52a93632ad67beb5a2bf16d73e3389c33c1546c076cc5827558d1d75aabe6e",
   "source_sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871",
   "title_slug": "kabuliwala",
   "wall_hours": 0.4

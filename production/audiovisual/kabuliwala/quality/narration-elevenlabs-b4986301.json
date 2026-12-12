@@ -1,11 +1,11 @@
 {
   "categories": {
-    "abrupt_end": 0.0,
+    "abrupt_end": 4.3,
     "clipping": 10.0,
     "dropout": 15.0,
     "edges": 5.0,
-    "level": 15.0,
-    "pacing": 0.0,
+    "level": 10.7,
+    "pacing": 4.3,
     "truncation": 25.7
   },
   "chunk_job_ids": [
@@ -19,142 +19,76 @@
       "flags": [
         {
           "category": "truncation",
-          "detail": "49.3 chars/s vs 12.3 typical: words likely missing"
+          "detail": "462.5 chars/s vs 12.3 typical: words likely missing"
+        },
+        {
+          "category": "level",
+          "detail": "-17.8 dB vs this voice's typical level"
+        },
+        {
+          "category": "level",
+          "detail": "-19.4 dB jump from the previous line"
         }
       ],
-      "rate": 49.3,
-      "redo_rounds": 0,
+      "rate": 462.5,
+      "redo_rounds": 1,
       "unit_key": "f01s001-002",
       "voice": "narrator"
     },
     {
-      "action": "redo",
-      "chars": 34,
+      "action": "listen",
+      "chars": 151,
       "flags": [
         {
-          "category": "pacing",
-          "detail": "dragging or extra sound: 7.0 chars/s vs 12.3"
+          "category": "level",
+          "detail": "+17.8 dB jump from the previous line"
         }
       ],
-      "rate": 7.0,
-      "redo_rounds": 0,
-      "unit_key": "f01s002-005",
+      "rate": 12.5,
+      "redo_rounds": 1,
+      "unit_key": "f01s001-003",
       "voice": "narrator"
     },
     {
       "action": "redo",
-      "chars": 75,
-      "flags": [
-        {
-          "category": "pacing",
-          "detail": "rushed: 17.2 chars/s vs 12.3"
-        }
-      ],
-      "rate": 17.2,
-      "redo_rounds": 0,
-      "unit_key": "f01s003-002",
-      "voice": "narrator"
-    },
-    {
-      "action": "redo",
-      "chars": 101,
-      "flags": [
-        {
-          "category": "pacing",
-          "detail": "rushed: 17.3 chars/s vs 12.3"
-        }
-      ],
-      "rate": 17.3,
-      "redo_rounds": 0,
-      "unit_key": "f01s007-003",
-      "voice": "narrator"
-    },
-    {
-      "action": "redo",
-      "chars": 54,
+      "chars": 84,
       "flags": [
         {
           "category": "abrupt_end",
-          "detail": "take ends at -27 dB (cut mid-sound)"
+          "detail": "take ends at -25 dB (cut mid-sound)"
         }
       ],
-      "rate": 11.9,
-      "redo_rounds": 0,
-      "unit_key": "f01s010-004",
+      "rate": 12.3,
+      "redo_rounds": 1,
+      "unit_key": "f01s007-004",
       "voice": "narrator"
     },
     {
       "action": "redo",
-      "chars": 65,
-      "flags": [
-        {
-          "category": "abrupt_end",
-          "detail": "take ends at -21 dB (cut mid-sound)"
-        }
-      ],
-      "rate": 11.5,
-      "redo_rounds": 0,
-      "unit_key": "f01s014-007",
-      "voice": "narrator"
-    },
-    {
-      "action": "redo",
-      "chars": 59,
+      "chars": 150,
       "flags": [
         {
           "category": "pacing",
-          "detail": "rushed: 18.0 chars/s vs 12.3"
-        },
-        {
-          "category": "abrupt_end",
-          "detail": "take ends at -24 dB (cut mid-sound)"
+          "detail": "rushed: 17.0 chars/s vs 12.3"
         }
       ],
-      "rate": 18.0,
-      "redo_rounds": 0,
-      "unit_key": "f01s017-003",
+      "rate": 17.0,
+      "redo_rounds": 1,
+      "unit_key": "f01s017-001",
       "voice": "narrator"
     },
     {
       "action": "redo",
-      "chars": 33,
+      "chars": 35,
       "flags": [
         {
           "category": "pacing",
-          "detail": "rushed: 19.0 chars/s vs 12.3"
+          "detail": "rushed: 17.5 chars/s vs 12.3"
         }
       ],
-      "rate": 19.0,
-      "redo_rounds": 0,
-      "unit_key": "f01s018-002",
-      "voice": "narrator"
-    },
-    {
-      "action": "redo",
-      "chars": 190,
-      "flags": [
-        {
-          "category": "abrupt_end",
-          "detail": "take ends at -26 dB (cut mid-sound)"
-        }
-      ],
-      "rate": 12.4,
-      "redo_rounds": 0,
-      "unit_key": "f01s018-003",
-      "voice": "narrator"
-    },
-    {
-      "action": "redo",
-      "chars": 41,
-      "flags": [
-        {
-          "category": "pacing",
-          "detail": "rushed: 16.4 chars/s vs 12.3"
-        }
-      ],
-      "rate": 16.4,
-      "redo_rounds": 0,
-      "unit_key": "f01s019-003",
+      "rate": 17.5,
+      "redo_rounds": 1,
+      "unit_key": "f01s019-004",
       "voice": "narrator"
     },
     {
@@ -163,40 +97,12 @@
       "flags": [
         {
           "category": "abrupt_end",
-          "detail": "take ends at -23 dB (cut mid-sound)"
-        }
-      ],
-      "rate": 12.0,
-      "redo_rounds": 0,
-      "unit_key": "f01s019-005",
-      "voice": "narrator"
-    },
-    {
-      "action": "redo",
-      "chars": 132,
-      "flags": [
-        {
-          "category": "abrupt_end",
           "detail": "take ends at -26 dB (cut mid-sound)"
         }
       ],
-      "rate": 11.8,
-      "redo_rounds": 0,
-      "unit_key": "f01s019-008",
-      "voice": "narrator"
-    },
-    {
-      "action": "redo",
-      "chars": 41,
-      "flags": [
-        {
-          "category": "abrupt_end",
-          "detail": "take ends at -21 dB (cut mid-sound)"
-        }
-      ],
-      "rate": 13.7,
-      "redo_rounds": 0,
-      "unit_key": "f01s021-004",
+      "rate": 11.9,
+      "redo_rounds": 1,
+      "unit_key": "f01s019-005",
       "voice": "narrator"
     },
     {
@@ -205,26 +111,12 @@
       "flags": [
         {
           "category": "abrupt_end",
-          "detail": "take ends at -23 dB (cut mid-sound)"
+          "detail": "take ends at -26 dB (cut mid-sound)"
         }
       ],
-      "rate": 13.7,
-      "redo_rounds": 0,
+      "rate": 12.4,
+      "redo_rounds": 1,
       "unit_key": "f01s023-006",
-      "voice": "narrator"
-    },
-    {
-      "action": "redo",
-      "chars": 65,
-      "flags": [
-        {
-          "category": "abrupt_end",
-          "detail": "take ends at -27 dB (cut mid-sound)"
-        }
-      ],
-      "rate": 12.5,
-      "redo_rounds": 0,
-      "unit_key": "f01s024-002",
       "voice": "narrator"
     },
     {
@@ -233,12 +125,26 @@
       "flags": [
         {
           "category": "pacing",
-          "detail": "rushed: 17.6 chars/s vs 12.3"
+          "detail": "rushed: 16.5 chars/s vs 12.3"
         }
       ],
-      "rate": 17.6,
-      "redo_rounds": 0,
+      "rate": 16.5,
+      "redo_rounds": 1,
       "unit_key": "f01s025-009",
+      "voice": "narrator"
+    },
+    {
+      "action": "redo",
+      "chars": 81,
+      "flags": [
+        {
+          "category": "abrupt_end",
+          "detail": "take ends at -23 dB (cut mid-sound)"
+        }
+      ],
+      "rate": 11.8,
+      "redo_rounds": 1,
+      "unit_key": "f01s025-010",
       "voice": "narrator"
     },
     {
@@ -246,12 +152,12 @@
       "chars": 28,
       "flags": [
         {
-          "category": "abrupt_end",
-          "detail": "take ends at -26 dB (cut mid-sound)"
+          "category": "pacing",
+          "detail": "rushed: 16.3 chars/s vs 12.3"
         }
       ],
-      "rate": 12.3,
-      "redo_rounds": 0,
+      "rate": 16.3,
+      "redo_rounds": 1,
       "unit_key": "f01s026-005",
       "voice": "narrator"
     },
@@ -261,62 +167,120 @@
       "flags": [
         {
           "category": "pacing",
-          "detail": "rushed: 18.4 chars/s vs 12.3"
+          "detail": "rushed: 18.2 chars/s vs 12.3"
         }
       ],
-      "rate": 18.4,
-      "redo_rounds": 0,
+      "rate": 18.2,
+      "redo_rounds": 1,
       "unit_key": "f01s027-003",
-      "voice": "narrator"
-    },
-    {
-      "action": "redo",
-      "chars": 34,
-      "flags": [
-        {
-          "category": "pacing",
-          "detail": "rushed: 16.5 chars/s vs 12.3"
-        }
-      ],
-      "rate": 16.5,
-      "redo_rounds": 0,
-      "unit_key": "f01s028-001",
       "voice": "narrator"
     }
   ],
   "flagged_per_category": {
-    "abrupt_end": 10,
+    "abrupt_end": 4,
     "clipping": 0,
     "dropout": 0,
     "edges": 0,
-    "level": 0,
-    "pacing": 9,
+    "level": 2,
+    "pacing": 5,
     "truncation": 1
   },
   "job_id": "narration-elevenlabs-b4986301",
   "lines": 176,
-  "minutes": 22.33,
+  "minutes": 22.3,
   "quality_min": 80.0,
-  "replaced_units": {},
+  "replaced_units": {
+    "f01s001-001": "narration-elevenlabs-b4986301-u1",
+    "f01s001-002": "narration-elevenlabs-b4986301-u1",
+    "f01s001-003": "narration-elevenlabs-b4986301-u1",
+    "f01s001-004": "narration-elevenlabs-b4986301-u1",
+    "f01s001-005": "narration-elevenlabs-b4986301-u1",
+    "f01s001-006": "narration-elevenlabs-b4986301-u1",
+    "f01s002-001": "narration-elevenlabs-b4986301-u1",
+    "f01s002-002": "narration-elevenlabs-b4986301-u1",
+    "f01s002-003": "narration-elevenlabs-b4986301-u1",
+    "f01s002-004": "narration-elevenlabs-b4986301-u1",
+    "f01s002-005": "narration-elevenlabs-b4986301-u1",
+    "f01s002-006": "narration-elevenlabs-b4986301-u1",
+    "f01s003-001": "narration-elevenlabs-b4986301-u1",
+    "f01s003-002": "narration-elevenlabs-b4986301-u1",
+    "f01s003-003": "narration-elevenlabs-b4986301-u1",
+    "f01s007-001": "narration-elevenlabs-b4986301-u1",
+    "f01s007-002": "narration-elevenlabs-b4986301-u1",
+    "f01s007-003": "narration-elevenlabs-b4986301-u1",
+    "f01s007-004": "narration-elevenlabs-b4986301-u1",
+    "f01s010-001": "narration-elevenlabs-b4986301-u1",
+    "f01s010-002": "narration-elevenlabs-b4986301-u1",
+    "f01s010-003": "narration-elevenlabs-b4986301-u1",
+    "f01s010-004": "narration-elevenlabs-b4986301-u1",
+    "f01s014-004": "narration-elevenlabs-b4986301-u1",
+    "f01s014-005": "narration-elevenlabs-b4986301-u1",
+    "f01s014-006": "narration-elevenlabs-b4986301-u1",
+    "f01s014-007": "narration-elevenlabs-b4986301-u1",
+    "f01s017-001": "narration-elevenlabs-b4986301-u1",
+    "f01s017-002": "narration-elevenlabs-b4986301-u1",
+    "f01s017-003": "narration-elevenlabs-b4986301-u1",
+    "f01s018-001": "narration-elevenlabs-b4986301-u1",
+    "f01s018-002": "narration-elevenlabs-b4986301-u1",
+    "f01s018-003": "narration-elevenlabs-b4986301-u1",
+    "f01s019-001": "narration-elevenlabs-b4986301-u1",
+    "f01s019-002": "narration-elevenlabs-b4986301-u1",
+    "f01s019-003": "narration-elevenlabs-b4986301-u1",
+    "f01s019-004": "narration-elevenlabs-b4986301-u1",
+    "f01s019-005": "narration-elevenlabs-b4986301-u1",
+    "f01s019-006": "narration-elevenlabs-b4986301-u1",
+    "f01s019-007": "narration-elevenlabs-b4986301-u1",
+    "f01s019-008": "narration-elevenlabs-b4986301-u1",
+    "f01s021-001": "narration-elevenlabs-b4986301-u1",
+    "f01s021-002": "narration-elevenlabs-b4986301-u1",
+    "f01s021-003": "narration-elevenlabs-b4986301-u1",
+    "f01s021-004": "narration-elevenlabs-b4986301-u1",
+    "f01s023-001": "narration-elevenlabs-b4986301-u1",
+    "f01s023-002": "narration-elevenlabs-b4986301-u1",
+    "f01s023-003": "narration-elevenlabs-b4986301-u1",
+    "f01s023-004": "narration-elevenlabs-b4986301-u1",
+    "f01s023-005": "narration-elevenlabs-b4986301-u1",
+    "f01s023-006": "narration-elevenlabs-b4986301-u1",
+    "f01s024-001": "narration-elevenlabs-b4986301-u1",
+    "f01s024-002": "narration-elevenlabs-b4986301-u1",
+    "f01s025-005": "narration-elevenlabs-b4986301-u1",
+    "f01s025-006": "narration-elevenlabs-b4986301-u1",
+    "f01s025-007": "narration-elevenlabs-b4986301-u1",
+    "f01s025-008": "narration-elevenlabs-b4986301-u1",
+    "f01s025-009": "narration-elevenlabs-b4986301-u1",
+    "f01s025-010": "narration-elevenlabs-b4986301-u1",
+    "f01s026-001": "narration-elevenlabs-b4986301-u1",
+    "f01s026-002": "narration-elevenlabs-b4986301-u1",
+    "f01s026-003": "narration-elevenlabs-b4986301-u1",
+    "f01s026-004": "narration-elevenlabs-b4986301-u1",
+    "f01s026-005": "narration-elevenlabs-b4986301-u1",
+    "f01s027-001": "narration-elevenlabs-b4986301-u1",
+    "f01s027-002": "narration-elevenlabs-b4986301-u1",
+    "f01s027-003": "narration-elevenlabs-b4986301-u1",
+    "f01s027-004": "narration-elevenlabs-b4986301-u1",
+    "f01s028-001": "narration-elevenlabs-b4986301-u1",
+    "f01s028-002": "narration-elevenlabs-b4986301-u1",
+    "f01s028-003": "narration-elevenlabs-b4986301-u1"
+  },
   "schema": "eav.quality/1",
-  "score": 70.7,
-  "takes_set_sha256": "a09a38d8c22f38cb28a69cbb43edb43a5851eabcbb380da35a09d74102e5c10a",
+  "score": 75.0,
+  "takes_set_sha256": "b61812e24022ecd7721fbfd269840400ebfa8622569a5c66620180d5cb15b79e",
   "takes_sha256": {
-    "f01s001-001": "94af10ca63c84b063601b8496f82327cacd8253633883be13000929d92b13f66",
-    "f01s001-002": "7d212a5cdfc178901904ba28018ff54fa216e8d6b4991dcc8b9926a01bfbf675",
-    "f01s001-003": "e09b881ac458d8b09ca16f81ce8642c2b13107da9727bb8d2cfdcc46d46f9105",
-    "f01s001-004": "3c0a63bc3e41d8d5502601e3aa4f4e73d1a8b92995fa65965b27802a1a7ba11d",
-    "f01s001-005": "902eabdabd79470f16fc1c44f7ac2dd40e34fe9793fec32c499b67cc4f9c016a",
-    "f01s001-006": "a9cd4d93f50f8c23b249893e20527317cd6bf7ee871d9d120cd9d536d78c5be9",
-    "f01s002-001": "a6900ed379f624add0445c3fec09010f6a3aa90d9edda72ba51cb5d9aee09a48",
-    "f01s002-002": "d821b793eba4c3ed8142b189cb8a7e38b61e5990a9885dec6feea7bd8d0a2c70",
-    "f01s002-003": "852534ca2cd36be61bf0ee642363aea7775e6563835a22eba5d5a5297cd2d7ac",
-    "f01s002-004": "ed86297d5349812b36e885dba7722f0c6c72cee8218ca17cf2b0c000173e722b",
-    "f01s002-005": "1e7cd8680af69afc2e4f078529286aa4622969758d8c0ca0f5df6df6b95d545d",
-    "f01s002-006": "279c099173451135cfc2325691a541e8b0eff065f630e79b442f0ebb51ce8b7a",
-    "f01s003-001": "651f046b949cf46e8c9530cf782e3b78efab6d2ef14a8645ebe936b36fdcb572",
-    "f01s003-002": "ed8940a7c07a481f44f38456f0470d6e458a0c4e2a30e7f4b6f5e4a604ee7b8c",
-    "f01s003-003": "5ba1940d6a71a73ab4c5a1b8ac1969207bc036106cb770eee135f4587d358c69",
+    "f01s001-001": "5f21b57023eb696ddf9a4ea4ac70c9fc38b7c47768236e49a6dc0dae5d34290b",
+    "f01s001-002": "0482cc82578eab4be975279d21f886a33916dc7cab076a2e1370a5586482588b",
+    "f01s001-003": "6125ba9f0920ab3475dd405a279db2140d70fd1943e1f870859dc087d74be09e",
+    "f01s001-004": "8c18317ab7615cedfb8df180701668cc592ec8ab9b915f6b2db5aa17b3f32fcc",
+    "f01s001-005": "9560897bbf92a1f73874204b38f66ef1f384c79e2df9691aee4156ed13f1a9c1",
+    "f01s001-006": "237d4b3df0ee344620671d605e15561ed140915f3d54bb3e2658fe13209d2bb2",
+    "f01s002-001": "fd1a309a46670487c5772ef2ca5eb3b14eea08f3d77f6b4d54e564728d01adc9",
+    "f01s002-002": "9a65b325e19e57f980ceecf36c22214c76a690343843f016b49c9f74a5f8d664",
+    "f01s002-003": "28eb6853061c954203e858511280969cd741d64678f3dc4310d8a307c1b1a1a3",
+    "f01s002-004": "7926e206db786f4b13b506b059a8c32aa241c7b50c7aa69eb0181b2b0613f305",
+    "f01s002-005": "b022779579a14d32c3280cdcc6db1bfb3dfb917d7dd1d3888d4b4906b2097026",
+    "f01s002-006": "341d6055f675a0ad99176df6756cd337891e59e51af4f6bb7dc8d08ad0f5524d",
+    "f01s003-001": "9a7a46e91b13dadad745b45de11a22950988b6f4508b0efdc8f91255dcea934a",
+    "f01s003-002": "87a29c9f687cadf17be338092a090c67244b9d7edbd4100057e71ccd851d7902",
+    "f01s003-003": "a706800bb546ec6f102def432e273d1ed1ab58cbf7e05637e3a37e59514decae",
     "f01s003-004": "180550b9076b11010a08a69f0e57df50ec544f9d3407da0fbf71788b258f5a93",
     "f01s003-005": "82ee30424646d917e1fae2ae33217a379e6310876ad292aa01fc5d113573e588",
     "f01s004-001": "89f1212aa1a69e33186cf9513d4cdcfc592a42b1184c523f5e482cee3719954f",
@@ -335,10 +299,10 @@
     "f01s006-005": "fa038e726712ff8ba8ab5f57884754a5271d074e2c3f31d4421478a0256b629e",
     "f01s006-006": "cbde4cf8a4e0004b7f05e9fbfd239cae75baec4d336019b8bb343cff5b70412e",
     "f01s006-007": "3fd7cd14fe58cbcce3f119aada50a993489fcfee44cdbf285920d713d2b05161",
-    "f01s007-001": "6cbbdb41952e83478da3a0593f48db75428dcc7d45c90094dd26019897558928",
-    "f01s007-002": "7d86c11aa30eabb62191e00c0f8be988b7bc27bda9aa236ce6d41135f80eb3e4",
-    "f01s007-003": "59a4c4f5196201aee547bd456dae269c6b5162e41e0572c213059e27e42a6bb4",
-    "f01s007-004": "99762d769f364f01bc9f9c401559ec6f41c10b6c35bdaa9a194e83295522bae9",
+    "f01s007-001": "76d668cb2a001e15bd58c55ac00a6c4a3eef568de323323ba7beef2ddf1928bd",
+    "f01s007-002": "690758304c846c310813d2f95b92bb6522a9ea932ebc4d321e0a829ef397605d",
+    "f01s007-003": "7d3fef30b1a85c4ccce3e4c11221ec0724a04c403fd2a735b60832422772220b",
+    "f01s007-004": "e68372713f768bc52d4b09b5a4e0c03dda73a87dc520e303a8630c3cd30ae1e7",
     "f01s007-005": "399983eba31bf033ba081a25fc8c74f8a1b1c10e7f16a30897576fb0da9b0ea5",
     "f01s007-006": "c175287e07109810ce2f91ef9768d402dd5f87c2ca0879c00ea9e810f401b3ac",
     "f01s007-007": "4fdf29dcc137f863a6b7a540d1147e000124abec8500a1a4c178b1122bb46e8a",
@@ -353,10 +317,10 @@
     "f01s009-001": "7dfa2834a0e98f21b384871dc9a45bafed515cf6ed1cdc90bbd614c98505f36d",
     "f01s009-002": "c19ed65cc7d23f94e97875904b8cd262db340e40b8b491145be7ce5f8be80daf",
     "f01s009-003": "daf0e6961403a1b8e25e40f5cba3a5210f16ff811ca7533b68ac9198cbb98fee",
-    "f01s010-001": "16fd7664662f8850ce17f0f457d2bea7325cc04dc2b706bc2956a5582420b73c",
-    "f01s010-002": "f4760e3f1497219f28a121565b04392d72074065175da1b29b315cc0ba5e2618",
-    "f01s010-003": "3b46ebf34fda484c2a5d7a572cf37b449bbc59d26937d7b6606a73e3fc191ac0",
-    "f01s010-004": "3f45fb1cb281195036cd7c8b2d360a7dfab786af442899a82b0f040e41a413f8",
+    "f01s010-001": "4881da569b16dd874965797ae30912c14c252c77258dcf9952d57aea8ca05c2d",
+    "f01s010-002": "121b69bb73ad089260a36a2f7c9ef7f8fa963ba6300eb05b7382bc16d1ef497e",
+    "f01s010-003": "f5c9bf885fd79c6d4bef75aaab7aa667dd4f59838a41cec3f4a47a10d979f47f",
+    "f01s010-004": "4ddb95efc1efec40645a53b39315936e332520b0eb1aaff32e2bde4561e392c5",
     "f01s011-001": "c5aae93e0b59c8ea1e13278a902d0f968f2900bcb340f6e635a45864ddceafe1",
     "f01s011-002": "2ac43aaf5d5d87965f7a5a7c9e6732e6ec6f2a8e4dd743b54d50bc02ff854962",
     "f01s011-003": "bc175d75687bef850f96d28da9d974cfdddf61105c4a01ea49b8e069f76be546",
@@ -382,10 +346,10 @@
     "f01s014-001": "a5f37b4ca07ed70488f43f2168e93a6d1d5967353c21c6aec8dd0630950a3aee",
     "f01s014-002": "203e3a08855f4a388ba22d90542b489e06dc0a632dd34ca46319b65161e45153",
     "f01s014-003": "b3cdf3b8ba6b20d51b358f476fe13db48b7a878cedf2f7e7a2d9eaecacc86616",
-    "f01s014-004": "111c34ea4dc62624f3b2069806d44ad09fcf76fe7a4905fb78b4ca22ba53d86a",
-    "f01s014-005": "4608491f17159d40dadd5af507d59560a1936f1f3b9101fc47c33de66ccf442d",
-    "f01s014-006": "f3060d57b8e3d857ec718a0736c26b977bbefda0184b5b7ba3d0e0a88e322213",
-    "f01s014-007": "b972c630be024da7977340957b97bffaa969a4f72de89e653e3a3afa684d4d90",
+    "f01s014-004": "49c76189cb77339b526199f1afbca3ae777e25734c799a378a890b08d0e326f2",
+    "f01s014-005": "42c25fff27c19f4a69baff088a1120dc86953854ad6409c850b1b612b35348a0",
+    "f01s014-006": "dea42d6bdebc0d236e6178b50a9c359c2102e43a516ad545cd0908ef32de8a86",
+    "f01s014-007": "bdca967319d5991929b7f46ae4e158c504d58c3d797ad64ea9d8f6348d4f9fb4",
     "f01s014-008": "27e55a722a96bd975e3ceb62c0d0050f762abe4e5b505d4c8a91a5d9df779396",
     "f01s014-009": "be4912b7b91c6396905f51a0038eb62371be117525f219e9830095446fad3857",
     "f01s014-010": "4ec47d5c7a31837069da4a69ef4eb7f860b5b4ab3a59e6de01e5405b07adf538",
@@ -399,39 +363,39 @@
     "f01s016-003": "71c2ca7f581f701c5474d6b8090c4b4ccfd9f91bef54e7cf1fc3a9b346f17199",
     "f01s016-004": "bc29d50ca0e303f1fcb1eec005ea0c81d9b6997be0da790be68ad97cb9221293",
     "f01s016-005": "ca4c02d9123417cc5db63798662552976fbb96a4cbe578ca439da516d5b78aef",
-    "f01s017-001": "b2a8a312609deaffd11f1980aeb6308a54a9f68c0aedfb6f9f80445f7a4d5293",
-    "f01s017-002": "6be533ff2cc12c0579911ada2b3f43e74a2fe04ac6d387d2dd2cac06ae1a9f97",
-    "f01s017-003": "da93d1961bc41628e613baee12402fd4a0cc3b8fda0fbea63ccd7fbf7e63b47b",
+    "f01s017-001": "ed381b239351778928fbe6802d7d70c4b21124b7fe6a487d20fca74a73c16b9e",
+    "f01s017-002": "eb3710a50c54fa04d31886114baa09667280353ca4a5f0093d9437ac2ea68128",
+    "f01s017-003": "4920c93d11735ff64d9c67ab7a193e5aa9ed42b0ffa14f84e331cf103d168bf0",
     "f01s017-004": "621e464c33957fa2bb04ff0637fc1eae7bc490593492b9476b102de56764349c",
     "f01s017-005": "291d04d6da1a7864a680a299f94603af7e2ba253d1f5414a99e8ccbaa90e24e8",
     "f01s017-006": "19837e3237fcbacc2d8a3d8137c57051743356bf8ccfeb23a10ecc242047b005",
     "f01s017-007": "65fd9c7ac0a6e86c13bc9c42fe996a03ff3415d32e7a3ae1a1c92a6e41086567",
-    "f01s018-001": "785040966fd7812db147f6b459977b7fce4200a5a10cbc37994c451943199cb4",
-    "f01s018-002": "ef86938e3ba17a86d84ca78c987b8e8499fd6082ef8349038f0b4bb744d78e57",
-    "f01s018-003": "e76425c44bb1d98c3e1daea7e55a3c802b63b2fcb59e9284105f2fd1db7032ed",
+    "f01s018-001": "ef87a60dcbcc8cb356aa53166ccf55f2175c33289f84facc107ecf7735c28c60",
+    "f01s018-002": "a7f42f104da80e26d619876ecdd2d3057c1ed0d387828fc11857608a2abcbc9a",
+    "f01s018-003": "3e9431c0ef0fd6af7d4adf738b7b6d3bc6af2f6919065ca74d8bf08281309a0c",
     "f01s018-004": "fc90377227b220de563833996626ae9d625d1137e3c19da0bb64b3baa758464d",
     "f01s018-005": "6992608fb9f41c0f910513eca551e2ca17481484766e305ced01f9ca8b4d93cf",
     "f01s018-006": "29271a64b5f86c5ef301caf7733257d259362752bf313b7d3088125fbd3b1229",
     "f01s018-007": "5f6e2927f8dc39758b992fb813c3083f806ba4c8aec43e750006e5cc1feea1ae",
     "f01s018-008": "f676737cc8566b8085e6396fcc24f373e1f2dc2e8016ebaf864e99f0df331ff3",
-    "f01s019-001": "bcc9a64e2a785b393cb533547e4f61adcfe282ea0d46a63ee91e6e3d29e73bde",
-    "f01s019-002": "e5533592af0d05ed716a419feb62d6f491953d0eee1dfbf4cc6f04c44d116c91",
-    "f01s019-003": "ca630bd11485f708bfa907183e7a2198d03fa8e543073c0d385daf21e9e5fac4",
-    "f01s019-004": "b0e789c8cacb3e93dd7152f6d44b504604f8d0732803dd22ba533f61ed9e3076",
-    "f01s019-005": "5260ee2ca416c07d1314a5ec661f4f09a4eb033b948b95637293502e8d5f3fdd",
-    "f01s019-006": "4fc7d985c467b438b7f68b7627d7f2f8ac845a8760ce600d9531622b805ff8bb",
-    "f01s019-007": "4e10a0356e9a6a66832a621f28d4de7a7a2bb5246708e1ab6356452bd1592d75",
-    "f01s019-008": "052f3fdb770450f3ced37e9f6f92e6df4259873a66ea1e7cc31c6f8bb5915ac6",
+    "f01s019-001": "0780c120b0b110392ead0b6a8e928eb13c57324d462f7d0f705fb6d2e9f1eca9",
+    "f01s019-002": "f9eb73413bff2741022a29ddd9f9933383509a36ffbe479734ef4b2589672be2",
+    "f01s019-003": "47ba9e1c0e8387e96e37f28ab0400f8722c9eeb2702ddfff40aa146dfac3cff1",
+    "f01s019-004": "9247944c9ee610e2b36b9b5c3536c87f5704b3dae803f420af1bd8a3fbbc4a32",
+    "f01s019-005": "aab2ce1b4297dc94ffa0c525a2209b0fee57705e8f6b1072b3e9dacae37ba154",
+    "f01s019-006": "7bb11024c36cb3cd260608452dc4995d3ac85449b8f0badceb03da11aadb7628",
+    "f01s019-007": "5f18704a02207c6e68069ffda2dafbb5f380943ed65c8543468029cf0a3826b6",
+    "f01s019-008": "00d68e22f0a322191f0a8e8808a4125c68fac14f89e375d4831ef4f4c33f54da",
     "f01s020-001": "63fd48751647528076cf738b1fea79be1c0ca5be93dd14cacf1f087092824b5c",
     "f01s020-002": "a5b0ccf706f37b691d5422f27c656dfab89b5ef2389f0490f24cd76fcc08d427",
     "f01s020-003": "230815033560c59c0a23cbf25729580a3eca2f11428999f3a46fc152c9751973",
     "f01s020-004": "885165639d30d25213987921e91c087bc7aab21cc4c602aab9e073a878bb8bc1",
     "f01s020-005": "500d9348bfad0c025c283bd0ffdc4e575baa872d2c3fcf0289ee5b563d3d1f88",
     "f01s020-006": "4373dd7007de1dc720303ba848ab60a7bd2ab5bec3addf1530d398de0d5f575d",
-    "f01s021-001": "508e7c5c1504707450c981a27fc31cb538b397082f5269fdf350df6a68966384",
-    "f01s021-002": "fa8874145e7a84682b722ce585d85efec04e9f53b654464660c9c3cc1013d361",
-    "f01s021-003": "329343b224d39449df59ffca73e6f5bc1eb2be2d056504d3bf09a912408edb5a",
-    "f01s021-004": "1ce2d38a1ad9b1d020ea8af6889462330f7257c0bc25f6af6dd50fd0f0e00a3c",
+    "f01s021-001": "b3f2b75ae01dafb0be912a06454fd07cfde451145ea6ae78dda3ae3c73ebe52c",
+    "f01s021-002": "13578f50072d949169ca903ff575888a9fc85308df368d5ce8ac1c30b183875b",
+    "f01s021-003": "1f2721d6df248c02e28ff0c754d1ed419c4e8ccad377692974bb4b2fa40a1709",
+    "f01s021-004": "05348ac41107b764ac8ca0d23c4a5e2d104cf54a133f2417de44854c7c11af6c",
     "f01s021-005": "b8e12855d3a7eb7dc1c114051c2348faeeaebd4f2e66201ab29aed1773302171",
     "f01s021-006": "683b1831ca11c55bd33f8a96d38d2bc5fc5f21a2fff6ce14739aab2db90acefe",
     "f01s021-007": "4ffed90067219fe67082e0a61fa015db1c5161f622a226c125ad93b1e04f4256",
@@ -443,14 +407,14 @@
     "f01s022-004": "6d650e95da7f4ed36f4c1dde1f4d63d8b69072a4410e3c0aaeb5c8ffb7bfcdb8",
     "f01s022-005": "802592a0f01558a13340c21642268382f28419b47cb777916de3afd5fd736bf6",
     "f01s022-006": "a96f39f167d284d99be28b22f21ae146d95df881bb79db3f4f6329bf472b8c72",
-    "f01s023-001": "4306672a0f8900b5424787d7a31b64b1a39ee1181aff50895240c7780470b562",
-    "f01s023-002": "23dee41497df80b13649823c23ad430e6b5ca37e7c5b85a65f344e946df9f530",
-    "f01s023-003": "c158593ab5fe910a3942f156f1cfa464a453e61524ef54b376bff1a67d2ca563",
-    "f01s023-004": "7c3087619130564d19478f17710b5578e28d3c1e24000b7691ad9d5a7439acd7",
-    "f01s023-005": "d022886b11f1bf293c21a061701bee699b674dc58d4af28fe5df3fce71a535f5",
-    "f01s023-006": "f848594e1f007b6ed6fec1e640dee9e53f3c07f63cc5442c38b9db8c7f2d316b",
-    "f01s024-001": "e271f905241456a64766aa3d7b7f4f82af0e4e42a0b4aed96450a5c8e0291fb6",
-    "f01s024-002": "7e034b0d87d8be1873f03e1dcd8fb5dba31214b2b37dabafe6ec26e0e1ff8ec2",
+    "f01s023-001": "bc153e3f2e0108661817e73783c205e8ae13e8f1cb81d2ff5676e2416bc290b7",
+    "f01s023-002": "716f3e8ee3c69c1fc9706e37eaf2c835ef2981f7d883ab9b575ca248021433ff",
+    "f01s023-003": "ece4787dade126aaef9e0f6870b0d5d0981d9e4d65f84c337477cd29eaccd2b7",
+    "f01s023-004": "ae7f5862b43b6ccc0d918e5830b2b0a486b81e7e57e8a4cacff250a8acc6e053",
+    "f01s023-005": "6eeed4138c44c737691bc5d136c6b9f69ddc45b7fdd9746791f407e350df1a10",
+    "f01s023-006": "37d11380a13bc4184e65a63355037214ff7539aabc95f672c184a65e53918cdb",
+    "f01s024-001": "0748d8ba5748833c4cee2c6943320f19119bb2c17791194b28ad0ed301877344",
+    "f01s024-002": "9968a4434c88f8c5ff81fd1b79ed74053f20080432937235dcbea0649977471d",
     "f01s024-003": "7b5725bb2497f63cedefe65fd6be5108383a5be9ed99ba1539144be2dae7f83d",
     "f01s024-004": "0525ed502c0e443fd8fa20e00fb1418c8bafc3138da93a58aed3bc6fede694bf",
     "f01s024-005": "65a8e381bc2093abe3c17dedad9844d346aed35e7e1a22b4bc96e266145aab53",
@@ -458,24 +422,24 @@
     "f01s025-002": "d9de3278d9d1321431bb395e15f0fc178a0d2adfb9b931976a02af35f9e1dec4",
     "f01s025-003": "22014c74a237bed39cf9fed5f2854cc1bb6b4dd584dec06c2aabb21f9be369ba",
     "f01s025-004": "1ba3fa40dc35e3bafa0314e60986f2ec572be7f76c8df55c8daf858e955b4440",
-    "f01s025-005": "d005fe59c4696439f2934c48af68ec8c33db5018b60b66a1a904beac5c6c38a3",
-    "f01s025-006": "f83c0bfd34a0e98f46e93df2c9a45c54a00bfc8539c7eb3d4e438487850c566b",
-    "f01s025-007": "ad6826bffc52091bf98641bffbe343b55da4017489f83544ed00724b7cbef985",
-    "f01s025-008": "cc85625db8846f1bd375f5ffa1d7739cf1f9b5b35e0e136feb2bd88d0279625c",
-    "f01s025-009": "e47481b53d9001884d3926c4124ef988284093daca38d60d7459e95b397b809f",
-    "f01s025-010": "b59d0585d2605cd846531b74b46be7f765f11254aa0ed1cbafac2bf8025b2724",
-    "f01s026-001": "f33ceda297647f125f297f4f8f3245c0f338a48c6bd8fe078a04de24399db777",
-    "f01s026-002": "a25ae67c55002df285b48feaf45bd523cf1ed9b9fd77c10d0cab44d4bb0a5111",
-    "f01s026-003": "7cc134f33e963a7e79e50e0d93fcac1127b04123bab3eb1235cde90c5af264b0",
-    "f01s026-004": "b5671fff17ccd0ade5751dfb86c2bcf607921098f2586cd697bb814de0cba961",
-    "f01s026-005": "e489866592ac6bf013393c29e67f4f2a2fc17dcc28570697c4e112d52449ca7d",
-    "f01s027-001": "3246748c0d7e57ea547b5988aeeb18a9edf5d73a6fd17c5b0c469a3380f908fc",
-    "f01s027-002": "742743e079b00fe3824c4c16e65918afdc1d1cc72b9150d0f7802cea98e2a744",
-    "f01s027-003": "5c8c7ee7604fafb9ddb000fd4ae359bc9363b75d5141c91845c78535877a6074",
-    "f01s027-004": "a9196824aa6a57ee8509bbd76a1f3d0fe25a8489753f6ed77b002f12772a5034",
-    "f01s028-001": "a0ef6a3f22eb893a6e466f0ec1e1442a754aac30c39871aa767c27eea54759ca",
-    "f01s028-002": "3825b3050819728586ab8f63231b1b137731c93330db00bed7dfaff8b0a43a88",
-    "f01s028-003": "556654da0c31c3940bfda2b78b42c8f03722dc400ef30029aaaab163cb568892",
+    "f01s025-005": "c41d7db4d70e7a52537070c920fa13a3069e7c5949ea547e358b65fce8b55a35",
+    "f01s025-006": "14ff529e0301ed7be63d8a7835e3005f7e7ba91c5f272a8514f1cafd290da997",
+    "f01s025-007": "37b7f7267e896118f73011b0d8fe0808dc9f0a845cedd7856f2870521aa0e4da",
+    "f01s025-008": "47a9ed83942477a424798a398bab523af7d78e4e7435dfefa31eb33e2038f1a7",
+    "f01s025-009": "773b75c79acf943bafb4246cf843771a7455edc809f60681dfa0127c7a9910b3",
+    "f01s025-010": "8860a59a2e7a4b7930914f5ff08a0e4527aff3527f7a19eb55305f3a0eab67a1",
+    "f01s026-001": "65f99d15e475a26ecbff462a054c1e3751062a29075a97f7eb74d0db0151a8a4",
+    "f01s026-002": "15585d8de552f5da824239f9d88e7a8c259a29d74c93d6f133baaa16e0c42327",
+    "f01s026-003": "7700b96282820522c85519f3993c03c0b1ccc3db39b4271a3a29a30b73201654",
+    "f01s026-004": "03eec5dc4c3652f797f302f121935b38f25f33adaa7011804affe37230179352",
+    "f01s026-005": "a89392f00e438ba7f48fc52ded0d2aa9b8ddf151dcfa06004f31ae93569fa9fc",
+    "f01s027-001": "43178907cf3978d2cd6e88a0d7501ef4e44f7a2618074e694d441ac0762e55ef",
+    "f01s027-002": "7094df32e92bc8cc44576d605dafc47d6397ad5807c7d72b914e4f92c6ae66bb",
+    "f01s027-003": "e3c737e5fbf926ae55d3a40f1b70bea4a7a750ae44282581693903bc93977f2c",
+    "f01s027-004": "7cfd94307a5ea3a53f5587bd0a642b3a29f03334610c43767bba1aaf82942b20",
+    "f01s028-001": "eb74ad64715883827085ca20ddf804632f3f70a491f8278a02c9ead0c8dc5c63",
+    "f01s028-002": "78283f16f80675e18d9d3c0a36d6d885bd4406d627def74ba8741d90300fe58d",
+    "f01s028-003": "31b4142c2625781592a2c7fc75f20b33b9e9c5f51153a2bbbb4a5040216a88f5",
     "f01s028-004": "154a5f1f42a2c93c44a6511371c36f43534e17bd3a73c5ed865ce781c7587ea1",
     "f01s028-005": "0568f84d2a553b9f04e38c488c01e228300b4c467941919bf96c9b6d34fc7f72",
     "frame:author": "963b532c9dd5d04c3c98b2d089e51e41f7df4035267d6d691ced1ea0c9297f8b",
@@ -485,8 +449,8 @@
   "target": "film-01",
   "voice_medians": {
     "narrator": {
-      "level": -18.77,
-      "rate": 12.3
+      "level": -18.63,
+      "rate": 12.28
     }
   }
 }

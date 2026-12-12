@@ -5438,6 +5438,26 @@
     "modal_runs_issued": 1
   },
   {
+    "job_id": "narration-elevenlabs-b4986301-u1",
+    "title": "kabuliwala",
+    "month": "2026-12",
+    "units": 0,
+    "state": "settled",
+    "forecast_units": 0,
+    "edition_id": "x-text-kabuliwala",
+    "root": "kabuliwala"
+  },
+  {
+    "job_id": "narration-elevenlabs-9d3c32c4",
+    "title": "kabuliwala-en",
+    "month": "2026-12",
+    "units": 0,
+    "state": "settled",
+    "forecast_units": 0,
+    "edition_id": "x-text-kabuliwala-en",
+    "root": "kabuliwala-en"
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
