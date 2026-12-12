@@ -1,0 +1,25 @@
+{
+  "advisories": {
+    "f01s005-15": {
+      "candidate": 3,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    },
+    "f01s005-20": {
+      "candidate": 1,
+      "why": "gate needs review: face check did not run: model not loaded; hand check did not run: RuntimeError: hand model not loaded; period check did not run: ImportError: \nOwlv2ImageProcessorPil requires the scipy library but it was not found in your environment. You can install it with pip"
+    }
+  },
+  "choices": {
+    "f01s005-15": {
+      "candidate": 3,
+      "file": "stills/stills-thakurda-ownerfix-20261212b/f01s005-15--c3.png",
+      "sha256": "ff05890984d530c044a1b15078ce4911fa399ac9b2504849a22c7a435c7ed80a"
+    },
+    "f01s005-20": {
+      "candidate": 1,
+      "file": "stills/stills-thakurda-ownerfix-20261212b/f01s005-20--c1.png",
+      "sha256": "2128f88b00d3a0586e0c9dbd7c96d9e64ef9a0de6acf1ea8b413b6896d3f206c"
+    }
+  },
+  "job_id": "stills-thakurda-ownerfix-20261212b"
+}
