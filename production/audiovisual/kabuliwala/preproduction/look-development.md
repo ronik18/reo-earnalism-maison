@@ -213,5 +213,5 @@ about 9 images (cents on the stills route).
 - **O2 Clearance and rights file.** The owner approved the clearance in chat on 12 Dec 2026 (same words as O1). Gate G1
   still needs the owner's own `rights/source-rights.json`: the owner writes `basis`, `by`, `quote`, `at` and
   `input_sha256` (sources.md; Claude never fills them). Then `make ... --rights` opens the title root.
-- **O3** Mini's on-screen age as a bride (already pending in `depiction_rules.mini_bride`).
+- **O3 decided by the owner, 12 Dec 2026: the text's age.** Asked to choose between drawing the bride at the text's age (about 13) or as "a young girl" with no age stated, the owner chose "Text's age (Recommended)". The decorous framing of `depiction_rules.mini_bride` stands: red sari end over her head, eyes lowered, medium shots from the narrator's side only, no ceremony, no groom, never glamorised.
 - **O4** The anchor picks after step 3.
