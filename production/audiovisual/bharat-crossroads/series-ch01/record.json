@@ -408066,6 +408066,29 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-12T04:38:53.356034+00:00",
+      "detail": {
+        "by": "owner",
+        "candidates": 3,
+        "cu": 17.282,
+        "estimate_sha256": "4401d070f44576a192230aab5dd902270d84ced68f0086dc4505aaa3799f22af",
+        "figure_cu": 21.603,
+        "figure_usd": 15.6415,
+        "film": 1,
+        "quote": "Approve US$15.64 (Recommended) \u2014 owner's answer, 12 Dec 2026, to: Bharat Chapter 1 needs your OK on its film budget before any clip or music job runs: about US$15.64 on Modal. Approve?",
+        "reserve": {
+          "cu": 4.321,
+          "share": 0.25,
+          "usd": 3.1283
+        },
+        "takes": 2,
+        "usd": 12.5132,
+        "wan_res": "896x512"
+      },
+      "result": "owner_decided",
+      "stage": "film_estimate"
     }
   ],
   "ledger": "../../allowance-ledger.json",
