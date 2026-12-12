@@ -19,7 +19,7 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
-from PIL import Image
+from PIL import Image, ImageStat
 
 from eav import cli, colab_jobs, exchange, importer
 from eav.budget import MARGIN, Ledger
@@ -547,6 +547,182 @@ class EditImportTests(unittest.TestCase):
             importer.import_job(self.record, self.job, self.dl, self.ledger, 0.6)
         self.assertIn("f01s007-4--c2", str(caught.exception))
         self.assertFalse((self.record.root / "edit").exists())
+
+
+CANVAS = {"width": 720, "height": 1280, "mode": "outpaint"}
+OUTPAINT = ("Extend the scene upward and downward in the same flat cel style and the same light; "
+            "no new people, no text or lettering.")
+
+
+class EditCanvasBuildTests(unittest.TestCase):
+    """Portrait outpaint (owner 2026-12-12): an item's optional canvas makes a 9:16 picture of a landscape still."""
+    setUp = EditBuildTests.setUp
+    build, refused, payload, src = (EditBuildTests.build, EditBuildTests.refused, EditBuildTests.payload,
+                                    EditBuildTests.src)
+
+    def canvas_item(self, canvas=CANVAS, **over):
+        return item(**{"canvas": canvas, "refs": [], "instruction": OUTPAINT,
+                       "negative": "text, letters, extra people", **over})
+
+    def test_a_canvas_item_carries_its_canvas_and_the_outpaint_keep_text(self):
+        r = self.build(self.canvas_item(), item(key="f01s008-1", source={"job": BASE_JOB, "file": "f01s008-1.png"},
+                                                refs=[]))
+        job, _ = self.payload(r)
+        by_key = {i["key"]: i for i in job["items"]}
+        for c in (1, 2):
+            it = by_key[f"f01s007-4--c{c}"]
+            self.assertEqual(it["canvas"], {**CANVAS, "feather_px": colab_jobs.EDIT_CANVAS_FEATHER_PX})
+            self.assertEqual(colab_jobs.EDIT_CANVAS_FEATHER_PX, 24)
+            self.assertTrue(it["instruction"].startswith(OUTPAINT))
+            self.assertTrue(it["instruction"].endswith(colab_jobs.EDIT_OUTPAINT_KEEP))
+            self.assertNotIn(colab_jobs.EDIT_KEEP, it["instruction"])
+        plain = by_key["f01s008-1--c1"]   # an item without canvas is exactly as before
+        self.assertNotIn("canvas", plain)
+        self.assertTrue(plain["instruction"].endswith(colab_jobs.EDIT_KEEP))
+        self.assertEqual(sorted(plain), sorted(["key", "base", "candidate", "seed", "source", "source_job",
+                                                "source_file", "source_sha256", "refs", "instruction",
+                                                "negative", "steps", "true_cfg_scale"]))
+
+    def test_other_canvas_shapes_sizes_and_modes_are_refused(self):
+        for bad, words in ((dict(CANVAS, width=768, height=1344), ("9:16",)),      # 4:7 is 1.6% off 9:16
+                           (dict(CANVAS, width=1280, height=720), ("9:16",)),      # landscape
+                           (dict(CANVAS, width=722, height=1284), ("multiple of 16",)),
+                           (dict(CANVAS, width=864, height=1536), ("pixels",)),    # above one megapixel
+                           (dict(CANVAS, width=288, height=512), ("pixels",)),
+                           (dict(CANVAS, width=True), ("multiple of 16",)),
+                           (dict(CANVAS, mode="inpaint"), ("mode",)),
+                           (dict(CANVAS, scale=2), ("canvas must be",)),
+                           ({"width": 720, "height": 1280}, ("canvas must be",)),
+                           ([720, 1280], ("canvas must be",))):
+            with self.subTest(bad=bad):
+                self.refused(self.canvas_item(canvas=bad), words=words)
+        self.assertEqual(self.build(self.canvas_item(canvas=dict(CANVAS, width=768, height=1360)))["job_id"][:5],
+                         "edit-")   # 0.4% off 9:16 is inside the 1% tolerance
+
+    def test_a_canvas_item_still_refuses_more_than_two_refs(self):
+        ref = {"job": BASE_JOB, "file": "f01s008-1.png"}
+        self.refused(self.canvas_item(refs=[ref] * 3), words=("refs",))
+        job, _ = self.payload(self.build(self.canvas_item(refs=[ref] * 2)))
+        self.assertEqual(len(job["items"][0]["refs"]), 2)
+
+    def test_the_notebook_pads_generates_at_the_canvas_and_pastes_back_without_fit_back(self):
+        cells = self.src(self.build(self.canvas_item()))
+        for c in cells:
+            compile(c, "<cell>", "exec")
+        gen = next(c for c in cells if "decode_f32" in c and "paste_back(" in c)
+        self.assertIn("first = pad_to_canvas(src, (canvas[\"width\"], canvas[\"height\"]))", gen)
+        self.assertIn("width, height = canvas[\"width\"], canvas[\"height\"]", gen)
+        self.assertIn("latents = pipe(image=[first]", gen)
+        branch = gen[gen.index("    if canvas:\n        final ="):gen.index("    else:\n        final = fit_back")]
+        self.assertIn("paste_back(out, src, (width, height), canvas[\"feather_px\"])", branch)
+        self.assertNotIn("fit_back", branch)
+        self.assertNotIn("edit_size", gen[gen.index("    if canvas:   # portrait"):gen.index("    else:\n        first")])
+
+    def helpers(self):
+        return EditBuildTests.helpers(self)
+
+    def test_padding_fills_the_bands_with_a_dark_blur_and_keeps_the_source_in_the_centre(self):
+        ns = self.helpers()
+        self.assertEqual(ns["canvas_box"]((1344, 768), (720, 1280)), (0, 434, 720, 845))
+        src = Image.new("RGB", (1344, 768), (200, 160, 120))
+        for x in range(0, 1344, 96):   # some structure for the blur to spread
+            Image.Image.paste(src, (20, 40, 220), (x, 0, x + 48, 768))
+        padded = ns["pad_to_canvas"](src, (720, 1280))
+        self.assertEqual(padded.size, (720, 1280))
+        band = src.resize((720, 411), Image.LANCZOS)
+        self.assertEqual(padded.crop((0, 434, 720, 845)).tobytes(), band.tobytes())
+        top = ImageStat.Stat(padded.crop((0, 0, 720, 434)).convert("L"))
+        self.assertGreater(top.mean[0], 20)                                     # not black
+        self.assertLess(top.mean[0], ImageStat.Stat(band.convert("L")).mean[0])   # darker than the scene
+        self.assertLess(top.extrema[0][1] - top.extrema[0][0], 120)   # heavily blurred: no hard stripes
+
+    def test_paste_back_keeps_the_source_pixels_in_the_centre_and_the_model_in_the_bands(self):
+        ns = self.helpers()
+        src = Image.new("RGB", (1344, 768), (10, 200, 30))
+        gen = Image.effect_noise((720, 1280), 64).convert("RGB")
+        out = ns["paste_back"](gen, src, (720, 1280), 24)
+        self.assertEqual(out.size, (720, 1280))
+        band = src.resize((720, 411), Image.LANCZOS)
+        inner = (0, 434 + 24, 720, 845 - 24)
+        self.assertEqual(out.crop(inner).tobytes(), band.crop((0, 24, 720, 411 - 24)).tobytes())
+        self.assertEqual(out.crop((0, 0, 720, 434)).tobytes(), gen.crop((0, 0, 720, 434)).tobytes())
+        self.assertEqual(out.crop((0, 845, 720, 1280)).tobytes(), gen.crop((0, 845, 720, 1280)).tobytes())
+        mask = ns["band_mask"]((720, 1280), (0, 434, 720, 845), 24)
+        ramp = [mask.getpixel((5, 434 + i)) for i in range(26)]
+        self.assertEqual(ramp, sorted(ramp))   # rises over the feather, then stays at 255
+        self.assertTrue(0 < ramp[0] < 20 and ramp[23] > 240 and ramp[24] == 255)
+        with self.assertRaises(RuntimeError):   # never resized to fit: a wrong-size output is an error
+            ns["paste_back"](gen.resize((736, 1280)), src, (720, 1280), 24)
+
+    def test_a_live_local_retouch_of_a_picked_image_may_be_the_source(self):
+        folder = self.record.root / "stills" / "retouch"
+        folder.mkdir(parents=True)
+        fixed = png((60, 61, 62))
+        (folder / "f01s007-4--c2-1.png").write_bytes(fixed)
+        self.record.add_artifact("still_retouch", folder / "f01s007-4--c2-1.png",
+                                 {"key": "f01s007-4--c2", "target": "film-01", "source_job_id": CAND_JOB, "n": 1})
+        source = {"job": CAND_JOB, "file": "f01s007-4--c2-1.png"}
+        self.refused(self.canvas_item(key="f01s008-1", source=source), words=("another still",))
+        job, files = self.payload(self.build(self.canvas_item(source=source)))
+        self.assertEqual(job["items"][0]["source_sha256"], sha(fixed))
+        self.assertEqual(files[job["items"][0]["source"]], fixed)
+        self.record.event("retouch", "undone", {"path": "stills/retouch/f01s007-4--c2-1.png"})
+        with self.assertRaises(ValueError) as caught:   # a retired retouch is no longer a source
+            self.build(self.canvas_item(source=source))
+        self.assertIn("not a recorded image", str(caught.exception))
+
+
+class EditCanvasImportTests(unittest.TestCase):
+    build = EditBuildTests.build
+    download = EditImportTests.download
+
+    def setUp(self):
+        EditBuildTests.setUp(self)
+        self.dl = self.root / "download"
+        self.dl.mkdir()
+
+    def write(self, sizes: dict):
+        """Outputs of the given sizes and a COMPLETE manifest for them."""
+        files = {}
+        for n, size in sizes.items():
+            files[n] = png((len(n), 3, 4), size=size)
+            (self.dl / n).write_bytes(files[n])
+        (self.dl / "manifest.json").write_text(json.dumps({
+            "schema": "earnalism.audiovisual-outputs.v1", "job_id": self.job["job_id"],
+            "kind": "edit", "input_zip_sha256": sha(Path(self.job["inputs_zip"]).read_bytes()),
+            "model": {"repo": colab_jobs.EDIT_REPO}, "status": "COMPLETE",
+            "packages": {"diffusers": "0.37.0"}, "outputs": {n: sha(d) for n, d in files.items()}}))
+
+    def test_canvas_outputs_import_at_the_canvas_size_and_record_it(self):
+        self.job = self.build(item(canvas=CANVAS, refs=[]))
+        names = ["f01s007-4--c1.png", "f01s007-4--c2.png"]
+        self.write({n: (720, 1280) for n in names})
+        arts = importer.import_job(self.record, self.job, self.dl, self.ledger, 0.6)
+        want = {**CANVAS, "feather_px": 24}
+        self.assertEqual([a["meta"]["canvas"] for a in arts], [want, want])
+        self.assertEqual({a["kind"] for a in arts}, {"edit"})
+        ev = [e for e in Record.load(self.record.root).data["events"]
+              if e["stage"] == "import" and e["detail"].get("job_id") == self.job["job_id"]][-1]
+        self.assertEqual(ev["detail"]["canvas"], {n: want for n in names})
+
+    def test_a_canvas_item_at_the_source_size_is_held(self):
+        self.job = self.build(item(canvas=CANVAS, refs=[]))
+        self.write({"f01s007-4--c1.png": (720, 1280), "f01s007-4--c2.png": (64, 48)})
+        with self.assertRaises(ImportHeld) as caught:
+            importer.import_job(self.record, self.job, self.dl, self.ledger, 0.6)
+        self.assertIn("64x48, not 720x1280", str(caught.exception))
+        self.assertFalse((self.record.root / "edit").exists())
+        self.assertEqual(self.ledger._load()[-1]["state"], "reserved")
+
+    def test_without_canvas_only_the_source_size_imports(self):
+        self.job = self.build()
+        self.write({"f01s007-4--c1.png": (720, 1280), "f01s007-4--c2.png": (64, 48)})
+        with self.assertRaises(ImportHeld) as caught:
+            importer.import_job(self.record, self.job, self.dl, self.ledger, 0.6)
+        self.assertIn("720x1280, not 64x48 (its source still's size)", str(caught.exception))
+        self.write({"f01s007-4--c1.png": (64, 48), "f01s007-4--c2.png": (64, 48)})
+        arts = importer.import_job(self.record, self.job, self.dl, self.ledger, 0.6)
+        self.assertTrue(all("canvas" not in a["meta"] for a in arts))
 
 
 def run(*argv):

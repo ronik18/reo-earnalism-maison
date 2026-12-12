@@ -6,6 +6,7 @@ wan22 export archive and are verified by that tool's own import_export.
 Any mismatch raises ImportHeld and leaves files, record and ledger unchanged.
 """
 import hashlib
+import io
 import json
 import re
 import shutil
@@ -119,6 +120,51 @@ def _job_keys(inputs_zip, kind) -> list:
     if kind == "retouch":  # every retouched still also returns its <key>--mask for review
         keys += list(data.get("masks") or [])
     return keys
+
+
+def _edit_sizes(inputs_zip) -> dict:
+    """{item key: ((width, height), canvas or None)} of an edit job: a canvas item's output is the canvas size it
+    declared; every other item's output is its source still's size (the cell resizes it back with fit_back)."""
+    from PIL import Image
+    try:
+        with zipfile.ZipFile(inputs_zip) as z:
+            items = json.loads(z.read("job.json")).get("items") or []
+            sizes, out = {}, {}
+            for it in items:
+                canvas = it.get("canvas")
+                if canvas:
+                    out[it["key"]] = ((int(canvas["width"]), int(canvas["height"])), canvas)
+                    continue
+                if it["source"] not in sizes:
+                    with Image.open(io.BytesIO(z.read(it["source"]))) as im:
+                        sizes[it["source"]] = im.size
+                out[it["key"]] = (tuple(sizes[it["source"]]), None)
+            return out
+    except (OSError, KeyError, ValueError, TypeError, zipfile.BadZipFile) as e:
+        raise ImportHeld(f"cannot read the built job.json or its source stills: {e}") from None
+
+
+def _edit_check_sizes(present: dict, outputs: dict, inputs_zip) -> dict:
+    """Every edit output of a job item must be exactly its expected size; returns {output name: canvas} of the
+    canvas items' outputs (recorded with each file)."""
+    from PIL import Image
+    expected, canvases = _edit_sizes(inputs_zip), {}
+    for name in sorted(outputs):
+        key = Path(name).stem
+        if key not in expected:
+            continue
+        size, canvas = expected[key]
+        try:
+            with Image.open(present[name]) as im:
+                got = im.size
+        except OSError as e:
+            raise ImportHeld(f"cannot read edit output {name}: {e}") from None
+        if tuple(got) != size:
+            what = "the canvas it declared" if canvas else "its source still's size"
+            raise ImportHeld(f"edit output {name} is {got[0]}x{got[1]}, not {size[0]}x{size[1]} ({what})")
+        if canvas:
+            canvases[name] = canvas
+    return canvases
 
 
 def _depth_names(inputs_zip) -> list:
@@ -309,6 +355,7 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
                     if n.rsplit(".", 1)[0] + ".depth.png" not in outputs]
     if missing:
         raise ImportHeld(f"outputs miss job item(s): {', '.join(missing)}")
+    canvases = _edit_check_sizes(present, outputs, job["inputs_zip"]) if kind == "edit" else {}
     segments = _segment_seconds(job["inputs_zip"], manifest) if kind == "narration" else None
     staging = Path(tempfile.mkdtemp(dir=record.root, prefix=".import-"))
     try:
@@ -338,6 +385,8 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
         return dest / sub / final
 
     def meta_of(name):
+        if name in canvases:   # a portrait outpaint: the canvas it was made at travels with the file
+            return {**meta, "canvas": canvases[name]}
         if sfx_info is None or name == "sfx-licences.json":
             return meta
         rec = sfx_records[name]   # the sound's own licence basis and review flag travel with the file
@@ -354,6 +403,8 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     detail = {"model": model, "packages": packages, "input_zip_sha256": zip_sha}
     if sfx_info is not None:   # sounds whose title/description miss the query are imported but flagged for the owner
         detail.update(sfx_review=sfx_info["review"], sfx_missing=sfx_info["missing"])
+    if canvases:  # edit outputs made on a portrait canvas, by output file
+        detail["canvas"] = canvases
     if segments:  # multi-voice units: per-segment seconds for the truncation check (eav.qc)
         detail["segment_seconds"] = segments
     return artifacts, detail

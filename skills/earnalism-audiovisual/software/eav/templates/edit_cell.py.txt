@@ -9,7 +9,7 @@ os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 # --- helpers (pure PIL; unit-tested by the skill)
 import math
-from PIL import Image
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 
 def precision_for(vram_gib, bf16_from_gib, int8_from_gib):
@@ -38,6 +38,58 @@ def fit_back(image, size):
     """The model output resized back to exactly the source still's size (RGB)."""
     image = image.convert("RGB")
     return image if image.size == tuple(size) else image.resize(tuple(size), Image.LANCZOS)
+
+
+def canvas_box(src_size, canvas_size):
+    """Where the source sits on a portrait canvas: scaled to the canvas WIDTH and centred vertically.
+    Returns (left, top, right, bottom) of that centre band."""
+    (sw, sh), (cw, ch) = src_size, canvas_size
+    bh = min(ch, max(1, int(round(sh * cw / sw))))
+    top = (ch - bh) // 2
+    return 0, top, cw, top + bh
+
+
+def pad_to_canvas(src, canvas_size, blur_radius=48, darken=0.55):
+    """The model's input for an outpaint: the source scaled into the centre band, the empty bands above and
+    below filled with a heavily blurred, darkened stretch of the whole source (a neutral start, not black)."""
+    src = src.convert("RGB")
+    box = canvas_box(src.size, canvas_size)
+    band = src.resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS)
+    fill = src.resize(tuple(canvas_size), Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur_radius))
+    fill = ImageEnhance.Brightness(fill).enhance(darken)
+    fill.paste(band, box[:2])
+    return fill
+
+
+def band_mask(canvas_size, box, feather_px):
+    """An L mask of the centre band: 255 inside, ramping linearly to 0 over feather_px at its top and bottom
+    edges (a band that touches the canvas edge has no ramp there); 0 in the outpainted bands."""
+    cw, ch = canvas_size
+    left, top, right, bottom = box
+    mask = Image.new("L", (cw, ch), 0)
+    draw = ImageDraw.Draw(mask)
+    draw.rectangle([left, top, right - 1, bottom - 1], fill=255)
+    f = max(0, min(int(feather_px), (bottom - top) // 2))
+    for i in range(f):
+        v = int(round(255 * (i + 1) / (f + 1)))
+        if top > 0:
+            draw.line([(left, top + i), (right - 1, top + i)], fill=v)
+        if bottom < ch:
+            draw.line([(left, bottom - 1 - i), (right - 1, bottom - 1 - i)], fill=v)
+    return mask
+
+
+def paste_back(generated, src, canvas_size, feather_px):
+    """The canvas output: the model's picture at the canvas size (never resized back to the source) with the
+    source's own pixels pasted over the centre band through a feathered mask, so the middle stays the picked still."""
+    generated = generated.convert("RGB")
+    if generated.size != tuple(canvas_size):
+        raise RuntimeError("model output %dx%d is not the canvas %dx%d" % (generated.size + tuple(canvas_size)))
+    box = canvas_box(src.size, canvas_size)
+    band = src.convert("RGB").resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS)
+    layer = generated.copy()
+    layer.paste(band, box[:2])
+    return Image.composite(layer, generated, band_mask(canvas_size, box, feather_px))
 # --- end helpers
 
 
@@ -119,6 +171,9 @@ MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELIN
               "text_encoder_precision": "bf16", "vae_decode": "float32",
               "offload": "enable_model_cpu_offload", "output_size": "source size (LANCZOS)",
               "seconds_per_image": SECONDS}
+if any(i.get("canvas") for i in JOB["items"]):
+    MODEL_INFO["canvas_output"] = ("canvas items: generated at the canvas size (no fit_back); source scaled to the "
+                                   "canvas width, centred, its pixels pasted back over the centre band (feathered)")
 EXPECTED = [i["key"] + ".png" for i in JOB["items"]]
 last = 0.0  # seconds the previous candidate took; the next starts only if it fits (R25)
 for item in JOB["items"]:
@@ -126,19 +181,29 @@ for item in JOB["items"]:
         break
     started = time.time()
     src = IMAGES[item["source"]]
-    width, height = edit_size(*src.size)
+    canvas = item.get("canvas")
+    if canvas:   # portrait outpaint: the padded canvas is the picture to edit, generated at its own size
+        first = pad_to_canvas(src, (canvas["width"], canvas["height"]))
+        width, height = canvas["width"], canvas["height"]
+    else:
+        first = src
+        width, height = edit_size(*src.size)
     gen = torch.Generator("cpu").manual_seed(item["seed"])
     with torch.inference_mode():
-        latents = pipe(image=[src] + [IMAGES[r["member"]] for r in item["refs"]],
+        latents = pipe(image=[first] + [IMAGES[r["member"]] for r in item["refs"]],
                        prompt=item["instruction"], negative_prompt=item["negative"],
                        true_cfg_scale=item["true_cfg_scale"], guidance_scale=1.0,
                        num_inference_steps=item["steps"], width=width, height=height,
                        num_images_per_prompt=1, generator=gen, output_type="latent").images
     out = decode_f32(latents, width, height)
-    fit_back(out, src.size).save(OUT_DIR / (item["key"] + ".png"))
+    if canvas:
+        final = paste_back(out, src, (width, height), canvas["feather_px"])
+    else:
+        final = fit_back(out, src.size)
+    final.save(OUT_DIR / (item["key"] + ".png"))
     last = time.time() - started
     SECONDS[item["key"]] = round(last, 1)
-    print("wrote", item["key"], "%dx%d" % src.size, "(model %dx%d, %d steps)" % (width, height, item["steps"]),
+    print("wrote", item["key"], "%dx%d" % final.size, "(model %dx%d, %d steps)" % (width, height, item["steps"]),
           "in %.1f s per image" % last)
 if SECONDS:
     print("seconds per image: mean %.1f, max %.1f over %d images (forecast: rates.json edit s_per_step x steps)"
