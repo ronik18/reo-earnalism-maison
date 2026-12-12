@@ -1,0 +1,295 @@
+{
+  "artifacts": [
+    {
+      "bytes": 51208,
+      "kind": "source",
+      "meta": {
+        "revision_id": "r-1fd5a771f09df1f4"
+      },
+      "path": "source.json",
+      "sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871"
+    },
+    {
+      "bytes": 103497,
+      "kind": "plan",
+      "meta": {
+        "films": 1,
+        "series": false
+      },
+      "path": "plan.json",
+      "sha256": "3d56a9a05adcfa57eccf1e55fa622484d3ecf5d031f452c8eb84da60f2fbd05e"
+    }
+  ],
+  "created_at": "2026-12-12T08:49:48.286210+00:00",
+  "events": [
+    {
+      "at": "2026-12-12T08:49:48.288219+00:00",
+      "detail": {
+        "audio_rights_on_maison": false,
+        "slug": "kabuliwala",
+        "source_kind": "text"
+      },
+      "result": "ok",
+      "stage": "init"
+    },
+    {
+      "at": "2026-12-12T08:49:48.336093+00:00",
+      "detail": {
+        "jid": "f7565b78e8534018ad263216fc34ef15",
+        "mode": "real",
+        "replayed": true,
+        "run_id": "a6bcb3c94d08"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.337158+00:00",
+      "detail": {
+        "jid": "1f4f42053d7e4762a1e6de25922586cc",
+        "replayed": true
+      },
+      "result": "p3_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.338061+00:00",
+      "detail": {
+        "jid": "0405d5476c4a46a68c43e922c0bc2494",
+        "replayed": true
+      },
+      "result": "p4_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.338953+00:00",
+      "detail": {
+        "jid": "24ccf3fef7ff47abbc244878dae7e984",
+        "replayed": true
+      },
+      "result": "p5_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.339900+00:00",
+      "detail": {
+        "jid": "66d7ba04014d46b98c1f9b09290bb514",
+        "replayed": true
+      },
+      "result": "p6_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.340839+00:00",
+      "detail": {
+        "jid": "93014ff293754dbf8f4a3286cd076218",
+        "replayed": true,
+        "run_id": "a6bcb3c94d08",
+        "stage": "source",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.341751+00:00",
+      "detail": {
+        "jid": "a7721a4b4e0b48bda209a8e2095f1873",
+        "mode": "real",
+        "replayed": true,
+        "run_id": "6d12acbf2ed4"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.342892+00:00",
+      "detail": {
+        "adapter": "text",
+        "evidence_sha256": "774cd6bff1b29857d5076a2daead315757a8beadec1d1048ce72226b47927ad8",
+        "input_sha256": "1fd5a771f09df1f45f339dff32ce5caba8e7083d4d3b456c5af07606180a0fc6",
+        "jid": "d4129c524c3248629d19e45644b1934d",
+        "replayed": true,
+        "src_sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871"
+      },
+      "result": "source_adapted",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.343668+00:00",
+      "detail": {
+        "argv": [
+          "init",
+          "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/make/src.json",
+          "--root",
+          "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala",
+          "--slug",
+          "kabuliwala"
+        ],
+        "jid": "dae41aa95da54ca78161e18b70def246",
+        "replayed": true,
+        "run_id": "6d12acbf2ed4",
+        "stage": "init"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.344513+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "39e55f1cc4d844adb9d338867f5288c1",
+        "run_id": "6d12acbf2ed4",
+        "stage": "init"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.346457+00:00",
+      "detail": {
+        "argv": [
+          "plan",
+          "--root",
+          "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala"
+        ],
+        "jid": "7c757333ead741418a6c467b30e1430f",
+        "run_id": "6d12acbf2ed4",
+        "stage": "plan"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.625743+00:00",
+      "detail": {
+        "films": 1,
+        "flags": [],
+        "voice": "bn_arnav::story"
+      },
+      "result": "ok",
+      "stage": "plan"
+    },
+    {
+      "at": "2026-12-12T08:49:48.676620+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "8faf82060e454a4ebdef6b1cf9aaa941",
+        "run_id": "6d12acbf2ed4",
+        "stage": "plan"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.727003+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "treatment"
+        ],
+        "jid": "f05a925bea344830a6fa575458a50467",
+        "run_id": "6d12acbf2ed4",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.740475+00:00",
+      "detail": {
+        "bound": {
+          "packs": {
+            "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+            "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+            "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+            "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+            "political-history-documentary": "c894fb7e04aba88c3d36eba99035aa616ec1d3e55d851055e3ae813cd2af5b55",
+            "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+          },
+          "source": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871"
+        },
+        "jid": "925fc696ad4c498585aa73933049300a",
+        "sha256": "99139c69b37b5265707153d11011e88ef45ef60d3bf0c6231d91f3f9b83c6ac2",
+        "slot": "treatment"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.748321+00:00",
+      "detail": {
+        "bound": {
+          "treatment": "99139c69b37b5265707153d11011e88ef45ef60d3bf0c6231d91f3f9b83c6ac2"
+        },
+        "jid": "3795f8fd7d3c49e6acf1e20e4c235bc4",
+        "sha256": "8b4f5daffe7eea4b19f8ae9aa796fba1cff585bd1bbf9703d60e2310535c31ca",
+        "slot": "style_pack"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.749543+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "985a46bef6bc4303bdaa9dc84bc536b3",
+        "run_id": "6d12acbf2ed4",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:49:48.797097+00:00",
+      "detail": {
+        "jid": "c0b4ec478eca471cb92018b5cf449924",
+        "run_id": "6d12acbf2ed4",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
+    }
+  ],
+  "ledger": "../allowance-ledger.json",
+  "schema": "earnalism.audiovisual_record.v1",
+  "source": {
+    "adapter": {
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/rights/source-rights.json",
+      "id": "text",
+      "input_path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/input/kabuliwala.bn.md",
+      "input_sha256": "1fd5a771f09df1f45f339dff32ce5caba8e7083d4d3b456c5af07606180a0fc6",
+      "version": "1"
+    },
+    "clearance": {
+      "at": "2026-12-12T08:49:27Z",
+      "basis": "public_domain",
+      "by": "the owner (file written by Claude on the owner's explicit instruction in chat, 12 Dec 2026)",
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/rights/source-rights.json",
+      "evidence_sha256": "774cd6bff1b29857d5076a2daead315757a8beadec1d1048ce72226b47927ad8",
+      "ignored_regions": [],
+      "input_sha256": "1fd5a771f09df1f45f339dff32ce5caba8e7083d4d3b456c5af07606180a0fc6",
+      "policy_sha256": "009c26e276a01a4572e367babbc98b748dcda2c692733403f9c3c9eaeb2d583b",
+      "regions": [
+        "IN",
+        "US",
+        "GB",
+        "SG",
+        "PH",
+        "TH"
+      ],
+      "schema": "eav.source-clearance/1"
+    },
+    "content_sha256": "f3be304d48ff735f7350f076101915ad1d68fb1fbd05e28f7b8d5430791d756f",
+    "edition_id": "x-text-kabuliwala",
+    "export_sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871",
+    "language": "bn",
+    "public_domain_evidence": true,
+    "revision_id": "r-1fd5a771f09df1f4",
+    "rights": {},
+    "state": "adapted"
+  },
+  "title_caps": "../title-caps.json",
+  "title_slug": "kabuliwala"
+}

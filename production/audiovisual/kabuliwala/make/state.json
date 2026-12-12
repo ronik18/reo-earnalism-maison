@@ -2,9 +2,13 @@
   "edition_id": "x-text-kabuliwala",
   "gates": {
     "G1": {
-      "evidence": null,
+      "evidence": {
+        "at": "2026-12-12T08:49:48.342892+00:00",
+        "result": "source_adapted",
+        "stage": "make"
+      },
       "standing": false,
-      "status": "waiting"
+      "status": "passed"
     },
     "G2": {
       "evidence": null,
@@ -35,8 +39,20 @@
   "inputs": {
     "cast": null,
     "score_arc": null,
-    "style_pack": null,
-    "treatment": null
+    "style_pack": {
+      "path": "make/inputs/style-pack.json",
+      "schema": "eav.style-pack-choice/1",
+      "sha256": "8b4f5daffe7eea4b19f8ae9aa796fba1cff585bd1bbf9703d60e2310535c31ca",
+      "status": "proposed",
+      "version": "1"
+    },
+    "treatment": {
+      "path": "make/inputs/treatment.json",
+      "schema": "eav.treatment/1",
+      "sha256": "99139c69b37b5265707153d11011e88ef45ef60d3bf0c6231d91f3f9b83c6ac2",
+      "status": "proposed",
+      "version": "1"
+    }
   },
   "langs": [
     {
@@ -47,12 +63,18 @@
     }
   ],
   "mode": "real",
-  "quote": null,
-  "run_id": "a6bcb3c94d08",
+  "quote": {
+    "basis": "provisional",
+    "complete": false,
+    "decided_sha256": null,
+    "path": "make/quote.json",
+    "sha256": "fcfbc5cec3a7d97d100122f79f6284fae2200e60fb81031ca61a5a153d2f0a4f"
+  },
+  "run_id": "6d12acbf2ed4",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
-      "evidence_path": null,
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/rights/source-rights.json",
       "id": "text",
       "input_path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/input/kabuliwala.bn.md",
       "input_sha256": "1fd5a771f09df1f45f339dff32ce5caba8e7083d4d3b456c5af07606180a0fc6",
@@ -60,14 +82,14 @@
     },
     "kind": "text",
     "language": "bn",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/input/kabuliwala.bn.md",
+    "path": "source.json",
     "rights": {
-      "basis": null,
-      "public_domain_evidence": false
+      "basis": "public_domain",
+      "public_domain_evidence": true
     },
-    "sha256": "1fd5a771f09df1f45f339dff32ce5caba8e7083d4d3b456c5af07606180a0fc6"
+    "sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871"
   },
-  "stage": "source",
+  "stage": "quote",
   "stages": {
     "film": {
       "at": null,
@@ -76,10 +98,10 @@
       "status": "pending"
     },
     "init": {
-      "at": null,
-      "attempts": 0,
-      "run_id": null,
-      "status": "pending"
+      "at": "2026-12-12T08:49:48.344513+00:00",
+      "attempts": 1,
+      "run_id": "6d12acbf2ed4",
+      "status": "done"
     },
     "narration": {
       "at": null,
@@ -88,10 +110,10 @@
       "status": "pending"
     },
     "plan": {
-      "at": null,
-      "attempts": 0,
-      "run_id": null,
-      "status": "pending"
+      "at": "2026-12-12T08:49:48.676620+00:00",
+      "attempts": 1,
+      "run_id": "6d12acbf2ed4",
+      "status": "done"
     },
     "publish": {
       "at": null,
@@ -100,16 +122,16 @@
       "status": "pending"
     },
     "quote": {
-      "at": null,
-      "attempts": 0,
-      "run_id": null,
-      "status": "pending"
+      "at": "2026-12-12T08:49:48.749543+00:00",
+      "attempts": 1,
+      "run_id": "6d12acbf2ed4",
+      "status": "waiting"
     },
     "source": {
       "at": null,
       "attempts": 0,
       "run_id": null,
-      "status": "waiting"
+      "status": "done"
     },
     "voice_listen": {
       "at": null,
@@ -125,11 +147,12 @@
     }
   },
   "title_slug": "kabuliwala",
-  "updated_at": "2026-12-12T04:43:30.753359+00:00",
+  "updated_at": "2026-12-12T08:49:48.788877+00:00",
   "waiting": {
-    "gate": "G1",
-    "next": "The owner writes the rights evidence as an eav.source-rights/1 file at /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/make/rights/kabuliwala.json (basis, by, quote, at, input_sha256 1fd5a771f09df1f45f339dff32ce5caba8e7083d4d3b456c5af07606180a0fc6, a status for every region IN, US, GB, SG, PH, TH, the evidence files; see references/sources.md), then re-run python3 -m eav.cli make /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/input/kabuliwala.bn.md --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --langs bn --slug kabuliwala --source-lang bn --rights /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/make/rights/kabuliwala.json; make never writes it or infers a basis (no rights evidence: the owner writes an eav.source-rights/1 file and passes it with --rights (see references/sources.md))",
+    "gate": null,
+    "input": "treatment",
+    "next": "The owner confirms the treatment and its style pack in one step: make proposes no style pack (none cleared the margin), so the owner chooses one; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot treatment+style_pack, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot treatment+style_pack --record --sha 8fe045551263e89bde1ee09baaf4134aeb793d6a238d17b63a25011d5798d450 --by <owner> --quote \"<the owner's words>\" --choose <classic-literature|fable|history|interview-prep|political-history-documentary|science-explainer>",
     "on": "owner",
-    "stage": "source"
+    "stage": "quote"
   }
 }
