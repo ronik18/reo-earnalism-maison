@@ -1,0 +1,17 @@
+{
+  "colab_units": 0.0,
+  "gpu": "A100-80GB",
+  "inputs": {
+    "bytes": 5827504,
+    "key": "media/sha256/3f/3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463.zip",
+    "sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463"
+  },
+  "job_id": "edit-thakurda-shorts-a2-portrait",
+  "pending_run_id": "edit-thakurda-shorts-a2-portrait#1",
+  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-shorts-a2-portrait/run-1/",
+  "requested_at": "2026-12-12T06:05:55+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "requested",
+  "title_root": "production/audiovisual/thakurda",
+  "worst_case_usd": 9.0236
+}

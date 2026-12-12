@@ -301176,6 +301176,4371 @@
       },
       "path": "jobs/film-clips-thakurda-depth-redo9/film_clips.ipynb",
       "sha256": "76389be99115712210e162dafd07c2c2326ae4d3c22e5c4cae45e19067a2fdfd"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s001-arc/inputs.zip",
+        "job_id": "music-f01s001-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s001-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s001-arc/build-manifest.json",
+      "sha256": "16e20312060ae34c1d046384068f9f1acb09e9281379671780b362a3cdeec9f4"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s002-arc/inputs.zip",
+        "job_id": "music-f01s002-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s002-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s002-arc/build-manifest.json",
+      "sha256": "de3d7764daef59aa864dd62ca23b8a9ea0942568e6ec4db72048ae5b3b72987b"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s003-arc/inputs.zip",
+        "job_id": "music-f01s003-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s003-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s003-arc/build-manifest.json",
+      "sha256": "b68e095ec8e466b4aaa262d6b09fd87b767b3527861f4fabd1e3fb92d082e235"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s005-arc/inputs.zip",
+        "job_id": "music-f01s005-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s005-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s005-arc/build-manifest.json",
+      "sha256": "c03f1a21b57cfccd3d57ecd10845898668089b23cf783357e21c55e36c2b5623"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s006-arc/inputs.zip",
+        "job_id": "music-f01s006-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s006-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s006-arc/build-manifest.json",
+      "sha256": "1f0b3a0c3bcdd8494c93af690fd477f0355b64e606c8c3098214473420722fdc"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s007-arc/inputs.zip",
+        "job_id": "music-f01s007-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s007-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s007-arc/build-manifest.json",
+      "sha256": "e07ff1f628be56c27537c8573ed5ff0e1626f733a25faffc155a09841bf3001e"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s008-arc/inputs.zip",
+        "job_id": "music-f01s008-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s008-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s008-arc/build-manifest.json",
+      "sha256": "0c51dda8f8c2fb7f2a8f02039d66778f5b074fdbad1d31dd470a05d10332bc06"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s009-arc/inputs.zip",
+        "job_id": "music-f01s009-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s009-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s009-arc/build-manifest.json",
+      "sha256": "9dc8550e900fd398bea58f0be3681624b00ec87214a080d95272bed50102f57f"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s010-arc/inputs.zip",
+        "job_id": "music-f01s010-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s010-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s010-arc/build-manifest.json",
+      "sha256": "79231d7cb66db56c8b149e50fe366c2f23d8b226209613a228cae47cbe422a70"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s012-arc/inputs.zip",
+        "job_id": "music-f01s012-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s012-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s012-arc/build-manifest.json",
+      "sha256": "5249d4dc813a4c3fa29f77fe5fe972ec12c38a6584cd37ffd651efbe121fbd1f"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s013-arc/inputs.zip",
+        "job_id": "music-f01s013-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s013-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s013-arc/build-manifest.json",
+      "sha256": "e47e871f9c1baa42ad84805fc7fea97aeb0ea271975ad6e6909124291ba13631"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s014-arc/inputs.zip",
+        "job_id": "music-f01s014-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s014-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s014-arc/build-manifest.json",
+      "sha256": "ee278df41a2974bb8fb22bcdb93e06c9d3afe172e0ca1c326c0d3ce067cb4d7c"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s015-arc/inputs.zip",
+        "job_id": "music-f01s015-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s015-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s015-arc/build-manifest.json",
+      "sha256": "50e2ad44a2db2a12e770099a470c3960422f6e1c6f748cf2dccc049a77dd163b"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s016-arc/inputs.zip",
+        "job_id": "music-f01s016-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s016-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s016-arc/build-manifest.json",
+      "sha256": "ead66f26cb4bb56f7bf73da53a23c1cee1777265019205ef11a5ff41f00ce69f"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s018-arc/inputs.zip",
+        "job_id": "music-f01s018-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s018-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s018-arc/build-manifest.json",
+      "sha256": "a4311948b92fcba303a004dbb2b67305fdfd76ff35ff8d9e9c6ccbda67d3fef6"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s019-arc/inputs.zip",
+        "job_id": "music-f01s019-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s019-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s019-arc/build-manifest.json",
+      "sha256": "9f095acb385b7947b569c7d131bdf445a1f9aa4297aecad7ac0f8ee7b3c61744"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s020-arc/inputs.zip",
+        "job_id": "music-f01s020-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s020-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s020-arc/build-manifest.json",
+      "sha256": "665c291459dc47715d09bc0877e5f3336e36273cd60e7db1b5f00e2127dc130f"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s021-arc/inputs.zip",
+        "job_id": "music-f01s021-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s021-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s021-arc/build-manifest.json",
+      "sha256": "0490063c811a30a06748ea345a52b510885e52a1789b48555fb03cbf2e07767d"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s022-arc/inputs.zip",
+        "job_id": "music-f01s022-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s022-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s022-arc/build-manifest.json",
+      "sha256": "265c76ceab953b75c69db3be651177c8b6b4c513c4d2fc5819e4885f2e80327d"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s023-arc/inputs.zip",
+        "job_id": "music-f01s023-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s023-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s023-arc/build-manifest.json",
+      "sha256": "7336b99fc4c4cc2894f2a9028e0d8ba428d0bff84dd25778c8183f354d92fe00"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s024-arc/inputs.zip",
+        "job_id": "music-f01s024-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s024-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s024-arc/build-manifest.json",
+      "sha256": "a6b097c94d95528e4b85a36516e0a5e7aefa90c274b45bbacc67aa277e6681d6"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s025-arc/inputs.zip",
+        "job_id": "music-f01s025-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s025-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s025-arc/build-manifest.json",
+      "sha256": "0888ec82493499fa17b9459cdf3e212d79bd0f65f24af2e18aa028f765f1083b"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s026-arc/inputs.zip",
+        "job_id": "music-f01s026-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s026-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s026-arc/build-manifest.json",
+      "sha256": "1439b06c2bb22e08e0a137628722b59526fa0e0d91d3d892dde41514f2550245"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s027-arc/inputs.zip",
+        "job_id": "music-f01s027-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s027-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s027-arc/build-manifest.json",
+      "sha256": "3648cc032bf36666d469893aa8911842b1fbfd0b5898fbe2ae5e465b58f98353"
+    },
+    {
+      "bytes": 475,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0,
+        "inputs_zip": "jobs/music-f01s028-arc/inputs.zip",
+        "job_id": "music-f01s028-arc",
+        "job_kind": "music",
+        "manifest": "jobs/music-f01s028-arc/build-manifest.json",
+        "month": "2026-12",
+        "route": "local"
+      },
+      "path": "jobs/music-f01s028-arc/build-manifest.json",
+      "sha256": "8a67ccf7ac889407eb58ddb698108004510ea54080bf1ad6c98fb4b9c582def6"
+    },
+    {
+      "bytes": 11835308,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "7aa835f0f07e64672f491d70eca045eb3c7b093ff619cecff41ff1860576b9f8",
+        "job_id": "music-f01s001-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s001-arc/f01s001-drone-743548109.wav",
+      "sha256": "15cc96a439dd854ab2df02e032cce0da605f5d3d98df41ae355e671b577513fc"
+    },
+    {
+      "bytes": 11835308,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "7aa835f0f07e64672f491d70eca045eb3c7b093ff619cecff41ff1860576b9f8",
+        "job_id": "music-f01s001-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s001-arc/f01s001-phrase-743548111.wav",
+      "sha256": "623edd487ffeb671c16c3bd23446e63e706f6e78d048f883bac5acea48abf589"
+    },
+    {
+      "bytes": 11835308,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "7aa835f0f07e64672f491d70eca045eb3c7b093ff619cecff41ff1860576b9f8",
+        "job_id": "music-f01s001-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s001-arc/f01s001-solo-743548110.wav",
+      "sha256": "0d050a6c47cd73449e23ee3667512f06b674b2ff4c61f2e346a0e963d3ab8b2b"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "7aa835f0f07e64672f491d70eca045eb3c7b093ff619cecff41ff1860576b9f8",
+        "job_id": "music-f01s001-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s001-arc/licences.json",
+      "sha256": "55105697faface50f77842cfff33289f6036e894867f8f753737038cd318ac09"
+    },
+    {
+      "bytes": 10320428,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "6cae47ed496f5a77eaef5ed151bd44cab2c4d58bea82beac1e77993a89ec117b",
+        "job_id": "music-f01s002-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s002-arc/f01s002-drone-743548109.wav",
+      "sha256": "c9ff4cb061a660995b20e585a9fbaa8fb0e95c47dc623ebf968268b3c3481c90"
+    },
+    {
+      "bytes": 10320428,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "6cae47ed496f5a77eaef5ed151bd44cab2c4d58bea82beac1e77993a89ec117b",
+        "job_id": "music-f01s002-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s002-arc/f01s002-phrase-743548111.wav",
+      "sha256": "62a92b68f4191cc538ac28f260552ec1443a07373ccaa2dc80054c12133ed90e"
+    },
+    {
+      "bytes": 10320428,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "6cae47ed496f5a77eaef5ed151bd44cab2c4d58bea82beac1e77993a89ec117b",
+        "job_id": "music-f01s002-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s002-arc/f01s002-solo-743548110.wav",
+      "sha256": "ca3bda448c15255fd52558770dd0d0e0e2b282856ee34a12651857d278adf9c9"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "6cae47ed496f5a77eaef5ed151bd44cab2c4d58bea82beac1e77993a89ec117b",
+        "job_id": "music-f01s002-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s002-arc/licences.json",
+      "sha256": "7558ca45756cc895fb6325cba19463db3b795f40816edc99939b7e54cc39efca"
+    },
+    {
+      "bytes": 13372460,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e184459b282222976f5de77949bd40e5e88a23f8a40cf8c54b0dc9bf40c906c5",
+        "job_id": "music-f01s003-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s003-arc/f01s003-drone-743548109.wav",
+      "sha256": "ca87853ba68493e5c5140990b43b7a4a026569fac074dcd87bea4b88691253db"
+    },
+    {
+      "bytes": 13372460,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e184459b282222976f5de77949bd40e5e88a23f8a40cf8c54b0dc9bf40c906c5",
+        "job_id": "music-f01s003-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s003-arc/f01s003-phrase-743548111.wav",
+      "sha256": "9409235aa897adbc5660d60d93c0d8e76f8638fde420ccc7328337be8a45f96a"
+    },
+    {
+      "bytes": 13372460,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e184459b282222976f5de77949bd40e5e88a23f8a40cf8c54b0dc9bf40c906c5",
+        "job_id": "music-f01s003-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s003-arc/f01s003-solo-743548110.wav",
+      "sha256": "186d19a65468d2b61681282c643009efc8b38d2e5b503b74af8a7acb92b7793b"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e184459b282222976f5de77949bd40e5e88a23f8a40cf8c54b0dc9bf40c906c5",
+        "job_id": "music-f01s003-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s003-arc/licences.json",
+      "sha256": "6826f01d7167e4da938559a31f8cd0f12b09d2f6f2cd9d4886a362390f46764a"
+    },
+    {
+      "bytes": 17393132,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bfe880172979c14bfb4664da2590d272ee954fcf86f4a7acf88b5cb270da0f1f",
+        "job_id": "music-f01s005-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s005-arc/f01s005-drone-743548109.wav",
+      "sha256": "c6c288978745faa0ed1a94f2ab7dfd58cbb30a237098a34c615e6043b46d5bad"
+    },
+    {
+      "bytes": 17393132,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bfe880172979c14bfb4664da2590d272ee954fcf86f4a7acf88b5cb270da0f1f",
+        "job_id": "music-f01s005-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s005-arc/f01s005-phrase-743548111.wav",
+      "sha256": "7e5ff2cdde72e3dba13ba39196305ecaf391308415148b3a69ba881f5f565330"
+    },
+    {
+      "bytes": 17393132,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bfe880172979c14bfb4664da2590d272ee954fcf86f4a7acf88b5cb270da0f1f",
+        "job_id": "music-f01s005-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s005-arc/f01s005-solo-743548110.wav",
+      "sha256": "f944f8a5c62c18a7b2af29d52211352299e09228bb3efacedf2982fbd7b5951e"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bfe880172979c14bfb4664da2590d272ee954fcf86f4a7acf88b5cb270da0f1f",
+        "job_id": "music-f01s005-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s005-arc/licences.json",
+      "sha256": "d234111904c2d44c5de7aa69cf9b4b0785cb99e60ed20bef80e13f25dcbf20f6"
+    },
+    {
+      "bytes": 8027564,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "d9e06e50576000b013712aa75c43d1cec026b58aa1ae52112d09d76dd66a5566",
+        "job_id": "music-f01s006-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s006-arc/f01s006-drone-743548109.wav",
+      "sha256": "e45d2874615c96ff6e9679753ce935e6528901a226bb60676df2c304d7cd7317"
+    },
+    {
+      "bytes": 8027564,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "d9e06e50576000b013712aa75c43d1cec026b58aa1ae52112d09d76dd66a5566",
+        "job_id": "music-f01s006-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s006-arc/f01s006-phrase-743548111.wav",
+      "sha256": "4dde6da4b788fa564a28176639f6aa239f2d98940799019bba3e90fcb31dfa9d"
+    },
+    {
+      "bytes": 8027564,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "d9e06e50576000b013712aa75c43d1cec026b58aa1ae52112d09d76dd66a5566",
+        "job_id": "music-f01s006-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s006-arc/f01s006-solo-743548110.wav",
+      "sha256": "79ba139143d847fb983e684e3a5226f846538cae480bc2c0e2b2684ba48f8f77"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "d9e06e50576000b013712aa75c43d1cec026b58aa1ae52112d09d76dd66a5566",
+        "job_id": "music-f01s006-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s006-arc/licences.json",
+      "sha256": "e44668c505c06027d083105f3a6f79e2e9dbecb53bb6023ea5071a480d5b8004"
+    },
+    {
+      "bytes": 9137132,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "28ddbb404c7144f329194ab94ced8fc43f970a3874d428e126b4b1f657a49310",
+        "job_id": "music-f01s007-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s007-arc/f01s007-drone-743548109.wav",
+      "sha256": "e967d2489c26ac60726ffce441274ec7192ffda6dc7f7c5dd7ae6d3348b2c5d1"
+    },
+    {
+      "bytes": 9137132,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "28ddbb404c7144f329194ab94ced8fc43f970a3874d428e126b4b1f657a49310",
+        "job_id": "music-f01s007-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s007-arc/f01s007-phrase-743548111.wav",
+      "sha256": "71b0ae10df010d2873b92d02119b118ef77a720df34fb0e044b36f9db1cfd435"
+    },
+    {
+      "bytes": 9137132,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "28ddbb404c7144f329194ab94ced8fc43f970a3874d428e126b4b1f657a49310",
+        "job_id": "music-f01s007-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s007-arc/f01s007-solo-743548110.wav",
+      "sha256": "bf88a866b7c49dbcd98e2e32f7de966e6ff4ccd13e045cfbeb01413e307ac9c5"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "28ddbb404c7144f329194ab94ced8fc43f970a3874d428e126b4b1f657a49310",
+        "job_id": "music-f01s007-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s007-arc/licences.json",
+      "sha256": "82911ef7e703daacda68a7f948a75f4a1db620e2111e9e360eee1640c8cdd256"
+    },
+    {
+      "bytes": 8335148,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c16cebaff94294fabb6ce44788ed29558fa0efae6fda94fbfb1f515934421396",
+        "job_id": "music-f01s008-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s008-arc/f01s008-drone-743548109.wav",
+      "sha256": "45a158dcb4ac125798a44b6c7107a7e5db09956de6eb08d24befdde3ccd565bb"
+    },
+    {
+      "bytes": 8335148,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c16cebaff94294fabb6ce44788ed29558fa0efae6fda94fbfb1f515934421396",
+        "job_id": "music-f01s008-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s008-arc/f01s008-phrase-743548111.wav",
+      "sha256": "d85948b93b8e5d746d2a83f9c3eb41712ecf5336e6406718fc64c0812f3d6d5b"
+    },
+    {
+      "bytes": 8335148,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c16cebaff94294fabb6ce44788ed29558fa0efae6fda94fbfb1f515934421396",
+        "job_id": "music-f01s008-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s008-arc/f01s008-solo-743548110.wav",
+      "sha256": "964eab7c51f160aefa617a8e58f72e71c6ae8812e16a490c603486d4736d4586"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c16cebaff94294fabb6ce44788ed29558fa0efae6fda94fbfb1f515934421396",
+        "job_id": "music-f01s008-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s008-arc/licences.json",
+      "sha256": "86cdd91c30ee7b62ba8b1919ecf04588e2cd81a04832bb30f58509259b0b0e27"
+    },
+    {
+      "bytes": 10103468,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "76810b56fd98c9a8871017fdbb1f120e36f92f9a03b40e639ddb8c7b6d013d2c",
+        "job_id": "music-f01s009-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s009-arc/f01s009-drone-743548109.wav",
+      "sha256": "492bc7f62cd334f36d222abd2d394b72803dcde278cff624ffa03d565355ce4a"
+    },
+    {
+      "bytes": 10103468,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "76810b56fd98c9a8871017fdbb1f120e36f92f9a03b40e639ddb8c7b6d013d2c",
+        "job_id": "music-f01s009-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s009-arc/f01s009-phrase-743548111.wav",
+      "sha256": "d180df0713d8831e0fc79f333894d5d76cbd283e403ba187d4afe8d4b466d5a2"
+    },
+    {
+      "bytes": 10103468,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "76810b56fd98c9a8871017fdbb1f120e36f92f9a03b40e639ddb8c7b6d013d2c",
+        "job_id": "music-f01s009-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s009-arc/f01s009-solo-743548110.wav",
+      "sha256": "7beab79a153558824953e36e15d611bf19cd50c2a4674d7a3276b84a85a28f71"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "76810b56fd98c9a8871017fdbb1f120e36f92f9a03b40e639ddb8c7b6d013d2c",
+        "job_id": "music-f01s009-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s009-arc/licences.json",
+      "sha256": "ee5d129fbbc8bf0238340ea30e83a45ec38f6f67752b96fdfe7a3c2401074356"
+    },
+    {
+      "bytes": 15932588,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "4ddf478aa5f0235fc4e588bbc99ede4c27e99d346473cee8aabc4bb447722d14",
+        "job_id": "music-f01s010-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s010-arc/f01s010-drone-743548109.wav",
+      "sha256": "5558ec17f2933cff6628e40491894acf21ef39560e6004b4175a44e4472a71f3"
+    },
+    {
+      "bytes": 15932588,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "4ddf478aa5f0235fc4e588bbc99ede4c27e99d346473cee8aabc4bb447722d14",
+        "job_id": "music-f01s010-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s010-arc/f01s010-phrase-743548111.wav",
+      "sha256": "81e62bf032d2c7083dd5e853c2a8e6176d39bb9ccaed21ae5364b8bda4ec5c94"
+    },
+    {
+      "bytes": 15932588,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "4ddf478aa5f0235fc4e588bbc99ede4c27e99d346473cee8aabc4bb447722d14",
+        "job_id": "music-f01s010-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s010-arc/f01s010-solo-743548110.wav",
+      "sha256": "d23840af9d730e4b0d5e9d728cb0d59e85a1cfcdf28cdc545962cb9e9678adbf"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "4ddf478aa5f0235fc4e588bbc99ede4c27e99d346473cee8aabc4bb447722d14",
+        "job_id": "music-f01s010-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s010-arc/licences.json",
+      "sha256": "87f32513730bdc4c3f54ee957bce82c42dccaf42e42de54eac65618b4886a3b7"
+    },
+    {
+      "bytes": 13526444,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "6a226109ebeb1ce814b5508d7416c6c4aab68dd9a319a038a37618b5712ab4cb",
+        "job_id": "music-f01s012-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s012-arc/f01s012-drone-743548109.wav",
+      "sha256": "4204740924bb266a41e05ebd532d23eeaabb1906d313d7a5bafa4197dc419a9d"
+    },
+    {
+      "bytes": 13526444,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "6a226109ebeb1ce814b5508d7416c6c4aab68dd9a319a038a37618b5712ab4cb",
+        "job_id": "music-f01s012-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s012-arc/f01s012-phrase-743548111.wav",
+      "sha256": "e88cb2d3da8994fbc6cc5375d385a60239f2df40fb02bddd0efc18d34be6761f"
+    },
+    {
+      "bytes": 13526444,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "6a226109ebeb1ce814b5508d7416c6c4aab68dd9a319a038a37618b5712ab4cb",
+        "job_id": "music-f01s012-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s012-arc/f01s012-solo-743548110.wav",
+      "sha256": "7f3f15029b2b733d7727bce2839baffa8a83c185f2a7810ffe45501573ce3486"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "6a226109ebeb1ce814b5508d7416c6c4aab68dd9a319a038a37618b5712ab4cb",
+        "job_id": "music-f01s012-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s012-arc/licences.json",
+      "sha256": "88e2906fcd0999a1086b0dfa2e237a09fbf775c4c5dead28226a2ddcead88519"
+    },
+    {
+      "bytes": 8743916,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bf17b6e1d87c3521a941fffd8ced99cad89e987a09ce2ff97c27229eff634c90",
+        "job_id": "music-f01s013-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s013-arc/f01s013-drone-743548109.wav",
+      "sha256": "0f7ec0803bc301ea4e32370df489ae3d8a63387ef513de17a59cd8dc360266ec"
+    },
+    {
+      "bytes": 8743916,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bf17b6e1d87c3521a941fffd8ced99cad89e987a09ce2ff97c27229eff634c90",
+        "job_id": "music-f01s013-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s013-arc/f01s013-phrase-743548111.wav",
+      "sha256": "7d9081465551bbcdfc65d5f17565540ea69df60dca30e9a2dabf48e9cbc9408b"
+    },
+    {
+      "bytes": 8743916,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bf17b6e1d87c3521a941fffd8ced99cad89e987a09ce2ff97c27229eff634c90",
+        "job_id": "music-f01s013-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s013-arc/f01s013-solo-743548110.wav",
+      "sha256": "4b5f1414cf9902e63b7b0ea5516ddbc1e640f8619a6efeba26bcc627cbba13a9"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "bf17b6e1d87c3521a941fffd8ced99cad89e987a09ce2ff97c27229eff634c90",
+        "job_id": "music-f01s013-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s013-arc/licences.json",
+      "sha256": "545863f9104160f0d4dd76b8d6e24862c90cb63354d194b3cbab29e9d02d4dc8"
+    },
+    {
+      "bytes": 9063596,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "fa2ce37415166e698ec0b4336725a2a05fb940997ebdd2ee1d153a6d5a95c619",
+        "job_id": "music-f01s014-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s014-arc/f01s014-drone-743548109.wav",
+      "sha256": "d77790049f9279a1535690bff58aa0f966d983e225ee9dc00bc90e44833e9dd6"
+    },
+    {
+      "bytes": 9063596,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "fa2ce37415166e698ec0b4336725a2a05fb940997ebdd2ee1d153a6d5a95c619",
+        "job_id": "music-f01s014-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s014-arc/f01s014-phrase-743548111.wav",
+      "sha256": "b5150dfab0da92136c4c392f26f06b8d5ceeecdd8942feb5ce35a78e7009c51a"
+    },
+    {
+      "bytes": 9063596,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "fa2ce37415166e698ec0b4336725a2a05fb940997ebdd2ee1d153a6d5a95c619",
+        "job_id": "music-f01s014-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s014-arc/f01s014-solo-743548110.wav",
+      "sha256": "8a5c5131404f85e641a7ef3e308dc9ab8717297d3d35a613b8a9f7cdd77a2fb3"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "fa2ce37415166e698ec0b4336725a2a05fb940997ebdd2ee1d153a6d5a95c619",
+        "job_id": "music-f01s014-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s014-arc/licences.json",
+      "sha256": "f181dab12d89a73f3a9386ce02cf71a0fc78afb717cc5e0dc5c938b532123027"
+    },
+    {
+      "bytes": 10040300,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "d3bb4d88f2effdb19f570b9eb905c5166f070f0a83c9707110d79141fe9c58e1",
+        "job_id": "music-f01s015-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s015-arc/f01s015-drone-743548109.wav",
+      "sha256": "90b5d0adc1e87695df22a93a973361c70b20728e798ee48dd3b6e2c8320e05a0"
+    },
+    {
+      "bytes": 10040300,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "d3bb4d88f2effdb19f570b9eb905c5166f070f0a83c9707110d79141fe9c58e1",
+        "job_id": "music-f01s015-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s015-arc/f01s015-phrase-743548111.wav",
+      "sha256": "856bd0890f5b7fec0fb0bd9424bdd744378672bee0f82d4bd329987014330534"
+    },
+    {
+      "bytes": 10040300,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "d3bb4d88f2effdb19f570b9eb905c5166f070f0a83c9707110d79141fe9c58e1",
+        "job_id": "music-f01s015-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s015-arc/f01s015-solo-743548110.wav",
+      "sha256": "57ccfbfe5cfafc0cb43ef74001678187dbae52bebb013932db4885dec661ac96"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "d3bb4d88f2effdb19f570b9eb905c5166f070f0a83c9707110d79141fe9c58e1",
+        "job_id": "music-f01s015-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s015-arc/licences.json",
+      "sha256": "dc859953dd2f1dde44f6a8c98a4d3dfe5bb27391b993a8bffea684d46abb089a"
+    },
+    {
+      "bytes": 9337772,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "f66a0a5b44fc3fa1d55450ef828ba9ff67c2e751ad6ca49c418d6d8cb642c639",
+        "job_id": "music-f01s016-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s016-arc/f01s016-drone-743548109.wav",
+      "sha256": "0f91a7e8f195ea47e7afbf84a95ffe4161dad5e5248bea428256326f27439ca5"
+    },
+    {
+      "bytes": 9337772,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "f66a0a5b44fc3fa1d55450ef828ba9ff67c2e751ad6ca49c418d6d8cb642c639",
+        "job_id": "music-f01s016-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s016-arc/f01s016-phrase-743548111.wav",
+      "sha256": "36e794916e4ab0d398f72020c7ab2528ed046592012cf56c2ae09cd0e737d619"
+    },
+    {
+      "bytes": 9337772,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "f66a0a5b44fc3fa1d55450ef828ba9ff67c2e751ad6ca49c418d6d8cb642c639",
+        "job_id": "music-f01s016-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s016-arc/f01s016-solo-743548110.wav",
+      "sha256": "5ab652bae37e14d33c5434b00441f18b65fee327ce0bd0c6bc7cd27ad568cdb9"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "f66a0a5b44fc3fa1d55450ef828ba9ff67c2e751ad6ca49c418d6d8cb642c639",
+        "job_id": "music-f01s016-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s016-arc/licences.json",
+      "sha256": "7592bd116761da067fa06f4354593911c80f417f5d2e332802929c7cafc2aac7"
+    },
+    {
+      "bytes": 12706988,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "5e160bd69fa088d4b882c7097fc3a9ae96fc65a6cb86734c9c111ff8b16dec29",
+        "job_id": "music-f01s018-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s018-arc/f01s018-drone-743548109.wav",
+      "sha256": "c4960e5d8b37d540199331bb9e0ac22e05a793fe679b6a1a4ce163e491d3a0c1"
+    },
+    {
+      "bytes": 12706988,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "5e160bd69fa088d4b882c7097fc3a9ae96fc65a6cb86734c9c111ff8b16dec29",
+        "job_id": "music-f01s018-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s018-arc/f01s018-phrase-743548111.wav",
+      "sha256": "9fbe95e9714626065a06aa0d975b7b87662a1f8250abf645209c571a9404a0c3"
+    },
+    {
+      "bytes": 12706988,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "5e160bd69fa088d4b882c7097fc3a9ae96fc65a6cb86734c9c111ff8b16dec29",
+        "job_id": "music-f01s018-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s018-arc/f01s018-solo-743548110.wav",
+      "sha256": "59983c5fdec37a552aa1c0793feb8eb593af7495f15c5ffee85037f2e6eca1f2"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "5e160bd69fa088d4b882c7097fc3a9ae96fc65a6cb86734c9c111ff8b16dec29",
+        "job_id": "music-f01s018-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s018-arc/licences.json",
+      "sha256": "6cc3eab158de6d86ce3a5ea4ee170fbe11edab52ce1fe2fd09af5e3fafce79ff"
+    },
+    {
+      "bytes": 13691372,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "8c9c29f4fed682251f892312e80617b4c481ee308394e6c852e7533475b05ffa",
+        "job_id": "music-f01s019-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s019-arc/f01s019-drone-743548109.wav",
+      "sha256": "e479d9a1750faeb0376261abba05491e1bb78f52c4dc961d966668387141d24b"
+    },
+    {
+      "bytes": 13691372,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "8c9c29f4fed682251f892312e80617b4c481ee308394e6c852e7533475b05ffa",
+        "job_id": "music-f01s019-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s019-arc/f01s019-phrase-743548111.wav",
+      "sha256": "463cd41b8146fa0d14a553335f24f4653513c246866dab383284312555408246"
+    },
+    {
+      "bytes": 13691372,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "8c9c29f4fed682251f892312e80617b4c481ee308394e6c852e7533475b05ffa",
+        "job_id": "music-f01s019-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s019-arc/f01s019-solo-743548110.wav",
+      "sha256": "cc41d6345ea9913284d6bd038aa98a9454bce555acbba2799c7e2d968031f2c5"
+    },
+    {
+      "bytes": 3701,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "8c9c29f4fed682251f892312e80617b4c481ee308394e6c852e7533475b05ffa",
+        "job_id": "music-f01s019-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s019-arc/licences.json",
+      "sha256": "f2c4d00e9789bc4c785c19b72ba876e34fe0339bbce80e944164d2e63ed27307"
+    },
+    {
+      "bytes": 12352556,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "fb38b1d575819b62ca7fbd843d1addffe76a9752d84dd2be00d6c64c3428f982",
+        "job_id": "music-f01s020-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s020-arc/f01s020-drone-743548109.wav",
+      "sha256": "57420b7eedd544ace4702ddf31a3b6e2924a7f5a7536fe7bfd74505d57ec6e39"
+    },
+    {
+      "bytes": 12352556,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "fb38b1d575819b62ca7fbd843d1addffe76a9752d84dd2be00d6c64c3428f982",
+        "job_id": "music-f01s020-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s020-arc/f01s020-phrase-743548111.wav",
+      "sha256": "0305e4739da78e6f99e228a1124006851a3dfb8caf31e79ca5a8426420e8ad73"
+    },
+    {
+      "bytes": 12352556,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "fb38b1d575819b62ca7fbd843d1addffe76a9752d84dd2be00d6c64c3428f982",
+        "job_id": "music-f01s020-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s020-arc/f01s020-solo-743548110.wav",
+      "sha256": "0b8c6e4141a8205cb914e9318633e1c1631959a91e34c4ba1f51628a054fc404"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "fb38b1d575819b62ca7fbd843d1addffe76a9752d84dd2be00d6c64c3428f982",
+        "job_id": "music-f01s020-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s020-arc/licences.json",
+      "sha256": "e308bbc67591cbe4cedd011caf70bd10a1305465d4c38be95b802a5b45d5ca54"
+    },
+    {
+      "bytes": 9654764,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c51af509c92d89ad859e6f6f491be7b498a5ce81d4d4957bbfd53192928c279c",
+        "job_id": "music-f01s021-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s021-arc/f01s021-drone-743548109.wav",
+      "sha256": "cc6690cb61b37be2ea429713f1ad2d45bbda3f858b978751107cf02b7f4be2f9"
+    },
+    {
+      "bytes": 9654764,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c51af509c92d89ad859e6f6f491be7b498a5ce81d4d4957bbfd53192928c279c",
+        "job_id": "music-f01s021-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s021-arc/f01s021-phrase-743548111.wav",
+      "sha256": "e7d249e105f6a3cde9a391a5af7a292e68a810e0d71a0380c6ff6ea5c765cac3"
+    },
+    {
+      "bytes": 9654764,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c51af509c92d89ad859e6f6f491be7b498a5ce81d4d4957bbfd53192928c279c",
+        "job_id": "music-f01s021-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s021-arc/f01s021-solo-743548110.wav",
+      "sha256": "715a16a510be3820d5c8fae3a43af911b08f8a5c642ebe384481b103031385ba"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c51af509c92d89ad859e6f6f491be7b498a5ce81d4d4957bbfd53192928c279c",
+        "job_id": "music-f01s021-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s021-arc/licences.json",
+      "sha256": "d9dfb4e68de37e3fa1ed4e066e95e71824f3938e7460945bfa2d30897d77164c"
+    },
+    {
+      "bytes": 11704940,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e3d34e7084ef9dd05e3d59b12cca1acf8ae31c9907348778fc2435a62ac65fca",
+        "job_id": "music-f01s022-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s022-arc/f01s022-drone-743548109.wav",
+      "sha256": "9acb49b19d55e1d82decf9f974e83b823776adfe853ef1de8b16c963e0baab56"
+    },
+    {
+      "bytes": 11704940,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e3d34e7084ef9dd05e3d59b12cca1acf8ae31c9907348778fc2435a62ac65fca",
+        "job_id": "music-f01s022-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s022-arc/f01s022-phrase-743548111.wav",
+      "sha256": "d88e3e03633fb18d65a6ac2fcf16bb3e3c11226e0e6ff2a355bcf55c08813de2"
+    },
+    {
+      "bytes": 11704940,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e3d34e7084ef9dd05e3d59b12cca1acf8ae31c9907348778fc2435a62ac65fca",
+        "job_id": "music-f01s022-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s022-arc/f01s022-solo-743548110.wav",
+      "sha256": "c64908d957620e1d232eef4d1e6155d792db6e3d65f1a9ca2ec5cb3d5510e394"
+    },
+    {
+      "bytes": 3701,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e3d34e7084ef9dd05e3d59b12cca1acf8ae31c9907348778fc2435a62ac65fca",
+        "job_id": "music-f01s022-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s022-arc/licences.json",
+      "sha256": "073dd78c677e579ce8a825d0af691c115d7059cd1913d1180748094cd865acb8"
+    },
+    {
+      "bytes": 10069292,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "f85a5e3fc77096c410df72306a0a1c7a9a38f10cf61e560751a5e5b693d62dae",
+        "job_id": "music-f01s023-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s023-arc/f01s023-drone-743548109.wav",
+      "sha256": "2069ad6b04a676c9175ab978cc7db46f2ca469e1c481e34320c5b31481e7a7d5"
+    },
+    {
+      "bytes": 10069292,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "f85a5e3fc77096c410df72306a0a1c7a9a38f10cf61e560751a5e5b693d62dae",
+        "job_id": "music-f01s023-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s023-arc/f01s023-phrase-743548111.wav",
+      "sha256": "10f8cadc010591f5a76b8a0d5c73762f480390132dec4db5fd749e754410fbb0"
+    },
+    {
+      "bytes": 10069292,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "f85a5e3fc77096c410df72306a0a1c7a9a38f10cf61e560751a5e5b693d62dae",
+        "job_id": "music-f01s023-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s023-arc/f01s023-solo-743548110.wav",
+      "sha256": "590eaa22bf104b958e129b09eb8592c66ae1311f70937f737b693972508ef9db"
+    },
+    {
+      "bytes": 3701,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "f85a5e3fc77096c410df72306a0a1c7a9a38f10cf61e560751a5e5b693d62dae",
+        "job_id": "music-f01s023-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s023-arc/licences.json",
+      "sha256": "8997a72c67ccf47fbfc66b3fe92063d58666a4be31b8ff85e9e5f378ccfd9ae0"
+    },
+    {
+      "bytes": 8941868,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e2af2130bfdadff667fcd79f52bd0f4d485f485e2b2833ab89c210681c1834eb",
+        "job_id": "music-f01s024-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s024-arc/f01s024-drone-743548109.wav",
+      "sha256": "677731f109df3706d7aefe9c805f970392920c91e3238eb1185f6ca7f763d77c"
+    },
+    {
+      "bytes": 8941868,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e2af2130bfdadff667fcd79f52bd0f4d485f485e2b2833ab89c210681c1834eb",
+        "job_id": "music-f01s024-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s024-arc/f01s024-phrase-743548111.wav",
+      "sha256": "c693583f478ccd44b7743e0fa696448c1cd39db0cd4daf4f030653996c59e040"
+    },
+    {
+      "bytes": 8941868,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e2af2130bfdadff667fcd79f52bd0f4d485f485e2b2833ab89c210681c1834eb",
+        "job_id": "music-f01s024-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s024-arc/f01s024-solo-743548110.wav",
+      "sha256": "97f03012d9909a60aa51442dedca50d6e60287206d82fa5445b3b0d2473cda4c"
+    },
+    {
+      "bytes": 3569,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "e2af2130bfdadff667fcd79f52bd0f4d485f485e2b2833ab89c210681c1834eb",
+        "job_id": "music-f01s024-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s024-arc/licences.json",
+      "sha256": "14e2f7f45e36151fe51526c45f4f392ff6da2f69e67910d445d1b404940387f4"
+    },
+    {
+      "bytes": 10724588,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "25ee3828e48fbfc4762c9bcaffa10748fbc4677e54641f4262967418d1bd35e6",
+        "job_id": "music-f01s025-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s025-arc/f01s025-drone-743548109.wav",
+      "sha256": "69bf8d61dc7e5f723406595eafdf45596f2a2f8f8252417684c30dfe8d9b4665"
+    },
+    {
+      "bytes": 10724588,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "25ee3828e48fbfc4762c9bcaffa10748fbc4677e54641f4262967418d1bd35e6",
+        "job_id": "music-f01s025-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s025-arc/f01s025-phrase-743548111.wav",
+      "sha256": "779ffd2157ebd90522bea41cb45064d7b0ad3fd9455dca64472497845fc2b1be"
+    },
+    {
+      "bytes": 10724588,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "25ee3828e48fbfc4762c9bcaffa10748fbc4677e54641f4262967418d1bd35e6",
+        "job_id": "music-f01s025-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s025-arc/f01s025-solo-743548110.wav",
+      "sha256": "26e9c2c373a8ce3031df1162d99793d28a6f129769b61492286b1845fa8506ea"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "25ee3828e48fbfc4762c9bcaffa10748fbc4677e54641f4262967418d1bd35e6",
+        "job_id": "music-f01s025-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s025-arc/licences.json",
+      "sha256": "9b4bf4d633f4dfee370d80d357ca9f5f687104d51a911b38daa9984e1463876a"
+    },
+    {
+      "bytes": 10675820,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "3cff7a5df718fc6a0c99e050680cf13813213024e318676fd0dca2b5754d5730",
+        "job_id": "music-f01s026-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s026-arc/f01s026-drone-743548109.wav",
+      "sha256": "b8d526309a19357d35190ddd86f5d528dffb0f98e8634b50ab626b694c61ec09"
+    },
+    {
+      "bytes": 10675820,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "3cff7a5df718fc6a0c99e050680cf13813213024e318676fd0dca2b5754d5730",
+        "job_id": "music-f01s026-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s026-arc/f01s026-phrase-743548111.wav",
+      "sha256": "a6ece274db3afabd0de1c20c7d6f6a3f46b68b8a23703956fd3262ad92b435c9"
+    },
+    {
+      "bytes": 10675820,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "3cff7a5df718fc6a0c99e050680cf13813213024e318676fd0dca2b5754d5730",
+        "job_id": "music-f01s026-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s026-arc/f01s026-solo-743548110.wav",
+      "sha256": "ed91a93bf941bed397357a288754fa46b2393a3536f77a4c1c58972efacac21a"
+    },
+    {
+      "bytes": 3543,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "3cff7a5df718fc6a0c99e050680cf13813213024e318676fd0dca2b5754d5730",
+        "job_id": "music-f01s026-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s026-arc/licences.json",
+      "sha256": "35319ed949c1143f12d02b46e11ae4584ac46081cd8eecd8440bc1db53901829"
+    },
+    {
+      "bytes": 13740332,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c1511202e019301ad2f7170f27ca640d189edf3cdd8a5af237a65f7dc840f058",
+        "job_id": "music-f01s027-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s027-arc/f01s027-drone-743548109.wav",
+      "sha256": "87436c3fd040601f5762aaba828ad20c1bd84823126170f4e922ebb3a6b36341"
+    },
+    {
+      "bytes": 13740332,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c1511202e019301ad2f7170f27ca640d189edf3cdd8a5af237a65f7dc840f058",
+        "job_id": "music-f01s027-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s027-arc/f01s027-phrase-743548111.wav",
+      "sha256": "4f91f680abde513e51f47b45c878670a6f33f182ecef4069294e104ffadcf98f"
+    },
+    {
+      "bytes": 13740332,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c1511202e019301ad2f7170f27ca640d189edf3cdd8a5af237a65f7dc840f058",
+        "job_id": "music-f01s027-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s027-arc/f01s027-solo-743548110.wav",
+      "sha256": "1dd7076328ced78782d8f0992976bbfbb234e23dd1b4457d49b3d0e6ecf57012"
+    },
+    {
+      "bytes": 3569,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "c1511202e019301ad2f7170f27ca640d189edf3cdd8a5af237a65f7dc840f058",
+        "job_id": "music-f01s027-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s027-arc/licences.json",
+      "sha256": "bcee2325770eb57748bb97a5a9fed6aa1cd17aa982e4679770d94559df25b565"
+    },
+    {
+      "bytes": 13363436,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "948f3c3a7e53d5551fdd001576fa27e48142db3942f939f924f58182f849518c",
+        "job_id": "music-f01s028-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s028-arc/f01s028-drone-743548109.wav",
+      "sha256": "acef98e3a6c515deb9cac9cda97ce13d69646c64995d50748fd24eae654b4761"
+    },
+    {
+      "bytes": 13363436,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "948f3c3a7e53d5551fdd001576fa27e48142db3942f939f924f58182f849518c",
+        "job_id": "music-f01s028-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s028-arc/f01s028-phrase-743548111.wav",
+      "sha256": "675745be2a035572cf8205e7976ad836d622ab9ca182e13890f32d1d091023d5"
+    },
+    {
+      "bytes": 13363436,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "948f3c3a7e53d5551fdd001576fa27e48142db3942f939f924f58182f849518c",
+        "job_id": "music-f01s028-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s028-arc/f01s028-solo-743548110.wav",
+      "sha256": "13d24332c9cfb18899b45150f7f0056afe130a71638180a300c791d93c269656"
+    },
+    {
+      "bytes": 3701,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "948f3c3a7e53d5551fdd001576fa27e48142db3942f939f924f58182f849518c",
+        "job_id": "music-f01s028-arc",
+        "job_kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "path": "music/music-f01s028-arc/licences.json",
+      "sha256": "93179877584a5d22db826925a544db2d85d6d8d442c2216cd4d7c998a3b64c1d"
+    },
+    {
+      "bytes": 678948,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s002-13.depth.png",
+      "sha256": "6caa15b78ca337b424eb8a63058830abc48ab5eb3c61461eb92acc0162db45a0"
+    },
+    {
+      "bytes": 789544,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s002-5.depth.png",
+      "sha256": "34892918e9a69568efc1e8d8a5ec1796d0e07ac2c5402cc2345837b396567213"
+    },
+    {
+      "bytes": 996240,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s003-15.depth.png",
+      "sha256": "dd5d8f72ad074c10d9a727e0117cfdbd258c21e939ba64eb9927bc02034eb65e"
+    },
+    {
+      "bytes": 846810,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s003-17.depth.png",
+      "sha256": "06c3c3d9e3a79ff8da29f706a10b8f8b36d6ad5831aaa59e72fd12bf3a479303"
+    },
+    {
+      "bytes": 609104,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s003-2.depth.png",
+      "sha256": "705dfb5a6b73fbeb5e398d9831235e57225befe5df806fffe872829f98655bcb"
+    },
+    {
+      "bytes": 760746,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s004-15.depth.png",
+      "sha256": "f85f4f63d2d89e860b1347656c26f8ed86f4b4c5ebc91fa94517c1057e2dfbc4"
+    },
+    {
+      "bytes": 760940,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s005-1.depth.png",
+      "sha256": "bf2aeed4dac3e19865c547c954a070053776e7b9be1ddd711ff9c0be2257c4c1"
+    },
+    {
+      "bytes": 706634,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s005-12.depth.png",
+      "sha256": "44ed30cf480f2c6aab3073538aa812e1650096b0b1cb7aae714c090718e19652"
+    },
+    {
+      "bytes": 680967,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s005-16.depth.png",
+      "sha256": "7de49163987549b607f55d8ebfb13e367f05fe56c471ff9f8477899541ec6f6f"
+    },
+    {
+      "bytes": 487562,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s005-5.depth.png",
+      "sha256": "2e1ac91db2c612e9c26ae12f34a5afe0a90eb155f3a7e21ef832fb2e30b4f615"
+    },
+    {
+      "bytes": 645448,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s006-11.depth.png",
+      "sha256": "5f033bd70b0e65c8ab944d49d467078b68226909c01fed29ea0f1d5d0ff20a9c"
+    },
+    {
+      "bytes": 800490,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s007-8.depth.png",
+      "sha256": "94d0e33c47bd26613cea71a8a6f5a141fbaa4949ad295c6b5cf0a2b040bdbd66"
+    },
+    {
+      "bytes": 948130,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s008-3.depth.png",
+      "sha256": "846b6295dd1a753e522844bb5d7cca9a3430ff48ddbef9dcce57613353ff118e"
+    },
+    {
+      "bytes": 921206,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s008-4.depth.png",
+      "sha256": "0d3d33446ba04c2dfd7a46ef6c0e76ed15932c745358804b62d5626b765e3bc8"
+    },
+    {
+      "bytes": 633840,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s009-14.depth.png",
+      "sha256": "959d3f936f45c6a73b61dd7a8e81671c1038b07281d0befd129cd61161eed676"
+    },
+    {
+      "bytes": 848227,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s009-7.depth.png",
+      "sha256": "535678b87b8d9db23c8aec91d93935461161b7edb5f0e71ffa3e786f8459e9bf"
+    },
+    {
+      "bytes": 706141,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s010-10.depth.png",
+      "sha256": "315e525167a303c669216a5328f09d3a1327eb4ab847c853902561417eae5be0"
+    },
+    {
+      "bytes": 872710,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s011-3.depth.png",
+      "sha256": "7746f5abc1000e472c7f61744f4f4261b825792a82528062f36d80890e869071"
+    },
+    {
+      "bytes": 808403,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s012-18.depth.png",
+      "sha256": "b8b4e7ef5184078cec1dc66f0ac1f03c723a184c0a16ead80a1b4402b0b9d161"
+    },
+    {
+      "bytes": 756170,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s013-1.depth.png",
+      "sha256": "831d71517b4e29ed3d01b79e67b0a57bd84340bf3304a30c3fbe454aad4e749e"
+    },
+    {
+      "bytes": 550040,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s013-12.depth.png",
+      "sha256": "94b85c39a47b9046b4aa56bd1a957faeceb258a9a7ea72c0e673d30e45b53132"
+    },
+    {
+      "bytes": 792099,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s014-2.depth.png",
+      "sha256": "6d64ce90ee40ccbe17fdd37472277df9a16d609a10eec5e8782bed5999f0e7d1"
+    },
+    {
+      "bytes": 936172,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s014-4.depth.png",
+      "sha256": "9dd312acddf80da82f402651a94fa43562150977fe714e74501938476aabf76f"
+    },
+    {
+      "bytes": 843389,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s016-11.depth.png",
+      "sha256": "ac6ab4c85c12c366c370471876a23df36e37b5313bc22c9ed9a815ec3db60e3c"
+    },
+    {
+      "bytes": 888911,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s016-2.depth.png",
+      "sha256": "580ae325b154ce92552e5e9c4823f8b14cf3e01346c88e9c65adae0273ad40ff"
+    },
+    {
+      "bytes": 600628,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s017-2.depth.png",
+      "sha256": "ee8c192720b1cac47fb5d1398b59bed64c0f5af0f1d785351e7765e44ebfb5dc"
+    },
+    {
+      "bytes": 766901,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s018-3.depth.png",
+      "sha256": "6a8b83398c27bc5bce2aeacb0013b968a5ddae533f6f46b06c1c46e66405df01"
+    },
+    {
+      "bytes": 694571,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s019-18.depth.png",
+      "sha256": "7659cab9e41d67e17bbe70e035eeb490b38d4d34ded8fc08d50a56f5fca9a8d0"
+    },
+    {
+      "bytes": 752806,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s020-10.depth.png",
+      "sha256": "fe9962d55dc8590c021de4447a779f45209f1b8e4f73d5d8650ca82f8b202d74"
+    },
+    {
+      "bytes": 894981,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s020-6.depth.png",
+      "sha256": "9cdcbbece1a9a4110b17104408d1492d75a1033df6ca8ac78b2c86d1866644aa"
+    },
+    {
+      "bytes": 728181,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s020-8.depth.png",
+      "sha256": "58af155fcf2df11b8c4c2119745e1ccefdf8a196c2380631a4b349a9df30c5f5"
+    },
+    {
+      "bytes": 662383,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s021-1.depth.png",
+      "sha256": "a6a94870b6411a005c1a749921b5475076de63098a99241755ea8e6d64bcb315"
+    },
+    {
+      "bytes": 759107,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s021-8.depth.png",
+      "sha256": "8ab5e19c0ef1a518b8be3dfedb607555cd48aea5c75f65f549545e05967c14cb"
+    },
+    {
+      "bytes": 729667,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s022-12.depth.png",
+      "sha256": "32a397f052482fdda043521c399e87dde82fcaa32bb169efe143fdcb20c12e91"
+    },
+    {
+      "bytes": 824467,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s023-7.depth.png",
+      "sha256": "732f53083489e80ccec050198e814a75a5ca830d950f71073e6848ed1ed34742"
+    },
+    {
+      "bytes": 755420,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s024-8.depth.png",
+      "sha256": "68a8a5f6bf6b09efb82f67342f7edc66aed9a4796191e1129b8200ad10794738"
+    },
+    {
+      "bytes": 693595,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s025-13.depth.png",
+      "sha256": "ad6eeb2a9e2f76dc7e6df52a5c8bc9bf0b0c81547ec831e4291cf07b233a6eed"
+    },
+    {
+      "bytes": 564042,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s026-13.depth.png",
+      "sha256": "198b756cefd0ce9c82dc52e4c60e27b0b73228290fa44ec42d992c12d16d2f66"
+    },
+    {
+      "bytes": 860075,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s027-1.depth.png",
+      "sha256": "0a75b64e637b045ca827c93120c2a41b7ed37f97b6ca276ab5f5b40ab6d17162"
+    },
+    {
+      "bytes": 654771,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s027-18.depth.png",
+      "sha256": "3d4c8c8cacff97861c9aafaa60b7b84897c978499a788c3f12a48e75674e9535"
+    },
+    {
+      "bytes": 603758,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s027-4.depth.png",
+      "sha256": "51e01c4a05a419df3819a518a86d9952d8ebcce58151b3fe1c8f19e8d3963989"
+    },
+    {
+      "bytes": 807696,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s028-16.depth.png",
+      "sha256": "184bf9aa779f6006fd224fff1ec0092e3ce827f9a8e89ca860c3e6a2efbcd5bd"
+    },
+    {
+      "bytes": 850199,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-depth-redo9/depth/f01s028-8.depth.png",
+      "sha256": "0c8c71f9f7fc0e914cad0eb3718befd80a4a867bbb407dda196fd299c875dd14"
+    },
+    {
+      "bytes": 41508,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 14.978749999999998,
+        "inputs_zip": "jobs/edit-thakurda-shorts-a-portrait/inputs.zip",
+        "job_id": "edit-thakurda-shorts-a-portrait",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-shorts-a-portrait/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-shorts-a-portrait/edit.ipynb",
+      "sha256": "71ce45c33328c04e2b81979db2441e72440ee77658db576d22f057a9aa63c814"
+    },
+    {
+      "bytes": 41510,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 9.22875,
+        "inputs_zip": "jobs/edit-thakurda-shorts-a1-portrait/inputs.zip",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-shorts-a1-portrait/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-shorts-a1-portrait/edit.ipynb",
+      "sha256": "2b88601569a7620c0b4eea8019c15fc0c319393394fdb347f08041af7c04bef8"
+    },
+    {
+      "bytes": 41510,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 8.07875,
+        "inputs_zip": "jobs/edit-thakurda-shorts-a2-portrait/inputs.zip",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-shorts-a2-portrait/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-shorts-a2-portrait/edit.ipynb",
+      "sha256": "a115282cf81df7e0fe343c1dff68653588bbe2b13cb8225f96749f26d854abab"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -325760,6 +330125,1491 @@
           "f01s027",
           "f01s028"
         ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:16:31.087617+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s001-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:16:34.043452+00:00",
+      "detail": {
+        "job_id": "music-f01s001-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s001",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:16:40.135901+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s002-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:16:42.722423+00:00",
+      "detail": {
+        "job_id": "music-f01s002-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s002",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:16:43.719389+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s003-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:16:46.960122+00:00",
+      "detail": {
+        "job_id": "music-f01s003-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s003",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:16:47.948693+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s005-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:16:51.657123+00:00",
+      "detail": {
+        "job_id": "music-f01s005-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s005",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:16:52.725848+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s006-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:16:54.994941+00:00",
+      "detail": {
+        "job_id": "music-f01s006-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s006",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:16:56.060816+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s007-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:16:58.489823+00:00",
+      "detail": {
+        "job_id": "music-f01s007-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s007",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:16:59.430535+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s008-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:01.708248+00:00",
+      "detail": {
+        "job_id": "music-f01s008-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s008",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:02.744883+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s009-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:05.322698+00:00",
+      "detail": {
+        "job_id": "music-f01s009-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s009",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:06.433989+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s010-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:10.057587+00:00",
+      "detail": {
+        "job_id": "music-f01s010-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s010",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:11.192215+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s012-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:14.590789+00:00",
+      "detail": {
+        "job_id": "music-f01s012-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s012",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:15.836550+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s013-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:18.641439+00:00",
+      "detail": {
+        "job_id": "music-f01s013-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s013",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:19.822809+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s014-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:22.387409+00:00",
+      "detail": {
+        "job_id": "music-f01s014-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s014",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:23.780799+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s015-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:26.813178+00:00",
+      "detail": {
+        "job_id": "music-f01s015-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s015",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:28.157045+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s016-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:31.524475+00:00",
+      "detail": {
+        "job_id": "music-f01s016-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s016",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:32.727669+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s018-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:35.973644+00:00",
+      "detail": {
+        "job_id": "music-f01s018-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s018",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:37.170716+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s019-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:40.791140+00:00",
+      "detail": {
+        "job_id": "music-f01s019-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s019",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:42.208844+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s020-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:45.360602+00:00",
+      "detail": {
+        "job_id": "music-f01s020-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s020",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:46.627075+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s021-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:49.254959+00:00",
+      "detail": {
+        "job_id": "music-f01s021-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s021",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:50.612152+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s022-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:53.727606+00:00",
+      "detail": {
+        "job_id": "music-f01s022-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s022",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:54.980320+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s023-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:17:57.635669+00:00",
+      "detail": {
+        "job_id": "music-f01s023-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s023",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:17:58.647522+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s024-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:18:01.364640+00:00",
+      "detail": {
+        "job_id": "music-f01s024-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s024",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:18:02.655795+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s025-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:18:05.365787+00:00",
+      "detail": {
+        "job_id": "music-f01s025-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s025",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:18:06.438873+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s026-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:18:09.228053+00:00",
+      "detail": {
+        "job_id": "music-f01s026-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s026",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:18:10.430905+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s027-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:18:13.718050+00:00",
+      "detail": {
+        "job_id": "music-f01s027-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s027",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:18:15.028616+00:00",
+      "detail": {
+        "forecast_units": 0.0,
+        "job_id": "music-f01s028-arc",
+        "kind": "music",
+        "route": "local"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:18:18.271272+00:00",
+      "detail": {
+        "job_id": "music-f01s028-arc",
+        "kind": "music",
+        "route": "local",
+        "scene": "f01s028",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T05:18:35.008488+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s001-arc/f01s001-drone-743548109.wav",
+          "music/music-f01s001-arc/f01s001-phrase-743548111.wav",
+          "music/music-f01s001-arc/f01s001-solo-743548110.wav",
+          "music/music-f01s001-arc/licences.json"
+        ],
+        "input_zip_sha256": "7aa835f0f07e64672f491d70eca045eb3c7b093ff619cecff41ff1860576b9f8",
+        "job_id": "music-f01s001-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:37.238025+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s002-arc/f01s002-drone-743548109.wav",
+          "music/music-f01s002-arc/f01s002-phrase-743548111.wav",
+          "music/music-f01s002-arc/f01s002-solo-743548110.wav",
+          "music/music-f01s002-arc/licences.json"
+        ],
+        "input_zip_sha256": "6cae47ed496f5a77eaef5ed151bd44cab2c4d58bea82beac1e77993a89ec117b",
+        "job_id": "music-f01s002-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:39.529518+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s003-arc/f01s003-drone-743548109.wav",
+          "music/music-f01s003-arc/f01s003-phrase-743548111.wav",
+          "music/music-f01s003-arc/f01s003-solo-743548110.wav",
+          "music/music-f01s003-arc/licences.json"
+        ],
+        "input_zip_sha256": "e184459b282222976f5de77949bd40e5e88a23f8a40cf8c54b0dc9bf40c906c5",
+        "job_id": "music-f01s003-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:41.891820+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s005-arc/f01s005-drone-743548109.wav",
+          "music/music-f01s005-arc/f01s005-phrase-743548111.wav",
+          "music/music-f01s005-arc/f01s005-solo-743548110.wav",
+          "music/music-f01s005-arc/licences.json"
+        ],
+        "input_zip_sha256": "bfe880172979c14bfb4664da2590d272ee954fcf86f4a7acf88b5cb270da0f1f",
+        "job_id": "music-f01s005-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:44.146846+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s006-arc/f01s006-drone-743548109.wav",
+          "music/music-f01s006-arc/f01s006-phrase-743548111.wav",
+          "music/music-f01s006-arc/f01s006-solo-743548110.wav",
+          "music/music-f01s006-arc/licences.json"
+        ],
+        "input_zip_sha256": "d9e06e50576000b013712aa75c43d1cec026b58aa1ae52112d09d76dd66a5566",
+        "job_id": "music-f01s006-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:46.295622+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s007-arc/f01s007-drone-743548109.wav",
+          "music/music-f01s007-arc/f01s007-phrase-743548111.wav",
+          "music/music-f01s007-arc/f01s007-solo-743548110.wav",
+          "music/music-f01s007-arc/licences.json"
+        ],
+        "input_zip_sha256": "28ddbb404c7144f329194ab94ced8fc43f970a3874d428e126b4b1f657a49310",
+        "job_id": "music-f01s007-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:48.653158+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s008-arc/f01s008-drone-743548109.wav",
+          "music/music-f01s008-arc/f01s008-phrase-743548111.wav",
+          "music/music-f01s008-arc/f01s008-solo-743548110.wav",
+          "music/music-f01s008-arc/licences.json"
+        ],
+        "input_zip_sha256": "c16cebaff94294fabb6ce44788ed29558fa0efae6fda94fbfb1f515934421396",
+        "job_id": "music-f01s008-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:50.819160+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s009-arc/f01s009-drone-743548109.wav",
+          "music/music-f01s009-arc/f01s009-phrase-743548111.wav",
+          "music/music-f01s009-arc/f01s009-solo-743548110.wav",
+          "music/music-f01s009-arc/licences.json"
+        ],
+        "input_zip_sha256": "76810b56fd98c9a8871017fdbb1f120e36f92f9a03b40e639ddb8c7b6d013d2c",
+        "job_id": "music-f01s009-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:53.050770+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s010-arc/f01s010-drone-743548109.wav",
+          "music/music-f01s010-arc/f01s010-phrase-743548111.wav",
+          "music/music-f01s010-arc/f01s010-solo-743548110.wav",
+          "music/music-f01s010-arc/licences.json"
+        ],
+        "input_zip_sha256": "4ddf478aa5f0235fc4e588bbc99ede4c27e99d346473cee8aabc4bb447722d14",
+        "job_id": "music-f01s010-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:55.216290+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s012-arc/f01s012-drone-743548109.wav",
+          "music/music-f01s012-arc/f01s012-phrase-743548111.wav",
+          "music/music-f01s012-arc/f01s012-solo-743548110.wav",
+          "music/music-f01s012-arc/licences.json"
+        ],
+        "input_zip_sha256": "6a226109ebeb1ce814b5508d7416c6c4aab68dd9a319a038a37618b5712ab4cb",
+        "job_id": "music-f01s012-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:57.240447+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s013-arc/f01s013-drone-743548109.wav",
+          "music/music-f01s013-arc/f01s013-phrase-743548111.wav",
+          "music/music-f01s013-arc/f01s013-solo-743548110.wav",
+          "music/music-f01s013-arc/licences.json"
+        ],
+        "input_zip_sha256": "bf17b6e1d87c3521a941fffd8ced99cad89e987a09ce2ff97c27229eff634c90",
+        "job_id": "music-f01s013-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:18:59.254575+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s014-arc/f01s014-drone-743548109.wav",
+          "music/music-f01s014-arc/f01s014-phrase-743548111.wav",
+          "music/music-f01s014-arc/f01s014-solo-743548110.wav",
+          "music/music-f01s014-arc/licences.json"
+        ],
+        "input_zip_sha256": "fa2ce37415166e698ec0b4336725a2a05fb940997ebdd2ee1d153a6d5a95c619",
+        "job_id": "music-f01s014-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:01.317775+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s015-arc/f01s015-drone-743548109.wav",
+          "music/music-f01s015-arc/f01s015-phrase-743548111.wav",
+          "music/music-f01s015-arc/f01s015-solo-743548110.wav",
+          "music/music-f01s015-arc/licences.json"
+        ],
+        "input_zip_sha256": "d3bb4d88f2effdb19f570b9eb905c5166f070f0a83c9707110d79141fe9c58e1",
+        "job_id": "music-f01s015-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:03.338042+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s016-arc/f01s016-drone-743548109.wav",
+          "music/music-f01s016-arc/f01s016-phrase-743548111.wav",
+          "music/music-f01s016-arc/f01s016-solo-743548110.wav",
+          "music/music-f01s016-arc/licences.json"
+        ],
+        "input_zip_sha256": "f66a0a5b44fc3fa1d55450ef828ba9ff67c2e751ad6ca49c418d6d8cb642c639",
+        "job_id": "music-f01s016-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:05.288835+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s018-arc/f01s018-drone-743548109.wav",
+          "music/music-f01s018-arc/f01s018-phrase-743548111.wav",
+          "music/music-f01s018-arc/f01s018-solo-743548110.wav",
+          "music/music-f01s018-arc/licences.json"
+        ],
+        "input_zip_sha256": "5e160bd69fa088d4b882c7097fc3a9ae96fc65a6cb86734c9c111ff8b16dec29",
+        "job_id": "music-f01s018-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:07.534028+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s019-arc/f01s019-drone-743548109.wav",
+          "music/music-f01s019-arc/f01s019-phrase-743548111.wav",
+          "music/music-f01s019-arc/f01s019-solo-743548110.wav",
+          "music/music-f01s019-arc/licences.json"
+        ],
+        "input_zip_sha256": "8c9c29f4fed682251f892312e80617b4c481ee308394e6c852e7533475b05ffa",
+        "job_id": "music-f01s019-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:09.618662+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s020-arc/f01s020-drone-743548109.wav",
+          "music/music-f01s020-arc/f01s020-phrase-743548111.wav",
+          "music/music-f01s020-arc/f01s020-solo-743548110.wav",
+          "music/music-f01s020-arc/licences.json"
+        ],
+        "input_zip_sha256": "fb38b1d575819b62ca7fbd843d1addffe76a9752d84dd2be00d6c64c3428f982",
+        "job_id": "music-f01s020-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:11.788553+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s021-arc/f01s021-drone-743548109.wav",
+          "music/music-f01s021-arc/f01s021-phrase-743548111.wav",
+          "music/music-f01s021-arc/f01s021-solo-743548110.wav",
+          "music/music-f01s021-arc/licences.json"
+        ],
+        "input_zip_sha256": "c51af509c92d89ad859e6f6f491be7b498a5ce81d4d4957bbfd53192928c279c",
+        "job_id": "music-f01s021-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:14.064287+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s022-arc/f01s022-drone-743548109.wav",
+          "music/music-f01s022-arc/f01s022-phrase-743548111.wav",
+          "music/music-f01s022-arc/f01s022-solo-743548110.wav",
+          "music/music-f01s022-arc/licences.json"
+        ],
+        "input_zip_sha256": "e3d34e7084ef9dd05e3d59b12cca1acf8ae31c9907348778fc2435a62ac65fca",
+        "job_id": "music-f01s022-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:16.319394+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s023-arc/f01s023-drone-743548109.wav",
+          "music/music-f01s023-arc/f01s023-phrase-743548111.wav",
+          "music/music-f01s023-arc/f01s023-solo-743548110.wav",
+          "music/music-f01s023-arc/licences.json"
+        ],
+        "input_zip_sha256": "f85a5e3fc77096c410df72306a0a1c7a9a38f10cf61e560751a5e5b693d62dae",
+        "job_id": "music-f01s023-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:18.390429+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s024-arc/f01s024-drone-743548109.wav",
+          "music/music-f01s024-arc/f01s024-phrase-743548111.wav",
+          "music/music-f01s024-arc/f01s024-solo-743548110.wav",
+          "music/music-f01s024-arc/licences.json"
+        ],
+        "input_zip_sha256": "e2af2130bfdadff667fcd79f52bd0f4d485f485e2b2833ab89c210681c1834eb",
+        "job_id": "music-f01s024-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:20.616415+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s025-arc/f01s025-drone-743548109.wav",
+          "music/music-f01s025-arc/f01s025-phrase-743548111.wav",
+          "music/music-f01s025-arc/f01s025-solo-743548110.wav",
+          "music/music-f01s025-arc/licences.json"
+        ],
+        "input_zip_sha256": "25ee3828e48fbfc4762c9bcaffa10748fbc4677e54641f4262967418d1bd35e6",
+        "job_id": "music-f01s025-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:22.836253+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s026-arc/f01s026-drone-743548109.wav",
+          "music/music-f01s026-arc/f01s026-phrase-743548111.wav",
+          "music/music-f01s026-arc/f01s026-solo-743548110.wav",
+          "music/music-f01s026-arc/licences.json"
+        ],
+        "input_zip_sha256": "3cff7a5df718fc6a0c99e050680cf13813213024e318676fd0dca2b5754d5730",
+        "job_id": "music-f01s026-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:24.924485+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s027-arc/f01s027-drone-743548109.wav",
+          "music/music-f01s027-arc/f01s027-phrase-743548111.wav",
+          "music/music-f01s027-arc/f01s027-solo-743548110.wav",
+          "music/music-f01s027-arc/licences.json"
+        ],
+        "input_zip_sha256": "c1511202e019301ad2f7170f27ca640d189edf3cdd8a5af237a65f7dc840f058",
+        "job_id": "music-f01s027-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:19:27.062297+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "music/music-f01s028-arc/f01s028-drone-743548109.wav",
+          "music/music-f01s028-arc/f01s028-phrase-743548111.wav",
+          "music/music-f01s028-arc/f01s028-solo-743548110.wav",
+          "music/music-f01s028-arc/licences.json"
+        ],
+        "input_zip_sha256": "948f3c3a7e53d5551fdd001576fa27e48142db3942f939f924f58182f849518c",
+        "job_id": "music-f01s028-arc",
+        "kind": "music",
+        "model": {
+          "kit": {
+            "collection": "Versilian Community Sample Library",
+            "licence": "CC0-1.0",
+            "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+          },
+          "model": "eav-compose-vcsl/1",
+          "route": "local",
+          "seed": 743548109
+        },
+        "packages": {
+          "numpy": "2.5.3"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:32:24.507040+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s002-13.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s002-5.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s003-15.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s003-17.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s003-2.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s004-15.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s005-1.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s005-12.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s005-16.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s005-5.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s006-11.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s007-8.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s008-3.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s008-4.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s009-14.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s009-7.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s010-10.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s011-3.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s012-18.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s013-1.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s013-12.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s014-2.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s014-4.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s016-11.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s016-2.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s017-2.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s018-3.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s019-18.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s020-10.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s020-6.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s020-8.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s021-1.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s021-8.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s022-12.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s023-7.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s024-8.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s025-13.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s026-13.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s027-1.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s027-18.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s027-4.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s028-16.depth.png",
+          "film_clips/film-clips-thakurda-depth-redo9/depth/f01s028-8.depth.png"
+        ],
+        "input_zip_sha256": "e51ef48fd933ac111a89b5df87f49eb8ba9581ec95d0ef720e2e5b87c9910704",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": null,
+          "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T06:03:58.989213+00:00",
+      "detail": {
+        "forecast_units": 14.978749999999998,
+        "job_id": "edit-thakurda-shorts-a-portrait",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T06:03:59.308539+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-shorts-a-portrait",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T06:05:34.988424+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-shorts-a-portrait",
+        "reason": "split in two: the 22-image job's forecast (12882 s) passes the Modal function timeout (10800 s)",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T06:05:35.348964+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-shorts-a-portrait",
+        "reason": "split in two: the 22-image job's forecast (12882 s) passes the Modal function timeout (10800 s)"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T06:05:36.518979+00:00",
+      "detail": {
+        "forecast_units": 9.22875,
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T06:05:36.867673+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T06:05:38.145835+00:00",
+      "detail": {
+        "forecast_units": 8.07875,
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T06:05:38.473553+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "kind": "edit",
         "target": "film-01"
       },
       "result": "job_target",
