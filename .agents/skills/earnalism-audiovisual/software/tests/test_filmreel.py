@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from eav import film, makestate, promo, reel, trailer, filmreel
+from eav import film, makestate, promo, reel, trailer, filmreel, site
 
 from tests import _promofix as fx
 from tests.test_p5_characterization import frozen, reel_block
@@ -169,7 +169,7 @@ def test_reel_label_on_card_sidecar_and_post(watched, cards, segs, spec, tmp_pat
     post_der = filmreel.post_text("A Test Title", body, label=LABEL, language="en")
     assert line in post_der and line not in post_src and LABEL not in post_src
     for post in (post_src, post_der):
-        assert post.count(reel.CAPTION_DISCLOSURE) == 1 and all(t in post for t in reel.REQUIRED_TAGS)
+        assert post.count(reel.CAPTION_DISCLOSURE) == 1 and all(t in post for t in site.tags(reel.REQUIRED_TAGS))
         assert post.startswith("A Test Title\n\n") and all(l in post for l in body)
     assert filmreel.post_text("T", [reel.CAPTION_DISCLOSURE, "x"]).count(reel.CAPTION_DISCLOSURE) == 1
     with pytest.raises(ValueError):

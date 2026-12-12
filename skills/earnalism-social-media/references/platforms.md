@@ -1,6 +1,6 @@
 # Platform playbooks
 
-Account identity, bio and icon come from `SOCIAL_BRAND.md`, and hashtags from `HASHTAG_STRATEGY.md`: the trio `#earnalism #learnalism #theearnalism` plus topic tags: **X and Threads: at most 1 topic tag (4 in all); Instagram and Facebook: at most 2 (5 in all)**. WhatsApp copy needs none. `esm` applies these per platform. Every link is a tagged link from `posts.json`.
+Account identity, bio and icon come from `SOCIAL_BRAND.md`, and hashtags from `HASHTAG_STRATEGY.md`: the trio `#earnalism #learnalism #theearnalism` plus topic tags (while `contracts/public-site.json` hides the website, `#theearnalism` is dropped, so the brand tags are two): **X and Threads: at most 1 topic tag (4 in all); Instagram and Facebook: at most 2 (5 in all)**. WhatsApp copy needs none. `esm` applies these per platform. Every link is a tagged link from `posts.json`.
 
 ## YouTube (primary when films exist)
 

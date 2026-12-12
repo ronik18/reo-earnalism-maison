@@ -363,7 +363,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
-from . import soundcues
+from . import site, soundcues
 from . import adopt, bankcue, calibrate, callouts, cliptouch, compose, cue, edgegate, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
                narration_join, preview, quality, shotscore, social)
@@ -11772,6 +11772,14 @@ FONTS = {"bn": REPO / "billing" / "fonts" / "MaisonSansBengali.ttf",
          "en": REPO / "billing" / "fonts" / "MaisonSansLatin.ttf"}
 
 
+def _public_text(text: str, where: str) -> str:
+    """Public text passes the public-site switch's guard, or the command stops naming it."""
+    try:
+        return site.guard(text, where)
+    except ValueError as e:
+        raise Stop(str(e), "Remove the website's address from that text (contracts/public-site.json keeps it hidden)")
+
+
 def cmd_social(args):
     """Write the posting kit: tagged links, film descriptions, reel posts and quote cards."""
     rec = _record(args.root)
@@ -11779,10 +11787,17 @@ def cmd_social(args):
     _film_score_gate(rec, args, "social")  # a film description ships the film: its score passes (or accepted)
     src = _json(rec.root / "source.json")  # the cleared export init copied in (units and text)
     lang, campaign = plan["language"], rec.data["title_slug"]
-    url = lambda source, content: social.campaign_url(args.site, src["edition_id"], campaign, source, content)
+    try:   # the public-site switch (owner, 12 Dec 2026): while hidden, no link, address or #theearnalism goes out
+        public = site.is_public()
+    except ValueError as e:
+        raise Stop(str(e), "Restore contracts/public-site.json")
+    if public and not args.site:
+        raise Stop("the website is public (contracts/public-site.json): pass --site", "Pass --site https://...")
+    url = (lambda source, content: social.campaign_url(args.site, src["edition_id"], campaign, source, content)) \
+        if public else (lambda source, content: None)
     out = rec.root / "social"
     links, written = {}, []
-    tags = list(reel.REQUIRED_TAGS)
+    tags = site.tags(reel.REQUIRED_TAGS)
     for n, f in enumerate(plan["plan"]["films"], 1):
         t = _film_target(n)
         art = next((a for a in reversed(rec.data["artifacts"]) if a["kind"] == "film" and a["meta"].get("target") == t), None)
@@ -11796,11 +11811,13 @@ def cmd_social(args):
                    "Narration: Earnalism Voice (AI narration).",
                    f"Music: {music['source_and_licence'].split(',')[0]}, {music['licence']}.",
                    "Visuals: AI-generated illustrations."]
-        links[f"youtube-{t}"] = url("youtube", t)
+        link = url("youtube", t)
+        if link:
+            links[f"youtube-{t}"] = link
         path = out / f"youtube-{t}.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(social.film_description(args.title, args.author, links[f"youtube-{t}"], marks, credits, tags),
-                        encoding="utf-8")
+        path.write_text(_public_text(social.film_description(args.title, args.author, link, marks, credits, tags),
+                                     path.name), encoding="utf-8")
         written.append((path, {"target": t, "chapters": len(marks)}))
     for folder in sorted((rec.root / "reels").glob("reel-*")) if (rec.root / "reels").is_dir() else []:
         caption = folder / "caption.txt"
@@ -11808,16 +11825,21 @@ def cmd_social(args):
             continue
         for platform, clickable in (("youtube", True), ("facebook", True), ("instagram", False)):
             key = f"{platform}-{folder.name}"
-            links[key] = url(platform, folder.name)
+            link = url(platform, folder.name)
+            if link:
+                links[key] = link
             path = out / f"{key}.txt"
-            path.write_text(social.reel_post(caption.read_text(encoding="utf-8"), links[key], clickable), encoding="utf-8")
+            text = site.strip_tags(caption.read_text(encoding="utf-8"))   # reel.caption keeps every brand tag
+            path.write_text(_public_text(social.reel_post(text, link, clickable), path.name), encoding="utf-8")
             written.append((path, {"target": folder.name, "platform": platform}))
     for i, quote in enumerate(args.quote or [], 1):
         text = social.verify_quote(quote, src["units"])
         content = f"quote-{i}"
-        links[f"instagram-{content}"] = url("instagram", content)
+        link = url("instagram", content)
+        if link:
+            links[f"instagram-{content}"] = link
         path = out / f"{content}.png"
-        info = social.quote_card(text, args.author, "theearnalism.com", FONTS.get(lang, FONTS["en"]), FONTS["en"],
+        info = social.quote_card(text, args.author, site.footer(), FONTS.get(lang, FONTS["en"]), FONTS["en"],
                                  path, Path(args.background) if args.background else None, marks=lang != "bn")
         written.append((path, {"target": content, **info}))
     if not written:
@@ -11826,7 +11848,8 @@ def cmd_social(args):
     written.append((out / "links.json", {"count": len(links)}))
     for path, meta in written:
         rec.add_artifact("social_kit", path, meta)
-    rec.event("social", "kit_written", {"files": len(written), "site": args.site})
+    rec.event("social", "kit_written", {"files": len(written), "site": args.site if public else None,
+                                        "website_public": public})
     print(f"Social kit: {len(written)} file(s) in {out}. Nothing is posted; posting needs the owner's "
           "destination instruction and turning on each platform's AI-content label.")
 
@@ -12886,7 +12909,8 @@ def _parser():
     s.add_argument("film_id", help="the assembled film: 1, 01 or film-01")
     s = add("social")
     s.add_argument("--accept-film-score", **accept_film)
-    s.add_argument("--site", required=True, help="bare https origin, e.g. https://theearnalism.com")
+    s.add_argument("--site", help="bare https origin, e.g. https://theearnalism.com; needed only while "
+                   "contracts/public-site.json makes the website public")
     s.add_argument("--title", required=True, help="display title exactly as on the edition")
     s.add_argument("--author", required=True)
     s.add_argument("--quote", action="append", help="exact words from the book; one card each")

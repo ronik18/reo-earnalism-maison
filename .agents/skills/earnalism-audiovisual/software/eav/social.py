@@ -66,7 +66,7 @@ def chapters(units: list, scenes: list, timing: list) -> list:
 
 
 def film_description(title: str, author: str, url: str, marks: list, credits: list, tags: list) -> str:
-    lines = [f"{title} — {author}", "", f"Read it free on Earnalism: {url}"]
+    lines = [f"{title} — {author}"] + (["", f"Read it free on Earnalism: {url}"] if url else [])
     if marks:
         lines += ["", "Chapters"] + [f"{stamp(s)} {t}" for s, t in marks]
     lines += ["", *credits, "", " ".join(tags)]
@@ -77,7 +77,10 @@ def film_description(title: str, author: str, url: str, marks: list, credits: li
 
 
 def reel_post(caption: str, url: str, clickable: bool) -> str:
-    """Reel caption plus the tagged link (Instagram captions do not make links clickable)."""
+    """Reel caption plus the tagged link (Instagram captions do not make links clickable); with no url (the
+    public-site switch hides the website) the caption alone."""
+    if not url:
+        return caption.rstrip() + "\n"
     line = f"Read it free: {url}" if clickable else "Read it free on Earnalism (link in bio)"
     return caption.rstrip() + "\n\n" + line + "\n"
 

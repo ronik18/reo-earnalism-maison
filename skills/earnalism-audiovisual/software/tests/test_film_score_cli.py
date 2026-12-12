@@ -140,6 +140,9 @@ class FilmScoreCommandTests(unittest.TestCase):
         code, out = self.social("--accept-film-score", "61.5")
         self.assertEqual(code, 0, out)
         self.assertIn("accepted by the owner", out)
+        for f in (self.root / "social").iterdir():   # the public-site switch (contracts/public-site.json) is hidden
+            if f.suffix in (".txt", ".json"):
+                self.assertNotIn("earnalism.com", f.read_text(encoding="utf-8").lower(), f.name)
         acc = self.events("film_accepted")
         self.assertEqual(len(acc), 1)
         self.assertEqual((acc[0]["detail"]["score"], acc[0]["detail"]["film_sha256"], acc[0]["detail"]["command"]),

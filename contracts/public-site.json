@@ -1,0 +1,10 @@
+{
+ "schema": "public-site/v1",
+ "website_public": false,
+ "site": "https://theearnalism.com",
+ "address": "theearnalism.com",
+ "brand": "Earnalism",
+ "hidden_tags": ["#theearnalism"],
+ "decided": "Owner 12 Dec 2026: release the films and audiobooks free on YouTube, Spotify, Kuku FM, Amazon and similar platforms without the website's address or links; the logo video, watermark, brand and Subscribe appeal stay. Flip website_public to true at the website launch.",
+ "design": "docs/superpowers/specs/2026-12-12-public-site-switch-design.md"
+}

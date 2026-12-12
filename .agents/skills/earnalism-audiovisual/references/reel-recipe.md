@@ -194,7 +194,8 @@ AI-generated (Earnalism)."), never into the picture.
 ## Caption (written by `reel N --script`)
 
 Title-case hook plus one emoji, then the spoken script, then about five hashtags that
-always include `#earnalism #learnalism #theearnalism`, then the closing line "AI-generated
+always include `#earnalism #learnalism`, plus `#theearnalism` only while
+contracts/public-site.json makes the website public (`site.tags`), then the closing line "AI-generated
 visuals and narration." (added unless the caption already carries it). No engagement bait.
 
 ## Review the reel

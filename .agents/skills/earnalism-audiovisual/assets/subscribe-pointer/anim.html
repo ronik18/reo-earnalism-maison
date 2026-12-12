@@ -9,11 +9,12 @@ html,body{margin:0;background:transparent;overflow:hidden}
 #url{display:none}
 #ripple{width:40px;height:40px;border-radius:50%;border:6px solid rgba(122,10,10,.6)}
 #bell{width:96px;height:96px}
+#sparks{z-index:-1}  /* sparks pass beneath the appeal line, never over its letters (12 Dec 2026) */
 #hand{width:260px;height:300px;transform-origin:0 0}
 </style>
 <div id=c>
  <div class=a id=btn><span id=lab>Subscribe</span></div>
- <div class=a id=bn>সাবস্ক্রাইব করুন <span style="color:#b48a3c">·</span> <span style="font:400 34px DM;color:#7a5a2a">theearnalism.com</span></div>
+ <div class=a id=bn>সাবস্ক্রাইব করুন<span id=site> <span style="color:#b48a3c">·</span> <span style="font:400 34px DM;color:#7a5a2a">theearnalism.com</span></span></div>
  <div class=a id=url></div>
  <div class=a id=ripple></div>
  <svg class=a id=bell viewBox="0 0 48 48" style="left:1250px;top:797px"><g id=bellg style="transform-origin:24px 6px"><path d="M24 6c-7 0-12 5.2-12 12v8l-4 6h32l-4-6v-8c0-6.800-5-12-12-12z" fill="#7a0a0a"/><circle cx="24" cy="40" r="4" fill="#7a0a0a"/></g></svg>

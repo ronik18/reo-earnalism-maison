@@ -56,6 +56,7 @@ python3 -m esm.cli scorecard --funnel <funnel.json> [--native native.csv] [--pre
 ```
 
 Options:
+- Public-site switch: `week` reads `contracts/public-site.json`. While `website_public` is false, posts carry no link and no `#theearnalism`, the quote-card footer reads "Earnalism", and any copy containing the address is refused. `catalogue --site` still records title URLs for later; they are only used once the website is public. Owner-approved batches built with links stay as approved; link-free rebuilds for re-approval go in `production/social/hidden-site/<week>/`.
 - `--quotes`: curated exact-word quotes (`earnalism.social_quotes.v1`, slug to a list of sentences). Each is re-checked against the book and refused if it is not the book's own words.
 - `--commit-ledger`: records the featured titles in `--ledger` **when the batch is built**.
 - `--replace`: lets `week` rebuild a batch directory that has `posts.json`. Without it `week` refuses. It refuses always if the directory has `approval.json`. The ledger already records the batch's titles as featured, so a `--replace` rebuild must repeat the same `--titles`; without them rotation picks different titles.

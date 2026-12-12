@@ -1,6 +1,8 @@
 """Copy templates. Nothing here states a count, price, review, result or urgency."""
 import re
 
+from eav import site
+
 SUPPORTED = ("bn", "en")
 BRAND_TAGS = ["#earnalism", "#learnalism", "#theearnalism"]
 AUTHOR_EN = {"রবীন্দ্রনাথ ঠাকুর": "Rabindranath Tagore"}
@@ -26,7 +28,7 @@ def label(t: dict) -> str:
 TOPIC_TAGS = {"x": 1, "threads": 1, "facebook": 2, "instagram": 2, "whatsapp": 2}  # HASHTAG_STRATEGY.md
 
 
-def hashtags(t: dict, platform: str = "instagram") -> list:
+def hashtags(t: dict, platform: str = "instagram", contract=None) -> list:
     """Brand trio plus topic tags: at most 1 on X and Threads, at most 2 on Facebook and Instagram.
     WhatsApp copy carries no tags; its field keeps the Instagram set."""
     lang, author = t["language"], display_author(t["author"], t["language"])
@@ -38,7 +40,7 @@ def hashtags(t: dict, platform: str = "instagram") -> list:
         topic = ["#BengaliLiterature" if t.get("ai_translation") else "#ClassicStories", f"#{name}" if name else ""]
         if not t.get("ai_translation"):
             topic.reverse()
-    return BRAND_TAGS + [x for x in topic if x][:TOPIC_TAGS[platform]]
+    return site.tags(BRAND_TAGS, contract) + [x for x in topic if x][:TOPIC_TAGS[platform]]
 
 
 def keywords(t: dict) -> list:
@@ -76,10 +78,13 @@ def alt_text(t: dict, quote: str) -> str:
 
 
 def render(platform: str, kind: str, t: dict, quote, link: str, tags: list) -> tuple:
-    """(copy, reply) for one draft. kind is 'quote' (exact words) or 'intro' (factual frame)."""
+    """(copy, reply) for one draft. kind is 'quote' (exact words) or 'intro' (factual frame). With no link (the
+    public-site switch hides the website) the post carries no call to read on the site and no reply."""
     lang, cta = t["language"], CTA[t["language"]]
     body = f"“{quote}”\n{attribution(t)}" if kind == "quote" else frame(t)
     tagline = " ".join(tags)
+    if not link:
+        return (body if platform == "whatsapp" else f"{body}\n\n{tagline}"), None
     if platform in ("x", "threads"):
         return f"{body}\n\n{tagline}", f"{cta}: {link}"
     if platform == "instagram":

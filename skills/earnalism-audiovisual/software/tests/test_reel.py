@@ -138,6 +138,14 @@ class ScriptTests(unittest.TestCase):
             self.assertIn(t, tags)
         self.assertEqual(len(tags), len(set(tags)))
         self.assertNotIn("#c", tags)
+        from eav import site   # the public-site switch hides the website's name from the posted caption
+        hidden = site.strip_tags(c, {"website_public": False, "site": "https://theearnalism.com",
+                                     "address": "theearnalism.com", "brand": "Earnalism",
+                                     "hidden_tags": ["#theearnalism"]})
+        tags = [w for w in hidden.split() if w.startswith("#")]
+        self.assertNotIn("#theearnalism", tags)
+        self.assertEqual(tags[:2], ["#earnalism", "#learnalism"])
+        self.assertNotIn("  ", hidden)
         head, body, foot = c.split("\n\n")[0], c.split("\n\n")[1], c.split("\n\n")[-2]
         self.assertTrue(head.startswith("Why Rich People Never Rest "))
         self.assertTrue(foot.startswith("#earnalism"))

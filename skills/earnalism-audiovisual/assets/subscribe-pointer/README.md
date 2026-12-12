@@ -8,3 +8,7 @@ taps, the pill turns to Subscribed with a ripple, a bell rings. Sounds are origi
 generic red pill, not the YouTube logo.
 
 anim2.html / shot2.js: the same animation with a time warp (KEYS) so the tap, Subscribed state and bell land on spoken words; 284 frames at 24 fps for the 14.8 s Bengali end card. Welcome and appeal takes live in production/audiovisual/thakurda/welcome/.
+
+Public-site switch (12 Dec 2026): the separator and address sit in `<span id=site>`. shot.js and shot2.js read
+`contracts/public-site.json` and remove `#site` while `website_public` is false; they stop if the contract is unreadable.
+Sparks draw beneath the appeal line (`#sparks{z-index:-1}`) so none crosses the Bengali text.

@@ -18,9 +18,15 @@ FX = Path(__file__).parent / "fixtures"
 SOURCE = {"facebook": "facebook", "instagram": "instagram", "threads": "instagram", "whatsapp": "whatsapp", "x": "x"}
 
 
+PUBLIC = {"website_public": True, "site": "https://theearnalism.com", "address": "theearnalism.com",
+          "brand": "Earnalism", "hidden_tags": ["#theearnalism"]}
+HIDDEN = {**PUBLIC, "website_public": False}
+
+
 def run(ledger=None, week_id="2026-W49", **kw):
     out = Path(tempfile.mkdtemp())
     kw.setdefault("render_cards", False)
+    kw.setdefault("contract", PUBLIC)   # the website-public behaviour; HiddenSiteTests covers the switch off
     kw.setdefault("per_week", 3)
     cat = kw.pop("cat", None) or build_catalogue()
     led = week.build(cat, week_id, ledger or {}, out, **kw)
@@ -263,3 +269,29 @@ class WeekTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HiddenSiteTests(unittest.TestCase):
+    """Public-site switch hidden (owner, 12 Dec 2026): no link, address, call to read on the site or #theearnalism;
+    the brand tags stay."""
+
+    def test_no_post_points_to_the_website(self):
+        doc, _, _ = run(contract=HIDDEN)
+        for p in doc["posts"]:
+            for field in ("copy", "reply", "link"):
+                self.assertNotIn("earnalism.com", (p[field] or "").lower(), (p["id"], field))
+            self.assertIsNone(p["link"])
+            self.assertIsNone(p["reply"])
+            for cta in ("Read free", "বিনামূল্যে পড়ুন", "link in bio", "লিংক বায়োতে"):
+                self.assertNotIn(cta, p["copy"])
+            self.assertNotIn("#theearnalism", p["hashtags"])
+            self.assertEqual(p["hashtags"][:2], ["#earnalism", "#learnalism"])
+            if p["platform"] != "whatsapp":
+                self.assertTrue(p["copy"].rstrip().endswith(" ".join(p["hashtags"])))
+
+    def test_the_quote_card_footer_is_the_brand(self):
+        with mock.patch.object(week, "quote_card") as card:
+            run(contract=HIDDEN, render_cards=True)
+        self.assertTrue(card.called)
+        self.assertEqual({c.kwargs["footer"] for c in card.call_args_list}, {"Earnalism"})
+

@@ -10,6 +10,7 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
+from eav import site as public_site
 from eav.social import campaign_url, quote_card, verify_quote
 
 from . import FONTS, catalogue as packets, copy
@@ -95,7 +96,7 @@ def _choose(catalogue_doc, ledger, per_week, titles):
 
 
 def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_cards=True, titles=None,
-          quotes=None, replace=False) -> dict:
+          quotes=None, replace=False, contract=None) -> dict:
     days = week_days(week)
     existing = Path(out_dir)
     if (existing / "approval.json").exists():
@@ -110,8 +111,10 @@ def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_car
     for t in chosen:
         if t["language"] not in copy.SUPPORTED:
             raise ValueError(f"{t['slug']}: unsupported language {t['language']!r}; the kit writes bn and en only")
+    public = public_site.is_public(contract)   # the public-site switch (owner, 12 Dec 2026)
     site = site or catalogue["site"]
-    campaign_url(site, "0" * 8 + "-0000-0000-0000-" + "0" * 12, "check", "x", "check")  # validates site early
+    if public:
+        campaign_url(site, "0" * 8 + "-0000-0000-0000-" + "0" * 12, "check", "x", "check")  # validates site early
     out = Path(out_dir)
     curated = quotes or {}
     quotes = {}
@@ -132,14 +135,17 @@ def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_car
         qs = quotes[t["slug"]]
         qi = (d // len(chosen)) % len(qs) if qs else None
         kind = "quote" if qs and (platform == "instagram" or d % 2 == 0) else "intro"
-        tags = copy.hashtags(t, platform)
+        tags = copy.hashtags(t, platform, contract)
         pid = f"{week}-{n:02d}"
 
         def make(kind):
             quote = qs[qi] if kind == "quote" else None
             content = f"{'threads-' if platform == 'threads' else ''}{kind}-{n:02d}"
-            link = campaign_url(site, t["edition_id"], t["slug"], SOURCE[platform], content)
-            return quote, link, *copy.render(platform, kind, t, quote, link, tags)
+            link = campaign_url(site, t["edition_id"], t["slug"], SOURCE[platform], content) if public else None
+            text, reply = copy.render(platform, kind, t, quote, link, tags)
+            for field, value in (("copy", text), ("reply", reply)):
+                public_site.guard(value or "", f"{pid} {platform} {field}", contract)
+            return quote, link, text, reply
         quote, link, text, reply = make(kind)
         if platform == "x" and kind == "quote" and (len(quote) > X_QUOTE_MAX or len(text) > copy.X_LIMIT):
             kind = "intro"
@@ -157,7 +163,7 @@ def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_car
     if render_cards:
         for rel, (t, quote) in sorted(cards.items()):
             lang = t["language"]
-            quote_card(quote, attribution=copy.attribution(t), footer="theearnalism.com", font_path=FONTS[lang],
+            quote_card(quote, attribution=copy.attribution(t), footer=public_site.footer(contract), font_path=FONTS[lang],
                        footer_font_path=FONTS["en"], out=out / rel, marks=(lang == "en"))
     doc = {"schema": SCHEMA, "week": week, "titles": [t["slug"] for t in chosen], "posts": posts}
     (out / "posts.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

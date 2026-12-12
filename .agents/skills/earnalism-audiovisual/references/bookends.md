@@ -7,7 +7,7 @@ Every Earnalism film opens and closes the same way, whatever tool made the middl
 | Hook | before the story, ≤ 3.5 s | one spoken-style hook line | `hook_line` |
 | Title | after the hook | story title, author | `title`, `author` |
 | Credits | before the subscribe card | author | `author` |
-| Subscribe end card | last 20 s | Bengali appeal, red Subscribe pill, theearnalism.com, right third empty for YouTube end-screen elements | `appeal_heading`, `appeal_line` |
+| Subscribe end card | last 20 s | Bengali appeal, red Subscribe pill, the website address only while contracts/public-site.json makes it public (shot.js removes `#site` otherwise), right third empty for YouTube end-screen elements | `appeal_heading`, `appeal_line` |
 
 **Logo.** The approved production lockup (2400×720 PNG, `thumbnail/lockup.png`) sits top-right on every card, in the
 film, and in the thumbnail: 19% of the frame width, 2.5% margin, no backing box, the soft ivory glow behind it

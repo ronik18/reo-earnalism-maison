@@ -113,9 +113,17 @@ replace path is a future design change for the owner, not something to promise.
   not authorise social posting, and a finished package does not either.
 - Social posting of a public-domain story adaptation needs no Maison format grant, but it
   does need the owner's destination instruction.
-- Posting kit: `python3 -m eav.cli social --root <root> --site https://theearnalism.com
+- Public-site switch: [contracts/public-site.json](../../../contracts/public-site.json) says whether
+  the website is public (`website_public`). While it is `false` (owner, 12 Dec 2026: free on
+  YouTube and audio platforms first, website launch later), nothing public names or links
+  the website: no title links, no `#theearnalism`, the quote-card footer reads "Earnalism", and
+  `eav/site.py` refuses any public text that contains the address. The logo, watermark,
+  brand intro and Subscribe appeal stay. A missing or unreadable contract refuses; it never
+  defaults to public. At the website launch the owner flips it to `true` and the kits are
+  rebuilt with links.
+- Posting kit: `python3 -m eav.cli social --root <root> [--site https://theearnalism.com]
   --title "<edition title>" --author "<author>" [--quote "<exact words>" ...] [--background
-  <imported still>]` writes `social/`: `links.json` (campaign-tagged title links per
+  <imported still>]` writes `social/`: `links.json` (empty while the website is hidden; campaign-tagged title links per
   [docs/CAMPAIGN_LINKS.md](../../../docs/CAMPAIGN_LINKS.md), so Maison attributes signups to
   the post), `youtube-film-NN.txt` (description, credits and YouTube chapters taken only from
   the book's own unit titles, omitted when YouTube would reject them), `<platform>-reel-N.txt`
