@@ -5268,7 +5268,7 @@
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 2.953777777777778,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -5276,14 +5276,16 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T04:47:15+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 1.203834,
+    "cu_equivalent": 12.04
   },
   {
     "job_id": "bharat-ch01-film-clips-f01-g2",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 2.921777777777778,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -5291,7 +5293,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T04:47:16+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 1.203278,
+    "cu_equivalent": 12.03
   },
   {
     "job_id": "bharat-ch01-film-clips-f01-g3",

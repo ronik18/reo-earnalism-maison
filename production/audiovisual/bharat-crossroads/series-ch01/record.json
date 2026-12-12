@@ -347643,6 +347643,4727 @@
       },
       "path": "film_clips/bharat-ch01-film-clips-f01-g3/depth/f01s026-9.depth.png",
       "sha256": "5ff5bef73883ba746bc23f9a2daab60166bbc7bbb2347584b3dd59856bbd4707"
+    },
+    {
+      "bytes": 965642,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s001-12.depth.png",
+      "sha256": "9f107ad1c2905dc806d10a9fbc17ca6a6e8aaf25caaf34fe103fbe88d5e91607"
+    },
+    {
+      "bytes": 886483,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s001-13.depth.png",
+      "sha256": "86208658bf3b235478a2744a3fa872257ac1000640c0b9fc66818a9a0d3bbdd7"
+    },
+    {
+      "bytes": 668403,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s001-6.depth.png",
+      "sha256": "4e977f64f4172611696f06bdfefd6cf0245e63c954bcee6b4389e1f70fe8d754"
+    },
+    {
+      "bytes": 921486,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s001-8.depth.png",
+      "sha256": "0669676253429eedefe7cced6fff9ea2d977f1e217f7c9a7c2f8cd12679cc19b"
+    },
+    {
+      "bytes": 1029531,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s002-10.depth.png",
+      "sha256": "41e184cd96e3acfbd1b772aa0f8d2415a121603052a370f4887d22968eb9fc29"
+    },
+    {
+      "bytes": 727082,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s002-12.depth.png",
+      "sha256": "d94f7333e8a63344b3e3af232354ed604e2bb5cb4c25e70fdf1ce95f6e369356"
+    },
+    {
+      "bytes": 475182,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s002-7.depth.png",
+      "sha256": "3c4da87f6b397185c09a3d12871672c6febadf003616b7f660f529bb89a22105"
+    },
+    {
+      "bytes": 962597,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s002-8.depth.png",
+      "sha256": "8aead2279e7e71adb51c833836f6c649c3e1ad8d52ffaded1bec53572b5d7976"
+    },
+    {
+      "bytes": 893207,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s003-1.depth.png",
+      "sha256": "54e2476b98ba35bcbc150778ba3bafe4dba8ecbcd63afcc8f70dc84df38eefdf"
+    },
+    {
+      "bytes": 633137,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s003-12.depth.png",
+      "sha256": "cc7e419f059eaa5ba341b6fe1c218b1c5b6119ec5e6543c0dc7c154e21366fff"
+    },
+    {
+      "bytes": 830000,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s003-5.depth.png",
+      "sha256": "00415f38079714137b97c0414cd0ae22ed6a8bbebacbdf28d2e4d54f91200254"
+    },
+    {
+      "bytes": 618465,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s003-8.depth.png",
+      "sha256": "e100a7ff33c0d9a91ca5e05c5121f3bfef398a9dc7685ed0fbf2e4f5f3bb066c"
+    },
+    {
+      "bytes": 359740,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-1.depth.png",
+      "sha256": "4d59bae8194e67b62344c70d65b613af218eecafd4a5bc75408deebad3a38c26"
+    },
+    {
+      "bytes": 659046,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-2.depth.png",
+      "sha256": "80e372115ceab80b73b1ba8091e260421ae4922a5b8a57d930a5799ec85b459d"
+    },
+    {
+      "bytes": 733260,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-3.depth.png",
+      "sha256": "6fe34ce9a9977084eaaf472d73bef8393f4111a21fd07b751574043a476b99f2"
+    },
+    {
+      "bytes": 730020,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-4.depth.png",
+      "sha256": "8bf753db168aeceecadd47a41cfa0484d252d9ecdded5555b5a7cb9c29811008"
+    },
+    {
+      "bytes": 654439,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-5.depth.png",
+      "sha256": "25eee592d3a2b37de6d165870068facfac69e333d67950597070e8e7799ba044"
+    },
+    {
+      "bytes": 726913,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-6.depth.png",
+      "sha256": "592512d177c2e1bb5f83f39e3e7786238694c8e233fe02a6401043e2f9ed661a"
+    },
+    {
+      "bytes": 807268,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-7.depth.png",
+      "sha256": "6503e91f4ddc677429009cb49da6249fbe9400061884935a35854c77dc262b4a"
+    },
+    {
+      "bytes": 818820,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s005-10.depth.png",
+      "sha256": "1d3a8806c865ab698c5bb7120b217f6e0ada707ee5f4c09982205d8e8d531475"
+    },
+    {
+      "bytes": 700698,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s005-12.depth.png",
+      "sha256": "5148243f513798ec10bf68e1a6116526c13593e17b1c0ee42a65ffa34b0f5df0"
+    },
+    {
+      "bytes": 673616,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s005-14.depth.png",
+      "sha256": "ed85b2ce3db021dde72f0e084f5f37e50f1b142ab5e09cad3040bda166c794bb"
+    },
+    {
+      "bytes": 597874,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s005-15.depth.png",
+      "sha256": "12729225a878ae3862bc63797c397798f24fd1f766527518d452290f3b5e221c"
+    },
+    {
+      "bytes": 805465,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s005-9.depth.png",
+      "sha256": "996b74cae58bffce67464aa17be49b104d51f9b543c4b50c96d8a6f805784c37"
+    },
+    {
+      "bytes": 779308,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-1.depth.png",
+      "sha256": "e6d8d1fbfe2f28e4996657dc01ec469ae77f2550d7e80af67ec32dce70eeb353"
+    },
+    {
+      "bytes": 838425,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-10.depth.png",
+      "sha256": "f38967d2c26aa41cca5987f14f14214336e0977b01a0220db0efbb91487821c5"
+    },
+    {
+      "bytes": 711936,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-13.depth.png",
+      "sha256": "d948f5af8e7f2fe0b1bea2b02f6bc01c815c0dbbad741342ea6624c3f474c56a"
+    },
+    {
+      "bytes": 708133,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-2.depth.png",
+      "sha256": "ab14d0e69e516e4ffc8f1fcf769155206d14cd66da3f1c2e55cc55ef2c47576b"
+    },
+    {
+      "bytes": 732239,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-3.depth.png",
+      "sha256": "d2d2d8918c893e83ce22cf9603c1f197af4a8a4b6f0fec8fd99a9d6a4226cd63"
+    },
+    {
+      "bytes": 772557,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-4.depth.png",
+      "sha256": "0cb35e0df55c1e12c98b02e778cd8bd92af8d6f44ccc8eedd85a894903869707"
+    },
+    {
+      "bytes": 750957,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-5.depth.png",
+      "sha256": "fa3b6571949422ece199a8d9b3b22e6ef566702e3c34a65fb230d56ee521ae17"
+    },
+    {
+      "bytes": 615650,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-6.depth.png",
+      "sha256": "f18ae9956ff9111c4fb2f57a7ec3fc5d9c16aefd1db236a8d636732a0d9b1517"
+    },
+    {
+      "bytes": 578785,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-10.depth.png",
+      "sha256": "05da3b8c04b24ca41af88263f985dba21688f7243dfdf2f2cc976f4a9dc2fdaa"
+    },
+    {
+      "bytes": 685989,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-12.depth.png",
+      "sha256": "524186dc20398ab8e82e96b0eea155a2a419770e6570ecd1040ac838cf36851b"
+    },
+    {
+      "bytes": 461908,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-15.depth.png",
+      "sha256": "629f27c48da024cda71a06bbb4005546e5d0b76131c0de8b9e438a73d391b94f"
+    },
+    {
+      "bytes": 309735,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-c1.last-depth.png",
+      "sha256": "e06d08d72f45232716445f258a3f5b4411073141115b32f8b4eee1483170b30d"
+    },
+    {
+      "bytes": 607756,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-c1.last.png",
+      "sha256": "c5a77a4dbbdf63ebcb627bef0a949888134aa6f97664109b1c77c6ac1e845a5a"
+    },
+    {
+      "bytes": 16933300,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-c1.mp4",
+      "sha256": "44ea65ebfb37278cb1fbe18513aeb400b3266181f90a008636548b3fe8effe4e"
+    },
+    {
+      "bytes": 315265,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2-c1.last-depth.png",
+      "sha256": "31f34b33340905b28138d01616f3c2abc0ea545ea09dc0f56ccaa95273132f6f"
+    },
+    {
+      "bytes": 606493,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2-c1.last.png",
+      "sha256": "2f1266e6998f293e105b2b3e959f9ae3fb75531bf84f97e9327e7feab2a857b4"
+    },
+    {
+      "bytes": 16016738,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2-c1.mp4",
+      "sha256": "f45b590a4583081fd068a0c09c3f9b109263160dad67941a643af3b6f189d13d"
+    },
+    {
+      "bytes": 317568,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2.last-depth.png",
+      "sha256": "d04bf51525a0c08bdc9451e4c3dd010b077937f1110f32e6fccd74b190184bff"
+    },
+    {
+      "bytes": 613254,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2.last.png",
+      "sha256": "44408043d043be54d833db438d2f1ef4a632c59acec32b63ac3a9ba04bc18f1e"
+    },
+    {
+      "bytes": 15553562,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2.mp4",
+      "sha256": "934c7b2fbb9eee47b47765259e4c04ca20994e6c7a95348acc80ea26ae72d9ee"
+    },
+    {
+      "bytes": 596088,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-3.depth.png",
+      "sha256": "1b0e13c00e9cb93f446b3dfbbe817c5415ce50ab61255e71c59d4963f9f37757"
+    },
+    {
+      "bytes": 309924,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3.last-depth.png",
+      "sha256": "e893385e5c6466c707d25c9e098359c6182033b45f24dd7936a494a2efca93fd"
+    },
+    {
+      "bytes": 606793,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3.last.png",
+      "sha256": "c2c9db9d50e6bd53584e85ade4e27465e36e3ac06941571046342c0ca2f97592"
+    },
+    {
+      "bytes": 19117853,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3.mp4",
+      "sha256": "49659ee44d6e03ca4f75341c987a0f36290132155455629fbeeb3cf74d4ca1e6"
+    },
+    {
+      "bytes": 857832,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-6.depth.png",
+      "sha256": "1ea91d9a8c1739eadbe0954acedd207f92474bdd4bfd0d35aace44cd12688864"
+    },
+    {
+      "bytes": 649673,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-9.depth.png",
+      "sha256": "dc485864c9d0065f2204321f9ed98e559830b4c69c974177c49fcea2650b4931"
+    },
+    {
+      "bytes": 691714,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s008-3.depth.png",
+      "sha256": "b2c6dd0c3b406b329c721c18cc0fa015aad1c4fd4d87be6df7e16945126dbd58"
+    },
+    {
+      "bytes": 510630,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s008-4.depth.png",
+      "sha256": "51be8d987ae296d771adf716c833b3cfe721bd63a3732b521b51f076009ef72d"
+    },
+    {
+      "bytes": 699788,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s008-7.depth.png",
+      "sha256": "1c1b8d17e6670b61ce139c6c318b124a2f0af675afa74891553ea7e92fd2bae6"
+    },
+    {
+      "bytes": 655014,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s008-9.depth.png",
+      "sha256": "6d3eb36e0ddc0af384847aa78eae36c0e3fa906685cbfabc472775c3932a6cf6"
+    },
+    {
+      "bytes": 769916,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-1.depth.png",
+      "sha256": "8fa11131598fce474844d16c61ea6b94c857736a2266fa6487a8538fb4091277"
+    },
+    {
+      "bytes": 659563,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-10.depth.png",
+      "sha256": "5cc7896b2221915fa4cb5b14586edbe57d201c1755afcb51c6f33740a9beeed9"
+    },
+    {
+      "bytes": 835725,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-4.depth.png",
+      "sha256": "7496f878ca47d3f5d47b7423e864555d5d98a3f02cd759d9c5755d621e4f59e7"
+    },
+    {
+      "bytes": 770855,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-6.depth.png",
+      "sha256": "c2089f1c18d6b501f3dc29293b83cefa0a804f6a471784168ecbb22344ce0e74"
+    },
+    {
+      "bytes": 749617,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-7.depth.png",
+      "sha256": "026c8a1bcd1d55a517ba34bcc50dcc59d16e488c8798b49a806d0b73b941a8d2"
+    },
+    {
+      "bytes": 862847,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-8.depth.png",
+      "sha256": "52cbd3fff575023883d1f482501075663dbe7eda6e31ec8b18687a2a27ea02d8"
+    },
+    {
+      "bytes": 433397,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-9.depth.png",
+      "sha256": "c5978fe7c39eab5c5f5b0560b87fa56d74a674bff863c26a0129e33e19b9f5f6"
+    },
+    {
+      "bytes": 941,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s007-3-c1.mp4",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-c1.motion.json",
+      "sha256": "b95ab23d5ce561a3a0934e1c107090eabc9978c5aedc57ec127efb80428a721a"
+    },
+    {
+      "bytes": 945,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s007-3-t2-c1.mp4",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2-c1.motion.json",
+      "sha256": "cd5304a275f743df0985e3d2dda8b8fcb151fb38639995d543ddefd2d9bc425a"
+    },
+    {
+      "bytes": 941,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s007-3-t2.mp4",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2.motion.json",
+      "sha256": "8324b848f425725765a2fa016f983188d6b1779bc4f10020d3d808d1f596c945"
+    },
+    {
+      "bytes": 935,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s007-3.mp4",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3.motion.json",
+      "sha256": "143dd4dd9d9eaae1e9da7f47166681a3205267995e26dd7864f71a3307601e8f"
+    },
+    {
+      "bytes": 797588,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s010-6.depth.png",
+      "sha256": "893d9162c385f30647964fbf47e1f19e8ad8a0b82b82fd2efb89424a8972776d"
+    },
+    {
+      "bytes": 849116,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s010-9.depth.png",
+      "sha256": "8643924e5f5811e723a567c86dc2d8c48bc4146e66a1cd9e69679484d8b93fb1"
+    },
+    {
+      "bytes": 505376,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s011-10.depth.png",
+      "sha256": "b908d75f5adad6929b2a09ce9212535c3588fd9c47f42d1c3db13d16ac98631c"
+    },
+    {
+      "bytes": 871256,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-1.depth.png",
+      "sha256": "71770b1a22ff32cb87ed945b68ef66f74f46f4ea111b998a9f5d4e2a45a19f84"
+    },
+    {
+      "bytes": 775936,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-10.depth.png",
+      "sha256": "07d47ba23f95195a425abe8b8ce91736a7e2fd8e38ef0548a18f81ceedcee20a"
+    },
+    {
+      "bytes": 755524,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-11.depth.png",
+      "sha256": "af3b057aea677117c0162d35a4646b21b8edeeb158f31f302a869a6653e26d97"
+    },
+    {
+      "bytes": 708722,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-12.depth.png",
+      "sha256": "81433acb969ca92a4cd1e27cd396798df0b537e902843b41f5556210c882fa27"
+    },
+    {
+      "bytes": 822345,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-2.depth.png",
+      "sha256": "caa27f1c2df8d092ddd35574c470ff468c15aabe665a8df7e7ab482e912c09f8"
+    },
+    {
+      "bytes": 866219,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-9.depth.png",
+      "sha256": "e482c5173341224a1dfc9e07126f3743ba815ed184b1fa069549f8829b8f4c5a"
+    },
+    {
+      "bytes": 613442,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-10.depth.png",
+      "sha256": "68f8192fd5dce428e2d63077c6df4d4f60779737039da37898e97e72d220f754"
+    },
+    {
+      "bytes": 698311,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-13.depth.png",
+      "sha256": "e2faf73eda4b81b88025b8161aa8aeefdb571d1f0741300770c668da998c6352"
+    },
+    {
+      "bytes": 879446,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-14.depth.png",
+      "sha256": "517771f62d00af2d2941c480e34212ac48265cc38d0ee20a6a6f302a1ed66c76"
+    },
+    {
+      "bytes": 718126,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-6.depth.png",
+      "sha256": "3c7e590d5879460cca48e289686c532077f382fd2f9fbdbfe377d42f90469ffc"
+    },
+    {
+      "bytes": 828113,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-7.depth.png",
+      "sha256": "c6a4dd518e8f7cc6e3899b4850f2cc787bc9a8f37826a9dcc6371d1da479982a"
+    },
+    {
+      "bytes": 632846,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-8.depth.png",
+      "sha256": "ec29a4896aebc431a08b94278d6a0e8deec74e42e98da6a786cbf1a67c6f9ed3"
+    },
+    {
+      "bytes": 776243,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-9.depth.png",
+      "sha256": "b7c4ea311492a95dd3333cd972788250497af3b330a9a9ac7666eb6afed04c83"
+    },
+    {
+      "bytes": 416862,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-c1.last-depth.png",
+      "sha256": "d292a3027e586b87c53fa2fc19355da8fdd39da54dd455049ff5cce1af6c51ab"
+    },
+    {
+      "bytes": 709817,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-c1.last.png",
+      "sha256": "099e5b86167c9bf78fd14427ae3733af8f47347746cf2ec18cde6562bdbc72b9"
+    },
+    {
+      "bytes": 18296005,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-c1.mp4",
+      "sha256": "98040020b2d12e47a63e64173a0b8e50f9ce99c4146df3a1a27f72d346cb3563"
+    },
+    {
+      "bytes": 508578,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2-c1.last-depth.png",
+      "sha256": "20a46d7240e5d0faa8a55a705cace8b4637573034a319374ebdcc8f0d5d08368"
+    },
+    {
+      "bytes": 676325,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2-c1.last.png",
+      "sha256": "840b07ff25b9f9bc40b62ba9e037d5eb2ba2bfa4cb776d317cc33749bd24ccab"
+    },
+    {
+      "bytes": 19473211,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2-c1.mp4",
+      "sha256": "8cae64019671fd4b2da20c229ed136dc0d75d5ae455dcbfc5ba7d780e5059445"
+    },
+    {
+      "bytes": 443376,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2.last-depth.png",
+      "sha256": "13994e98bda0f9ee4bfafabc7537e30cf71f8da550c0755a9c739820487863b2"
+    },
+    {
+      "bytes": 674194,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2.last.png",
+      "sha256": "ec0c8691c339b2571725f1a4ad3c9bf93cbffcfc2a20a7302c9dcea2f0057e06"
+    },
+    {
+      "bytes": 21215230,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2.mp4",
+      "sha256": "a22666d3d2ecd34d8a7354bbdbdf4fb08fac0d151ab79e8219fa0472ae3b91f5"
+    },
+    {
+      "bytes": 835879,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-12.depth.png",
+      "sha256": "5663507b923919de037d79718f5b743dc9084835f99543f98e9f71249032ef1d"
+    },
+    {
+      "bytes": 448339,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12.last-depth.png",
+      "sha256": "d9d4a66375a6878aad86ef265805537232550bb834178db0ba583a9ca4d87d1b"
+    },
+    {
+      "bytes": 684638,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12.last.png",
+      "sha256": "a59a5e72efbcf8ab5f04f5039583e6f5ca33bcd418b418b1d812786d456bffd2"
+    },
+    {
+      "bytes": 22106715,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12.mp4",
+      "sha256": "47110a75be0eebce8b15390f1c6cd1fed93309779c2515be8854f88c1bdc6dbe"
+    },
+    {
+      "bytes": 693891,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-15.depth.png",
+      "sha256": "dec22a8cc0ced100ffbaa4843d983f43d55303596cc3f2fe59b769b51d67da49"
+    },
+    {
+      "bytes": 662912,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-19.depth.png",
+      "sha256": "5a277c38eb66d5adaebf4743d20e693bd515a2bb9d92ea6a7c605c8d80320c49"
+    },
+    {
+      "bytes": 724694,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-4.depth.png",
+      "sha256": "ded43dd4ba8d02a03cac31ab0fc405b1cba44822e87a0f2fbc9a43b17b722d57"
+    },
+    {
+      "bytes": 657518,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-5.depth.png",
+      "sha256": "3c0b76ef07a4b524ef377b7699507e5719b8df090e9fa08144693d7267a0fea9"
+    },
+    {
+      "bytes": 770503,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-9.depth.png",
+      "sha256": "a8478ad3bc85166e0ed92759b53cfafd46dccd39ce002fb16c8e61d7fea13040"
+    },
+    {
+      "bytes": 809315,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-10.depth.png",
+      "sha256": "e0e8c13f7b82938aff6fbbe90946887f71f79c72aa23d5fe43b6292dda6927da"
+    },
+    {
+      "bytes": 669798,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-11.depth.png",
+      "sha256": "65ee27e9a72594eabc7ea66908e4871472eab19f55df22c32e3dfa2e2e63a375"
+    },
+    {
+      "bytes": 584418,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-13.depth.png",
+      "sha256": "32d5cae615a62f2ae152476b0cb04f081a25682ab3633fe7639da78ab8815192"
+    },
+    {
+      "bytes": 709112,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-14.depth.png",
+      "sha256": "be45895714dab99df1519f8f880866fab53a2aa173c23eac164de889bb5ff8ed"
+    },
+    {
+      "bytes": 544034,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-15.depth.png",
+      "sha256": "08779ed1e8f701e74a96e5f37d3ec434234a3a716c1165c9d4c3b136f7f6c5d1"
+    },
+    {
+      "bytes": 681182,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-19.depth.png",
+      "sha256": "427a278c2341cb8b0668a1d99b066748adde86983f4c0ee54f1b569c8437385c"
+    },
+    {
+      "bytes": 960286,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-20.depth.png",
+      "sha256": "ad0d58721c6d062442e2867f9c641f98da02470c86fcd5098d8845f7ff0ed020"
+    },
+    {
+      "bytes": 813965,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-21.depth.png",
+      "sha256": "f8819e1e0028b08f09b0e3cbe54d95977c3663e844dcc8c24f1f1e0a0316477e"
+    },
+    {
+      "bytes": 745143,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-22.depth.png",
+      "sha256": "31159d72342dbccd89b381bc46fa52cfb18a4bbb62a47c04fe86fd81c7a11fb1"
+    },
+    {
+      "bytes": 664778,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-4.depth.png",
+      "sha256": "b68ea4aa10673fc6683448d26d6bf302b36d19993111532d5917b7185a0b3170"
+    },
+    {
+      "bytes": 591417,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-5.depth.png",
+      "sha256": "4614728bdff48e5b3b960548fece4aad2cc73db48e80b2164bfb511ea0f834dd"
+    },
+    {
+      "bytes": 817925,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-8.depth.png",
+      "sha256": "8ca4dcce20248d906461f3e51d89d30a54b06b1d3592010c231fec70f4f6bfbb"
+    },
+    {
+      "bytes": 708734,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s016-2.depth.png",
+      "sha256": "bec744a59997081dc1a812ae27e8131ff68a4d77b0905c312b2a9d0128ec8604"
+    },
+    {
+      "bytes": 754394,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s016-3.depth.png",
+      "sha256": "1a8fc0c08d6ca83b0390f003a8e0f8baef24054227241d2e2f91150d34685b57"
+    },
+    {
+      "bytes": 963195,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s016-8.depth.png",
+      "sha256": "d870aaa2512413292c48620d04e3335ba160e70d9a834ba1bfd2fecfc31c592d"
+    },
+    {
+      "bytes": 821192,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s016-9.depth.png",
+      "sha256": "16ce1e4649269465c22a5a3ecfa73c1244b8cfe8ce458624a1f16e0be9d346a2"
+    },
+    {
+      "bytes": 796582,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s017-2.depth.png",
+      "sha256": "21cfa813ca4ef4a2ad04d83da1686860047c23e8c3eee537e9806c680aef0a8b"
+    },
+    {
+      "bytes": 634007,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s017-8.depth.png",
+      "sha256": "3dd07610c5af8a18f5fc3835e9d5cf0d081ce82f43cc3c265072b9a2bf54e6cf"
+    },
+    {
+      "bytes": 3527,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s014-12-c1.mp4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-c1.motion.json",
+      "sha256": "87e2f7c017da40d457d626d2bb65dea050e319d96c884904d9e3b60426f3e124"
+    },
+    {
+      "bytes": 1267,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s014-12-t2-c1.mp4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2-c1.motion.json",
+      "sha256": "e2cc5b4fe6ca316dea1fc6b9002f2d6df144bb4bc2c9555aceb5f04b5a2d0dec"
+    },
+    {
+      "bytes": 943,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s014-12-t2.mp4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2.motion.json",
+      "sha256": "ee6b5f40af34b4dcd6ad75f761ba99e1a3230cbd05b0f0e3c3150944eb2451d2"
+    },
+    {
+      "bytes": 1199,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s014-12.mp4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12.motion.json",
+      "sha256": "7ca11bc12776b22f31175d4f3cdd7123a012c620f18f2f51c0a985b46c4ba97f"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -410319,6 +415040,205 @@
           "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
           "revision": null,
           "seconds_per_clip": {},
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:29:57.354469+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s001-12.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s001-13.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s001-6.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s001-8.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s002-10.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s002-12.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s002-7.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s002-8.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s003-1.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s003-12.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s003-5.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s003-8.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-1.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-2.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-3.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-4.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-5.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-6.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s004-7.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s005-10.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s005-12.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s005-14.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s005-15.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s005-9.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-1.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-10.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-13.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-2.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-3.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-4.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-5.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s006-6.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-10.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-12.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-15.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-c1.last-depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-c1.last.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-c1.mp4",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2-c1.last-depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2-c1.last.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2-c1.mp4",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2.last-depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2.last.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3-t2.mp4",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-3.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3.last-depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3.last.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/clips/f01s007-3.mp4",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-6.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s007-9.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s008-3.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s008-4.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s008-7.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s008-9.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-1.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-10.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-4.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-6.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-7.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-8.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g1/depth/f01s009-9.depth.png"
+        ],
+        "input_zip_sha256": "a45976d879f4a47a0c7491ed3538d3dc4d0ffb658621c69b34222372d7eb31e3",
+        "job_id": "bharat-ch01-film-clips-f01-g1",
+        "kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s007-3": 383.7,
+            "f01s007-3-c1": 381.5,
+            "f01s007-3-t2": 380.7,
+            "f01s007-3-t2-c1": 379.7
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T05:31:05.463078+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s010-6.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s010-9.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s011-10.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-1.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-10.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-11.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-12.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-2.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s012-9.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-10.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-13.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-14.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-6.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-7.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-8.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s013-9.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-c1.last-depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-c1.last.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-c1.mp4",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2-c1.last-depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2-c1.last.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2-c1.mp4",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2.last-depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2.last.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12-t2.mp4",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-12.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12.last-depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12.last.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12.mp4",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-15.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-19.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-4.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-5.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s014-9.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-10.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-11.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-13.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-14.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-15.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-19.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-20.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-21.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-22.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-4.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-5.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s015-8.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s016-2.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s016-3.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s016-8.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s016-9.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s017-2.depth.png",
+          "film_clips/bharat-ch01-film-clips-f01-g2/depth/f01s017-8.depth.png"
+        ],
+        "input_zip_sha256": "8695de8ba5a75f9047714ea922fac0d9a05e1b9ae9cd7bf3412cdbde00fc11b4",
+        "job_id": "bharat-ch01-film-clips-f01-g2",
+        "kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA L4",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s014-12": 388.7,
+            "f01s014-12-c1": 382.2,
+            "f01s014-12-t2": 381.1,
+            "f01s014-12-t2-c1": 383.4
+          },
           "steps": 24
         },
         "packages": {
