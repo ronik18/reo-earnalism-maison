@@ -25,7 +25,16 @@ item gives no time, so it is closed by evidence: every animated (Wan) shot of th
 Item 4 (f01s005-11, live 5:19.6-5:26.9) is the owner's own item and is fixed separately (f01s005-11-t5 chain). The
 take now in the film has an extra hand, at frames ~72 and ~145.
 
-## Defective but milder (listed for the owner; not re-rolled within the lane's US$15)
+## Defective but milder (re-rolled 12 Dec on the owner's order, Modal jobs film-clips-thakurda-ownerfix-20261212-5-1 and -5-2)
+
+Owner order, 12 Dec 2026 (relayed by root): "Push it now and re-roll the milder ghosting shots too." Each shot below gets a
+new two-clip chain `<shot>-r12` / `<shot>-r12-c1` from its current start still, with the prompt changed to hold the part
+that broke (hands apart and whole, cloth on the lap, tunics on, lips closed, faces unchanged, no turn-away). Job -5-1:
+f01s007-1, f01s008-7, f01s011-16, f01s014-9, f01s017-5 (worst US$5.6166). Job -5-2: f01s020-12, f01s022-11,
+f01s023-10, f01s024-6 (worst US$4.6102). A re-roll fixes motion only. From the start stills, and not fixable this way:
+Kailas's beard or goatee (f01s007-1, f01s008-7, f01s011-16, f01s020-12, plus pseudo-text on the f01s020-12 walls), an
+extra seated figure (f01s008-7, f01s011-16), and in f01s023-10 the long-haired figure in white standing where the plan
+has the narrator and the tiny man in the doorway. The f01s024-6 dissolve to the stray dog is an edit choice.
 
 | # | Shot | Master s | Live | Finding |
 |---|---|---|---|---|
