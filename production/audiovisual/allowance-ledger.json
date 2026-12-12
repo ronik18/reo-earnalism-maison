@@ -7623,10 +7623,11 @@
       {
         "run_id": "edit-thakurda-ownerfix-20261212#2",
         "job_id": "edit-thakurda-ownerfix-20261212",
-        "usd": 11.631400000000001,
-        "seconds": 0.0,
+        "usd": 3.0420850222396,
+        "seconds": 2084.192666682,
         "at": "2026-12-12T15:52:09+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-12T16:30:53.090538+00:00"
       }
     ]
   }
