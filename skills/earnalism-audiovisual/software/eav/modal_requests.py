@@ -383,6 +383,11 @@ def default_opener():
 
 def list_keys(prefix, opener, token=None) -> list:
     """Every object key under prefix, following result_info.cursor while it is non-empty."""
+    return [obj["key"] for obj in list_objects(prefix, opener, token)]
+
+
+def list_objects(prefix, opener, token=None) -> list:
+    """Every object entry ({"key", "size", ...}) under prefix, following result_info.cursor."""
     keys, cursor, seen = [], None, set()
     for _ in range(MAX_PAGES):
         data = _envelope(_call(opener, "GET", _list_url(prefix, cursor), token=token), "list")
@@ -393,7 +398,7 @@ def list_keys(prefix, opener, token=None) -> list:
         for obj in objects:
             if not isinstance(obj, dict) or not isinstance(obj.get("key"), str):
                 raise R2Error(f"list: an entry has no key: {obj!r}")
-            keys.append(obj["key"])
+            keys.append(obj)
         info = data.get("result_info") or (result if isinstance(result, dict) else {}) or {}
         cursor = info.get("cursor") if isinstance(info, dict) else None
         if not cursor:
@@ -408,10 +413,12 @@ def get_object(key, opener, token=None) -> bytes:
     return _call(opener, "GET", _object_url(key), token=token)
 
 
-def put_object(key, body: bytes, opener, token=None) -> None:
+def put_object(key, body: bytes, opener, token=None):
+    """PUT the bytes; returns the API's `result` ({"key", "size", "etag"}) or None (empty reply)."""
     raw = _call(opener, "PUT", _object_url(key), body=body, token=token)
     if raw.strip():
-        _envelope(raw, f"PUT {key}")
+        return _envelope(raw, f"PUT {key}").get("result")
+    return None
 
 
 def delete_object(key, opener, token=None) -> None:

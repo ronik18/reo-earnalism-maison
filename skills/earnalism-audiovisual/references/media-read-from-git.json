@@ -1,0 +1,78 @@
+{
+  "schema": "eav.media-read-from-git/1",
+  "note": "Production media that code or tests open straight from the git checkout: never moved to the R2 media store (eav/mediastore.py READ_FROM_GIT; negated in the .gitignore media-store block). Repository-relative fnmatch patterns.",
+  "paths": [
+    {
+      "path": "production/audiovisual/bicharak/film/film-01/stills/f01s013-3.png",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/film_clips/motion-pilot6-f01s014/clips/f01s014-9p.mp4",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/film_clips/motion-pilot6-f01s014/clips/f01s014-9q.mp4",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/motion-pilot-f01s014/out/f01s014-3.mp4",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v5/root/film_clips/adopt-f01s014-clips-6e17b18a0a/clips/f01s014-12a.mp4",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v5/root/film_clips/clips-f01s014-door-r3/clips/f01s014-13s.mp4",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v5/root/film_clips/clips-f01s014-door-r3/clips/f01s014-13t.mp4",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v5/root/film_clips/clips-f01s014-fix-r1/clips/f01s014-14x.mp4",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v5/root/film_clips/clips-f01s014-fix-r2/clips/f01s014-14y.mp4",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v5/root/film_clips/clips-f01s014-fix-r2/clips/f01s014-9r.mp4",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v5/root/stills/stills-f01s014-fix-r2/f01s014-7--c3.png",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v5/root/touchup/touchup-f01s014-11-noteapot/f01s014-11--c1.png",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v5/root/touchup/touchup-f01s014-11-onepot/f01s014-11--c1.png",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v6/art/f01s014-9-onepupil.png",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/v6/art/f01s014-9.png",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/the-selfish-giant/stills/selfish-giant-stills-film-01-r9/f01s002-2--c1.png",
+      "read_by": "references/calibration/scene14-labels.json (eav/calibrate.py, tests/test_calibrate.py, tests/test_facegate.py EVIDENCE)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/pilot/voice/v2/v4-retimed.wav",
+      "read_by": "tests/test_voicecheck.py REFERENCE (the owner-endorsed v4 take)"
+    },
+    {
+      "path": "production/audiovisual/bicharak/maison/preview/preview.mp3",
+      "read_by": "e2e/local/seed_play_story.py (the local Maison seed)"
+    }
+  ]
+}

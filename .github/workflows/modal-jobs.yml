@@ -4,7 +4,8 @@
 # Modal dollar caps and records the worst-case pending row on the ledger first) and pushed by root.
 # Per request (one matrix job each, at most three at once (owner, 7 Dec 2026; it was one), each with
 # its own 300-minute timeout): check the
-# request file, mark it running, probe R2, run on Modal (caps re-checked for the current UTC month;
+# request file, mark it running, probe R2, fetch inputs.zip from the private R2 media store (12 Dec
+# 2026; older requests use the checkout's file), run on Modal (caps re-checked for the current UTC month;
 # `modal_contacted_at` is written into the request immediately before Modal is contacted), upload
 # the outputs to the private R2 bucket, push the result back. Any failure before Modal was contacted
 # (install, an invalid request, mark, probe, or modal-run before contact) ends the request `refused`:
@@ -153,9 +154,24 @@ jobs:
           set -euo pipefail
           cd "$SW"
           python3 -m eav.cli r2-probe "$JOB_ID" --root "$ROOT"
+      - name: Fetch the job inputs from R2
+        # 12 Dec 2026: inputs.zip is gitignored and lives in the private R2 media store; modal-request
+        # recorded it in the request (inputs: key, sha256, bytes). This puts it at the job's inputs.zip
+        # path and verifies its sha256; a request without that record uses the checkout's file as before.
+        # On failure the request is refused before Modal is contacted.
+        id: inputs
+        if: steps.probe.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_R2_TOKEN: ${{ secrets.CLOUDFLARE_R2_TOKEN }}
+          ROOT: ${{ steps.start.outputs.root }}
+        run: |
+          set -euo pipefail
+          cd "$SW"
+          python3 -m eav.cli modal-inputs "$JOB_ID" --root "$ROOT"
       - name: Run on Modal
         id: modal
-        if: steps.probe.outcome == 'success'
+        if: steps.inputs.outcome == 'success'
         continue-on-error: true
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
@@ -174,7 +190,7 @@ jobs:
         if: always() && steps.start.outputs.go != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
-          OUTCOMES: install=${{ steps.install.outcome }} start=${{ steps.start.outcome }} probe=${{ steps.probe.outcome }} modal=${{ steps.modal.outcome }}
+          OUTCOMES: install=${{ steps.install.outcome }} start=${{ steps.start.outcome }} probe=${{ steps.probe.outcome }} inputs=${{ steps.inputs.outcome }} modal=${{ steps.modal.outcome }}
         run: |
           set -euo pipefail
           git config user.name "eav modal-jobs"

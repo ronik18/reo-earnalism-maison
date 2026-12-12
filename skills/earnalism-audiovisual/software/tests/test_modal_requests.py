@@ -104,7 +104,13 @@ class ModalRequestTests(unittest.TestCase):
     def request(self, *extra):
         if "--colab-units" not in extra:
             extra = (*extra, "--colab-units", 0)
-        return run("modal-request", self.job_id, "--root", self.root, *extra)
+        result = run("modal-request", self.job_id, "--root", self.root, *extra)
+        # modal-request stores inputs.zip in the media store (12 Dec 2026; tests/test_mediastore.py):
+        # these tests watch the job prefix, so that object and its calls are set aside here
+        self.media_objects = {k: self.r2.store.pop(k) for k in list(self.r2.store)
+                              if k.startswith("media/sha256/")}
+        self.r2.calls = []
+        return result
 
     def req(self):
         return json.loads(self.req_path.read_text())
@@ -845,7 +851,9 @@ class ModalRequestTests(unittest.TestCase):
                     raise urllib.error.HTTPError(req.full_url, 502, "Bad Gateway", {}, None)
                 return super().open(req, timeout)
         self.r2 = R2Down()
+        self.r2.down = False  # modal-request stores inputs.zip in R2 (12 Dec 2026); the upload fails later
         self.assertEqual(self.request()[0], 0)
+        self.r2.down = True
         self.set_status("running")
         fm, patched = self.modal_patch()
         FakeModel.calls = []
@@ -1538,10 +1546,11 @@ class WorkflowTests(unittest.TestCase):
             k for k, v in (s.get("env") or {}).items() if "secrets." in str(v)} for s in steps}
         self.assertEqual(secrets_by_step["Install the Modal client (no secrets in this step)"], set())
         self.assertEqual(secrets_by_step["Probe R2 before the paid run"], {"CLOUDFLARE_R2_TOKEN"})
+        self.assertEqual(secrets_by_step["Fetch the job inputs from R2"], {"CLOUDFLARE_R2_TOKEN"})  # 12 Dec 2026
         self.assertEqual(secrets_by_step["Run on Modal"], {"MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET", "HF_TOKEN"})
         self.assertEqual(secrets_by_step["Upload the outputs to R2"], {"CLOUDFLARE_R2_TOKEN"})
         self.assertEqual(secrets_by_step["Push the result back (only the push token)"], set())
-        self.assertEqual(sum(len(v) for v in secrets_by_step.values()), 5)
+        self.assertEqual(sum(len(v) for v in secrets_by_step.values()), 6)
         token_steps = {s.get("name") for s in steps if "GH_TOKEN" in (s.get("env") or {})}
         self.assertEqual(token_steps, {"Mark the request running (only the push token)",
                                        "Refuse the request if Modal was never contacted (only the push token)",

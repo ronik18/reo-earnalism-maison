@@ -16,14 +16,72 @@ test-results/
 .superpowers/
 .superdesign/
 
+# eav media store: BEGIN
+# Owner, 12 Dec 2026 ("Yes, move all new media to R2"): production media lives in the private R2 bucket,
+# addressed by sha256 (media/sha256/<2 hex>/<sha256><ext>); git keeps the .media.json manifest of each folder
+# (eav media-push / media-pull / media-check, skills/earnalism-audiovisual/software/eav/mediastore.py).
+# Files already tracked stay tracked until they are untracked on purpose. The older rules below this block
+# (derived caches, downloads, job folders) still decide their own paths, and those files stay out of the store.
+# The extensions match mediastore.MEDIA_EXT.
+production/**/*.wav
+production/**/*.mp3
+production/**/*.flac
+production/**/*.m4a
+production/**/*.aac
+production/**/*.ogg
+production/**/*.opus
+production/**/*.mp4
+production/**/*.mov
+production/**/*.webm
+production/**/*.mkv
+production/**/*.png
+production/**/*.jpg
+production/**/*.jpeg
+production/**/*.webp
+production/**/*.gif
+production/**/*.exr
+production/**/*.tif
+production/**/*.tiff
+production/**/*.zip
+production/**/*.tar
+production/**/*.npy
+production/**/*.npz
+production/**/*.safetensors
+production/**/*.pt
+production/**/*.pth
+!production/**/.media.json
+# read straight from the git checkout by code or tests (mediastore.READ_FROM_GIT): never moved to the store
+!production/audiovisual/bicharak/film/film-01/stills/f01s013-3.png
+!production/audiovisual/bicharak/film_clips/motion-pilot6-f01s014/clips/f01s014-9p.mp4
+!production/audiovisual/bicharak/film_clips/motion-pilot6-f01s014/clips/f01s014-9q.mp4
+!production/audiovisual/bicharak/pilot/motion-pilot-f01s014/out/f01s014-3.mp4
+!production/audiovisual/bicharak/pilot/v5/root/film_clips/adopt-f01s014-clips-6e17b18a0a/clips/f01s014-12a.mp4
+!production/audiovisual/bicharak/pilot/v5/root/film_clips/clips-f01s014-door-r3/clips/f01s014-13s.mp4
+!production/audiovisual/bicharak/pilot/v5/root/film_clips/clips-f01s014-door-r3/clips/f01s014-13t.mp4
+!production/audiovisual/bicharak/pilot/v5/root/film_clips/clips-f01s014-fix-r1/clips/f01s014-14x.mp4
+!production/audiovisual/bicharak/pilot/v5/root/film_clips/clips-f01s014-fix-r2/clips/f01s014-14y.mp4
+!production/audiovisual/bicharak/pilot/v5/root/film_clips/clips-f01s014-fix-r2/clips/f01s014-9r.mp4
+!production/audiovisual/bicharak/pilot/v5/root/stills/stills-f01s014-fix-r2/f01s014-7--c3.png
+!production/audiovisual/bicharak/pilot/v5/root/touchup/touchup-f01s014-11-noteapot/f01s014-11--c1.png
+!production/audiovisual/bicharak/pilot/v5/root/touchup/touchup-f01s014-11-onepot/f01s014-11--c1.png
+!production/audiovisual/bicharak/pilot/v6/art/f01s014-9-onepupil.png
+!production/audiovisual/bicharak/pilot/v6/art/f01s014-9.png
+!production/audiovisual/the-selfish-giant/stills/selfish-giant-stills-film-01-r9/f01s002-2--c1.png
+!production/audiovisual/bicharak/pilot/voice/v2/v4-retimed.wav
+!production/audiovisual/bicharak/maison/preview/preview.mp3
+# eav media store: END
+
 # Colab R2 exchange: signed URLs are capabilities, never committed
 production/**/exchange.json
 # বিচারক's imported narration, stills and music are archived in R2 (exports/audiovisual-archive/); only their
 # hash manifests are committed. Other titles commit narration, stills and music job folders (as the integration
 # line does), so a fresh checkout can rebuild their approved bundles.
-production/audiovisual/bicharak/narration/*/
-production/audiovisual/bicharak/stills/*/
-production/audiovisual/bicharak/music/*/
+production/audiovisual/bicharak/narration/*/**
+!production/audiovisual/bicharak/narration/*/**/
+production/audiovisual/bicharak/stills/*/**
+!production/audiovisual/bicharak/stills/*/**/
+production/audiovisual/bicharak/music/*/**
+!production/audiovisual/bicharak/music/*/**/
 production/audiovisual/bicharak/takes/audio/
 production/audiovisual/*/retouch/*/
 production/audiovisual/*/edit/*/
@@ -43,7 +101,8 @@ production/audiovisual/models/
 # Film bundles: the MP4 copy stays local (film.json and film.vtt are tracked)
 production/**/bundle/film.mp4
 # Pilot spikes (throwaway media)
-production/**/pilot/
+production/**/pilot/**
+!production/**/pilot/**/
 .claude/worktrees/
 .review-test-*/
 
@@ -78,3 +137,6 @@ production/audiovisual/*/review/film-*-review-*.mp4
 
 # Bharat Ch1 scene-bound music stems (waves 3-4): large, recoverable from the requests' private R2 prefixes; import metadata is tracked
 production/audiovisual/bharat-crossroads/series-ch01/music/music-f01s0*/*.wav
+
+# eav media store: a folder's .media.json stays tracked even where an older rule ignores the folder's files
+!production/**/.media.json

@@ -136,3 +136,30 @@ stays on this root (one record per edition; `init` refuses a second one):
 
 Events are append-only. Failed and held attempts stay in the record; never delete or
 rewrite them to make the history look clean.
+
+## Media store: private R2 by sha256
+
+Owner decision, 12 Dec 2026 ("Yes, move all new media to R2"; and the same day, "Also move the old media in git to
+R2"). A title's media (audio, video, images, archives, arrays and weights: `mediastore.MEDIA_EXT`) lives in the private
+bucket `reo-earnalism-maison-private` once per content, at `media/sha256/<first 2 hex>/<sha256><ext>`. Git keeps a
+`.media.json` per folder (schema `eav.media-manifest/1`: `{"schema", "files": {name: {"sha256", "bytes", "key"}}}`,
+sorted, no clock, so the same files give the same bytes). JSON, text, notebooks and subtitles stay in git.
+
+- `eav media-push --root R [PATH ...]` uploads each media file in scope whose key R2 does not already list, reads it
+  back and compares sha256 (or `--verify etag`: R2's MD5 etag of a single-part PUT), then records it in the folder's
+  manifest. Idempotent; never deletes or untracks a local file. `--tracked` also takes git-tracked media (the
+  migration of the media already in git; `software/scripts/migrate_tracked_media.py` drives it folder by folder,
+  resumably, with a progress log, and writes the paths root untracks in one commit).
+- `eav media-pull --root R [PATH ...]` restores every manifest entry missing locally or with another sha256,
+  verified, written to a hidden sibling and renamed into place; a matching local file is never rewritten. A fresh
+  checkout runs it before any tool that reads a title's media.
+- `eav media-check --root R` (before every commit) exits 1 listing an untracked media file with no manifest entry, a
+  recorded file whose size differs (`--sha`: sha256), or an entry R2 does not list (list calls only).
+
+Which files: git decides. In scope is an untracked media file that is not ignored, or is ignored only by the
+"eav media store" block of `.gitignore` (`production/**/*.<ext>`); the older rules after that block (downloads,
+derived render caches, qc/faces, voice takes) keep their files out of the store. Files that code or tests open
+straight from the checkout are never moved (`mediastore.READ_FROM_GIT`, negated in the block: the scene 14
+calibration evidence, the voicecheck reference take and the local Maison seed's preview). A tool that rewrites an
+already-tracked media file in place still produces a git change; push it and let root untrack it rather than commit
+the bytes. A Modal job's `inputs.zip` goes in at `modal-request` ([Modal route](modal-route.md#how-a-run-goes)).
