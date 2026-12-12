@@ -37,20 +37,15 @@
    ],
    "subject": "a carpeted divan in the mansion's hall with a silver albola hookah, a thread of smoke curling up beside bolsters of fine silk",
    "framing": "medium shot",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.04,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "memory",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
     "sfx": [],
     "music": "drone"
-   }
+   },
+   "hosted_res": "1344x768"
   },
   {
    "beats": [
@@ -149,20 +144,15 @@
    ],
    "subject": "the worn stone steps and threshold of the mansion at dusk, a pair of dust-grey sandals left at the door and a single lamp in the doorway, the toil of winning a title",
    "framing": "medium shot",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "memory",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
     "sfx": [],
     "music": "drone"
-   }
+   },
+   "hosted_res": "1344x768"
   },
   {
    "beats": [
@@ -217,13 +207,7 @@
    ],
    "subject": "a white kitten in gold bridal jewellery and a red silk veil on a silver cushion under a flower-hung wedding canopy, a heap of blank silver coins beside it",
    "framing": "medium shot",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "memory",
    "transition_in": "cut",
    "bible_refs": [],
@@ -233,7 +217,8 @@
      "night crickets"
     ],
     "music": "phrase"
-   }
+   },
+   "hosted_res": "1344x768"
   },
   {
    "beats": [
@@ -292,13 +277,7 @@
    ],
    "subject": "a shower of silver zari threads falling like sunbeams through the lamplight over the stone courtyard, each strand catching the glow",
    "framing": "wide",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [],
@@ -307,7 +286,8 @@
      "silver threads falling"
     ],
     "music": "phrase"
-   }
+   },
+   "hosted_res": "1344x768"
   },
   {
    "beats": [
@@ -316,39 +296,29 @@
    ],
    "subject": "silver threads settling over the courtyard flagstones, a slow rain of glitter in lamplight",
    "framing": "close-up",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.04,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
     "sfx": [],
     "music": "phrase"
-   }
+   },
+   "hosted_res": "1344x768"
   },
   {
    "beats": "tail",
    "subject": "the courtyard late in the night, a many-wicked brass lamp guttering low on its last oil, silver threads lying on the stones around it",
    "framing": "wide",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.02,
-    "pan_x": -0.03,
-    "ease": "both"
-   },
+   "motion": "hosted",
    "layer": "memory",
    "transition_in": "dissolve",
    "bible_refs": [],
    "sound": {
     "sfx": [],
     "music": "drone"
-   }
+   },
+   "hosted_res": "1344x768"
   }
  ],
  "peak": {

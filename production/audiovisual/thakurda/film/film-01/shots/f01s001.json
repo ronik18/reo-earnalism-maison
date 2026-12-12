@@ -34,12 +34,12 @@
       "end": 8.346,
       "framing": "medium shot",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": 0.04,
-        "ease": "both"
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "a carpeted divan in the mansion's hall with a silver albola hookah, a thread of smoke curling up beside bolsters of fine silk",
       "bible_refs": [],
@@ -49,7 +49,8 @@
         "music": "drone"
       },
       "layer": "memory",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1344x768"
     },
     {
       "n": 3,
@@ -151,12 +152,12 @@
       "end": 28.737,
       "framing": "medium shot",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.04,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both"
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "the worn stone steps and threshold of the mansion at dusk, a pair of dust-grey sandals left at the door and a single lamp in the doorway, the toil of winning a title",
       "bible_refs": [],
@@ -166,7 +167,8 @@
         "music": "drone"
       },
       "layer": "memory",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1344x768"
     },
     {
       "n": 8,
@@ -222,12 +224,12 @@
       "end": 44.758,
       "framing": "medium shot",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.04,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both"
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "a white kitten in gold bridal jewellery and a red silk veil on a silver cushion under a flower-hung wedding canopy, a heap of blank silver coins beside it",
       "bible_refs": [],
@@ -240,7 +242,8 @@
         "music": "phrase"
       },
       "layer": "memory",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1344x768"
     },
     {
       "n": 11,
@@ -305,12 +308,12 @@
       "end": 57.921,
       "framing": "wide",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.04,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both"
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "a shower of silver zari threads falling like sunbeams through the lamplight over the stone courtyard, each strand catching the glow",
       "bible_refs": [],
@@ -322,7 +325,8 @@
         "music": "phrase"
       },
       "layer": "imagined",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1344x768"
     },
     {
       "n": 14,
@@ -330,12 +334,12 @@
       "end": 59.942,
       "framing": "close-up",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": 0.04,
-        "ease": "both"
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "silver threads settling over the courtyard flagstones, a slow rain of glitter in lamplight",
       "bible_refs": [],
@@ -345,7 +349,8 @@
         "music": "phrase"
       },
       "layer": "imagined",
-      "transition_in": "cut"
+      "transition_in": "cut",
+      "hosted_res": "1344x768"
     },
     {
       "n": 15,
@@ -353,12 +358,12 @@
       "end": 61.642,
       "framing": "wide",
       "camera": {
-        "move": "drift",
-        "zoom": 0.02,
-        "pan_x": -0.03,
-        "ease": "both"
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
       },
-      "motion": "glide",
+      "motion": "hosted",
       "wan_res": null,
       "subject": "the courtyard late in the night, a many-wicked brass lamp guttering low on its last oil, silver threads lying on the stones around it",
       "bible_refs": [],
@@ -368,7 +373,8 @@
         "music": "drone"
       },
       "layer": "memory",
-      "transition_in": "dissolve"
+      "transition_in": "dissolve",
+      "hosted_res": "1344x768"
     }
   ],
   "peak": {
@@ -389,16 +395,25 @@
     "stills": 15,
     "wan_shots": 1,
     "wan_clips": 2,
-    "cu": 0.611
+    "cu": 0.611,
+    "hosted_shots": 6
   },
   "approved": {
-    "by": "Claude",
-    "at": "2026-12-05T07:47:45+00:00",
-    "reviewer": "independent review agent ac0486794db85c269 (read-only; 10 findings applied)",
-    "plan_sha256": "65ec48b107249611b7fc9b66db45e0d28c556b82ca5dd23370a6a644576607cf",
-    "input_sha256": "2204f30e28ea38b36d7a153a379f2be3b074f9736be10bf7d7bae7363165ce80",
+    "by": "Claude (hosted-clips lane, 12 Dec 2026)",
+    "at": "2026-12-12T19:32:57+00:00",
+    "reviewer": "read-only self-review, separate step against the plan contract (no reviewer agent could be spawned in this lane; 0 must-fix, 0 should-fix; L4? advisory accepted)",
+    "plan_sha256": "e4e5fc4900ba020e925904f42e9635f42d94a238c662a9cda5575d12200fe4b9",
+    "input_sha256": "4449f6b7f79981a15633a4f49923814c47663afa2ddc67b55c17408a8e7d7b53",
     "wan_shots": [
       12
+    ],
+    "hosted_shots": [
+      2,
+      7,
+      10,
+      13,
+      14,
+      15
     ]
   }
 }
