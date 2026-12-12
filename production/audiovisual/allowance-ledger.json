@@ -7306,10 +7306,11 @@
       {
         "run_id": "bharat-ch01-film-clips-f01-g3#1",
         "job_id": "bharat-ch01-film-clips-f01-g3",
-        "usd": 1.5325027777777778,
-        "seconds": 0.0,
+        "usd": 0.3600060263200736,
+        "seconds": 62.926698082999906,
         "at": "2026-12-12T04:47:16+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-12T04:58:38.292965+00:00"
       }
     ]
   }
