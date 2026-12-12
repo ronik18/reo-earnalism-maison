@@ -136,7 +136,7 @@
         "points": 2.76,
         "value": {
           "dark_smooth": 3,
-          "median": 75.2,
+          "median": 75.0,
           "soft": 17
         }
       }
@@ -163,9 +163,9 @@
   },
   "delivery": "youtube",
   "duration_s": 1670.333,
-  "elapsed_s": 478.6,
+  "elapsed_s": 335.2,
   "film_path": "film/film-01/film-01.mp4",
-  "film_sha256": "2b990f10ab89d0f0a74f5069bda38c5173431f83cc2ad03504f60029fd46544a",
+  "film_sha256": "0eb74078835b8f77be3dff0fc5a521516e6261a337e00131f6cddaddd7cdea39",
   "findings": [
     {
       "at_s": 5.99,
@@ -596,7 +596,7 @@
     {
       "at_s": 1059.2,
       "category": "picture",
-      "detail": "still f01s018-17 is soft (Laplacian variance 17, 0.22 x the film median)",
+      "detail": "still f01s018-17 is soft (Laplacian variance 17, 0.23 x the film median)",
       "fix": "regenerate_still:f01s018-17"
     },
     {
