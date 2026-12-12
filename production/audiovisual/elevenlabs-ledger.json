@@ -496,14 +496,36 @@
       "billed_chars": 249,
       "chars": 249,
       "difference": 0.502,
+      "explained_at": "2026-12-12T19:10:53+00:00",
+      "explanation": "batch 13 (f01s005-t03 round 2, 249 tagged chars) billed 124 credits: eleven_v3 bills about 0.5 credit per character on this plan, as batch 11 (kabuliwala-en) recorded; account usage 354301 -> 354425 confirms 124",
       "job_draft": "narration-elevenlabs-4c5a4e84",
       "monthly_credits": 441650,
       "remaining": 87349,
       "reset_confirmed": false,
       "settled_at": "2026-12-12T15:53:24+00:00",
       "settled_credits": 124.0,
+      "status": "explained",
+      "takes": [
+        "f01s005-t03"
+      ]
+    },
+    {
+      "at": "2026-12-12T19:10:53+00:00",
+      "batch": 14,
+      "billed_chars": 1172,
+      "chars": 1172,
+      "difference": 0.5009,
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "monthly_credits": 441650,
+      "remaining": 87225,
+      "reset_confirmed": false,
+      "settled_at": "2026-12-12T19:16:14+00:00",
+      "settled_credits": 585.0,
       "status": "mismatch",
       "takes": [
+        "f01s001-t01",
+        "f01s002-t01",
+        "f01s002-t02",
         "f01s005-t03"
       ]
     }
@@ -9532,6 +9554,178 @@
       "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
       "title": "thakurda",
       "usage_after": 354301.0,
+      "voice": "male-1",
+      "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+      "words_sha256": "1be0bc75f6f506d6fd2f1909797be44f38ca6ea3a4c592373c72150738f0ed34"
+    },
+    {
+      "at": "2026-12-12T19:10:53+00:00",
+      "batch": 14,
+      "chars": 328,
+      "credits": 164.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "UTJXsu6cqGqBun5ivmtm",
+      "generation_id": "JoRyDXn9EZGgTrVHeCah",
+      "issued_at": "2026-12-12T19:11:05+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "895b05752430d2f1c0a8a7c420b4c359b9f3899ef5e974c3845a471b489dafb6",
+      "model": "eleven_v3",
+      "reason": "redo:owner:item8a-zamindarera-20261212",
+      "redo_of": null,
+      "round": 2,
+      "script_sha256": "2d26b3ce56f88e4dd124abae8bddd67d2df73ec47aca32061d74e483ace8f33b",
+      "session_id": "zzKCg00o4af10QLIPN3H",
+      "settings": {},
+      "settled_at": "2026-12-12T19:16:13+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "জমিদারের এককালে",
+            "spoken": "জমিদারেরা এককালে"
+          }
+        ],
+        "forms_sha256": "438f6ca26ed8b50e7b5df41c2b882b8881492bd3d7d885d0bc2497cb79c69e33",
+        "sent_chars": 328,
+        "sent_script_sha256": "002fa453749ff5bab241813c9c998fb86a7de656ba29d0a6a8c5d60660a6762c"
+      },
+      "status": "generated",
+      "take_id": "f01s001-t01",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 355010.0,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "c3d784cfe9b341d1bc84a9e4f83695dad9d17578c1c9375fe5f1a7a6c08e08ee"
+    },
+    {
+      "at": "2026-12-12T19:10:53+00:00",
+      "batch": 14,
+      "chars": 269,
+      "credits": 134.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "UTJXsu6cqGqBun5ivmtm",
+      "generation_id": "UnNAcenQKkxtnjzOVUTK",
+      "issued_at": "2026-12-12T19:11:17+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "7f3229339f3b0792ab2284d03a0dfc95672253a60f44cdc043d8b7847f3b670c",
+      "model": "eleven_v3",
+      "reason": "redo:owner:item8b-toilo-20261212",
+      "redo_of": null,
+      "round": 2,
+      "script_sha256": "bc12fc0d03c08c64e97083adbcf1079f6e7e29b0aabd7eb00927813d65f4a169",
+      "session_id": "n7NKnBuulGXahTYio1Kq",
+      "settings": {},
+      "settled_at": "2026-12-12T19:16:14+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "তৈল",
+            "spoken": "তৈলো"
+          }
+        ],
+        "forms_sha256": "f708456e9cec3b18d567388fc7999af6918c29281fcec937b5dee1d26dfbe716",
+        "sent_chars": 269,
+        "sent_script_sha256": "0da6ca8181b9d41789324cc2378b442ad92fe41237aae1fd8aeed4894e7f7425"
+      },
+      "status": "generated",
+      "take_id": "f01s002-t01",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 355010.0,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "833e715a2e487607bbc3ca05ddf801d6b4ca96f6b42a299e749c0f0421548955"
+    },
+    {
+      "at": "2026-12-12T19:10:53+00:00",
+      "batch": 14,
+      "chars": 325,
+      "credits": 162.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "UTJXsu6cqGqBun5ivmtm",
+      "generation_id": "j4rPP6d3lxQBzOS6a4Fr",
+      "issued_at": "2026-12-12T19:11:31+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "350cd91ab9415971488f2870e9185eeddfb162776e9bfca9e43b5d3e7a92e396",
+      "model": "eleven_v3",
+      "reason": "redo:owner:item8b-toilo-20261212",
+      "redo_of": null,
+      "round": 2,
+      "script_sha256": "9655e33778d9624da7da37d471aab8f887e591179d8bf8200a46678595e71519",
+      "session_id": "RtHJcujtd7XzU1JgbEMW",
+      "settings": {},
+      "settled_at": "2026-12-12T19:16:14+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "তৈল",
+            "spoken": "তৈলো"
+          }
+        ],
+        "forms_sha256": "ff9f3df49db48966b6874dd996e85cd1bd788c661c848d24bb73c095b3436276",
+        "sent_chars": 325,
+        "sent_script_sha256": "39ec77b0d2bc7b2b7a384f973d6e50c8ecff33f4cc557b07e19aab4075da360e"
+      },
+      "status": "generated",
+      "take_id": "f01s002-t02",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 355010.0,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "34ac6b4c4efb96a8db72e1d9acb6af0e277bd34c1159dedfafb160ce7cedc4b4"
+    },
+    {
+      "at": "2026-12-12T19:10:53+00:00",
+      "batch": 14,
+      "chars": 250,
+      "credits": 125.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "UTJXsu6cqGqBun5ivmtm",
+      "generation_id": "R859E4AEShoWMJ5I1m9m",
+      "issued_at": "2026-12-12T19:11:45+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "45227c01de66ff29f506d632aa3fed428f91114efe86e80d1af0cd330ea6812d",
+      "model": "eleven_v3",
+      "reason": "redo:owner:items6-8d-8e-shunechhilum-hoyni-to-20261212",
+      "redo_of": null,
+      "round": 3,
+      "script_sha256": "4e5f63b6157ca5e56db2ab6e5570d1f7ccff1cd9e1745ca36d2833722cb6e2d0",
+      "session_id": "nJY3R6BDjj9zN8kyAHFs",
+      "settings": {},
+      "settled_at": "2026-12-12T19:16:14+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "শুনে ছিলুম",
+            "spoken": "শুনেছিলুম"
+          },
+          {
+            "book": "হয় নি?",
+            "spoken": "হয়নি তো?"
+          }
+        ],
+        "forms_sha256": "b3be612179e48fe7a70a9182dc05e58283bdbdd54725156c86d554353b4eb801",
+        "sent_chars": 250,
+        "sent_script_sha256": "e3df98d5c6cb886370bf15a4fc2a98701be1d2ad40dd0c9d4c0ef097c5b5cb95"
+      },
+      "status": "generated",
+      "take_id": "f01s005-t03",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 355010.0,
       "voice": "male-1",
       "voice_id": "2jEx4hVYePE2ZcBrZfqj",
       "words_sha256": "1be0bc75f6f506d6fd2f1909797be44f38ca6ea3a4c592373c72150738f0ed34"

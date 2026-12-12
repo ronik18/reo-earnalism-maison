@@ -1,0 +1,13 @@
+{
+  "schema": "eav.take-retime/1",
+  "take_id": "f01s004-t02",
+  "source_audio_sha256": "b2d1ef7b642838c2d9bd701fd7d3c336d78f4376a34f37117fdffceba4e224af",
+  "plan": [
+    [
+      30.8,
+      30.87,
+      0.37
+    ]
+  ],
+  "why": "Owner narration feedback 12 Dec 2026 item 8c: a small pause after 'বলিয়া' before 'যে কম'. The measured quiet gap 30.80-30.87 s (floor -60..-70 dBFS, before the breath at 30.88-31.06 and 'যে' at 31.14) is set to 0.37 s: +0.30 s of the take's own room tone (-68.4 dBFS against the -67.4 dBFS floor), 40 ms equal-power joins, no digital silence. Same generation JMLkQLofLXc0DRV0vU9G; no credits."
+}
