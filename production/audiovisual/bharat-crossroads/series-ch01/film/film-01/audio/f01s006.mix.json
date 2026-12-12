@@ -1,6 +1,6 @@
 {
-  "bed": "f01s006.bed.502d6958c114.wav",
-  "bed_sha256": "502d6958c1147e48f0a7e060bc9c689f326910daee128fc070594965b1375acc",
+  "bed": "f01s006.bed.3d27944165b4.wav",
+  "bed_sha256": "3d27944165b4c511f707879569b7a3e0329b9867c105213cde1c001d510a9af8",
   "feedback": [],
   "fx": {
     "ambience": [
@@ -76,12 +76,14 @@
     "foley": []
   },
   "keep": [],
-  "lineage": [],
+  "lineage": [
+    "beb7723efdea3dc6a3c69e2875c4cc430c53c90c84cd90acb99efec077c8ad18"
+  ],
   "listening": "unassessed",
-  "lufs": -15.8,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 38.31,
-  "peak_limited_db": 6.0,
+  "peak_limited_db": 5.84,
   "scene": "f01s006",
   "seconds": 53.728,
   "steer": {

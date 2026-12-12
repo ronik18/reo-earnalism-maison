@@ -1,6 +1,6 @@
 {
-  "bed": "f01s012.bed.a9a9765785de.wav",
-  "bed_sha256": "a9a9765785de6e50890c9d4860a55ddf57056d9578079384cb205ed96364ca8d",
+  "bed": "f01s012.bed.00ecca9ba06b.wav",
+  "bed_sha256": "00ecca9ba06bab15a0e6d258ac5428ef8e25aaa61574580f4c5fac0e25cd9ed7",
   "feedback": [],
   "fx": {
     "ambience": [
@@ -42,12 +42,14 @@
     "foley": []
   },
   "keep": [],
-  "lineage": [],
+  "lineage": [
+    "08d7be1cb1000a9a21a74a1ff888634eb1950b676cc0537849f60b105bf96ae5"
+  ],
   "listening": "unassessed",
-  "lufs": -15.8,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 46.55,
-  "peak_limited_db": 5.9,
+  "peak_limited_db": 5.7,
   "scene": "f01s012",
   "seconds": 56.671,
   "steer": {
@@ -63,7 +65,7 @@
   },
   "stems_job": "music-f01s012",
   "tail": "f01s012.tail.wav",
-  "true_peak": -2.1,
+  "true_peak": -2.3,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s012.wav",
   "voice_over_music_db": 17.0,
   "voice_sha256": "d0cf78407bc9d304c9bce26341c3cddd84e7ae1ef20ede2c20d3b4e92bef444c",
