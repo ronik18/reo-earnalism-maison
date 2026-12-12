@@ -1,0 +1,105 @@
+{
+  "bed": "f01s021.bed.ad2160488dd4.wav",
+  "bed_sha256": "ad2160488dd48fcb5c5ec3c8b6651a776d8015867152b1f4699d775cc6412d35",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 16.72,
+        "dur": 29.675,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.45,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "distant truck engines"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-truck-engines.wav",
+        "sfx": "distant truck engines",
+        "start": 0.0
+      },
+      {
+        "at": 21.844,
+        "dur": 4.139,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.45,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "murmur of a large hall"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/murmur-of-a-large-hall.wav",
+        "sfx": "murmur of a large hall",
+        "start": 0.0
+      },
+      {
+        "at": 27.909,
+        "dur": 4.814,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.45,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "steam train"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/steam-train.wav",
+        "sfx": "steam train",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 35.017,
+        "dur": 4.618,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -45.45,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "pigeons' wings"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pigeons-wings.wav",
+        "sfx": "pigeons' wings"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 37.36,
+  "peak_limited_db": 6.4,
+  "scene": "f01s021",
+  "seconds": 46.395,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s021-drone-3522400210",
+    "phrase": "f01s021-phrase-3522400212",
+    "solo": "f01s021-solo-3522400211"
+  },
+  "stems_job": "music-f01s021",
+  "tail": "f01s021.tail.wav",
+  "true_peak": -2.3,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s021.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "90ebb83c0946408e3331ed5ed7e10c4b8e69e3a5103c125f3a058fdbb3e3e37c",
+  "voided_keep": []
+}

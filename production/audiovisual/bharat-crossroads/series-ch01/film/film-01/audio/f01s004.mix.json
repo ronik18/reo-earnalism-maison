@@ -1,0 +1,71 @@
+{
+  "bed": "f01s004.bed.2ed05780479d.wav",
+  "bed_sha256": "2ed05780479d4a2afb41f1304cd0913e481e5b702f62132792b06f4966dfdc2f",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 30.0,
+        "fin": 1.2,
+        "fout": 2.0,
+        "gain_db": -48.33,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "footsteps and cart wheels on dust"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/footsteps-and-cart-wheels-on-dust.wav",
+        "sfx": "footsteps and cart wheels on dust",
+        "start": 0.0
+      },
+      {
+        "at": 28.0,
+        "dur": 8.489,
+        "fin": 2.0,
+        "fout": 1.5,
+        "gain_db": -48.33,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "footsteps and cart wheels on dust"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/footsteps-and-cart-wheels-on-dust.wav",
+        "sfx": "footsteps and cart wheels on dust",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.7,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 30.11,
+  "peak_limited_db": 5.5,
+  "scene": "f01s004",
+  "seconds": 36.489,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s004-drone-3522400040",
+    "phrase": "f01s004-phrase-3522400042",
+    "solo": "f01s004-solo-3522400041"
+  },
+  "stems_job": "music-f01s004",
+  "tail": "f01s004.tail.wav",
+  "true_peak": -2.0,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s004.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "02cec4b57489bc9580d164f8c28934a68ab03a62b6ee6e5bf8b91c67d81f5cb7",
+  "voided_keep": []
+}

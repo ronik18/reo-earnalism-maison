@@ -1,0 +1,155 @@
+{
+  "bed": "f01s019.bed.8e3d94396d17.wav",
+  "bed_sha256": "8e3d94396d173e4aa3f2cbbbebf617a6298730d345dbcd34ce38a74eabc5d9fb",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 9.339,
+        "dur": 3.438,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "flag flapping"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/flag-flapping.wav",
+        "sfx": "flag flapping",
+        "start": 0.0
+      },
+      {
+        "at": 23.476,
+        "dur": 4.56,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "printing press"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/printing-press.wav",
+        "sfx": "printing press",
+        "start": 0.0
+      },
+      {
+        "at": 50.756,
+        "dur": 5.109,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "truck engines"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/truck-engines.wav",
+        "sfx": "truck engines",
+        "start": 0.0
+      },
+      {
+        "at": 55.165,
+        "dur": 2.749,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "light wind across the apron"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/light-wind-across-the-apron.wav",
+        "sfx": "light wind across the apron",
+        "start": 0.0
+      },
+      {
+        "at": 57.214,
+        "dur": 10.137,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/wind.wav",
+        "sfx": "wind",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 12.627,
+        "dur": 3.316,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -45.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "siren"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/siren.wav",
+        "sfx": "siren"
+      },
+      {
+        "at": 57.764,
+        "dur": 4.493,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -45.77,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "crane clank"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/crane-clank.wav",
+        "sfx": "crane clank"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 52.03,
+  "peak_limited_db": 6.5,
+  "scene": "f01s019",
+  "seconds": 67.351,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s019-drone-3522400190",
+    "phrase": "f01s019-phrase-3522400192",
+    "solo": "f01s019-solo-3522400191"
+  },
+  "stems_job": "music-f01s019",
+  "tail": "f01s019.tail.wav",
+  "true_peak": -2.1,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s019.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "64e504f988a86aab7ddbd5ed01160a008669093ba0de651fd486dbd67ac08955",
+  "voided_keep": []
+}

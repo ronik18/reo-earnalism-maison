@@ -1,0 +1,122 @@
+{
+  "bed": "f01s024.bed.b42bdd22b79a.wav",
+  "bed_sha256": "b42bdd22b79a19e18ee27f8941dc39e4b7217d32efe22e470dc792acbf532c57",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 6.222,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.02,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "pencil on paper"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+        "sfx": "pencil on paper",
+        "start": 0.0
+      },
+      {
+        "at": 11.834,
+        "dur": 3.27,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.02,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "hush of a chamber"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/hush-of-a-chamber.wav",
+        "sfx": "hush of a chamber",
+        "start": 0.0
+      },
+      {
+        "at": 14.404,
+        "dur": 2.854,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.02,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "light wind on stone"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/light-wind-on-stone.wav",
+        "sfx": "light wind on stone",
+        "start": 0.0
+      },
+      {
+        "at": 18.496,
+        "dur": 9.479,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.02,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "distant crowd cheering"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-crowd-cheering.wav",
+        "sfx": "distant crowd cheering",
+        "start": 0.0
+      },
+      {
+        "at": 22.683,
+        "dur": 5.292,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.02,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "morning wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/morning-wind.wav",
+        "sfx": "morning wind",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -16.0,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 21.0,
+  "peak_limited_db": 3.5,
+  "scene": "f01s024",
+  "seconds": 27.975,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s024-drone-3522400240",
+    "phrase": "f01s024-phrase-3522400242",
+    "solo": "f01s024-solo-3522400241"
+  },
+  "stems_job": "music-f01s024",
+  "tail": "f01s024.tail.wav",
+  "true_peak": -2.4,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s024.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "df665b68500fb70012329da0afc2b1182afd40432b8bf511455083a5367523c1",
+  "voided_keep": []
+}

@@ -1,0 +1,105 @@
+{
+  "bed": "f01s001.bed.2f1afa26e8ef.wav",
+  "bed_sha256": "2f1afa26e8ef1abe2682d9a167572f56b4403cb4abb70e1940dfa254376e9f17",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 9.098,
+        "dur": 5.496,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -49.28,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "pencil on paper"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+        "sfx": "pencil on paper",
+        "start": 0.0
+      },
+      {
+        "at": 13.894,
+        "dur": 44.941,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -49.28,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "wind on the ridge"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/wind-on-the-ridge.wav",
+        "sfx": "wind on the ridge",
+        "start": 0.0
+      },
+      {
+        "at": 45.553,
+        "dur": 3.449,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -49.28,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "radio static"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/radio-static.wav",
+        "sfx": "radio static",
+        "start": 0.0
+      },
+      {
+        "at": 68.622,
+        "dur": 6.789,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -49.28,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "wind on the ridge"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/wind-on-the-ridge.wav",
+        "sfx": "wind on the ridge",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -16.0,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 62.05,
+  "peak_limited_db": 7.4,
+  "scene": "f01s001",
+  "seconds": 75.411,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s001-drone-3522400010",
+    "phrase": "f01s001-phrase-3522400012",
+    "solo": "f01s001-solo-3522400011"
+  },
+  "stems_job": "music-f01s001",
+  "tail": "f01s001.tail.wav",
+  "true_peak": -2.0,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s001.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "bb2e73eec1787409472d306504932196bd5c719f03969c4c52befcee5472d10f",
+  "voided_keep": []
+}

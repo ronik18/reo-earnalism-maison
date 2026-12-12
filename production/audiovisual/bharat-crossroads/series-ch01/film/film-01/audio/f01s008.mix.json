@@ -1,0 +1,139 @@
+{
+  "bed": "f01s008.bed.57d1c679c7c3.wav",
+  "bed_sha256": "57d1c679c7c3bce68dbe8546f9a8996baf85fd446b355d57ec265c281e8c5412",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 5.2,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.58,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "pencil on paper"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+        "sfx": "pencil on paper",
+        "start": 0.0
+      },
+      {
+        "at": 9.208,
+        "dur": 30.0,
+        "fin": 1.2,
+        "fout": 2.0,
+        "gain_db": -48.58,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "hall ambience"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/hall-ambience.wav",
+        "sfx": "hall ambience",
+        "start": 0.0
+      },
+      {
+        "at": 21.795,
+        "dur": 3.054,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.58,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "aircraft engines idling"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/aircraft-engines-idling.wav",
+        "sfx": "aircraft engines idling",
+        "start": 0.0
+      },
+      {
+        "at": 26.66,
+        "dur": 4.273,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.58,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "sea surf"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/sea-surf.wav",
+        "sfx": "sea surf",
+        "start": 0.0
+      },
+      {
+        "at": 35.994,
+        "dur": 5.906,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.58,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "evening wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/evening-wind.wav",
+        "sfx": "evening wind",
+        "start": 0.0
+      },
+      {
+        "at": 37.208,
+        "dur": 4.692,
+        "fin": 2.0,
+        "fout": 1.5,
+        "gain_db": -48.58,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "hall ambience"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/hall-ambience.wav",
+        "sfx": "hall ambience",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -16.0,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 35.16,
+  "peak_limited_db": 4.3,
+  "scene": "f01s008",
+  "seconds": 41.9,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s008-drone-3522400080",
+    "phrase": "f01s008-phrase-3522400082",
+    "solo": "f01s008-solo-3522400081"
+  },
+  "stems_job": "music-f01s008",
+  "tail": "f01s008.tail.wav",
+  "true_peak": -2.1,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s008.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "06dd1678b440d3a0744cd6a8070eea6c0e805a298038e528418bb8a702a86b78",
+  "voided_keep": []
+}

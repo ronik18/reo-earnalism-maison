@@ -1,0 +1,258 @@
+{
+  "bed": "f01s015.bed.f898d70a26cc.wav",
+  "bed_sha256": "f898d70a26ccaa0f5d40b43c3575b93192140c699fa56c437b68bdd50362feca",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 5.745,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "surf"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/surf.wav",
+        "sfx": "surf",
+        "start": 0.0
+      },
+      {
+        "at": 0.0,
+        "dur": 5.745,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "flag flapping"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/flag-flapping.wav",
+        "sfx": "flag flapping",
+        "start": 0.0
+      },
+      {
+        "at": 14.452,
+        "dur": 4.24,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "truck engines"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/truck-engines.wav",
+        "sfx": "truck engines",
+        "start": 0.0
+      },
+      {
+        "at": 17.992,
+        "dur": 1.658,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "surf"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/surf.wav",
+        "sfx": "surf",
+        "start": 0.0
+      },
+      {
+        "at": 18.95,
+        "dur": 30.0,
+        "fin": 1.2,
+        "fout": 2.0,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "room murmur"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/room-murmur.wav",
+        "sfx": "room murmur",
+        "start": 0.0
+      },
+      {
+        "at": 23.625,
+        "dur": 5.318,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "quiet room tone"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/quiet-room-tone.wav",
+        "sfx": "quiet room tone",
+        "start": 0.0
+      },
+      {
+        "at": 30.692,
+        "dur": 6.631,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "pencil on paper"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+        "sfx": "pencil on paper",
+        "start": 0.0
+      },
+      {
+        "at": 36.623,
+        "dur": 4.094,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "light wind on stone"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/light-wind-on-stone.wav",
+        "sfx": "light wind on stone",
+        "start": 0.0
+      },
+      {
+        "at": 42.551,
+        "dur": 4.498,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "hush of a chamber"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/hush-of-a-chamber.wav",
+        "sfx": "hush of a chamber",
+        "start": 0.0
+      },
+      {
+        "at": 46.95,
+        "dur": 29.142,
+        "fin": 2.0,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "room murmur"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/room-murmur.wav",
+        "sfx": "room murmur",
+        "start": 0.0
+      },
+      {
+        "at": 64.812,
+        "dur": 2.644,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "distant crowd"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-crowd.wav",
+        "sfx": "distant crowd",
+        "start": 0.0
+      },
+      {
+        "at": 74.092,
+        "dur": 2.0,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "surf"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/surf.wav",
+        "sfx": "surf",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 52.215,
+        "dur": 3.753,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -45.46,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "brush on paper"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/brush-on-paper.wav",
+        "sfx": "brush on paper"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 54.31,
+  "peak_limited_db": 6.1,
+  "scene": "f01s015",
+  "seconds": 76.092,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s015-drone-3522400150",
+    "phrase": "f01s015-phrase-3522400152",
+    "solo": "f01s015-solo-3522400151"
+  },
+  "stems_job": "music-f01s015",
+  "tail": "f01s015.tail.wav",
+  "true_peak": -2.3,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s015.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "6bc1ec13c219f37266be892819fd0edd2cb938ce57f9562db1ca866b5f0c9ad1",
+  "voided_keep": []
+}

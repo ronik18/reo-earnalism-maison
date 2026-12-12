@@ -1,0 +1,55 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/rain-on-the-window.wav",
+   "sfx": "rain on the window",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 6.05,
+   "gain_db": -48.49,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+   "sfx": "pencil on paper",
+   "at": 21.867,
+   "start": 0.0,
+   "dur": 6.056,
+   "gain_db": -48.49,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/aircraft-engines.wav",
+   "sfx": "aircraft engines",
+   "at": 27.223,
+   "start": 0.0,
+   "dur": 3.525,
+   "gain_db": -48.49,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/wind.wav",
+   "sfx": "wind",
+   "at": 48.962,
+   "start": 0.0,
+   "dur": 11.913,
+   "gain_db": -48.49,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-thunder.wav",
+   "sfx": "distant thunder",
+   "at": 5.9,
+   "dur": 4.966,
+   "gain_db": -45.49,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

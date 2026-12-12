@@ -352364,6 +352364,249 @@
       },
       "path": "film_clips/bharat-ch01-film-clips-f01-g2/clips/f01s014-12.motion.json",
       "sha256": "7ca11bc12776b22f31175d4f3cdd7123a012c620f18f2f51c0a985b46c4ba97f"
+    },
+    {
+      "bytes": 3784,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s001-sketch-99b17c4ffa",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s001-sketch-99b17c4ffa/adoption.json",
+        "scene": "f01s001"
+      },
+      "path": "jobs/adopt-f01s001-sketch-99b17c4ffa/adoption.json",
+      "sha256": "663d24e47d644446476ebfb6b53231da7088a838f3559c252060291f89ed728d"
+    },
+    {
+      "bytes": 460944,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sketches/film-01/f01s001/s4.mp4",
+        "job_id": "adopt-f01s001-sketch-99b17c4ffa",
+        "job_kind": "film_clips",
+        "key": "f01s001-4s"
+      },
+      "path": "film_clips/adopt-f01s001-sketch-99b17c4ffa/clips/f01s001-4s.mp4",
+      "sha256": "1c984673c2eac2c0c3bb15fd69d943b8a0196a6f2b760440e991862995469e53"
+    },
+    {
+      "bytes": 3780,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s002-sketch-87bc8be882",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s002-sketch-87bc8be882/adoption.json",
+        "scene": "f01s002"
+      },
+      "path": "jobs/adopt-f01s002-sketch-87bc8be882/adoption.json",
+      "sha256": "c8e76536f3bb3c18e3e425b90f56a373c0e27dc7d1e7c9b55926b4499b177c8b"
+    },
+    {
+      "bytes": 499671,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sketches/film-01/f01s002/s5.mp4",
+        "job_id": "adopt-f01s002-sketch-87bc8be882",
+        "job_kind": "film_clips",
+        "key": "f01s002-5s"
+      },
+      "path": "film_clips/adopt-f01s002-sketch-87bc8be882/clips/f01s002-5s.mp4",
+      "sha256": "c332011bc9f3e753d6d028e10c389850bd396c2b7905f0e0d3f4d567b4a0a329"
+    },
+    {
+      "bytes": 3785,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s008-sketch-7d2597bf17",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s008-sketch-7d2597bf17/adoption.json",
+        "scene": "f01s008"
+      },
+      "path": "jobs/adopt-f01s008-sketch-7d2597bf17/adoption.json",
+      "sha256": "4520930bac7a36d4a5a16c653fc1411caf925923434fcf923a31ce10d33677c3"
+    },
+    {
+      "bytes": 470861,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sketches/film-01/f01s008/s1.mp4",
+        "job_id": "adopt-f01s008-sketch-7d2597bf17",
+        "job_kind": "film_clips",
+        "key": "f01s008-1s"
+      },
+      "path": "film_clips/adopt-f01s008-sketch-7d2597bf17/clips/f01s008-1s.mp4",
+      "sha256": "197abda66d6f92b44ffe5db8f4d06f3649377c3df9f0bd69abf1c51664bd676c"
+    },
+    {
+      "bytes": 3785,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s010-sketch-aa917c2c29",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s010-sketch-aa917c2c29/adoption.json",
+        "scene": "f01s010"
+      },
+      "path": "jobs/adopt-f01s010-sketch-aa917c2c29/adoption.json",
+      "sha256": "f1ef857d0c91aff97d8c34d3d74ef17bc1657d5f0a3485029e44dda1e05f9a3a"
+    },
+    {
+      "bytes": 456109,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sketches/film-01/f01s010/s8.mp4",
+        "job_id": "adopt-f01s010-sketch-aa917c2c29",
+        "job_kind": "film_clips",
+        "key": "f01s010-8s"
+      },
+      "path": "film_clips/adopt-f01s010-sketch-aa917c2c29/clips/f01s010-8s.mp4",
+      "sha256": "10c375d658ee12129c87c2d224977072eace127714f3d162a5534c28878cac99"
+    },
+    {
+      "bytes": 3780,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s013-sketch-491ef1886d",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s013-sketch-491ef1886d/adoption.json",
+        "scene": "f01s013"
+      },
+      "path": "jobs/adopt-f01s013-sketch-491ef1886d/adoption.json",
+      "sha256": "126d9c092b90f44d3746a2074002dfc4eba063cb94d8628adc7f2c801e802e1f"
+    },
+    {
+      "bytes": 499064,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sketches/film-01/f01s013/s3.mp4",
+        "job_id": "adopt-f01s013-sketch-491ef1886d",
+        "job_kind": "film_clips",
+        "key": "f01s013-3s"
+      },
+      "path": "film_clips/adopt-f01s013-sketch-491ef1886d/clips/f01s013-3s.mp4",
+      "sha256": "d4925c66ff2c60b3a7f7ce73a5e4c9f1e20259ca366ba0d88d7ab53a79eaf3db"
+    },
+    {
+      "bytes": 3794,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s015-sketch-38a27c9a0b",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s015-sketch-38a27c9a0b/adoption.json",
+        "scene": "f01s015"
+      },
+      "path": "jobs/adopt-f01s015-sketch-38a27c9a0b/adoption.json",
+      "sha256": "8661d91a44a336767aa6d274333bba54051286ed3d24b50fd284fd34d689736e"
+    },
+    {
+      "bytes": 491538,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sketches/film-01/f01s015/s12.mp4",
+        "job_id": "adopt-f01s015-sketch-38a27c9a0b",
+        "job_kind": "film_clips",
+        "key": "f01s015-12s"
+      },
+      "path": "film_clips/adopt-f01s015-sketch-38a27c9a0b/clips/f01s015-12s.mp4",
+      "sha256": "2798677cae0027cfe9a4c9978baa38c252e9be450c2e07e5e904561e99170d06"
+    },
+    {
+      "bytes": 3782,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s020-sketch-df73f8ae43",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s020-sketch-df73f8ae43/adoption.json",
+        "scene": "f01s020"
+      },
+      "path": "jobs/adopt-f01s020-sketch-df73f8ae43/adoption.json",
+      "sha256": "ed0dc343cc976e8dabed6e08738ea7f48af95f45a7af1e9d802497ce9e00a2d2"
+    },
+    {
+      "bytes": 486823,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sketches/film-01/f01s020/s2.mp4",
+        "job_id": "adopt-f01s020-sketch-df73f8ae43",
+        "job_kind": "film_clips",
+        "key": "f01s020-2s"
+      },
+      "path": "film_clips/adopt-f01s020-sketch-df73f8ae43/clips/f01s020-2s.mp4",
+      "sha256": "9933de895b97be30facf28eb02e7b987e60d60115bfa1b0c06bb729b1c5b1e01"
+    },
+    {
+      "bytes": 3781,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s023-sketch-1c99692e82",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s023-sketch-1c99692e82/adoption.json",
+        "scene": "f01s023"
+      },
+      "path": "jobs/adopt-f01s023-sketch-1c99692e82/adoption.json",
+      "sha256": "ed44c00145e3b45048ce607faa34401b82771e29041dd99c2068d50f3c68acd3"
+    },
+    {
+      "bytes": 470905,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sketches/film-01/f01s023/s2.mp4",
+        "job_id": "adopt-f01s023-sketch-1c99692e82",
+        "job_kind": "film_clips",
+        "key": "f01s023-2s"
+      },
+      "path": "film_clips/adopt-f01s023-sketch-1c99692e82/clips/f01s023-2s.mp4",
+      "sha256": "17814f90fedacf895dac43ed816982eeffe2cd3f56b8ff58147de75a89a7fa56"
+    },
+    {
+      "bytes": 3785,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s024-sketch-ceb6179bcf",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s024-sketch-ceb6179bcf/adoption.json",
+        "scene": "f01s024"
+      },
+      "path": "jobs/adopt-f01s024-sketch-ceb6179bcf/adoption.json",
+      "sha256": "1a990f85e09083c7446bc7b098f7964aab75d83b6c8e3eabd74d901f9e579656"
+    },
+    {
+      "bytes": 498863,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sketches/film-01/f01s024/s1.mp4",
+        "job_id": "adopt-f01s024-sketch-ceb6179bcf",
+        "job_kind": "film_clips",
+        "key": "f01s024-1s"
+      },
+      "path": "film_clips/adopt-f01s024-sketch-ceb6179bcf/clips/f01s024-1s.mp4",
+      "sha256": "93bcf7f16233179a212ede85103eeb984dd9f9400d21c939b748e952336afb52"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -415251,6 +415494,249 @@
           "torch": "2.15.0",
           "transformers": "5.24.1"
         }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T09:46:49.772277+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s001-sketch-99b17c4ffa",
+        "kind": "film_clips",
+        "scene": "f01s001",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T09:46:50.543169+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "663d24e47d644446476ebfb6b53231da7088a838f3559c252060291f89ed728d",
+        "files": [
+          "film_clips/adopt-f01s001-sketch-99b17c4ffa/clips/f01s001-4s.mp4"
+        ],
+        "job_id": "adopt-f01s001-sketch-99b17c4ffa",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T09:50:10.675729+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s002-sketch-87bc8be882",
+        "kind": "film_clips",
+        "scene": "f01s002",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T09:50:11.463321+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "c8e76536f3bb3c18e3e425b90f56a373c0e27dc7d1e7c9b55926b4499b177c8b",
+        "files": [
+          "film_clips/adopt-f01s002-sketch-87bc8be882/clips/f01s002-5s.mp4"
+        ],
+        "job_id": "adopt-f01s002-sketch-87bc8be882",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T09:50:13.324228+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s008-sketch-7d2597bf17",
+        "kind": "film_clips",
+        "scene": "f01s008",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T09:50:14.192719+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "4520930bac7a36d4a5a16c653fc1411caf925923434fcf923a31ce10d33677c3",
+        "files": [
+          "film_clips/adopt-f01s008-sketch-7d2597bf17/clips/f01s008-1s.mp4"
+        ],
+        "job_id": "adopt-f01s008-sketch-7d2597bf17",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T09:50:15.605123+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s010-sketch-aa917c2c29",
+        "kind": "film_clips",
+        "scene": "f01s010",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T09:50:16.369406+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "f1ef857d0c91aff97d8c34d3d74ef17bc1657d5f0a3485029e44dda1e05f9a3a",
+        "files": [
+          "film_clips/adopt-f01s010-sketch-aa917c2c29/clips/f01s010-8s.mp4"
+        ],
+        "job_id": "adopt-f01s010-sketch-aa917c2c29",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T09:50:17.923975+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s013-sketch-491ef1886d",
+        "kind": "film_clips",
+        "scene": "f01s013",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T09:50:18.591040+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "126d9c092b90f44d3746a2074002dfc4eba063cb94d8628adc7f2c801e802e1f",
+        "files": [
+          "film_clips/adopt-f01s013-sketch-491ef1886d/clips/f01s013-3s.mp4"
+        ],
+        "job_id": "adopt-f01s013-sketch-491ef1886d",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T09:50:19.968555+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s015-sketch-38a27c9a0b",
+        "kind": "film_clips",
+        "scene": "f01s015",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T09:50:20.883427+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "8661d91a44a336767aa6d274333bba54051286ed3d24b50fd284fd34d689736e",
+        "files": [
+          "film_clips/adopt-f01s015-sketch-38a27c9a0b/clips/f01s015-12s.mp4"
+        ],
+        "job_id": "adopt-f01s015-sketch-38a27c9a0b",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T09:50:22.239519+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s020-sketch-df73f8ae43",
+        "kind": "film_clips",
+        "scene": "f01s020",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T09:50:22.999218+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "ed0dc343cc976e8dabed6e08738ea7f48af95f45a7af1e9d802497ce9e00a2d2",
+        "files": [
+          "film_clips/adopt-f01s020-sketch-df73f8ae43/clips/f01s020-2s.mp4"
+        ],
+        "job_id": "adopt-f01s020-sketch-df73f8ae43",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T09:50:24.356288+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s023-sketch-1c99692e82",
+        "kind": "film_clips",
+        "scene": "f01s023",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T09:50:25.091917+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "ed44c00145e3b45048ce607faa34401b82771e29041dd99c2068d50f3c68acd3",
+        "files": [
+          "film_clips/adopt-f01s023-sketch-1c99692e82/clips/f01s023-2s.mp4"
+        ],
+        "job_id": "adopt-f01s023-sketch-1c99692e82",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T09:50:26.786241+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s024-sketch-ceb6179bcf",
+        "kind": "film_clips",
+        "scene": "f01s024",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T09:50:27.524436+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "1a990f85e09083c7446bc7b098f7964aab75d83b6c8e3eabd74d901f9e579656",
+        "files": [
+          "film_clips/adopt-f01s024-sketch-ceb6179bcf/clips/f01s024-1s.mp4"
+        ],
+        "job_id": "adopt-f01s024-sketch-ceb6179bcf",
+        "kind": "film_clips"
       },
       "result": "accepted",
       "stage": "import"

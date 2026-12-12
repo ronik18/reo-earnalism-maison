@@ -1,0 +1,65 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+   "sfx": "pencil on paper",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 30.0,
+   "gain_db": -48.61,
+   "fin": 1.2,
+   "fout": 2.0
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-plateau-wind.wav",
+   "sfx": "high plateau wind",
+   "at": 11.548,
+   "start": 0.0,
+   "dur": 5.285,
+   "gain_db": -48.61,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/hush-of-a-chamber.wav",
+   "sfx": "hush of a chamber",
+   "at": 16.133,
+   "start": 0.0,
+   "dur": 4.744,
+   "gain_db": -48.61,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+   "sfx": "pencil on paper",
+   "at": 28.0,
+   "start": 0.0,
+   "dur": 20.858,
+   "gain_db": -48.61,
+   "fin": 2.0,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/wind-against-a-hut.wav",
+   "sfx": "wind against a hut",
+   "at": 41.368,
+   "start": 0.0,
+   "dur": 7.49,
+   "gain_db": -48.61,
+   "fin": 1.2,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/quiet-footsteps.wav",
+   "sfx": "quiet footsteps",
+   "at": 36.176,
+   "dur": 5.492,
+   "gain_db": -45.61,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

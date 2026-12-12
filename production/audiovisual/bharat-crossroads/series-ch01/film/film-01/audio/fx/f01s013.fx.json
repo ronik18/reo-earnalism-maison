@@ -1,0 +1,94 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-mountain-wind.wav",
+   "sfx": "high mountain wind",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 30.0,
+   "gain_db": -49.09,
+   "fin": 1.2,
+   "fout": 2.0
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+   "sfx": "pencil on paper",
+   "at": 7.707,
+   "start": 0.0,
+   "dur": 6.699,
+   "gain_db": -49.09,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/hall-ambience.wav",
+   "sfx": "hall ambience",
+   "at": 21.181,
+   "start": 0.0,
+   "dur": 3.932,
+   "gain_db": -49.09,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-tank-engine.wav",
+   "sfx": "distant tank engine",
+   "at": 25.982,
+   "start": 0.0,
+   "dur": 5.143,
+   "gain_db": -49.09,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-mountain-wind.wav",
+   "sfx": "high mountain wind",
+   "at": 28.0,
+   "start": 0.0,
+   "dur": 30.0,
+   "gain_db": -49.09,
+   "fin": 2.0,
+   "fout": 2.0
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/ceiling-fan-hum.wav",
+   "sfx": "ceiling fan hum",
+   "at": 47.772,
+   "start": 0.0,
+   "dur": 4.644,
+   "gain_db": -49.09,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-mountain-wind.wav",
+   "sfx": "high mountain wind",
+   "at": 56.0,
+   "start": 0.0,
+   "dur": 2.631,
+   "gain_db": -49.09,
+   "fin": 2.0,
+   "fout": 1.5
+  }
+ ],
+ "foley": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-ship-horn.wav",
+   "sfx": "distant ship horn",
+   "at": 14.256,
+   "dur": 3.088,
+   "gain_db": -46.09,
+   "fin": 0.02,
+   "fout": 0.6
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/aircraft-engines-overhead.wav",
+   "sfx": "aircraft engines overhead",
+   "at": 17.594,
+   "dur": 3.887,
+   "gain_db": -46.09,
+   "fin": 0.02,
+   "fout": 0.6
+  }
+ ]
+}

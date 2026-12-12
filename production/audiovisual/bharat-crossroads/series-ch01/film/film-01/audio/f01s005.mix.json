@@ -1,0 +1,122 @@
+{
+  "bed": "f01s005.bed.c9a8478f8705.wav",
+  "bed_sha256": "c9a8478f8705db231710d0d07f173e067866db6ae65b019b5e6d514d9e73f830",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 6.05,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.49,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "rain on the window"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/rain-on-the-window.wav",
+        "sfx": "rain on the window",
+        "start": 0.0
+      },
+      {
+        "at": 21.867,
+        "dur": 6.056,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.49,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "pencil on paper"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+        "sfx": "pencil on paper",
+        "start": 0.0
+      },
+      {
+        "at": 27.223,
+        "dur": 3.525,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.49,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "aircraft engines"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/aircraft-engines.wav",
+        "sfx": "aircraft engines",
+        "start": 0.0
+      },
+      {
+        "at": 48.962,
+        "dur": 11.913,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.49,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/wind.wav",
+        "sfx": "wind",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 5.9,
+        "dur": 4.966,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -45.49,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "distant thunder"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-thunder.wav",
+        "sfx": "distant thunder"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 43.85,
+  "peak_limited_db": 5.7,
+  "scene": "f01s005",
+  "seconds": 60.875,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s005-drone-3522400050",
+    "phrase": "f01s005-phrase-3522400052",
+    "solo": "f01s005-solo-3522400051"
+  },
+  "stems_job": "music-f01s005",
+  "tail": "f01s005.tail.wav",
+  "true_peak": -2.2,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s005.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "4100179c27c04463796cd234e58fd9a150a74878b69fa555c7aa858f6b1ff206",
+  "voided_keep": []
+}

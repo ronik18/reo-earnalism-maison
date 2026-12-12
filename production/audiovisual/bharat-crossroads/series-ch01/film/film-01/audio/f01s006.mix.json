@@ -1,0 +1,105 @@
+{
+  "bed": "f01s006.bed.502d6958c114.wav",
+  "bed_sha256": "502d6958c1147e48f0a7e060bc9c689f326910daee128fc070594965b1375acc",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 14.285,
+        "dur": 30.0,
+        "fin": 1.2,
+        "fout": 2.0,
+        "gain_db": -48.86,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/wind.wav",
+        "sfx": "wind",
+        "start": 0.0
+      },
+      {
+        "at": 24.862,
+        "dur": 5.942,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.86,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "oil lamp flame"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/oil-lamp-flame.wav",
+        "sfx": "oil lamp flame",
+        "start": 0.0
+      },
+      {
+        "at": 24.862,
+        "dur": 5.942,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.86,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "rain on the window"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/rain-on-the-window.wav",
+        "sfx": "rain on the window",
+        "start": 0.0
+      },
+      {
+        "at": 42.285,
+        "dur": 11.443,
+        "fin": 2.0,
+        "fout": 1.5,
+        "gain_db": -48.86,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/wind.wav",
+        "sfx": "wind",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 38.31,
+  "peak_limited_db": 6.0,
+  "scene": "f01s006",
+  "seconds": 53.728,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s006-drone-3522400060",
+    "phrase": "f01s006-phrase-3522400062",
+    "solo": "f01s006-solo-3522400061"
+  },
+  "stems_job": "music-f01s006",
+  "tail": "f01s006.tail.wav",
+  "true_peak": -2.3,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s006.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "d9587e4bc16902fb9114cedc176c29ea6c9143964ce254a24a4cea69d4af1bf0",
+  "voided_keep": []
+}

@@ -1,0 +1,189 @@
+{
+  "bed": "f01s013.bed.2cfe73d0ba80.wav",
+  "bed_sha256": "2cfe73d0ba809598a14cc13c66dbbddcad77bb6109f7ce1c26c24269c09e8717",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 30.0,
+        "fin": 1.2,
+        "fout": 2.0,
+        "gain_db": -49.09,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "high mountain wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-mountain-wind.wav",
+        "sfx": "high mountain wind",
+        "start": 0.0
+      },
+      {
+        "at": 7.707,
+        "dur": 6.699,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -49.09,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "pencil on paper"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+        "sfx": "pencil on paper",
+        "start": 0.0
+      },
+      {
+        "at": 21.181,
+        "dur": 3.932,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -49.09,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "hall ambience"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/hall-ambience.wav",
+        "sfx": "hall ambience",
+        "start": 0.0
+      },
+      {
+        "at": 25.982,
+        "dur": 5.143,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -49.09,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "distant tank engine"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-tank-engine.wav",
+        "sfx": "distant tank engine",
+        "start": 0.0
+      },
+      {
+        "at": 28.0,
+        "dur": 30.0,
+        "fin": 2.0,
+        "fout": 2.0,
+        "gain_db": -49.09,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "high mountain wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-mountain-wind.wav",
+        "sfx": "high mountain wind",
+        "start": 0.0
+      },
+      {
+        "at": 47.772,
+        "dur": 4.644,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -49.09,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "ceiling fan hum"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/ceiling-fan-hum.wav",
+        "sfx": "ceiling fan hum",
+        "start": 0.0
+      },
+      {
+        "at": 56.0,
+        "dur": 2.631,
+        "fin": 2.0,
+        "fout": 1.5,
+        "gain_db": -49.09,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "high mountain wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-mountain-wind.wav",
+        "sfx": "high mountain wind",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 14.256,
+        "dur": 3.088,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -46.09,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "distant ship horn"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/distant-ship-horn.wav",
+        "sfx": "distant ship horn"
+      },
+      {
+        "at": 17.594,
+        "dur": 3.887,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -46.09,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "aircraft engines overhead"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/aircraft-engines-overhead.wav",
+        "sfx": "aircraft engines overhead"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.9,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 42.34,
+  "peak_limited_db": 6.5,
+  "scene": "f01s013",
+  "seconds": 58.631,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s013-drone-3522400130",
+    "phrase": "f01s013-phrase-3522400132",
+    "solo": "f01s013-solo-3522400131"
+  },
+  "stems_job": "music-f01s013",
+  "tail": "f01s013.tail.wav",
+  "true_peak": -2.2,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s013.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "df6aa905d98c1ae2d0d7f83ba60a35e64215533cdc0f1b640834da4ac414c715",
+  "voided_keep": []
+}

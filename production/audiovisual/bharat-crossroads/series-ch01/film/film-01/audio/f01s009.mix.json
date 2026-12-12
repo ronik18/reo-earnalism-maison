@@ -1,0 +1,121 @@
+{
+  "bed": "f01s009.bed.a5d802867842.wav",
+  "bed_sha256": "a5d802867842800ae5dcf35692350551948302cb63db68c8d17d4fc64e943bc0",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 5.954,
+        "dur": 30.0,
+        "fin": 1.2,
+        "fout": 2.0,
+        "gain_db": -48.26,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "winter wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/winter-wind.wav",
+        "sfx": "winter wind",
+        "start": 0.0
+      },
+      {
+        "at": 30.817,
+        "dur": 7.011,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.26,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "hall ambience"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/hall-ambience.wav",
+        "sfx": "hall ambience",
+        "start": 0.0
+      },
+      {
+        "at": 33.954,
+        "dur": 3.874,
+        "fin": 2.0,
+        "fout": 1.5,
+        "gain_db": -48.26,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "winter wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/winter-wind.wav",
+        "sfx": "winter wind",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 12.412,
+        "dur": 4.304,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -45.26,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "footsteps on snow"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/footsteps-on-snow.wav",
+        "sfx": "footsteps on snow"
+      },
+      {
+        "at": 25.442,
+        "dur": 1.598,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -45.26,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "jeep engine ticking"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/jeep-engine-ticking.wav",
+        "sfx": "jeep engine ticking"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 28.92,
+  "peak_limited_db": 5.2,
+  "scene": "f01s009",
+  "seconds": 37.828,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s009-drone-3522400090",
+    "phrase": "f01s009-phrase-3522400092",
+    "solo": "f01s009-solo-3522400091"
+  },
+  "stems_job": "music-f01s009",
+  "tail": "f01s009.tail.wav",
+  "true_peak": -2.0,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s009.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "c7e6a0040123c156dc37169856fb5321019a4c91f1c2126b9689fdec846da34f",
+  "voided_keep": []
+}

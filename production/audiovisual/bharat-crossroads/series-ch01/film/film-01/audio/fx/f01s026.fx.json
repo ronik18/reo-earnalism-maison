@@ -1,0 +1,35 @@
+{
+ "ambience": [
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/evening-wind.wav",
+   "sfx": "evening wind",
+   "at": 0.0,
+   "start": 0.0,
+   "dur": 30.0,
+   "gain_db": -49.3,
+   "fin": 1.2,
+   "fout": 2.0
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/mountain-wind.wav",
+   "sfx": "mountain wind",
+   "at": 10.447,
+   "start": 0.0,
+   "dur": 6.06,
+   "gain_db": -49.3,
+   "fin": 1.2,
+   "fout": 1.5
+  },
+  {
+   "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/evening-wind.wav",
+   "sfx": "evening wind",
+   "at": 28.0,
+   "start": 0.0,
+   "dur": 7.732,
+   "gain_db": -49.3,
+   "fin": 2.0,
+   "fout": 1.5
+  }
+ ],
+ "foley": []
+}

@@ -1,0 +1,71 @@
+{
+  "bed": "f01s012.bed.a9a9765785de.wav",
+  "bed_sha256": "a9a9765785de6e50890c9d4860a55ddf57056d9578079384cb205ed96364ca8d",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 16.695,
+        "dur": 30.0,
+        "fin": 1.2,
+        "fout": 2.0,
+        "gain_db": -48.63,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "high mountain wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-mountain-wind.wav",
+        "sfx": "high mountain wind",
+        "start": 0.0
+      },
+      {
+        "at": 44.695,
+        "dur": 11.976,
+        "fin": 2.0,
+        "fout": 1.5,
+        "gain_db": -48.63,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "high mountain wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-mountain-wind.wav",
+        "sfx": "high mountain wind",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 46.55,
+  "peak_limited_db": 5.9,
+  "scene": "f01s012",
+  "seconds": 56.671,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s012-drone-3522400120",
+    "phrase": "f01s012-phrase-3522400122",
+    "solo": "f01s012-solo-3522400121"
+  },
+  "stems_job": "music-f01s012",
+  "tail": "f01s012.tail.wav",
+  "true_peak": -2.1,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s012.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "d0cf78407bc9d304c9bce26341c3cddd84e7ae1ef20ede2c20d3b4e92bef444c",
+  "voided_keep": []
+}

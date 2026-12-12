@@ -1,0 +1,105 @@
+{
+  "bed": "f01s020.bed.56edbfeaae8c.wav",
+  "bed_sha256": "56edbfeaae8cc553c32e73d2e3fada8b010fdfe3dcaa2ae26fae95a32f01117d",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 10.168,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.97,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "pencil on paper"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+        "sfx": "pencil on paper",
+        "start": 0.0
+      },
+      {
+        "at": 13.288,
+        "dur": 12.693,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.97,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "mountain wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/mountain-wind.wav",
+        "sfx": "mountain wind",
+        "start": 0.0
+      },
+      {
+        "at": 29.077,
+        "dur": 4.553,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.97,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "lantern flame"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/lantern-flame.wav",
+        "sfx": "lantern flame",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 17.827,
+        "dur": 1.922,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -45.97,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "mountain wind, fading"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/mountain-wind-fading.wav",
+        "sfx": "mountain wind, fading"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 24.82,
+  "peak_limited_db": 5.8,
+  "scene": "f01s020",
+  "seconds": 33.63,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s020-drone-3522400200",
+    "phrase": "f01s020-phrase-3522400202",
+    "solo": "f01s020-solo-3522400201"
+  },
+  "stems_job": "music-f01s020",
+  "tail": "f01s020.tail.wav",
+  "true_peak": -2.3,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s020.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "1f6b52e55c592ba8a7e79e7bd639c9208e900e8e53c64af8cb980bea100e1253",
+  "voided_keep": []
+}

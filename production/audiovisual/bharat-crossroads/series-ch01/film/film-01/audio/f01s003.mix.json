@@ -1,0 +1,88 @@
+{
+  "bed": "f01s003.bed.2c9c793d2847.wav",
+  "bed_sha256": "2c9c793d28478f58a19a1b7d2ff23b33e870c67d5b3aeba9101f21fa87bf5b1c",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 9.618,
+        "dur": 30.0,
+        "fin": 1.2,
+        "fout": 2.0,
+        "gain_db": -49.01,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "footsteps and cart wheels on dust"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/footsteps-and-cart-wheels-on-dust.wav",
+        "sfx": "footsteps and cart wheels on dust",
+        "start": 0.0
+      },
+      {
+        "at": 37.618,
+        "dur": 14.42,
+        "fin": 2.0,
+        "fout": 1.5,
+        "gain_db": -49.01,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "footsteps and cart wheels on dust"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/footsteps-and-cart-wheels-on-dust.wav",
+        "sfx": "footsteps and cart wheels on dust",
+        "start": 0.0
+      }
+    ],
+    "foley": [
+      {
+        "at": 41.707,
+        "dur": 3.935,
+        "fin": 0.02,
+        "fout": 0.6,
+        "gain_db": -46.01,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "church bell"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/church-bell.wav",
+        "sfx": "church bell"
+      }
+    ]
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 39.16,
+  "peak_limited_db": 5.1,
+  "scene": "f01s003",
+  "seconds": 52.038,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s003-drone-3522400030",
+    "phrase": "f01s003-phrase-3522400032",
+    "solo": "f01s003-solo-3522400031"
+  },
+  "stems_job": "music-f01s003",
+  "tail": "f01s003.tail.wav",
+  "true_peak": -2.4,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s003.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "d41ec9d54e45ddc82829ce93cd0837b4a3fd3a692e9188c30dbeb5b5c16a348b",
+  "voided_keep": []
+}

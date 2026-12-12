@@ -1,0 +1,130 @@
+{
+  "binding": {
+    "clips": {
+      "1": {
+        "frames": 164,
+        "licence": {
+          "licence": "CC0",
+          "model": "sketch_reveal.py",
+          "photo": {
+            "author": "Harry Pot",
+            "licence": "CC0",
+            "retrieved_at": "2026-12-12T09:46:07Z",
+            "sha256": "75509b7e6db8cb1c5024104abbdf77d806d06ab0b4f189b9dead13492c3d6b55",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Nehru_in_the_Netherlands,_1957.jpg",
+            "title": "Nehru in the Netherlands, 1957.jpg"
+          }
+        },
+        "needs_frames": 142,
+        "source": {
+          "kind": "sketch_clips",
+          "made_by": "scripts/sketch_reveal.py --photo (local, no network)",
+          "origin": "sketch",
+          "verified_against": "the sha256 the spec recorded, re-hashed by eav at import"
+        },
+        "takes": [
+          {
+            "file": "f01s024-1s.mp4",
+            "frames": 164,
+            "key": "f01s024-1s",
+            "motion_gate": "skipped: illustration",
+            "sha256": "93bcf7f16233179a212ede85103eeb984dd9f9400d21c939b748e952336afb52"
+          }
+        ]
+      }
+    },
+    "depth": {},
+    "sketch": {
+      "1": {
+        "cost": {
+          "credits": 0,
+          "cu": 0,
+          "usd": 0
+        },
+        "file": "s1.mp4",
+        "film_frames_covered": 164,
+        "gates": "skipped: illustration",
+        "geometry": {
+          "canvas": [
+            1920,
+            1080
+          ],
+          "crop_px_each_side": {
+            "x": 48,
+            "y": 27
+          },
+          "cropped_fraction_of_source": {
+            "x": 0.0476,
+            "y": 0.0476
+          },
+          "scale_factor": 1.575,
+          "scaled_size": [
+            2016,
+            1134
+          ],
+          "source_size": "1280x720"
+        },
+        "key": "f01s024-1s",
+        "label": "JAWAHARLAL NEHRU|pencil illustration",
+        "made_by": "scripts/sketch_reveal.py --photo (local, no network)",
+        "needs_frames": 142,
+        "person": "JAWAHARLAL NEHRU",
+        "photo": {
+          "author": "Harry Pot",
+          "licence": "CC0",
+          "retrieved_at": "2026-12-12T09:46:07Z",
+          "sha256": "75509b7e6db8cb1c5024104abbdf77d806d06ab0b4f189b9dead13492c3d6b55",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Nehru_in_the_Netherlands,_1957.jpg",
+          "title": "Nehru in the Netherlands, 1957.jpg"
+        },
+        "seed": 37,
+        "sha256": "93bcf7f16233179a212ede85103eeb984dd9f9400d21c939b748e952336afb52",
+        "source": {
+          "fps": 24.0,
+          "frames": 164,
+          "seconds": 6.833333,
+          "size": "1280x720"
+        }
+      }
+    }
+  },
+  "files": {
+    "clips/f01s024-1s.mp4": "93bcf7f16233179a212ede85103eeb984dd9f9400d21c939b748e952336afb52"
+  },
+  "job": {
+    "items": [
+      {
+        "continue_from": null,
+        "fps": 24.0,
+        "height": 720,
+        "key": "f01s024-1s",
+        "person": "JAWAHARLAL NEHRU",
+        "shot": 1,
+        "sketch": true,
+        "width": 1280
+      }
+    ],
+    "scene": "f01s024"
+  },
+  "job_id": "adopt-f01s024-sketch-ceb6179bcf",
+  "kind": "film_clips",
+  "motion_gates": {},
+  "plan_sha256": "91f5b4153b8aded5513605a9eeec253218c16d7f229589ea5ce84f3fa9f6b374",
+  "scene": "f01s024",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "sketch": {
+    "authority": "owner decision 7 Dec 2026: 3D real face sketch from a rights-clear photograph",
+    "cost": {
+      "credits": 0,
+      "cu": 0,
+      "usd": 0
+    },
+    "gates": "skipped: illustration"
+  },
+  "spec": {
+    "path": "sketches/film-01/f01s024/sketch.json",
+    "sha256": "ed07cf4909ae6490436a1d745767af8a96d48a865a86b2c065b1e10c04d16cfb"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

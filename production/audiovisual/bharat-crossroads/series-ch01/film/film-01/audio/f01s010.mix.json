@@ -1,0 +1,122 @@
+{
+  "bed": "f01s010.bed.0e033b748534.wav",
+  "bed_sha256": "0e033b74853438208c75e894f633034a0b8ee8275b7f2f3ef4b8423a933df044",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 0.0,
+        "dur": 11.268,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.73,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "yak bells"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/yak-bells.wav",
+        "sfx": "yak bells",
+        "start": 0.0
+      },
+      {
+        "at": 0.0,
+        "dur": 30.0,
+        "fin": 1.2,
+        "fout": 2.0,
+        "gain_db": -48.73,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "high mountain wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-mountain-wind.wav",
+        "sfx": "high mountain wind",
+        "start": 0.0
+      },
+      {
+        "at": 26.461,
+        "dur": 5.127,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.73,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "pencil on paper"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+        "sfx": "pencil on paper",
+        "start": 0.0
+      },
+      {
+        "at": 28.0,
+        "dur": 16.47,
+        "fin": 2.0,
+        "fout": 1.5,
+        "gain_db": -48.73,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "high mountain wind"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/high-mountain-wind.wav",
+        "sfx": "high mountain wind",
+        "start": 0.0
+      },
+      {
+        "at": 40.13,
+        "dur": 4.34,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.73,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "snow plume hiss"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/snow-plume-hiss.wav",
+        "sfx": "snow plume hiss",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -16.0,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 37.25,
+  "peak_limited_db": 5.7,
+  "scene": "f01s010",
+  "seconds": 44.47,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s010-drone-3522400100",
+    "phrase": "f01s010-phrase-3522400102",
+    "solo": "f01s010-solo-3522400101"
+  },
+  "stems_job": "music-f01s010",
+  "tail": "f01s010.tail.wav",
+  "true_peak": -2.2,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s010.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "647b294d6ae41bed8d42e41802e45c76325e9d09b2c0539792149a976c33b0ec",
+  "voided_keep": []
+}

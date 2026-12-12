@@ -1,0 +1,88 @@
+{
+  "bed": "f01s007.bed.aab2fe3fd2e7.wav",
+  "bed_sha256": "aab2fe3fd2e79557afa95dd5cef064947d0ae3be4027c2e27d4d35d9131d15d2",
+  "feedback": [],
+  "fx": {
+    "ambience": [
+      {
+        "at": 12.549,
+        "dur": 5.371,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.55,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "pencil on paper"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/pencil-on-paper.wav",
+        "sfx": "pencil on paper",
+        "start": 0.0
+      },
+      {
+        "at": 21.625,
+        "dur": 6.247,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.55,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "engines and tyres on a dirt road"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/engines-and-tyres-on-a-dirt-road.wav",
+        "sfx": "engines and tyres on a dirt road",
+        "start": 0.0
+      },
+      {
+        "at": 41.865,
+        "dur": 13.975,
+        "fin": 1.2,
+        "fout": 1.5,
+        "gain_db": -48.55,
+        "licence": {
+          "author": "Earnalism (synthesised)",
+          "basis": "cc0-synthesis",
+          "licence": "CC0-1.0",
+          "record": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/licences.json",
+          "title": "oil lamp flame"
+        },
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/sfx/oil-lamp-flame.wav",
+        "sfx": "oil lamp flame",
+        "start": 0.0
+      }
+    ],
+    "foley": []
+  },
+  "keep": [],
+  "lineage": [],
+  "listening": "unassessed",
+  "lufs": -15.8,
+  "music_bus_peak_rms_db": -200.0,
+  "peak_at": 39.28,
+  "peak_limited_db": 5.6,
+  "scene": "f01s007",
+  "seconds": 55.84,
+  "steer": {
+    "exclude": [],
+    "margin_db": 17.0,
+    "silences": [],
+    "stem_gain_db": {}
+  },
+  "stems": {
+    "drone": "f01s007-drone-3522400070",
+    "phrase": "f01s007-phrase-3522400072",
+    "solo": "f01s007-solo-3522400071"
+  },
+  "stems_job": "music-f01s007",
+  "tail": "f01s007.tail.wav",
+  "true_peak": -2.1,
+  "voice": "/home/user/reo-earnalism-maison/production/audiovisual/bharat-crossroads/series-ch01/film/film-01/voice/f01s007.wav",
+  "voice_over_music_db": 17.0,
+  "voice_sha256": "96a54b5e03315c8e9144a2ac35ff450faec44e75dc95f94156241ffafc51d025",
+  "voided_keep": []
+}
