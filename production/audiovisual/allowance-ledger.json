@@ -5366,7 +5366,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 9.22875,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -5374,14 +5374,16 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T06:05:52+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 2.033355,
+    "cu_equivalent": 20.33
   },
   {
     "job_id": "edit-thakurda-shorts-a2-portrait",
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 8.07875,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -5389,7 +5391,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T06:05:55+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 1.987665,
+    "cu_equivalent": 19.88
   },
   {
     "modal_spend": "2026-11",

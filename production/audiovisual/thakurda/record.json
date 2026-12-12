@@ -305541,6 +305541,1284 @@
       },
       "path": "jobs/edit-thakurda-shorts-a2-portrait/edit.ipynb",
       "sha256": "a115282cf81df7e0fe343c1dff68653588bbe2b13cb8225f96749f26d854abab"
+    },
+    {
+      "bytes": 765559,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-1--c1.png",
+      "sha256": "19c3e36cd24a05ea85cdb74e19c7cd0d468958b01c4b8095b09adb03203359ef"
+    },
+    {
+      "bytes": 688932,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-1--c2.png",
+      "sha256": "a9427fbb2cf6af08c5625c7dd424519e9f62401543440b6639ae45680a72a17b"
+    },
+    {
+      "bytes": 588976,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-2--c1.png",
+      "sha256": "3fecec1aa104d73a10231dcce553a8fcc9db3eb65bf12c94062298331ea19afd"
+    },
+    {
+      "bytes": 569518,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-2--c2.png",
+      "sha256": "3a226d5721c49ad7dfb1b8086d1555c3a1706e4881739940480612af9020ae97"
+    },
+    {
+      "bytes": 807443,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-3--c1.png",
+      "sha256": "21811225078f836397e41efb16c2fe8aeb4fb2684fc4c7460d723e31967b9381"
+    },
+    {
+      "bytes": 765331,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-3--c2.png",
+      "sha256": "3eef9df42e0a6a107602aa4bf37d6629cca7f2c4ef3e43d9b490e7debf09e9eb"
+    },
+    {
+      "bytes": 665049,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-4--c1.png",
+      "sha256": "bf8e8d8f501b657723af6ec4d3babd04b5e38e21dd9d52e0397dd501bd99acc2"
+    },
+    {
+      "bytes": 714981,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-4--c2.png",
+      "sha256": "28269c6e08265ec5f261c8a314a85f5b9751b27e3d35396888d94b4a185eea15"
+    },
+    {
+      "bytes": 1040190,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-5--c1.png",
+      "sha256": "4880293f269933fef71c7d2b0acea8ee6ad6f375142156249872f85c85a835a7"
+    },
+    {
+      "bytes": 1057676,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-5--c2.png",
+      "sha256": "e3e05e75980ab21cfca95473b745d290462bfefb02edc64bfb38aa9852a09d3a"
+    },
+    {
+      "bytes": 1078304,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-6--c1.png",
+      "sha256": "c3bd21a687ffa6d3d8191bf1361d6eebd23ac943de45a78aa48ca6402c1b0972"
+    },
+    {
+      "bytes": 1048256,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a1-portrait/f01s012-6--c2.png",
+      "sha256": "1822d6df97e3e354a787e6b42f8317fb7e40cd1e733abef8cef07712a3f87444"
+    },
+    {
+      "bytes": 651494,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a2-portrait/f01s012-10--c1.png",
+      "sha256": "3f5367f0bd094ed843f74106f7bcb8f3dec94fb45ab04689b4ff6b5d32098efd"
+    },
+    {
+      "bytes": 624640,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a2-portrait/f01s012-10--c2.png",
+      "sha256": "51da87b661ce397f31faba05302acaa48ff38c25c0f51cf46e721636acbefc04"
+    },
+    {
+      "bytes": 732183,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a2-portrait/f01s012-11--c1.png",
+      "sha256": "4517454f0ee7151f962b02f14dc491ceef8c78e9f7538d009d995c2ca0c53156"
+    },
+    {
+      "bytes": 751272,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a2-portrait/f01s012-11--c2.png",
+      "sha256": "4480805d42693e7c455c0f804578c023c16579fc5631c557305056466cb8a5f0"
+    },
+    {
+      "bytes": 819040,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a2-portrait/f01s012-7--c1.png",
+      "sha256": "da731d10c24323deb4b3e359b1f87455943768a2cba7c2c83b4eaad591bdf8ee"
+    },
+    {
+      "bytes": 795095,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a2-portrait/f01s012-7--c2.png",
+      "sha256": "f137df0687dff87660a200d7448a5f5ed7c73d8cc76a514200ee07357015973a"
+    },
+    {
+      "bytes": 835834,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a2-portrait/f01s012-8--c1.png",
+      "sha256": "a3f45c68574b9d8cf4456bb13e4d2488dd508b9b563ce1e46666898cb39c173c"
+    },
+    {
+      "bytes": 829874,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a2-portrait/f01s012-8--c2.png",
+      "sha256": "e7fc30b4af8f0e49be0b471416ce25414912e6f182ac8d6679a2e18a6406a4bf"
+    },
+    {
+      "bytes": 836233,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a2-portrait/f01s012-9--c1.png",
+      "sha256": "ceb3beb7834a3fcbbd4d5115975ab78d57589df8ac9b883e6e3003b39676049a"
+    },
+    {
+      "bytes": 773819,
+      "kind": "edit",
+      "meta": {
+        "canvas": {
+          "feather_px": 24,
+          "height": 1280,
+          "mode": "outpaint",
+          "width": 720
+        },
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "job_kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-shorts-a2-portrait/f01s012-9--c2.png",
+      "sha256": "29d264aaec97744a0f20c5d8793df1844cb9bb7c8ca6af671e9d244e137250bb"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -331614,6 +332892,272 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T06:44:25.774521+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "canvas": {
+          "f01s012-1--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-1--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-2--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-2--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-3--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-3--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-4--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-4--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-5--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-5--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-6--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-6--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          }
+        },
+        "files": [
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-1--c1.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-1--c2.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-2--c1.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-2--c2.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-3--c1.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-3--c2.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-4--c1.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-4--c2.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-5--c1.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-5--c2.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-6--c1.png",
+          "edit/edit-thakurda-shorts-a1-portrait/f01s012-6--c2.png"
+        ],
+        "input_zip_sha256": "91228f5834224037127d12eb7ac154e9a1e5a3dbec49eea02e46227c8b0b8215",
+        "job_id": "edit-thakurda-shorts-a1-portrait",
+        "kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-1--c1": 120.0,
+            "f01s012-1--c2": 95.8,
+            "f01s012-2--c1": 93.4,
+            "f01s012-2--c2": 92.0,
+            "f01s012-3--c1": 91.8,
+            "f01s012-3--c2": 92.8,
+            "f01s012-4--c1": 90.7,
+            "f01s012-4--c2": 90.3,
+            "f01s012-5--c1": 90.2,
+            "f01s012-5--c2": 91.2,
+            "f01s012-6--c1": 90.9,
+            "f01s012-6--c2": 90.1
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T06:44:30.016465+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "canvas": {
+          "f01s012-10--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-10--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-11--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-11--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-7--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-7--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-8--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-8--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-9--c1.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          },
+          "f01s012-9--c2.png": {
+            "feather_px": 24,
+            "height": 1280,
+            "mode": "outpaint",
+            "width": 720
+          }
+        },
+        "files": [
+          "edit/edit-thakurda-shorts-a2-portrait/f01s012-10--c1.png",
+          "edit/edit-thakurda-shorts-a2-portrait/f01s012-10--c2.png",
+          "edit/edit-thakurda-shorts-a2-portrait/f01s012-11--c1.png",
+          "edit/edit-thakurda-shorts-a2-portrait/f01s012-11--c2.png",
+          "edit/edit-thakurda-shorts-a2-portrait/f01s012-7--c1.png",
+          "edit/edit-thakurda-shorts-a2-portrait/f01s012-7--c2.png",
+          "edit/edit-thakurda-shorts-a2-portrait/f01s012-8--c1.png",
+          "edit/edit-thakurda-shorts-a2-portrait/f01s012-8--c2.png",
+          "edit/edit-thakurda-shorts-a2-portrait/f01s012-9--c1.png",
+          "edit/edit-thakurda-shorts-a2-portrait/f01s012-9--c2.png"
+        ],
+        "input_zip_sha256": "3fbc3970c20eca4895ea0fe32517c503a247b97eaac49561b40861acb8988463",
+        "job_id": "edit-thakurda-shorts-a2-portrait",
+        "kind": "edit",
+        "model": {
+          "canvas_output": "canvas items: generated at the canvas size (no fit_back); source scaled to the canvas width, centred, its pixels pasted back over the centre band (feathered)",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-10--c1": 102.5,
+            "f01s012-10--c2": 101.6,
+            "f01s012-11--c1": 100.2,
+            "f01s012-11--c2": 99.9,
+            "f01s012-7--c1": 137.2,
+            "f01s012-7--c2": 113.2,
+            "f01s012-8--c1": 109.8,
+            "f01s012-8--c2": 106.9,
+            "f01s012-9--c1": 104.2,
+            "f01s012-9--c2": 102.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../allowance-ledger.json",
