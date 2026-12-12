@@ -7672,10 +7672,11 @@
       {
         "run_id": "film-clips-thakurda-ownerfix-20261212-2#1",
         "job_id": "film-clips-thakurda-ownerfix-20261212-2",
-        "usd": 3.601877777777778,
-        "seconds": 0.0,
+        "usd": 0.8404433289090167,
+        "seconds": 245.13854303699998,
         "at": "2026-12-12T16:35:48+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-12T16:43:46.033619+00:00"
       }
     ]
   }
