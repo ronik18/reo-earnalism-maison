@@ -67,6 +67,8 @@ Exit codes: 0 means ok and 2 means refused (this includes an unsupported languag
 
 ## The weekly loop
 
+**Cancelled by the owner (12 Dec 2026), see `production/social/ON-HOLD.md`:** build, approve, schedule or post no weekly batch until the owner restarts the loop. The approved weeks W51–2027-W01 and the W50 draft are not to be posted.
+
 | Step | Do | Skill or command that owns it |
 |---|---|---|
 | 1 Measure (Monday) | On the server: `python manage.py funnel_report --weeks 4 --by-campaign --json > funnel.json`. Then `esm scorecard` with `--previous` (last week's JSON) and `--posted-sources` (where the owner posted). Add the numbers the owner reads from native analytics (YouTube Studio, Meta Business Suite, X) as a CSV. Never estimate them. | [measurement](references/measurement.md) |

@@ -18,3 +18,6 @@ same titles (samapti, shasti, the-selfish-giant-en) and `quotes.json`: same ids,
 kinds and quotes; no link line, no `link` or link `reply`, no `#theearnalism`; card
 `samapti-3.png` with the "Earnalism" footer (private R2). Approved W50 stays unchanged in
 `production/social/2026-W50/`. Nothing here is approved until the owner approves this batch.
+
+**Cancelled, 12 Dec 2026:** the owner cancelled the W50 posts and all week-wise posts
+(`production/social/ON-HOLD.md`). Nothing in this folder is to be approved or posted.
