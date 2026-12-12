@@ -1,0 +1,417 @@
+{
+ "NOT_RUNNABLE": "Draft items only. The edit route (job edit, Qwen-Image-Edit-2511, templates/edit_cell.py.txt edit_size/fit_back) works at the SOURCE still's aspect ratio and resizes every output back to the source size (1344x768), so it cannot produce a 9:16 picture. Do not run this until root adds a target canvas (for example a per-item or top-level portrait size, 768x1344, and no fit_back to the source) to _edit_items and the edit cell, or the owner picks another outpaint route. Shot fixes for identity (Kailas, narrator) come first: see needs_fixed_source.",
+ "target": "film-01",
+ "min_vram_gib": 70,
+ "needs_fixed_source": {
+  "f01s023-3": "narrator drift tier A (bare upper lip, different face): use the identity-fixed still",
+  "f01s023-11": "Kailas drift tier A (rubber-hose bug eyes, goatee): use the identity-fixed still",
+  "f01s012-1": "narrator listed in the drift table but not rerolled (tier no: curled handlebar, grey shirt vs the canonical straight moustache and white kurta): owner/reviewer decides",
+  "f01s023-9": "a boy stands in the background (not in either drift table): check who it is before outpainting",
+  "f01s023-14": "the picked still carries a white border: crop it before outpainting (negative alone may not remove it)",
+  "f01s012-10": "picked file sha differs from record.json: root resolves"
+ },
+ "items": [
+  {
+   "key": "f01s012-1",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s012-1--c1.png"
+   },
+   "refs": [
+    {
+     "job": "stills-8952ce07",
+     "file": "anchor-narrator-1--c3.png"
+    }
+   ],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the young narrator seated in profile exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7301,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-2",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s012-2--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the whitewashed old house wall with its barred window exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7302,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-3",
+   "source": {
+    "job": "stills-thakurda-continuity",
+    "file": "f01s012-3--c3.png"
+   },
+   "refs": [
+    {
+     "job": "stills-fafc74ea",
+     "file": "anchor-kailas-1--c1.png"
+    }
+   ],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep Kailas babu seated on the bed, smiling exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7303,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-4",
+   "source": {
+    "job": "stills-42efe319-c1of2",
+    "file": "f01s012-4--c2.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the two old cannons before the fort gate exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7304,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-5",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s012-5--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the small bird on the branch exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7305,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-6",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s012-6--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the bird on the branch and the hunter's rifle exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7306,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-7",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s012-7--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the stone perched on the cliff ledge exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7307,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-8",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s012-8--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the boulder resting on the sand exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7308,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-9",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s012-9--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the cracked boulder on the slope exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7309,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-10",
+   "source": {
+    "job": "stills-thakurda-defects6",
+    "file": "f01s012-10--c2.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the leaning rock and the small tree on the cliff exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7310,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s012-11",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s012-11--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the boulder on the lip of the cliff exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7311,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-1",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-1--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the narrator from behind at the doorway exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7312,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-2",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-2--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the narrator from behind walking into the room exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7313,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-3",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s023-3--c3.png"
+   },
+   "refs": [
+    {
+     "job": "stills-8952ce07",
+     "file": "anchor-narrator-1--c3.png"
+    }
+   ],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the narrator laughing exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7314,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-4",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-4--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the girl lying face-down on the wooden bed exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7315,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-5",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-5--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the girl with her braid, rising from the bed exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7316,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-6",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-6--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the girl's tearful face exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7317,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-7",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-7--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the girl sitting on the bed exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7318,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-8",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-8--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the girl standing, fists clenched, crying out exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7319,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-9",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-9--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the girl's angry face in close-up exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7320,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-10",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s023-10--c3.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the girl and the narrator in the room exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7321,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-11",
+   "source": {
+    "job": "stills-thakurda-defects",
+    "file": "f01s023-11--c3.png"
+   },
+   "refs": [
+    {
+     "job": "stills-fafc74ea",
+     "file": "anchor-kailas-2--c3.png"
+    }
+   ],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep Kailas babu in his white pagri at the arched door exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7322,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-12",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-12--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the narrator from behind at the door exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7323,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-13",
+   "source": {
+    "job": "stills-thakurda-continuity",
+    "file": "f01s023-13--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the girl's face with a tear exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7324,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-14",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-14--c1.png"
+   },
+   "refs": [],
+   "instruction": "Outpaint this picture into a tall vertical 9:16 portrait frame: keep the girl turning away by the shutters exactly as drawn and centred, and continue the same scene above and below it (more wall, ceiling or sky above; more floor or ground below) in the same light, perspective and colours, so nothing is cropped from the subject.",
+   "negative": "text, letters, watermark, logo, subtitles, letterbox bars, white border, frame, extra people, duplicated subject, extra fingers, fused fingers, extra limbs, changed face, beard, goatee",
+   "seed": 7325,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ],
+ "alternate_short_C_items_not_included": [
+  "f01s020-3",
+  "f01s020-4",
+  "f01s020-5",
+  "f01s020-6",
+  "f01s020-7",
+  "f01s020-8",
+  "f01s020-9",
+  "f01s020-10",
+  "f01s020-11",
+  "f01s020-12",
+  "f01s020-13",
+  "f01s020-14"
+ ],
+ "cost_estimate_usd": {
+  "basis": "past runs: about US$0.9 set-up per job plus about US$0.1 per image",
+  "recommended_A_plus_B": {
+   "items": 25,
+   "candidates": 2,
+   "images": 50,
+   "usd": 5.9
+  },
+  "one_candidate_each": {
+   "images": 25,
+   "usd": 3.4
+  },
+  "with_alternate_C_same_job": {
+   "images": 74,
+   "usd": 8.3
+  },
+  "caps": "inside the US$10 per-title Modal cap only if Thakurda's lifetime Modal spend so far plus this figure stays under US$10: root checks the ledger (not read here)"
+ }
+}

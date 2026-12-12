@@ -1,0 +1,175 @@
+{
+  "film": "film-01",
+  "language": "bn",
+  "pick": "the owner picks with `eav packaging-pick`; make never picks",
+  "schema": "eav.packaging/1",
+  "source": {
+    "hook": "একটি নির্ব্বাপিত বাবু",
+    "title": "ঠাকুর্দ্দা"
+  },
+  "summary": {
+    "fail": 0,
+    "not_run": 0,
+    "pass": 18
+  },
+  "thumbnails": [
+    {
+      "checks": [
+        {
+          "check": "one_subject",
+          "detail": "1 subject(s): Kailas babu (Thakurda) in his white pagri",
+          "status": "pass"
+        },
+        {
+          "check": "words",
+          "detail": "3 word(s), at most 4",
+          "status": "pass"
+        },
+        {
+          "check": "legible_168",
+          "detail": "12.34 px em and 11 px of ink at 168 px (at least 10 and 6)",
+          "status": "pass"
+        },
+        {
+          "check": "bengali_shaping",
+          "detail": "0 of 0 conjunct(s) fused",
+          "status": "pass"
+        },
+        {
+          "check": "no_logo",
+          "detail": "no logo drawn",
+          "status": "pass"
+        }
+      ],
+      "logo": null,
+      "n": 1,
+      "reason": "the chaprasi's announcement (s020, verbatim) over the canonical formal Kailas (white pagri, white handlebar moustache, clean chin) dressed as for the visit: curiosity about the visit",
+      "still": {
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-thakurda-continuity/f01s024-10--c2.png",
+        "sha256": "00318040ad8bf73cec408f6f9810c9fb3b7eb2c7a7777506bdd521a215a33453"
+      },
+      "subjects": [
+        "Kailas babu (Thakurda) in his white pagri"
+      ],
+      "text": "ছোটলাট সাহেব আয়া!"
+    },
+    {
+      "checks": [
+        {
+          "check": "one_subject",
+          "detail": "1 subject(s): Kailas babu (Thakurda)",
+          "status": "pass"
+        },
+        {
+          "check": "words",
+          "detail": "1 word(s), at most 4",
+          "status": "pass"
+        },
+        {
+          "check": "legible_168",
+          "detail": "12.34 px em and 14 px of ink at 168 px (at least 10 and 6)",
+          "status": "pass"
+        },
+        {
+          "check": "bengali_shaping",
+          "detail": "1 of 1 conjunct(s) fused",
+          "status": "pass"
+        },
+        {
+          "check": "no_logo",
+          "detail": "no logo drawn",
+          "status": "pass"
+        }
+      ],
+      "logo": null,
+      "n": 2,
+      "reason": "title recognition: the one-word title on the canonical everyday Kailas mid-boast, the face close and large",
+      "still": {
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-thakurda-identity-redo/f01s010-3--c2.png",
+        "sha256": "ffab5e45590724a5db08695ff3d0b5b2db80b45bbb83d275c45f1d10ec94e795"
+      },
+      "subjects": [
+        "Kailas babu (Thakurda)"
+      ],
+      "text": "ঠাকুর্দ্দা"
+    },
+    {
+      "checks": [
+        {
+          "check": "one_subject",
+          "detail": "1 subject(s): Kusum",
+          "status": "pass"
+        },
+        {
+          "check": "words",
+          "detail": "3 word(s), at most 4",
+          "status": "pass"
+        },
+        {
+          "check": "legible_168",
+          "detail": "12.34 px em and 12 px of ink at 168 px (at least 10 and 6)",
+          "status": "pass"
+        },
+        {
+          "check": "bengali_shaping",
+          "detail": "0 of 0 conjunct(s) fused",
+          "status": "pass"
+        },
+        {
+          "check": "no_logo",
+          "detail": "no logo drawn",
+          "status": "pass"
+        }
+      ],
+      "logo": null,
+      "n": 3,
+      "reason": "the emotional turn: Kusum's own words (s023, shortened from কেন তোমরা তাঁকে ঠকাতে এসেচ) over her tearful face; a question the film answers, not its ending",
+      "still": {
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-ed96d9b7-c4of4/f01s023-8--c1.png",
+        "sha256": "6aedb86fc0c77ea40f0ed05caa4018c5f7aa812a70c38770128a13e6d5efe23a"
+      },
+      "subjects": [
+        "Kusum"
+      ],
+      "text": "কেন ঠকাতে এসেচ?"
+    }
+  ],
+  "titles": [
+    {
+      "checks": [
+        {
+          "check": "title_length",
+          "detail": "24 visible characters, band 6-60 (bn)",
+          "status": "pass"
+        }
+      ],
+      "n": 1,
+      "reason": "the control: the exact title and author as on the hook card and title card, plus what the viewer gets (the whole story)",
+      "text": "ঠাকুর্দ্দা — রবীন্দ্রনাথ ঠাকুর | সম্পূর্ণ গল্প"
+    },
+    {
+      "checks": [
+        {
+          "check": "title_length",
+          "detail": "31 visible characters, band 6-60 (bn)",
+          "status": "pass"
+        }
+      ],
+      "n": 2,
+      "reason": "the film's own hook line (Tagore's words for Kailas babu, quoted as on the hook card) leads; the exact title and author follow so it never reads as a rival title",
+      "text": "“একটি নির্ব্বাপিত বাবু” | ঠাকুর্দ্দা — রবীন্দ্রনাথ ঠাকুর"
+    },
+    {
+      "checks": [
+        {
+          "check": "title_length",
+          "detail": "41 visible characters, band 6-60 (bn)",
+          "status": "pass"
+        }
+      ],
+      "n": 3,
+      "reason": "the story's conflict in its own words (his harmless pride, s024; the narrator's cruel prank, s017 and s024) promises a turn without giving away the ending",
+      "text": "এক নিরীহ অহঙ্কার, এক নিষ্ঠুর কৌতুক | ঠাকুর্দ্দা — রবীন্দ্রনাথ ঠাকুর"
+    }
+  ]
+}

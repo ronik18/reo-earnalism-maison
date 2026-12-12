@@ -1,0 +1,96 @@
+{
+ "schema": "thakurda.shorts-plan/draft-1",
+ "film": "film-01",
+ "source": "film/film-01/film-01.mp4 (master, 1670.333 s) and film/film-01/timing.json; live 1080p file time = master + 24.792 s",
+ "rules": {
+  "narration": "the film's own narration, whole sentences, both cuts inside measured pauses (voice onset 0.15 s after the cut; tail 0.28-0.5 s into the pause, before the next shot)",
+  "picture_final": "native 9:16 from a vertical outpaint of the picked stills (route blocked, see edit-shorts-vertical.DRAFT-not-runnable.json)",
+  "captions": "soft only: WebVTT sidecar + mov_text, nothing burned in",
+  "logo": "none drawn; the draft crops stay clear of the film's burned-in lockup (crop centre at most 0.60 of the width)",
+  "cta": "none in the voice",
+  "loop": "0.4 s dissolve from the last frame into frame 1; the last spoken line leads back into the first"
+ },
+ "shorts": [
+  {
+   "id": "A",
+   "role": "recommended",
+   "film_master_s": [
+    696.95,
+    741.33
+   ],
+   "film_live_s": [
+    721.74,
+    766.12
+   ],
+   "narrative_s": [
+    692.95,
+    737.33
+   ],
+   "seconds": 44.38,
+   "scene": "f01s012",
+   "opening_line": "আমার এক এক সময় ইচ্ছা করিত, বৃদ্ধ এই যে মিথ্যা দুর্গ অবলম্বন করিয়া বাস করিতেছে এবং মনে করিতেছে ইহা চিরস্থায়ী, এই দুর্গটি দুই তোপে সর্ব্বসমক্ষে উড়াইয়া দিই।",
+   "loop_close_line": "তাহাকে ফেলিয়া দিলেই তবে যেন তাহার সম্পূর্ণতা সাধন এবং দর্শকের মনের তৃপ্তিলাভ হয়।",
+   "spoken_units": 12,
+   "why": "A frame-1 claim in Tagore's own words (the narrator wants to blow the old man's fort of lies away with two cannon shots), then the hunter-and-bird and boy-and-stone images; one idea, time moves every 3-5 s, spoiler-free (first half of the film), and the only segment of this length whose shots need no identity reroll.",
+   "shots_needing_identity_fixed_versions": [],
+   "draft": "short-A-mithya-durga-DRAFT-720x1280.mp4",
+   "captions": "short-A-mithya-durga-DRAFT-720x1280.vtt"
+  },
+  {
+   "id": "B",
+   "role": "recommended",
+   "film_master_s": [
+    1311.41,
+    1361.43
+   ],
+   "film_live_s": [
+    1336.2,
+    1386.22
+   ],
+   "narrative_s": [
+    1307.41,
+    1357.43
+   ],
+   "seconds": 50.02,
+   "scene": "f01s023",
+   "opening_line": "অবশেষে কিছুতে আর থাকিতে না পারিয়া",
+   "loop_close_line": "অবশেষে আর কোন কথা জুটিল না— বাক্‌রুদ্ধ হইয়া মুখে কাপড় দিয়া কঁদিয়া উঠিল।",
+   "spoken_units": 19,
+   "why": "The film's emotional turn: laughter runs into a crying girl and her quotable line (কেন তোমরা তাঁকে ঠকাতে এসেচ); both the opening and the last sentence begin with অবশেষে, so the loop reads as one continuous moment. Not the resolution (s028).",
+   "shots_needing_identity_fixed_versions": [
+    "f01s023-3 (narrator, drift tier A)",
+    "f01s023-11 (Kailas, drift tier A)"
+   ],
+   "draft": "short-B-keno-thakate-DRAFT-720x1280.mp4",
+   "captions": "short-B-keno-thakate-DRAFT-720x1280.vtt"
+  },
+  {
+   "id": "C",
+   "role": "alternate",
+   "film_master_s": [
+    1142.71,
+    1197.74
+   ],
+   "film_live_s": [
+    1167.5,
+    1222.53
+   ],
+   "narrative_s": [
+    1138.71,
+    1193.74
+   ],
+   "seconds": 55.03,
+   "scene": "f01s020",
+   "opening_line": "কিন্তু ছোটলাট সাহেবের বিশেষ ইচ্ছা, আর কেহ যেন উপস্থিত না থাকে।",
+   "loop_close_line": "ছোটলাটের আগমনসংবাদ শুনিয়াই হাঁপাইতে হাঁপাইতে কাঁপিতে কাঁপিতে ছুটিয়া দ্বারে গিয়া উপস্থিত হইলেন— এবং সন্নতদেহে বারম্বার সেলাম করিতে করিতে ইংরাজবেশধারী আমার এক প্রিয়বয়স্যকে ঘরে লইয়া গেলেন।",
+   "spoken_units": 16,
+   "why": "The prank's set piece: the secret visit, the carriage at noon, 'ছোটলাট সাহেব আয়া!', the old man in his ancient jama and pagri bowing the disguised friend in; ends on a cliffhanger. Alternate because two Kailas shots need the identity fix and the opening line starts with কিন্তু.",
+   "shots_needing_identity_fixed_versions": [
+    "f01s020-11 (Kailas, drift tier B)",
+    "f01s020-13 (Kailas, drift tier B)"
+   ],
+   "draft": "short-C-chhotolat-aya-DRAFT-720x1280.mp4",
+   "captions": "short-C-chhotolat-aya-DRAFT-720x1280.vtt"
+  }
+ ]
+}
