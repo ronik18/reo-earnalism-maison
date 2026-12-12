@@ -1,0 +1,102 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-shorts-reels-crops/f01s011-3--c1.png",
+      "candidate_sha256": "0ae35fbf6fd335b20e4b6d247f7a6bf0aa4aa4152b5b44b87cf44d4d3b30804b",
+      "crop": {
+        "box": [
+          262,
+          0,
+          600,
+          601
+        ],
+        "note": "two neighbours to the chest; excludes Kailas (beard) and a doubtful hand below y 615; pixels identical to the retouch (its lettering fix lies at x>=991)",
+        "size": [
+          1080,
+          1920
+        ]
+      },
+      "key": "f01s011-3",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      },
+      "mask": "touchup/touchup-shorts-reels-crops/f01s011-3--mask.png",
+      "mask_sha256": "04686a39ed2390c8ad02fab4cc3d5106027cd00d3c125f35b9100e61526c4a45",
+      "ops": [],
+      "source": "stills/stills-ed96d9b7-c2of4/f01s011-3--c1.png",
+      "source_file": "f01s011-3--c1.png",
+      "source_job": "stills-ed96d9b7-c2of4",
+      "source_kind": "stills",
+      "source_sha256": "62bc84a566f52f682f854480311654bfc3193dfbc53a2fe7582c0aecb0b15a26"
+    },
+    {
+      "candidate": "touchup/touchup-shorts-reels-crops/f01s011-2--c1.png",
+      "candidate_sha256": "35ba2b0d80b4170683f4a873e46a6db7311460734c99649feab2059ecc7cd1ed",
+      "crop": {
+        "box": [
+          690,
+          35,
+          1052,
+          678
+        ],
+        "note": "inside the baked letterbox; right of the seated figure; above a stray object at y>=681",
+        "size": [
+          1080,
+          1920
+        ]
+      },
+      "key": "f01s011-2",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      },
+      "mask": "touchup/touchup-shorts-reels-crops/f01s011-2--mask.png",
+      "mask_sha256": "04686a39ed2390c8ad02fab4cc3d5106027cd00d3c125f35b9100e61526c4a45",
+      "ops": [],
+      "source": "stills/stills-42efe319-c1of2/f01s011-2--c1.png",
+      "source_file": "f01s011-2--c1.png",
+      "source_job": "stills-42efe319-c1of2",
+      "source_kind": "stills",
+      "source_sha256": "117a99150c31b3635fcc27c53f52eef7c9ceed6f13b9927bf9fd581de2e63e9c"
+    },
+    {
+      "candidate": "touchup/touchup-shorts-reels-crops/f01s025-9--c1.png",
+      "candidate_sha256": "6e892f1e04adc6c39203b608f1e6e12ec45629cb92e8c7b6392ca1ae54a2efa6",
+      "crop": {
+        "box": [
+          880,
+          61,
+          1245,
+          709
+        ],
+        "note": "the roof lamp inside the baked letterbox; excludes the overhead wires left of x 700",
+        "size": [
+          1080,
+          1920
+        ]
+      },
+      "key": "f01s025-9",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      },
+      "mask": "touchup/touchup-shorts-reels-crops/f01s025-9--mask.png",
+      "mask_sha256": "04686a39ed2390c8ad02fab4cc3d5106027cd00d3c125f35b9100e61526c4a45",
+      "ops": [],
+      "source": "stills/stills-ed96d9b7-c4of4/f01s025-9--c1.png",
+      "source_file": "f01s025-9--c1.png",
+      "source_job": "stills-ed96d9b7-c4of4",
+      "source_kind": "stills",
+      "source_sha256": "aee52da6b69dd3f2bbbe52ad7c9091fe910af4011ecef23c78a369d07e95c219"
+    }
+  ],
+  "job_id": "touchup-shorts-reels-crops",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "f75b59aaad6e725876d00ca5243c07964fea20651ca0c0cd1087d8d27d1e7a33",
+  "target": "film-01"
+}

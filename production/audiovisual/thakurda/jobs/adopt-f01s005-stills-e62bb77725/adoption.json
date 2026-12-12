@@ -1,0 +1,59 @@
+{
+  "binding": {
+    "stills": {
+      "f01s005-20": {
+        "gate": {
+          "gate": {
+            "anachronisms": [],
+            "eyes": 0,
+            "hands_detached": false,
+            "needs_review": false,
+            "notes": [],
+            "pass": true
+          },
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "black-forest-labs/FLUX.1-schnell"
+        },
+        "source": {
+          "file": "f01s005-20--c3.png",
+          "input_zip_sha256": "5a26376262b7c3d87b011d48bce1152984f7965fed4de1790a4ab66f534d9748",
+          "job_id": "stills-42efe319-c1of2",
+          "kind": "stills",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "729d251a63166f13e216efa1b1763f8503d2a96e8bf8b2274c743fd94f61512d",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      }
+    }
+  },
+  "files": {
+    "f01s005-20--c1.png": "729d251a63166f13e216efa1b1763f8503d2a96e8bf8b2274c743fd94f61512d"
+  },
+  "job": {
+    "items": [
+      {
+        "base": "f01s005-20",
+        "candidate": 1,
+        "key": "f01s005-20--c1"
+      }
+    ],
+    "scene": "f01s005"
+  },
+  "job_id": "adopt-f01s005-stills-e62bb77725",
+  "kind": "stills",
+  "motion_gates": {},
+  "plan_sha256": "528ff4c98edb83bac89161262503aab77d5485c12b97ea8cd1b375cbe9d985ef",
+  "scene": "f01s005",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "specs/adopt-f01s005-20-revert-20261212.json",
+    "sha256": "7ece5dcb28f5362fa304a635ef91735e475518ed4408667f49ce071b597672c2"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

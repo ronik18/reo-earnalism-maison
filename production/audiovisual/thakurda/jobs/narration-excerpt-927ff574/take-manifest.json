@@ -1,0 +1,324 @@
+{
+  "cast": {
+    "engine": "elevenlabs",
+    "gated": true,
+    "narrator_voice": "narrator",
+    "room_tone": {
+      "dbfs": -61.74,
+      "fade_ms": 10,
+      "measured_from": "the median floor of the takes' quiet frames (eav.eleven_import._floor_db)",
+      "method": "eav.narration_join.room_tone",
+      "smooth_ms": 0.5
+    },
+    "schema": "eav.cast/1",
+    "tone": {
+      "atmosphere": "wry, remorseful and tender",
+      "expressivity": "slightly expressive",
+      "pace": "moderate",
+      "rationale": "A first-person satire of a proud ruined zamindar and the narrator's cruel prank that turns, through the granddaughter's tears, into remorse, respect and a tender marriage proposal."
+    }
+  },
+  "credits": 0,
+  "engine": "elevenlabs",
+  "excerpt": {
+    "edges": "the first and last unit are track edges (their silence trimmed to the speech, room tone under it) when the parent rows carry edges",
+    "parent_job_id": "narration-elevenlabs-4c5a4e84",
+    "parent_manifest": "jobs/narration-elevenlabs-4c5a4e84/take-manifest.json",
+    "parent_manifest_sha256": "27e07259205657e950199f7e45d19fc630f4da272ea4746d8e58456a10552b53",
+    "parent_target": "film-01",
+    "span": [
+      "f01s011-003",
+      "f01s011-009"
+    ],
+    "units": [
+      {
+        "parent_unit_key": "f01s011-003",
+        "sha256": "ea8eca5ae9804ca154f1b62e6bc1234d2b7a3d0e5f1442e4e7df72894555b7b2",
+        "source_job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "source_path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-003.wav",
+        "unit_key": "r1-001"
+      },
+      {
+        "parent_unit_key": "f01s011-004",
+        "sha256": "97abee37134ef5b36ac775520df68851c731154a8638e5da13f3a7e640df2e40",
+        "source_job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "source_path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-004.wav",
+        "unit_key": "r1-002"
+      },
+      {
+        "parent_unit_key": "f01s011-005",
+        "sha256": "a847ef31b661fbacebb762d42cf56f36fffa9277b1c40939bde06df56bab4aad",
+        "source_job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "source_path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-005.wav",
+        "unit_key": "r1-003"
+      },
+      {
+        "parent_unit_key": "f01s011-006",
+        "sha256": "501bcf9072e740df3ded48d8dfbe29c3fc0c8b38a1ded22e960b1e97f24aa269",
+        "source_job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "source_path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-006.wav",
+        "unit_key": "r1-004"
+      },
+      {
+        "parent_unit_key": "f01s011-007",
+        "sha256": "2afb4c50d03c36b62fce432207c08a8ef0b8503e06f4afa0a1fa9b5ae0ba0730",
+        "source_job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "source_path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-007.wav",
+        "unit_key": "r1-005"
+      },
+      {
+        "parent_unit_key": "f01s011-008",
+        "sha256": "f99ebb5455c03654f15ec5154893e6b9f94fd581179fe3cf2a8c0f49c6f69303",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "source_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-008.wav",
+        "unit_key": "r1-006"
+      },
+      {
+        "parent_unit_key": "f01s011-009",
+        "sha256": "285c5c215a795d6d515330554018aa9f1c185d5a84935cb7a0a1782e63516d36",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "source_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-009.wav",
+        "unit_key": "r1-007"
+      }
+    ]
+  },
+  "files": {
+    "narration/narration-excerpt-927ff574/r1-001.wav": "ea8eca5ae9804ca154f1b62e6bc1234d2b7a3d0e5f1442e4e7df72894555b7b2",
+    "narration/narration-excerpt-927ff574/r1-002.wav": "97abee37134ef5b36ac775520df68851c731154a8638e5da13f3a7e640df2e40",
+    "narration/narration-excerpt-927ff574/r1-003.wav": "a847ef31b661fbacebb762d42cf56f36fffa9277b1c40939bde06df56bab4aad",
+    "narration/narration-excerpt-927ff574/r1-004.wav": "501bcf9072e740df3ded48d8dfbe29c3fc0c8b38a1ded22e960b1e97f24aa269",
+    "narration/narration-excerpt-927ff574/r1-005.wav": "2afb4c50d03c36b62fce432207c08a8ef0b8503e06f4afa0a1fa9b5ae0ba0730",
+    "narration/narration-excerpt-927ff574/r1-006.wav": "f99ebb5455c03654f15ec5154893e6b9f94fd581179fe3cf2a8c0f49c6f69303",
+    "narration/narration-excerpt-927ff574/r1-007.wav": "285c5c215a795d6d515330554018aa9f1c185d5a84935cb7a0a1782e63516d36"
+  },
+  "frames": [],
+  "job_id": "narration-excerpt-927ff574",
+  "kind": "narration",
+  "method": "eav.cli reel --excerpt-of: the parent narration job's own unit WAVs copied byte for byte as the reel's units; nothing was generated or billed",
+  "model": "eleven_v3",
+  "schema": "earnalism.audiovisual-take-import.v2",
+  "takes": [],
+  "target": "reel-1",
+  "units": [
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "excerpt_of": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "unit_key": "f01s011-003"
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84/pieces/f01s011-003#0.wav",
+          "piece_sha256": "b1772b6e25cfe972c2c1425e679d308549b858e216601fc16e6156b7a2fe088e",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t02",
+          "text": "কিন্তু আমার বিষম বিরক্তি বোধ হইত।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কিন্তু আমার বিষম বিরক্তি বোধ হইত।",
+      "unit_key": "r1-001",
+      "voice": "narrator",
+      "wav": "narration/narration-excerpt-927ff574/r1-001.wav",
+      "wav_sha256": "ea8eca5ae9804ca154f1b62e6bc1234d2b7a3d0e5f1442e4e7df72894555b7b2"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "excerpt_of": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "unit_key": "f01s011-004"
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84/pieces/f01s011-004#0.wav",
+          "piece_sha256": "e585fdc4f965fd618091b4d3704a688b8c749352ac1f2c2f3fad6acf290720e5",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t02",
+          "text": "অল্প বয়সে পরের নিরীহ গর্ব্বও দমন করিতে ইচ্ছা করে এবং সহস্র গুরুতর অপরাধের তুলনায় নির্ব্বুদ্ধিতাই সর্বাপেক্ষা অসহ্য বোধ হয়।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "অল্প বয়সে পরের নিরীহ গর্ব্বও দমন করিতে ইচ্ছা করে এবং সহস্র গুরুতর অপরাধের তুলনায় নির্ব্বুদ্ধিতাই সর্বাপেক্ষা অসহ্য বোধ হয়।",
+      "unit_key": "r1-002",
+      "voice": "narrator",
+      "wav": "narration/narration-excerpt-927ff574/r1-002.wav",
+      "wav_sha256": "97abee37134ef5b36ac775520df68851c731154a8638e5da13f3a7e640df2e40"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "excerpt_of": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "unit_key": "f01s011-005"
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84/pieces/f01s011-005#0.wav",
+          "piece_sha256": "d3f1bb7c65612d6fe7508490492601c98f70ec346b9637c05cda75de31569e23",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t02",
+          "text": "কৈলাস বাবু ঠিক নির্ব্বোধ ছিলেন না, কাজে কর্ম্মে তাঁহার সহায়তা এবং পরামর্শ সকলেই প্রার্থনীয় জ্ঞান করিত।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কৈলাস বাবু ঠিক নির্ব্বোধ ছিলেন না, কাজে কর্ম্মে তাঁহার সহায়তা এবং পরামর্শ সকলেই প্রার্থনীয় জ্ঞান করিত।",
+      "unit_key": "r1-003",
+      "voice": "narrator",
+      "wav": "narration/narration-excerpt-927ff574/r1-003.wav",
+      "wav_sha256": "a847ef31b661fbacebb762d42cf56f36fffa9277b1c40939bde06df56bab4aad"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "excerpt_of": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "unit_key": "f01s011-006"
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84/pieces/f01s011-006#0.wav",
+          "piece_sha256": "1f9b45c0ce067daf83e987cf8e4b97169a8217593a8ca53f2bff904d9ac21958",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t02",
+          "text": "কিন্তু নয়নজোড়ের গৌরব প্রকাশ সম্বন্ধে তাঁহার কিছুমাত্র কাণ্ডজ্ঞান ছিল না!",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কিন্তু নয়নজোড়ের গৌরব প্রকাশ সম্বন্ধে তাঁহার কিছুমাত্র কাণ্ডজ্ঞান ছিল না!",
+      "unit_key": "r1-004",
+      "voice": "narrator",
+      "wav": "narration/narration-excerpt-927ff574/r1-004.wav",
+      "wav_sha256": "501bcf9072e740df3ded48d8dfbe29c3fc0c8b38a1ded22e960b1e97f24aa269"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "excerpt_of": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "unit_key": "f01s011-007"
+      },
+      "gap_after": {
+        "kind": "seam",
+        "ms": 787
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84/pieces/f01s011-007#0.wav",
+          "piece_sha256": "ee3d54ce122ba129cac8d55d4bec355eac6b9e9c33318c25c7b019b4eae0ac41",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t02",
+          "text": "সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি আপনার কথার পরিমাণ রক্ষা করিতে পারিতেন না।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি আপনার কথার পরিমাণ রক্ষা করিতে পারিতেন না।",
+      "unit_key": "r1-005",
+      "voice": "narrator",
+      "wav": "narration/narration-excerpt-927ff574/r1-005.wav",
+      "wav_sha256": "2afb4c50d03c36b62fce432207c08a8ef0b8503e06f4afa0a1fa9b5ae0ba0730"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "excerpt_of": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "unit_key": "f01s011-008"
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84/pieces/f01s011-008#0.wav",
+          "piece_sha256": "f99ebb5455c03654f15ec5154893e6b9f94fd581179fe3cf2a8c0f49c6f69303",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t03",
+          "text": "অন্য লোকেও যখন আমোদ করিয়া অথবা তাঁহাকে সন্তুষ্ট করিবার জন্য নয়নজোড়ের কীর্ত্তি কলাপ সম্বন্ধে বিপরীত মাত্রায় অত্যুক্তি প্রয়োগ করিত,",
+          "voice": "narrator"
+        }
+      ],
+      "text": "অন্য লোকেও যখন আমোদ করিয়া অথবা তাঁহাকে সন্তুষ্ট করিবার জন্য নয়নজোড়ের কীর্ত্তি কলাপ সম্বন্ধে বিপরীত মাত্রায় অত্যুক্তি প্রয়োগ করিত,",
+      "unit_key": "r1-006",
+      "voice": "narrator",
+      "wav": "narration/narration-excerpt-927ff574/r1-006.wav",
+      "wav_sha256": "f99ebb5455c03654f15ec5154893e6b9f94fd581179fe3cf2a8c0f49c6f69303"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "excerpt_of": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "unit_key": "f01s011-009"
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84/pieces/f01s011-009#0.wav",
+          "piece_sha256": "285c5c215a795d6d515330554018aa9f1c185d5a84935cb7a0a1782e63516d36",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t03",
+          "text": "তিনি অকাতরে সমস্ত গ্রহণ করিতেন এবং স্বপ্নেও সন্দেহ করিতেন না যে, অন্য কেহ এ সকল কথা লেশমাত্র অবিশ্বাস করিতে পারে।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "তিনি অকাতরে সমস্ত গ্রহণ করিতেন এবং স্বপ্নেও সন্দেহ করিতেন না যে, অন্য কেহ এ সকল কথা লেশমাত্র অবিশ্বাস করিতে পারে।",
+      "unit_key": "r1-007",
+      "voice": "narrator",
+      "wav": "narration/narration-excerpt-927ff574/r1-007.wav",
+      "wav_sha256": "285c5c215a795d6d515330554018aa9f1c185d5a84935cb7a0a1782e63516d36"
+    }
+  ],
+  "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+  "voice_name": "Subhajit – Grounded Bengali Storyteller",
+  "voice_style": null
+}

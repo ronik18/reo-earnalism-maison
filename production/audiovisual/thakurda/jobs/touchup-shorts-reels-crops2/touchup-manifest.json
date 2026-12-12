@@ -1,0 +1,42 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-shorts-reels-crops2/f01s011-2--c1.png",
+      "candidate_sha256": "be0b372b78194d90bfff347e7ffc4a60340c211987e44473ea6b1ab0b11fb046",
+      "crop": {
+        "box": [
+          90,
+          35,
+          483,
+          733
+        ],
+        "note": "left colonnade and lamps inside the baked letterbox; left of the seated figure",
+        "size": [
+          1080,
+          1920
+        ]
+      },
+      "key": "f01s011-2",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      },
+      "mask": "touchup/touchup-shorts-reels-crops2/f01s011-2--mask.png",
+      "mask_sha256": "04686a39ed2390c8ad02fab4cc3d5106027cd00d3c125f35b9100e61526c4a45",
+      "ops": [],
+      "source": "stills/stills-42efe319-c1of2/f01s011-2--c1.png",
+      "source_file": "f01s011-2--c1.png",
+      "source_job": "stills-42efe319-c1of2",
+      "source_kind": "stills",
+      "source_sha256": "117a99150c31b3635fcc27c53f52eef7c9ceed6f13b9927bf9fd581de2e63e9c"
+    }
+  ],
+  "job_id": "touchup-shorts-reels-crops2",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "74f77fd4b299d81218e02b82a0f897c726060f01190fe60d6bcf5c08659e2d5a",
+  "target": "film-01"
+}

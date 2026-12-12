@@ -1,0 +1,42 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-shorts-reels-crops3/f01s011-2--c1.png",
+      "candidate_sha256": "e98b6ad95c5270b8771c7cda0989e1422239b2dc92ea93a1efe5d236f29d21c7",
+      "crop": {
+        "box": [
+          745,
+          35,
+          1107,
+          678
+        ],
+        "note": "inside the baked letterbox; right of the door plaque and the seated figure; above a stray object at y>=681",
+        "size": [
+          1080,
+          1920
+        ]
+      },
+      "key": "f01s011-2",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      },
+      "mask": "touchup/touchup-shorts-reels-crops3/f01s011-2--mask.png",
+      "mask_sha256": "04686a39ed2390c8ad02fab4cc3d5106027cd00d3c125f35b9100e61526c4a45",
+      "ops": [],
+      "source": "stills/stills-42efe319-c1of2/f01s011-2--c1.png",
+      "source_file": "f01s011-2--c1.png",
+      "source_job": "stills-42efe319-c1of2",
+      "source_kind": "stills",
+      "source_sha256": "117a99150c31b3635fcc27c53f52eef7c9ceed6f13b9927bf9fd581de2e63e9c"
+    }
+  ],
+  "job_id": "touchup-shorts-reels-crops3",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "7d9c4c0f46aa439ea54436e5bc5be1229f98c0b6cac395c928f6b80c4f600037",
+  "target": "film-01"
+}

@@ -1,0 +1,98 @@
+{
+  "cast": {
+    "engine": "elevenlabs",
+    "gated": true,
+    "narrator_voice": "narrator",
+    "room_tone": {
+      "dbfs": -61.74,
+      "fade_ms": 10,
+      "measured_from": "the median floor of the takes' quiet frames (eav.eleven_import._floor_db)",
+      "method": "eav.narration_join.room_tone",
+      "smooth_ms": 0.5
+    },
+    "schema": "eav.cast/1",
+    "tone": {
+      "atmosphere": "wry, remorseful and tender",
+      "expressivity": "slightly expressive",
+      "pace": "moderate",
+      "rationale": "A first-person satire of a proud ruined zamindar and the narrator's cruel prank that turns, through the granddaughter's tears, into remorse, respect and a tender marriage proposal."
+    }
+  },
+  "measured_with": "ffprobe",
+  "method": "eav.film.narration_track",
+  "narration_job_id": "narration-excerpt-8d4bc0fd",
+  "take_track": {
+    "edge_keep_ms": 80,
+    "gaps_ms": {
+      "r2-001": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "r2-004": {
+        "kind": "seam",
+        "ms": 950
+      }
+    },
+    "method": "eav.jobunits.take_track",
+    "room_tone": {
+      "dbfs": -61.74,
+      "fade_ms": 10,
+      "method": "eav.narration_join.room_tone",
+      "smooth_ms": 0.5,
+      "source": "given"
+    }
+  },
+  "track_sha256": "cd204482f545e2d7b772264ef6a5a128b598340d98c78147e45dc340f4612301",
+  "unit_voices": {
+    "r2-001": [
+      {
+        "role": "narrator",
+        "speaker": null,
+        "voice": "narrator"
+      }
+    ],
+    "r2-002": [
+      {
+        "role": "narrator",
+        "speaker": null,
+        "voice": "narrator"
+      }
+    ],
+    "r2-003": [
+      {
+        "role": "narrator",
+        "speaker": null,
+        "voice": "narrator"
+      }
+    ],
+    "r2-004": [
+      {
+        "role": "narrator",
+        "speaker": null,
+        "voice": "narrator"
+      }
+    ],
+    "r2-005": [
+      {
+        "role": "narrator",
+        "speaker": null,
+        "voice": "narrator"
+      }
+    ],
+    "r2-006": [
+      {
+        "role": "narrator",
+        "speaker": null,
+        "voice": "narrator"
+      }
+    ]
+  },
+  "wav_sha256": {
+    "r2-001": "51ea7d18c98bc3e18854df966cabd8b979081873f2ac90674c2bc40eb426316f",
+    "r2-002": "1aefde425d9a6b7e7bc6a262f437033df8bf08ecbfdeb7157820fdf3c324c149",
+    "r2-003": "7581153f66d142632b369d96b4c8308d13d517b75dc95dc168fccfdfd3c35675",
+    "r2-004": "4589e72bdbd63de48f52f6d2799bb351a5025f4e2f788ddd1c5d4be444606dcd",
+    "r2-005": "1efe6ddff189d62a899cf0acac956c23ccae44a49bfa15e628e3d055fce0be03",
+    "r2-006": "c545bd5b5821b52a917deff35d71fdb91a27ed77e3b40b1b3e2947cb88b8b4e6"
+  }
+}

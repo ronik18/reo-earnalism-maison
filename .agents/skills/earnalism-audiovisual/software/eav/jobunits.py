@@ -146,13 +146,16 @@ def room_tone(summary, root=None, track=None, rate=None) -> dict:
     raise ValueError(f"room_tone {rt!r} gives neither dbfs, a file nor a span_s")
 
 
-def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict) -> list:
+def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict, head_db: float | None = None) -> list:
     """The film/Listen track of an ElevenLabs v2 job (review I1): its unit WAVs in order, one continuous take.
     Inside a take the units abut sample for sample (the take's own pauses). Where a unit edge is a take edge
     (row `edges`), the take's edge silence is cut back to passages.EDGE_KEEP_S of the audible speech with room
     tone laid under it, so no raw edge or digital zero remains; after the unit come row `gap_after` ms of room
     tone (a §7 punctuation seam between two takes, TAKE_SCENE_PAUSE_MS after a scene). Room tone is
     narration_join.room_tone at `room` (dbfs, fade_ms, smooth_ms), seeded per unit (expressive.gap_seed).
+    head_db: where a head edge is cut, the first sample above this level counts as the speech (default
+    passages.EDGE_DB); a reel passes cli.REEL_HEAD_DB, the level qc.speech_onset measures its hook at, so a quiet
+    breath before the first word is laid under room tone instead of delaying the hook.
     Writes `out` (mono, retime.SR) and returns [{"unit_key", "start", "end"}] in seconds, as film.narration_track."""
     import numpy as np
     from . import expressive, film, narration_join, passages, retime
@@ -171,6 +174,10 @@ def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict) -> list:
         x = retime.read(film.unit_wav(wav_dir, k))
         edges = row.get("edges") or {}
         a, b = passages._bounds(x)
+        if head_db is not None and edges.get("head"):
+            loud = np.flatnonzero(np.abs(x) > 10 ** (head_db / 20))
+            if loud.size:
+                a = int(loud[0])
         lo = max(0, a - keep) if edges.get("head") else 0
         hi = min(len(x), b + keep) if edges.get("tail") else len(x)
         piece = x[lo:hi].copy()

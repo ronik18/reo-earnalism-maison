@@ -369,7 +369,7 @@ from . import (adherence, cast, eleven, eleven_import, episodes, expressive, job
                narration_join, preview, quality, shotscore, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
-from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, block_parts, unit_anchors, voice_units
+from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, block_parts, unit_anchors, unit_boundaries, voice_units
 
 PROG = "python3 -m eav.cli"
 ROSTER = (Path(__file__).resolve().parents[3] / "earnalism-audiobook-go-live" / "references"
@@ -388,6 +388,7 @@ STAGING_NOTE = ("Staging with attach_audiovisual_audio currently needs --profile
 FRAME_UNITS = ("title", "author", "closing")  # the audiobook's spoken opening and closing word
 LOOP_MIN = 0.8
 HOOK_ONSET_MAX_S = 0.2
+REEL_HEAD_DB = -40.0   # a reel's head edge is cut at the level qc.speech_onset measures the hook at
 MP3_END_SLACK_MS = 50
 TAKE_JOB = "narration_take"   # artifact kind of an imported ElevenLabs take job (its manifest)
 TOUCHUP_JOB = "touchup_job"   # artifact kind of a local touch-up job (its manifest)
@@ -1167,11 +1168,25 @@ def _clip_jobs(rec, n, after, imported=False) -> list:
 
 
 def _covered(rec, n, after) -> dict:
-    """shot id -> the active reel_clips job that holds it."""
+    """shot id -> the active reel_clips job that holds it, or the reel_still render (job id) that does."""
     out = {}
     for j in _clip_jobs(rec, n, after):
         for sc in _json(j["inputs_zip"].parent / "job.json")["scenes"]:
             out[sc["id"]] = j["job_id"]
+    for shot, a in _still_clips(rec, n, after).items():
+        out.setdefault(shot, a["meta"]["job_id"])
+    return out
+
+
+def _still_clips(rec, n, planned) -> dict:
+    """shot id -> the latest reel_clip artifact of job_kind "reel_still" (reel N --still-shots) rendered for the
+    current shot plan (its shots_planned event index), so a re-plan leaves every earlier render behind."""
+    out = {}
+    for a in rec.data["artifacts"]:
+        m = a["meta"]
+        if a["kind"] == "reel_clip" and m.get("job_kind") == "reel_still" and m.get("target") == f"reel-{n}" \
+                and m.get("plan_event") == planned and planned >= 0:
+            out[m["scene"]] = a
     return out
 
 
@@ -1324,7 +1339,8 @@ def _measured_track(rec, units, job, out: Path):
         except ValueError as e:
             raise Stop(f"the room tone of {job['job_id']} cannot be used: {e}",
                        "Fix the room_tone of its take manifest cast, or drop it for the default")
-        timing = jobunits.take_track(units, rows, wav_dir, out, take_room)
+        head_db = REEL_HEAD_DB if str(job.get("target") or "").startswith("reel-") else None
+        timing = jobunits.take_track(units, rows, wav_dir, out, take_room, head_db=head_db)
     else:
         timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
     provenance = {"method": "eav.film.narration_track", "measured_with": "ffprobe",
@@ -2904,6 +2920,11 @@ def next_action(root, scene=None) -> str:
         shots, planned = _planned_shots(rec, n)
         if shots is None:
             return f"{PROG} reel {n} {r} --plan-shots"
+        if _still_clips(rec, n, planned) and all(sh["id"] in _covered(rec, n, planned) for sh in shots):
+            if not _artifacts(rec, "reel", target=t):
+                return f"{PROG} reel {n} {r} --score <reel score bed> --score-route vcsl|ace-step:<job_id>"
+            n += 1
+            continue
         have, missing = _stills_view(rec, t, after=planned)
         if _tampered(have):
             return _tampered(have)
@@ -8540,8 +8561,12 @@ def _reel_set_script(rec, args, n, t, folder):
                        "clips cannot be retired, so re-voice as a new reel number instead")
     elif built and built["job_id"] not in _misfits(rec):
         raise Stop(f"{t} narration was already built from its script", f"{PROG} status --root {rec.root}")
+    try:   # the public-site switch: while the website is hidden, no #theearnalism and no address in the caption
+        caption = site.guard(site.strip_tags(reel.caption(script, args.hashtags or [])), f"{t} caption")
+    except ValueError as e:
+        raise Stop(f"reel caption refused: {e}", "Fix the script or hashtags so the caption names no website")
     _write_json(folder / "script.json", script)
-    (folder / "caption.txt").write_text(reel.caption(script, args.hashtags or []) + "\n", encoding="utf-8")
+    (folder / "caption.txt").write_text(caption + "\n", encoding="utf-8")
     for kind, name in (("reel_script", "script.json"), ("caption", "caption.txt")):
         rec.add_artifact(kind, folder / name, {"target": t})
     rec.event("reel", "scripted", {"target": t, "shots": "planned from the measured narration"})
@@ -8577,6 +8602,312 @@ def _reel_plan_shots(rec, n, t, folder):
           f"(last {shots[-1]['seconds']:.2f} s), in batches of at most {colab_jobs.MAX_CLIPS_PER_BATCH}.")
 
 
+# ---------------------------------------------------------------- the $0 reel route: excerpt + still shots
+_SENTENCE_END = ("।", "॥", ".", "!", "?", "…")
+_CLOSERS = "”’\"')»] "
+
+
+def _ends_sentence(text: str) -> bool:
+    """The unit's text ends a sentence: its last character before closing quotes is a full stop (। . ! ? …)."""
+    return (text or "").rstrip().rstrip(_CLOSERS).endswith(_SENTENCE_END)
+
+
+def _film_unit_grid(rec, plan, parent) -> list:
+    """[(unit dict, ends a sentence)] of the parent film narration job's grid (the plan's units in its voice style),
+    in film order."""
+    m = re.fullmatch(r"film-0*([1-9][0-9]*)", str(parent["target"] or ""))
+    films = plan["plan"]["films"]
+    if not m or int(m.group(1)) > len(films):
+        raise Stop(f"{parent['job_id']} is not a film narration job of this plan", "Name the film's narration job")
+    out = []
+    for sc in films[int(m.group(1)) - 1]["scenes"]:
+        units = voice_units(sc, {"description": ""}, None, plan["language"], parent.get("style"))
+        bounds = unit_boundaries(sc, plan["language"], parent.get("style"))
+        out += [(u, b != "clause" and _ends_sentence(u["text"])) for u, b in zip(units, bounds)]
+    return out
+
+
+def _reel_excerpt(rec, args, n, t, folder):
+    """reel N --excerpt-of <film narration job> --span <first unit>..<last unit>: file the parent's own unit WAVs of
+    a span of whole sentences, byte for byte, as reel-N narration (0 credits, the parent's engine and model, the
+    span and every sha256 in the manifest). Nothing is generated; the script's lines must be exactly those words."""
+    script = _reel_script(rec, n)
+    if script is None:
+        raise Stop(f"{t} needs its script before narration is filed", f"{PROG} reel {n} --root {rec.root} --script <script>")
+    if _plan_event(rec, n)[1] is not None:
+        raise Stop(f"{t} shots are already planned from its narration", f"{PROG} status --root {rec.root}")
+    built = _reel_narration(rec, n, imported=False)
+    if built and built["job_id"] not in _misfits(rec):
+        raise Stop(f"{t} narration was already built from its script ({built['job_id']})",
+                   f"{PROG} status --root {rec.root}")
+    waiting = [j["job_id"] for j in _jobs(rec) if j["kind"] == "narration" and j["target"] == t
+               and (j["unfinished"] or (not j["imported"] and not _ended(j)))]
+    if waiting:
+        raise Stop(f"{t} has narration job(s) {', '.join(waiting)} built and not ended",
+                   f"{PROG} supersede <job_id> --root {rec.root} --reason \"<why>\", then rerun")
+    span = re.fullmatch(r"([A-Za-z0-9-]+)\.\.([A-Za-z0-9-]+)", args.span or "")
+    if not span:
+        raise Stop(f"--span must be <first unit_key>..<last unit_key>, got {args.span!r}",
+                   "Name the first and last voice unit of the excerpt, e.g. --span f01s023-001..f01s023-004")
+    parent = _find(rec, args.excerpt_of)
+    if parent is None:
+        raise Stop(f"no job {args.excerpt_of} on record", f"{PROG} status --root {rec.root}")
+    if parent["kind"] != "narration" or not str(parent["target"] or "").startswith("film-") or parent.get("redo"):
+        raise Stop(f"{parent['job_id']} is not a film narration job", "Name the film's own narration job")
+    if not parent["imported"] or _ended(parent) or _text_stale(rec, parent):
+        raise Stop(f"{parent['job_id']} is not an imported, current film narration job",
+                   "Name the narration the film uses")
+    plan = _plan(rec)
+    if script["language"] != plan["language"]:
+        raise Stop(f"the reel script is in {script['language']}, the film narration in {plan['language']}",
+                   "An excerpt keeps the film's language")
+    grid = _film_unit_grid(rec, plan, parent)
+    keys = [u["unit_key"] for u, _ in grid]
+    first, last = span.groups()
+    if first not in keys or last not in keys or keys.index(first) > keys.index(last):
+        raise Stop(f"--span {args.span} does not name two units of {parent['job_id']} in film order",
+                   "Use unit keys of the film's narration grid (e.g. its take manifest units)")
+    i, j = keys.index(first), keys.index(last)
+    if (i > 0 and not grid[i - 1][1]) or not grid[j][1]:
+        raise Stop(f"--span {args.span} is not whole sentences: it must start after a sentence end and end on one",
+                   "Move the span to sentence boundaries")
+    picked = [u for u, _ in grid[i:j + 1]]
+    style = parent.get("style")
+    reel_units = voice_units(_reel_scene(script, n), {"description": ""}, None, script["language"], style)
+    parts = sum(len(block_parts(line, script["language"])) for line in reel.spoken(script))
+    norm = lambda x: " ".join(x.split())
+    if parts != len(reel_units) or [norm(u["text"]) for u in reel_units] != [norm(u["text"]) for u in picked]:
+        raise Stop(f"the {t} script does not match the words of --span {args.span} unit for unit "
+                   f"({len(reel_units)} script units, {len(picked)} in the span)",
+                   "Write the script's lines as exactly the span's sentences, then rerun")
+    rows, summary = _job_units(rec, parent)
+    detail = next((e["detail"] for e in rec.data["events"] if e["stage"] == "cli" and e["result"] == "job_target"
+                   and e["detail"].get("job_id") == parent["job_id"]), {})
+    replaced = _replacements(rec, parent)
+    voices = _voices(rec, parent)
+    wav_dir = _one_dir(rec, parent)
+    job_id = f"narration-excerpt-{uuid.uuid4().hex[:8]}"
+    wav_dest, job_dest = rec.root / "narration" / job_id, rec.root / "jobs" / job_id
+    if wav_dest.exists() or job_dest.exists():
+        raise Stop(f"{wav_dest} or {job_dest} already exists", "Rerun")
+    parent_manifest = parent.get("manifest") if parent.get("manifest") and Path(parent["manifest"]).is_file() else None
+    stage = Path(tempfile.mkdtemp(dir=rec.root, prefix=".excerpt-"))
+    try:
+        (stage / "wav").mkdir()
+        (stage / "job").mkdir()
+        unit_rows, ex_units, segs = [], [], {}
+        for k, (ru, pu) in enumerate(zip(reel_units, picked)):
+            src = film.unit_wav(wav_dir, pu["unit_key"])
+            dst = stage / "wav" / f"{ru['unit_key']}.wav"
+            shutil.copyfile(src, dst)
+            sha = sha256_file(src)
+            if sha256_file(dst) != sha:
+                raise Stop(f"copy of {src} differs from its source", "Rerun")
+            source_job = replaced[pu["unit_key"]]["job_id"] if pu["unit_key"] in replaced else (
+                next((c["job_id"] for c in parent.get("chunks") or [parent]
+                      if (rec.root / "narration" / c["job_id"]).resolve() == src.parent.resolve()), parent["job_id"]))
+            ex_units.append({"unit_key": ru["unit_key"], "parent_unit_key": pu["unit_key"], "source_job_id": source_job,
+                             "source_path": src.resolve().relative_to(rec.root.resolve()).as_posix(), "sha256": sha})
+            row = dict(rows.get(pu["unit_key"]) or {"text": pu["text"]})
+            row.update(unit_key=ru["unit_key"], wav=f"narration/{job_id}/{ru['unit_key']}.wav", wav_sha256=sha,
+                       excerpt_of={"job_id": source_job, "unit_key": pu["unit_key"]})
+            if "edges" in row:   # the excerpt's own ends are edges of the track: their silence is trimmed there
+                row["edges"] = {"head": bool(row["edges"].get("head")) or k == 0,
+                                "tail": bool(row["edges"].get("tail")) or k == len(picked) - 1}
+            unit_rows.append(row)
+            seconds = (voices.get(pu["unit_key"]) or {}).get("segment_seconds")
+            if seconds is not None:
+                segs[ru["unit_key"]] = seconds
+        files = {f"narration/{job_id}/{p.name}": sha256_file(p) for p in sorted((stage / "wav").iterdir())}
+        manifest = {"schema": jobunits.V2, "job_id": job_id, "target": t, "kind": "narration",
+                    "engine": parent.get("engine", "parler"), "model": detail.get("model"),
+                    "voice_id": detail.get("voice_id"), "voice_name": detail.get("voice"),
+                    "credits": 0, "voice_style": style,
+                    "method": "eav.cli reel --excerpt-of: the parent narration job's own unit WAVs copied byte for "
+                              "byte as the reel's units; nothing was generated or billed",
+                    "excerpt": {"parent_job_id": parent["job_id"], "parent_target": parent["target"],
+                                "span": [first, last], "units": ex_units,
+                                "parent_manifest": (Path(parent_manifest).resolve().relative_to(rec.root.resolve())
+                                                    .as_posix() if parent_manifest else None),
+                                "parent_manifest_sha256": sha256_file(parent_manifest) if parent_manifest else None,
+                                "edges": "the first and last unit are track edges (their silence trimmed to the "
+                                         "speech, room tone under it) when the parent rows carry edges"},
+                    "units": unit_rows, "cast": summary, "takes": [], "frames": [], "files": files}
+        _write_json(stage / "job" / "take-manifest.json", manifest)
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+    ledger = _ledger(rec, args)
+    month = _month()
+    edition_id = rec.data["source"].get("edition_id")
+    here = Path(os.path.relpath(rec.root.resolve(), ledger.path.parent.resolve())).as_posix()
+    try:   # 0 Colab CU and 0 credits: the ledger records the job like an import-take
+        ledger.reserve(rec.data["title_slug"], month, 0, job_id, edition_id=edition_id,
+                       root=here if edition_id else None)
+    except (ValueError, budget.BudgetExceeded) as e:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise Stop(f"excerpt not filed: {e}", f"{PROG} status --root {rec.root}")
+    snapshot = (list(rec.data["artifacts"]), list(rec.data["events"]))
+    parents = {p: p.exists() for p in (wav_dest.parent, job_dest.parent)}
+    try:
+        for p in parents:
+            p.mkdir(parents=True, exist_ok=True)
+        (stage / "wav").rename(wav_dest)
+        (stage / "job").rename(job_dest)
+        meta = {"job_id": job_id, "job_kind": "narration", "engine": manifest["engine"], "model": manifest["model"]}
+        rec.add_artifact(TAKE_JOB, job_dest / "take-manifest.json",
+                         {**meta, "forecast_units": 0.0, "month": month,
+                          "manifest": f"jobs/{job_id}/take-manifest.json", "excerpt_of": parent["job_id"]})
+        rec.event("cli", "job_target", {"job_id": job_id, "target": t, "kind": "narration", "voice_style": style,
+                                        "engine": manifest["engine"], "model": manifest["model"],
+                                        "voice": detail.get("voice"), "voice_id": detail.get("voice_id"),
+                                        "credits": 0, "excerpt_of": parent["job_id"], "span": [first, last]})
+        arts = [rec.add_artifact("narration", wav_dest / p.name, meta) for p in sorted(wav_dest.iterdir())]
+        rec.event("import", "accepted", {"job_id": job_id, "kind": "narration", "actual_units": 0,
+                                         "engine": manifest["engine"], "credits": 0,
+                                         "manifest_sha256": sha256_file(job_dest / "take-manifest.json"),
+                                         "files": [a["path"] for a in arts], "excerpt_of": parent["job_id"],
+                                         "span": [first, last], **({"segment_seconds": segs} if segs else {})})
+    except BaseException:
+        try:
+            rec.rollback(snapshot)
+        finally:
+            for p in (wav_dest, job_dest, stage):
+                shutil.rmtree(p, ignore_errors=True)
+            for p, existed in parents.items():
+                if not existed:
+                    try:
+                        p.rmdir()
+                    except OSError:
+                        pass
+            ledger.settle(job_id, 0)
+        raise
+    ledger.settle(job_id, 0)
+    shutil.rmtree(stage, ignore_errors=True)
+    print(f"Filed {job_id} as {t} narration: units {first}..{last} of {parent['job_id']} ({len(picked)} unit WAVs "
+          f"copied byte for byte, model {manifest['model']}), 0 credits, 0 Colab CU. Next: {PROG} reel {n} "
+          f"--root {rec.root} --plan-shots")
+
+
+STILL_MOVES = ("glide", "pan")
+PORTRAIT = 9 / 16
+
+
+def _render_reel_still(source: Path, out: Path, frames: int, move: dict) -> dict:
+    """One 1080x1920 reel shot of `frames` frames at reel.FPS from a still: a flat glide (push-in) of a 9:16 still,
+    or a 9:16 window panning across a landscape still. Only a camera move; nothing is generated."""
+    seconds = frames / reel.FPS
+    if move["type"] == "glide":
+        res = glide.render(source, None, out, seconds, flat=True, zoom=float(move.get("zoom", 0.04)),
+                           pan_x=float(move.get("pan_x", 0)), pan_y=float(move.get("pan_y", 0)),
+                           ease=move.get("ease", "both"), fps=reel.FPS, size=(reel.W, reel.H))
+        return {**res, "renderer": "eav.glide.render"}
+    res = glide.pan_window(source, out, seconds, x0=float(move["x0"]), x1=float(move["x1"]),
+                           ease=move.get("ease", "both"), fps=reel.FPS, size=(reel.W, reel.H))
+    return {**res, "renderer": "eav.glide.pan_window"}
+
+
+def _still_source(rec, raw, base: Path):
+    """(path, the latest recorded artifact of that file) of a still the reel shot is rendered from."""
+    path = Path(raw)
+    path = (path if path.is_absolute() else base / path).resolve()
+    try:
+        rel = path.relative_to(rec.root.resolve()).as_posix()
+    except ValueError:
+        raise Stop(f"{raw} is outside the title root", "Use a picked still recorded under the title root")
+    arts = [a for a in rec.data["artifacts"] if a["path"] == rel and a["kind"] not in ("reel_clip", "reel")]
+    if not path.is_file() or not arts:
+        raise Stop(f"{rel} is not a recorded artifact of this title",
+                   "Use a picked portrait still, a touchup crop or a film still the record holds")
+    if sha256_file(path) != arts[-1]["sha256"]:
+        raise Stop(f"{rel} no longer matches the sha256 recorded for it", "Restore the recorded file")
+    return path, arts[-1]
+
+
+def _reel_render_stills(rec, args, n, t, folder):
+    """reel N --still-shots <spec>: render planned shots locally from recorded stills, 1080x1920, one shot length of
+    frames each, and record each as a reel_clip of job_kind "reel_still" bound to the current plan and narration."""
+    from PIL import Image
+    shots, planned, narr_id = _bound_plan(rec, n)
+    spec_path = Path(args.still_shots)
+    spec = _json(spec_path)
+    rows = spec.get("shots") if isinstance(spec, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise Stop("the still-shots spec needs \"shots\": [{id, source, move}]", "See references/reel-recipe.md")
+    known = {sh["id"] for sh in shots}
+    ids = [r.get("id") for r in rows]
+    if len(set(ids)) != len(ids):
+        raise Stop(f"a shot is named twice in {spec_path.name}", "Name each shot once")
+    unknown = [str(i) for i in ids if i not in known]
+    if unknown:
+        raise Stop(f"shot id(s) {', '.join(unknown)} are not planned in reels/{t}/shots.json", "Use the ids from shots.json")
+    wan = {}
+    for j in _clip_jobs(rec, n, planned):
+        for sc in _json(j["inputs_zip"].parent / "job.json")["scenes"]:
+            wan[sc["id"]] = j["job_id"]
+    clash = [f"{i} ({wan[i]})" for i in ids if i in wan]
+    if clash:
+        raise Stop(f"shot(s) {', '.join(clash)} are held by a reel_clips batch", "Leave them to that batch")
+    held = _still_clips(rec, n, planned)
+    again = [i for i in ids if i in held]
+    if again and not args.replace:
+        raise Stop(f"shot(s) {', '.join(again)} already have a still render", "Pass --replace to render them again")
+    jobs_ = []
+    for r in rows:
+        move = r.get("move") or {}
+        if move.get("type") not in STILL_MOVES:
+            raise Stop(f"{r['id']}: move type must be glide or pan, not {move.get('type')!r}",
+                       "glide (a push-in on a 9:16 still) or pan (a 9:16 window across a landscape still)")
+        src, art = _still_source(rec, r.get("source") or "", spec_path.parent)
+        with Image.open(src) as im:
+            w, h = im.size
+        if move["type"] == "glide" and abs(w / h - PORTRAIT) > 0.01 * PORTRAIT:
+            raise Stop(f"{r['id']}: a glide needs a 9:16 still, {src.name} is {w}x{h}",
+                       "Use a portrait pick or a 9:16 crop, or move: pan across a landscape still")
+        if move["type"] == "pan":
+            if w < h:
+                raise Stop(f"{r['id']}: a pan needs a landscape still, {src.name} is {w}x{h}", "Use move: glide")
+            if not all(isinstance(move.get(k), (int, float)) and 0 <= move[k] <= 1 for k in ("x0", "x1")):
+                raise Stop(f"{r['id']}: a pan needs x0 and x1 between 0 and 1", "See references/reel-recipe.md")
+        jobs_.append((r["id"], src, art, move))
+    frames = int(round(colab_jobs.reel_clip_seconds() * reel.FPS))
+    job_id = f"reel-still-{uuid.uuid4().hex[:8]}"
+    dest = folder / "stills-clips" / job_id
+    dest.mkdir(parents=True)
+    done = []
+    try:
+        for shot, src, art, move in jobs_:
+            out = dest / f"{shot}.mp4"
+            info = _render_reel_still(src, out, frames, move)
+            r_ = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                 "stream=width,height", "-of", "json", str(out)], check=True, capture_output=True,
+                                text=True)
+            st = json.loads(r_.stdout)["streams"][0]
+            if (int(st["width"]), int(st["height"])) != (reel.W, reel.H) or \
+                    film._duration(out) < frames / reel.FPS - 1 / (2 * reel.FPS):
+                raise Stop(f"{shot}: the render is not {reel.W}x{reel.H} for {frames} frames", "Report this as a bug")
+            done.append((shot, src, art, move, out, info))
+    except BaseException:
+        shutil.rmtree(dest, ignore_errors=True)
+        raise
+    for shot, src, art, move, out, info in done:
+        rec.add_artifact("reel_clip", out, {
+            "job_id": job_id, "job_kind": "reel_still", "target": t, "scene": shot, "plan_event": planned,
+            "shots_sha256": sha256_file(folder / "shots.json"), "narration_job_id": narr_id,
+            "source": {"path": src.resolve().relative_to(rec.root.resolve()).as_posix(), "sha256": art["sha256"],
+                       "artifact_kind": art["kind"], "artifact_job_id": art["meta"].get("job_id")},
+            "move": move, "renderer": info.get("renderer"), "frames": frames, "generated_motion": False,
+            "credits": 0, "compute_units": 0})
+    rec.event("reel", "still_clips", {"target": t, "job_id": job_id, "shots": [d[0] for d in done],
+                                      "plan_event": planned, "narration_job_id": narr_id,
+                                      "replaces": {i: held[i]["path"] for i in again}})
+    left = [sh["id"] for sh in shots if sh["id"] not in _covered(rec, n, planned)]
+    print(f"Rendered {len(done)} reel shot(s) of {t} locally from recorded stills ({job_id}, {reel.W}x{reel.H}, "
+          f"{frames} frames each, $0): " + ", ".join(d[0] for d in done) + "."
+          + (f" Still without a clip: {', '.join(left)}." if left else f" Every planned shot has a clip: "
+             f"{PROG} reel {n} --root {rec.root} --score <bed> --score-route vcsl|ace-step:<job_id>"))
+
+
 def cmd_reel(args):
     rec = _record(args.root)
     n, t = args.n, f"reel-{args.n}"
@@ -8585,6 +8916,12 @@ def cmd_reel(args):
         return _reel_set_script(rec, args, n, t, folder)
     if args.plan_shots:
         return _reel_plan_shots(rec, n, t, folder)
+    if args.excerpt_of or args.span:
+        if not (args.excerpt_of and args.span):
+            raise Stop("--excerpt-of and --span go together", "Pass both")
+        return _reel_excerpt(rec, args, n, t, folder)
+    if args.still_shots:
+        return _reel_render_stills(rec, args, n, t, folder)
     script = _reel_script(rec, n)
     if script is None or _plan_event(rec, n)[1] is None:
         raise Stop(f"{t} needs a script, its imported narration and a shot plan", next_action(rec.root))
@@ -8600,6 +8937,15 @@ def cmd_reel(args):
             if a["meta"]["scene"] in by_scene:
                 raise Stop(f"shot {a['meta']['scene']} has clips in two batches", "Report this as a bug")
             by_scene[a["meta"]["scene"]] = rec.root / a["path"]
+    stills = _still_clips(rec, n, planned)   # the $0 route: shots rendered locally from recorded stills
+    for shot, a in stills.items():
+        if shot in by_scene:
+            raise Stop(f"shot {shot} has both a reel_clips clip and a still render", "Report this as a bug")
+        if not (rec.root / a["path"]).is_file() or sha256_file(rec.root / a["path"]) != a["sha256"]:
+            raise Stop(f"{a['path']} no longer matches its recorded sha256",
+                       f"Render the shot again: {PROG} reel {n} --root {rec.root} --still-shots <spec> --replace")
+        by_scene[shot] = rec.root / a["path"]
+    jobs += list(dict.fromkeys(a["meta"]["job_id"] for a in stills.values()))
     missing = [sh["id"] for sh in shots if sh["id"] not in by_scene]
     if missing:
         raise Stop(f"{t}: no imported clip yet for shot(s) {', '.join(missing)}", next_action(rec.root))
@@ -8637,7 +8983,9 @@ def cmd_reel(args):
                                                    "narration_job_id": narr["job_id"],
                                                    "suspect_truncated": suspects,
                                                    "qc_accepted": sorted(accepted),
-                                                   "clip_jobs": jobs, **info})
+                                                   "clip_jobs": jobs,
+                                                   "picture": ("reel_still" if stills and len(stills) == len(shots)
+                                                               else "mixed" if stills else "reel_clips"), **info})
     rec.event("reel", "assembled", {"target": t, "seconds": info["seconds"]})
     print(f"Assembled {folder / (t + '.mp4')}: {info['seconds']:.1f} s from {len(clips)} clips in "
           f"{len(jobs)} batch(es), {info['lufs']:.1f} LUFS, narration job {_used(narr)}.")
@@ -12865,6 +13213,14 @@ def _parser():
     s.add_argument("--script")
     s.add_argument("--plan-shots", action="store_true",
                    help="plan the shots from the imported, measured reel narration")
+    s.add_argument("--excerpt-of", metavar="JOB_ID",
+                   help="file units of this film narration job (a span of whole sentences, --span) as the reel's "
+                        "narration: the WAVs copied byte for byte, 0 credits")
+    s.add_argument("--span", metavar="FIRST..LAST", help="--excerpt-of: the first and last unit_key of the span")
+    s.add_argument("--still-shots", metavar="SPEC",
+                   help="render planned shots locally (1080x1920, $0) from recorded stills: "
+                        "{\"shots\": [{id, source, move: {type: glide|pan, ...}}]}")
+    s.add_argument("--replace", action="store_true", help="--still-shots: render already rendered shots again")
     s.add_argument("--score")
     s.add_argument("--score-route", help="vcsl or ace-step:<imported music job id>")
     s.add_argument("--hashtags", nargs="*")
