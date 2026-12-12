@@ -104,8 +104,10 @@ EDIT_CANVAS_OVERLAP_PX = 48           # the repaint mask reaches this far into t
 EDIT_CANVAS_BLUR_PX = 48              # blur of the start picture's bands (the masked region; strength 1.0)
 EDIT_CANVAS_STRENGTH = 1.0
 # Letterbox trim: near-black, near-uniform rows/columns counted from each edge (mean luminance below 10 and
-# standard deviation below 6), at most 15% of the side per edge.
-EDIT_CANVAS_TRIM = {"mean_below": 10, "std_below": 6, "max_share": 0.15}
+# standard deviation below 6), at most 15% of the side per edge. A baked near-white frame (mean above 245, the same
+# std limit; Thakurda f01s023-10 and -14, 11-32 px with rounded corners and a dark rim) is trimmed too, plus 16 px
+# past it so the corners and rim are not pasted back as a seam (measured on both stills, 12 Dec 2026).
+EDIT_CANVAS_TRIM = {"mean_below": 10, "std_below": 6, "max_share": 0.15, "light_above": 245, "light_margin": 16}
 EDIT_INPAINT_PIPELINE = "QwenImageEditInpaintPipeline"
 # seam_score above this flags a canvas output for review (calibrated on the first run's 22 outputs at their 24 px
 # feather: the clean f01s012-3 and -7 takes 5.7-7.2, letterbox lines and dark strips 8.8-289; 16 of 22 flag;
@@ -1232,12 +1234,13 @@ def _edit_steps(item: dict) -> int:
     return n
 
 
-IMAGE_KINDS = ("stills", "retouch", "touchup")  # imported jobs whose images an edit may read
+IMAGE_KINDS = ("stills", "retouch", "touchup", "edit")  # imported jobs whose images an edit may read;
+# an edit output may start another edit (Thakurda Short B: the identity-fixed f01s023-3 and -11 then outpainted)
 
 
 def _imported_images(record) -> tuple:
     """({job_id: (kind, target)}, {(job_id, file name): (path, recorded sha256)}) of the record's
-    imported, un-ended stills, retouch and touchup jobs (review masks excluded)."""
+    imported, un-ended stills, retouch, touchup and edit jobs (review masks excluded)."""
     events = record.data["events"]
     targets = {e["detail"]["job_id"]: (e["detail"].get("kind", "stills"), e["detail"].get("target"))
                for e in events if e["stage"] == "cli" and e["result"] == "job_target"
@@ -1321,8 +1324,8 @@ def _edit_items(record, spec: dict) -> tuple:
             raise ValueError(f"edit {key!r}: {what} must be {{job, file}}, not {ref!r}")
         job, name = ref.get("job"), ref.get("file")
         if job not in jobs or (film is not None and jobs[job][1] != film):
-            raise ValueError(f"edit {key!r}: {what} job {job!r} is not an imported stills, retouch or "
-                             f"touchup job{' of ' + film if film else ''}")
+            raise ValueError(f"edit {key!r}: {what} job {job!r} is not an imported stills, retouch, "
+                             f"touchup or edit job{' of ' + film if film else ''}")
         if not isinstance(name, str) or Path(name).name != name or ((job, name) not in files
                                                                      and (job, name) not in retouched):
             raise ValueError(f"edit {key!r}: {what} {name!r} is not a recorded image of {job} "

@@ -5480,6 +5480,36 @@
     "root": "kabuliwala"
   },
   {
+    "job_id": "edit-thakurda-shorts-b1-portrait",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 11.528749999999999,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 11.528749999999999,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-12T10:55:22+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "edit-thakurda-shorts-b2-portrait",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 10.37875,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 10.37875,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-12T10:55:25+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -7509,6 +7539,22 @@
         "at": "2026-12-12T09:35:57+00:00",
         "status": "ok",
         "settled_at": "2026-12-12T09:57:04.769572+00:00"
+      },
+      {
+        "run_id": "edit-thakurda-shorts-b1-portrait#1",
+        "job_id": "edit-thakurda-shorts-b1-portrait",
+        "usd": 12.152733333333334,
+        "seconds": 0.0,
+        "at": "2026-12-12T10:55:22+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "edit-thakurda-shorts-b2-portrait#1",
+        "job_id": "edit-thakurda-shorts-b2-portrait",
+        "usd": 11.110066666666667,
+        "seconds": 0.0,
+        "at": "2026-12-12T10:55:25+00:00",
+        "status": "pending"
       }
     ]
   }

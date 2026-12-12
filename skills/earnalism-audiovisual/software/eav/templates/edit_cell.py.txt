@@ -41,17 +41,26 @@ def fit_back(image, size):
     return image if image.size == tuple(size) else image.resize(tuple(size), Image.LANCZOS)
 
 
-def letterbox_trim(image, mean_below=10, std_below=6, max_share=0.15):
+def letterbox_trim(image, mean_below=10, std_below=6, max_share=0.15, light_above=None, light_margin=0):
     """Baked letterbox bars of a still: {"top", "bottom", "left", "right"} px of near-black, near-uniform rows or
     columns (luminance mean below mean_below and standard deviation below std_below), counted from each edge and
-    capped at max_share of that side."""
+    capped at max_share of that side. With light_above, a baked near-white frame (mean above light_above, the same
+    std limit) counts too, and a side whose run holds such light lines takes light_margin px more (the frame's
+    rounded inner corners and its dark rim line), still within max_share."""
     lum = np.asarray(image.convert("L"), dtype=np.float64)
 
     def run(lines, cap):
-        n = 0
-        while n < cap and lines[n].mean() < mean_below and lines[n].std() < std_below:
+        n, light = 0, False
+        while n < cap and lines[n].std() < std_below:
+            m = lines[n].mean()
+            if m < mean_below:
+                pass
+            elif light_above is not None and m > light_above:
+                light = True
+            else:
+                break
             n += 1
-        return n
+        return min(cap, n + light_margin) if light else n
     h, w = lum.shape
     return {"top": run(lum, int(h * max_share)), "bottom": run(lum[::-1], int(h * max_share)),
             "left": run(lum.T, int(w * max_share)), "right": run(lum.T[::-1], int(w * max_share))}

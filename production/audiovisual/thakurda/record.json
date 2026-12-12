@@ -325493,6 +325493,34 @@
       },
       "path": "picks/edit-thakurda-f01s023-identity.pick-1.json",
       "sha256": "0f414acb2e87dd293ac1f723b3f42dd9d2ed87d37cd9c253dbdd37fe4e254050"
+    },
+    {
+      "bytes": 51302,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 11.528749999999999,
+        "inputs_zip": "jobs/edit-thakurda-shorts-b1-portrait/inputs.zip",
+        "job_id": "edit-thakurda-shorts-b1-portrait",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-shorts-b1-portrait/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-shorts-b1-portrait/edit.ipynb",
+      "sha256": "a31677e8c13ceb834ec7e43bc5d526a782dac3ed33e0fa1f6c9b21522c80855b"
+    },
+    {
+      "bytes": 51302,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.37875,
+        "inputs_zip": "jobs/edit-thakurda-shorts-b2-portrait/inputs.zip",
+        "job_id": "edit-thakurda-shorts-b2-portrait",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-shorts-b2-portrait/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-shorts-b2-portrait/edit.ipynb",
+      "sha256": "2b508eea71b12aed3b25e184ad3d85e73d6ac77b565dfb9150ca23f6f05c955c"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -352054,6 +352082,46 @@
       },
       "result": "recorded",
       "stage": "pick"
+    },
+    {
+      "at": "2026-12-12T10:55:11.909732+00:00",
+      "detail": {
+        "forecast_units": 11.528749999999999,
+        "job_id": "edit-thakurda-shorts-b1-portrait",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T10:55:12.282152+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-shorts-b1-portrait",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T10:55:13.489280+00:00",
+      "detail": {
+        "forecast_units": 10.37875,
+        "job_id": "edit-thakurda-shorts-b2-portrait",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T10:55:13.837130+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-shorts-b2-portrait",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",

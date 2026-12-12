@@ -147,6 +147,18 @@ class EditBuildTests(unittest.TestCase):
         self.build(item(key="f01s008-1", source={"job": RETOUCH_JOB, "file": "f01s008-1--c1.png"}, refs=[]),
                    job_id="edit-b")
 
+    def test_an_imported_edit_output_may_be_the_source_of_another_edit(self):
+        fixed = png((11, 22, 33))
+        imported(self.record, "edit", "edit-identity", "film-01", {"f01s007-4--c2.png": fixed})
+        r = self.build(item(source={"job": "edit-identity", "file": "f01s007-4--c2.png"}, refs=[]))
+        job, files = self.payload(r)
+        self.assertEqual(job["items"][0]["source_job"], "edit-identity")
+        self.assertEqual(files[job["items"][0]["source"]], fixed)
+        imported(self.record, "edit", "edit-other-film", "film-02", {"f01s007-4--c1.png": fixed})
+        with self.assertRaises(ValueError) as caught:
+            self.build(item(source={"job": "edit-other-film", "file": "f01s007-4--c1.png"}), job_id="edit-c")
+        self.assertIn("edit-other-film", str(caught.exception))
+
     def test_no_refs_is_allowed_and_more_than_two_is_refused(self):
         three = [{"job": BASE_JOB, "file": "f01s008-1.png"}] * 3
         self.refused(item(refs=three), words=("refs",))
@@ -559,7 +571,7 @@ CANVAS = {"width": 720, "height": 1280, "mode": "outpaint"}
 # what a canvas item carries into job.json: feather 64 inside the band, the repaint mask 48 px into it, a 48 px
 # blurred start in the bands, strength 1.0 and the letterbox trim thresholds (the 2026-12-12 seam fix)
 CANVAS_ITEM = {**CANVAS, "feather_px": 64, "overlap_px": 48, "blur_px": 48, "strength": 1.0,
-               "trim": {"mean_below": 10, "std_below": 6, "max_share": 0.15}}
+               "trim": {"mean_below": 10, "std_below": 6, "max_share": 0.15, "light_above": 245, "light_margin": 16}}
 OUTPAINT = ("Extend the scene upward and downward in the same flat cel style and the same light; "
             "no new people, no text or lettering.")
 
@@ -710,6 +722,20 @@ class EditCanvasBuildTests(unittest.TestCase):
         for x in range(0, 200, 2):
             textured.putpixel((x, 0), (30, 30, 30))
         self.assertEqual(ns["letterbox_trim"](textured, **colab_jobs.EDIT_CANVAS_TRIM)["top"], 0)
+
+    def test_a_baked_white_frame_is_trimmed_with_its_margin_and_black_bars_keep_no_margin(self):
+        ns = self.helpers()
+        scene = Image.effect_noise((200, 120), 40).convert("RGB")
+        framed = Image.new("RGB", (200, 120), (254, 254, 254))
+        framed.paste(scene.crop((5, 4, 195, 116)), (5, 4))   # 4 rows top and bottom, 5 columns each side
+        cfg = {**colab_jobs.EDIT_CANVAS_TRIM, "light_margin": 3}
+        self.assertEqual(ns["letterbox_trim"](framed, **cfg), {"top": 7, "bottom": 7, "left": 8, "right": 8})
+        self.assertEqual(ns["letterbox_trim"](scene, **cfg), {"top": 0, "bottom": 0, "left": 0, "right": 0})
+        boxed = Image.new("RGB", (200, 120), (3, 3, 3))
+        boxed.paste(scene.crop((0, 9, 200, 120)), (0, 9))
+        self.assertEqual(ns["letterbox_trim"](boxed, **cfg)["top"], 9)   # black bars: no margin added
+        no_light = {k: v for k, v in cfg.items() if k not in ("light_above", "light_margin")}
+        self.assertEqual(ns["letterbox_trim"](framed, **no_light)["top"], 0)   # older specs: white is picture
 
     def test_the_repaint_mask_is_white_in_the_bands_and_48_px_into_the_band(self):
         # diffusers 0.37.0 QwenImageEditInpaintPipeline: "White pixels in the mask are repainted while black
