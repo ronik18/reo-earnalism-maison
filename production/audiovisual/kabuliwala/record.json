@@ -374,6 +374,67 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T08:58:40.909065+00:00",
+      "detail": {
+        "jid": "2f8f3306c0d945eca43c457773d45789",
+        "mode": "real",
+        "run_id": "63ae8df1d5a1"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:58:41.278920+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "score_arc"
+        ],
+        "jid": "bf374c2767ef4d708e08c6914d89bbb9",
+        "run_id": "63ae8df1d5a1",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:58:41.296557+00:00",
+      "detail": {
+        "bound": {
+          "cast": null,
+          "plan": "078f28ae933cfa39b87b518cfa8d5031b862fba6c6d0afa72dbec9480d6a3f68",
+          "style_pack": "add9a66d6b7d83ed6cb4879c0ce21b6e5f6e0418db3f1402331f960b7118221e"
+        },
+        "jid": "5ce90d7e18c645b9b99d98df7b403694",
+        "sha256": "95756a75d22d09fded9133fb98963f11b18a70ca19e25d16e4a7feb3803dcd4c",
+        "slot": "score_arc"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:58:41.300537+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "6e35f9f6678a46f9ba1cb6bf6f6997ed",
+        "run_id": "63ae8df1d5a1",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:58:41.370646+00:00",
+      "detail": {
+        "jid": "9509e9861106472ba811d85e92fce9bf",
+        "run_id": "63ae8df1d5a1",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
     }
   ],
   "ledger": "../allowance-ledger.json",

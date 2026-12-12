@@ -1,0 +1,287 @@
+{
+  "bound": {
+    "cast": null,
+    "plan": "078f28ae933cfa39b87b518cfa8d5031b862fba6c6d0afa72dbec9480d6a3f68",
+    "style_pack": "add9a66d6b7d83ed6cb4879c0ce21b6e5f6e0418db3f1402331f960b7118221e"
+  },
+  "decision": null,
+  "edges": {
+    "cliffhanger_sting_s": 2.5,
+    "end_sting_s": 4.5,
+    "recap_bed_s": 12.5
+  },
+  "motif": {
+    "degrees": [
+      1,
+      7,
+      3,
+      5,
+      7,
+      6
+    ],
+    "mode": "phrygian",
+    "seed": 334736461,
+    "tempo_bpm": 78,
+    "tonic": "E"
+  },
+  "prompt_anchor": "quiet piano and harp, reflective, a single recurring motif",
+  "route": "vcsl",
+  "scenes": {
+    "f01s001": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s002": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s003": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s004": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s005": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s006": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s007": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s008": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s009": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s010": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s011": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s012": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s013": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s014": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s015": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s016": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s017": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s018": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s019": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s020": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s021": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s022": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s023": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s024": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s025": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s026": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s027": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    },
+    "f01s028": {
+      "mood": "calm",
+      "palette": {
+        "instrumentation": "solo piano over soft drone",
+        "mode": "dorian",
+        "tempo_bpm": 60,
+        "tonic": "D"
+      }
+    }
+  },
+  "schema": "eav.score-arc/1",
+  "skip_scenes": [],
+  "status": "proposal",
+  "version": "1"
+}

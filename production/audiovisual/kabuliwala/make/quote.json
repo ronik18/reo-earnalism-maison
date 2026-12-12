@@ -12,15 +12,15 @@
   "eleven": {
     "available": 394932.0,
     "basis": "untagged_chars",
-    "credits": 15120,
+    "credits": 15144,
     "fits": true,
     "floor": 15000,
     "monthly": 441650,
     "open": 0,
-    "reserve": 2268,
+    "reserve": 2272,
     "used_known": true,
     "used_this_month": 31718.0,
-    "with_reserve": 17388
+    "with_reserve": 17416
   },
   "films": [
     {
@@ -44,11 +44,34 @@
   ],
   "inputs": {
     "cast": {
-      "confirmed": false,
+      "confirmed": true,
       "sha256": "4862c1e3b2412b6db9577591b601af9d5a26133237621a24b37295a019b65b56",
-      "voices": []
+      "voices": [
+        {
+          "credits": 15144,
+          "label": "narrator",
+          "lang": "bn",
+          "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+        }
+      ]
     },
-    "score": null,
+    "score": {
+      "basis": "not confirmed: nothing priced",
+      "confirmed": false,
+      "cu": 0.0,
+      "jobs": 0,
+      "route": "vcsl",
+      "sha256": "95756a75d22d09fded9133fb98963f11b18a70ca19e25d16e4a7feb3803dcd4c",
+      "split": {
+        "colab_cu": 0.0,
+        "colab_jobs": 0,
+        "modal_jobs": 0,
+        "modal_usd": 0.0,
+        "reserve_on_modal_usd": 0.0
+      },
+      "usd": 0,
+      "worst_usd": 0
+    },
     "style_pack": {
       "confirmed": true,
       "id": "classic-literature",
@@ -59,33 +82,30 @@
   "langs": [
     {
       "ai_translation": false,
-      "credits": 15120,
+      "credits": 15144,
       "label": null,
       "lang": "bn",
-      "reserve": 2268,
+      "reserve": 2272,
       "role": "source"
     }
   ],
   "missing": [
-    "the spoken bn author",
-    "the spoken bn closing",
-    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s008, f01s009, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s016, f01s017, f01s018, f01s019, f01s020, f01s021, f01s022, f01s023, f01s024, f01s025, f01s026, f01s027, f01s028; their GPU cost is not counted)",
-    "cast not confirmed: ElevenLabs credits for the cast are not priced"
+    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s008, f01s009, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s016, f01s017, f01s018, f01s019, f01s020, f01s021, f01s022, f01s023, f01s024, f01s025, f01s026, f01s027, f01s028; their GPU cost is not counted)"
   ],
   "modal": {
     "fits": true,
     "minimum_usd": 0.0,
     "month_cap": 100000.0,
-    "month_spent": 75.0834,
-    "own_spent": 0.0,
+    "month_spent": 77.1734,
+    "own_spent": 2.0901,
     "title_cap": 100000.0,
-    "title_spent": 0.0,
+    "title_spent": 2.0901,
     "usd": 0.0,
     "worst_usd": 0.0
   },
   "month": "2026-12",
   "schema": "eav.make-quote/1",
-  "sha256": "1e77fef358025fb673b12f7621f29f5697cc05a263e48501546207d0b17271b6",
+  "sha256": "3e536e1a96982e5265bfbcadae7051d4785c63cf28d6ad30e896a4102aa72bc9",
   "source_sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871",
   "title_slug": "kabuliwala",
   "wall_hours": 0.4

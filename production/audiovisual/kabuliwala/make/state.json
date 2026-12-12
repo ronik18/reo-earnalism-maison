@@ -44,7 +44,13 @@
       "status": "confirmed",
       "version": "1"
     },
-    "score_arc": null,
+    "score_arc": {
+      "path": "make/inputs/score-arc.json",
+      "schema": "eav.score-arc/1",
+      "sha256": "95756a75d22d09fded9133fb98963f11b18a70ca19e25d16e4a7feb3803dcd4c",
+      "status": "proposed",
+      "version": "1"
+    },
     "style_pack": {
       "path": "make/inputs/style-pack.json",
       "schema": "eav.style-pack-choice/1",
@@ -74,9 +80,9 @@
     "complete": false,
     "decided_sha256": null,
     "path": "make/quote.json",
-    "sha256": "1e77fef358025fb673b12f7621f29f5697cc05a263e48501546207d0b17271b6"
+    "sha256": "3e536e1a96982e5265bfbcadae7051d4785c63cf28d6ad30e896a4102aa72bc9"
   },
-  "run_id": "ce9d8cf5ac55",
+  "run_id": "63ae8df1d5a1",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
@@ -128,9 +134,9 @@
       "status": "pending"
     },
     "quote": {
-      "at": "2026-12-12T08:50:38.033313+00:00",
-      "attempts": 2,
-      "run_id": "ce9d8cf5ac55",
+      "at": "2026-12-12T08:58:41.300537+00:00",
+      "attempts": 3,
+      "run_id": "63ae8df1d5a1",
       "status": "waiting"
     },
     "source": {
@@ -153,11 +159,11 @@
     }
   },
   "title_slug": "kabuliwala",
-  "updated_at": "2026-12-12T08:50:38.064524+00:00",
+  "updated_at": "2026-12-12T08:58:41.356542+00:00",
   "waiting": {
     "gate": null,
-    "input": "cast",
-    "next": "The owner confirms the cast: make proposes bn: narrator narrator; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot cast, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot cast --record --sha 4862c1e3b2412b6db9577591b601af9d5a26133237621a24b37295a019b65b56 --by <owner> --quote \"<the owner's words>\"",
+    "input": "score_arc",
+    "next": "The owner confirms the score arc: make proposes the vcsl route, motif seed 334736461, 28 scene(s), 0 already scored; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot score_arc, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot score_arc --record --sha 95756a75d22d09fded9133fb98963f11b18a70ca19e25d16e4a7feb3803dcd4c --by <owner> --quote \"<the owner's words>\"",
     "on": "owner",
     "stage": "quote"
   }
