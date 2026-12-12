@@ -126,3 +126,60 @@ git push origin --delete \
 | release/thakurda-browser-report | 182a9f7013730059c24d1cd099a7bac2dfdb09ac |
 
 Kept: main; claude/wonderful-bardeen-s9k90x (active); open pull requests #43, #60, #124, #132, #133; modal-results/narration-7e6b3c2c-c1of2 (1 unmerged commit); and 23 branches whose pull requests merged but which still hold commits main lacks (likely squash merges or later commits), pending a per-branch check.
+
+## Squash-merged branches (checked 12 Dec 2026)
+
+These show commits main lacks only because their pull requests were squash-merged. For each, the branch tip equals the head of its last merged pull request (GitHub compare <PR head>...<tip>: ahead_by 0), so nothing was added after the merge.
+claude/great-gates-tpoz8n is the exception in form, not in substance: it has 376 commits after its last merged pull request (#94), but every one of them is in claude/wonderful-bardeen-s9k90x (compare: ahead_by 0), which carries that work forward.
+
+```bash
+git push origin --delete \
+  claude/awesome-darwin-jd49b8 \
+  claude/beautiful-brown-f1d8lp \
+  claude/ci-timeout \
+  claude/coop-allow-popups \
+  claude/film-no-native-controls \
+  claude/home-learn-shelf \
+  claude/latency-optimizations \
+  claude/payments-owner-checklist \
+  claude/payments-paddle \
+  claude/payments-razorpay \
+  claude/payments-worksheets \
+  claude/payments-xendit \
+  claude/razorpay-browser-worksheet \
+  claude/razorpay-error-detail \
+  claude/refund-await-balance \
+  claude/watch-layout-fixes \
+  claude/watch-select-colour \
+  claude/xendit-qualify \
+  claude/great-gates-tpoz8n
+```
+
+| Branch | Tip commit | Last merged PR |
+|---|---|---|
+| claude/awesome-darwin-jd49b8 | 7da385176f3409ec34d23c5f2bd0ecc8be4ec495 | #126 (2026-12-08) |
+| claude/beautiful-brown-f1d8lp | 712b418eb384b0f6b06afa239291625fed4a8e91 | #110 (2026-12-04) |
+| claude/ci-timeout | cd54c8ce721adc3cf9848006ba1a78f5eeea6c94 | #119 (2026-12-04) |
+| claude/coop-allow-popups | 4c589b8ea2559ed190ffb309eef7815acb086d0d | #127 (2026-12-09) |
+| claude/film-no-native-controls | 5c5913d0d11443f51fe3e99310a2a1f74c3b6122 | #120 (2026-12-04) |
+| claude/home-learn-shelf | ad0b6ea5de1d1516e47e060dbff3a2f07378eb1d | #131 (2026-12-10) |
+| claude/latency-optimizations | 4d58a7549f18ff87fe9fef422fed82fd7cfe58ea | #128 (2026-12-09) |
+| claude/payments-owner-checklist | 5244a57d216207f56972436a0136d32e0a7b3158 | #115 (2026-12-04) |
+| claude/payments-paddle | 1cb7e74e924f4d786ce44d41da495001f4bd42b0 | #111 (2026-12-04) |
+| claude/payments-razorpay | 722de63d77391416075ee78bbf1bd11e44b57e0b | #113 (2026-12-04) |
+| claude/payments-worksheets | eba799a91013aedde32cd6316327adf81a3e03ff | #118 (2026-12-04) |
+| claude/payments-xendit | 481ce19b55dc572d947d09833c6881244f1c031b | #112 (2026-12-04) |
+| claude/razorpay-browser-worksheet | d6cfc4850a8c82d85d664aeedae9dfec0b762400 | #123 (2026-12-07) |
+| claude/razorpay-error-detail | efde8c20f8711367aa8b673bed01b8665f3ca7ec | #129 (2026-12-09) |
+| claude/refund-await-balance | 1619b47c7611f971ee770117430816106f195a90 | #130 (2026-12-10) |
+| claude/watch-layout-fixes | d228c4f9313d4e388620874f9524e0375d73648e | #121 (2026-12-04) |
+| claude/watch-select-colour | 0c90033c4bb475ab4a0df4a4d51c0ff354b0b0b9 | #122 (2026-12-05) |
+| claude/xendit-qualify | cb71f5d02900626175ee257f092e0e5d163ab668 | #114 (2026-12-04) |
+| claude/great-gates-tpoz8n | 886c936ec050cd387c12aaa71d41963ff0cf6f28 | #94 (2026-12-02) |
+
+## Keep for now (each holds something not elsewhere)
+
+- claude/static-release: no pull request; 10 commits not in main or this branch; adds docs/performance/API_PERFORMANCE_REPORT.md, which main does not have. Open a pull request or delete it by choice.
+- codex/owner-payments-prep: pull request #116 was closed unmerged. Six of its seven files are identical in main; only docs/OWNER_TASKS.md differs (main's copy is likely the newer one). Safe to delete if main's OWNER_TASKS.md is the one you want.
+- modal-results/narration-7e6b3c2c-c1of2: one workflow commit (request done + ledger). Its result was already merged into claude/wonderful-bardeen-s9k90x by hand (commit 06e4769), so it is safe to delete once that branch merges to main.
+
