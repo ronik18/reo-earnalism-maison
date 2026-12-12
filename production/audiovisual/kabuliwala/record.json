@@ -435,6 +435,242 @@
       },
       "result": "run_finished",
       "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:59:22.646415+00:00",
+      "detail": {
+        "by": "the owner (choice made in chat 12 Dec 2026, recorded by Claude)",
+        "chosen": "vcsl",
+        "proposal_sha256": "95756a75d22d09fded9133fb98963f11b18a70ca19e25d16e4a7feb3803dcd4c",
+        "quote": "Local piano+harp (Recommended)",
+        "slot": "score_arc"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:59:29.613274+00:00",
+      "detail": {
+        "accepted_incomplete": true,
+        "accepted_missing": [
+          "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s008, f01s009, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s016, f01s017, f01s018, f01s019, f01s020, f01s021, f01s022, f01s023, f01s024, f01s025, f01s026, f01s027, f01s028; their GPU cost is not counted)"
+        ],
+        "by": "the owner (choice made in chat 12 Dec 2026, recorded by Claude)",
+        "colab_cu": 0.0,
+        "credits": 15144,
+        "figure_cu": 0.0,
+        "figure_usd": 0.0,
+        "films": [
+          {
+            "basis": "provisional",
+            "estimate_sha256": "b51f0bc1da1ffedddd58fb30ed8c61beb3129b05a8d5e958fccfc247acb951ed",
+            "figure_cu": 0.0,
+            "figure_usd": 0.0,
+            "film": 1,
+            "priced": false,
+            "worst_usd": 0.0
+          }
+        ],
+        "fits": {
+          "colab": true,
+          "eleven": true,
+          "modal": true
+        },
+        "inputs": {
+          "cast": {
+            "confirmed": true,
+            "sha256": "4862c1e3b2412b6db9577591b601af9d5a26133237621a24b37295a019b65b56",
+            "voices": [
+              {
+                "credits": 15144,
+                "label": "narrator",
+                "lang": "bn",
+                "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+              }
+            ]
+          },
+          "score": {
+            "basis": "local VCSL, 0 CU",
+            "confirmed": true,
+            "cu": 0.0,
+            "jobs": 0,
+            "route": "vcsl",
+            "sha256": "95756a75d22d09fded9133fb98963f11b18a70ca19e25d16e4a7feb3803dcd4c",
+            "split": {
+              "colab_cu": 0.0,
+              "colab_jobs": 0,
+              "modal_jobs": 0,
+              "modal_usd": 0.0,
+              "reserve_on_modal_usd": 0.0
+            },
+            "usd": 0,
+            "worst_usd": 0
+          },
+          "style_pack": {
+            "confirmed": true,
+            "id": "classic-literature",
+            "sha256": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+            "version": "1"
+          }
+        },
+        "langs": [
+          "bn"
+        ],
+        "modal_usd": 0.0,
+        "quote": "Approve narration quote (Recommended)",
+        "reserve": 2272,
+        "sha256": "92945b638d068d45a648a1dd82b5ce7888d15fd4583ba36e22236edc93023565",
+        "source_sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871"
+      },
+      "result": "quote_decided",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:59:29.946193+00:00",
+      "detail": {
+        "jid": "e43b37755f264e149a13bea281855c27",
+        "mode": "real",
+        "run_id": "2c4f782d5344"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:59:30.014417+00:00",
+      "detail": {
+        "argv": [
+          "split-takes",
+          "film-01",
+          "--root",
+          "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala",
+          "--out",
+          "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/make/narration/takes-film-01",
+          "--title",
+          "\u0995\u09be\u09ac\u09c1\u09b2\u09bf\u0993\u09af\u09bc\u09be\u09b2\u09be",
+          "--author",
+          "\u09b0\u09ac\u09c0\u09a8\u09cd\u09a6\u09cd\u09b0\u09a8\u09be\u09a5 \u09a0\u09be\u0995\u09c1\u09b0",
+          "--closing",
+          "\u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u0964"
+        ],
+        "jid": "72f49508159c4bf6bfbc86aa3531d2f1",
+        "run_id": "2c4f782d5344",
+        "stage": "narration"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:59:30.500629+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "296080c96b2143fc8a7bdc0a4e8d9c89",
+        "run_id": "2c4f782d5344",
+        "stage": "narration"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:59:30.580488+00:00",
+      "detail": {
+        "argv": [
+          "order",
+          "film-01",
+          "order"
+        ],
+        "jid": "37d9a1fbf5d549f0a52443fec57cf8d4",
+        "run_id": "2c4f782d5344",
+        "stage": "narration"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:59:30.589577+00:00",
+      "detail": {
+        "jid": "b6fbe6a57df4413a824fa04338990e7a",
+        "kind": "first",
+        "lang": "bn",
+        "max_credits": 17416,
+        "n": 1,
+        "sha256": "85ccb3b7165fa066e341b58928ffc07b2afd1c018bbf48ca51666902c6f45606",
+        "takes": [
+          "f01s001-t01",
+          "f01s002-t01",
+          "f01s003-t01",
+          "f01s003-t02",
+          "f01s004-t01",
+          "f01s004-t02",
+          "f01s005-t01",
+          "f01s005-t02",
+          "f01s006-t01",
+          "f01s006-t02",
+          "f01s007-t01",
+          "f01s007-t02",
+          "f01s008-t01",
+          "f01s009-t01",
+          "f01s010-t01",
+          "f01s011-t01",
+          "f01s012-t01",
+          "f01s012-t02",
+          "f01s012-t03",
+          "f01s013-t01",
+          "f01s013-t02",
+          "f01s014-t01",
+          "f01s014-t02",
+          "f01s014-t03",
+          "f01s015-t01",
+          "f01s016-t01",
+          "f01s016-t02",
+          "f01s017-t01",
+          "f01s017-t02",
+          "f01s018-t01",
+          "f01s018-t02",
+          "f01s019-t01",
+          "f01s019-t02",
+          "f01s020-t01",
+          "f01s021-t01",
+          "f01s021-t02",
+          "f01s022-t01",
+          "f01s022-t02",
+          "f01s023-t01",
+          "f01s024-t01",
+          "f01s024-t02",
+          "f01s025-t01",
+          "f01s025-t02",
+          "f01s026-t01",
+          "f01s027-t01",
+          "f01s028-t01",
+          "f01s028-t02",
+          "frame-title",
+          "frame-author",
+          "frame-closing"
+        ]
+      },
+      "result": "narration_ordered",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:59:30.593330+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "d827d410e86b40cd9a6662fd2bf2829d",
+        "run_id": "2c4f782d5344",
+        "stage": "narration"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:59:30.648836+00:00",
+      "detail": {
+        "jid": "92ceafdaf35d409f8141d21a69455093",
+        "run_id": "2c4f782d5344",
+        "stage": "narration",
+        "waiting_on": "root"
+      },
+      "result": "run_finished",
+      "stage": "make"
     }
   ],
   "ledger": "../allowance-ledger.json",

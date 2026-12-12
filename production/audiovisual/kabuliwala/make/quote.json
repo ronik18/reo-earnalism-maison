@@ -56,8 +56,8 @@
       ]
     },
     "score": {
-      "basis": "not confirmed: nothing priced",
-      "confirmed": false,
+      "basis": "local VCSL, 0 CU",
+      "confirmed": true,
       "cu": 0.0,
       "jobs": 0,
       "route": "vcsl",
@@ -105,7 +105,7 @@
   },
   "month": "2026-12",
   "schema": "eav.make-quote/1",
-  "sha256": "3e536e1a96982e5265bfbcadae7051d4785c63cf28d6ad30e896a4102aa72bc9",
+  "sha256": "92945b638d068d45a648a1dd82b5ce7888d15fd4583ba36e22236edc93023565",
   "source_sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871",
   "title_slug": "kabuliwala",
   "wall_hours": 0.4

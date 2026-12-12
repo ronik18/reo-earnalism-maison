@@ -1,0 +1,382 @@
+{
+  "edition_id": "x-text-kabuliwala",
+  "kind": "first",
+  "label": null,
+  "lang": "bn",
+  "max_credits": 17416,
+  "n": 1,
+  "pauses": {
+    "comma": 0.3,
+    "paragraph": 1.2,
+    "sentence": 0.6
+  },
+  "quote_sha256": "92945b638d068d45a648a1dd82b5ce7888d15fd4583ba36e22236edc93023565",
+  "redo_of": null,
+  "role": "source",
+  "room": {
+    "allowance": 17416,
+    "ledger_available": 394932.0,
+    "open": 0,
+    "settled": 0
+  },
+  "schema": "eav.narration-order/1",
+  "takes": [
+    {
+      "chars_untagged": 463,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s001-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 404,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s002-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 204,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s003-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 293,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s003-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 147,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s004-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 336,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s004-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 307,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s005-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 209,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s005-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 209,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s006-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 350,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s006-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 363,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s007-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 215,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s007-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 441,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s008-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 459,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s009-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 360,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s010-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 442,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s011-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 333,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s012-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 425,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s012-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 328,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s012-t03",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 353,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s013-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 399,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s013-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 223,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s014-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 251,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s014-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 385,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s014-t03",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 442,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s015-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 266,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s016-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 240,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s016-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 216,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s017-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 294,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s017-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 282,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s018-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 383,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s018-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 213,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s019-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 255,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s019-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 428,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s020-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 246,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s021-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 293,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s021-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 219,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s022-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 427,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s022-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 421,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s023-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 204,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s024-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 289,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s024-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 374,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s025-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 443,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s025-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 398,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s026-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 419,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s027-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 212,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s028-t01",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 215,
+      "reason": "first",
+      "round": 1,
+      "take_id": "f01s028-t02",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 12,
+      "reason": "first",
+      "round": 1,
+      "take_id": "frame-title",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 17,
+      "reason": "first",
+      "round": 1,
+      "take_id": "frame-author",
+      "voice": "narrator"
+    },
+    {
+      "chars_untagged": 7,
+      "reason": "first",
+      "round": 1,
+      "take_id": "frame-closing",
+      "voice": "narrator"
+    }
+  ],
+  "takes_plan": {
+    "job_draft": "narration-elevenlabs-b4986301",
+    "path": "make/narration/takes-film-01/takes-plan.json",
+    "sha256": "4819475991f4fa7b63ac491d5027793e7380e8678fa657781d6c642704a30af6"
+  },
+  "target": "film-01",
+  "title_slug": "kabuliwala"
+}

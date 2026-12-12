@@ -11,9 +11,13 @@
       "status": "passed"
     },
     "G2": {
-      "evidence": null,
+      "evidence": {
+        "at": "2026-12-12T08:59:29.613274+00:00",
+        "result": "quote_decided",
+        "stage": "make"
+      },
       "standing": false,
-      "status": "open"
+      "status": "passed"
     },
     "G3": {
       "evidence": null,
@@ -48,7 +52,7 @@
       "path": "make/inputs/score-arc.json",
       "schema": "eav.score-arc/1",
       "sha256": "95756a75d22d09fded9133fb98963f11b18a70ca19e25d16e4a7feb3803dcd4c",
-      "status": "proposed",
+      "status": "confirmed",
       "version": "1"
     },
     "style_pack": {
@@ -75,14 +79,23 @@
     }
   ],
   "mode": "real",
+  "narration": {
+    "bn": {
+      "action": "await",
+      "job": null,
+      "order": 1,
+      "round": 1,
+      "score": null
+    }
+  },
   "quote": {
     "basis": "provisional",
     "complete": false,
-    "decided_sha256": null,
+    "decided_sha256": "92945b638d068d45a648a1dd82b5ce7888d15fd4583ba36e22236edc93023565",
     "path": "make/quote.json",
-    "sha256": "3e536e1a96982e5265bfbcadae7051d4785c63cf28d6ad30e896a4102aa72bc9"
+    "sha256": "92945b638d068d45a648a1dd82b5ce7888d15fd4583ba36e22236edc93023565"
   },
-  "run_id": "63ae8df1d5a1",
+  "run_id": "2c4f782d5344",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
@@ -101,7 +114,7 @@
     },
     "sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871"
   },
-  "stage": "quote",
+  "stage": "narration",
   "stages": {
     "film": {
       "at": null,
@@ -116,10 +129,10 @@
       "status": "done"
     },
     "narration": {
-      "at": null,
-      "attempts": 0,
-      "run_id": null,
-      "status": "pending"
+      "at": "2026-12-12T08:59:30.593330+00:00",
+      "attempts": 2,
+      "run_id": "2c4f782d5344",
+      "status": "waiting"
     },
     "plan": {
       "at": "2026-12-12T08:49:48.676620+00:00",
@@ -137,7 +150,7 @@
       "at": "2026-12-12T08:58:41.300537+00:00",
       "attempts": 3,
       "run_id": "63ae8df1d5a1",
-      "status": "waiting"
+      "status": "done"
     },
     "source": {
       "at": null,
@@ -159,12 +172,11 @@
     }
   },
   "title_slug": "kabuliwala",
-  "updated_at": "2026-12-12T08:58:41.356542+00:00",
+  "updated_at": "2026-12-12T08:59:30.634290+00:00",
   "waiting": {
     "gate": null,
-    "input": "score_arc",
-    "next": "The owner confirms the score arc: make proposes the vcsl route, motif seed 334736461, 28 scene(s), 0 already scored; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot score_arc, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot score_arc --record --sha 95756a75d22d09fded9133fb98963f11b18a70ca19e25d16e4a7feb3803dcd4c --by <owner> --quote \"<the owner's words>\"",
-    "on": "owner",
-    "stage": "quote"
+    "next": "Root (the integration line) voices order make/narration/order-001.json (50 take(s), at most 17416 credits): python3 -m eav.cli eleven reserve --ledger <elevenlabs-ledger.json> --plan /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/make/narration/takes-film-01/takes-plan.json --scripts <scripts> --remaining <credits left> --order /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/make/narration/order-001.json; then issue, generate and settle each take, and python3 -m eav.cli import-take film-01 --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --manifest /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala/make/narration/takes-film-01/takes-plan.json --scripts <scripts> --audio <audio> --engine elevenlabs --model eleven_v3 --eleven-ledger <elevenlabs-ledger.json>. make never reserves, issues, settles or imports",
+    "on": "root",
+    "stage": "narration"
   }
 }
