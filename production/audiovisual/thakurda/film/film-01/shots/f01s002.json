@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s002",
   "spine": "Kailas babu, last of the Nayanjor babus, was born when the family's oil had already sunk to the bottom of the lamp; his father's grand funeral rites were its last blaze, then it was snuffed out and everything was sold for debt.",
-  "seconds": 53.752,
+  "seconds": 52.446,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 3.405,
+      "end": 3.215,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -19,7 +19,7 @@
       "subject": "the many-wicked brass lamp of Nayanjor guttering low on its last oil in the grey-gold dusk of the courtyard, silver threads lying on the stones around it",
       "bible_refs": [],
       "sound": {
-        "vo": "ইহা হইতেই সকলে বুঝিবেন",
+        "vo": "ইহা হইতেই সকলে বুঝিবেন সেকালে",
         "sfx": [
           "lamp flame"
         ],
@@ -30,8 +30,8 @@
     },
     {
       "n": 2,
-      "start": 3.405,
-      "end": 8.15,
+      "start": 3.215,
+      "end": 7.82,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -44,7 +44,7 @@
       "subject": "a long hall of the mansion in gold lamplight, the nearest gilded chair with its gold leaf flaking and the row of chairs behind it standing bare and empty into the distance",
       "bible_refs": [],
       "sound": {
-        "vo": "সেকালে বাবুদের বাবুয়ানা বংশানুক্রমে স্থায়ী হইতে পারিত না।",
+        "vo": "বাবুদের বাবুয়ানা বংশানুক্রমে স্থায়ী হইতে পারিত না।",
         "sfx": [],
         "music": "drone"
       },
@@ -53,8 +53,8 @@
     },
     {
       "n": 3,
-      "start": 8.15,
-      "end": 13.116,
+      "start": 7.82,
+      "end": 12.539,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -78,8 +78,8 @@
     },
     {
       "n": 4,
-      "start": 13.116,
-      "end": 16.3,
+      "start": 12.539,
+      "end": 15.745,
       "framing": "close-up",
       "camera": {
         "move": "drift",
@@ -103,8 +103,8 @@
     },
     {
       "n": 5,
-      "start": 16.3,
-      "end": 19.135,
+      "start": 15.745,
+      "end": 19.122,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -128,8 +128,8 @@
     },
     {
       "n": 6,
-      "start": 19.135,
-      "end": 23.381,
+      "start": 19.122,
+      "end": 22.581,
       "framing": "close-up",
       "camera": {
         "move": "drift",
@@ -151,8 +151,8 @@
     },
     {
       "n": 7,
-      "start": 23.381,
-      "end": 26.446,
+      "start": 22.581,
+      "end": 25.347,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -176,8 +176,8 @@
     },
     {
       "n": 8,
-      "start": 26.446,
-      "end": 29.631,
+      "start": 25.347,
+      "end": 28.905,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -199,8 +199,8 @@
     },
     {
       "n": 9,
-      "start": 29.631,
-      "end": 39.517,
+      "start": 28.905,
+      "end": 37.965,
       "framing": "wide",
       "camera": {
         "move": "none",
@@ -213,7 +213,7 @@
       "subject": "the courtyard of the mansion lit for the old master's funeral rites in gold lamplight, brass trays of food already set out in rows",
       "bible_refs": [],
       "sound": {
-        "vo": "ইহার পিতার মৃত্যু হইলে পর নয়নজোড়ের বাবুয়ানা গোটাকতক অসাধারণ শ্রাদ্ধশান্তিতে অন্তিম দীপ্তি প্রকাশ করিয়া",
+        "vo": "ইহার পিতার মৃত্যু হইলে পর নয়নজোড়ের বাবুয়ানা গোটাকতক অসাধারণ শ্রাদ্ধশান্তিতে অন্তিম দীপ্তি প্রকাশ",
         "sfx": [
           "crowd murmur"
         ],
@@ -228,8 +228,8 @@
     },
     {
       "n": 10,
-      "start": 39.517,
-      "end": 45.425,
+      "start": 37.965,
+      "end": 43.963,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -242,7 +242,7 @@
       "subject": "the same many-wicked brass lamp on its carved stand with every wick out, one thread of smoke rising over the dark hall, pale rectangles on the floor where the carpet and the gilded chair stood",
       "bible_refs": [],
       "sound": {
-        "vo": "হঠাৎ নিবিয়া গেল। সমস্ত বিষয় আশয় ঋণের দায়ে বিক্রয় হইল—",
+        "vo": "করিয়া হঠাৎ নিবিয়া গেল। সমস্ত বিষয় আশয় ঋণের দায়ে বিক্রয় হইল—",
         "sfx": [
           "lamp snuffed"
         ],
@@ -256,8 +256,8 @@
     },
     {
       "n": 11,
-      "start": 45.425,
-      "end": 48.005,
+      "start": 43.963,
+      "end": 46.551,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -279,8 +279,8 @@
     },
     {
       "n": 12,
-      "start": 48.005,
-      "end": 52.052,
+      "start": 46.551,
+      "end": 50.746,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -302,8 +302,8 @@
     },
     {
       "n": 13,
-      "start": 52.052,
-      "end": 53.752,
+      "start": 50.746,
+      "end": 52.446,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -326,7 +326,7 @@
   ],
   "peak": {
     "shot": 10,
-    "at": 40.0
+    "at": 38.9
   },
   "motifs": [
     "the lamp-lit mansion of Nayanjor (the later scenes return to its glory and its ruin)",
@@ -335,10 +335,10 @@
   ],
   "fidelity": "Checked against the scene text only (f01s003 not yet reviewed): Kailas babu appears once, as the neat old gentleman of the bible (everyday dress), with no face crowded or named in the pictures; the father and the funeral crowd are not drawn, only the lit courtyard and trays; the lamp is the text's simile and runs as the scene's through-line; the cradle is empty, no infant is drawn; no lettering anywhere; early-1890s Calcutta, oil lamps only.",
   "breath_min": {
-    "seconds": 0.15,
-    "reason": "Owner, 5 Dec 2026 (\"Yes, set breath_min for f01s002\"): cut on the measured 0.20 s pause inside the unpunctuated first clause of f01s002 (3.30-3.51 s), measured on voice/f01s002.wav with ffmpeg silencedetect at -30 dB; the standard 0.15 s floor at -38 dBFS stays for every other scene."
+    "seconds": 0.14,
+    "reason": "root: re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 12.441-12.6375 s, 19.0507-19.1944 s, 24.9875-25.7061 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 51.752,
+  "speech_end": 50.446,
   "compute": {
     "stills": 13,
     "wan_shots": 1,
@@ -346,11 +346,11 @@
     "cu": 0.611
   },
   "approved": {
-    "by": "Claude",
-    "at": "2026-12-05T07:44:10+00:00",
-    "reviewer": "independent review agent a662311181be86a1d (read-only; fixes applied)",
-    "plan_sha256": "e2a64ae0de267fb4be32576dc64acc0a274224c00972e6a06d3c3faee94553b7",
-    "input_sha256": "c1400ab4b5baebfb8fe77c7405b99612aa71094f01b1efd0a57009810d0b131f",
+    "by": "root",
+    "at": "2026-12-12T21:24:06+00:00",
+    "reviewer": "independent sonnet reviewer, 12 Dec 2026 (retimed plans after owner-approved narration fixes)",
+    "plan_sha256": "f683bcee6a2d9595e15ca00e06ddd9f855ce580084cb9b58f56b1c9fb9742051",
+    "input_sha256": "582271348d82bee636d6129dbdb90a4c9d9cf05116d8854c54462ce584418d18",
     "wan_shots": [
       9
     ]

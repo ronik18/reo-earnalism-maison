@@ -631,6 +631,26 @@ def _json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def stale_mix_voice(film_dir, sid):
+    """The reason scene `sid`'s mix was cut from a voice other than the scene voice on disk, else None.
+
+    `cue` records the voice it mixed (`voice`, `voice_sha256` in audio/<scene>.mix.json). A narration redo that
+    rewrites voice/<scene>.wav leaves that mix stale; `film --shots` must not ship the old narration under it."""
+    mj = Path(film_dir) / "audio" / f"{sid}.mix.json"
+    if not mj.is_file():
+        return None
+    rec = _json(mj)
+    want = rec.get("voice_sha256")
+    voice = Path(rec.get("voice") or Path(film_dir) / "voice" / f"{sid}.wav")
+    if not want or not voice.is_file():
+        return None
+    have = sha256_file(voice)
+    if have == want:
+        return None
+    return (f"the mix of scene {sid} was made from voice {want[:12]}, but {voice.name} is now {have[:12]}: "
+            f"the film would carry the old narration")
+
+
 def _write_json(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -7179,6 +7199,10 @@ def _film_shots(args, rec, plan, t, scs):
         scene_mix = film_dir / "audio" / f"{sid}.mix.wav"
         if not scene_mix.is_file():
             raise Stop(f"scene {sid} has no mix {scene_mix}", f"{PROG} cue --root {rec.root} --film {args.film} --scene {sid} ...")
+        stale = stale_mix_voice(film_dir, sid)
+        if stale:
+            raise Stop(stale, f"Re-time and remix the scene: scripts/retime_rows.py {sid} --write, plan-shots (approved), "
+                              f"scripts/fx_from_plan.py, then {PROG} cue --root {rec.root} --film {args.film} --scene {sid} --fx ...")
         if abs(film._duration(scene_mix) - sp["seconds"]) > 0.15:
             raise Stop(f"the mix of scene {sid} is {film._duration(scene_mix):.2f} s but its shot plan is {sp['seconds']:.2f} s",
                        f"Remix the scene with {PROG} cue")

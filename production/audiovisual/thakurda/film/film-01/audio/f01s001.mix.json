@@ -1,15 +1,15 @@
 {
-  "bed": "f01s001.bed.c29e4a1e7192.wav",
-  "bed_sha256": "c29e4a1e71929f11919fec6f63d10d7f9f9aeecaae993069c5b0d3e201586276",
+  "bed": "f01s001.bed.3654fdece0d7.wav",
+  "bed_sha256": "3654fdece0d7e3ed155c6a8e621858ae43b465922e3714241333ce6d38056ebd",
   "feedback": [],
   "fx": {
     "ambience": [
       {
-        "at": 16.321,
-        "dur": 5.706,
+        "at": 17.293,
+        "dur": 5.737,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -41.14,
+        "gain_db": -41.54,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -22,11 +22,11 @@
         "start": 0.0
       },
       {
-        "at": 40.023,
+        "at": 41.285,
         "dur": 21.619,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -41.14,
+        "gain_db": -41.54,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -42,10 +42,10 @@
     "foley": [
       {
         "at": 0.25,
-        "dur": 2.767,
+        "dur": 2.881,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -38.14,
+        "gain_db": -38.54,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -57,11 +57,11 @@
         "sfx": "temple bell"
       },
       {
-        "at": 28.987,
+        "at": 30.249,
         "dur": 1.563,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -38.14,
+        "gain_db": -38.54,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -73,11 +73,11 @@
         "sfx": "cloth tearing"
       },
       {
-        "at": 40.573,
+        "at": 41.835,
         "dur": 4.185,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -38.14,
+        "gain_db": -38.54,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -89,11 +89,11 @@
         "sfx": "shehnai"
       },
       {
-        "at": 46.428,
+        "at": 47.69,
         "dur": 6.0,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -38.14,
+        "gain_db": -38.54,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -105,11 +105,11 @@
         "sfx": "lamps catching"
       },
       {
-        "at": 53.328,
+        "at": 54.59,
         "dur": 3.8,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -38.14,
+        "gain_db": -38.54,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -127,15 +127,16 @@
     "327a870b6d38015113c9a907383c4d373072be1cc0a7623eca649edfe6942970",
     "83bd0e8aab4e9a7a56be3bda9c38a14b1a481ff0584d7f859a473bc6ad2a4723",
     "0f43e0621972ab25607b60d31f72123b61090b2237dac22007b42203af8f063c",
-    "b973b94d1f97e3f73b3546d42c52ed70868bfe5abc7ce5e61718e111da47369b"
+    "b973b94d1f97e3f73b3546d42c52ed70868bfe5abc7ce5e61718e111da47369b",
+    "0a1ba29494f6fd815bfe79bbfde368edd6802380fc4b61f1ddbe6f7543bee982"
   ],
   "listening": "unassessed",
-  "lufs": -15.8,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
-  "peak_at": 50.0,
-  "peak_limited_db": 0.4,
+  "peak_at": 51.26,
+  "peak_limited_db": 0.0,
   "scene": "f01s001",
-  "seconds": 61.642,
+  "seconds": 62.904,
   "steer": {
     "exclude": [],
     "margin_db": 17.0,
@@ -149,9 +150,9 @@
   },
   "stems_job": "music-f01s001-arc",
   "tail": "f01s001.tail.wav",
-  "true_peak": -2.8,
+  "true_peak": -2.4,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s001.wav",
   "voice_over_music_db": 17.0,
-  "voice_sha256": "d824ab2d3c1324043b99b7d31988e63c0b9765d0539319c2d7d10fb95171d3ef",
+  "voice_sha256": "ac628a154b030e653990de040a7c5698768aa93e8345936089d52c4793190b90",
   "voided_keep": []
 }
