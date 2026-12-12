@@ -70,3 +70,20 @@ ghosts" meant one of these, the fix is a hard cut in that scene's plan ($0, a re
 
 f01s001 shots 1-11 and 13-15 and f01s021 shots 3, 5, 6, 7 belong to the hosted-clips lane (root, 12 Dec 2026).
 Found there: f01s021-3 (rank 1 above), covered by hosted lane. The other shots of that set are glide shots; this sweep found no ghosting in them (f01s001-4 and f01s001-6 dissolve over objects only). f01s001-12 (pigeon, this lane's) is clean.
+
+## Notes for the owner's next review (visual lane, 12 Dec 2026)
+
+- **f01s023-10, facing reversed.** The plan has Kusum facing the camera and the narrator seen from behind in the doorway.
+  The new canon start still (stills-thakurda-ownerfix-20261212c, c1, now clip-sources/f01s023-10.png) shows the
+  reverse: Kusum from behind, her plait down her back, and the narrator facing us in the doorway. It was the only
+  candidate with two adults and no lettering (c2 put a cloth in the narrator's hand, c3 drew the narrator as a boy), and
+  root accepted it as the best available. Its clips (job film-clips-thakurda-ownerfix-20261212-7-2, keys
+  f01s023-10-r13 / -r13-c1) keep the plan's actions from that side: Kusum lifts her chin, steps toward him and lifts an
+  arm as she speaks; Kusum's tear-filled eyes are therefore not seen. A new still with Kusum facing us is the fix if
+  the owner wants the plan's framing.
+- **f01s011-16** (new still c3): Kailas's chin and moustache are on canon, but swept white side hair partly covers the
+  crown, and the neighbour has a black beard (the bible says moustached).
+- **f01s005-15** (new still c3): the neighbour has a grey beard and spectacles (the bible says moustached).
+- **f01s005-20** (new still c1): thin overhead wires cross the sky at the end of the lane.
+- **f01s005-11** (item 4, chain t5 + t5-c1): Kailas has a full head of white hair rather than the bald crown; this comes
+  from the start still, not the clip.
