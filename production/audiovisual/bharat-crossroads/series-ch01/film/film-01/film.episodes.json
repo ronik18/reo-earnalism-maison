@@ -1,0 +1,61 @@
+{
+  "schema": "earnalism.audiovisual-film-episodes.v1",
+  "unit_id": "40fc5f5c-235c-54d0-87fc-44ae2e8dbcb6",
+  "mp4_sha256": "0266b86d0f65a4f24a885560657dc3cf099f537f7b7e8b5522d9dae9cf8dd6d4",
+  "duration_ms": 1321833,
+  "acts": [],
+  "episodes": [
+    {
+      "n": 1,
+      "act": null,
+      "title": "Episode 1",
+      "start_ms": 0,
+      "end_ms": 214125,
+      "recap": null
+    },
+    {
+      "n": 2,
+      "act": null,
+      "title": "Episode 2",
+      "start_ms": 214125,
+      "end_ms": 464292,
+      "recap": {
+        "start_ms": 197183,
+        "end_ms": 210133
+      }
+    },
+    {
+      "n": 3,
+      "act": null,
+      "title": "Episode 3",
+      "start_ms": 464292,
+      "end_ms": 737833,
+      "recap": {
+        "start_ms": 443403,
+        "end_ms": 457379
+      }
+    },
+    {
+      "n": 4,
+      "act": null,
+      "title": "Episode 4",
+      "start_ms": 737833,
+      "end_ms": 1008750,
+      "recap": {
+        "start_ms": 713730,
+        "end_ms": 724837
+      }
+    },
+    {
+      "n": 5,
+      "act": null,
+      "title": "Episode 5",
+      "start_ms": 1008750,
+      "end_ms": 1321833,
+      "recap": {
+        "start_ms": 985998,
+        "end_ms": 996649
+      }
+    }
+  ]
+}
