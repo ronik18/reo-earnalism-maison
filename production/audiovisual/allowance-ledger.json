@@ -5718,7 +5718,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.3975,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -5726,7 +5726,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T19:26:54+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.615815,
+    "cu_equivalent": 6.16
   },
   {
     "job_id": "film-clips-thakurda-ownerfix-20261212-6",
@@ -5741,6 +5743,21 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T19:26:57+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "stills-thakurda-ownerfix-20261212d",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 1.3621333333333334,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 1.3621333333333334,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-12T19:36:14+00:00",
     "modal_runs_issued": 1
   },
   {
@@ -7868,6 +7885,14 @@
         "usd": 5.113433333333334,
         "seconds": 0.0,
         "at": "2026-12-12T19:26:57+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "stills-thakurda-ownerfix-20261212d#1",
+        "job_id": "stills-thakurda-ownerfix-20261212d",
+        "usd": 1.6476799999999998,
+        "seconds": 0.0,
+        "at": "2026-12-12T19:36:14+00:00",
         "status": "pending"
       }
     ]
