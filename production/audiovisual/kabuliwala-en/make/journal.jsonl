@@ -1,0 +1,6 @@
+{"at": "2026-12-12T09:03:15.719472+00:00", "detail": {"jid": "ff60ef12f1594a99a08331fffd033d17", "mode": "real", "run_id": "e2d4931cea77"}, "result": "run_started", "stage": "make"}
+{"at": "2026-12-12T09:03:15.720265+00:00", "detail": {"jid": "621eae34a552406e82342b5f75398224"}, "result": "p3_aware", "stage": "make"}
+{"at": "2026-12-12T09:03:15.720484+00:00", "detail": {"jid": "d7318dc6466f4dd383c34f50908facd5"}, "result": "p4_aware", "stage": "make"}
+{"at": "2026-12-12T09:03:15.720669+00:00", "detail": {"jid": "8f8233fd46404e3d8e528ec3087185d0"}, "result": "p5_aware", "stage": "make"}
+{"at": "2026-12-12T09:03:15.720842+00:00", "detail": {"jid": "8d8121e296f84ed88b90d0bfd1330a83"}, "result": "p6_aware", "stage": "make"}
+{"at": "2026-12-12T09:03:15.728221+00:00", "detail": {"jid": "793e8eb79d5a40f8a0d41c057077fca4", "run_id": "e2d4931cea77", "stage": "source", "waiting_on": "owner"}, "result": "run_finished", "stage": "make"}
