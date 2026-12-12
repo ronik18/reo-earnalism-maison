@@ -320250,6 +320250,40 @@
       },
       "result": "fail",
       "stage": "qc"
+    },
+    {
+      "at": "2026-12-12T04:43:01.278634+00:00",
+      "detail": {
+        "counts": {
+          "fail": 6,
+          "not_run": 10,
+          "pass": 4
+        },
+        "findings_sha256": "52720126aed56d64412b25538ecbc24938618442e7f3a499b549c075ab5a11ed",
+        "mp4_sha256": "a233680e7d4cc05ce296a2ba82674e04c9f01c894d6b0330b10a9e28b75896d7",
+        "round": 4,
+        "target": "film-01",
+        "verdict": "open"
+      },
+      "result": "round",
+      "stage": "critique"
+    },
+    {
+      "at": "2026-12-12T04:49:19.178254+00:00",
+      "detail": {
+        "counts": {
+          "fail": 11,
+          "not_run": 5,
+          "pass": 4
+        },
+        "findings_sha256": "7dd876572f769a31d16a41aaf58d2fe379a8c4626a6db57115e9faf0a2cb1c19",
+        "mp4_sha256": "a233680e7d4cc05ce296a2ba82674e04c9f01c894d6b0330b10a9e28b75896d7",
+        "round": 4,
+        "target": "film-01",
+        "verdict": "open"
+      },
+      "result": "round",
+      "stage": "critique"
     }
   ],
   "ledger": "../allowance-ledger.json",
