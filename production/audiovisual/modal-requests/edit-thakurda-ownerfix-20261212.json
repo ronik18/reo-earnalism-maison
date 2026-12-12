@@ -1,5 +1,7 @@
 {
   "colab_units": 0.0,
+  "error": "the workflow stopped before Modal was contacted (install=success start=success probe=success inputs=success modal=failure)",
+  "finished_at": "2026-12-12T15:50:40+00:00",
   "gpu": "A100-80GB",
   "inputs": {
     "bytes": 6263684,
@@ -12,7 +14,7 @@
   "requested_at": "2026-12-12T15:47:03+00:00",
   "running_at": "2026-12-12T15:50:34+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "status": "refused",
   "title_root": "production/audiovisual/thakurda",
   "worst_case_usd": 11.6314
 }
