@@ -5537,15 +5537,19 @@
     "job_id": "edit-thakurda-ownerfix-20261212",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 10.95375,
+    "units": 0.0,
     "state": "reserved",
     "forecast_units": 10.95375,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
-    "modal_runs_issued": 1,
+    "modal_runs_issued": 2,
     "released_runs": {
       "edit-thakurda-ownerfix-20261212#1": "2026-12"
-    }
+    },
+    "reserved_units": 10.95375,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-12T15:52:09+00:00"
   },
   {
     "modal_spend": "2026-11",
@@ -7595,6 +7599,14 @@
         "at": "2026-12-12T10:55:25+00:00",
         "status": "ok",
         "settled_at": "2026-12-12T11:24:34.425935+00:00"
+      },
+      {
+        "run_id": "edit-thakurda-ownerfix-20261212#2",
+        "job_id": "edit-thakurda-ownerfix-20261212",
+        "usd": 11.631400000000001,
+        "seconds": 0.0,
+        "at": "2026-12-12T15:52:09+00:00",
+        "status": "pending"
       }
     ]
   }
