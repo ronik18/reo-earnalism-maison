@@ -1,0 +1,338 @@
+{
+  "cast": {
+    "engine": "elevenlabs",
+    "gated": true,
+    "narrator_voice": "narrator",
+    "room_tone": {
+      "dbfs": -61.74,
+      "fade_ms": 10,
+      "measured_from": "the median floor of the takes' quiet frames (eav.eleven_import._floor_db)",
+      "method": "eav.narration_join.room_tone",
+      "smooth_ms": 0.5
+    },
+    "schema": "eav.cast/1",
+    "tone": {
+      "atmosphere": "wry, remorseful and tender",
+      "expressivity": "slightly expressive",
+      "pace": "moderate",
+      "rationale": "A first-person satire of a proud ruined zamindar and the narrator's cruel prank that turns, through the granddaughter's tears, into remorse, respect and a tender marriage proposal."
+    }
+  },
+  "cast_sha256": "6a73e5ae01f36da64f774e6761db7e096d55d2442b45c4508adfa2d31f3e4ad9",
+  "cast_voices_sha256": "841a73febb651431ba157bb682e8fcb0ffd97ebaae27e8d4e3c785b6257aa827",
+  "credits": 0,
+  "engine": "elevenlabs",
+  "estimated_boundaries": [],
+  "files": {
+    "jobs/narration-elevenlabs-4c5a4e84-u4/pieces/f01s004-004#0.wav": "6ddee31ed4fc35197cd9b1bdddbcc5e47f9572f5dee5b081c2ddaa1f7c755698",
+    "jobs/narration-elevenlabs-4c5a4e84-u4/pieces/f01s004-005#0.wav": "c507034c6b92cc0329ebdc2c6b3cefa305c923546d162831cff0b58a2a7d3edf",
+    "jobs/narration-elevenlabs-4c5a4e84-u4/pieces/f01s004-006#0.wav": "d4e6accb7fc9ccb73e3ad28f953535ad61877347b1c7389df73e9e20b7570742",
+    "jobs/narration-elevenlabs-4c5a4e84-u4/pieces/f01s004-007#0.wav": "e75030ed51bbd66387e5d2403e4df83ce63ac20bd205df0dc0292c2de6e5a3c4",
+    "jobs/narration-elevenlabs-4c5a4e84-u4/scripts/f01s004-t02.txt": "043e0ae5f901e397386d37dc000eac42b094cd9e17257bb2fa2fc525bf1643fd",
+    "jobs/narration-elevenlabs-4c5a4e84-u4/takes/f01s004-t02.wav": "897ef5b6b7f32addb01090261239d4e56adeb945f76a67f58b2c7dbe5e59dbc2",
+    "jobs/narration-elevenlabs-4c5a4e84-u4/voicecheck/f01s004-t02.voicecheck.json": "db7d0d6e1e3fb223e0edfc20a1c1e946741b316fa540aa862646900bb106e5b3",
+    "narration/narration-elevenlabs-4c5a4e84-u4/f01s004-004.wav": "6ddee31ed4fc35197cd9b1bdddbcc5e47f9572f5dee5b081c2ddaa1f7c755698",
+    "narration/narration-elevenlabs-4c5a4e84-u4/f01s004-005.wav": "c507034c6b92cc0329ebdc2c6b3cefa305c923546d162831cff0b58a2a7d3edf",
+    "narration/narration-elevenlabs-4c5a4e84-u4/f01s004-006.wav": "d4e6accb7fc9ccb73e3ad28f953535ad61877347b1c7389df73e9e20b7570742",
+    "narration/narration-elevenlabs-4c5a4e84-u4/f01s004-007.wav": "e75030ed51bbd66387e5d2403e4df83ce63ac20bd205df0dc0292c2de6e5a3c4"
+  },
+  "frames": [],
+  "job_id": "narration-elevenlabs-4c5a4e84-u4",
+  "kind": "narration",
+  "method": "eav.take.slice_take+eav.passages.join_passages",
+  "model": "eleven_v3",
+  "redo": {
+    "source_job_id": "narration-elevenlabs-4c5a4e84",
+    "takes": [
+      "f01s004-t02"
+    ],
+    "unit_keys": [
+      "f01s004-004",
+      "f01s004-005",
+      "f01s004-006",
+      "f01s004-007"
+    ]
+  },
+  "replaced_takes": {
+    "f01s004-t02": [
+      "897ef5b6b7f32addb01090261239d4e56adeb945f76a67f58b2c7dbe5e59dbc2"
+    ]
+  },
+  "roster_sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+  "schema": "earnalism.audiovisual-take-import.v2",
+  "takes": [
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u4/takes/f01s004-t02.wav",
+      "audio_sha256": "897ef5b6b7f32addb01090261239d4e56adeb945f76a67f58b2c7dbe5e59dbc2",
+      "boundaries": [
+        {
+          "after": "f01s004-004#0",
+          "at_s": 9.585,
+          "before": "f01s004-005#0",
+          "expected_s": 9.7628,
+          "method": "override",
+          "override_s": 9.585
+        },
+        {
+          "after": "f01s004-005#0",
+          "at_s": 19.415,
+          "before": "f01s004-006#0",
+          "expected_s": 18.906,
+          "method": "override",
+          "override_s": 19.415
+        },
+        {
+          "after": "f01s004-006#0",
+          "at_s": 27.805,
+          "before": "f01s004-007#0",
+          "expected_s": 27.7855,
+          "method": "override",
+          "override_s": 27.805
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 0,
+      "credits": 0,
+      "cuts": {
+        "cuts_json_sha256": "0224545b55614d4e3e66c7e354dca37367ec3c40f821d8d2a4ebf5ce9f51ae36",
+        "overrides": {
+          "f01s004-004#0": 9.585,
+          "f01s004-005#0": 19.415,
+          "f01s004-006#0": 27.805
+        },
+        "why": "Root cut_at decision 12 Dec 2026 (autonomy: cut points inside measured pauses, $0, take audio unchanged). The slicer found exactly three silences (1.07-1.25, 27.41-28.2, 30.79-31.44 s) for three boundaries and had to take all three, so the cuts fell at 1.16 / 27.805 / 31.115 s against expected 9.76 / 18.91 / 27.79 s (lines mis-sliced, truncation/pacing flags, captions off). Measured cuts: 9.585 s (quiet dip 9.57-9.61, -48..-62 dB, after 'করিয়া,' before 'অশ্রান্ত'); 19.415 s (quiet frame -44 dB between 'আয়ত্তগত' 18.72-19.36 and 'করিয়া' 19.44, word alignment); 27.805 s (middle of the 0.79 s silence after 'গিয়াছেন,' before 'তিনি')."
+      },
+      "derived": {
+        "audio_derived": {
+          "method": "eav.retime.retime",
+          "plan": [
+            [
+              30.8,
+              30.87,
+              0.37
+            ]
+          ],
+          "retime_json_sha256": "bcba312abebc0eb1614fd6d30dffc9db16156c22e2d2ff6d13489fd8a51d050d",
+          "source_audio": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s004-t02.mp3",
+          "source_audio_sha256": "b2d1ef7b642838c2d9bd701fd7d3c336d78f4376a34f37117fdffceba4e224af",
+          "why": "Owner narration feedback 12 Dec 2026 item 8c: a small pause after 'বলিয়া' before 'যে কম'. The measured quiet gap 30.80-30.87 s (floor -60..-70 dBFS, before the breath at 30.88-31.06 and 'যে' at 31.14) is set to 0.37 s: +0.30 s of the take's own room tone (-68.4 dBFS against the -67.4 dBFS floor), 40 ms equal-power joins, no digital silence. Same generation JMLkQLofLXc0DRV0vU9G; no credits."
+        },
+        "method": "eav.take.slice_take",
+        "source_audio": "jobs/narration-elevenlabs-4c5a4e84-u3/takes/f01s004-t02.wav",
+        "source_audio_sha256": "897ef5b6b7f32addb01090261239d4e56adeb945f76a67f58b2c7dbe5e59dbc2",
+        "why": "Root cut_at decision 12 Dec 2026 (autonomy: cut points inside measured pauses, $0, take audio unchanged). The slicer found exactly three silences (1.07-1.25, 27.41-28.2, 30.79-31.44 s) for three boundaries and had to take all three, so the cuts fell at 1.16 / 27.805 / 31.115 s against expected 9.76 / 18.91 / 27.79 s (lines mis-sliced, truncation/pacing flags, captions off). Measured cuts: 9.585 s (quiet dip 9.57-9.61, -48..-62 dB, after 'করিয়া,' before 'অশ্রান্ত'); 19.415 s (quiet frame -44 dB between 'আয়ত্তগত' 18.72-19.36 and 'করিয়া' 19.44, word alignment); 27.805 s (middle of the 0.79 s silence after 'গিয়াছেন,' before 'তিনি')."
+      },
+      "estimated": [],
+      "generation": {
+        "flow_id": "JDQxuwGhOUbGs9uilSD0",
+        "generation_id": "JMLkQLofLXc0DRV0vU9G",
+        "generations_count": 1,
+        "ledger_key": "39d7bdc267822d80cd3df9920aae0a13366522e3700fa9505a83d8c46fe2cb37",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:score-pacing",
+        "round": 3,
+        "session_id": "fOIxt0wjSb7I8QSpfo5u",
+        "speed": 1.0,
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 48000,
+      "role": "narrator",
+      "samples": 1608000,
+      "scene": "f01s004",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u4/scripts/f01s004-t02.txt",
+      "script_sha256": "043e0ae5f901e397386d37dc000eac42b094cd9e17257bb2fa2fc525bf1643fd",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s004-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s004-t02",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [
+          {
+            "code": "brightness",
+            "t_s": 15.5,
+            "value": 2.11
+          }
+        ],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u4/voicecheck/f01s004-t02.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "no_breath",
+          "tail"
+        ]
+      }
+    }
+  ],
+  "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+  "target": "film-01",
+  "unit_grid": "eav.voice default sentence units, clause-split over MAX_UNIT_CHARS (the grid of cast.json and split-takes)",
+  "units": [
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u4/pieces/f01s004-004#0.wav",
+          "piece_sha256": "6ddee31ed4fc35197cd9b1bdddbcc5e47f9572f5dee5b081c2ddaa1f7c755698",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s004-t02",
+          "text": "যে লোক সমস্ত জীবন কঠোর ত্যাগস্বীকার করিয়া, নানা প্রলোভন অতিক্রম করিয়া, লোকমুখের তুচ্ছ খ্যাতি অবহেলা করিয়া,",
+          "voice": "narrator"
+        }
+      ],
+      "text": "যে লোক সমস্ত জীবন কঠোর ত্যাগস্বীকার করিয়া, নানা প্রলোভন অতিক্রম করিয়া, লোকমুখের তুচ্ছ খ্যাতি অবহেলা করিয়া,",
+      "unit_key": "f01s004-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u4/f01s004-004.wav",
+      "wav_sha256": "6ddee31ed4fc35197cd9b1bdddbcc5e47f9572f5dee5b081c2ddaa1f7c755698"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u4/pieces/f01s004-005#0.wav",
+          "piece_sha256": "c507034c6b92cc0329ebdc2c6b3cefa305c923546d162831cff0b58a2a7d3edf",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s004-t02",
+          "text": "অশ্রান্ত এবং সতর্ক বুদ্ধিকৌশলে সমস্ত প্রতিকূল বাধা প্রতিহত করিয়া সমস্ত অনুকূল অবসরগুলিকে আপনার আয়ত্তগত",
+          "voice": "narrator"
+        }
+      ],
+      "text": "অশ্রান্ত এবং সতর্ক বুদ্ধিকৌশলে সমস্ত প্রতিকূল বাধা প্রতিহত করিয়া সমস্ত অনুকূল অবসরগুলিকে আপনার আয়ত্তগত",
+      "unit_key": "f01s004-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u4/f01s004-005.wav",
+      "wav_sha256": "c507034c6b92cc0329ebdc2c6b3cefa305c923546d162831cff0b58a2a7d3edf"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u4/pieces/f01s004-006#0.wav",
+          "piece_sha256": "d4e6accb7fc9ccb73e3ad28f953535ad61877347b1c7389df73e9e20b7570742",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s004-t02",
+          "text": "করিয়া একটি একটি রৌপ্যের স্তরে সম্পদের একটি সমুচ্চ পিরামি্ড্‌ একাকী স্বহস্তে নির্মাণ করিয়া গিয়াছেন,",
+          "voice": "narrator"
+        }
+      ],
+      "text": "করিয়া একটি একটি রৌপ্যের স্তরে সম্পদের একটি সমুচ্চ পিরামি্ড্‌ একাকী স্বহস্তে নির্মাণ করিয়া গিয়াছেন,",
+      "unit_key": "f01s004-006",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u4/f01s004-006.wav",
+      "wav_sha256": "d4e6accb7fc9ccb73e3ad28f953535ad61877347b1c7389df73e9e20b7570742"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u4/pieces/f01s004-007#0.wav",
+          "piece_sha256": "e75030ed51bbd66387e5d2403e4df83ce63ac20bd205df0dc0292c2de6e5a3c4",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s004-t02",
+          "text": "তিনি হাঁটুর নীচে কাপড় পরিতেন না বলিয়া যে কম লোক ছিলেন তাহা নয়!",
+          "voice": "narrator"
+        }
+      ],
+      "text": "তিনি হাঁটুর নীচে কাপড় পরিতেন না বলিয়া যে কম লোক ছিলেন তাহা নয়!",
+      "unit_key": "f01s004-007",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u4/f01s004-007.wav",
+      "wav_sha256": "e75030ed51bbd66387e5d2403e4df83ce63ac20bd205df0dc0292c2de6e5a3c4"
+    }
+  ],
+  "voice_style": null,
+  "voices": {
+    "female-1": {
+      "settings": {},
+      "voice_id": "bAflOx3qWJ0dSskWpOUH",
+      "voice_name": "Israt - Female Bangla Storyteller"
+    },
+    "male-1": {
+      "settings": {},
+      "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+      "voice_name": "Rahat"
+    },
+    "male-2": {
+      "settings": {},
+      "voice_id": "713Bv3p3NNV0DJn7YgBo",
+      "voice_name": "VALF - Natural Bengali Story Narrator"
+    },
+    "narrator": {
+      "settings": {},
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "voice_name": "Subhajit – Grounded Bengali Storyteller"
+    }
+  }
+}

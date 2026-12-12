@@ -29,6 +29,13 @@ confirmed on 30 Nov 2026:
   (room tone inside, 40 ms equal-power joins; never a hand edit). Import re-renders it from the take in use and
   refuses any other audio; it keeps that take's generation and ledger row (0 credits, no new round) and records
   `derived` on the take.
+- Recorded cut points (a root cut_at decision, $0): a `<take_id>.cuts.json` beside a take (schema eav.take-cuts/1:
+  take_id, audio_sha256 of that very file, cuts [{after: <piece before the cut>, at_s}], why) replaces those
+  boundaries' computed cuts (take.slice_take `cuts`: each in a quiet frame by the slicer's own rule, strictly
+  increasing; times on the audio as sliced, after any post step); the take records `cuts` and each boundary method
+  "override". With --redo-of and a file identical to the take in use, it re-slices that take: the same generation
+  and ledger row (0 credits, no new round) and `derived` (method eav.take.slice_take, the take in use's own
+  `derived` kept as audio_derived). The take audio is never changed.
 
 This module never calls ElevenLabs and makes no network call. `c` is the cli module (its record and Stop).
 """
@@ -64,6 +71,7 @@ def _one_audio(c, folder: Path, tid: str):
 
 
 RETIME_SCHEMA = "eav.take-retime/1"
+CUTS_SCHEMA = "eav.take-cuts/1"
 
 
 def _derived_retime(c, rec, audio: Path, tid: str, f, eff: dict):
@@ -108,6 +116,47 @@ def _derived_retime(c, rec, audio: Path, tid: str, f, eff: dict):
     return {"method": "eav.retime.retime", "plan": plan, "source_audio": old["audio"],
             "source_audio_sha256": old["audio_sha256"], "retime_json_sha256": sha256_file(p),
             "why": doc["why"].strip(), "generation_id": gen}
+
+
+def _cut_overrides(c, audio: Path, tid: str, f):
+    """The recorded cut points of take tid ({after: seconds}, the record kept on the take), or (None, None) when
+    <tid>.cuts.json is absent (module docstring). Stop when the file is not an eav.take-cuts/1 record of exactly f."""
+    p = audio / f"{tid}.cuts.json"
+    if not p.is_file():
+        return None, None
+    Stop = c.Stop
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise Stop(f"{p.name} is unreadable ({e})", f"Write it again (schema {CUTS_SCHEMA})")
+    cuts = doc.get("cuts") if isinstance(doc, dict) else None
+    ok = (isinstance(doc, dict) and doc.get("schema") == CUTS_SCHEMA and doc.get("take_id") == tid
+          and isinstance(doc.get("why"), str) and doc["why"].strip() and isinstance(cuts, list) and cuts
+          and all(isinstance(x, dict) and set(x) == {"after", "at_s"} and isinstance(x["after"], str)
+                  and isinstance(x["at_s"], (int, float)) and not isinstance(x["at_s"], bool)
+                  and math.isfinite(x["at_s"]) and x["at_s"] > 0 for x in cuts)
+          and len({x["after"] for x in cuts}) == len(cuts))
+    if not ok:
+        raise Stop(f"{p.name} is not an {CUTS_SCHEMA} record for {tid} (take_id, audio_sha256, cuts [{{after, at_s}}, "
+                   "...] with one entry per boundary and at_s > 0, why)", "Fix it")
+    if doc.get("audio_sha256") != sha256_file(f):
+        raise Stop(f"{p.name}: audio_sha256 is not {f.name}'s ({sha256_file(f)[:12]}); recorded cut points belong "
+                   "to one exact take", "Measure the cut points on this take and write its sha256")
+    over = {x["after"]: float(x["at_s"]) for x in cuts}
+    return over, {"overrides": over, "why": doc["why"].strip(), "cuts_json_sha256": sha256_file(p)}
+
+
+def _derived_reslice(c, rec, tid: str, f, eff: dict, cut_doc: dict):
+    """The `derived` record of a re-slice of the take in use (module docstring), or None when f is another file."""
+    old = eff.get(tid)
+    if old is None or sha256_file(f) != old["audio_sha256"]:
+        return None
+    src = rec.root / old["audio"]
+    if not src.is_file() or sha256_file(src) != old["audio_sha256"]:
+        raise c.Stop(f"{tid}: {old['audio']} no longer matches the take in use", "Restore it from its job")
+    return {"method": "eav.take.slice_take", "source_audio": old["audio"], "source_audio_sha256": old["audio_sha256"],
+            "why": cut_doc["why"], "generation_id": (old.get("generation") or {}).get("generation_id"),
+            **({"audio_derived": old["derived"]} if old.get("derived") else {})}
 
 
 def _flags(c, args):
@@ -461,7 +510,8 @@ def import_manifest(c, args):
         work = []
         for t in plan_takes + plan_frames:
             f = _one_audio(c, audio, t["take_id"])
-            if f is not None and sha256_file(f) != (eff.get(t["take_id"]) or {}).get("audio_sha256"):
+            if f is not None and (sha256_file(f) != (eff.get(t["take_id"]) or {}).get("audio_sha256")
+                                  or (audio / f"{t['take_id']}.cuts.json").is_file()):
                 work.append(t)
         if not work:
             raise Stop(f"no take in {audio} differs from the takes {args.redo_of} uses now; nothing to redo",
@@ -474,7 +524,7 @@ def import_manifest(c, args):
                        f"{c.PROG} supersede <job_id> --root {rec.root} --reason \"<why>\", then rerun import-take")
         work = list(plan_takes) + plan_frames
     rows = _ledger_rows(c, args.eleven_ledger, tplan)
-    missing, found, settled, derived = [], [], {}, {}
+    missing, found, settled, derived, cut_over = [], [], {}, {}, {}
     for t in work:
         tid = t["take_id"]
         sp = scripts / "frames" / f"{t['frame']}.txt" if "frame" in t else scripts / f"{tid}.txt"
@@ -487,6 +537,24 @@ def import_manifest(c, args):
             continue
         script = sp.read_text(encoding="utf-8").strip()
         found.append((t, script))
+        over, cut_doc = _cut_overrides(c, audio, tid, f)
+        if over is not None and "frame" in t:
+            raise Stop(f"{tid}.cuts.json: a spoken frame is not sliced", f"Remove {tid}.cuts.json")
+        if over is not None:
+            cut_over[tid] = (over, cut_doc)
+        d = None
+        if over is not None and not (audio / f"{tid}.retime.json").is_file() and src is not None:
+            d = _derived_reslice(c, rec, tid, f, {**eff_takes, **eff_frames}, cut_doc)
+        if d is not None:
+            r = next((x for x in rows if x["status"] == "generated" and x.get("generation_id") == d["generation_id"]
+                      and x["take_id"] == tid), None)
+            if r is None or r["script_sha256"] != eleven.script_sha256(script):
+                missing.append(f"{tid}: the re-sliced take's script is not the one its generation "
+                               f"{d['generation_id']} settled on the ledger")
+                continue
+            derived[tid] = d
+            settled[tid] = (r, sp, f)
+            continue
         if (audio / f"{tid}.retime.json").is_file():
             if src is None:
                 raise Stop(f"{tid}.retime.json: a retimed take is only a redo of a take in use", "Pass --redo-of <job>")
@@ -587,6 +655,7 @@ def import_manifest(c, args):
                                     "reason": r.get("reason"),
                                     **({"spoken": r["spoken"]} if r.get("spoken") else {})},
                      **({"derived": {k: v for k, v in dv.items() if k != "generation_id"}} if dv else {}),
+                     **({"cuts": cut_over[tid][1]} if tid in cut_over else {}),
                      "post": post}
             srcs[tid] = body
             if "frame" in t:   # a spoken frame: not sliced, not a unit (ruling 30 Nov)
@@ -596,7 +665,8 @@ def import_manifest(c, args):
                 continue
             spans = [piece_name(s["unit_key"], s["segment"]) for s in t["spans"]]
             try:
-                info = take.slice_take(body, [{"unit_key": n, "text": pieces[n]["text"]} for n in spans], sj / "pieces")
+                info = take.slice_take(body, [{"unit_key": n, "text": pieces[n]["text"]} for n in spans], sj / "pieces",
+                                       cuts=(cut_over.get(tid) or (None,))[0])
             except (ValueError, subprocess.CalledProcessError) as e:
                 raise Stop(f"take {f.name} not sliced: {e}", "Check it is the complete downloaded take, then rerun")
             floors.append(_floor_db(body))
@@ -608,7 +678,7 @@ def import_manifest(c, args):
             out_takes[-1] = {k: out_takes[-1][k] for k in (
                 "take_id", "scene", "voice", "role", "speaker", "script", "script_sha256", "audio", "audio_sha256",
                 "chars_billed", "credits", "generation", "post", "spans", "rate", "channels", "samples",
-                "boundaries", "estimated") + (("derived",) if "derived" in out_takes[-1] else ())}
+                "boundaries", "estimated") + tuple(k for k in ("derived", "cuts") if k in out_takes[-1])}
         # ---- voicecheck, per voice (design §9.1); frames against the narrator's profile
         by_voice, profiles, new_profiles = {}, {}, {}
         for t in out_takes:

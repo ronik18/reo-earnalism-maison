@@ -5,8 +5,8 @@
     "dropout": 15.0,
     "edges": 4.3,
     "level": 12.9,
-    "pacing": 8.7,
-    "truncation": 17.4
+    "pacing": 10.8,
+    "truncation": 30.0
   },
   "chunk_job_ids": [
     "narration-elevenlabs-4c5a4e84"
@@ -15,66 +15,17 @@
   "flagged": [
     {
       "action": "listen",
-      "chars": 109,
-      "flags": [
-        {
-          "category": "truncation",
-          "detail": "121.1 chars/s vs 12.3 typical: words likely missing"
-        }
-      ],
-      "rate": 121.1,
-      "reason": "take cap reached (3 takes): the owner listens",
-      "redo_rounds": 3,
-      "unit_key": "f01s004-004",
-      "voice": "narrator"
-    },
-    {
-      "action": "listen",
       "chars": 104,
       "flags": [
         {
-          "category": "pacing",
-          "detail": "dragging or extra sound: 4.0 chars/s vs 12.3"
-        }
-      ],
-      "rate": 4.0,
-      "reason": "take cap reached (3 takes): the owner listens",
-      "redo_rounds": 3,
-      "unit_key": "f01s004-005",
-      "voice": "narrator"
-    },
-    {
-      "action": "listen",
-      "chars": 101,
-      "flags": [
-        {
-          "category": "truncation",
-          "detail": "38.8 chars/s vs 12.3 typical: words likely missing"
-        }
-      ],
-      "rate": 38.8,
-      "reason": "take cap reached (3 takes): the owner listens",
-      "redo_rounds": 3,
-      "unit_key": "f01s004-006",
-      "voice": "narrator"
-    },
-    {
-      "action": "listen",
-      "chars": 65,
-      "flags": [
-        {
-          "category": "truncation",
-          "detail": "31.6 chars/s vs 12.3 typical: words likely missing"
-        },
-        {
           "category": "abrupt_end",
-          "detail": "take ends at -26 dB (cut mid-sound)"
+          "detail": "take ends at -25 dB (cut mid-sound)"
         }
       ],
-      "rate": 31.6,
+      "rate": 10.6,
       "reason": "take cap reached (3 takes): the owner listens",
-      "redo_rounds": 3,
-      "unit_key": "f01s004-007",
+      "redo_rounds": 4,
+      "unit_key": "f01s004-005",
       "voice": "narrator"
     },
     {
@@ -205,8 +156,8 @@
     "dropout": 0,
     "edges": 1,
     "level": 1,
-    "pacing": 3,
-    "truncation": 3
+    "pacing": 2,
+    "truncation": 0
   },
   "job_id": "narration-elevenlabs-4c5a4e84",
   "lines": 178,
@@ -222,10 +173,10 @@
     "f01s002-003": "narration-elevenlabs-4c5a4e84-u3",
     "f01s002-004": "narration-elevenlabs-4c5a4e84-u3",
     "f01s002-005": "narration-elevenlabs-4c5a4e84-u3",
-    "f01s004-004": "narration-elevenlabs-4c5a4e84-u3",
-    "f01s004-005": "narration-elevenlabs-4c5a4e84-u3",
-    "f01s004-006": "narration-elevenlabs-4c5a4e84-u3",
-    "f01s004-007": "narration-elevenlabs-4c5a4e84-u3",
+    "f01s004-004": "narration-elevenlabs-4c5a4e84-u4",
+    "f01s004-005": "narration-elevenlabs-4c5a4e84-u4",
+    "f01s004-006": "narration-elevenlabs-4c5a4e84-u4",
+    "f01s004-007": "narration-elevenlabs-4c5a4e84-u4",
     "f01s005-008": "narration-elevenlabs-4c5a4e84-u3",
     "f01s005-009": "narration-elevenlabs-4c5a4e84-u3",
     "f01s005-010": "narration-elevenlabs-4c5a4e84-u3",
@@ -302,8 +253,8 @@
     "f01s028-006": "narration-elevenlabs-4c5a4e84-u2"
   },
   "schema": "eav.quality/1",
-  "score": 71.3,
-  "takes_set_sha256": "31653e81ad2478a5a7217bae752a5fa0c3b664d839ee1b6837de3e596a77a519",
+  "score": 86.0,
+  "takes_set_sha256": "293c6fb0d4593272af34a839dbe0fb2f44700d94555d05adab6adee29a6c5c22",
   "takes_sha256": {
     "f01s001-001": "831ab3faac3106dec61c924f0e1939f2954327b5f31154913cbd1c415bad6114",
     "f01s001-002": "f846d685bdd4a6773e4b86e54e922150896306de91c65bb36f019491a28cdb1d",
@@ -328,10 +279,10 @@
     "f01s004-001": "db3f46bc8ad739383b44ed26971536d8fbea01d8f38bcc04469b677e9c9baae7",
     "f01s004-002": "f76862ce6210701f972faa46708b905003b032da01af2ccc69cb88d2d48f936b",
     "f01s004-003": "56282cb091d8d927e6d94f63fa22725c8160a9f1832758c473759badc8026030",
-    "f01s004-004": "f6ccfc9c73365a7ac8fa1ebd3365891fff7fbe9451d44d9ec255df15483b1697",
-    "f01s004-005": "99a74e4b36e4bbb3c7be9c92ffe5ce32e0868d3697a42913f79aee4d04ed98cc",
-    "f01s004-006": "d68a57967aa64b1da7488d455faadd3383f06bc267ff09f82b6e5ea145c594b5",
-    "f01s004-007": "279a9c9e7a530edb3cc7c0d775ecc8f452d618634f3735cfd4910fd274222eae",
+    "f01s004-004": "6ddee31ed4fc35197cd9b1bdddbcc5e47f9572f5dee5b081c2ddaa1f7c755698",
+    "f01s004-005": "c507034c6b92cc0329ebdc2c6b3cefa305c923546d162831cff0b58a2a7d3edf",
+    "f01s004-006": "d4e6accb7fc9ccb73e3ad28f953535ad61877347b1c7389df73e9e20b7570742",
+    "f01s004-007": "e75030ed51bbd66387e5d2403e4df83ce63ac20bd205df0dc0292c2de6e5a3c4",
     "f01s005-001": "2f35f60c8f3069fc4a53b23e46d6b7fac148a13d7923ada6f15871db9a20f027",
     "f01s005-002": "0a82118b71c66817cec0ae536fa3fe84d4626184b5e0f37e4f38ecb3cd182f2a",
     "f01s005-003": "be2af30f38bbeceaea859e449ee0d0a9ecabbba0beccb2dac695287116bde2c7",
@@ -499,7 +450,7 @@
     },
     "narrator": {
       "level": -18.47,
-      "rate": 12.32
+      "rate": 12.26
     }
   }
 }

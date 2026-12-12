@@ -1,0 +1,20 @@
+{
+  "schema": "eav.take-cuts/1",
+  "take_id": "f01s004-t02",
+  "audio_sha256": "897ef5b6b7f32addb01090261239d4e56adeb945f76a67f58b2c7dbe5e59dbc2",
+  "cuts": [
+    {
+      "after": "f01s004-004#0",
+      "at_s": 9.585
+    },
+    {
+      "after": "f01s004-005#0",
+      "at_s": 19.415
+    },
+    {
+      "after": "f01s004-006#0",
+      "at_s": 27.805
+    }
+  ],
+  "why": "Root cut_at decision 12 Dec 2026 (autonomy: cut points inside measured pauses, $0, take audio unchanged). The slicer found exactly three silences (1.07-1.25, 27.41-28.2, 30.79-31.44 s) for three boundaries and had to take all three, so the cuts fell at 1.16 / 27.805 / 31.115 s against expected 9.76 / 18.91 / 27.79 s (lines mis-sliced, truncation/pacing flags, captions off). Measured cuts: 9.585 s (quiet dip 9.57-9.61, -48..-62 dB, after 'করিয়া,' before 'অশ্রান্ত'); 19.415 s (quiet frame -44 dB between 'আয়ত্তগত' 18.72-19.36 and 'করিয়া' 19.44, word alignment); 27.805 s (middle of the 0.79 s silence after 'গিয়াছেন,' before 'তিনি')."
+}

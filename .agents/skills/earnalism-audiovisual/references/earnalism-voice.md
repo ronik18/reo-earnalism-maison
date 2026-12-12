@@ -572,7 +572,15 @@ A pause the owner asks for, with no change to the words, can be added to the app
 3. Run `import-take --manifest ... --redo-of <job>`. It re-renders the take, compares it sample for sample, and files
    it as a redo of the same generation with 0 credits and a `derived` record.
 
-Either route changes the take set digest. scene-voice then waits for the owner's full listen and a new approval.
+A take can also be cut at recorded points (root's cut_at decision, $0), for example when the slicer had exactly as
+many silences as boundaries and had to use all of them. The take audio does not change.
+1. Put `<take_id>.cuts.json` (`eav.take-cuts/1`) next to the take. It holds take_id, the audio_sha256 of that file,
+   cuts `[{after: "<unit_key>#<segment>", at_s}]` and why.
+2. Each cut must fall in a quiet frame by the slicer's own rule. Measure the pause first; never cut inside a word.
+3. Run `import-take --manifest ... --redo-of <job>`. With the take in use's own file it re-slices that take: the same
+   generation, 0 credits, `derived` method `eav.take.slice_take`, and boundary method `override`.
+
+Every route above changes the take set digest. scene-voice then waits for the owner's full listen and a new approval.
 
 ## Never
 
