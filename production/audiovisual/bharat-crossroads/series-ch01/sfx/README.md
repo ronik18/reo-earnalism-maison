@@ -1,0 +1,73 @@
+# Bharat at the Crossroads, chapter 1: ambience and foley library
+
+These 67 files are original numpy synthesis written for this film (generator: `synth_sfx.py`, deterministic, fixed seed per file; no samples, no recordings, no downloads, no models) and are dedicated to the public domain under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Format: WAV, 48 kHz, stereo, 16-bit PCM, peak at most -3 dBFS, a -70 dBFS noise floor, 10 ms fades on one-shots. The 54 beds are unfaded seamless loops (the last 2 s of a longer render are equal-power crossfaded into the head), 30 s long, or 1.5 x the longest contiguous use in the shot plans rounded up to 5 s when that is longer (45 s for wind on the ridge). The 13 one-shots are short and fade out. Levels are authored relative to each other for quiet use under narration (beds by RMS, one-shots by peak), not loudness-matched. Period: India and Britain, mid-twentieth century: piston aircraft, petrol trucks, a diesel tank, a steam train, a mechanical air-raid siren; crowds are wordless formant-syllable murmur, never words in any language. Rerun `python3 synth_sfx.py` to regenerate byte-identical files.
+
+## Files and methods
+
+- `wind.wav` (wind; loop bed, 30 s): gusting pink-noise body 110-1300 Hz, low buffet rumble, high hiss and two gust-gated narrow-band whistles
+- `wind-on-the-ridge.wav` (wind on the ridge; loop bed, 45 s): strong cold ridge wind: deep gusts, four rock whistles that rise with each gust, snow-grit hiss
+- `winter-wind.wav` (winter wind; loop bed, 30 s): thin bright winter wind with a strong 3-9.5 kHz hiss, three low moaning whistles, ice grit
+- `high-mountain-wind.wav` (high mountain wind; loop bed, 30 s): roaring high-altitude wind: heavy low buffets, fast gusts, three high whistles, blown grit
+- `high-wind.wav` (high wind; loop bed, 30 s): hard fast-gusting gale: dominant 70-1200 Hz roar and buffeting, two whistles
+- `high-plateau-wind.wav` (high plateau wind; loop bed, 30 s): steady open plateau wind with shallow gusts, dry grit hiss and two low hollow whistles
+- `mountain-wind.wav` (mountain wind; loop bed, 30 s): medium mountain wind: gusting body and rumble, three gust-gated whistles
+- `valley-wind.wav` (valley wind; loop bed, 30 s): soft low valley wind with faint leaf rustle and a long valley reverb
+- `evening-wind.wav` (evening wind; loop bed, 30 s): gentle warm breeze with gust-driven leaf and cloth rustle, no whistle
+- `morning-wind.wav` (morning wind; loop bed, 30 s): light cool breeze, faint rustle and a few far reverberant bird calls
+- `light-wind-on-stone.wav` (light wind on stone; loop bed, 30 s): light airy breeze with a stone-terrace early-reflection room and sparse skittering grit
+- `light-wind-across-the-apron.wav` (light wind across the apron; loop bed, 30 s): light breeze over open concrete, a low hollow whistle off the hangar edge, wide open reverb
+- `wind-against-a-hut.wav` (wind against a hut; loop bed, 30 s): wind heard through plank walls (low-passed), gust thumps, window rattles, plank creaks, a howl at the gaps
+- `snow-plume-hiss.wav` (snow plume hiss; loop bed, 30 s): dense 2.5-11 kHz granular hiss of blown snow swelling with the gusts over a wind body
+- `mountain-wind-fading.wav` (mountain wind, fading; one-shot): the mountain wind recipe under a 1.5 s exponential fade-out to silence over 6 s
+- `flag-flapping.wav` (flag flapping; loop bed, 30 s): fast luffing band-noise flutter with snaps at each luff peak, halyard clinks on the pole, breeze
+- `flag-cloth-in-wind.wav` (flag cloth in wind; loop bed, 30 s): slow heavy billows of a large cloth flag, low soft snaps, night breeze
+- `paper-flapping.wav` (paper flapping; loop bed, 30 s): bursts of crisp paper rattle and slaps of a pinned sheet corner, over a mountain-pass wind
+- `surf.wav` (surf; loop bed, 30 s): waves breaking every 7-11 s (pink-noise crash) then a fizzing 1.5-9 kHz wash over a constant sea roar
+- `sea-surf.wav` (sea surf; loop bed, 30 s): calm distant sea: soft small breaks every 4.5-7.5 s, low slaps on a wall, low-passed wash
+- `harbour-water.wav` (harbour water; loop bed, 30 s): low-passed lapping, hull slaps against moored boats, wooden creaks and knocking blocks
+- `water-lapping.wav` (water lapping; loop bed, 30 s): irregular swell-and-fall noise laps, soft flow, rising-sine plops
+- `river-flowing.wav` (river flowing; loop bed, 30 s): broad slow 90-1400 Hz flow with surges, many low gurgling bubbles, open reverb
+- `running-water-faint.wav` (running water, faint; loop bed, 30 s): a faint trickle: dense small high rising-sine bubbles over a thin hiss
+- `rushing-water.wav` (rushing water; loop bed, 30 s): full-band turbulent roar with low rumble, spray hiss and a dense churn of bubbles
+- `rain.wav` (rain; loop bed, 30 s): dense band-noise rain wash plus impulse patter and heavy drips off leaves
+- `rain-on-the-window.wav` (rain on the window; loop bed, 30 s): sharp glassy drop ticks (2.4-6 kHz modes) in gusting density, muffled outside rain, rivulets, small room
+- `oil-lamp-flame.wav` (oil lamp flame; loop bed, 30 s): very quiet steady flame: softly flickering 90-700 Hz band noise, faint hiss, rare tiny sputters
+- `oil-lamp-flames-flickering.wav` (oil lamp flames flickering; loop bed, 30 s): many small flames in a breeze: fast deep flicker modulation, frequent soft pops, light wind
+- `lantern-flame.wav` (lantern flame; loop bed, 30 s): steady kerosene-lantern burn: brighter 120-1500 Hz flame noise and hiss, crackles, glass ticks
+- `quiet-room-tone.wav` (quiet room tone; loop bed, 30 s): very low pink-noise room hush with slow breathing and rare faint house ticks, small room
+- `hush-of-a-chamber.wav` (hush of a chamber; loop bed, 30 s): deep large-chamber hush, rare far coughs and seat creaks drowned in a 2.4 s reverb
+- `hall-ambience.wav` (hall ambience; loop bed, 30 s): large hall: low room tone, coughs, seat creaks, paper handling, far steps, faint wordless murmur, 1.8 s reverb
+- `room-murmur.wav` (room murmur; loop bed, 30 s): a chamber of delegates: low wordless formant-syllable murmur, paper, seat creaks, 1.3 s reverb
+- `murmur-of-a-large-hall.wav` (murmur of a large hall; loop bed, 30 s): dense diffuse wordless murmur of many people in a vast hall with a 2.6 s reverb, coughs and creaks
+- `distant-crowd-murmur.wav` (distant crowd murmur; loop bed, 30 s): a dense far crowd: overlapping wordless formant-syllable phrases low-passed at 1.2 kHz, open-air reverb
+- `distant-crowd.wav` (distant crowd; loop bed, 30 s): a street throng at a distance: wordless babble at 1.8 kHz, shuffling feet, a few wordless calls
+- `hushed-crowd.wav` (hushed crowd; loop bed, 30 s): a vast silent crowd: sparse low murmurs, shuffling feet, coughs and sniffles in open air
+- `distant-crowd-cheering.wav` (distant crowd cheering; loop bed, 30 s): far night crowd: swells of wordless sustained open-vowel shouts and dense applause, the first swell at 1.6 s
+- `aircraft-engines.wav` (aircraft engines; loop bed, 30 s): twin 14-cylinder radial engines at approach power (firing pulses ~200 Hz, beating), propeller chop, airflow
+- `aircraft-engines-idling.wav` (aircraft engines idling; loop bed, 30 s): twin radials idling: lumpy 75 Hz firing pulses with uneven cylinders, slow propeller swish
+- `propeller-aircraft-idling.wav` (propeller aircraft idling; loop bed, 30 s): one nearer 9-cylinder radial at fast idle with strong propeller whoosh, a second engine far
+- `distant-truck-engines.wav` (distant truck engines; loop bed, 30 s): a far column of petrol trucks: 6-cylinder firing pulses with gear-change dips, tyre roar, low-passed, valley reverb
+- `truck-engines.wav` (truck engines; loop bed, 30 s): a convoy of 6-cylinder petrol trucks swelling past: engine pulses, gearbox whine, tyre roar
+- `engines-and-tyres-on-a-dirt-road.wav` (engines and tyres on a dirt road; loop bed, 30 s): the truck convoy recipe plus dense gravel crunch under the tyres and body rattles
+- `distant-tank-engine.wav` (distant tank engine; loop bed, 30 s): a far V12 diesel (110 Hz firing, knock), track-link clanks and idler squeal, street echoes, low-passed
+- `steam-train.wav` (steam train; loop bed, 30 s): accented exhaust chuffs at 4.6/s, rail-joint da-dum pairs, rolling rumble, a far steam whistle at 0.8 s
+- `printing-press.wav` (printing press; loop bed, 30 s): rotary press cycle at 4.2 Hz: cylinder thump and metal clack, gear whine, rushing paper hiss
+- `ceiling-fan-hum.wav` (ceiling fan hum; loop bed, 30 s): 100 Hz motor hum with harmonics and rotation wobble, blade swish at 14 Hz, faint bearing tick, room
+- `radio-hiss.wav` (radio hiss; loop bed, 30 s): valve-radio hiss through a small-speaker resonance with slow fading, mains hum, faint drifting heterodyne
+- `radio-static.wav` (radio static; loop bed, 30 s): bursts of saturated 300-3200 Hz crackle and noise over a low hiss, like a field set coughing
+- `telephone-dial-tone.wav` (telephone dial tone; loop bed, 30 s): 400 Hz tone modulated at 33 Hz (purring exchange tone) through an earpiece band, receiver lying in a room
+- `footsteps-and-cart-wheels-on-dust.wav` (footsteps and cart wheels on dust; loop bed, 30 s): many soft shuffling steps on dust, two bullock-cart wheel rumbles with wooden axle creaks and neck bells
+- `yak-bells.wav` (yak bells; loop bed, 30 s): six clanking inharmonic animal bells swinging at a walking stride, soft snow steps, flag snaps, mountain wind
+- `pencil-on-paper.wav` (pencil on paper; loop bed, 30 s): graphite hatching: rapid groups of grainy 1.2-7 kHz strokes and longer contour lines with pauses
+- `aircraft-engines-overhead.wav` (aircraft engines overhead; one-shot): three twin-radial aircraft passing low: Doppler-shifted firing pulses and propeller chop, distance filtering
+- `church-bell.wav` (church bell; one-shot): three tolls of a minor-third bell (hum, prime, tierce, quint, nominal partials in beating pairs), open street
+- `crane-clank.wav` (crane clank; one-shot): winch pawl ratchet, running chain ticks and two heavy inharmonic steel clanks with valley echoes
+- `distant-ship-horn.wav` (distant ship horn; one-shot): one long and one short 112 Hz harmonic horn blast, low-passed, far echoes and long open reverb
+- `siren.wav` (siren; one-shot): mechanical air-raid siren: rotor spin-up to a 470/560 Hz minor-third wail and run-down, rooftop echoes
+- `jeep-engine-ticking.wav` (jeep engine ticking; one-shot): a cooling engine: slowing irregular small metallic ticks (decaying modes 1.1-4.6 kHz) in cold quiet air
+- `footsteps-on-snow.wav` (footsteps on snow; one-shot): four slow walkers: each step a dense granular crunch burst with a faint squeak, at a distance
+- `quiet-footsteps.wav` (quiet footsteps; one-shot): three people's soft sandal and bare steps on a hard floor in a small whitewashed room
+- `pigeons-wings.wav` (pigeons' wings; one-shot): three pigeons taking off: wing-tip claps and air whooshes at 9-10 beats/s slowing and fading as they rise
+- `pen-nib-on-paper.wav` (pen nib on paper; one-shot): a fountain-pen signature: thin 2.2-8 kHz nib strokes with cursive pressure swings and pauses
+- `brush-on-paper.wav` (brush on paper; one-shot): soft wet brush swishes (smooth 400-3800 Hz noise strokes, faint bristle crackle), taps on a jar rim
+- `distant-thunder.wav` (distant thunder; one-shot): 30-140 Hz band noise under a rolling swell envelope, mid rumble, wandering sub sine
