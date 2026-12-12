@@ -179,7 +179,7 @@ git push origin --delete \
 
 ## Keep for now (each holds something not elsewhere)
 
-- claude/static-release: no pull request; 10 commits not in main or this branch; adds docs/performance/API_PERFORMANCE_REPORT.md, which main does not have. Open a pull request or delete it by choice.
+- claude/static-release: no pull request; 1 commit not in main (10 not in claude/wonderful-bardeen-s9k90x); it adds docs/performance/API_PERFORMANCE_REPORT.md, which main does not have. Open a pull request or delete it by choice.
 - codex/owner-payments-prep: pull request #116 was closed unmerged. Six of its seven files are identical in main; only docs/OWNER_TASKS.md differs (main's copy is likely the newer one). Safe to delete if main's OWNER_TASKS.md is the one you want.
 - modal-results/narration-7e6b3c2c-c1of2: one workflow commit (request done + ledger). Its result was already merged into claude/wonderful-bardeen-s9k90x by hand (commit 06e4769), so it is safe to delete once that branch merges to main.
 
