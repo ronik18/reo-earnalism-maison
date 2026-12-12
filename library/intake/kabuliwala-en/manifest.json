@@ -1,0 +1,32 @@
+{
+ "schema": "earnalism.book_import_manifest.v1",
+ "project_id": "kabuliwala-en-translation-20261212",
+ "work": {
+  "slug": "kabuliwala",
+  "title": "কাবুলিওয়ালা",
+  "creators": [
+   "রবীন্দ্রনাথ ঠাকুর"
+  ],
+  "house": "golpo"
+ },
+ "edition": {
+  "slug": "kabuliwala-en",
+  "language": "en",
+  "title": "The Kabuliwala",
+  "description": "A Calcutta writer watches his small daughter Mini become friends with Rahamat, a dried-fruit seller from Kabul, and years later, on her wedding day, learns what the big man has carried for his own daughter far away."
+ },
+ "source": {
+  "sha256": "7b156933cb3d22ce8ff874fe2a341aa9f3348560e73242cad944552138d0f68a",
+  "bytes": 21599,
+  "content_type": "application/json",
+  "format": "earnalism.book_source.v1"
+ },
+ "provenance": {
+  "source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA%E0%A6%97%E0%A7%81%E0%A6%9A%E0%A7%8D%E0%A6%9B_%28%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A5%E0%A6%AE_%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%29/%E0%A6%95%E0%A6%BE%E0%A6%AC%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%BE&oldid=1990818",
+  "source_edition": "Translation of packet kabuliwala (source sha256 491d30c155c24e662076e3abcb396de275cbb1816b0ce665d17c519cb9f8c820); method ai; model claude-opus-5-5; 2026-12-12. Source edition: Galpaguchchha (গল্পগুচ্ছ), first volume, Visva-Bharati, Calcutta: new edition Bhadra 1353 BS (1946), reprint Chaitra 1357 BS (1951); publisher Pulinbihari Sen, printer Suryanarayan Bhattacharya, Tapasi Press; scan pages 188-198 (printed pp. 184-194); sole author Rabindranath Tagore; first published in Sadhana, Agrahayan 1299 BS (1892). Validated (level 4) Wikisource scan pages with recorded page revisions.",
+  "rights_note": "The translation is a new work by Earnalism (method ai, unedited; model claude-opus-5-5) of a public-domain source. Source edition: রবীন্দ্রনাথ ঠাকুর died 1941; first published 1892. Term screen verdict for 2026: screen_pass. Wikisource transcription layer reused under CC BY-SA 4.0 with attribution; ShareAlike applies to the delivered transcription only. Draft: owner approval of the clearance record and a cover with owner-held provenance are still required. Draft: the cover and owner approval of this edition's clearance record are pending owner review.",
+  "rights_evidence_refs": [
+   "reo-earnalism-maison:docs/evidence/publication-clearance-kabuliwala-en-draft.json"
+  ]
+ }
+}

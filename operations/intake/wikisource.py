@@ -69,7 +69,9 @@ def _title_pattern(title):
                       r'|\{\{কেন্দ্র\|\{\{x-larger\|' + t + r'\}\}\}\}'
                       r'|' + KC_HEADER + r'\{\{কেন্দ্র\|\{\{xx-larger\|' + t + r'\}\}\}\}\s*' + KC_ORNAMENT
                       + r'\s*\{\{কেন্দ্র\|\{\{x-larger\|(?P<h>' + HEADING_TEXT[1:-1] + r')\}\}\}\}\s*' + KC_ORNAMENT
-                      + r'|\{\{কেন্দ্র\|\{\{xx-larger\|' + t + r'\}\}\}\})')
+                      + r'|\{\{কেন্দ্র\|\{\{xx-larger\|' + t + r'\}\}\}\}'
+                      # Visva-Bharati Galpaguchchha: the bold extra-large centred title
+                      + r"|\{\{কেন্দ্র\|\{\{xx-larger\|'''" + t + r"'''\}\}\}\})")
 
 
 def _title_removed(match):

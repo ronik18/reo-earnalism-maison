@@ -30,6 +30,24 @@ The Bengali sources contain typos. The translator rendered what was clearly mean
 
 Smaller single-word typo corrections (spelling) are in each translator report and were all resolved to the reading the context requires.
 
+## Kabuliwala (12 December 2026, packet built)
+
+| Bengali | English title | Packet | Paragraphs |
+|---|---|---|---|
+| কাবুলিওয়ালা | The Kabuliwala | `library/intake/kabuliwala-en` | 69 |
+
+Bengali packet `library/intake/kabuliwala` comes from validated (level 4) Wikisource scan pages ১৮৮-১৯৮ of the Visva-Bharati গল্পগুচ্ছ, first volume (new edition 1353 BS, reprint 1357 BS); the earlier legacy-library text (`production/intake/kabuliwala`, 67 paragraphs) lacked two paragraphs (Rahamat's question to the bride, and Rahamat sinking down after she leaves) and is superseded. Both clearance drafts are DRAFT_PENDING_OWNER_APPROVAL; neither is on the Monday page yet (no database was reachable from the build session, so `queue_intake_packets` must queue them on the server).
+
+Where a human should look first (1-based):
+
+- **p25-p28, p38-p40, p64:** Rahamat's broken Bengali rendered as light broken English ("you not ever go", "Me, I beat father-in-law!", "Khokhi, you going to your father-in-law's house?"); the dialect level is an editor's call.
+- **p23:** the হাতি/হাঁতি nasal-sign pun is only partly kept ("Haanti").
+- **p44, p63:** কৈলাসবাসিনী/আনন্দময়ী and "ক্ষুদ্র পার্বতী" (Durga/Parvati double senses) partly lost.
+- **p52:** খুনী kept as "murderer" though p36 and p41 describe a stabbing.
+- **p66:** "আট বৎসরে" (eight years) against p41's "some years"; both kept as written.
+- **p37:** a stray "...।" at the end of the source paragraph was left out.
+- Typo readings: p8, p15, p29, p34, p43, p47 (each resolved to the reading the context requires).
+
 ## Still needed per title
 
 1. A cover (owner instruction of 25 Nov: design like the present covers); the cost in ElevenLabs credits is measured on the first cover.
