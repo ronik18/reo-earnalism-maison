@@ -8041,7 +8041,11 @@ def cmd_touchup(args):
         raise Stop(f"job id {job_id!r} is not new or not lowercase letters, digits and hyphens",
                    "Pass a new --job-id")
     items = _touchup_items(rec, t, spec)
+    crops = {s["key"]: s["crop"] for s in spec["items"] if isinstance(s, dict) and "crop" in s}
     sid = spec.get("scene")   # a scene-bound touch-up: its pick is the shot's still (as a clip-touchup is adopted)
+    if sid is not None and crops:   # a crop changes the frame (a Short's portrait still); the film keeps its own
+        raise Stop("a touch-up with a crop cannot be bound to a scene: it would put a cropped frame in the film",
+                   "Drop \"scene\" from the spec (a crop is a Short's still, picked by job)")
     if sid is not None:
         if not isinstance(sid, str) or not sid:
             raise Stop("touchup \"scene\" must be a scene id", "Fix the spec")
@@ -8080,10 +8084,13 @@ def cmd_touchup(args):
                 source, path = path.relative_to(rec.root).as_posix(), fsrc
             with Image.open(path) as im:
                 img = np.asarray(im.convert("RGB"))
+            crop = crops.get(key)
             try:
-                edited, mask = touchup.apply(img, ops, rec.root)
+                edited, mask = touchup.apply(img, ops, rec.root, crop=crop)
             except ValueError as e:
-                raise Stop(f"touchup {key!r}: {e}", "Fix the item's ops") from None
+                raise Stop(f"touchup {key!r}: {e}", "Fix the item's ops or crop") from None
+            if crop is not None and ops is None:
+                ops = []
             Image.fromarray(edited, "RGB").save(stage / "out" / f"{key}--c1.png")
             Image.fromarray(mask, "L").save(stage / "out" / f"{key}--mask.png")
             rows.append({"key": key, "source_job": job, "source_kind": kind, "source_file": name,
@@ -8092,7 +8099,7 @@ def cmd_touchup(args):
                              "source_frame": frame, "source_frame_file": f"jobs/{job_id}/{fsrc.name}",
                              "source_frame_sha256": sha256_file(fsrc),
                              "frame_decoder": "ffmpeg select=eq(n,N), lossless PNG"}),
-                         "ops": ops,
+                         "ops": ops, **({} if crop is None else {"crop": crop}),
                          "licence": lic, "candidate": f"touchup/{job_id}/{key}--c1.png",
                          "candidate_sha256": sha256_file(stage / "out" / f"{key}--c1.png"),
                          "mask": f"touchup/{job_id}/{key}--mask.png",
@@ -8129,7 +8136,8 @@ def cmd_touchup(args):
             # model provenance of the verified source (I2); no "gate": a touch-up has no gate verdict of its own
             prov = {"model": {"repo": r["licence"]["model"]}} if r["licence"] else {}
             arts.append(rec.add_artifact("touchup", rec.root / r["candidate"],
-                                         {**meta, **src, **prov, "ops": r["ops"]}))
+                                         {**meta, **src, **prov, "ops": r["ops"],
+                                          **({"crop": r["crop"]} if "crop" in r else {})}))
             arts.append(rec.add_artifact("touchup_mask", rec.root / r["mask"], {**meta, **src}))
         for a, want in zip(arts, [h for r in rows for h in (r["candidate_sha256"], r["mask_sha256"])]):
             if a["sha256"] != want:

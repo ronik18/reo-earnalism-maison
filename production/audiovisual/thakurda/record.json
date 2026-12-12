@@ -334872,6 +334872,198 @@
       },
       "path": "picks/edit-thakurda-shorts-b2-portrait.pick-1.json",
       "sha256": "ad4c17b8ac9a664ed1a90dc6db83214d64727569ddc0c1588264ad1b7dad5e4c"
+    },
+    {
+      "bytes": 3180,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-shorts-b-crops",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-shorts-b-crops/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-shorts-b-crops/touchup-manifest.json",
+      "sha256": "09c083fee9f7422244329de1a2baf87b4074ce06f14f44c4a7912afc00deaa31"
+    },
+    {
+      "bytes": 1236,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-shorts-b-crops",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-shorts-b-crops/touchup.json",
+      "sha256": "1e6739856aa2dae0ad4e5467cc325b2976ff8dc9c1e9ac0435b05804a0baf7a1"
+    },
+    {
+      "bytes": 526375,
+      "kind": "touchup",
+      "meta": {
+        "crop": {
+          "box": [
+            494,
+            0,
+            926,
+            768
+          ],
+          "size": [
+            720,
+            1280
+          ]
+        },
+        "engine": "opencv",
+        "job_id": "touchup-shorts-b-crops",
+        "job_kind": "touchup",
+        "key": "f01s023-4",
+        "model": {
+          "repo": "black-forest-labs/FLUX.1-schnell"
+        },
+        "opencv": "5.1.0",
+        "ops": [],
+        "source": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+        "source_sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f"
+      },
+      "path": "touchup/touchup-shorts-b-crops/f01s023-4--c1.png",
+      "sha256": "b4f9bad7fba36991280c052912a378d0b0e37055460b8664d727769267a24a19"
+    },
+    {
+      "bytes": 974,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-shorts-b-crops",
+        "job_kind": "touchup",
+        "key": "f01s023-4",
+        "opencv": "5.1.0",
+        "source": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+        "source_sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f"
+      },
+      "path": "touchup/touchup-shorts-b-crops/f01s023-4--mask.png",
+      "sha256": "2773a7be018e530c9a5c1ba9a252cdc3688591ea65da146725d7793b7f31665b"
+    },
+    {
+      "bytes": 641858,
+      "kind": "touchup",
+      "meta": {
+        "crop": {
+          "box": [
+            570,
+            38,
+            956,
+            726
+          ],
+          "note": "inside the still's baked letterbox",
+          "size": [
+            720,
+            1280
+          ]
+        },
+        "engine": "opencv",
+        "job_id": "touchup-shorts-b-crops",
+        "job_kind": "touchup",
+        "key": "f01s023-6",
+        "model": {
+          "repo": "black-forest-labs/FLUX.1-schnell"
+        },
+        "opencv": "5.1.0",
+        "ops": [],
+        "source": "stills/stills-ed96d9b7-c4of4/f01s023-6--c1.png",
+        "source_sha256": "42673706e1fcbdc1a13243eeff24b34647e145e143ccf6a1273ccdc31adb156a"
+      },
+      "path": "touchup/touchup-shorts-b-crops/f01s023-6--c1.png",
+      "sha256": "e943027e7497639a5a476940b96f0aa84aa43e84338fb24fdfc9a10c767d0386"
+    },
+    {
+      "bytes": 974,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-shorts-b-crops",
+        "job_kind": "touchup",
+        "key": "f01s023-6",
+        "opencv": "5.1.0",
+        "source": "stills/stills-ed96d9b7-c4of4/f01s023-6--c1.png",
+        "source_sha256": "42673706e1fcbdc1a13243eeff24b34647e145e143ccf6a1273ccdc31adb156a"
+      },
+      "path": "touchup/touchup-shorts-b-crops/f01s023-6--mask.png",
+      "sha256": "2773a7be018e530c9a5c1ba9a252cdc3688591ea65da146725d7793b7f31665b"
+    },
+    {
+      "bytes": 556083,
+      "kind": "touchup",
+      "meta": {
+        "crop": {
+          "box": [
+            516,
+            0,
+            948,
+            768
+          ],
+          "size": [
+            720,
+            1280
+          ]
+        },
+        "engine": "opencv",
+        "job_id": "touchup-shorts-b-crops",
+        "job_kind": "touchup",
+        "key": "f01s023-13",
+        "model": {
+          "repo": "black-forest-labs/FLUX.1-schnell"
+        },
+        "opencv": "5.1.0",
+        "ops": [],
+        "source": "stills/stills-thakurda-continuity/f01s023-13--c1.png",
+        "source_sha256": "56aabd1b3601359c3c99ee9c679c2b1791f5da826d74593a56e6637a18c49670"
+      },
+      "path": "touchup/touchup-shorts-b-crops/f01s023-13--c1.png",
+      "sha256": "11325ac97db05ad384586021debaa4527e6da562a75cd25996e3ff40a5ca66b3"
+    },
+    {
+      "bytes": 974,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-shorts-b-crops",
+        "job_kind": "touchup",
+        "key": "f01s023-13",
+        "opencv": "5.1.0",
+        "source": "stills/stills-thakurda-continuity/f01s023-13--c1.png",
+        "source_sha256": "56aabd1b3601359c3c99ee9c679c2b1791f5da826d74593a56e6637a18c49670"
+      },
+      "path": "touchup/touchup-shorts-b-crops/f01s023-13--mask.png",
+      "sha256": "2773a7be018e530c9a5c1ba9a252cdc3688591ea65da146725d7793b7f31665b"
+    },
+    {
+      "bytes": 653,
+      "kind": "stills_pick",
+      "meta": {
+        "choices": {
+          "f01s023-13": {
+            "candidate": 1,
+            "file": "touchup/touchup-shorts-b-crops/f01s023-13--c1.png",
+            "sha256": "11325ac97db05ad384586021debaa4527e6da562a75cd25996e3ff40a5ca66b3"
+          },
+          "f01s023-4": {
+            "candidate": 1,
+            "file": "touchup/touchup-shorts-b-crops/f01s023-4--c1.png",
+            "sha256": "b4f9bad7fba36991280c052912a378d0b0e37055460b8664d727769267a24a19"
+          },
+          "f01s023-6": {
+            "candidate": 1,
+            "file": "touchup/touchup-shorts-b-crops/f01s023-6--c1.png",
+            "sha256": "e943027e7497639a5a476940b96f0aa84aa43e84338fb24fdfc9a10c767d0386"
+          }
+        },
+        "job_id": "touchup-shorts-b-crops",
+        "version": 1
+      },
+      "path": "picks/touchup-shorts-b-crops.pick-1.json",
+      "sha256": "0f52ce7db8e509d37a69c62bbb705c9d69aa29bd3c3c8c1f5cebe8626e2c374b"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -362634,6 +362826,52 @@
           "f01s023-15": 1
         },
         "job_id": "edit-thakurda-shorts-b2-portrait",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-12T12:13:07.869094+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-shorts-b-crops",
+        "kind": "touchup",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-12T12:13:10.300415+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-shorts-b-crops/f01s023-4--c1.png",
+          "touchup/touchup-shorts-b-crops/f01s023-4--mask.png",
+          "touchup/touchup-shorts-b-crops/f01s023-6--c1.png",
+          "touchup/touchup-shorts-b-crops/f01s023-6--mask.png",
+          "touchup/touchup-shorts-b-crops/f01s023-13--c1.png",
+          "touchup/touchup-shorts-b-crops/f01s023-13--mask.png"
+        ],
+        "job_id": "touchup-shorts-b-crops",
+        "kind": "touchup",
+        "manifest_sha256": "09c083fee9f7422244329de1a2baf87b4074ce06f14f44c4a7912afc00deaa31",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-12T12:13:37.343515+00:00",
+      "detail": {
+        "choices": {
+          "f01s023-13": 1,
+          "f01s023-4": 1,
+          "f01s023-6": 1
+        },
+        "job_id": "touchup-shorts-b-crops",
         "version": 1
       },
       "result": "recorded",

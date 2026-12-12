@@ -127,6 +127,13 @@ Colab, no randomness. Install with `pip install -r software/requirements-touchup
   `grow` px) or `line` (`line` [x0, y0, x1, y1] + `width`: a stick, wire or pole). `feather` (default 3 px) blends each edit inside its box; every pixel outside all
   boxes stays byte-identical. Hues are degrees (h0 > h1 wraps through red), `sat_min` is chroma
   0-1. `recolor` keeps lightness; `"lightness": "shade"` lifts to the target and keeps folds.
+- Crop (12 Dec 2026): an item may add `"crop": {"box": [x0, y0, x1, y1], "size": [720, 1280]}`
+  and leave `ops` out. After any ops, the box is cut out and scaled with Lanczos to the size; the
+  box's aspect must match the size within 1%, and the scale may not exceed 4x. Use it for a Short's
+  9:16 subject crop of a close-up that will not outpaint (an outpaint pads a close-up with blur).
+  A crop is never scene-bound: it is a Short's still, picked by job (`pick --job <ID>`), and the
+  film keeps its landscape still. Check the crop at size: the face whole, both eyes inside the frame,
+  and no baked letterbox band. An extreme close-up whose crop loses an eye becomes a pan or a cut.
 - Output: `touchup/<ID>/<key>--c1.png` plus `<key>--mask.png`; the record holds the spec, the ops
   and the sha256 of every source and output. Open both at full size: the defect must be gone,
   the repair invisible (no smear, seam or colour patch) and faces intact. Then `pick --job <ID>`;

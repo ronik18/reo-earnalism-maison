@@ -1,0 +1,63 @@
+{
+  "items": [
+    {
+      "crop": {
+        "box": [
+          494,
+          0,
+          926,
+          768
+        ],
+        "size": [
+          720,
+          1280
+        ]
+      },
+      "key": "f01s023-4",
+      "source": {
+        "file": "f01s023-4--c1.png",
+        "job": "stills-ed96d9b7-c4of4"
+      }
+    },
+    {
+      "crop": {
+        "box": [
+          570,
+          38,
+          956,
+          726
+        ],
+        "note": "inside the still's baked letterbox",
+        "size": [
+          720,
+          1280
+        ]
+      },
+      "key": "f01s023-6",
+      "source": {
+        "file": "f01s023-6--c1.png",
+        "job": "stills-ed96d9b7-c4of4"
+      }
+    },
+    {
+      "crop": {
+        "box": [
+          516,
+          0,
+          948,
+          768
+        ],
+        "size": [
+          720,
+          1280
+        ]
+      },
+      "key": "f01s023-13",
+      "source": {
+        "file": "f01s023-13--c1.png",
+        "job": "stills-thakurda-continuity"
+      }
+    }
+  ],
+  "note": "Short B 9:16 subject crops (12 Dec 2026): shots 4, 6 and 13 failed the portrait outpaint (unpainted blurred pads), so each is cropped from its landscape source still. No scene: the film keeps its landscape stills."
+}

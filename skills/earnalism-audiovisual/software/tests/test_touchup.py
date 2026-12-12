@@ -177,6 +177,54 @@ class TouchupOps(unittest.TestCase):
             self.assertIn(words, str(caught.exception), bad)
 
 
+
+class CropTests(unittest.TestCase):
+    """12 Dec 2026: a close-up that will not outpaint to 9:16 is cropped from its source still instead
+    (a subject crop, scaled with Lanczos), recorded and pickable like any touch-up."""
+
+    def test_crop_cuts_the_box_and_scales_it_to_the_size(self):
+        img = canvas(320, 180)
+        img[0:180, 100:101] = (255, 0, 0)   # a red line at the crop's left edge
+        out, mask = touchup.apply(img, [], crop={"box": [100, 0, 201, 180], "size": [90, 160]})
+        self.assertEqual(out.shape, (160, 90, 3))
+        self.assertEqual(mask.shape, (160, 90))
+        self.assertGreater(int(out[80, 0, 0]), 200)   # the left edge is the box's left column
+        self.assertFalse(mask.any())   # a crop alone repaints nothing
+
+    def test_ops_run_on_the_full_still_before_the_crop(self):
+        img = canvas(320, 180)
+        img[50:56, 140:146] = (220, 20, 30)
+        ops = [{"op": "inpaint", "box": [135, 45, 151, 61], "radius": 5}]
+        out, mask = touchup.apply(img, ops, crop={"box": [100, 0, 201, 180], "size": [101, 180]})
+        self.assertEqual(out.shape, (180, 101, 3))
+        self.assertGreater(int(out[52, 42, 1]), 150)   # the red dot (green 20) is gone in the crop
+        self.assertTrue(mask[52, 42] > 0)
+
+    def test_crop_is_deterministic(self):
+        img = canvas(320, 180)
+        c = {"box": [100, 0, 201, 180], "size": [90, 160]}
+        self.assertTrue(np.array_equal(touchup.apply(img, None, crop=c)[0], touchup.apply(img, None, crop=c)[0]))
+
+    def test_bad_crops_are_refused(self):
+        img = canvas(320, 180)
+        for bad, words in (
+                ({"box": [100, 0, 201, 180]}, "size"),
+                ({"box": [100, 0, 201], "size": [90, 160]}, "box"),
+                ({"box": [100, 0, 400, 180], "size": [90, 160]}, "not inside"),
+                ({"box": [100, 0, 281, 180], "size": [90, 160]}, "aspect"),
+                ({"box": [100, 0, 201, 180], "size": [0, 160]}, "size"),
+                ({"box": [100, 0, 201, 180], "size": [900, 1600]}, "upscale"),
+                ({"box": [100, 0, 201, 180], "size": [90, 160], "mode": "x"}, "unknown"),
+                ("box", "crop")):
+            with self.assertRaises(ValueError, msg=bad) as caught:
+                touchup.apply(img, [], crop=bad)
+            self.assertIn(words, str(caught.exception), bad)
+
+    def test_no_ops_and_no_crop_is_refused(self):
+        with self.assertRaises(ValueError):
+            touchup.apply(canvas(), [])
+
+
 def run(*argv):
     out = io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
@@ -320,6 +368,37 @@ class TouchupCli(CliTests):
         self.assertEqual(names, sorted(f"{sc['scene_id']}-1.png" for sc in scenes))
         self.assertEqual((merged / f"{first}.png").read_bytes(),
                          (self.root / "touchup" / job / f"{first}--c1.png").read_bytes())
+
+
+    def test_a_crop_item_files_a_portrait_candidate_and_records_the_crop(self):
+        scenes, first, second, base, retouch = self.ready()
+        crop = {"box": [100, 0, 201, 180], "size": [90, 160]}
+        code, out = self.touch([{"key": first, "source": {"job": retouch, "file": f"{first}--c1.png"},
+                                 "crop": crop}])
+        self.assertEqual(code, 0, out)
+        folder = self.root / "touchup" / "touchup-film-01"
+        with Image.open(folder / f"{first}--c1.png") as im:
+            self.assertEqual(im.size, (90, 160))
+        with Image.open(folder / f"{first}--mask.png") as im:
+            self.assertEqual(im.size, (90, 160))
+        manifest = json.loads((self.root / "jobs" / "touchup-film-01" / "touchup-manifest.json").read_text())
+        self.assertEqual(manifest["items"][0]["crop"], crop)
+        self.assertEqual(manifest["items"][0]["ops"], [])
+        art = next(a for a in Record.load(self.root).data["artifacts"]
+                   if a["kind"] == "touchup" and a["meta"].get("job_id") == "touchup-film-01")
+        self.assertEqual(art["meta"]["crop"], crop)
+
+    def test_a_crop_cannot_be_bound_to_a_scene(self):
+        scenes, first, second, base, retouch = self.ready()
+        path = self.d / "touchup.json"
+        path.write_text(json.dumps({"scene": scenes[0]["scene_id"], "items": [
+            {"key": first, "source": {"job": retouch, "file": f"{first}--c1.png"},
+             "crop": {"box": [100, 0, 201, 180], "size": [90, 160]}}]}), encoding="utf-8")
+        before = (self.root / "record.json").read_text()
+        code, out = run("touchup", "--root", self.root, "--film", 1, "--spec", path, "--job-id", "touchup-film-01")
+        self.assertEqual(code, 2, out)
+        self.assertIn("crop", out)
+        self.assertEqual((self.root / "record.json").read_text(), before)
 
     def test_status_lists_the_touchup_job_as_imported(self):
         scenes, first, second, base, retouch = self.ready()

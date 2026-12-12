@@ -23,6 +23,11 @@ pixels outside every box stay byte-identical. Hues are degrees 0-360 (h0 > h1 wr
 red); saturation (chroma: max - min channel) and lightness are 0-1. recolor keeps each
 pixel's Lab lightness by default; "lightness": "shade" puts the target's lightness under the pixels' own shading instead (a
 coloured sari edge to white without leaving a grey stripe).
+
+An item may also carry "crop": {"box": [x0, y0, x1, y1], "size": [w, h]} (12 Dec 2026): after its ops (which may
+then be empty) the box is cut out and scaled with Lanczos to w x h, for a 9:16 subject crop of a close-up that will
+not outpaint. The box's aspect must match the size's within 1%, and the scale may not exceed 4x. The mask is cropped
+and scaled the same way (nearest).
 """
 from pathlib import Path
 
@@ -39,6 +44,9 @@ RADIUS = (3, 15)
 FEATHER = (0, 20)
 DEFAULT_FEATHER = 3
 MAX_OPS = 40
+CROP_MAX_SCALE = 4.0
+CROP_ASPECT_TOL = 0.01
+CROP_MAX_SIDE = 4096
 _OP_KEYS = {"inpaint": {"radius", "method"}, "recolor": {"from", "to", "lightness"},
             "fill": {"sample"}, "clone": {"from"}, "bridge": {"slope"}, "patch": {"file", "sha256"}}
 _COMMON = {"op", "box", "mask", "target", "tol", "grow", "feather", "line", "width", "note"}
@@ -71,11 +79,44 @@ def _hex(v, what):
         raise ValueError(f"{what} must be a #RRGGBB colour, not {v!r}") from None
 
 
-def validate_ops(ops, size) -> list:
+def validate_crop(crop, size) -> dict:
+    """Check an item's crop {"box": [x0, y0, x1, y1], "size": [w, h]} against an image size (w, h)."""
+    w, h = size
+    if not isinstance(crop, dict):
+        raise ValueError('crop must be {"box": [x0, y0, x1, y1], "size": [w, h]}')
+    extra = set(crop) - {"box", "size", "note"}
+    if extra:
+        raise ValueError(f"crop: unknown field(s) {', '.join(sorted(extra))}")
+    box, out = crop.get("box"), crop.get("size")
+    if not (isinstance(box, list) and len(box) == 4 and all(_int(v) for v in box)):
+        raise ValueError("crop box must be [x0, y0, x1, y1] integers")
+    x0, y0, x1, y1 = box
+    if not (0 <= x0 < x1 <= w and 0 <= y0 < y1 <= h):
+        raise ValueError(f"crop box {box} is not inside the {w}x{h} image")
+    if not (isinstance(out, list) and len(out) == 2 and all(_int(v) and 0 < v <= CROP_MAX_SIDE for v in out)):
+        raise ValueError(f"crop size must be [w, h] integers from 1 to {CROP_MAX_SIDE}")
+    bw, bh = x1 - x0, y1 - y0
+    if abs((bw / bh) / (out[0] / out[1]) - 1) > CROP_ASPECT_TOL:
+        raise ValueError(f"crop box {bw}x{bh} does not have the aspect of size {out[0]}x{out[1]} "
+                         f"(within {CROP_ASPECT_TOL:.0%})")
+    if out[0] / bw > CROP_MAX_SCALE:
+        raise ValueError(f"crop box {bw}x{bh} would upscale more than {CROP_MAX_SCALE:g}x to {out[0]}x{out[1]}")
+    return crop
+
+
+def _crop(arr: np.ndarray, crop, resample) -> np.ndarray:
+    from PIL import Image
+    x0, y0, x1, y1 = crop["box"]
+    im = Image.fromarray(np.ascontiguousarray(arr[y0:y1, x0:x1]))
+    return np.asarray(im.resize(tuple(crop["size"]), resample))
+
+
+def validate_ops(ops, size, allow_empty=False) -> list:
     """Check an op list against an image size (w, h); returns the ops unchanged or raises."""
     w, h = size
-    if not isinstance(ops, list) or not 1 <= len(ops) <= MAX_OPS:
-        raise ValueError(f"ops must be a list of 1 to {MAX_OPS} ops")
+    low = 0 if allow_empty else 1
+    if not isinstance(ops, list) or not low <= len(ops) <= MAX_OPS:
+        raise ValueError(f"ops must be a list of {low} to {MAX_OPS} ops")
     for i, op in enumerate(ops):
         where = f"op {i + 1}"
         if not isinstance(op, dict) or op.get("op") not in OPS:
@@ -308,15 +349,20 @@ def _bridge(img, op) -> np.ndarray:
     return out
 
 
-def apply(img: np.ndarray, ops: list, root=None):
+def apply(img: np.ndarray, ops: list, root=None, crop=None):
     """Apply ops in order to an RGB uint8 image; returns (edited image, mask uint8 0-255).
 
     Each op reads the result of the ops before it. The mask is the maximum feathered weight
-    of every op (review only; it never enters the film)."""
+    of every op (review only; it never enters the film). With a crop, the ops may be empty
+    (or None) and both results are then cut to the crop box and scaled to its size."""
     _need_cv2()
     if img.dtype != np.uint8 or img.ndim != 3 or img.shape[2] != 3:
         raise ValueError("touchup works on RGB uint8 images")
-    validate_ops(ops, (img.shape[1], img.shape[0]))
+    size = (img.shape[1], img.shape[0])
+    if crop is not None:
+        validate_crop(crop, size)
+        ops = [] if ops is None else ops
+    validate_ops(ops, size, allow_empty=crop is not None)
     out = np.ascontiguousarray(img.copy())
     weight = np.zeros(img.shape[:2], np.float32)
     for op in ops:
@@ -332,4 +378,8 @@ def apply(img: np.ndarray, ops: list, root=None):
         region = np.where(a > 0, np.clip(np.rint(mixed), 0, 255), cur).astype(np.uint8)
         out[y0:y1, x0:x1] = region
         weight[y0:y1, x0:x1] = np.maximum(weight[y0:y1, x0:x1], a[..., 0])
-    return out, np.rint(weight * 255).astype(np.uint8)
+    mask = np.rint(weight * 255).astype(np.uint8)
+    if crop is not None:
+        from PIL import Image
+        return _crop(out, crop, Image.LANCZOS), _crop(mask, crop, Image.NEAREST)
+    return out, mask
