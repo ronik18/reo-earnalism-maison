@@ -250,6 +250,83 @@
       },
       "result": "run_finished",
       "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:50:32.015296+00:00",
+      "detail": {
+        "by": "the owner (choice made in chat 12 Dec 2026, recorded by Claude)",
+        "chosen": "classic-literature",
+        "pack": "classic-literature",
+        "pack_sha256": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+        "proposal_sha256": "99139c69b37b5265707153d11011e88ef45ef60d3bf0c6231d91f3f9b83c6ac2",
+        "quote": "classic-literature (Recommended)",
+        "slot": "treatment",
+        "style_pack_sha256": "8b4f5daffe7eea4b19f8ae9aa796fba1cff585bd1bbf9703d60e2310535c31ca"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:50:37.984907+00:00",
+      "detail": {
+        "jid": "c9ec4a5abfa44c53a6207be5be32e1a7",
+        "mode": "real",
+        "run_id": "ce9d8cf5ac55"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:50:38.025600+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "cast"
+        ],
+        "jid": "82fe1e30577e42568d83fe9fee9ff484",
+        "run_id": "ce9d8cf5ac55",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:50:38.032156+00:00",
+      "detail": {
+        "bound": {
+          "cast": null,
+          "plan": "3d56a9a05adcfa57eccf1e55fa622484d3ecf5d031f452c8eb84da60f2fbd05e",
+          "roster": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+          "style_pack": "add9a66d6b7d83ed6cb4879c0ce21b6e5f6e0418db3f1402331f960b7118221e"
+        },
+        "jid": "31f48faf975a439398cf8c6232d59b9b",
+        "sha256": "4862c1e3b2412b6db9577591b601af9d5a26133237621a24b37295a019b65b56",
+        "slot": "cast"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:50:38.033313+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "111e1ee8e9a04cf09b50819701ca62a2",
+        "run_id": "ce9d8cf5ac55",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-12T08:50:38.072900+00:00",
+      "detail": {
+        "jid": "a3e91b3913b040119b8122744cdf6d49",
+        "run_id": "ce9d8cf5ac55",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
     }
   ],
   "ledger": "../allowance-ledger.json",

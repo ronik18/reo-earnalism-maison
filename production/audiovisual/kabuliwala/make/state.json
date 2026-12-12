@@ -37,20 +37,26 @@
     }
   },
   "inputs": {
-    "cast": null,
+    "cast": {
+      "path": "make/inputs/cast.json",
+      "schema": "eav.cast-proposal/1",
+      "sha256": "4862c1e3b2412b6db9577591b601af9d5a26133237621a24b37295a019b65b56",
+      "status": "proposed",
+      "version": "1"
+    },
     "score_arc": null,
     "style_pack": {
       "path": "make/inputs/style-pack.json",
       "schema": "eav.style-pack-choice/1",
       "sha256": "8b4f5daffe7eea4b19f8ae9aa796fba1cff585bd1bbf9703d60e2310535c31ca",
-      "status": "proposed",
+      "status": "confirmed",
       "version": "1"
     },
     "treatment": {
       "path": "make/inputs/treatment.json",
       "schema": "eav.treatment/1",
       "sha256": "99139c69b37b5265707153d11011e88ef45ef60d3bf0c6231d91f3f9b83c6ac2",
-      "status": "proposed",
+      "status": "confirmed",
       "version": "1"
     }
   },
@@ -68,9 +74,9 @@
     "complete": false,
     "decided_sha256": null,
     "path": "make/quote.json",
-    "sha256": "fcfbc5cec3a7d97d100122f79f6284fae2200e60fb81031ca61a5a153d2f0a4f"
+    "sha256": "1e77fef358025fb673b12f7621f29f5697cc05a263e48501546207d0b17271b6"
   },
-  "run_id": "6d12acbf2ed4",
+  "run_id": "ce9d8cf5ac55",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
@@ -122,9 +128,9 @@
       "status": "pending"
     },
     "quote": {
-      "at": "2026-12-12T08:49:48.749543+00:00",
-      "attempts": 1,
-      "run_id": "6d12acbf2ed4",
+      "at": "2026-12-12T08:50:38.033313+00:00",
+      "attempts": 2,
+      "run_id": "ce9d8cf5ac55",
       "status": "waiting"
     },
     "source": {
@@ -147,11 +153,11 @@
     }
   },
   "title_slug": "kabuliwala",
-  "updated_at": "2026-12-12T08:49:48.788877+00:00",
+  "updated_at": "2026-12-12T08:50:38.064524+00:00",
   "waiting": {
     "gate": null,
-    "input": "treatment",
-    "next": "The owner confirms the treatment and its style pack in one step: make proposes no style pack (none cleared the margin), so the owner chooses one; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot treatment+style_pack, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot treatment+style_pack --record --sha 8fe045551263e89bde1ee09baaf4134aeb793d6a238d17b63a25011d5798d450 --by <owner> --quote \"<the owner's words>\" --choose <classic-literature|fable|history|interview-prep|political-history-documentary|science-explainer>",
+    "input": "cast",
+    "next": "The owner confirms the cast: make proposes bn: narrator narrator; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot cast, then owner runs: python3 -m eav.cli make-confirm --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala --slot cast --record --sha 4862c1e3b2412b6db9577591b601af9d5a26133237621a24b37295a019b65b56 --by <owner> --quote \"<the owner's words>\"",
     "on": "owner",
     "stage": "quote"
   }

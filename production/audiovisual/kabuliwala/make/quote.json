@@ -43,13 +43,17 @@
     }
   ],
   "inputs": {
-    "cast": null,
+    "cast": {
+      "confirmed": false,
+      "sha256": "4862c1e3b2412b6db9577591b601af9d5a26133237621a24b37295a019b65b56",
+      "voices": []
+    },
     "score": null,
     "style_pack": {
-      "confirmed": false,
-      "id": null,
-      "sha256": null,
-      "version": null
+      "confirmed": true,
+      "id": "classic-literature",
+      "sha256": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+      "version": "1"
     }
   },
   "langs": [
@@ -81,7 +85,7 @@
   },
   "month": "2026-12",
   "schema": "eav.make-quote/1",
-  "sha256": "fcfbc5cec3a7d97d100122f79f6284fae2200e60fb81031ca61a5a153d2f0a4f",
+  "sha256": "1e77fef358025fb673b12f7621f29f5697cc05a263e48501546207d0b17271b6",
   "source_sha256": "97e670cf1084b7be37f2a1dcf0eab55a5e48be5eee127d7091fb49e212c9d871",
   "title_slug": "kabuliwala",
   "wall_hours": 0.4
