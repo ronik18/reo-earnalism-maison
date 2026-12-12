@@ -443,15 +443,12 @@ def assemble(plan, timing, stills_dir, mixed_audio, logo: Path, end_card: Path,
         "-loop", "1", "-framerate", str(FPS), "-t", f"{END_CARD_S:.3f}", "-i", str(end_card)]
     args += ["-i", str(logo), *end_input, "-i", str(mixed_audio)]
     lh = int(lw * LOGO_ASPECT)
-    gx, gy = W - mg - lw // 2, mg + lh // 2  # the lockup's centre
-    glow_png = Path(tempfile.mkdtemp()) / "logo-glow.png"
-    glow = _logo_glow(lw, lh)
-    glow.save(glow_png)
+    box = _logo_glow_parts(W, H, lw, lh, mg, tempfile.mkdtemp())
+    glow_png = box[0]
     args += ["-loop", "1", "-framerate", str(FPS), "-i", str(glow_png)]
     graph.append(f"[{base}:v]scale={lw}:-1[lg]")
-    # A soft oval of ivory light under the lockup, fading into the scene (never a box).
-    graph.append(f"[{cur}][{base + 3}:v]overlay=x={gx - glow.width // 2}:y={gy - glow.height // 2}"
-                 f":format=auto:shortest=1[lit]")
+    # A soft oval of light under the lockup, fading into the scene (never a box); lighten-only, luma-only.
+    graph += _logo_glow_graph(cur, base + 3, "lit", box)
     graph.append(f"[lit][lg]overlay=x=W-w-{mg}:y={mg}:format=auto,fps={FPS},"
                  f"trim=0:{total:.3f},setpts=PTS-STARTPTS[main]")
     graph.append(f"[{base + 1}:v]trim=0:{END_CARD_S:.3f},setpts=PTS-STARTPTS,"
@@ -478,19 +475,52 @@ def assemble(plan, timing, stills_dir, mixed_audio, logo: Path, end_card: Path,
 
 
 def _logo_glow(lw: int, lh: int):
-    """Owner 2026-11-24: lighten the scene behind the lockup. A Gaussian oval of warm ivory,
-    strongest at the lockup's centre and fading to nothing well before the image edge, so
-    there is no rectangle, plate or feathered box (earnalism-video EDITORIAL_PRESENTATION)."""
+    """Owner 2026-11-24: lighten the scene behind the lockup. The strength map of that light: a Gaussian oval,
+    strongest at the lockup's centre and fading to nothing well before the image edge, so there is no rectangle,
+    plate or feathered box (earnalism-video EDITORIAL_PRESENTATION). A greyscale ("L") image, 255 = full strength."""
     import numpy as np
     from PIL import Image
     gw, gh = max(4, 4 * lw), max(4, int(2.2 * lw))
     rx, ry = 0.8 * lw, 1.4 * lh
     y, x = np.mgrid[0:gh, 0:gw]
     a = GLOW_ALPHA * np.exp(-(((x - gw / 2) / rx) ** 2 + ((y - gh / 2) / ry) ** 2))
-    rgba = np.zeros((gh, gw, 4), np.uint8)
-    rgba[..., :3] = GLOW_RGB
-    rgba[..., 3] = np.round(a * 255).astype(np.uint8)
-    return Image.fromarray(rgba, "RGBA")
+    return Image.fromarray(np.round(a * 255).astype(np.uint8), "L")
+
+
+def _glow_luma() -> int:
+    """The limited-range (BT.709) luma of the ivory the light lifts the scene towards."""
+    r, g, b = GLOW_RGB
+    return round(16 + 219 * (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255)
+
+
+def _logo_glow_parts(W: int, H: int, lw: int, lh: int, mg: int, work: Path):
+    """The light behind the lockup as a lighten-only, luma-only lift (critique round 4, 12 Dec 2026: the old
+    50 % ivory overlay mixed ivory INTO bright frames and read as a grey smoky scrim behind the logo at 1172 and
+    1490 s). Each pixel's luma rises towards the ivory's luma by the oval's strength, never falls, and its colour
+    (U, V) is untouched, so a frame already as bright as ivory is left exactly as it was and no tint or veil is
+    added; dark frames still get the soft light the owner asked for. Returns (mask_png, x0, y0, w, h): the oval
+    cropped to the frame (even box, for 4:2:0) and saved to `work`."""
+    glow = _logo_glow(lw, lh)
+    cx, cy = W - mg - lw // 2, mg + lh // 2   # the lockup's centre
+    gx0, gy0 = cx - glow.width // 2, cy - glow.height // 2
+    x0, y0 = max(0, gx0) // 2 * 2, max(0, gy0) // 2 * 2
+    x1, y1 = min(W, gx0 + glow.width) // 2 * 2, min(H, gy0 + glow.height) // 2 * 2
+    mask = glow.crop((x0 - gx0, y0 - gy0, x1 - gx0, y1 - gy0))
+    png = Path(work) / "logo-glow.png"
+    mask.save(png)
+    return png, x0, y0, x1 - x0, y1 - y0
+
+
+def _logo_glow_graph(src: str, mask_idx: int, out: str, box) -> list:
+    """Filtergraph lines that apply the lighten-only light of `_logo_glow_parts` to stream [src] (mask = input
+    `mask_idx`, a looped greyscale PNG) and label the result [out]; it ends with [src]."""
+    _, x0, y0, w, h = box
+    return [f"[{src}]split=2[glm][glr]",
+            f"[glr]crop={w}:{h}:{x0}:{y0},format=yuv420p,split=2[glb][glc]",
+            f"[glc]lutyuv=y='max(val,{_glow_luma()})'[gll]",
+            f"[{mask_idx}:v]scale=in_range=full:out_range=full,format=yuv420p[glk]",
+            "[glb][gll][glk]maskedmerge=planes=1[glo]",
+            f"[glm][glo]overlay=x={x0}:y={y0}:format=auto:shortest=1[{out}]"]
 
 
 def _audio_graph(mixed_idx, end_idx, total, end_s, ceiling_db=None, gain_db=0.0, shape=None):
@@ -1167,13 +1197,11 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
     if logo is not None:
         lw, mg = int(W * LOGO_WIDTH_FRAC), int(W * LOGO_MARGIN_FRAC)
         lh = int(lw * LOGO_ASPECT)
-        glow = _logo_glow(lw, lh)
-        glow_png = Path(tempfile.mkdtemp()) / "logo-glow.png"
-        glow.save(glow_png)
+        box = _logo_glow_parts(W, H, lw, lh, mg, tempfile.mkdtemp())
+        glow_png = box[0]
         args += ["-i", str(logo), "-loop", "1", "-framerate", str(fps), "-i", str(glow_png)]
         graph.append(f"[{nxt}:v]scale={lw}:-1[lg]")
-        graph.append(f"[{cur}][{nxt + 1}:v]overlay=x={W - mg - lw // 2 - glow.width // 2}"
-                     f":y={mg + lh // 2 - glow.height // 2}:format=auto:shortest=1[lit]")
+        graph += _logo_glow_graph(cur, nxt + 1, "lit", box)
         graph.append(f"[lit][lg]overlay=x=W-w-{mg}:y={mg}:format=auto,format=yuv420p[lgo]")
         cur, nxt = "lgo", nxt + 2
     if fade_f:   # faded at 16 bits and rounded once (see card()), so every frame of the fade moves evenly
