@@ -1,0 +1,17 @@
+{
+  "colab_units": 0.0,
+  "gpu": "A100-80GB",
+  "inputs": {
+    "bytes": 3837491,
+    "key": "media/sha256/42/42266695b120ea86cc54bad2baac4cdda273739aae0b66037e50c77cfa885c08.zip",
+    "sha256": "42266695b120ea86cc54bad2baac4cdda273739aae0b66037e50c77cfa885c08"
+  },
+  "job_id": "edit-thakurda-f01s023-identity",
+  "pending_run_id": "edit-thakurda-f01s023-identity#1",
+  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-f01s023-identity/run-1/",
+  "requested_at": "2026-12-12T09:35:57+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "requested",
+  "title_root": "production/audiovisual/thakurda",
+  "worst_case_usd": 6.9394
+}

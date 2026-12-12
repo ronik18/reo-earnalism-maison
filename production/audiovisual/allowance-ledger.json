@@ -5423,6 +5423,21 @@
     "root": "kabuliwala"
   },
   {
+    "job_id": "edit-thakurda-f01s023-identity",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 5.7787500000000005,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 5.7787500000000005,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-12T09:35:57+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -7443,6 +7458,14 @@
         "at": "2026-12-12T08:58:04+00:00",
         "status": "ok",
         "settled_at": "2026-12-12T09:04:51.576919+00:00"
+      },
+      {
+        "run_id": "edit-thakurda-f01s023-identity#1",
+        "job_id": "edit-thakurda-f01s023-identity",
+        "usd": 6.939400000000001,
+        "seconds": 0.0,
+        "at": "2026-12-12T09:35:57+00:00",
+        "status": "pending"
       }
     ]
   }
