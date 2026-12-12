@@ -1,0 +1,1355 @@
+{
+  "cast_sha256": null,
+  "cast_voices_sha256": null,
+  "cps": 14.0,
+  "edition_id": "x-text-kabuliwala-en",
+  "frames": [
+    {
+      "chars": 14,
+      "frame": "title",
+      "take_id": "frame-title",
+      "text": "The Kabuliwala",
+      "voice": "narrator"
+    },
+    {
+      "chars": 19,
+      "frame": "author",
+      "take_id": "frame-author",
+      "text": "Rabindranath Tagore",
+      "voice": "narrator"
+    },
+    {
+      "chars": 8,
+      "frame": "closing",
+      "take_id": "frame-closing",
+      "text": "The End.",
+      "voice": "narrator"
+    }
+  ],
+  "job_draft": "narration-elevenlabs-9d3c32c4",
+  "language": "en",
+  "max_s": 45.0,
+  "min_s": 20.0,
+  "model": "eleven_v3",
+  "roster_sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+  "schema": "eav.takes-plan/1",
+  "source_revision": "r-a24eeed2c6bb81c5",
+  "source_sha256": "9852a452f16100bd3961b2d02f0f6ba1107c10c54053c4608496885fed099047",
+  "takes": [
+    {
+      "chars": 478,
+      "est_s": 34.1,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s001",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s001-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s001-t01",
+      "text": "The Kabuliwala\n\nMy little daughter Mini, who is five years old, cannot go a moment without talking. Having been born into the world, she spent only a single year learning language, and since then, for as long as she is awake, she does not waste one moment in silence. Her mother often scolds her and shuts her mouth, but I cannot do that. When Mini is quiet she looks so unnatural that I cannot bear it for long. And so my conversations with her go on with a certain enthusiasm.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 532,
+      "est_s": 38.0,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s002",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s002-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s002-t01",
+      "text": "One morning I had just set my hand to the seventeenth chapter of my novel when Mini came in and began at once, \"Baba, Ramdayal the doorkeeper was calling a crow a kauwa. He doesn't know anything. Does he?\"\n\nBefore I could set about instructing her on the variety of languages in the world, she had arrived at her second subject. \"Look, Baba, Bhola was saying that an elephant up in the sky sprays water out of its trunk, and that's why it rains. Oh my, the nonsense Bhola can talk! He's always chattering, chattering day and night.\"",
+      "voice": "narrator"
+    },
+    {
+      "chars": 527,
+      "est_s": 37.6,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s003",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s003-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s003-t01",
+      "text": "Without waiting in the least for my opinion on this, she suddenly asked, \"Baba, what is Ma to you?\"\n\nTo myself I said, \"Sister-in-law\"; aloud I said, \"Mini, go and play with Bhola. I have work to do just now.\"\n\nThen she sat down beside my writing table, at my feet, and began playing 'agdum bagdum' with her two knees and her hands, chanting at top speed. In my seventeenth chapter Pratapsingha, with Kanchanmala, was at that moment leaping on a dark night from the high window of the prison into the waters of the river below.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 562,
+      "est_s": 40.1,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s004",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s004-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s004-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s004-t01",
+      "text": "My room is beside the road. Suddenly Mini left her game of agdum bagdum, ran to the window and began shouting, \"Kabuliwala, O Kabuliwala!\"\n\nA tall Kabuliwala, in loose, dirty clothes, a turban on his head, a bag over his shoulder and a few boxes of grapes in his hand, was walking slowly along the road. It is hard to say what feelings the sight of him stirred in my jewel of a daughter; she began calling out to him breathlessly. I thought, now a nuisance with a bag on its shoulder will turn up at any moment, and my seventeenth chapter will never be finished.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 362,
+      "est_s": 25.9,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s005",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s005-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s005-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s005-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s005-t01",
+      "text": "But the moment the Kabuliwala, at Mini's shouts, turned his face with a smile and began to come towards our house, she fled breathlessly into the inner apartments, and not a trace of her was to be seen. In her mind there was something like a blind belief that if one searched inside that bag, two or three living human children like herself might be found there.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 430,
+      "est_s": 30.7,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s006",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s006-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s006-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s006-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s006-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s006-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s006-t01",
+      "text": "Meanwhile the Kabuliwala came up, salaamed me with a smile and stood waiting. I thought that although the situation of Pratapsingha and Kanchanmala was extremely critical, still it would not be right to call the man into the house and then not buy something from him.\n\nSomething was bought. After that we fell to talking of this and that. The talk turned to frontier policy, with Abdur Rahman, the Russians, the English and so on.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 479,
+      "est_s": 34.2,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s007",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s007-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s007-t01",
+      "text": "At last, as he got up to go, he asked, \"Babu, where has your larki gone?\"\n\nMeaning to break Mini's groundless fear, I had her called out from the inner apartments. She pressed close against me and stood casting suspicious glances at the Kabuli's face and at his bag. The Kabuli took raisins and apricots out of his bag and held them out to her, but she would not take them on any account, and stayed clinging to my knee with doubled suspicion. So passed their first acquaintance.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 428,
+      "est_s": 30.6,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s008",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s008-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s008-t01",
+      "text": "Some days later, one morning, as I was going out of the house on some business, I saw my daughter sitting on the bench near the door, talking without a stop, while the Kabuliwala sat at her feet listening with a smiling face, and now and then, as the talk required, gave his own opinions too in a hybrid Bengali. In all the experience of her five years of life Mini had never, apart from her father, found so patient a listener.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 298,
+      "est_s": 21.3,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s008",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s008-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s008-t02",
+      "text": "I saw too that the little end of her sari was full of almonds and raisins. I said to the Kabuliwala, \"Why have you given her all this? Don't give her any more like that.\" And taking a half-rupee from my pocket I gave it to him. He accepted the half-rupee without hesitation and put it into his bag.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 379,
+      "est_s": 27.1,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s009",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s009-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s009-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s009-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s009-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s009-t01",
+      "text": "When I came back home I found that a full sixteen annas' worth of trouble had broken out over that half-rupee.\n\nMini's mother was holding up a white, shining, round object and asking Mini in a scolding voice, \"Where did you get this half-rupee?\"\n\nMini was saying, \"The Kabuliwala gave it to me.\"\n\nHer mother was saying, \"Why did you go and take a half-rupee from the Kabuliwala?\"",
+      "voice": "narrator"
+    },
+    {
+      "chars": 375,
+      "est_s": 26.8,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s010",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s010-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s010-t01",
+      "text": "Mini, on the verge of tears, said, \"I didn't ask for it, he gave it himself.\"\n\nI came and rescued Mini from her impending peril and took her outside.\n\nI learned that this was not Mini's second meeting with the Kabuliwala; in the meantime he had been coming almost every day and, bribing her with pistachios and almonds, had won over a good part of Mini's small, greedy heart.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 291,
+      "est_s": 20.8,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s011",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s011-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s011-t01",
+      "text": "I saw that between these two friends a few set phrases and jokes were current. For instance, as soon as she saw Rahamat my daughter would ask, laughing, \"Kabuliwala, O Kabuliwala, what's in that bag of yours?\"\n\nRahamat, adding an unnecessary nasal sound, would answer with a laugh, \"Haanti.\"",
+      "voice": "narrator"
+    },
+    {
+      "chars": 284,
+      "est_s": 20.3,
+      "join_before": "\n\n",
+      "role": "narrator",
+      "scene": "f01s011",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s011-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s011-t02",
+      "text": "That is, the subtle point of his joke was that there was an elephant inside his bag. One cannot say it was very subtle, yet both of them found this joke quite amusing, and on those autumn mornings I too enjoyed seeing the simple laughter of a child grown up and a child not yet grown.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 559,
+      "est_s": 39.9,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s012",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s012-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s012-t01",
+      "text": "There was one more saying current between them. Rahamat would say to Mini, \"Khokhi, you not ever go to your father-in-law's house!\"\n\nA girl of a Bengali household knows the word 'father-in-law's house' from the day she is born, but as we were people of a somewhat modern sort, our little girl had not been taught about her father-in-law's house. So she could not clearly understand Rahamat's request; yet to keep quiet without giving some answer or other was utterly against her nature, and she would ask him back, \"Will you go to your father-in-law's house?\"",
+      "voice": "narrator"
+    },
+    {
+      "chars": 458,
+      "est_s": 32.7,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s013",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s013-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s013-t01",
+      "text": "Rahamat, brandishing an enormous fat fist at an imaginary father-in-law, would say, \"Me, I beat father-in-law!\"\n\nHearing this, Mini would laugh and laugh, picturing the sorry plight of some unknown creature called a father-in-law.\n\nIt is now the bright season of autumn. In ancient times it was in this season that kings set out to conquer the world. I have never gone anywhere away from Calcutta, but for that very reason my mind wanders all over the world.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 363,
+      "est_s": 25.9,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s013",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s013-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s013-t02",
+      "text": "It is as if I were a perpetual exile in my corner of the house; my heart always aches for the world outside. As soon as I hear the name of some foreign land my spirit races off to it; and in the same way, as soon as I see a foreigner, a picture rises in my mind of a hut among rivers, mountains and forests, and a joyful, free way of life wakes in my imagination.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 278,
+      "est_s": 19.9,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s014",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s014-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-002"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s014-t01",
+      "text": "On the other hand I am by nature so rooted, like a plant, that if I try even once to leave my little corner it is as if a thunderbolt fell on my head. So, sitting in the morning at the table in my small room and talking with this Kabuli, I could do a good deal of my travelling.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 421,
+      "est_s": 30.1,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s014",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s014-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s014-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s014-t02",
+      "text": "On either side, high mountain ranges, rugged, impassable, scorched and red; between them a narrow desert road; a line of laden camels moving along; turbaned merchants and travellers, some on camels, some on foot, some with spears in their hands, some with old-fashioned flintlock guns. The Kabuli would talk of his homeland in broken Bengali, in a voice deep as rumbling cloud, and this picture would pass before my eyes.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 423,
+      "est_s": 30.2,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s015",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s015-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s015-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s015-t01",
+      "text": "Mini's mother is a person of a very fearful temperament. As soon as she hears a noise in the street it seems to her that all the drunkards in the world are rushing towards our house in particular. That this world is everywhere full of thieves, dacoits, drunkards, snakes, tigers, malaria, caterpillars, cockroaches and goras is a terror that has not left her mind, even after living in the world so long (not so very long).",
+      "voice": "narrator"
+    },
+    {
+      "chars": 388,
+      "est_s": 27.7,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s016",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s016-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s016-t01",
+      "text": "About Rahamat the Kabuliwala she was not entirely free of doubt. She asked me again and again to keep a special watch on him. When I tried to laugh her suspicions away, she put a few questions to me one after another: \"Are children never stolen? Is the slave trade not practised in the land of Kabul? Is it altogether impossible for a huge Kabuli to steal a small child and carry it off?\"",
+      "voice": "narrator"
+    },
+    {
+      "chars": 500,
+      "est_s": 35.7,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s017",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s017-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s017-t01",
+      "text": "I had to admit that the thing was not impossible, only unbelievable. The power of belief is not equal in everyone, and so the fear stayed in my wife's mind. But for all that, I could not forbid Rahamat to come to our house when he had done nothing wrong.\n\nEvery year, about the middle of the month of Magh, Rahamat goes home to his own country. At this time he is very busy collecting all the money owed to him. He has to go round from house to house, but still he comes once to show himself to Mini.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 335,
+      "est_s": 23.9,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s017",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s017-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-008"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s017-009"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s017-t02",
+      "text": "Seeing them, it really seems as if some conspiracy were going on between the two of them. On a day when he cannot come in the morning, I find he has come in the evening; and to see that tall man in his loose, baggy shirt and pyjamas, laden with his bags, in a corner of the room in the dark, does really give one a sudden stab of fear.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 400,
+      "est_s": 28.6,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s018",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s018-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s018-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s018-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s018-t01",
+      "text": "But when I see Mini come running, laughing and calling 'Kabuliwala, O Kabuliwala', and the old simple jokes going on between the two friends so unequal in age, my whole heart is gladdened.\n\nOne morning I was sitting in my small room correcting proof sheets. Winter, before taking its leave, had turned bitterly sharp these last two or three days, and everyone all around was shivering and chattering.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 336,
+      "est_s": 24.0,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s018",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s018-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s018-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s018-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s018-t02",
+      "text": "The morning sun had come through the window and fallen on my feet under the table, and that bit of warmth felt very sweet. It was perhaps eight o'clock; the early walkers, mufflers wrapped round their heads and necks, had finished their morning strolls and nearly all gone back home. Just then a great commotion was heard in the street.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 551,
+      "est_s": 39.4,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s019",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s019-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s019-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s019-t01",
+      "text": "I looked out and saw two constables bringing our Rahamat along, bound, and a band of curious boys following behind. There were bloodstains on Rahamat's clothes, and in the hand of one of the constables was a bloodstained knife. I went out of the door and stopped the constable, and asked what the matter was.\n\nHearing part of it from him and part from Rahamat, I learned that a neighbour of ours owed Rahamat a little for a Rampuri shawl; he had falsely denied the debt, and in the course of quarrelling over it Rahamat had stabbed him with his knife.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 357,
+      "est_s": 25.5,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s020",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s020-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s020-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s020-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s020-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s020-t01",
+      "text": "Rahamat was hurling all kinds of unspeakable abuse at the liar when Mini came out of the house, calling, 'Kabuliwala, O Kabuliwala.'\n\nIn a moment Rahamat's face lit up with a merry smile. There was no bag on his shoulder today, so their usual talk about the bag could not take place. Mini asked him straight out, \"Will you go to your father-in-law's house?\"",
+      "voice": "narrator"
+    },
+    {
+      "chars": 508,
+      "est_s": 36.3,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s021",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s021-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s021-t01",
+      "text": "Rahamat laughed and said, \"That is where I go now.\"\n\nSeeing that the answer did not make Mini laugh, he held up his hands and said, \"Father-in-law I would have beaten, but what to do? Hands are tied.\"\n\nFor the crime of grievous wounding, Rahamat was sentenced to some years' imprisonment.\n\nI more or less forgot about him. While we sat at home passing day after day in our daily work as we always had, it never even crossed our minds how a free man of the mountains was passing the years within prison walls.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 410,
+      "est_s": 29.3,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s022",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s022-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s022-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s022-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s022-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s022-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s022-t01",
+      "text": "And as for fickle-hearted Mini, even her father must admit that her conduct was most shameful. She calmly forgot her old friend and first struck up a friendship with Nabi the groom. Then, as she grew older, girl companions gathered round her one by one in place of male ones. Why, now she is no longer to be seen even in her father's writing room. I am, in a manner of speaking, not on speaking terms with her.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 564,
+      "est_s": 40.3,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s023",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s023-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s023-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s023-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s023-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s023-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s023-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s023-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s023-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s023-t01",
+      "text": "Many years went by. Another autumn has come. My Mini's marriage has been arranged. Her wedding will take place during the Puja holidays. Along with the goddess who dwells on Kailash, the joyful one of my house will leave her father's home in darkness and set out for her husband's house.\n\nThe morning has dawned very beautiful. After the rains, the newly washed sunlight of autumn has taken on a colour like pure gold melted with borax. Even on the crumbling, untidy, crowded houses in the lanes of Calcutta, the glow of this sunshine has spread a rare loveliness.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 344,
+      "est_s": 24.6,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s024",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s024-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s024-t01",
+      "text": "In my house today the shehnai has been playing since before the night was over. It is as if that pipe were weeping as it played, from within the bones of the cage of my breast. In the plaintive raga Bhairavi it is spreading the pain of my coming separation, along with the autumn sunshine, over the whole wide world. Today is my Mini's wedding.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 382,
+      "est_s": 27.3,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s025",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s025-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s025-t01",
+      "text": "Since morning there has been a great commotion, people coming and going. In the courtyard an awning is being put up on bamboo poles; in room after room and on the verandas there is the clink and clatter of chandeliers being hung; there is no end to the shouting and calling.\n\nI was sitting in my writing room going over the accounts when Rahamat came in, salaamed and stood waiting.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 463,
+      "est_s": 33.1,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s026",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s026-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s026-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s026-t01",
+      "text": "At first I could not recognise him. He had no bag, he did not have his long hair, his body had not the vigour it had before. At last, seeing his smile, I recognised him.\n\nI said, \"Well, Rahamat, when did you come?\"\n\nHe said, \"I was released from jail yesterday evening.\"\n\nThe words jarred on my ear. I had never seen a murderer face to face; seeing him, my whole heart seemed to shrink. I began to wish that on this auspicious day the man would go away from here.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 283,
+      "est_s": 20.2,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s027",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s027-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s027-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s027-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s027-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s027-t01",
+      "text": "I said to him, \"There is a ceremony at our house today, and I am rather busy. Go away for today.\"\n\nHearing this, he at once made to leave, but at the door he hesitated a little and said, \"May I not see Khokhi just once?\"\n\nHe must have believed that Mini was still the same as before.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 405,
+      "est_s": 28.9,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s027",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s027-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s027-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s027-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s027-t02",
+      "text": "It was as if he had imagined that Mini would come running again as before, calling 'Kabuliwala, O Kabuliwala', and that there would be no break at all in their old, most amusing banter. Why, remembering their old friendship, he had even brought a box of grapes and a few raisins and almonds in a paper packet, begged and gathered, I suppose, from some fellow countryman; he no longer had a bag of his own.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 319,
+      "est_s": 22.8,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s028",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s028-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s028-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s028-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s028-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s028-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s028-t01",
+      "text": "I said, \"There is a ceremony at home today; no one can be seen today.\"\n\nHe seemed a little hurt. He stood silent and looked once steadily into my face, then, saying \"Babu, salaam,\" went out of the door.\n\nI felt a kind of pang in my heart. I was thinking of calling him back when I saw him coming back of his own accord.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 446,
+      "est_s": 31.9,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s029",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s029-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s029-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s029-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s029-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s029-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s029-t01",
+      "text": "Coming up, he said, \"I brought these grapes and a few raisins and almonds for Khokhi. Please give them to her.\"\n\nWhen I took them and made to pay for them, he suddenly gripped my hand and said, \"You are very kind, I will remember it always, but do not give me money. Babu, just as you have a larki, so in my country I too have a larki. Thinking of her little face, I bring a little dried fruit in my hand for your Khokhi; I do not come to trade.\"",
+      "voice": "narrator"
+    },
+    {
+      "chars": 262,
+      "est_s": 18.7,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s030",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s030-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s030-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s030-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s030-t01",
+      "text": "Saying this, he slipped his hand inside his huge loose shirt and from somewhere near his breast took out a scrap of dirty paper. With great care he unfolded it and spread it out with both hands on my table.\n\nI saw that on the paper was the print of a small hand.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 369,
+      "est_s": 26.4,
+      "join_before": " ",
+      "role": "narrator",
+      "scene": "f01s030",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s030-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s030-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s030-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s030-t02",
+      "text": "Not a photograph, not an oil painting: someone had smeared a little lampblack on the hand and taken its mark on the paper. Holding this little keepsake of his daughter against his breast, Rahamat comes every year to sell dried fruit in the streets of Calcutta, as if the touch of that soft, tiny child's hand kept nectar flowing in his vast heart, pining in separation.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 587,
+      "est_s": 41.9,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s031",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s031-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s031-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s031-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s031-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s031-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s031-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s031-t01",
+      "text": "Seeing it, my eyes filled with tears. I forgot then that he was a Kabuli dried-fruit seller and I a Bengali of good family; I understood then that he was what I was, and I was what he was; he was a father and I was a father. That handprint of his little Parvati, who lived in her mountain home, brought my own Mini to my mind. At once I sent for her from the inner apartments. There were many objections to this in the inner apartments, but I would not listen to any of them. Mini, dressed as a bride, in red silk, with sandal paste drawn on her forehead, came shyly and stood before me.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 454,
+      "est_s": 32.4,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s032",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s032-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s032-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s032-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s032-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s032-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s032-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s032-t01",
+      "text": "Seeing her, the Kabuliwala was taken aback at first and could not get their old talk going. At last he laughed and said, \"Khokhi, you going to your father-in-law's house?\"\n\nMini now understands the meaning of 'father-in-law's house'; she could no longer answer as she used to. Hearing Rahamat's question, she flushed red with shame and stood with her face turned away. I remembered the day Mini had first met the Kabuliwala. My heart felt a kind of ache.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 547,
+      "est_s": 39.1,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s033",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s033-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s033-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s033-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s033-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s033-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s033-t01",
+      "text": "When Mini had gone, Rahamat heaved a deep sigh and sank down on the floor. He suddenly understood clearly that his own daughter too had grown up like this in the meantime, and that with her too he would have to get acquainted all over again; he would never find her again just as she had been before. And who knew what had become of her in these eight years? In the morning, amid the gentle rays of the autumn sun, the shehnai began to play, and Rahamat, sitting in a lane of Calcutta, began to see a vision of the desert mountains of Afghanistan.",
+      "voice": "narrator"
+    },
+    {
+      "chars": 500,
+      "est_s": 35.7,
+      "join_before": "",
+      "role": "narrator",
+      "scene": "f01s034",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s034-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s034-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s034-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s034-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s034-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s034-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s034-t01",
+      "text": "I took a banknote and gave it to him. I said, \"Rahamat, go back to your country, to your daughter; may the joy of your meeting bring blessing to my Mini.\"\n\nHaving given away this money, I had to cut one or two items of the festivities out of the accounts. I could not light the electric lights as I had planned, the band from the Fort did not come either, and the women in the inner apartments expressed great displeasure; but my happy celebration shone bright in an auspicious light.\n\nAgrahayan 1299",
+      "voice": "narrator"
+    }
+  ],
+  "target": "film-01",
+  "title_slug": "kabuliwala-en",
+  "voices": {
+    "narrator": {
+      "settings": {},
+      "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+      "voice_name": "Magellan - Deep Documentary Narrator"
+    }
+  }
+}

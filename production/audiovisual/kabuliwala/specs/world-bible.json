@@ -23,7 +23,16 @@
       "description": "Mini, the narrator's five-year-old daughter, a ceaseless chatterbox, first afraid of the Kabuliwala's bag, then his fast friend (scenes f01s001-f01s017)",
       "appearance": "Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, black hair in two short plaits tied with red thread, a small faded marigold-yellow cotton sari with a narrow red border, its end over one shoulder, two thin red glass bangles",
       "anchor": "anchor-mini-1 (laughing, standing), anchor-mini-2 (suspicious, half hidden behind her father's knee)",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/kabuliwala/stills/stills-a5e8d8f7/anchor-mini-1--c1.png",
+        "sha256": "12a560a927bdced4d60b1f71d786c77d4ff5da8477aeea55731f43bafe2c61fb",
+        "face_box": [
+          588,
+          235,
+          283,
+          276
+        ]
+      },
       "seed_family": "1100 series",
       "anchor_wear": "a sari end tucked and slipping"
     },
@@ -32,7 +41,16 @@
       "description": "Mini about eight years later on her wedding morning, shy, grown, understanding at last what 'going to the father-in-law's house' means (f01s025-f01s026 only)",
       "appearance": "Mini, a slender Bengali girl dressed as a bride, a gentle oval face with lowered eyes, a red silk wedding sari with a gold border, its end drawn over her head, a curved row of small white sandal-paste dots above the brows, thin gold bangles",
       "anchor": "anchor-mini-bride-1 (standing shyly, face turned away)",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/kabuliwala/stills/stills-a5e8d8f7/anchor-mini-bride-1--c3.png",
+        "sha256": "1fd1dd1f7f0b71ea64ebd27844e4c84bf8af82995035085bd2a5b89613732657",
+        "face_box": [
+          506,
+          155,
+          279,
+          309
+        ]
+      },
       "seed_family": "1200 series",
       "depiction": "see depiction_rules.mini_bride; owner decided 12 Dec 2026: the text's age, decorous framing"
     },
@@ -42,7 +60,16 @@
       "appearance": "Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a long loose off-white shirt, wide trousers, a brown wool waistcoat",
       "appearance_props": "a large striped brown-and-ochre woven cloth bag on a strap over his left shoulder; in f01s004 two or three small plain wooden grape boxes in one hand; in winter (f01s014-f01s017) a brown woollen shawl over the shoulders",
       "anchor": "anchor-rahamat-1 (smiling, bag on shoulder), anchor-rahamat-2 (seated on the ground, laughing)",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/kabuliwala/stills/stills-a5e8d8f7/anchor-rahamat-1--c1.png",
+        "sha256": "6f64465fb82c501ed6f5c96cc11393b8f2ec7fde314fe9e14f4b851974a2212e",
+        "face_box": [
+          509,
+          143,
+          214,
+          240
+        ]
+      },
       "seed_family": "2100 series",
       "anchor_wear": "a turban with several visible wound layers and a hanging end; a waistcoat with worn, softened edges; the bag visibly heavy and pulling its strap"
     },
@@ -52,7 +79,16 @@
       "appearance": "Rahamat, a gaunt 48-year-old Afghan man, a lined sun-browned face with a gentle tired smile, a short grey-streaked beard, cropped hair under a small plain off-white turban, a faded loose off-white shirt and loose trousers, a thin grey shawl",
       "appearance_props": "empty-handed at first; then a small plain wooden box of grapes and a twist of brown paper with raisins and almonds (f01s022-f01s024); the folded handprint paper from inside his shirt (f01s024-f01s025)",
       "anchor": "anchor-rahamat-after-1 (standing at the study door, smiling)",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/kabuliwala/stills/stills-a5e8d8f7/anchor-rahamat-after-1--c1.png",
+        "sha256": "790c1d6fa37a07bbcdba1ed9f669deb1a589182fad81bbf402a575c0ec0b1f5d",
+        "face_box": [
+          583,
+          105,
+          244,
+          285
+        ]
+      },
       "seed_family": "2200 series",
       "identity_note": "The identity gate compares rahamat_after with its own anchor only, never with rahamat: the text says the narrator could not recognise him."
     },
@@ -63,7 +99,16 @@
       "appearance_later": "the narrator, a 43-year-old Bengali writer, a calm oval face, a neat black moustache with grey at the temples, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over one shoulder",
       "later_when": "the wedding scenes f01s019-f01s028",
       "anchor": "anchor-narrator-1 (at his writing table), anchor-narrator-2 (the later look)",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/kabuliwala/stills/stills-a5e8d8f7/anchor-narrator-1--c1.png",
+        "sha256": "7717cea99511a428ee9756d901cf79bb782a6c851fdcefa61e1490ada70b8691",
+        "face_box": [
+          586,
+          117,
+          209,
+          274
+        ]
+      },
       "seed_family": "3100 series",
       "anchor_wear": "a shawl falling from one shoulder"
     },
@@ -72,7 +117,16 @@
       "description": "Mini's mother, a fearful soul who suspects every street noise and every stranger; scolds Mini over the half-rupee (f01s008) and asks whether a Kabuli might steal a child (f01s013); in the wedding scenes she is the inner apartments' objection, heard of rather than seen",
       "appearance": "Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, white conch-shell and red bangles",
       "anchor": "anchor-mother-1",
-      "anchor_file": null,
+      "anchor_file": {
+        "path": "production/audiovisual/kabuliwala/stills/stills-a5e8d8f7/anchor-mother-1--c2.png",
+        "sha256": "7a4c6d381ae3936e5f08ea5b9c74b368943a0b7fe894ed9885b8928c0f062bfe",
+        "face_box": [
+          635,
+          121,
+          203,
+          264
+        ]
+      },
       "seed_family": "4100 series"
     },
     "constables": {

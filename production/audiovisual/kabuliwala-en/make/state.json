@@ -2,14 +2,22 @@
   "edition_id": "x-text-kabuliwala-en",
   "gates": {
     "G1": {
-      "evidence": null,
+      "evidence": {
+        "at": "2026-12-12T09:13:04.745460+00:00",
+        "result": "source_adapted",
+        "stage": "make"
+      },
       "standing": false,
-      "status": "waiting"
+      "status": "passed"
     },
     "G2": {
-      "evidence": null,
+      "evidence": {
+        "at": "2026-12-12T09:14:40.981117+00:00",
+        "result": "quote_decided",
+        "stage": "make"
+      },
       "standing": false,
-      "status": "open"
+      "status": "passed"
     },
     "G3": {
       "evidence": null,
@@ -33,10 +41,34 @@
     }
   },
   "inputs": {
-    "cast": null,
-    "score_arc": null,
-    "style_pack": null,
-    "treatment": null
+    "cast": {
+      "path": "make/inputs/cast.json",
+      "schema": "eav.cast-proposal/1",
+      "sha256": "60eb0342a37baa5c2a2756b42dcab4162da6ba53d4086a8bd238536b9832c4f6",
+      "status": "confirmed",
+      "version": "1"
+    },
+    "score_arc": {
+      "path": "make/inputs/score-arc.json",
+      "schema": "eav.score-arc/1",
+      "sha256": "200a0b603d2e1f2f5f94922a901d3faba3aa967c026c6726a454d9018fa12f95",
+      "status": "confirmed",
+      "version": "1"
+    },
+    "style_pack": {
+      "path": "make/inputs/style-pack.json",
+      "schema": "eav.style-pack-choice/1",
+      "sha256": "8ac1b506d23d4e83d916edc78d99f0dcb96749a74de69dc01d7172c5649736ed",
+      "status": "confirmed",
+      "version": "1"
+    },
+    "treatment": {
+      "path": "make/inputs/treatment.json",
+      "schema": "eav.treatment/1",
+      "sha256": "7b87d93f6a1090fe4c1c205d4874018192efe115a62bcf072ffae9cf8553e273",
+      "status": "confirmed",
+      "version": "1"
+    }
   },
   "langs": [
     {
@@ -47,12 +79,27 @@
     }
   ],
   "mode": "real",
-  "quote": null,
-  "run_id": "e2d4931cea77",
+  "narration": {
+    "en": {
+      "action": "await",
+      "job": null,
+      "order": 1,
+      "round": 1,
+      "score": null
+    }
+  },
+  "quote": {
+    "basis": "provisional",
+    "complete": false,
+    "decided_sha256": "a76e28dc8e35a16f36dd5083626cbc0bb71050d873e8482b7918bef786f74664",
+    "path": "make/quote.json",
+    "sha256": "a76e28dc8e35a16f36dd5083626cbc0bb71050d873e8482b7918bef786f74664"
+  },
+  "run_id": "4d2dc75bad9f",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
-      "evidence_path": null,
+      "evidence_path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/make/rights/kabuliwala-en.json",
       "id": "text",
       "input_path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/input/kabuliwala.en.md",
       "input_sha256": "a24eeed2c6bb81c51ab14c324a6c490e3dd674fbb11382e686860f614bb61782",
@@ -60,14 +107,14 @@
     },
     "kind": "text",
     "language": "en",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/input/kabuliwala.en.md",
+    "path": "source.json",
     "rights": {
-      "basis": null,
-      "public_domain_evidence": false
+      "basis": "public_domain",
+      "public_domain_evidence": true
     },
-    "sha256": "a24eeed2c6bb81c51ab14c324a6c490e3dd674fbb11382e686860f614bb61782"
+    "sha256": "7fe60a594faff65bf77d423e5402fcc412bdf28ce2bf3d598b6311185847a749"
   },
-  "stage": "source",
+  "stage": "narration",
   "stages": {
     "film": {
       "at": null,
@@ -76,22 +123,22 @@
       "status": "pending"
     },
     "init": {
-      "at": null,
-      "attempts": 0,
-      "run_id": null,
-      "status": "pending"
+      "at": "2026-12-12T09:13:04.746837+00:00",
+      "attempts": 1,
+      "run_id": "cb92750542b0",
+      "status": "done"
     },
     "narration": {
-      "at": null,
-      "attempts": 0,
-      "run_id": null,
-      "status": "pending"
+      "at": "2026-12-12T09:14:41.783461+00:00",
+      "attempts": 2,
+      "run_id": "4d2dc75bad9f",
+      "status": "waiting"
     },
     "plan": {
-      "at": null,
-      "attempts": 0,
-      "run_id": null,
-      "status": "pending"
+      "at": "2026-12-12T09:13:05.057272+00:00",
+      "attempts": 1,
+      "run_id": "cb92750542b0",
+      "status": "done"
     },
     "publish": {
       "at": null,
@@ -100,16 +147,16 @@
       "status": "pending"
     },
     "quote": {
-      "at": null,
-      "attempts": 0,
-      "run_id": null,
-      "status": "pending"
+      "at": "2026-12-12T09:14:35.599644+00:00",
+      "attempts": 3,
+      "run_id": "840e348429f1",
+      "status": "done"
     },
     "source": {
       "at": null,
       "attempts": 0,
       "run_id": null,
-      "status": "waiting"
+      "status": "done"
     },
     "voice_listen": {
       "at": null,
@@ -125,11 +172,11 @@
     }
   },
   "title_slug": "kabuliwala-en",
-  "updated_at": "2026-12-12T09:03:15.727993+00:00",
+  "updated_at": "2026-12-12T09:14:41.824487+00:00",
   "waiting": {
-    "gate": "G1",
-    "next": "The owner writes the rights evidence as an eav.source-rights/1 file at /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/make/rights/kabuliwala-en.json (basis, by, quote, at, input_sha256 a24eeed2c6bb81c51ab14c324a6c490e3dd674fbb11382e686860f614bb61782, a status for every region IN, US, GB, SG, PH, TH, the evidence files; see references/sources.md), then re-run python3 -m eav.cli make /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/input/kabuliwala.en.md --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en --langs en --slug kabuliwala-en --source-lang en --rights /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/make/rights/kabuliwala-en.json; make never writes it or infers a basis (no rights evidence: the owner writes an eav.source-rights/1 file and passes it with --rights (see references/sources.md))",
-    "on": "owner",
-    "stage": "source"
+    "gate": null,
+    "next": "Root (the integration line) voices order make/narration/order-001.json (45 take(s), at most 20341 credits): python3 -m eav.cli eleven reserve --ledger <elevenlabs-ledger.json> --plan /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/make/narration/takes-film-01/takes-plan.json --scripts <scripts> --remaining <credits left> --order /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/make/narration/order-001.json; then issue, generate and settle each take, and python3 -m eav.cli import-take film-01 --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en --manifest /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/make/narration/takes-film-01/takes-plan.json --scripts <scripts> --audio <audio> --engine elevenlabs --model eleven_v3 --eleven-ledger <elevenlabs-ledger.json>. make never reserves, issues, settles or imports",
+    "on": "root",
+    "stage": "narration"
   }
 }
