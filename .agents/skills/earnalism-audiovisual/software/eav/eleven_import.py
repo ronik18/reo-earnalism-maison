@@ -23,6 +23,12 @@ confirmed on 30 Nov 2026:
 - A redo (`--redo-of <job>`) is a NEW job `<job>-u<k>`: the takes in --audio whose file differs from the one in
   use are the redone takes; the units holding their pieces are rebuilt (with the pieces in use for the rest) and
   each is recorded as narration/unit_replaced, so _replacements, _redo_history and the three-round cap apply.
+- A retimed take (owner feedback of 12 Dec 2026, a pause the owner asked for at a word boundary, $0): in a redo, a
+  `<take_id>.wav` with `<take_id>.retime.json` (schema eav.take-retime/1: take_id, source_audio_sha256, plan
+  [[start_s, end_s, target_s], ...], why) is the take in use re-timed by eav.retime.retime with exactly that plan
+  (room tone inside, 40 ms equal-power joins; never a hand edit). Import re-renders it from the take in use and
+  refuses any other audio; it keeps that take's generation and ledger row (0 credits, no new round) and records
+  `derived` on the take.
 
 This module never calls ElevenLabs and makes no network call. `c` is the cli module (its record and Stop).
 """
@@ -34,7 +40,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from . import colab_jobs, eleven, languages, passages, take, voicecheck
+from . import colab_jobs, eleven, languages, passages, retime, take, voicecheck
 from .jobunits import V2
 from .record import sha256_file
 from .voice import TAKE_SCENE_PAUSE_MS, voice_units
@@ -55,6 +61,53 @@ def _one_audio(c, folder: Path, tid: str):
     if len(found) > 1:
         raise c.Stop(f"more than one take file for {tid} in {folder}", "Keep exactly one <take_id>.mp3 (or .wav)")
     return found[0] if found else None
+
+
+RETIME_SCHEMA = "eav.take-retime/1"
+
+
+def _derived_retime(c, rec, audio: Path, tid: str, f, eff: dict):
+    """The `derived` record of a retimed take (module docstring), or None when <tid>.retime.json is absent."""
+    p = audio / f"{tid}.retime.json"
+    if not p.is_file():
+        return None
+    Stop = c.Stop
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise Stop(f"{p.name} is unreadable ({e})", "Write it again (schema eav.take-retime/1)")
+    plan = doc.get("plan") if isinstance(doc, dict) else None
+    ok = (isinstance(doc, dict) and doc.get("schema") == RETIME_SCHEMA and doc.get("take_id") == tid
+          and isinstance(doc.get("why"), str) and doc["why"].strip() and isinstance(plan, list) and plan
+          and all(isinstance(x, list) and len(x) == 3 and all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                                                               and math.isfinite(v) for v in x)
+                  and 0 <= x[0] < x[1] and x[2] > 0 for x in plan))
+    if not ok:
+        raise Stop(f"{p.name} is not an {RETIME_SCHEMA} plan for {tid} (take_id, source_audio_sha256, plan "
+                   "[[start_s, end_s, target_s], ...] with start < end and target > 0, why)", "Fix it")
+    old = eff.get(tid)
+    if old is None:
+        raise Stop(f"{p.name}: {tid} has no take in use to re-time", "A retimed take is a redo of a take in use")
+    if old.get("post"):
+        raise Stop(f"{p.name}: the take in use of {tid} carries a post step ({old['post'].get('method')}); a retime "
+                   "of it is not supported", "Redo the take as a new generation")
+    src = rec.root / old["audio"]
+    if doc.get("source_audio_sha256") != old["audio_sha256"] or not src.is_file() or sha256_file(src) != old["audio_sha256"]:
+        raise Stop(f"{p.name}: source_audio_sha256 is not the take in use of {tid} ({old['audio_sha256'][:12]}), or "
+                   f"{old['audio']} no longer matches it", "Re-time the take in use")
+    if f.suffix != ".wav":
+        raise Stop(f"{tid}: a retimed take is the .wav eav.retime wrote, not {f.name}", "Pass the retimed .wav")
+    with tempfile.TemporaryDirectory() as td:
+        again = Path(td) / f"{tid}.wav"
+        retime.retime(src, again, [tuple(float(v) for v in x) for x in plan], [])
+        import numpy as np
+        if not np.array_equal(retime.read(again), retime.read(f)):
+            raise Stop(f"{f.name} is not eav.retime's output for the take in use of {tid} with {p.name}'s plan",
+                       "Render it with eav.retime.retime from the take in use; never edit a take by hand")
+    gen = (old.get("generation") or {}).get("generation_id")
+    return {"method": "eav.retime.retime", "plan": plan, "source_audio": old["audio"],
+            "source_audio_sha256": old["audio_sha256"], "retime_json_sha256": sha256_file(p),
+            "why": doc["why"].strip(), "generation_id": gen}
 
 
 def _flags(c, args):
@@ -421,7 +474,7 @@ def import_manifest(c, args):
                        f"{c.PROG} supersede <job_id> --root {rec.root} --reason \"<why>\", then rerun import-take")
         work = list(plan_takes) + plan_frames
     rows = _ledger_rows(c, args.eleven_ledger, tplan)
-    missing, found, settled = [], [], {}
+    missing, found, settled, derived = [], [], {}, {}
     for t in work:
         tid = t["take_id"]
         sp = scripts / "frames" / f"{t['frame']}.txt" if "frame" in t else scripts / f"{tid}.txt"
@@ -434,6 +487,19 @@ def import_manifest(c, args):
             continue
         script = sp.read_text(encoding="utf-8").strip()
         found.append((t, script))
+        if (audio / f"{tid}.retime.json").is_file():
+            if src is None:
+                raise Stop(f"{tid}.retime.json: a retimed take is only a redo of a take in use", "Pass --redo-of <job>")
+            d = _derived_retime(c, rec, audio, tid, f, {**eff_takes, **eff_frames})
+            r = next((x for x in rows if x["status"] == "generated" and x.get("generation_id") == d["generation_id"]
+                      and x["take_id"] == tid), None)
+            if r is None or r["script_sha256"] != eleven.script_sha256(script):
+                missing.append(f"{tid}: the retimed take's script is not the one its generation "
+                               f"{d['generation_id']} settled on the ledger")
+                continue
+            derived[tid] = d
+            settled[tid] = (r, sp, f)
+            continue
         r = _settled(rows, tplan, t, eleven.script_sha256(script))
         if r is None:
             missing.append(f"{tid}: no generated row on the ElevenLabs ledger for this script "
@@ -509,15 +575,18 @@ def import_manifest(c, args):
                 post = {"atempo": a, "source_audio_sha256": a_sha, "audio": f"{rel}/post/{tid}.wav",
                         "audio_sha256": sha256_file(body), "method": "ffmpeg atempo (pitch-preserving)"}
             s_ = r.get("settings") or {}
+            dv = derived.get(tid)
             entry = {"take_id": tid, "voice": t["voice"],
                      "script": f"{rel}/scripts/{name}", "script_sha256": sha256_file(sp),
                      "audio": f"{rel}/takes/{f.name}", "audio_sha256": a_sha,
-                     "chars_billed": r["chars"], "credits": r["credits"],
+                     "chars_billed": 0 if dv else r["chars"], "credits": 0 if dv else r["credits"],
                      "generation": {"flow_id": r.get("flow_id"), "session_id": r.get("session_id"),
                                     "generation_id": r.get("generation_id"), "model_id": r.get("model"),
                                     "voice_id": r.get("voice_id"), "speed": s_.get("speed", 1.0),
                                     "generations_count": 1, "ledger_key": r.get("key"), "round": r.get("round"),
-                                    "reason": r.get("reason")},
+                                    "reason": r.get("reason"),
+                                    **({"spoken": r["spoken"]} if r.get("spoken") else {})},
+                     **({"derived": {k: v for k, v in dv.items() if k != "generation_id"}} if dv else {}),
                      "post": post}
             srcs[tid] = body
             if "frame" in t:   # a spoken frame: not sliced, not a unit (ruling 30 Nov)
@@ -539,7 +608,7 @@ def import_manifest(c, args):
             out_takes[-1] = {k: out_takes[-1][k] for k in (
                 "take_id", "scene", "voice", "role", "speaker", "script", "script_sha256", "audio", "audio_sha256",
                 "chars_billed", "credits", "generation", "post", "spans", "rate", "channels", "samples",
-                "boundaries", "estimated")}
+                "boundaries", "estimated") + (("derived",) if "derived" in out_takes[-1] else ())}
         # ---- voicecheck, per voice (design §9.1); frames against the narrator's profile
         by_voice, profiles, new_profiles = {}, {}, {}
         for t in out_takes:

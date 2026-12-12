@@ -363,7 +363,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
-from . import site, soundcues
+from . import site, soundcues, spoken
 from . import adopt, bankcue, calibrate, callouts, cliptouch, compose, cue, edgegate, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
                narration_join, preview, quality, shotscore, social)
@@ -7126,6 +7126,32 @@ def _write_score_inputs(film_dir, scenes, scene_fr, timing) -> dict:
     return out
 
 
+def _voiced_forms(rec, t) -> set:
+    """{(take_id, book, spoken)} of the spoken forms (eav.spoken) the film's current narration takes were generated
+    with: the take entries in force of target t's latest ElevenLabs narration job and its live redo jobs (the newest
+    redo of a take wins), as import-take recorded them from the ledger (generation.spoken). A caption reading follows
+    only a form the voice really says, so captions never contradict the narration."""
+    job = _latest_job(rec, "narration", t)
+    if job is None:
+        return set()
+    chain = [job] + sorted((j for j in _jobs(rec) if j["redo"] and j["redo"].get("source_job_id") == job["job_id"]
+                            and j["imported"] and not j["retired"]), key=lambda j: j["order"])
+    takes = {}
+    for j in chain:
+        try:
+            m = _json(j["manifest"])
+        except (OSError, ValueError, TypeError):
+            continue
+        for e in m.get("takes") or [] if isinstance(m, dict) else []:
+            if isinstance(e, dict) and e.get("take_id"):
+                takes[e["take_id"]] = e
+    out = set()
+    for tid, e in takes.items():
+        for f in ((e.get("generation") or {}).get("spoken") or {}).get("forms") or []:
+            out.add((tid, f.get("book"), f.get("spoken")))
+    return out
+
+
 def _film_shots(args, rec, plan, t, scs):
     """cinematic film: every scene's approved shot plan, rendered shot by shot (glide, Wan, static; cached),
     joined at 24 fps with the scene mixes, a captions track, the title and credit cards, the logo and the END."""
@@ -7218,10 +7244,11 @@ def _film_shots(args, rec, plan, t, scs):
     if not only:
         scored = _write_score_inputs(film_dir, scenes, scene_fr, timing)
     try:
+        cap_units = spoken.caption_units(units, spoken.load_root(rec.root), _voiced_forms(rec, t))   # eav.spoken
         vtt = film_dir / f"{stem}.vtt"
-        vtt.write_text(film.captions(timing, units, lang, offset=film.TITLE_S), encoding="utf-8")
+        vtt.write_text(film.captions(timing, cap_units, lang, offset=film.TITLE_S), encoding="utf-8")
         srt = film_dir / f"{stem}.srt"       # bundle-film reads the "subtitles" artifact as SRT
-        srt.write_text(film.captions(timing, units, lang, offset=film.TITLE_S, fmt="srt"), encoding="utf-8")
+        srt.write_text(film.captions(timing, cap_units, lang, offset=film.TITLE_S, fmt="srt"), encoding="utf-8")
     except ValueError as e:
         raise Stop(f"captions: {e}", "Re-time the narration or split the clause in the planner input")
     fonts = Path(args.fonts) if args.fonts else None
@@ -7700,7 +7727,11 @@ def cmd_film(args):
     out.mkdir(parents=True, exist_ok=True)
     timing, prov = _measured_track(rec, units, narr, out / "narration.wav")
     _write_json(out / "timing.json", {"units": timing, "provenance": prov})
-    (out / f"{t}.srt").write_text(film.subtitles(timing, units), encoding="utf-8")
+    try:
+        cap_units = spoken.caption_units(units, spoken.load_root(rec.root), _voiced_forms(rec, t))   # eav.spoken
+    except ValueError as e:
+        raise Stop(f"captions: {e}", f"Fix {rec.root / spoken.FILE}") from None
+    (out / f"{t}.srt").write_text(film.subtitles(timing, cap_units), encoding="utf-8")
     if args.score:  # the bed never outlasts the narration; the END card follows it
         if not args.score_route:
             raise Stop("--score needs --score-route vcsl or ace-step:<music job id> for the record",
@@ -12798,6 +12829,14 @@ def _parser():
     r.add_argument("--order", metavar="ORDER.json",
                    help="a narration order make wrote (make/narration/order-NNN.json): the batch must stay inside it "
                         "(its takes, rounds, redo reasons and max_credits); with it --redo may be left out")
+    r.add_argument("--spoken-forms", metavar="SPOKEN.json",
+                   help="the title's specs/spoken-forms.json: a take it names is billed and keyed on the text sent "
+                        "(its spoken forms applied; eav.spoken), the tagged script keeps the book's words")
+    r = esub.add_parser("spoken", help="print the exact text to send to ElevenLabs for a take (its spoken forms applied)")
+    r.add_argument("--spoken-forms", required=True, metavar="SPOKEN.json")
+    r.add_argument("--scripts", required=True, help="folder of the tagged <take_id>.txt")
+    r.add_argument("--take", required=True)
+    r.add_argument("--out", help="also write the text to this file (outside the scripts folder)")
     for name, what in (("issue", "mark a reservation issued, immediately before its ElevenLabs call"),
                        ("release", "release an open reservation, with --reason"),
                        ("settle", "mark an open take generated with the credits billed")):
