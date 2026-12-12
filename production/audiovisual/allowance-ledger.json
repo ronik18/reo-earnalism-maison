@@ -5298,7 +5298,7 @@
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.1751111111111112,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01",
@@ -5306,7 +5306,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-12T04:47:16+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.360006,
+    "cu_equivalent": 3.6
   },
   {
     "job_id": "bharat-ch01-sfx-f01-a",
@@ -5327,6 +5329,21 @@
     "forecast_units": 0.0161,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01"
+  },
+  {
+    "job_id": "film-clips-thakurda-depth-redo9",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 1.6025,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 1.6025,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-12T05:02:37+00:00",
+    "modal_runs_issued": 1
   },
   {
     "modal_spend": "2026-11",
@@ -7311,6 +7328,14 @@
         "at": "2026-12-12T04:47:16+00:00",
         "status": "ok",
         "settled_at": "2026-12-12T04:58:38.292965+00:00"
+      },
+      {
+        "run_id": "film-clips-thakurda-depth-redo9#1",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "usd": 2.766544444444445,
+        "seconds": 0.0,
+        "at": "2026-12-12T05:02:37+00:00",
+        "status": "pending"
       }
     ]
   }

@@ -301162,6 +301162,20 @@
       },
       "path": "stills/retouch/f01s018-3--c1-4.png",
       "sha256": "c95cdb4bb6d3cd0507270d0362319de9141ff0286047012ba3b341ef29a7ab65"
+    },
+    {
+      "bytes": 38238,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.6025,
+        "inputs_zip": "jobs/film-clips-thakurda-depth-redo9/inputs.zip",
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-thakurda-depth-redo9/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-thakurda-depth-redo9/film_clips.ipynb",
+      "sha256": "76389be99115712210e162dafd07c2c2326ae4d3c22e5c4cae45e19067a2fdfd"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -325702,6 +325716,54 @@
       },
       "result": "applied",
       "stage": "retouch"
+    },
+    {
+      "at": "2026-12-12T05:02:32.048612+00:00",
+      "detail": {
+        "forecast_units": 1.6025,
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-12T05:02:32.363649+00:00",
+      "detail": {
+        "job_id": "film-clips-thakurda-depth-redo9",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026",
+          "f01s027",
+          "f01s028"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
