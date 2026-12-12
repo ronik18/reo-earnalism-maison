@@ -22,7 +22,7 @@
     "G3": {
       "evidence": null,
       "standing": false,
-      "status": "open"
+      "status": "waiting"
     },
     "G4": {
       "evidence": null,
@@ -81,11 +81,11 @@
   "mode": "real",
   "narration": {
     "en": {
-      "action": "await",
-      "job": null,
+      "action": "listen",
+      "job": "narration-elevenlabs-9d3c32c4",
       "order": 2,
       "round": 2,
-      "score": null
+      "score": 88.8
     }
   },
   "quote": {
@@ -93,9 +93,9 @@
     "complete": false,
     "decided_sha256": "a76e28dc8e35a16f36dd5083626cbc0bb71050d873e8482b7918bef786f74664",
     "path": "make/quote.json",
-    "sha256": "b2aef41d67b67aa6da5b66bfd10c1f07381646be28e642092c852e063ecc0a57"
+    "sha256": "07e6dec9b97df7685ac4d0431e5d7a16cfa5e7918558a159a7963ef5d5ae4359"
   },
-  "run_id": "bb366ac856a9",
+  "run_id": "ddd31ea07933",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": {
@@ -114,7 +114,7 @@
     },
     "sha256": "7fe60a594faff65bf77d423e5402fcc412bdf28ce2bf3d598b6311185847a749"
   },
-  "stage": "narration",
+  "stage": "voice_listen",
   "stages": {
     "film": {
       "at": null,
@@ -132,7 +132,7 @@
       "at": "2026-12-12T09:54:37.973483+00:00",
       "attempts": 3,
       "run_id": "bb366ac856a9",
-      "status": "waiting"
+      "status": "done"
     },
     "plan": {
       "at": "2026-12-12T09:13:05.057272+00:00",
@@ -162,7 +162,7 @@
       "at": null,
       "attempts": 0,
       "run_id": null,
-      "status": "pending"
+      "status": "waiting"
     },
     "watch": {
       "at": null,
@@ -172,11 +172,11 @@
     }
   },
   "title_slug": "kabuliwala-en",
-  "updated_at": "2026-12-12T09:54:38.091710+00:00",
+  "updated_at": "2026-12-12T10:14:28.528576+00:00",
   "waiting": {
-    "gate": null,
-    "next": "Root (the integration line) voices order make/narration/order-002.json (8 take(s), at most 10983 credits): python3 -m eav.cli eleven reserve --ledger <elevenlabs-ledger.json> --plan /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/make/narration/takes-film-01/takes-plan.json --scripts <scripts> --remaining <credits left> --order /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/make/narration/order-002.json; then issue, generate and settle each take, and python3 -m eav.cli import-take film-01 --root /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en --manifest /home/user/reo-earnalism-maison/production/audiovisual/kabuliwala-en/make/narration/takes-film-01/takes-plan.json --scripts <scripts> --audio <audio> --engine elevenlabs --model eleven_v3 --eleven-ledger <elevenlabs-ledger.json> --redo-of narration-elevenlabs-9d3c32c4. make never reserves, issues, settles or imports",
-    "on": "root",
-    "stage": "narration"
+    "gate": "G3",
+    "next": "The owner listens to the narration takes of narration-elevenlabs-9d3c32c4 and records the approval of exactly those takes (job id and takes digest in docs/OWNER_TASKS.md, or maison/narration-only-approval.json)",
+    "on": "owner",
+    "stage": "voice_listen"
   }
 }

@@ -1,0 +1,2449 @@
+{
+  "cast": {
+    "engine": "elevenlabs",
+    "gated": true,
+    "narrator_voice": "narrator",
+    "room_tone": {
+      "dbfs": -64.25,
+      "fade_ms": 10,
+      "measured_from": "the median floor of the takes' quiet frames (eav.eleven_import._floor_db)",
+      "method": "eav.narration_join.room_tone",
+      "smooth_ms": 0.5
+    },
+    "schema": "eav.cast/1"
+  },
+  "cast_sha256": null,
+  "cast_voices_sha256": null,
+  "credits": 1918.0,
+  "engine": "elevenlabs",
+  "estimated_boundaries": [],
+  "files": {
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-001#0.wav": "a9c7fe5f4d739191017ce47f88896b6b479328d56ca32aa8f4da700dfbbf8941",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-002#0.wav": "fa58021b45dd8221dc57bb5d08eb51ba27d6dc62415f9b046b88a4c7186bcf29",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-003#0.wav": "a23ba6dba9b58ed5db703bdbb80a1aabc6040ab7a9f0eac97911ee3c9025380b",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-004#0.wav": "64c78662c40a5a4fb146d44b4c0b8b4e8920d223f2dd21956dcf57630988c1ca",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-005#0.wav": "f883e5168d016e7dffedc119c174a74cb8e0dc1d4b0ddf796a709771de765790",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-006#0.wav": "2eaac7811694c6d7a096453a9f44d2752ce4c84d2accdfa94a76aa7e4e0d6d1d",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-007#0.wav": "69fa0c38b736ab4a352905baab6daebcdb025d66c655a4d4e2d6963dadaade4d",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s003-001#0.wav": "099df59de4eccb3fc3a9b23e903a808237e65b6a4f151d5b901f91fec2ad48a9",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s003-002#0.wav": "080db9f66f12be9220a01fd88646d0932c59747035ab8dd8061ab89d34230607",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s003-003#0.wav": "11f00e1719dd25bbf436bcec15cecea25c4b69364f7a137db38cfc9f5108c3ed",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s003-004#0.wav": "37c251fc6b655a7f170d943e33fc4c9bf3c2feaec879c9a4c3009f1b1c2a604e",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s003-005#0.wav": "1300594ada3dae09f82ae3abe2539af8435681ff8ba549861f4e66dd1d58c5e1",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s008-004#0.wav": "ace146ec4b646874491da58173ef50e4c6680eab833bacf097eaf6011aa14219",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s008-005#0.wav": "8176a55556e5356c04f6803e26cb0bad2ee0b6b53ef3c0e54d61c2075411cb98",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s008-006#0.wav": "04567862e1609c5f963e37ce53faf6de2b7828863ebd61d516fc41fe90fc6d84",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s008-007#0.wav": "272f993c6b69721567c65e29947c8abc79e42108ff6875d2e1dd600499fd8bd9",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s008-008#0.wav": "e461c7da441bc7bd8b665e1819fd4e8b2253cd2df71f4f7343c6f0b43d5daa97",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s010-001#0.wav": "4380d7d0a845177615ebef7769fd2dbaa1a07987ac60437f4757521b8fc6fb71",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s010-002#0.wav": "2259548d033188f979fa8bc55bd568748c6db2f1317c531d4a247e7eab2e2e7f",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s010-003#0.wav": "070b575a302be6caa84e7526c40dd99e93ff8a56ce0d517dabe125cf5bfb1101",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s010-004#0.wav": "bcdc4bc698d4f67133facde415490d39336a28196193811ae772870ec345caef",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-001#0.wav": "9b79a50d7ce99e3060beb02c6b9ac99230a7b6cad7f3c1aec00de0ad74a26479",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-002#0.wav": "9269a046027666cfc2c2b597772e500b35f97c1b1482c31bb685f2006f3587bf",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-003#0.wav": "db87e782337d0d6f33b33bb688265a53f803b9f4ff63d47ae272ca4137a1b50a",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-004#0.wav": "eee9c505f323288e6b99f329906b0ac0d8054fc766322029f268174fc548a65f",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-005#0.wav": "98f1d522c74602e5c6c8076328c07bb7d40b618a2b25c84e60fb28cfc4888225",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-006#0.wav": "14cd1d1c8647f130ddd399c2e91d33eb23b5ef81d39fc4733e9ad469604720c8",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s028-001#0.wav": "67166ec5a3a6648d1e6660ac07d1d1931354bd3332d7a61d981f525036da5344",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s028-002#0.wav": "28bd480e028575f653045c8b4a9450f08fb23bddebbb8cc6a65b61752acbe5aa",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s028-003#0.wav": "ccd6007e21f774c76dabf34eaa3d6f222b25a828b2cca52d2e550b9d5826e990",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s028-004#0.wav": "06acd1d0b33d33c71a4d57ca6113cadcf7a59a07df312744e2329dd51febdf37",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s028-005#0.wav": "319963fc291001d59c8d4c2dd6d69d3f07f0e4ddefec1e628816b949ec0a8f5f",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s029-001#0.wav": "ab09d1575cff72b00389713236e26d010685de03f15158a310c16e66d0fdee01",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s029-002#0.wav": "619d5009e056b7958a5c3e6b3d4e6a02a3e1866103eacf816254335e1614fd9b",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s029-003#0.wav": "2b5a21e8ba49e54101687b9ea36b86be5cd78e0b74355659e76a1c38cdb96c83",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s029-004#0.wav": "93601c83864bc78ee930e2ea9272eb8aaeb91dd7d45cd4be1443ce04ebe73b0a",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s029-005#0.wav": "4a51cd315b3eadb6240ef9f0364ae6ad252e1825bc9d61748e761c69f6971cf0",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-001#0.wav": "68f2ecf056d94b0bb440823e0b4273a434abcf91b4a60ccb2039e335bd7c3e7d",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-002#0.wav": "36483674ee996df45cda5e8f9ded4cf8c27914bf446d93ab237b7ee307367be6",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-003#0.wav": "6ee7f7a4371861d4a42532356a7a3008df39eefe5c37218a444a13cfbc02516b",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-004#0.wav": "47724d5aee9b73b6d932be10cba66786c9fafc8eaf5896ab238b75c947ddc1aa",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-005#0.wav": "983e327088206611a33d96f053d201aa37b5564a0217456ebfc853917471acb8",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-006#0.wav": "caa9e0a1f953049aff513bc050c517c15f182caa0933e70e778f574b362d92f6",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s002-t01.txt": "f3131acf73f979789758cc4276d5680d4265f92ac85040d4bb9ad8eb14a9af71",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s003-t01.txt": "e2a03a9280dc26dfb3ccb2ee02c31be9d0967a48c6b8fe4e3ba4a66108707895",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s008-t02.txt": "71c5c2e0aa9cb809aecd1e3ecec946771e359d6727a612f73a09ab81d66a81fa",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s010-t01.txt": "34242e7f03b15a8150741cb44a4ef9d8229d50d82b15c540327b8c1dcf57e9e4",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s021-t01.txt": "d29c6c5a6e1228f9de7968a1c8de8ccafc039cbeb4c0aba7e5b238b385575554",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s028-t01.txt": "8240e6ccd9411c8f6bacb7a01fb7eb0606d2f0f5e21c810160c775dc5e6f081b",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s029-t01.txt": "7a9d43b4eccceea1ca41b365704622b3fa961742a256754dad011fe5cd071287",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s031-t01.txt": "b745fb64eb4ba7f53eaebb799fed7b9bb3500d9ff3b6834579e1973fec150637",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s002-t01.mp3": "e19d5430b71dfc55f0c15df50e412ea42c52fbfc0af4e7edd2f68bdb8614ca89",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s003-t01.mp3": "ccb684468d9469c078eae702ee6e5d165055abc47e859fcbb6dc3f8d90a83671",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s008-t02.mp3": "47c5334402ab2904f090eb5fce4e6ad54196cff21a693e76c45f93f94ff2ec88",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s010-t01.mp3": "ab7ed59baafad2c9f68e87c0d7bc9e1ae5baa6c601eb270cb8763972d91e889c",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s021-t01.mp3": "a4157c032a272a6200cd4d4b4aad5e5302b6cc5e2dea71e10f0f1384c6a59f7c",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s028-t01.mp3": "a79679a23f0bba5ef9bf8d83271f033f1c9f780a79416ffa93b22c97e5defadf",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s029-t01.mp3": "801d09295d9e827df01063ab906668bf7b31cf4293aae70c1d005af06d940938",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s031-t01.mp3": "edaa6c59bbc17bdfadebc1a71c4a25e939b5b4846cd1a089cbc1b65e081c4f58",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s002-t01.voicecheck.json": "357d0262249a2fd6f38825b3d983f52c5c930c3fd1d9f3bb35bbc2b0850e83da",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s003-t01.voicecheck.json": "b580670b43d0203972974082b99990c3600438c1e4982957350637a403f17784",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s008-t02.voicecheck.json": "6df83d635f644e0c63cf816d035c931e9e300404f353a235bc1f5a462ae29b23",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s010-t01.voicecheck.json": "cbe9922ebac5b9515c7ceb2aef2ae6e32d54df91bb987b594d38e68c1e850b27",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s021-t01.voicecheck.json": "60a7e3508b1d9d0647c646ed6230664361bc55cf987e73f9a9025970431b9f25",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s028-t01.voicecheck.json": "b024925d24ea9270d9fcc5f4e92e4c7f0d8d63281e2fd36efbc965d407eea6d9",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s029-t01.voicecheck.json": "d79878dc5907cc66a1e15ba6f44f921ad3e98ff99a8be7653f5c127786655bb2",
+    "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s031-t01.voicecheck.json": "9fd126e7fd850dbb56fc68c0cbadb4a8e0fcc1ee5480c2247e3e66aeb16ff0a7",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-001.wav": "a9c7fe5f4d739191017ce47f88896b6b479328d56ca32aa8f4da700dfbbf8941",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-002.wav": "fa58021b45dd8221dc57bb5d08eb51ba27d6dc62415f9b046b88a4c7186bcf29",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-003.wav": "a23ba6dba9b58ed5db703bdbb80a1aabc6040ab7a9f0eac97911ee3c9025380b",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-004.wav": "64c78662c40a5a4fb146d44b4c0b8b4e8920d223f2dd21956dcf57630988c1ca",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-005.wav": "f883e5168d016e7dffedc119c174a74cb8e0dc1d4b0ddf796a709771de765790",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-006.wav": "2eaac7811694c6d7a096453a9f44d2752ce4c84d2accdfa94a76aa7e4e0d6d1d",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-007.wav": "69fa0c38b736ab4a352905baab6daebcdb025d66c655a4d4e2d6963dadaade4d",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s003-001.wav": "099df59de4eccb3fc3a9b23e903a808237e65b6a4f151d5b901f91fec2ad48a9",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s003-002.wav": "080db9f66f12be9220a01fd88646d0932c59747035ab8dd8061ab89d34230607",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s003-003.wav": "11f00e1719dd25bbf436bcec15cecea25c4b69364f7a137db38cfc9f5108c3ed",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s003-004.wav": "37c251fc6b655a7f170d943e33fc4c9bf3c2feaec879c9a4c3009f1b1c2a604e",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s003-005.wav": "1300594ada3dae09f82ae3abe2539af8435681ff8ba549861f4e66dd1d58c5e1",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s008-004.wav": "ace146ec4b646874491da58173ef50e4c6680eab833bacf097eaf6011aa14219",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s008-005.wav": "8176a55556e5356c04f6803e26cb0bad2ee0b6b53ef3c0e54d61c2075411cb98",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s008-006.wav": "04567862e1609c5f963e37ce53faf6de2b7828863ebd61d516fc41fe90fc6d84",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s008-007.wav": "272f993c6b69721567c65e29947c8abc79e42108ff6875d2e1dd600499fd8bd9",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s008-008.wav": "e461c7da441bc7bd8b665e1819fd4e8b2253cd2df71f4f7343c6f0b43d5daa97",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s010-001.wav": "4380d7d0a845177615ebef7769fd2dbaa1a07987ac60437f4757521b8fc6fb71",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s010-002.wav": "2259548d033188f979fa8bc55bd568748c6db2f1317c531d4a247e7eab2e2e7f",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s010-003.wav": "070b575a302be6caa84e7526c40dd99e93ff8a56ce0d517dabe125cf5bfb1101",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s010-004.wav": "bcdc4bc698d4f67133facde415490d39336a28196193811ae772870ec345caef",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-001.wav": "9b79a50d7ce99e3060beb02c6b9ac99230a7b6cad7f3c1aec00de0ad74a26479",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-002.wav": "9269a046027666cfc2c2b597772e500b35f97c1b1482c31bb685f2006f3587bf",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-003.wav": "db87e782337d0d6f33b33bb688265a53f803b9f4ff63d47ae272ca4137a1b50a",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-004.wav": "eee9c505f323288e6b99f329906b0ac0d8054fc766322029f268174fc548a65f",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-005.wav": "98f1d522c74602e5c6c8076328c07bb7d40b618a2b25c84e60fb28cfc4888225",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-006.wav": "14cd1d1c8647f130ddd399c2e91d33eb23b5ef81d39fc4733e9ad469604720c8",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s028-001.wav": "67166ec5a3a6648d1e6660ac07d1d1931354bd3332d7a61d981f525036da5344",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s028-002.wav": "28bd480e028575f653045c8b4a9450f08fb23bddebbb8cc6a65b61752acbe5aa",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s028-003.wav": "ccd6007e21f774c76dabf34eaa3d6f222b25a828b2cca52d2e550b9d5826e990",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s028-004.wav": "06acd1d0b33d33c71a4d57ca6113cadcf7a59a07df312744e2329dd51febdf37",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s028-005.wav": "319963fc291001d59c8d4c2dd6d69d3f07f0e4ddefec1e628816b949ec0a8f5f",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s029-001.wav": "ab09d1575cff72b00389713236e26d010685de03f15158a310c16e66d0fdee01",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s029-002.wav": "619d5009e056b7958a5c3e6b3d4e6a02a3e1866103eacf816254335e1614fd9b",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s029-003.wav": "2b5a21e8ba49e54101687b9ea36b86be5cd78e0b74355659e76a1c38cdb96c83",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s029-004.wav": "93601c83864bc78ee930e2ea9272eb8aaeb91dd7d45cd4be1443ce04ebe73b0a",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s029-005.wav": "4a51cd315b3eadb6240ef9f0364ae6ad252e1825bc9d61748e761c69f6971cf0",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-001.wav": "68f2ecf056d94b0bb440823e0b4273a434abcf91b4a60ccb2039e335bd7c3e7d",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-002.wav": "36483674ee996df45cda5e8f9ded4cf8c27914bf446d93ab237b7ee307367be6",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-003.wav": "6ee7f7a4371861d4a42532356a7a3008df39eefe5c37218a444a13cfbc02516b",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-004.wav": "47724d5aee9b73b6d932be10cba66786c9fafc8eaf5896ab238b75c947ddc1aa",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-005.wav": "983e327088206611a33d96f053d201aa37b5564a0217456ebfc853917471acb8",
+    "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-006.wav": "caa9e0a1f953049aff513bc050c517c15f182caa0933e70e778f574b362d92f6"
+  },
+  "frames": [],
+  "job_id": "narration-elevenlabs-9d3c32c4-u1",
+  "kind": "narration",
+  "method": "eav.take.slice_take+eav.passages.join_passages",
+  "model": "eleven_v3",
+  "redo": {
+    "source_job_id": "narration-elevenlabs-9d3c32c4",
+    "takes": [
+      "f01s002-t01",
+      "f01s003-t01",
+      "f01s008-t02",
+      "f01s010-t01",
+      "f01s021-t01",
+      "f01s028-t01",
+      "f01s029-t01",
+      "f01s031-t01"
+    ],
+    "unit_keys": [
+      "f01s002-001",
+      "f01s002-002",
+      "f01s002-003",
+      "f01s002-004",
+      "f01s002-005",
+      "f01s002-006",
+      "f01s002-007",
+      "f01s003-001",
+      "f01s003-002",
+      "f01s003-003",
+      "f01s003-004",
+      "f01s003-005",
+      "f01s008-004",
+      "f01s008-005",
+      "f01s008-006",
+      "f01s008-007",
+      "f01s008-008",
+      "f01s010-001",
+      "f01s010-002",
+      "f01s010-003",
+      "f01s010-004",
+      "f01s021-001",
+      "f01s021-002",
+      "f01s021-003",
+      "f01s021-004",
+      "f01s021-005",
+      "f01s021-006",
+      "f01s028-001",
+      "f01s028-002",
+      "f01s028-003",
+      "f01s028-004",
+      "f01s028-005",
+      "f01s029-001",
+      "f01s029-002",
+      "f01s029-003",
+      "f01s029-004",
+      "f01s029-005",
+      "f01s031-001",
+      "f01s031-002",
+      "f01s031-003",
+      "f01s031-004",
+      "f01s031-005",
+      "f01s031-006"
+    ]
+  },
+  "replaced_takes": {
+    "f01s002-t01": [
+      "c2f02c9ae039d8efa22bfddaab87eec5c860e9d2873d9382c51d7cafed026bc8"
+    ],
+    "f01s003-t01": [
+      "e2e19c531b6b95fb1f5bb9ecbb8acb8d0ff7bcd303aa2903b0aa33d48a4e0f85"
+    ],
+    "f01s008-t02": [
+      "39896768e6b3595f75e8eec771efb50933da2840ffe107da9cd228548d6ec7e3"
+    ],
+    "f01s010-t01": [
+      "d290803e9894b2ab69d4efa6dbb4d8a27f449c56272f6af952d6fb97582db205"
+    ],
+    "f01s021-t01": [
+      "dcfa43d9d8bf24499f2263008c292e022dd2f169b6808335c13c2d5e5fcf3afe"
+    ],
+    "f01s028-t01": [
+      "9be5263650f60989b69d323d06a04919f9767cc46316c6b94fc54556add28b6a"
+    ],
+    "f01s029-t01": [
+      "420050f272ecfffbc81e1d2d8e843d8a8ee76987aaa8b876d764332ac79bbb9d"
+    ],
+    "f01s031-t01": [
+      "c580bb038f25b77dcd85ef277c32e25b6ff6ad4056fff92d2523958ccadcde9a"
+    ]
+  },
+  "roster_sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+  "schema": "earnalism.audiovisual-take-import.v2",
+  "takes": [
+    {
+      "audio": "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s002-t01.mp3",
+      "audio_sha256": "e19d5430b71dfc55f0c15df50e412ea42c52fbfc0af4e7edd2f68bdb8614ca89",
+      "boundaries": [
+        {
+          "after": "f01s002-001#0",
+          "at_s": 14.105,
+          "before": "f01s002-002#0",
+          "expected_s": 13.5348,
+          "method": "silence",
+          "silence_s": [
+            13.68,
+            14.53
+          ]
+        },
+        {
+          "after": "f01s002-002#0",
+          "at_s": 15.835,
+          "before": "f01s002-003#0",
+          "expected_s": 15.5148,
+          "method": "silence",
+          "silence_s": [
+            15.72,
+            15.95
+          ]
+        },
+        {
+          "after": "f01s002-003#0",
+          "at_s": 16.91,
+          "before": "f01s002-004#0",
+          "expected_s": 16.2276,
+          "method": "silence",
+          "silence_s": [
+            16.41,
+            17.41
+          ]
+        },
+        {
+          "after": "f01s002-004#0",
+          "at_s": 26.45,
+          "before": "f01s002-005#0",
+          "expected_s": 25.8108,
+          "method": "silence",
+          "silence_s": [
+            26.17,
+            26.73
+          ]
+        },
+        {
+          "after": "f01s002-005#0",
+          "at_s": 35.46,
+          "before": "f01s002-006#0",
+          "expected_s": 34.998,
+          "method": "silence",
+          "silence_s": [
+            35.2,
+            35.72
+          ]
+        },
+        {
+          "after": "f01s002-006#0",
+          "at_s": 37.885,
+          "before": "f01s002-007#0",
+          "expected_s": 37.77,
+          "method": "silence",
+          "silence_s": [
+            37.63,
+            38.14
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 551,
+      "credits": 275.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "tWeOFlnIJxLINKynzpFJ",
+        "generation_id": "Ig5FJAD2EC7TFmOjEAH0",
+        "generations_count": 1,
+        "ledger_key": "b72ca5861fd6365db395b38785a025951e17cca996a8d4ea04a9f471c652c94a",
+        "model_id": "eleven_v3",
+        "reason": "redo:auto:score-pacing",
+        "round": 2,
+        "session_id": "DsgOB38SNjCGIWLdN5A8",
+        "speed": 1.0,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1841616,
+      "scene": "f01s002",
+      "script": "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s002-t01.txt",
+      "script_sha256": "f3131acf73f979789758cc4276d5680d4265f92ac85040d4bb9ad8eb14a9af71",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s002-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s002-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s002-t01",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s002-t01.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s003-t01.mp3",
+      "audio_sha256": "ccb684468d9469c078eae702ee6e5d165055abc47e859fcbb6dc3f8d90a83671",
+      "boundaries": [
+        {
+          "after": "f01s003-001#0",
+          "at_s": 6.94,
+          "before": "f01s003-002#0",
+          "expected_s": 7.3859,
+          "method": "silence",
+          "silence_s": [
+            6.58,
+            7.3
+          ]
+        },
+        {
+          "after": "f01s003-002#0",
+          "at_s": 13.25,
+          "before": "f01s003-003#0",
+          "expected_s": 13.1601,
+          "method": "silence",
+          "silence_s": [
+            13.16,
+            13.34
+          ]
+        },
+        {
+          "after": "f01s003-003#0",
+          "at_s": 15.11,
+          "before": "f01s003-004#0",
+          "expected_s": 15.2066,
+          "method": "silence",
+          "silence_s": [
+            14.79,
+            15.43
+          ]
+        },
+        {
+          "after": "f01s003-004#0",
+          "at_s": 25.365,
+          "before": "f01s003-005#0",
+          "expected_s": 25.7316,
+          "method": "silence",
+          "silence_s": [
+            25.01,
+            25.72
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 567,
+      "credits": 283.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "tWeOFlnIJxLINKynzpFJ",
+        "generation_id": "PToylnY8SHICAWYZCoCg",
+        "generations_count": 1,
+        "ledger_key": "3b78c2baf572e48567d6f14f93dac9ee6d23b2c23c4a47be7174d18f1d91d80e",
+        "model_id": "eleven_v3",
+        "reason": "redo:auto:score-pacing",
+        "round": 2,
+        "session_id": "fBPaAvPdAAsnsh1c2N7a",
+        "speed": 1.0,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1686384,
+      "scene": "f01s003",
+      "script": "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s003-t01.txt",
+      "script_sha256": "e2a03a9280dc26dfb3ccb2ee02c31be9d0967a48c6b8fe4e3ba4a66108707895",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s003-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s003-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s003-t01",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s003-t01.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s008-t02.mp3",
+      "audio_sha256": "47c5334402ab2904f090eb5fce4e6ad54196cff21a693e76c45f93f94ff2ec88",
+      "boundaries": [
+        {
+          "after": "f01s008-004#0",
+          "at_s": 5.78,
+          "before": "f01s008-005#0",
+          "expected_s": 5.2547,
+          "method": "silence",
+          "silence_s": [
+            5.51,
+            6.05
+          ]
+        },
+        {
+          "after": "f01s008-005#0",
+          "at_s": 9.675,
+          "before": "f01s008-006#0",
+          "expected_s": 9.3486,
+          "method": "silence",
+          "silence_s": [
+            9.58,
+            9.77
+          ]
+        },
+        {
+          "after": "f01s008-006#0",
+          "at_s": 11.77,
+          "before": "f01s008-007#0",
+          "expected_s": 11.7771,
+          "method": "silence",
+          "silence_s": [
+            11.48,
+            12.06
+          ]
+        },
+        {
+          "after": "f01s008-007#0",
+          "at_s": 15.835,
+          "before": "f01s008-008#0",
+          "expected_s": 15.6629,
+          "method": "silence",
+          "silence_s": [
+            15.46,
+            16.21
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 322,
+      "credits": 161.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "tWeOFlnIJxLINKynzpFJ",
+        "generation_id": "T5UYMZsu4vEPVfvAWofn",
+        "generations_count": 1,
+        "ledger_key": "9c1b4a5135ff0aaba4ee5a239c423293c7f88e57e1fa0a5f0bba14b0d1b95fe9",
+        "model_id": "eleven_v3",
+        "reason": "redo:auto:score-pacing",
+        "round": 2,
+        "session_id": "uV0URJRKJFTr14EVOeep",
+        "speed": 1.0,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 910224,
+      "scene": "f01s008",
+      "script": "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s008-t02.txt",
+      "script_sha256": "71c5c2e0aa9cb809aecd1e3ecec946771e359d6727a612f73a09ab81d66a81fa",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s008-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-007"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-008"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s008-t02",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s008-t02.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s010-t01.mp3",
+      "audio_sha256": "ab7ed59baafad2c9f68e87c0d7bc9e1ae5baa6c601eb270cb8763972d91e889c",
+      "boundaries": [
+        {
+          "after": "f01s010-001#0",
+          "at_s": 6.425,
+          "before": "f01s010-002#0",
+          "expected_s": 5.9137,
+          "method": "silence",
+          "silence_s": [
+            5.99,
+            6.86
+          ]
+        },
+        {
+          "after": "f01s010-002#0",
+          "at_s": 11.705,
+          "before": "f01s010-003#0",
+          "expected_s": 11.2261,
+          "method": "silence",
+          "silence_s": [
+            11.29,
+            12.12
+          ]
+        },
+        {
+          "after": "f01s010-003#0",
+          "at_s": 20.58,
+          "before": "f01s010-004#0",
+          "expected_s": 20.8644,
+          "method": "silence",
+          "silence_s": [
+            20.49,
+            20.67
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 405,
+      "credits": 202.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "tWeOFlnIJxLINKynzpFJ",
+        "generation_id": "LEyW0I7zUNCoJrTPOwQz",
+        "generations_count": 1,
+        "ledger_key": "7fda6e01cc54bbec7bcc0b429ac57fbf206ca846ee3a0219aa3db52c5c197e7b",
+        "model_id": "eleven_v3",
+        "reason": "redo:auto:score-truncation",
+        "round": 2,
+        "session_id": "bu45GzOT5zCdjfodE6FM",
+        "speed": 1.0,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1241856,
+      "scene": "f01s010",
+      "script": "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s010-t01.txt",
+      "script_sha256": "34242e7f03b15a8150741cb44a4ef9d8229d50d82b15c540327b8c1dcf57e9e4",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s010-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s010-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s010-t01",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [
+          {
+            "code": "brightness",
+            "t_s": 0.0,
+            "value": -2.38
+          }
+        ],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s010-t01.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s021-t01.mp3",
+      "audio_sha256": "a4157c032a272a6200cd4d4b4aad5e5302b6cc5e2dea71e10f0f1384c6a59f7c",
+      "boundaries": [
+        {
+          "after": "f01s021-001#0",
+          "at_s": 4.03,
+          "before": "f01s021-002#0",
+          "expected_s": 4.4297,
+          "method": "silence",
+          "silence_s": [
+            3.42,
+            4.64
+          ]
+        },
+        {
+          "after": "f01s021-002#0",
+          "at_s": 14.095,
+          "before": "f01s021-003#0",
+          "expected_s": 15.3133,
+          "method": "silence",
+          "silence_s": [
+            13.86,
+            14.33
+          ]
+        },
+        {
+          "after": "f01s021-003#0",
+          "at_s": 16.01,
+          "before": "f01s021-004#0",
+          "expected_s": 16.6528,
+          "method": "silence",
+          "silence_s": [
+            15.22,
+            16.8
+          ]
+        },
+        {
+          "after": "f01s021-004#0",
+          "at_s": 23.245,
+          "before": "f01s021-005#0",
+          "expected_s": 23.8528,
+          "method": "silence",
+          "silence_s": [
+            22.59,
+            23.9
+          ]
+        },
+        {
+          "after": "f01s021-005#0",
+          "at_s": 26.915,
+          "before": "f01s021-006#0",
+          "expected_s": 26.5318,
+          "method": "silence",
+          "silence_s": [
+            26.09,
+            27.74
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 552,
+      "credits": 276.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "tWeOFlnIJxLINKynzpFJ",
+        "generation_id": "2d3rjnMMioGDxn1Z8LAX",
+        "generations_count": 1,
+        "ledger_key": "f14ce4854e189c46f6076a69ba534884beda99984ef8d545830c4aeb5894a4d3",
+        "model_id": "eleven_v3",
+        "reason": "redo:auto:score-abrupt_end",
+        "round": 2,
+        "session_id": "OjpAotApGjNyOgUp0mOY",
+        "speed": 1.0,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1855728,
+      "scene": "f01s021",
+      "script": "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s021-t01.txt",
+      "script_sha256": "d29c6c5a6e1228f9de7968a1c8de8ccafc039cbeb4c0aba7e5b238b385575554",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s021-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s021-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s021-t01",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s021-t01.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s028-t01.mp3",
+      "audio_sha256": "a79679a23f0bba5ef9bf8d83271f033f1c9f780a79416ffa93b22c97e5defadf",
+      "boundaries": [
+        {
+          "after": "f01s028-001#0",
+          "at_s": 5.26,
+          "before": "f01s028-002#0",
+          "expected_s": 5.0919,
+          "method": "silence",
+          "silence_s": [
+            4.87,
+            5.65
+          ]
+        },
+        {
+          "after": "f01s028-002#0",
+          "at_s": 7.11,
+          "before": "f01s028-003#0",
+          "expected_s": 6.8172,
+          "method": "silence",
+          "silence_s": [
+            6.92,
+            7.3
+          ]
+        },
+        {
+          "after": "f01s028-003#0",
+          "at_s": 14.13,
+          "before": "f01s028-004#0",
+          "expected_s": 14.3651,
+          "method": "silence",
+          "silence_s": [
+            13.96,
+            14.3
+          ]
+        },
+        {
+          "after": "f01s028-004#0",
+          "at_s": 17.85,
+          "before": "f01s028-005#0",
+          "expected_s": 16.8092,
+          "method": "silence",
+          "silence_s": [
+            17.72,
+            17.98
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 347,
+      "credits": 173.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "tWeOFlnIJxLINKynzpFJ",
+        "generation_id": "7SnVom6iqrQgJEhRZIC6",
+        "generations_count": 1,
+        "ledger_key": "dcbdd723c3824528e10132e76de039b51d99bcc6c3acd51d38155450423b6626",
+        "model_id": "eleven_v3",
+        "reason": "redo:auto:score-pacing",
+        "round": 2,
+        "session_id": "Uc8yMFosUWSvxmkXWQAQ",
+        "speed": 1.0,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 994896,
+      "scene": "f01s028",
+      "script": "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s028-t01.txt",
+      "script_sha256": "8240e6ccd9411c8f6bacb7a01fb7eb0606d2f0f5e21c810160c775dc5e6f081b",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s028-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s028-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s028-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s028-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s028-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s028-t01",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s028-t01.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s029-t01.mp3",
+      "audio_sha256": "801d09295d9e827df01063ab906668bf7b31cf4293aae70c1d005af06d940938",
+      "boundaries": [
+        {
+          "after": "f01s029-001#0",
+          "at_s": 7.315,
+          "before": "f01s029-002#0",
+          "expected_s": 7.6341,
+          "method": "silence",
+          "silence_s": [
+            6.98,
+            7.65
+          ]
+        },
+        {
+          "after": "f01s029-002#0",
+          "at_s": 9.925,
+          "before": "f01s029-003#0",
+          "expected_s": 9.8677,
+          "method": "silence",
+          "silence_s": [
+            8.97,
+            10.88
+          ]
+        },
+        {
+          "after": "f01s029-003#0",
+          "at_s": 23.55,
+          "before": "f01s029-004#0",
+          "expected_s": 23.5371,
+          "method": "silence",
+          "silence_s": [
+            23.11,
+            23.99
+          ]
+        },
+        {
+          "after": "f01s029-004#0",
+          "at_s": 30.94,
+          "before": "f01s029-005#0",
+          "expected_s": 29.6123,
+          "method": "silence",
+          "silence_s": [
+            30.59,
+            31.29
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 478,
+      "credits": 239.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "tWeOFlnIJxLINKynzpFJ",
+        "generation_id": "MPEFJEHHRJEjteLwI7vs",
+        "generations_count": 1,
+        "ledger_key": "cfc4bba11d23980c1ec03c909c88b6f42396d508859ca7f4f9168221bb02d7d9",
+        "model_id": "eleven_v3",
+        "reason": "redo:auto:score-truncation",
+        "round": 2,
+        "session_id": "rdAx3y7JIGrlZB3qaEzG",
+        "speed": 1.0,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1739304,
+      "scene": "f01s029",
+      "script": "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s029-t01.txt",
+      "script_sha256": "7a9d43b4eccceea1ca41b365704622b3fa961742a256754dad011fe5cd071287",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s029-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s029-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s029-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s029-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s029-005"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s029-t01",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s029-t01.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-9d3c32c4-u1/takes/f01s031-t01.mp3",
+      "audio_sha256": "edaa6c59bbc17bdfadebc1a71c4a25e939b5b4846cd1a089cbc1b65e081c4f58",
+      "boundaries": [
+        {
+          "after": "f01s031-001#0",
+          "at_s": 3.045,
+          "before": "f01s031-002#0",
+          "expected_s": 2.8583,
+          "method": "silence",
+          "silence_s": [
+            2.81,
+            3.28
+          ]
+        },
+        {
+          "after": "f01s031-002#0",
+          "at_s": 17.355,
+          "before": "f01s031-003#0",
+          "expected_s": 17.2269,
+          "method": "silence",
+          "silence_s": [
+            17.18,
+            17.53
+          ]
+        },
+        {
+          "after": "f01s031-003#0",
+          "at_s": 23.92,
+          "before": "f01s031-004#0",
+          "expected_s": 25.0293,
+          "method": "silence",
+          "silence_s": [
+            23.77,
+            24.07
+          ]
+        },
+        {
+          "after": "f01s031-004#0",
+          "at_s": 30.045,
+          "before": "f01s031-005#0",
+          "expected_s": 28.8146,
+          "method": "silence",
+          "silence_s": [
+            29.8,
+            30.29
+          ]
+        },
+        {
+          "after": "f01s031-005#0",
+          "at_s": 36.155,
+          "before": "f01s031-006#0",
+          "expected_s": 36.3852,
+          "method": "silence",
+          "silence_s": [
+            35.93,
+            36.38
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 619,
+      "credits": 309.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "tWeOFlnIJxLINKynzpFJ",
+        "generation_id": "m6pZQtC8LcGlJFLD7JIL",
+        "generations_count": 1,
+        "ledger_key": "69bde55fe8b03055212e371e9d6f01f7bc6be58681b21a48d78d38b48796411d",
+        "model_id": "eleven_v3",
+        "reason": "redo:auto:score-abrupt_end",
+        "round": 2,
+        "session_id": "qmzGYGpSqWAQE6oTP4ew",
+        "speed": 1.0,
+        "voice_id": "CJlEMfhTiz6ruIfdcWB8"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1982736,
+      "scene": "f01s031",
+      "script": "jobs/narration-elevenlabs-9d3c32c4-u1/scripts/f01s031-t01.txt",
+      "script_sha256": "b745fb64eb4ba7f53eaebb799fed7b9bb3500d9ff3b6834579e1973fec150637",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s031-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s031-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s031-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s031-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s031-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s031-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s031-t01",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-9d3c32c4-u1/voicecheck/f01s031-t01.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "monotone",
+          "tail"
+        ]
+      }
+    }
+  ],
+  "takes_plan_sha256": "9448a96ca1e57a3410de740dc5e4ad77d6aaa7fd5ce6f28392657520ee092b8c",
+  "target": "film-01",
+  "unit_grid": "eav.voice default sentence units, clause-split over MAX_UNIT_CHARS (the grid of cast.json and split-takes)",
+  "units": [
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-001#0.wav",
+          "piece_sha256": "a9c7fe5f4d739191017ce47f88896b6b479328d56ca32aa8f4da700dfbbf8941",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s002-t01",
+          "text": "One morning I had just set my hand to the seventeenth chapter of my novel when Mini came in and began at once, \"Baba, Ramdayal the doorkeeper was calling a crow a kauwa.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "One morning I had just set my hand to the seventeenth chapter of my novel when Mini came in and began at once, \"Baba, Ramdayal the doorkeeper was calling a crow a kauwa.",
+      "unit_key": "f01s002-001",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-001.wav",
+      "wav_sha256": "a9c7fe5f4d739191017ce47f88896b6b479328d56ca32aa8f4da700dfbbf8941"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-002#0.wav",
+          "piece_sha256": "fa58021b45dd8221dc57bb5d08eb51ba27d6dc62415f9b046b88a4c7186bcf29",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s002-t01",
+          "text": "He doesn't know anything.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "He doesn't know anything.",
+      "unit_key": "f01s002-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-002.wav",
+      "wav_sha256": "fa58021b45dd8221dc57bb5d08eb51ba27d6dc62415f9b046b88a4c7186bcf29"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-003#0.wav",
+          "piece_sha256": "a23ba6dba9b58ed5db703bdbb80a1aabc6040ab7a9f0eac97911ee3c9025380b",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s002-t01",
+          "text": "Does he?\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Does he?\"",
+      "unit_key": "f01s002-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-003.wav",
+      "wav_sha256": "a23ba6dba9b58ed5db703bdbb80a1aabc6040ab7a9f0eac97911ee3c9025380b"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-004#0.wav",
+          "piece_sha256": "64c78662c40a5a4fb146d44b4c0b8b4e8920d223f2dd21956dcf57630988c1ca",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s002-t01",
+          "text": "Before I could set about instructing her on the variety of languages in the world, she had arrived at her second subject.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Before I could set about instructing her on the variety of languages in the world, she had arrived at her second subject.",
+      "unit_key": "f01s002-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-004.wav",
+      "wav_sha256": "64c78662c40a5a4fb146d44b4c0b8b4e8920d223f2dd21956dcf57630988c1ca"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-005#0.wav",
+          "piece_sha256": "f883e5168d016e7dffedc119c174a74cb8e0dc1d4b0ddf796a709771de765790",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s002-t01",
+          "text": "\"Look, Baba, Bhola was saying that an elephant up in the sky sprays water out of its trunk, and that's why it rains.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "\"Look, Baba, Bhola was saying that an elephant up in the sky sprays water out of its trunk, and that's why it rains.",
+      "unit_key": "f01s002-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-005.wav",
+      "wav_sha256": "f883e5168d016e7dffedc119c174a74cb8e0dc1d4b0ddf796a709771de765790"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-006#0.wav",
+          "piece_sha256": "2eaac7811694c6d7a096453a9f44d2752ce4c84d2accdfa94a76aa7e4e0d6d1d",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s002-t01",
+          "text": "Oh my, the nonsense Bhola can talk!",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Oh my, the nonsense Bhola can talk!",
+      "unit_key": "f01s002-006",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-006.wav",
+      "wav_sha256": "2eaac7811694c6d7a096453a9f44d2752ce4c84d2accdfa94a76aa7e4e0d6d1d"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s002-007#0.wav",
+          "piece_sha256": "69fa0c38b736ab4a352905baab6daebcdb025d66c655a4d4e2d6963dadaade4d",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s002-t01",
+          "text": "He's always chattering, chattering day and night.\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "He's always chattering, chattering day and night.\"",
+      "unit_key": "f01s002-007",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s002-007.wav",
+      "wav_sha256": "69fa0c38b736ab4a352905baab6daebcdb025d66c655a4d4e2d6963dadaade4d"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s003-001#0.wav",
+          "piece_sha256": "099df59de4eccb3fc3a9b23e903a808237e65b6a4f151d5b901f91fec2ad48a9",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s003-t01",
+          "text": "Without waiting in the least for my opinion on this, she suddenly asked, \"Baba, what is Ma to you?\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Without waiting in the least for my opinion on this, she suddenly asked, \"Baba, what is Ma to you?\"",
+      "unit_key": "f01s003-001",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s003-001.wav",
+      "wav_sha256": "099df59de4eccb3fc3a9b23e903a808237e65b6a4f151d5b901f91fec2ad48a9"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s003-002#0.wav",
+          "piece_sha256": "080db9f66f12be9220a01fd88646d0932c59747035ab8dd8061ab89d34230607",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s003-t01",
+          "text": "To myself I said, \"Sister-in-law\"; aloud I said, \"Mini, go and play with Bhola.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "To myself I said, \"Sister-in-law\"; aloud I said, \"Mini, go and play with Bhola.",
+      "unit_key": "f01s003-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s003-002.wav",
+      "wav_sha256": "080db9f66f12be9220a01fd88646d0932c59747035ab8dd8061ab89d34230607"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s003-003#0.wav",
+          "piece_sha256": "11f00e1719dd25bbf436bcec15cecea25c4b69364f7a137db38cfc9f5108c3ed",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s003-t01",
+          "text": "I have work to do just now.\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "I have work to do just now.\"",
+      "unit_key": "f01s003-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s003-003.wav",
+      "wav_sha256": "11f00e1719dd25bbf436bcec15cecea25c4b69364f7a137db38cfc9f5108c3ed"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s003-004#0.wav",
+          "piece_sha256": "37c251fc6b655a7f170d943e33fc4c9bf3c2feaec879c9a4c3009f1b1c2a604e",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s003-t01",
+          "text": "Then she sat down beside my writing table, at my feet, and began playing 'agdum bagdum' with her two knees and her hands, chanting at top speed.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Then she sat down beside my writing table, at my feet, and began playing 'agdum bagdum' with her two knees and her hands, chanting at top speed.",
+      "unit_key": "f01s003-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s003-004.wav",
+      "wav_sha256": "37c251fc6b655a7f170d943e33fc4c9bf3c2feaec879c9a4c3009f1b1c2a604e"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s003-005#0.wav",
+          "piece_sha256": "1300594ada3dae09f82ae3abe2539af8435681ff8ba549861f4e66dd1d58c5e1",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s003-t01",
+          "text": "In my seventeenth chapter Pratapsingha, with Kanchanmala, was at that moment leaping on a dark night from the high window of the prison into the waters of the river below.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "In my seventeenth chapter Pratapsingha, with Kanchanmala, was at that moment leaping on a dark night from the high window of the prison into the waters of the river below.",
+      "unit_key": "f01s003-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s003-005.wav",
+      "wav_sha256": "1300594ada3dae09f82ae3abe2539af8435681ff8ba549861f4e66dd1d58c5e1"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s008-004#0.wav",
+          "piece_sha256": "ace146ec4b646874491da58173ef50e4c6680eab833bacf097eaf6011aa14219",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s008-t02",
+          "text": "I saw too that the little end of her sari was full of almonds and raisins.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "I saw too that the little end of her sari was full of almonds and raisins.",
+      "unit_key": "f01s008-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s008-004.wav",
+      "wav_sha256": "ace146ec4b646874491da58173ef50e4c6680eab833bacf097eaf6011aa14219"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s008-005#0.wav",
+          "piece_sha256": "8176a55556e5356c04f6803e26cb0bad2ee0b6b53ef3c0e54d61c2075411cb98",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s008-t02",
+          "text": "I said to the Kabuliwala, \"Why have you given her all this?",
+          "voice": "narrator"
+        }
+      ],
+      "text": "I said to the Kabuliwala, \"Why have you given her all this?",
+      "unit_key": "f01s008-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s008-005.wav",
+      "wav_sha256": "8176a55556e5356c04f6803e26cb0bad2ee0b6b53ef3c0e54d61c2075411cb98"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s008-006#0.wav",
+          "piece_sha256": "04567862e1609c5f963e37ce53faf6de2b7828863ebd61d516fc41fe90fc6d84",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s008-t02",
+          "text": "Don't give her any more like that.\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Don't give her any more like that.\"",
+      "unit_key": "f01s008-006",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s008-006.wav",
+      "wav_sha256": "04567862e1609c5f963e37ce53faf6de2b7828863ebd61d516fc41fe90fc6d84"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s008-007#0.wav",
+          "piece_sha256": "272f993c6b69721567c65e29947c8abc79e42108ff6875d2e1dd600499fd8bd9",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s008-t02",
+          "text": "And taking a half-rupee from my pocket I gave it to him.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "And taking a half-rupee from my pocket I gave it to him.",
+      "unit_key": "f01s008-007",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s008-007.wav",
+      "wav_sha256": "272f993c6b69721567c65e29947c8abc79e42108ff6875d2e1dd600499fd8bd9"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s008-008#0.wav",
+          "piece_sha256": "e461c7da441bc7bd8b665e1819fd4e8b2253cd2df71f4f7343c6f0b43d5daa97",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s008-t02",
+          "text": "He accepted the half-rupee without hesitation and put it into his bag.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "He accepted the half-rupee without hesitation and put it into his bag.",
+      "unit_key": "f01s008-008",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s008-008.wav",
+      "wav_sha256": "e461c7da441bc7bd8b665e1819fd4e8b2253cd2df71f4f7343c6f0b43d5daa97"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s010-001#0.wav",
+          "piece_sha256": "4380d7d0a845177615ebef7769fd2dbaa1a07987ac60437f4757521b8fc6fb71",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s010-t01",
+          "text": "Mini, on the verge of tears, said, \"I didn't ask for it, he gave it himself.\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Mini, on the verge of tears, said, \"I didn't ask for it, he gave it himself.\"",
+      "unit_key": "f01s010-001",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s010-001.wav",
+      "wav_sha256": "4380d7d0a845177615ebef7769fd2dbaa1a07987ac60437f4757521b8fc6fb71"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s010-002#0.wav",
+          "piece_sha256": "2259548d033188f979fa8bc55bd568748c6db2f1317c531d4a247e7eab2e2e7f",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s010-t01",
+          "text": "I came and rescued Mini from her impending peril and took her outside.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "I came and rescued Mini from her impending peril and took her outside.",
+      "unit_key": "f01s010-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s010-002.wav",
+      "wav_sha256": "2259548d033188f979fa8bc55bd568748c6db2f1317c531d4a247e7eab2e2e7f"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s010-003#0.wav",
+          "piece_sha256": "070b575a302be6caa84e7526c40dd99e93ff8a56ce0d517dabe125cf5bfb1101",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s010-t01",
+          "text": "I learned that this was not Mini's second meeting with the Kabuliwala; in the meantime he had been coming almost every day and,",
+          "voice": "narrator"
+        }
+      ],
+      "text": "I learned that this was not Mini's second meeting with the Kabuliwala; in the meantime he had been coming almost every day and,",
+      "unit_key": "f01s010-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s010-003.wav",
+      "wav_sha256": "070b575a302be6caa84e7526c40dd99e93ff8a56ce0d517dabe125cf5bfb1101"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s010-004#0.wav",
+          "piece_sha256": "bcdc4bc698d4f67133facde415490d39336a28196193811ae772870ec345caef",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s010-t01",
+          "text": "bribing her with pistachios and almonds, had won over a good part of Mini's small, greedy heart.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "bribing her with pistachios and almonds, had won over a good part of Mini's small, greedy heart.",
+      "unit_key": "f01s010-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s010-004.wav",
+      "wav_sha256": "bcdc4bc698d4f67133facde415490d39336a28196193811ae772870ec345caef"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-001#0.wav",
+          "piece_sha256": "9b79a50d7ce99e3060beb02c6b9ac99230a7b6cad7f3c1aec00de0ad74a26479",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s021-t01",
+          "text": "Rahamat laughed and said, \"That is where I go now.\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Rahamat laughed and said, \"That is where I go now.\"",
+      "unit_key": "f01s021-001",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-001.wav",
+      "wav_sha256": "9b79a50d7ce99e3060beb02c6b9ac99230a7b6cad7f3c1aec00de0ad74a26479"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-002#0.wav",
+          "piece_sha256": "9269a046027666cfc2c2b597772e500b35f97c1b1482c31bb685f2006f3587bf",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s021-t01",
+          "text": "Seeing that the answer did not make Mini laugh, he held up his hands and said, \"Father-in-law I would have beaten, but what to do?",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Seeing that the answer did not make Mini laugh, he held up his hands and said, \"Father-in-law I would have beaten, but what to do?",
+      "unit_key": "f01s021-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-002.wav",
+      "wav_sha256": "9269a046027666cfc2c2b597772e500b35f97c1b1482c31bb685f2006f3587bf"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-003#0.wav",
+          "piece_sha256": "db87e782337d0d6f33b33bb688265a53f803b9f4ff63d47ae272ca4137a1b50a",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s021-t01",
+          "text": "Hands are tied.\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Hands are tied.\"",
+      "unit_key": "f01s021-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-003.wav",
+      "wav_sha256": "db87e782337d0d6f33b33bb688265a53f803b9f4ff63d47ae272ca4137a1b50a"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-004#0.wav",
+          "piece_sha256": "eee9c505f323288e6b99f329906b0ac0d8054fc766322029f268174fc548a65f",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s021-t01",
+          "text": "For the crime of grievous wounding, Rahamat was sentenced to some years' imprisonment.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "For the crime of grievous wounding, Rahamat was sentenced to some years' imprisonment.",
+      "unit_key": "f01s021-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-004.wav",
+      "wav_sha256": "eee9c505f323288e6b99f329906b0ac0d8054fc766322029f268174fc548a65f"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-005#0.wav",
+          "piece_sha256": "98f1d522c74602e5c6c8076328c07bb7d40b618a2b25c84e60fb28cfc4888225",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s021-t01",
+          "text": "I more or less forgot about him.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "I more or less forgot about him.",
+      "unit_key": "f01s021-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-005.wav",
+      "wav_sha256": "98f1d522c74602e5c6c8076328c07bb7d40b618a2b25c84e60fb28cfc4888225"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s021-006#0.wav",
+          "piece_sha256": "14cd1d1c8647f130ddd399c2e91d33eb23b5ef81d39fc4733e9ad469604720c8",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s021-t01",
+          "text": "While we sat at home passing day after day in our daily work as we always had, it never even crossed our minds how a free man of the mountains was passing the years within prison walls.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "While we sat at home passing day after day in our daily work as we always had, it never even crossed our minds how a free man of the mountains was passing the years within prison walls.",
+      "unit_key": "f01s021-006",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s021-006.wav",
+      "wav_sha256": "14cd1d1c8647f130ddd399c2e91d33eb23b5ef81d39fc4733e9ad469604720c8"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s028-001#0.wav",
+          "piece_sha256": "67166ec5a3a6648d1e6660ac07d1d1931354bd3332d7a61d981f525036da5344",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s028-t01",
+          "text": "I said, \"There is a ceremony at home today; no one can be seen today.\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "I said, \"There is a ceremony at home today; no one can be seen today.\"",
+      "unit_key": "f01s028-001",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s028-001.wav",
+      "wav_sha256": "67166ec5a3a6648d1e6660ac07d1d1931354bd3332d7a61d981f525036da5344"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s028-002#0.wav",
+          "piece_sha256": "28bd480e028575f653045c8b4a9450f08fb23bddebbb8cc6a65b61752acbe5aa",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s028-t01",
+          "text": "He seemed a little hurt.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "He seemed a little hurt.",
+      "unit_key": "f01s028-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s028-002.wav",
+      "wav_sha256": "28bd480e028575f653045c8b4a9450f08fb23bddebbb8cc6a65b61752acbe5aa"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s028-003#0.wav",
+          "piece_sha256": "ccd6007e21f774c76dabf34eaa3d6f222b25a828b2cca52d2e550b9d5826e990",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s028-t01",
+          "text": "He stood silent and looked once steadily into my face, then, saying \"Babu, salaam,\" went out of the door.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "He stood silent and looked once steadily into my face, then, saying \"Babu, salaam,\" went out of the door.",
+      "unit_key": "f01s028-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s028-003.wav",
+      "wav_sha256": "ccd6007e21f774c76dabf34eaa3d6f222b25a828b2cca52d2e550b9d5826e990"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s028-004#0.wav",
+          "piece_sha256": "06acd1d0b33d33c71a4d57ca6113cadcf7a59a07df312744e2329dd51febdf37",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s028-t01",
+          "text": "I felt a kind of pang in my heart.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "I felt a kind of pang in my heart.",
+      "unit_key": "f01s028-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s028-004.wav",
+      "wav_sha256": "06acd1d0b33d33c71a4d57ca6113cadcf7a59a07df312744e2329dd51febdf37"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s028-005#0.wav",
+          "piece_sha256": "319963fc291001d59c8d4c2dd6d69d3f07f0e4ddefec1e628816b949ec0a8f5f",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s028-t01",
+          "text": "I was thinking of calling him back when I saw him coming back of his own accord.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "I was thinking of calling him back when I saw him coming back of his own accord.",
+      "unit_key": "f01s028-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s028-005.wav",
+      "wav_sha256": "319963fc291001d59c8d4c2dd6d69d3f07f0e4ddefec1e628816b949ec0a8f5f"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s029-001#0.wav",
+          "piece_sha256": "ab09d1575cff72b00389713236e26d010685de03f15158a310c16e66d0fdee01",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s029-t01",
+          "text": "Coming up, he said, \"I brought these grapes and a few raisins and almonds for Khokhi.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Coming up, he said, \"I brought these grapes and a few raisins and almonds for Khokhi.",
+      "unit_key": "f01s029-001",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s029-001.wav",
+      "wav_sha256": "ab09d1575cff72b00389713236e26d010685de03f15158a310c16e66d0fdee01"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s029-002#0.wav",
+          "piece_sha256": "619d5009e056b7958a5c3e6b3d4e6a02a3e1866103eacf816254335e1614fd9b",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s029-t01",
+          "text": "Please give them to her.\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Please give them to her.\"",
+      "unit_key": "f01s029-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s029-002.wav",
+      "wav_sha256": "619d5009e056b7958a5c3e6b3d4e6a02a3e1866103eacf816254335e1614fd9b"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s029-003#0.wav",
+          "piece_sha256": "2b5a21e8ba49e54101687b9ea36b86be5cd78e0b74355659e76a1c38cdb96c83",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s029-t01",
+          "text": "When I took them and made to pay for them, he suddenly gripped my hand and said, \"You are very kind, I will remember it always, but do not give me money.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "When I took them and made to pay for them, he suddenly gripped my hand and said, \"You are very kind, I will remember it always, but do not give me money.",
+      "unit_key": "f01s029-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s029-003.wav",
+      "wav_sha256": "2b5a21e8ba49e54101687b9ea36b86be5cd78e0b74355659e76a1c38cdb96c83"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s029-004#0.wav",
+          "piece_sha256": "93601c83864bc78ee930e2ea9272eb8aaeb91dd7d45cd4be1443ce04ebe73b0a",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s029-t01",
+          "text": "Babu, just as you have a larki, so in my country I too have a larki.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Babu, just as you have a larki, so in my country I too have a larki.",
+      "unit_key": "f01s029-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s029-004.wav",
+      "wav_sha256": "93601c83864bc78ee930e2ea9272eb8aaeb91dd7d45cd4be1443ce04ebe73b0a"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s029-005#0.wav",
+          "piece_sha256": "4a51cd315b3eadb6240ef9f0364ae6ad252e1825bc9d61748e761c69f6971cf0",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s029-t01",
+          "text": "Thinking of her little face, I bring a little dried fruit in my hand for your Khokhi; I do not come to trade.\"",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Thinking of her little face, I bring a little dried fruit in my hand for your Khokhi; I do not come to trade.\"",
+      "unit_key": "f01s029-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s029-005.wav",
+      "wav_sha256": "4a51cd315b3eadb6240ef9f0364ae6ad252e1825bc9d61748e761c69f6971cf0"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-001#0.wav",
+          "piece_sha256": "68f2ecf056d94b0bb440823e0b4273a434abcf91b4a60ccb2039e335bd7c3e7d",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s031-t01",
+          "text": "Seeing it, my eyes filled with tears.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Seeing it, my eyes filled with tears.",
+      "unit_key": "f01s031-001",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-001.wav",
+      "wav_sha256": "68f2ecf056d94b0bb440823e0b4273a434abcf91b4a60ccb2039e335bd7c3e7d"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-002#0.wav",
+          "piece_sha256": "36483674ee996df45cda5e8f9ded4cf8c27914bf446d93ab237b7ee307367be6",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s031-t01",
+          "text": "I forgot then that he was a Kabuli dried-fruit seller and I a Bengali of good family; I understood then that he was what I was, and I was what he was; he was a father and I was a father.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "I forgot then that he was a Kabuli dried-fruit seller and I a Bengali of good family; I understood then that he was what I was, and I was what he was; he was a father and I was a father.",
+      "unit_key": "f01s031-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-002.wav",
+      "wav_sha256": "36483674ee996df45cda5e8f9ded4cf8c27914bf446d93ab237b7ee307367be6"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-003#0.wav",
+          "piece_sha256": "6ee7f7a4371861d4a42532356a7a3008df39eefe5c37218a444a13cfbc02516b",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s031-t01",
+          "text": "That handprint of his little Parvati, who lived in her mountain home, brought my own Mini to my mind.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "That handprint of his little Parvati, who lived in her mountain home, brought my own Mini to my mind.",
+      "unit_key": "f01s031-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-003.wav",
+      "wav_sha256": "6ee7f7a4371861d4a42532356a7a3008df39eefe5c37218a444a13cfbc02516b"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-004#0.wav",
+          "piece_sha256": "47724d5aee9b73b6d932be10cba66786c9fafc8eaf5896ab238b75c947ddc1aa",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s031-t01",
+          "text": "At once I sent for her from the inner apartments.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "At once I sent for her from the inner apartments.",
+      "unit_key": "f01s031-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-004.wav",
+      "wav_sha256": "47724d5aee9b73b6d932be10cba66786c9fafc8eaf5896ab238b75c947ddc1aa"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-005#0.wav",
+          "piece_sha256": "983e327088206611a33d96f053d201aa37b5564a0217456ebfc853917471acb8",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s031-t01",
+          "text": "There were many objections to this in the inner apartments, but I would not listen to any of them.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "There were many objections to this in the inner apartments, but I would not listen to any of them.",
+      "unit_key": "f01s031-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-005.wav",
+      "wav_sha256": "983e327088206611a33d96f053d201aa37b5564a0217456ebfc853917471acb8"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-9d3c32c4-u1/pieces/f01s031-006#0.wav",
+          "piece_sha256": "caa9e0a1f953049aff513bc050c517c15f182caa0933e70e778f574b362d92f6",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s031-t01",
+          "text": "Mini, dressed as a bride, in red silk, with sandal paste drawn on her forehead, came shyly and stood before me.",
+          "voice": "narrator"
+        }
+      ],
+      "text": "Mini, dressed as a bride, in red silk, with sandal paste drawn on her forehead, came shyly and stood before me.",
+      "unit_key": "f01s031-006",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-9d3c32c4-u1/f01s031-006.wav",
+      "wav_sha256": "caa9e0a1f953049aff513bc050c517c15f182caa0933e70e778f574b362d92f6"
+    }
+  ],
+  "voice_style": null,
+  "voices": {
+    "narrator": {
+      "settings": {},
+      "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+      "voice_name": "Magellan - Deep Documentary Narrator"
+    }
+  }
+}
