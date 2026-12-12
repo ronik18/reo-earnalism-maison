@@ -1,0 +1,40 @@
+{
+ "near_duplicate_runs": [],
+ "diff_spikes": [],
+ "contact_sheet": "f01s007-3-t2-c1.contact.png",
+ "pass": true,
+ "needs_review": false,
+ "notes": [],
+ "frames": 121,
+ "measured": {
+  "median_diff": 0.326,
+  "max_diff": 0.6766,
+  "min_diff": 0.2035,
+  "pairs": 120,
+  "ratio_base": 0.326,
+  "periodic_starts": [],
+  "peak_diff": 0.6766
+ },
+ "clip": "f01s007-3-t2-c1.mp4",
+ "sha256": "f45b590a4583081fd068a0c09c3f9b109263160dad67941a643af3b6f189d13d",
+ "thresholds": {
+  "frame_w": 160,
+  "frame_h": 90,
+  "sheet_every": 4,
+  "sheet_cols": 8,
+  "min_frames": 8,
+  "min_median": 0.1,
+  "dup_rel": 0.2,
+  "min_periodic_runs": 3,
+  "period_tolerance": 1,
+  "spike_rel": 6.0,
+  "spike_abs": 3.0,
+  "review_spike_rel": 4.0,
+  "review_spike_abs": 1.5,
+  "outlier_back_ratio": 0.5,
+  "cluster_frames": 12,
+  "sustained_pairs": 3
+ },
+ "thresholds_calibrated": true,
+ "calibrated_on": "7c04f42b8ed6100695538248f45ac7a38196d03b638e4eded6099c9fe6d075ab"
+}

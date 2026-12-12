@@ -1,0 +1,54 @@
+{
+ "near_duplicate_runs": [],
+ "diff_spikes": [
+  {
+   "index": 72,
+   "length": 2,
+   "diff": 7.734,
+   "ratio": 5.85,
+   "fwd": 7.734,
+   "back": 4.087,
+   "kind": "motion",
+   "clustered": false,
+   "clear": false
+  }
+ ],
+ "contact_sheet": "f01s014-12.contact.png",
+ "pass": true,
+ "needs_review": true,
+ "notes": [
+  "difference spike at frame 73 looks like motion, not an outlier: 5.9x the median"
+ ],
+ "frames": 121,
+ "measured": {
+  "median_diff": 1.3219,
+  "max_diff": 18.7756,
+  "min_diff": 0.3978,
+  "pairs": 120,
+  "ratio_base": 1.3219,
+  "periodic_starts": [],
+  "peak_diff": 18.7756
+ },
+ "clip": "f01s014-12.mp4",
+ "sha256": "47110a75be0eebce8b15390f1c6cd1fed93309779c2515be8854f88c1bdc6dbe",
+ "thresholds": {
+  "frame_w": 160,
+  "frame_h": 90,
+  "sheet_every": 4,
+  "sheet_cols": 8,
+  "min_frames": 8,
+  "min_median": 0.1,
+  "dup_rel": 0.2,
+  "min_periodic_runs": 3,
+  "period_tolerance": 1,
+  "spike_rel": 6.0,
+  "spike_abs": 3.0,
+  "review_spike_rel": 4.0,
+  "review_spike_abs": 1.5,
+  "outlier_back_ratio": 0.5,
+  "cluster_frames": 12,
+  "sustained_pairs": 3
+ },
+ "thresholds_calibrated": true,
+ "calibrated_on": "7c04f42b8ed6100695538248f45ac7a38196d03b638e4eded6099c9fe6d075ab"
+}
