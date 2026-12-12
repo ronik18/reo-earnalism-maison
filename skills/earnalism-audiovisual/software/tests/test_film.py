@@ -681,6 +681,27 @@ class ShotFilmTests(unittest.TestCase):
             film.render_shot({"n": 2, "scene_id": "s", "motion": "wan", "seconds": 1.0, "camera": {}},
                              {"clips": []}, self.d / "cache")
 
+    def test_wan_clip_in_skips_the_chain_start_and_still_must_cover_the_shot(self):
+        a, b = self.d / "i1.mp4", self.d / "i2.mp4"
+        lavfi_clip(a, 1, size="1280x704")
+        lavfi_clip(b, 1, size="1280x704")
+        shot = {"n": 2, "scene_id": "s", "motion": "wan", "wan_res": "1280x704", "seconds": 1.25,
+                "camera": {"move": "none", "zoom": 0.0, "pan_x": 0.0, "ease": "none"}}
+        plain = film.render_shot(shot, {"clips": [a, b]}, self.d / "cache")
+        late = film.render_shot({**shot, "clip_in": 0.5}, {"clips": [a, b]}, self.d / "cache")
+        self.assertEqual(frame_count(late), 30)
+        self.assertNotEqual(plain, late)              # the in-point is part of the cache key
+        self.assertEqual(film.clip_in_frames({"clip_in": 0.5}), 12)
+        self.assertEqual(film.clip_in_frames({}), 0)
+        with self.assertRaisesRegex(ValueError, "continuation"):   # 47 frames less 18 skipped cannot cover 30
+            film.render_shot({**shot, "clip_in": 0.75}, {"clips": [a, b]}, self.d / "cache")
+        with self.assertRaisesRegex(ValueError, "clip_in"):
+            film.render_shot({**shot, "clip_in": -1}, {"clips": [a, b]}, self.d / "cache")
+        with self.assertRaisesRegex(ValueError, "wan shot only"):
+            film.render_shot({"n": 1, "scene_id": "s", "motion": "static", "seconds": 1.0, "clip_in": 0.5,
+                              "camera": {"move": "none", "zoom": 0.0, "pan_x": 0.0, "ease": "none"}},
+                             {"image": self._image()}, self.d / "cache")
+
     def test_pumping_clip_is_deflickered_and_a_clean_one_keeps_its_cache_key(self):
         flick, steady = self.d / "flick.mp4", self.d / "steady.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x606060:s=128x72:r=24:d=3",

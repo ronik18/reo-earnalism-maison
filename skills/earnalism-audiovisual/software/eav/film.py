@@ -762,10 +762,20 @@ def _encode_still(image: Path, n: int, out: Path, fps: int):
              "-pix_fmt", "yuv420p", "-r", str(fps), str(out)])
 
 
-def _encode_wan(clips, n: int, out: Path, fps: int):
+def clip_in_frames(shot: dict) -> int:
+    """The source frames a wan shot skips at the start of its chain: shot["clip_in"] seconds at the 24 fps Wan
+    rate (0 when absent). A negative or non-number in-point is refused."""
+    v = shot.get("clip_in") or 0
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
+        raise ValueError(f"shot {shot.get('n')}: clip_in must be a number of seconds >= 0, not {v!r}")
+    return int(round(v * SHOT_FPS))
+
+
+def _encode_wan(clips, n: int, out: Path, fps: int, skip: int = 0):
     """Native 24 fps Wan footage (no interpolation), black edge rows cropped away by a slight overscale, clips
     joined end to end (a continuation starts on the previous clip's last frame, so its first frame is dropped).
-    The chain must cover the shot: render_shot refuses a shorter one, so a take never freezes on its last frame."""
+    `skip` source frames of the joined chain are dropped first (a shot's clip_in). The chain must cover the shot:
+    render_shot refuses a shorter one, so a take never freezes on its last frame."""
     W, H = FRAME
     args, chain = [], []
     for k, c in enumerate(clips):
@@ -782,7 +792,8 @@ def _encode_wan(clips, n: int, out: Path, fps: int):
         chain.append(f"[{k}:v]{defl}{trim}setpts=PTS-STARTPTS,{scale},crop={W}:{H},"
                      f"fps={fps},setsar=1,format=yuv420p[c{k}]")
     chain.append("".join(f"[c{k}]" for k in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[cat]")
-    chain.append(f"[cat]trim=end_frame={n},setpts=PTS-STARTPTS[v]")
+    chain.append(f"[cat]trim=start_frame={skip}:end_frame={skip + n},setpts=PTS-STARTPTS[v]" if skip
+                 else f"[cat]trim=end_frame={n},setpts=PTS-STARTPTS[v]")
     with tempfile.TemporaryDirectory() as td:
         script = Path(td) / "graph.txt"
         script.write_text(";".join(chain))
@@ -818,7 +829,10 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
             "seconds", the render length (the shot's span plus its dissolve halves, see edit_lengths); a glide
             may also carry camera zoom0/near_gain/pan_y/flat/sweep/drain (or a "glide" dict of the same).
     assets  glide: {"image", "depth"} (depth omitted with flat); static: {"image"}; wan: {"clips": [paths]},
-            a take and its continuations in order; hosted and sketch: {"clips": [one path]} (encoded as a wan clip)."""
+            a take and its continuations in order; hosted and sketch: {"clips": [one path]} (encoded as a wan clip).
+            A wan shot may carry "clip_in" (seconds, root's in-point from <film dir>/clip-in.json): that much of the
+            chain's first clip is skipped, so a take that holds still before it acts plays from nearer its action;
+            the rest of the chain must still cover the shot."""
     motion = shot.get("motion")
     seconds = shot.get("seconds")
     if not isinstance(seconds, (int, float)) or seconds <= 0:
@@ -850,13 +864,16 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
     elif motion == "wan":
         if not assets.get("clips"):
             raise ValueError(f"wan shot {shot.get('n')} has no imported clip; never replaced by a still")
-        have = sum(_probe_video(c)["frames"] for c in assets["clips"]) - (len(assets["clips"]) - 1)
+        skip = clip_in_frames(shot)
+        have = sum(_probe_video(c)["frames"] for c in assets["clips"]) - (len(assets["clips"]) - 1) - skip
         if have < n:   # I3: never a frozen last frame (an R1 static hold the plan did not approve)
             raise ValueError(f"wan shot {shot.get('n')} renders {n} frames but its clip chain ({len(assets['clips'])} "
                              f"clip(s)) plays only {have}: add a continuation item (continue_from) to the shot's "
                              "film_clips chain, or re-plan the shot shorter; a take never freezes on its last frame")
     else:
         raise ValueError(f"shot {shot.get('n')} motion must be wan, glide, static, hosted or sketch, not {motion!r}")
+    if motion != "wan" and shot.get("clip_in"):
+        raise ValueError(f"shot {shot.get('n')}: clip_in applies to a wan shot only, not {motion!r}")
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
     out = cache_dir / f"{_shot_key(shot, assets, fps)}.mp4"
@@ -873,7 +890,7 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
         elif motion == "static":
             _encode_still(Path(assets["image"]), n, tmp, fps)
         else:
-            _encode_wan([Path(c) for c in assets["clips"]], n, tmp, fps)
+            _encode_wan([Path(c) for c in assets["clips"]], n, tmp, fps, skip=clip_in_frames(shot) if motion == "wan" else 0)
         grade = layer_grades().get(shot.get("layer"), "")
         if grade:   # the layer's colour grade (references/layer-grades.json), after the shot is rendered
             graded = out.with_name(out.stem + ".graded.mp4")

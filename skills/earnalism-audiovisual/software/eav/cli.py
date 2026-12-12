@@ -6864,6 +6864,24 @@ def _shot_face_media(rec, t, sid, shot, asset, scene_picks) -> list:
              "sha256": sha256_file(src if Path(src).is_absolute() else rec.root / src), "expect_face": expect}]
 
 
+def _film_clip_in(film_dir, shots) -> dict:
+    """Root's in-points for Wan shots, <film dir>/clip-in.json {"<scene>/<n>": seconds}: film --shots skips that much
+    of the shot's clip chain (film.render_shot clip_in), so a take that holds still before it acts plays from nearer
+    its action. A key that names no wan shot of this cut, or a value that is not seconds >= 0, stops the build."""
+    path = Path(film_dir) / "clip-in.json"
+    if not path.is_file():
+        return {}
+    data = _json(path)
+    wan = {f"{s['scene_id']}/{s['n']}" for s in shots if s.get("motion") == "wan"}
+    if not isinstance(data, dict):
+        raise Stop(f"{path} must be an object {{\"<scene>/<n>\": seconds}}", f"Fix {path}")
+    for k, v in data.items():
+        if k not in wan or isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
+            raise Stop(f"{path}: {k!r}: {v!r} is not an in-point (seconds >= 0) of a wan shot in this cut",
+                       f"Fix or remove the entry in {path}")
+    return data
+
+
 def _shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps=None, review=None) -> dict:
     """Inputs of one shot: its imported Wan clip(s), or its picked still (C2: the scene's picks only, linked into
     stills_dir as <scene>-<n>) and, for a layered glide, the depth map made of exactly that still (C1)."""
@@ -7163,10 +7181,12 @@ def _film_shots(args, rec, plan, t, scs):
     trans = [film.transition_seconds(s["transition_in"]) for s in shots[1:]]
     lens, overlaps = film.edit_lengths(durations, trans)
     cache = film_dir / "shots-cache"
+    clip_in = _film_clip_in(film_dir, shots)
     clips = []
     for shot, a, ln in zip(shots, assets, lens):
+        extra = {"clip_in": clip_in[f"{shot['scene_id']}/{shot['n']}"]} if f"{shot['scene_id']}/{shot['n']}" in clip_in else {}
         try:
-            clips.append(film.render_shot({**shot, "seconds": ln}, a, cache))
+            clips.append(film.render_shot({**shot, "seconds": ln, **extra}, a, cache))
         except ValueError as e:
             raise Stop(f"scene {shot['scene_id']} shot {shot['n']}: {e}", "Fix the shot plan's camera or the inputs")
     mixed = film_dir / "audio" / (f"{stem}.film-mix.wav" if only else "film.mix.wav")
