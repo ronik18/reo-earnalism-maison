@@ -180,6 +180,33 @@ def _loudnorm_gated(pre: Path, out: Path, target_lufs: float, tp: float = TRUE_P
     return res
 
 
+def _limit_peaks_for_linear_gain(pre: Path, target_lufs: float, tp_ceiling: float, margin_db: float = 0.5) -> float:
+    """A narration whose peaks sit high for its loudness cannot reach target_lufs by one linear gain under tp_ceiling;
+    ffmpeg's two-pass loudnorm then leaves linear mode and its dynamic mode can undershoot (kabuliwala-en, 12 Dec
+    2026: a chapter at -19.4 LUFS against -18 +-1). A brief peak limiter takes only the overshoot off `pre`, in place,
+    so the loudnorm that follows is one linear gain. Returns the dB the loudest peak was reduced by (0.0 when nothing
+    was needed); speech loudness moves by well under 0.1 dB because only the few samples over the ceiling are touched.
+    The film route does the same in cue._limit_peaks_for_one_gain."""
+    m = measure(pre)
+    if m["lufs"] == float("-inf") or m["true_peak"] == float("-inf"):
+        return 0.0
+    first, limit_db = m["true_peak"], None
+    for _ in range(3):   # the limiter holds sample peaks; an inter-sample overshoot gets one more, lower pass
+        ceiling = tp_ceiling - margin_db - (target_lufs - m["lufs"])   # dBFS the peaks may reach before the gain
+        over = m["true_peak"] - ceiling
+        if over <= 0:
+            break
+        limit_db = (ceiling if limit_db is None else limit_db) - (0.0 if limit_db is None else over)
+        lim = max(0.0625, min(1.0, 10 ** (limit_db / 20)))
+        tmp = pre.with_name(pre.stem + "-limited.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pre), "-af",
+                        f"alimiter=limit={lim:.5f}:attack=5:release=60:level=disabled", "-c:a", "pcm_f32le",
+                        str(tmp)], check=True)
+        tmp.replace(pre)
+        m = measure(pre)
+    return float(max(0.0, first - m["true_peak"]))
+
+
 def linear_gain_gated(pre: Path, out: Path, target_lufs: float, tp_max: float = -1.0, channels: int = 2) -> dict:
     """One measured gain to target_lufs, with the same gate as _loudnorm_gated (target +-1 LU, true peak <= tp_max).
     Two-pass loudnorm with linear=true promises this, but ffmpeg (6.1) leaves linear mode for its dynamic compressor
@@ -436,6 +463,7 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
             total = chain.finish()
         finally:
             _close(w)
+        limited_db = _limit_peaks_for_linear_gain(pre, AUDIOBOOK_LUFS, AUDIOBOOK_PRE_TP)
         _loudnorm_gated(pre, voice, AUDIOBOOK_LUFS, tp=AUDIOBOOK_PRE_TP, tp_max=AUDIOBOOK_TP_MAX, channels=1)
         voice_lufs = measure(voice)["lufs"]
         frame = RATE // 100
@@ -542,6 +570,7 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
         if res["lra"] is None or not LRA_LU[0] <= res["lra"] <= LRA_LU[1]:
             raise ValueError(f"master misses gate: LRA {res['lra']} LU outside {LRA_LU[0]}-{LRA_LU[1]} LU")
     res.update({"voice_lufs": round(voice_lufs + gain_db, 2), "bed_under_voice_lu": bed_under,
+                "peak_limited_db": round(limited_db, 2),
                 "duck_db": BED_DUCK_DB, "release_s": BED_RELEASE_S, "bed_stem": str(stem),
                 "voice_offset_s": round(voice_start / RATE, 3),
                 "bed_throughout": under_span is not None,

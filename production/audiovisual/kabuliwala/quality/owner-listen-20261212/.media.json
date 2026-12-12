@@ -1,0 +1,35 @@
+{
+ "files": {
+  "01-f01s001-t01-whole-take.mp3": {
+   "bytes": 617358,
+   "key": "media/sha256/85/85a9132bdb73e38551bc179cdddbff9ea9717c3fdc3dc6e253ceb32456a68cdf.mp3",
+   "sha256": "85a9132bdb73e38551bc179cdddbff9ea9717c3fdc3dc6e253ceb32456a68cdf"
+  },
+  "01-line-f01s001-001.mp3": {
+   "bytes": 108713,
+   "key": "media/sha256/0f/0ff486bc1dc001ecd3613a8602e5e6c4c60abb037ea5c0c6bfa89ae006448e99.mp3",
+   "sha256": "0ff486bc1dc001ecd3613a8602e5e6c4c60abb037ea5c0c6bfa89ae006448e99"
+  },
+  "01-line-f01s001-002.mp3": {
+   "bytes": 10911,
+   "key": "media/sha256/6f/6f644aba425566e525bb9135c4f3bf3b374f35b6ac2400116fbae567a1e47fb4.mp3",
+   "sha256": "6f644aba425566e525bb9135c4f3bf3b374f35b6ac2400116fbae567a1e47fb4"
+  },
+  "02-f01s017-t01-whole-take.mp3": {
+   "bytes": 313920,
+   "key": "media/sha256/10/10956392460275fe8f453abc56c2965db844a490cf52d604a6db31260c1eda50.mp3",
+   "sha256": "10956392460275fe8f453abc56c2965db844a490cf52d604a6db31260c1eda50"
+  },
+  "02-line-f01s017-002.mp3": {
+   "bytes": 65663,
+   "key": "media/sha256/de/de972e51327c6ac216c61e46c2b4270e6170faad60058fa2dc148e5d9e50b5ce.mp3",
+   "sha256": "de972e51327c6ac216c61e46c2b4270e6170faad60058fa2dc148e5d9e50b5ce"
+  },
+  "02-line-f01s017-003.mp3": {
+   "bytes": 20106,
+   "key": "media/sha256/cd/cde39e3fa1b98bd3fca36b8d1e70dc60b5ef06eaca1ab25d4e95ce299a1dabd6.mp3",
+   "sha256": "cde39e3fa1b98bd3fca36b8d1e70dc60b5ef06eaca1ab25d4e95ce299a1dabd6"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

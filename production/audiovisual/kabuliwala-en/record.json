@@ -6554,6 +6554,33 @@
       },
       "result": "run_finished",
       "stage": "make"
+    },
+    {
+      "at": "2026-12-12T11:04:09.742535+00:00",
+      "detail": {
+        "categories": {
+          "abrupt_end": 8.7,
+          "clipping": 10.0,
+          "dropout": 15.0,
+          "edges": 5.0,
+          "level": 13.0,
+          "pacing": 7.1,
+          "truncation": 30.0
+        },
+        "expressive": false,
+        "job_id": "narration-elevenlabs-9d3c32c4",
+        "json_sha256": "377c3a3381ace5e12f74a2b91bb924ad122c66015508a2f7d3581f2f34312c58",
+        "lines": 190,
+        "listen_lines": 1,
+        "passed": true,
+        "path": "quality/narration-elevenlabs-9d3c32c4.json",
+        "quality_min": 80.0,
+        "redo_lines": 5,
+        "score": 88.8,
+        "takes_set_sha256": "a538bd865c85248babde35c227a38c21d14349bb9e6244a6ea508707f70f7f73"
+      },
+      "result": "scored",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

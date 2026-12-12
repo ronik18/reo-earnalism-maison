@@ -153,6 +153,41 @@ class AudiobookMasterTests(unittest.TestCase):
         for k in ("lufs", "true_peak", "lra"):
             self.assertAlmostEqual(info[k], got[k], delta=0.2)
 
+    def test_a_peaky_narration_reaches_the_target_by_limiting_only_its_peaks(self):
+        # kabuliwala-en (12 Dec 2026): a voice whose peaks sit high for its loudness came out at -19.4 LUFS,
+        # because two-pass linear loudnorm stops at the -3 dBTP pre-encode ceiling; a brief limiter takes only
+        # the overshoot so one linear gain reaches -18 LUFS
+        x = m.samples(self.narr).astype(np.float64)
+        x = x / 32768.0 if np.abs(x).max() > 1.5 else x
+        x = x * 0.5
+        for t in np.arange(1.0, 33.0, 2.0):   # one 2 ms click near full scale every 2 s
+            k = int(t * 48000)
+            x[k:k + 96] = 0.98
+        peaky = self.d / "peaky.wav"
+        retime.write(peaky, x.astype(np.float32))
+        info = mix.master_audiobook(peaky, {}, self.d / "peaky.mp3")
+        got = mix.measure(self.d / "peaky.mp3")
+        self.assertLessEqual(abs(got["lufs"] - (-18)), 1)
+        self.assertLessEqual(got["true_peak"], -2.0)
+        self.assertGreater(info["peak_limited_db"], 0.0)
+
+    def test_the_peak_limiter_leaves_room_for_one_linear_gain(self):
+        x = m.samples(self.narr).astype(np.float64)
+        x = (x / 32768.0 if np.abs(x).max() > 1.5 else x) * 0.5
+        x[48000:48096] = 0.98
+        pre = self.d / "pre.wav"
+        retime.write(pre, x.astype(np.float32))
+        before = mix.measure(pre)
+        cut = mix._limit_peaks_for_linear_gain(pre, -18.0, -3.0, margin_db=0.5)
+        after = mix.measure(pre)
+        self.assertGreater(cut, 0.0)
+        self.assertLessEqual(after["true_peak"] + (-18.0 - after["lufs"]), -3.0 + 0.2)
+        self.assertAlmostEqual(after["lufs"], before["lufs"], delta=0.2)   # only the click is touched
+
+    def test_a_narration_with_headroom_is_not_limited(self):
+        info, _ = self.master_part()
+        self.assertEqual(info["peak_limited_db"], 0.0)
+
     def test_flat_narration_misses_the_lra_gate(self):
         flat = self.d / "flat.wav"
         retime.write(flat, np.concatenate([_tone(2.7), _gap(0.3)] * 8))
