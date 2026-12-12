@@ -1,6 +1,6 @@
 {
-  "bed": "f01s009.bed.b4b7494cd593.wav",
-  "bed_sha256": "b4b7494cd59398c9192b26cd757f424905267403fb124764c2a9081c02578ea0",
+  "bed": "f01s009.bed.d6af626f3be3.wav",
+  "bed_sha256": "d6af626f3be352c994892ca2f05698fe262748be87d0eeb1921d263b942f475a",
   "feedback": [],
   "fx": {
     "ambience": [
@@ -27,13 +27,14 @@
   "keep": [],
   "lineage": [
     "78e271613284b7202fa0f3870fada4ec9224f7f8dad99c42ec83c9e0d71c91c8",
-    "6ead32dc111820ebaeb47b8a8dace9813aaed5ce613121f96ac5d41d89280c45"
+    "6ead32dc111820ebaeb47b8a8dace9813aaed5ce613121f96ac5d41d89280c45",
+    "aa6f40a1f42e226abbcf649632bdd6924e641cc7fb34ee8b5cfe2059e3a94f2a"
   ],
   "listening": "unassessed",
-  "lufs": -15.8,
+  "lufs": -15.9,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 38.5,
-  "peak_limited_db": 0.2,
+  "peak_limited_db": 0.6,
   "scene": "f01s009",
   "seconds": 52.622,
   "steer": {
@@ -47,9 +48,9 @@
     "phrase": "f01s009-phrase-743548111",
     "solo": "f01s009-solo-743548110"
   },
-  "stems_job": "music-f01s009-vcsl",
+  "stems_job": "music-f01s009-arc",
   "tail": "f01s009.tail.wav",
-  "true_peak": -2.9,
+  "true_peak": -2.8,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s009.wav",
   "voice_over_music_db": 17.0,
   "voice_sha256": "564ea17226db50d1d14e9739a824638c043aec9d7994c543cc4f0c86bd622868",

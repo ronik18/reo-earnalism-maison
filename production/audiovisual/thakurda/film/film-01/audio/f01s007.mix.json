@@ -1,6 +1,6 @@
 {
-  "bed": "f01s007.bed.22de031b9450.wav",
-  "bed_sha256": "22de031b94503fc45527b21a9fb770a19d35634e0d4453e8d1bf70be80beab56",
+  "bed": "f01s007.bed.a4aefee947b9.wav",
+  "bed_sha256": "a4aefee947b9aea407fde45a96799e64f6ec19c0f35bc7b3722461458f5f0aeb",
   "feedback": [],
   "fx": {
     "ambience": [
@@ -34,7 +34,7 @@
   "lufs": -15.8,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 40.0,
-  "peak_limited_db": 0.8,
+  "peak_limited_db": 0.6,
   "scene": "f01s007",
   "seconds": 47.589,
   "steer": {
@@ -48,7 +48,7 @@
     "phrase": "f01s007-phrase-743548111",
     "solo": "f01s007-solo-743548110"
   },
-  "stems_job": "music-f01s007-vcsl",
+  "stems_job": "music-f01s007-arc",
   "tail": "f01s007.tail.wav",
   "true_peak": -2.8,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s007.wav",

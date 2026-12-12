@@ -1581,24 +1581,59 @@ def join_scene_mixes(mixes: list, frames: list, out: Path, fps: int = SHOT_FPS, 
     return Path(out)
 
 
+JOIN_LEVEL_GUARD_S = 0.1   # the level glide stays this far from the last word before a cut and the first after it
+JOIN_LEVEL_REF_S = 2.0     # the bed before the cut is measured over at most this much of the pause
+JOIN_LEVEL_MAX_DB = 9.0    # the largest bed step one join levels
+
+
+def level_gap(y, cut: int, start: int, end: int, ref_s: float = JOIN_LEVEL_REF_S,
+              max_db: float = JOIN_LEVEL_MAX_DB, sr: int = 48000) -> float:
+    """Glide the bed across the voice-free pause [start, end) (samples) around a scene cut so it does not step at
+    `cut`. The bed before the cut (at most ref_s of the pause) and after it (cut to end) are measured by RMS; their
+    difference d (clamped to +-max_db) is spread as a gain linear in dB over the whole pause: 0 dB at `start`,
+    meeting at the cut, 0 dB again at `end`. Only the pause is scaled, so a word is never touched; in place on `y`
+    ((n, 2)). Returns d, or 0.0 for a pause too short (under 0.2 s either side) or silent on one side."""
+    import numpy as np
+    m = int(0.2 * sr)
+    if not (0 <= start and start + m <= cut and cut + m <= end <= len(y)):
+        return 0.0
+    rms = lambda a: float(np.sqrt(np.mean(np.square(a, dtype=np.float64))))
+    pre, post = rms(y[max(start, cut - int(round(ref_s * sr))):cut]), rms(y[cut:end])
+    if pre < 1e-6 or post < 1e-6:
+        return 0.0
+    d = float(np.clip(20 * np.log10(post / pre), -max_db, max_db))
+    t = np.arange(start, end, dtype=np.float64)
+    gdb = np.where(t < cut, d * (t - start), -d * (end - t)) / (end - start)
+    y[start:end] *= (10 ** (gdb / 20))[:, None].astype(y.dtype)
+    return d
+
+
 def _carry_tails(out: Path, frames: list, fps: int, tails: list, voices: list) -> None:
     """Carry the score across scene joins. `tails[i]` is the continuation of scene i's score past its end (cue
     carry_s, already at the scene master's gain); it is laid over the start of scene i+1, shaped by that scene's own
     speech duck (cue.duck_env of voices[i+1]), so the outgoing score crosses into the incoming one instead of
-    dipping to silence between them. A missing tail or voice leaves that join as it was. Length is unchanged."""
+    dipping to silence between them. Then the bed level is glided across the voice-free pause around each cut
+    (level_gap), so the score does not step up or down at the join (Thakurda critique round 4: 8 of 27 joins stepped
+    by 6 LU or more). A missing tail or voice leaves that join as it was. Length is unchanged."""
     import numpy as np
     from . import cue
     y = cue.read(out).astype(np.float32)
     edges = np.cumsum([0] + [int(round(f / fps * cue.SR)) for f in frames])
+    vs = [cue.read(Path(v), ch=1)[:, 0] if v and Path(v).is_file() else None for v in voices]
     for i in range(len(frames) - 1):
-        t, v = tails[i], voices[i + 1]
-        if not t or not v or not Path(t).is_file() or not Path(v).is_file():
-            continue
-        tail = cue.read(Path(t)).astype(np.float32)
-        g = cue.duck_env(cue.read(Path(v), ch=1)[:, 0])
-        n = min(len(tail), len(g), len(y) - edges[i + 1])
-        if n > 0:
-            y[edges[i + 1]:edges[i + 1] + n] += tail[:n] * g[:n, None].astype(np.float32)
+        t, v = tails[i], vs[i + 1]
+        if t and v is not None and Path(t).is_file():
+            tail = cue.read(Path(t)).astype(np.float32)
+            g = cue.duck_env(v)
+            n = min(len(tail), len(g), len(y) - edges[i + 1])
+            if n > 0:
+                y[edges[i + 1]:edges[i + 1] + n] += tail[:n] * g[:n, None].astype(np.float32)
+        if vs[i] is not None and v is not None:   # the pause around the cut: last word of scene i to first of i+1
+            hop, guard = cue.SR // 100, int(round(JOIN_LEVEL_GUARD_S * cue.SR))
+            last, first = np.flatnonzero(cue._active(vs[i], hop)[1]), np.flatnonzero(cue._active(v, hop)[1])
+            if len(last) and len(first):
+                level_gap(y, int(edges[i + 1]), int(edges[i] + (last[-1] + 1) * hop + guard),
+                          int(edges[i + 1] + first[0] * hop - guard))
     import subprocess
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(cue.SR), "-ac", "2", "-i", "-",
                     "-c:a", "pcm_f32le", str(out)], input=y.astype(np.float32).tobytes(), check=True)
