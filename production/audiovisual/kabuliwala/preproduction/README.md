@@ -25,6 +25,7 @@ reuses the same pictures).
 | `audiobook.md` | the narration plan for both languages: voice briefs, Rahamat's speech, a pronunciation list, character counts, the ElevenLabs credit estimate, source-text points to check, and what the owner approves |
 | `estimate.md` | the film cost estimate (Modal US$, scaled from Thakurda's settled costs and held to the US$10 per-title cap), the narration credits and the hosted-clip option. An estimate, not a quote |
 | `risks.md` | identity drift, hands, child depiction, cultural sensitivity, period errors, violence, lettering, budget and the Thakurda lessons that apply, each with the gate that catches it |
+| `look-development.md` | art direction, staging of the key beats, motion rules and the A1-A9 / M1-M3 quality bar, derived (not copied) from the owner's reference still of 12 Dec 2026; the medium choice (O1) is the owner's |
 
 ## Inputs (read only)
 

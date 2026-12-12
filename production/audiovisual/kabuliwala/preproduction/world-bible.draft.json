@@ -162,18 +162,58 @@
   },
   "stills_style_draft": {
     "note": "Proposed tail for specs/stills-style.json (read by software/scripts/stills_specs.py), on Thakurda's pattern; keep the tail near Thakurda's 29 tokens.",
-    "present": {"place": "Calcutta, 1890s.", "palette": "Warm autumn gold, apricot, faded indigo."},
-    "winter": {"place": "Calcutta, 1890s.", "palette": "Cool blue-grey, ivory and pale gold.", "light": "Pale low winter sun, cool haze."},
-    "vision": {"place": "Afghan mountains, 1890s.", "palette": "Burnt red-brown, ochre, pale sky blue.", "light": "Bright dry mountain sunlight."},
+    "present": {
+      "place": "Calcutta, 1890s.",
+      "palette": "Warm autumn gold, apricot, faded indigo."
+    },
+    "winter": {
+      "place": "Calcutta, 1890s.",
+      "palette": "Cool blue-grey, ivory and pale gold.",
+      "light": "Pale low winter sun, cool haze."
+    },
+    "vision": {
+      "place": "Afghan mountains, 1890s.",
+      "palette": "Burnt red-brown, ochre, pale sky blue.",
+      "light": "Bright dry mountain sunlight."
+    },
     "lights": [
-      {"words": ["dusk", "evening", "lamp", "lantern"], "light": "Warm oil-lamp light, deep blue dusk."},
-      {"words": ["winter"], "light": "Pale low winter sun, cool haze."},
-      {"words": ["wedding", "awning"], "light": "Rich molten-gold morning sunlight."},
-      {"words": ["morning", "dawn"], "light": "Soft gold autumn-morning light."}
+      {
+        "words": [
+          "dusk",
+          "evening",
+          "lamp",
+          "lantern"
+        ],
+        "light": "Warm oil-lamp light, deep blue dusk."
+      },
+      {
+        "words": [
+          "winter"
+        ],
+        "light": "Pale low winter sun, cool haze."
+      },
+      {
+        "words": [
+          "wedding",
+          "awning"
+        ],
+        "light": "Rich molten-gold morning sunlight."
+      },
+      {
+        "words": [
+          "morning",
+          "dawn"
+        ],
+        "light": "Soft gold autumn-morning light."
+      }
     ],
     "default_light": "Soft gold autumn-morning light.",
-    "size": [1344, 768]
+    "size": [
+      1344,
+      768
+    ]
   },
   "music": "proposed: VCSL editorial score (local, US$0) as Thakurda, plus at most one title-level ACE-Step bed job (Thakurda's 8-bed job settled US$0.18); see ../preproduction/scenes.md for the per-scene mood and cue suggestions",
-  "peaks": "proposed in scenes.json (wan_peak per scene); becomes specs/peaks.json after the paper edits are approved"
+  "peaks": "proposed in scenes.json (wan_peak per scene); becomes specs/peaks.json after the paper edits are approved",
+  "look_development": "preproduction/look-development.md (12 Dec 2026): art direction, staging, motion rules and the A1-A9/M1-M3 quality bar derived from the owner's reference still; the reference itself is never a generation input. Medium stays the house style unless the owner chooses otherwise (O1)."
 }
