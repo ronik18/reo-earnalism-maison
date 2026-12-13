@@ -88,6 +88,15 @@ version in its status. The runner prints them to the workflow log, and the relay
 driver older than CUDA 12. The H100 HBM3 (US$4.39 an hour) and H200 (US$5.29) were listed above the owner's US$3.00
 ceiling, so A100 jobs take an A100 80 GB at today's prices (US$2.09 PCIe, US$2.19 SXM4, ceiling US$2.20).
 
+## First successful run (13 Dec 2026)
+
+Run #9 of film-clips-thakurda-ownerfix-20261213-1 finished ok: an A100 80 GB PCIe (driver 595.112.07, CUDA 13.2), 1577 s
+of pod time, US$0.92, 30 files back through R2. Run #8 before it got a pod but no relay call through: Cloudflare, in
+front of RunPod's proxy, answers "403 error code: 1010" to Python's default User-Agent, so every call now sends
+`eav-runpod/1.0` (USER_AGENT), and a relay refused for RELAY_BLOCKED_S (5 min) ends the run instead of the full wait.
+This run verified the start command (`args`), the relay through the proxy, the 32 MB parts, the async start, the
+result download and the pod's termination.
+
 ## Quality is never traded for price
 
 A100 jobs take an A100 80 GB. The notebooks pick their precision from the VRAM they find, so the edit and stills cells
