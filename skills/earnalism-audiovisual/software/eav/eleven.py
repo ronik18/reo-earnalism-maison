@@ -708,7 +708,7 @@ def monthly_credits(rates: dict) -> int:
 
 
 def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None, reset_confirmed=False, *,
-            monthly_credits: int, order=None, spoken=None) -> dict:
+            monthly_credits: int, order=None, spoken=None, owner_round=None) -> dict:
     """Reserve one row per tagged script not yet generated; refused (ValueError, nothing written) as the module
     docstring lists. Returns {"batch", "chars", "rows", "kept", "open", "remaining", "new"}.
 
@@ -721,7 +721,12 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
     `spoken`: a eav.spoken-forms/1 document (eav.spoken). A take it names is sent with its spoken forms applied
     (eav.spoken.apply): the row's key and billed `chars` are of that sent text, and the row records
     `spoken` {forms, forms_sha256, sent_script_sha256}; `script_sha256` and `words_sha256` stay those of the tagged
-    script, whose words the exact-text check still holds to the book (issue, settle and import-take match on it)."""
+    script, whose words the exact-text check still holds to the book (issue, settle and import-take match on it).
+
+    `owner_round`: {take_id: the owner's own words approving one more take} (eleven reserve --owner-round). After
+    MAX_ROUND takes the owner listens; when the owner then approves another take of that line, this lets exactly one
+    take past the cap for each take id it names (the next round only), and the row records `owner_round` with those
+    words. The take must also be a --redo. Without it the cap is unchanged."""
     plan_bytes = Path(plan_path).read_bytes()
     plan = json.loads(plan_bytes)
     if plan.get("schema") != PLAN_SCHEMA:
@@ -732,6 +737,12 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
     if isinstance(remaining, bool) or not isinstance(remaining, int) or remaining < 0:
         raise ValueError("--remaining must be the account's remaining credits, a whole number >= 0")
     redo = dict(redo or {})
+    owner_round = {k: v for k, v in (owner_round or {}).items()}
+    for tid, words in owner_round.items():
+        if not str(words).strip():
+            raise ValueError(f"--owner-round {tid}: give the owner's own words approving the extra take")
+        if tid not in redo:
+            raise ValueError(f"--owner-round {tid} needs --redo {tid}=owner:<note> as well")
     found = _scripts(plan, scripts)
     check_scripts(plan, found)
     order_doc = order_sha = order_takes = None
@@ -815,7 +826,8 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
                     refused.append(f"{tid} is already generated (round {len(done)}); a new take needs "
                                    f"--redo {tid}=<voicecheck codes> or {tid}=owner:<note>")
                     continue
-                if rnd > MAX_ROUND:
+                granted = sum(1 for r in same if r.get("owner_round")) + (1 if tid in owner_round else 0)
+                if rnd > MAX_ROUND + granted:
                     refused.append(f"{tid} would reach round {rnd}: at most {MAX_ROUND} takes, then the owner listens")
                     continue
                 reason = f"redo:{redo[tid]}"
@@ -838,6 +850,7 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
                         "chars": sp["sent_chars"] if sp else len(script), "estimate": None, "credits": None, "flow_id": None,
                         "session_id": None, "generation_id": None, "at": _now(), "issued_at": None,
                         "settled_at": None, "usage_after": None, "reason": reason, "round": rnd,
+                        **({"owner_round": owner_round[tid]} if tid in owner_round and rnd > MAX_ROUND else {}),
                         "status": "reserved"})
         if refused:
             raise ValueError("; ".join(refused) + ". Nothing was reserved")
@@ -1023,7 +1036,8 @@ def cmd_eleven(args):
         rates = json.loads(Path(args.rates).read_text(encoding="utf-8"))
         r = reserve(args.ledger, args.plan, args.scripts, args.remaining, _redo(args.redo), args.explain,
                     args.reset_confirmed, monthly_credits=monthly_credits(rates), order=getattr(args, "order", None),
-                    spoken=spoken_mod.load(args.spoken_forms) if getattr(args, "spoken_forms", None) else None)
+                    spoken=spoken_mod.load(args.spoken_forms) if getattr(args, "spoken_forms", None) else None,
+                    owner_round=_redo(getattr(args, "owner_round", None)))
         kept = f"; {len(r['kept'])} reserved earlier and not issued, kept" if r["kept"] else ""
         print(f"Reserved {r['rows']} take(s) in batch {r['batch']}: {r['chars']} billed characters{kept}. Open "
               f"reservations {r['open']} of the {r['remaining']} remaining less the {FLOOR} floor.")

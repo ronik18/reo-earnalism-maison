@@ -12871,6 +12871,9 @@ def _parser():
     r.add_argument("--remaining", type=int, required=True, help="account remaining credits (account_get_usage)")
     r.add_argument("--rates", required=True, help="rates.json: elevenlabs_monthly_credits is the plan's monthly credits")
     r.add_argument("--redo", action="append", metavar="TAKE_ID=reason", help="voicecheck codes or owner:<note>")
+    r.add_argument("--owner-round", action="append", metavar="TAKE_ID=owner's words",
+                   help="one take past the three-take cap for TAKE_ID, only with the owner's own words approving it "
+                        "after listening (recorded on the ledger row as owner_round)")
     r.add_argument("--explain", help="why a batch settled more than 2%% off its billed characters")
     r.add_argument("--reset-confirmed", action="store_true",
                    help="--remaining is above what the last settle left because the monthly credits reset")

@@ -444,6 +444,21 @@ class LedgerTest(_Tmp):
         code, out = self._reserve(plan4, d4, 300000, "--redo", "f01s001-t01=tail")
         self.assertEqual(code, 2, out)
         self.assertIn("round 4", out)
+        # after the owner listens and approves one more take in their own words, exactly one take passes the cap
+        code, out = self._reserve(plan4, d4, 300000, "--owner-round", "f01s001-t01=approve the fourth take")
+        self.assertEqual(code, 2, out)                                 # --owner-round alone, without --redo, refused
+        self.assertIn("needs --redo", out)
+        code, out = self._reserve(plan4, d4, 300000, "--redo", "f01s001-t01=owner:fix",
+                                  "--owner-round", "f01s001-t01=approve the fourth take")
+        self.assertEqual(code, 0, out)
+        last = self._rows()[-1]
+        self.assertEqual((last["round"], last["owner_round"]), (4, "approve the fourth take"))
+        self.assertEqual(self._settle("f01s001-t01", len(text), "g-e", text)[0], 0)
+        plan5, d5 = self._write("f", [("f01s001-t01", text)], {"f01s001-t01": "[calm] " + text},
+                                job="narration-elevenlabs-ffff")
+        code, out = self._reserve(plan5, d5, 300000, "--redo", "f01s001-t01=tail")
+        self.assertEqual(code, 2, out)                                 # the grant was for one take only
+        self.assertIn("round 5", out)
 
     def test_score_never_emits_a_redo_that_reserve_refuses(self):
         """score and eleven reserve --redo share the take cap: at 1, 2 and 3 takes the score's action for a

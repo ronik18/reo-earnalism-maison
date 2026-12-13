@@ -1,56 +1,64 @@
 {
-  "schema": "eav.spoken-forms/1",
-  "forms": [
-    {
-      "scene": "f01s001",
-      "take_id": "f01s001-t01",
-      "book": "জমিদারের এককালে",
-      "spoken": "জমিদারেরা এককালে",
-      "caption": "জমিদারেরা এককালে",
-      "why": "owner feedback 12 Dec 2026 item 8a ('নয়োনজোড়ের জমিদারের -> নয়োনজোড়ের জমিদারেরা'); the owner chose this reading for the voice, root ruled the captions follow it; the edition text is unchanged"
-    },
-    {
-      "scene": "f01s002",
-      "take_id": "f01s002-t01",
-      "book": "তৈল",
-      "spoken": "তৈলো",
-      "why": "owner feedback 12 Dec 2026 item 8b ('তৈল -> তৈলো'): pronunciation only; captions keep the book's তৈল"
-    },
-    {
-      "scene": "f01s002",
-      "take_id": "f01s002-t02",
-      "book": "তৈল",
-      "spoken": "তৈলো",
-      "why": "owner feedback 12 Dec 2026 item 8b ('তৈল -> তৈলো'): pronunciation only; captions keep the book's তৈল"
-    },
-    {
-      "scene": "f01s005",
-      "take_id": "f01s005-t03",
-      "book": "শুনে ছিলুম",
-      "spoken": "শুনেছিলুম",
-      "why": "owner feedback 12 Dec 2026 items 6 and 8d ('শুনে [pause] ছিলুম -> শুনেছিলুম [small pause]'): said as one word; captions keep the book's spelling"
-    },
-    {
-      "scene": "f01s005",
-      "take_id": "f01s005-t03",
-      "book": "হয় নি?",
-      "spoken": "হয়নি তো?",
-      "caption": "হয় নি তো?",
-      "why": "owner feedback 12 Dec 2026 item 8e ('তার অসুখ বিসুখ কিছু হয়নি? -> তার অসুখ বিসুখ কিছু হয়নি তো?'); the owner chose this reading for the voice, root ruled the captions follow it; the edition text is unchanged"
-    },
-    {
-      "scene": "f01s008",
-      "take_id": "f01s008-t01",
-      "book": "গুরুতর",
-      "spoken": "গুরুতরো",
-      "why": "owner, 13 Dec 2026: 'গুরুতর should be pronounced as গুরুতরো everywhere across the story. Only pronunciation change, no content/script/srt change.' Pronunciation only; captions keep the book's গুরুতর"
-    },
-    {
-      "scene": "f01s011",
-      "take_id": "f01s011-t02",
-      "book": "গুরুতর",
-      "spoken": "গুরুতরো",
-      "why": "owner, 13 Dec 2026: 'গুরুতর should be pronounced as গুরুতরো everywhere across the story. Only pronunciation change, no content/script/srt change.' Pronunciation only; captions keep the book's গুরুতর"
-    }
-  ]
+ "schema": "eav.spoken-forms/1",
+ "forms": [
+  {
+   "scene": "f01s001",
+   "take_id": "f01s001-t01",
+   "book": "জমিদারের এককালে",
+   "spoken": "জমিদারেরা এককালে",
+   "caption": "জমিদারেরা এককালে",
+   "why": "owner feedback 12 Dec 2026 item 8a ('নয়োনজোড়ের জমিদারের -> নয়োনজোড়ের জমিদারেরা'); the owner chose this reading for the voice, root ruled the captions follow it; the edition text is unchanged"
+  },
+  {
+   "scene": "f01s002",
+   "take_id": "f01s002-t01",
+   "book": "তৈল",
+   "spoken": "তৈলো",
+   "why": "owner feedback 12 Dec 2026 item 8b ('তৈল -> তৈলো'): pronunciation only; captions keep the book's তৈল"
+  },
+  {
+   "scene": "f01s002",
+   "take_id": "f01s002-t02",
+   "book": "তৈল",
+   "spoken": "তৈলো",
+   "why": "owner feedback 12 Dec 2026 item 8b ('তৈল -> তৈলো'): pronunciation only; captions keep the book's তৈল"
+  },
+  {
+   "scene": "f01s005",
+   "take_id": "f01s005-t03",
+   "book": "শুনে ছিলুম",
+   "spoken": "শুনেছিলুম",
+   "why": "owner feedback 12 Dec 2026 items 6 and 8d ('শুনে [pause] ছিলুম -> শুনেছিলুম [small pause]'): said as one word; captions keep the book's spelling"
+  },
+  {
+   "scene": "f01s005",
+   "take_id": "f01s005-t03",
+   "book": "হয় নি?",
+   "spoken": "হয়নি তো?",
+   "caption": "হয় নি তো?",
+   "why": "owner feedback 12 Dec 2026 item 8e ('তার অসুখ বিসুখ কিছু হয়নি? -> তার অসুখ বিসুখ কিছু হয়নি তো?'); the owner chose this reading for the voice, root ruled the captions follow it; the edition text is unchanged"
+  },
+  {
+   "scene": "f01s008",
+   "take_id": "f01s008-t01",
+   "book": "গুরুতর",
+   "spoken": "গুরুতরো",
+   "why": "owner, 13 Dec 2026: 'গুরুতর should be pronounced as গুরুতরো everywhere across the story. Only pronunciation change, no content/script/srt change.' Pronunciation only; captions keep the book's গুরুতর"
+  },
+  {
+   "scene": "f01s011",
+   "take_id": "f01s011-t02",
+   "book": "গুরুতর",
+   "spoken": "গুরুতরো",
+   "why": "owner, 13 Dec 2026: 'গুরুতর should be pronounced as গুরুতরো everywhere across the story. Only pronunciation change, no content/script/srt change.' Pronunciation only; captions keep the book's গুরুতর"
+  },
+  {
+   "scene": "f01s016",
+   "take_id": "f01s016-t01",
+   "book": "ভাল",
+   "spoken": "ভালো",
+   "caption": "ভালো",
+   "why": "owner, 13 Dec 2026, P0: 'Pronunciation, subtitle and content fix: ভাল -> ভালো. Near 3:57s of the 4th clip' (the line 'কারণ, আমি ভাল ছেলে।', part 4 3:50); then 'All approved. Do the needful.' The voice says ভালো and the caption shows ভালো; the edition text is unchanged"
+  }
+ ]
 }
