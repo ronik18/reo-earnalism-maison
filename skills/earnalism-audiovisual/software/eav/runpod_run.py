@@ -611,13 +611,100 @@ def sweep(api, now=time.time, run_id=None, grace_s=SWEEP_GRACE_S) -> list:
     return done
 
 
+
+# ---------------------------------------------------------------- probe (diagnosis of a refused create)
+
+GQL = "https://api.runpod.io/graphql"
+PROBE_GPUS = tuple(g for cls in ("A100-80GB", "H100-80GB", "H200", "L40S", "L4") for g in GPU_IDS[cls])
+PROBE_MAX_CREATES = 6
+
+
+def _gql(api, query):
+    status, raw = _request(api._opener, "POST", GQL, {"query": query},
+                           {"Authorization": f"Bearer {api._key}", "Accept": "application/json"})
+    return status, _message(raw) if (status or 500) >= 400 else json.loads(raw)
+
+
+def probe(api, now=time.time, out=print) -> dict:
+    """Read RunPod's live stock of the route's GPUs (the REST catalog and GraphQL lowestPrice, Secure Cloud), then, on the
+    first GPU said to be in stock, try the route's own pod body and variants with one setting changed at a time
+    (no CUDA filter; 40 GB disk; both), terminating each pod made at once. At most PROBE_MAX_CREATES creates; a pod
+    lives seconds. Every line printed is JSON; no key or token is printed."""
+    found = {"catalog": {}, "stock": {}, "creates": []}
+    try:
+        for row in api.gpus():
+            if isinstance(row, dict) and row.get("id") in PROBE_GPUS:
+                found["catalog"][row["id"]] = row
+    except Exception as e:
+        found["catalog_error"] = f"{type(e).__name__}: {e}"
+    out(json.dumps({"catalog": found["catalog"], "error": found.get("catalog_error")}, default=str)[:6000])
+    for gid in PROBE_GPUS:
+        q = ('query { gpuTypes(input: {id: "%s"}) { id memoryInGb secureCloud communityCloud '
+             'lowestPrice(input: {gpuCount: 1, secureCloud: true}) { stockStatus uninterruptablePrice '
+             'minimumBidPrice } } }' % gid)
+        try:
+            status, data = _gql(api, q)
+        except Exception as e:
+            status, data = None, f"{type(e).__name__}: {e}"
+        found["stock"][gid] = data
+        out(json.dumps({"gpu": gid, "status": status, "graphql": data}, default=str)[:2000])
+
+    def in_stock(gid):
+        d = found["stock"].get(gid)
+        try:
+            lp = d["data"]["gpuTypes"][0]["lowestPrice"]
+            return bool(lp and lp.get("stockStatus") and lp.get("uninterruptablePrice"))
+        except (TypeError, KeyError, IndexError):
+            return False
+    target = next((g for g in PROBE_GPUS if in_stock(g)), None)
+    out(json.dumps({"target": target}))
+    if target is None:
+        return found
+    token = secrets.token_urlsafe(16)
+    end_at = int(now()) + 900
+    base = pod_body(f"{NAME_PREFIX}probe-{run_tag(token)}-{end_at:010d}", target, 40, token, end_at)
+    variants = [("route body, 150 GB", dict(base, disk=150)),
+                ("no CUDA filter, 150 GB", dict(base, disk=150, gpu={"id": target, "count": 1})),
+                ("route body, 40 GB", dict(base)),
+                ("no CUDA filter, 40 GB", dict(base, gpu={"id": target, "count": 1}))]
+    for label, body in variants[:PROBE_MAX_CREATES]:
+        rec = {"variant": label, "gpu": target}
+        try:
+            made = api.create(body)
+            rec["created"] = (made or {}).get("id")
+        except Exception as e:
+            rec["error"] = f"{type(e).__name__}: {e}"[:600]
+        if rec.get("created"):
+            try:
+                api.terminate(rec["created"])
+                rec["terminated"] = True
+            except Exception as e:
+                rec["terminate_error"] = f"{type(e).__name__}: {e}"[:300]
+        found["creates"].append(rec)
+        out(json.dumps(rec))
+        if rec.get("created"):
+            break   # one body that works is the answer; nothing more is made
+    try:   # whatever happened, no probe pod stays
+        for x in api.pods():
+            if str(x.get("name") or "").startswith(f"{NAME_PREFIX}probe-"):
+                api.terminate(x["id"])
+                out(json.dumps({"swept": x["id"]}))
+    except Exception as e:
+        out(json.dumps({"sweep_error": f"{type(e).__name__}: {e}"[:300]}))
+    return found
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="python3 -m eav.runpod_run")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("sweep", help="terminate eav pods past their deadline (or every pod of --run)")
     s.add_argument("--run", help="a request's pending_run_id: terminate this run's pods whatever their deadline")
+    sub.add_parser("probe", help="read live stock and test the pod body (at most a few seconds of one pod)")
     args = ap.parse_args(argv)
+    if args.cmd == "probe":
+        probe(Api(os.environ.get(KEY_ENV, "")))
+        return 0
     if args.cmd == "sweep":
         done = sweep(Api(os.environ.get(KEY_ENV, "")), run_id=args.run)
         print(json.dumps({"terminated": done}))
