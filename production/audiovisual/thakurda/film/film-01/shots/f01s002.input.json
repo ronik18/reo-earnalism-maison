@@ -196,7 +196,7 @@
   {
    "beats": [
     11,
-    12
+    11
    ],
    "subject": "the courtyard of the mansion lit for the old master's funeral rites in gold lamplight, brass trays of food already set out in rows",
    "framing": "wide",
@@ -212,14 +212,39 @@
    },
    "wan_res": "896x512",
    "actions": [
-    "lamps blaze up row on row across the courtyard around the rows of brass trays",
-    "the blaze reaches its fullest, every lamp burning at once over the set trays"
+    "lamps blaze up row on row across the courtyard around the rows of brass trays"
    ]
   },
   {
    "beats": [
-    13,
-    14
+    12,
+    13
+   ],
+   "subject": "the mansion courtyard of Nayanjor lit for the funeral rites at night, rows upon rows of oil lamps along the galleries and the courtyard, a full moon above, the house's last blaze",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.04,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "crowd murmur",
+     "lamp flame"
+    ],
+    "music": "drone"
+   },
+   "cut_at": 33.81
+  },
+  {
+   "beats": [
+    14,
+    15
    ],
    "subject": "the same many-wicked brass lamp on its carved stand with every wick out, one thread of smoke rising over the dark hall, pale rectangles on the floor where the carpet and the gilded chair stood",
    "framing": "wide",
@@ -246,8 +271,8 @@
   },
   {
    "beats": [
-    15,
-    15
+    16,
+    16
    ],
    "subject": "a small brass-bound wooden chest standing in a swept whitewashed room in pale morning light, its lid open on a silver attardan and a cut-glass and silver golappash",
    "framing": "medium shot",
@@ -269,8 +294,8 @@
   },
   {
    "beats": [
-    16,
-    17
+    17,
+    18
    ],
    "subject": "the great gate of Nayanjor in grey-green daylight, shut with a chain and padlock, a faded garland still hanging from its arch and grass growing between the steps",
    "framing": "wide",
@@ -310,7 +335,7 @@
   }
  ],
  "peak": {
-  "shot": 10,
+  "shot": 11,
   "at": 38.9
  },
  "timing": [
@@ -393,8 +418,15 @@
   },
   {
    "start": 29.235,
+   "end": 33.66,
+   "text": "ইহার পিতার মৃত্যু হইলে পর নয়নজোড়ের বাবুয়ানা গোটাকতক",
+   "split": "pause",
+   "unit_key": "f01s002-004"
+  },
+  {
+   "start": 33.96,
    "end": 35.728,
-   "text": "ইহার পিতার মৃত্যু হইলে পর নয়নজোড়ের বাবুয়ানা গোটাকতক অসাধারণ শ্রাদ্ধশান্তিতে",
+   "text": "অসাধারণ শ্রাদ্ধশান্তিতে",
    "split": "pause",
    "unit_key": "f01s002-004"
   },

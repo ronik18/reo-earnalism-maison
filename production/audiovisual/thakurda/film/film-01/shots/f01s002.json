@@ -200,7 +200,7 @@
     {
       "n": 9,
       "start": 28.905,
-      "end": 37.965,
+      "end": 33.81,
       "framing": "wide",
       "camera": {
         "move": "none",
@@ -213,7 +213,7 @@
       "subject": "the courtyard of the mansion lit for the old master's funeral rites in gold lamplight, brass trays of food already set out in rows",
       "bible_refs": [],
       "sound": {
-        "vo": "ইহার পিতার মৃত্যু হইলে পর নয়নজোড়ের বাবুয়ানা গোটাকতক অসাধারণ শ্রাদ্ধশান্তিতে অন্তিম দীপ্তি প্রকাশ",
+        "vo": "ইহার পিতার মৃত্যু হইলে পর নয়নজোড়ের বাবুয়ানা গোটাকতক",
         "sfx": [
           "crowd murmur"
         ],
@@ -222,12 +222,37 @@
       "layer": "memory",
       "transition_in": "cut",
       "actions": [
-        "lamps blaze up row on row across the courtyard around the rows of brass trays",
-        "the blaze reaches its fullest, every lamp burning at once over the set trays"
+        "lamps blaze up row on row across the courtyard around the rows of brass trays"
       ]
     },
     {
       "n": 10,
+      "start": 33.81,
+      "end": 37.965,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.04,
+        "pan_x": -0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the mansion courtyard of Nayanjor lit for the funeral rites at night, rows upon rows of oil lamps along the galleries and the courtyard, a full moon above, the house's last blaze",
+      "bible_refs": [],
+      "sound": {
+        "vo": "অসাধারণ শ্রাদ্ধশান্তিতে অন্তিম দীপ্তি প্রকাশ",
+        "sfx": [
+          "crowd murmur",
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
       "start": 37.965,
       "end": 43.963,
       "framing": "wide",
@@ -255,7 +280,7 @@
       ]
     },
     {
-      "n": 11,
+      "n": 12,
       "start": 43.963,
       "end": 46.551,
       "framing": "medium shot",
@@ -278,7 +303,7 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 12,
+      "n": 13,
       "start": 46.551,
       "end": 50.746,
       "framing": "wide",
@@ -301,7 +326,7 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 13,
+      "n": 14,
       "start": 50.746,
       "end": 52.446,
       "framing": "medium shot",
@@ -325,7 +350,7 @@
     }
   ],
   "peak": {
-    "shot": 10,
+    "shot": 11,
     "at": 38.9
   },
   "motifs": [
@@ -340,17 +365,17 @@
   },
   "speech_end": 50.446,
   "compute": {
-    "stills": 13,
+    "stills": 14,
     "wan_shots": 1,
-    "wan_clips": 2,
-    "cu": 0.611
+    "wan_clips": 1,
+    "cu": 0.305
   },
   "approved": {
     "by": "root",
-    "at": "2026-12-12T21:24:06+00:00",
-    "reviewer": "independent sonnet reviewer, 12 Dec 2026 (retimed plans after owner-approved narration fixes)",
-    "plan_sha256": "f683bcee6a2d9595e15ca00e06ddd9f855ce580084cb9b58f56b1c9fb9742051",
-    "input_sha256": "582271348d82bee636d6129dbdb90a4c9d9cf05116d8854c54462ce584418d18",
+    "at": "2026-12-13T04:19:21+00:00",
+    "reviewer": "independent sonnet reviewer, 13 Dec 2026 (shot 9 split at the 33.66-33.96 pause; all five checks pass)",
+    "plan_sha256": "5abaa8b38125e3bea22424e5144a68395b3221b8c5b588e5bc8fad7b81aa577d",
+    "input_sha256": "fd4209ce6def0dc6b3341b876cc40b352d2cf90cf3d6efc9cc31b4ef839af6c6",
     "wan_shots": [
       9
     ]

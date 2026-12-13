@@ -1,0 +1,197 @@
+{
+  "binding": {
+    "stills": {
+      "f01s002-10": {
+        "gate": {
+          "gate": {
+            "anachronisms": [],
+            "eyes": 0,
+            "hands_detached": false,
+            "needs_review": false,
+            "notes": [],
+            "pass": true
+          },
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "black-forest-labs/FLUX.1-schnell"
+        },
+        "source": {
+          "file": "f01s001-12--c1.png",
+          "input_zip_sha256": "5f6c05f62d0a65a86e6bc8765bb91fbb49c090313e626dff00403cd624aaeda5",
+          "job_id": "stills-47b73594",
+          "kind": "stills",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "fb42edc945d98074225ffb208114c021ecad2432ddb2a0e1469d7bed6e776d83",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s002-11": {
+        "gate": {
+          "gate": {
+            "anachronisms": [],
+            "eyes": 0,
+            "hands_detached": false,
+            "needs_review": false,
+            "notes": [],
+            "pass": true
+          },
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "black-forest-labs/FLUX.1-schnell"
+        },
+        "source": {
+          "file": "f01s002-10--c1.png",
+          "input_zip_sha256": "a21438d408ac8822f8aba8a56be30cddc4a9c6a127f6cf6cbe5ee908542dd482",
+          "job_id": "stills-c6f3e085",
+          "kind": "stills",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "9c019f48f9f957a75e70ab5c0bd8bede5731ceff8e52a2c9625ed68729808760",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s002-12": {
+        "gate": {
+          "gate": {
+            "anachronisms": [],
+            "eyes": 0,
+            "hands_detached": false,
+            "needs_review": true,
+            "notes": [
+              "possible anachronism: plastic"
+            ],
+            "pass": false
+          },
+          "level": "review",
+          "why": "gate needs review: possible anachronism: plastic"
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "black-forest-labs/FLUX.1-schnell"
+        },
+        "source": {
+          "file": "f01s002-11--c1.png",
+          "input_zip_sha256": "a21438d408ac8822f8aba8a56be30cddc4a9c6a127f6cf6cbe5ee908542dd482",
+          "job_id": "stills-c6f3e085",
+          "kind": "stills",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "fec4ae9ddd33e4d34fe5ce1780065adcfce72e22253ff00a0fb086f3ced28807",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s002-13": {
+        "gate": {
+          "gate": {
+            "anachronisms": [],
+            "eyes": 0,
+            "hands_detached": false,
+            "needs_review": false,
+            "notes": [],
+            "pass": true
+          },
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "black-forest-labs/FLUX.1-schnell"
+        },
+        "source": {
+          "file": "f01s002-12--c1.png",
+          "input_zip_sha256": "a21438d408ac8822f8aba8a56be30cddc4a9c6a127f6cf6cbe5ee908542dd482",
+          "job_id": "stills-c6f3e085",
+          "kind": "stills",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "b801f5c8956d1a4340ace549d0ab978a76fd4c01a0991ce027cb75e9cb9ad3f7",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s002-14": {
+        "gate": {
+          "level": null,
+          "why": "hand-copied file with no gate result of its own"
+        },
+        "hand_copied": {
+          "declared_from": {
+            "file": "f01s002-13--c1.png",
+            "job_id": "stills-32209ec9",
+            "relation": "derived by hand, as the operator declares (not byte-identical; not verified)",
+            "sha256": "3093b328f8641de34d25cffe0a2a83f84b4ad8dc04585f67441acdbf57d384bf"
+          },
+          "file": "stills/retouch/f01s002-13--c1-3.png",
+          "reason": "renumbered from f01s002-13 (shot 9 split, 13 Dec 2026): the film's live still is this retouch of stills-32209ec9 f01s002-13--c1 (lettering removed), not the raw pick",
+          "sha256": "cbd69506ed02a25d162349dd53f33aca3b9f04aceb488f51ea34717d7be8a834",
+          "traced": [
+            {
+              "file": "f01s002-13.png",
+              "job_id": "film-clips-thakurda-depth-redo9",
+              "relation": "identical to the job's input image"
+            }
+          ]
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "black-forest-labs/FLUX.1-schnell"
+        }
+      }
+    }
+  },
+  "files": {
+    "f01s002-10--c1.png": "fb42edc945d98074225ffb208114c021ecad2432ddb2a0e1469d7bed6e776d83",
+    "f01s002-11--c1.png": "9c019f48f9f957a75e70ab5c0bd8bede5731ceff8e52a2c9625ed68729808760",
+    "f01s002-12--c1.png": "fec4ae9ddd33e4d34fe5ce1780065adcfce72e22253ff00a0fb086f3ced28807",
+    "f01s002-13--c1.png": "b801f5c8956d1a4340ace549d0ab978a76fd4c01a0991ce027cb75e9cb9ad3f7",
+    "f01s002-14--c1.png": "cbd69506ed02a25d162349dd53f33aca3b9f04aceb488f51ea34717d7be8a834"
+  },
+  "job": {
+    "items": [
+      {
+        "base": "f01s002-10",
+        "candidate": 1,
+        "key": "f01s002-10--c1"
+      },
+      {
+        "base": "f01s002-11",
+        "candidate": 1,
+        "key": "f01s002-11--c1"
+      },
+      {
+        "base": "f01s002-12",
+        "candidate": 1,
+        "key": "f01s002-12--c1"
+      },
+      {
+        "base": "f01s002-13",
+        "candidate": 1,
+        "key": "f01s002-13--c1"
+      },
+      {
+        "base": "f01s002-14",
+        "candidate": 1,
+        "key": "f01s002-14--c1"
+      }
+    ],
+    "scene": "f01s002"
+  },
+  "job_id": "adopt-f01s002-stills-8e28266257",
+  "kind": "stills",
+  "motion_gates": {},
+  "plan_sha256": "9437b9e2d7fedfc72e089f71ecf06359eb0994ed61c27a68c83ec7c195d4f34a",
+  "scene": "f01s002",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "specs/adopt-f01s002-split-20261213h.json",
+    "sha256": "fb99bf86597b5bf3fa38855e3a29a3000b419e5f4b722b87ec11b3acee8a29a4"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}
