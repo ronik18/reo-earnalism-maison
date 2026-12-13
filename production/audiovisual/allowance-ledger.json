@@ -8771,11 +8771,12 @@
       {
         "run_id": "edit-thakurda-ownerfix-20261213x#1",
         "job_id": "edit-thakurda-ownerfix-20261213x",
-        "usd": 6.869586166666667,
-        "seconds": 0.0,
+        "usd": 0.4872731406964486,
+        "seconds": 830.9726700650001,
         "at": "2026-12-13T21:39:44+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-13T22:02:35.887938+00:00"
       }
     ]
   }
