@@ -5928,7 +5928,7 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-13T03:39:09+00:00",
-    "modal_runs_issued": 3
+    "modal_runs_issued": 4
   },
   {
     "job_id": "film-clips-thakurda-ownerfix-20261213-2",
@@ -8202,6 +8202,14 @@
         "at": "2026-12-13T04:33:19+00:00",
         "status": "failed",
         "settled_at": "2026-12-13T04:36:36.675925+00:00"
+      },
+      {
+        "run_id": "edit-thakurda-ownerfix-20261213b#4",
+        "job_id": "edit-thakurda-ownerfix-20261213b",
+        "usd": 8.502266666666667,
+        "seconds": 0.0,
+        "at": "2026-12-13T07:54:27+00:00",
+        "status": "pending"
       }
     ]
   }
