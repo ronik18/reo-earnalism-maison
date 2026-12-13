@@ -167,7 +167,7 @@ def _self_terminate():
     if not (key and pod_id):
         return
     req = urllib.request.Request(f"{API}/v2/pods/{pod_id}", method="DELETE",
-                                 headers={"Authorization": f"Bearer {key}"})
+                                 headers={"Authorization": f"Bearer {key}", "User-Agent": "eav-runpod/1.0"})
     try:
         urllib.request.urlopen(req, timeout=60).close()
     except Exception:

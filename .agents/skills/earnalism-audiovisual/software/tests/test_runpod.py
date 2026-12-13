@@ -2,6 +2,7 @@
 ceilings, refusals before any pod is made, an end-to-end run through the real relay server (eav/runpod_boot.py) and
 worker (eav/runpod_worker.py) against a fake RunPod API, the time-limit stop, the sweep, the ledger and the CLI."""
 import base64
+import io
 import json
 import os
 import socket
@@ -10,6 +11,7 @@ import sys
 import tempfile
 import time
 import unittest
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -320,6 +322,21 @@ class RunPodFailureTests(unittest.TestCase):
         self.assertEqual(api.terminated, ["pod7"])
         self.assertTrue(all(runpod_run.NAME_RE.match(b["name"]) for b in api.created))
 
+    def test_a_relay_refused_by_the_proxy_stops_after_five_minutes_not_the_full_wait(self):
+        # run #8 (13 Dec 2026): Cloudflare answered 403 (error 1010) to every relay call for 1500 s
+        class Blocked(StubRelay):
+            def health(self):
+                raise runpod_run.RunPodError("relay GET /health: 403 error code: 1010", 403)
+        api, t = StubApi({}), {"now": 0.0}
+        result = runpod_run.run_runpod(self.nb, self.inputs, self.d / "dl", rates=RATES, run_id="rp-test-1#1",
+                                       api=api, relay_factory=lambda pid: Blocked(["finished"]),
+                                       clock=lambda: t["now"], sleep=lambda s: t.__setitem__("now", t["now"] + s),
+                                       hf_token="")
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("refused for 300 s", result["error"])
+        self.assertLess(result["seconds"], runpod_run.RELAY_BLOCKED_S + 120)
+        self.assertEqual(api.terminated, ["pod1"])
+
     def test_a_phase_that_never_ends_is_bounded_by_the_pods_end(self):
         api, relay = StubApi({}), StubRelay(["running", "packing"])
         result = self.go(api, relay)
@@ -598,6 +615,19 @@ for _name in [n for n in dir(_tmr.ModalRequestTests) if n.startswith("test_")]:
     if getattr(RunPodRequestTests, _name) is getattr(_tmr.ModalRequestTests, _name):
         setattr(RunPodRequestTests, _name, None)
 
+
+
+class UserAgentTests(unittest.TestCase):
+    def test_every_call_names_the_client_not_python_urllib(self):
+        seen = {}
+
+        class Opener:
+            def open(self, req, timeout=None):
+                seen["ua"] = req.get_header("User-agent")
+                raise urllib.error.HTTPError(req.full_url, 404, "x", {}, io.BytesIO(b"{}"))
+        runpod_run._request(Opener(), "GET", "https://x-8000.proxy.runpod.net/health")
+        self.assertEqual(seen["ua"], runpod_run.USER_AGENT)
+        self.assertNotIn("urllib", seen["ua"].lower())
 
 
 class HostDriverTests(unittest.TestCase):

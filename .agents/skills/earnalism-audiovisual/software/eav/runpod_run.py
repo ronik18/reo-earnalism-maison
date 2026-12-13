@@ -185,9 +185,17 @@ def usd_estimate(seconds: float, hourly: float, disk_gb: int, rates: dict) -> fl
 
 # ---------------------------------------------------------------- HTTP
 
+# Run #8 (13 Dec 2026) got a pod, but every relay call through RunPod's proxy answered "403 error code: 1010":
+# Cloudflare, in front of the proxy, refuses Python's default "Python-urllib" User-Agent. Every call names the client.
+USER_AGENT = "eav-runpod/1.0"
+RELAY_BLOCKED_S = 300   # a relay refused (403) this long is blocked, not booting: stop instead of paying the full wait
+
+
 def _request(opener, method, url, body=None, headers=None, timeout=120):
     data = body if isinstance(body, (bytes, type(None))) else json.dumps(body).encode()
     req = urllib.request.Request(url, data=data, method=method, headers=dict(headers or {}))
+    if "User-agent" not in req.headers:
+        req.add_header("User-Agent", USER_AGENT)
     if data is not None and "Content-Type" not in req.headers:
         req.add_header("Content-Type", "application/json" if not isinstance(body, bytes) else "application/octet-stream")
     try:
@@ -498,10 +506,17 @@ def run_runpod(notebook, inputs_zip, download_dir, on_contact=None, expected_sha
                               + "; ".join(errors))
         hard_end = started + PROVISION_S + p["timeout_seconds"] + DIE_SLACK_S   # never waits past the pod's end
         relay = (relay_factory or (lambda pid: Relay(PROXY.format(pod=pid, port=PORT), token, sleep=sleep)))(pod["id"])
+        refused_since = None
         while True:   # the pod starts, pulls the image and the relay answers
             try:
                 phase = relay.health().get("phase")
             except RunPodError as e:
+                if getattr(e, "status", None) == 403:
+                    refused_since = refused_since or clock()
+                    if clock() - refused_since > RELAY_BLOCKED_S:
+                        raise RunPodError(f"the pod's relay was refused for {RELAY_BLOCKED_S} s ({e})")
+                else:
+                    refused_since = None
                 if clock() - started > PROVISION_S:
                     raise RunPodError(f"the pod's relay did not answer within {PROVISION_S} s ({e})")
                 sleep(POLL_S)
@@ -708,6 +723,24 @@ def probe(api, now=time.time, out=print) -> dict:
     return found
 
 
+def probe_ua(pod="azywzztbw22007", out=print) -> dict:
+    """Free check (no key, no pod): RunPod's proxy answer to Python's default User-Agent and to USER_AGENT, at a
+    finished pod's address. Cloudflare's 1010 refusal comes before any routing, so a gone pod still shows it."""
+    found = {}
+    for label, headers in (("python-urllib default", {}), (USER_AGENT, {"User-Agent": USER_AGENT})):
+        req = urllib.request.Request(PROXY.format(pod=pod, port=PORT) + "/health", headers=headers)
+        try:
+            with urllib.request.build_opener().open(req, timeout=30) as resp:
+                status, body = resp.status, resp.read()
+        except urllib.error.HTTPError as e:
+            status, body = e.code, e.read()
+        except Exception as e:
+            status, body = None, f"{type(e).__name__}: {e}".encode()
+        found[label] = {"status": status, "body": body[:200].decode("utf-8", "replace")}
+        out(json.dumps({"user_agent": label, **found[label]}))
+    return found
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="python3 -m eav.runpod_run")
@@ -715,7 +748,11 @@ def main(argv=None) -> int:
     s = sub.add_parser("sweep", help="terminate eav pods past their deadline (or every pod of --run)")
     s.add_argument("--run", help="a request's pending_run_id: terminate this run's pods whatever their deadline")
     sub.add_parser("probe", help="read live stock and test the pod body (at most a few seconds of one pod)")
+    sub.add_parser("probe-ua", help="free: the proxy's answer to each User-Agent (no key, no pod)")
     args = ap.parse_args(argv)
+    if args.cmd == "probe-ua":
+        probe_ua()
+        return 0
     if args.cmd == "probe":
         probe(Api(os.environ.get(KEY_ENV, "")))
         return 0
