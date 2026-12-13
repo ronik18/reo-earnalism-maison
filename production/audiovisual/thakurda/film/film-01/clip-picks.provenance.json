@@ -37,6 +37,36 @@
       "value": "f01s001-12-t12-c1"
     }
   ],
+  "f01s005/11": [
+    {
+      "at": "2026-12-12T19:35:31+00:00",
+      "backfilled_from": "decisions.jsonl 2026-12-12T19:35:31 (item 4 pick)",
+      "decided_by": "root-autonomous",
+      "previous": "f01s005-11-c1",
+      "value": "f01s005-11-t5-c1"
+    },
+    {
+      "at": "2026-12-13T16:01:48+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s005-11-t5-c1",
+      "value": "f01s005-11-t7-c1"
+    }
+  ],
+  "f01s006/5": [
+    {
+      "at": "2026-12-12T19:35:31+00:00",
+      "backfilled_from": "decisions.jsonl 2026-12-12T19:35:31 (f01s006/5 stays t2); commit 703b065",
+      "decided_by": "root-autonomous",
+      "previous": null,
+      "value": "f01s006-5-t2"
+    },
+    {
+      "at": "2026-12-13T16:01:48+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s006-5-t2",
+      "value": "f01s006-5-t5"
+    }
+  ],
   "f01s009/10": [
     {
       "at": "2026-12-07T17:03:08+00:00",
