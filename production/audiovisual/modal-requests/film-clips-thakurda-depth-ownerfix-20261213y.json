@@ -1,0 +1,18 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "gpu": "A100-80GB+H100-80GB+H200",
+  "inputs": {
+    "bytes": 965537,
+    "key": "media/sha256/7d/7d3cb452eae5082ba9e75bac6b1c5754b5aab556bcf3ffe25f4b238dd495a967.zip",
+    "sha256": "7d3cb452eae5082ba9e75bac6b1c5754b5aab556bcf3ffe25f4b238dd495a967"
+  },
+  "job_id": "film-clips-thakurda-depth-ownerfix-20261213y",
+  "pending_run_id": "film-clips-thakurda-depth-ownerfix-20261213y#1",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-depth-ownerfix-20261213y/run-1/",
+  "requested_at": "2026-12-13T22:03:59+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "requested",
+  "title_root": "production/audiovisual/thakurda",
+  "worst_case_usd": 4.905265
+}

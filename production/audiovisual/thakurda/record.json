@@ -409342,6 +409342,194 @@
       },
       "path": "film_clips/film-clips-thakurda-depth-ownerfix-20261213w/depth/f01s007-8.depth.png",
       "sha256": "d6841b2c497698ccd1e9dbafee72f01a6760ee97f5ee2ac8153162593d76d1cd"
+    },
+    {
+      "bytes": 963476,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "0dd35d69d9491932357c09cf4e5e44606f05ce98f893a99594de10b6ead45e6d",
+        "job_id": "edit-thakurda-ownerfix-20261213x",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-6--c1": 161.0,
+            "f01s012-6--c2": 150.9,
+            "f01s012-6--c3": 148.3
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-ownerfix-20261213x/f01s012-6--c1.png",
+      "sha256": "846aef60a4aa4d8eab6e6c4c22ec76c42f68a136b02826f01a3e43a701889231"
+    },
+    {
+      "bytes": 930349,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "0dd35d69d9491932357c09cf4e5e44606f05ce98f893a99594de10b6ead45e6d",
+        "job_id": "edit-thakurda-ownerfix-20261213x",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-6--c1": 161.0,
+            "f01s012-6--c2": 150.9,
+            "f01s012-6--c3": 148.3
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-ownerfix-20261213x/f01s012-6--c2.png",
+      "sha256": "80dc6c12536476b8e39461dc93ffa818219bb0a54c945bc7d744b44b9ced48c7"
+    },
+    {
+      "bytes": 964457,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "0dd35d69d9491932357c09cf4e5e44606f05ce98f893a99594de10b6ead45e6d",
+        "job_id": "edit-thakurda-ownerfix-20261213x",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-6--c1": 161.0,
+            "f01s012-6--c2": 150.9,
+            "f01s012-6--c3": 148.3
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-ownerfix-20261213x/f01s012-6--c3.png",
+      "sha256": "a107ec803a5456c560d3630068dcba1a995bed46777cba5898aebfd5a5dbeee3"
+    },
+    {
+      "bytes": 1488,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s012-stills-2831907fa3",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s012-stills-2831907fa3/adoption.json",
+        "scene": "f01s012"
+      },
+      "path": "jobs/adopt-f01s012-stills-2831907fa3/adoption.json",
+      "sha256": "5b9848622ccab772311ae41490465a2f5226cfbb078a878589a38e755e5de20b"
+    },
+    {
+      "bytes": 964457,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-ownerfix-20261213x/f01s012-6--c3.png",
+        "job_id": "adopt-f01s012-stills-2831907fa3",
+        "job_kind": "stills",
+        "key": "f01s012-6"
+      },
+      "path": "stills/adopt-f01s012-stills-2831907fa3/f01s012-6--c1.png",
+      "sha256": "a107ec803a5456c560d3630068dcba1a995bed46777cba5898aebfd5a5dbeee3"
+    },
+    {
+      "bytes": 293,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s012-6": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s012-stills-2831907fa3/f01s012-6--c1.png",
+            "sha256": "a107ec803a5456c560d3630068dcba1a995bed46777cba5898aebfd5a5dbeee3"
+          }
+        },
+        "job_id": "adopt-f01s012-stills-2831907fa3",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s012-stills-2831907fa3.pick-1.json",
+      "sha256": "99003c1930ccaa586c2cc21bb39adf5163f8165e3ad7ecb7bd0b4a838f25d5c1"
+    },
+    {
+      "bytes": 38303,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.3925,
+        "inputs_zip": "jobs/film-clips-thakurda-depth-ownerfix-20261213y/inputs.zip",
+        "job_id": "film-clips-thakurda-depth-ownerfix-20261213y",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-thakurda-depth-ownerfix-20261213y/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-thakurda-depth-ownerfix-20261213y/film_clips.ipynb",
+      "sha256": "86c02a61c4f607a2c9925591263a13a032c2a836001b170905e3df4784f88dd9"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -442636,6 +442824,117 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-13T22:03:17.643079+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "edit/edit-thakurda-ownerfix-20261213x/f01s012-6--c1.png",
+          "edit/edit-thakurda-ownerfix-20261213x/f01s012-6--c2.png",
+          "edit/edit-thakurda-ownerfix-20261213x/f01s012-6--c3.png"
+        ],
+        "input_zip_sha256": "0dd35d69d9491932357c09cf4e5e44606f05ce98f893a99594de10b6ead45e6d",
+        "job_id": "edit-thakurda-ownerfix-20261213x",
+        "kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s012-6--c1": 161.0,
+            "f01s012-6--c2": 150.9,
+            "f01s012-6--c3": 148.3
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-13T22:03:51.014576+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s012-stills-2831907fa3",
+        "kind": "stills",
+        "scene": "f01s012",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-13T22:03:51.898750+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "5b9848622ccab772311ae41490465a2f5226cfbb078a878589a38e755e5de20b",
+        "files": [
+          "stills/adopt-f01s012-stills-2831907fa3/f01s012-6--c1.png"
+        ],
+        "job_id": "adopt-f01s012-stills-2831907fa3",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-13T22:03:52.791822+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s012-6": 1
+        },
+        "job_id": "adopt-f01s012-stills-2831907fa3",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-13T22:03:55.340386+00:00",
+      "detail": {
+        "forecast_units": 1.3925,
+        "job_id": "film-clips-thakurda-depth-ownerfix-20261213y",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T22:03:55.817981+00:00",
+      "detail": {
+        "job_id": "film-clips-thakurda-depth-ownerfix-20261213y",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s012"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
