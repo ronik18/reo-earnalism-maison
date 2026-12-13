@@ -249,12 +249,23 @@
     "the neighbour's paper-wrapped tobacco packet tucked at his waist (f01s005), now held out to Kailas babu",
     "the marigold garland on the arched doorway (f01s005), now draped over the ancestor's portrait"
   ],
-  "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 8) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 8 (29.4-35.45 s in the 13 Dec গুরুতরো take; was beat 9 of the 12 Dec take) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line.",
+  "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 8) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 8 (29.4-35.45 s in the 13 Dec গুরুতরো take; was beat 9 of the take behind the 5 Dec approval) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line.",
   "speech_end": 40.744,
   "compute": {
     "stills": 9,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-13T22:16:42+00:00",
+    "reviewer": "independent review agent a08ef0f83469e28c0 (read-only; PASS, wording nit applied)",
+    "plan_sha256": "b6e62b450a5ebb4781c31937fb0fc409e111b3ff550397e1c33fbc293f28f5db",
+    "input_sha256": "afcff20a7b0c9556e7545b7ef19cd5342b510eb8ee3d29f942291f8056eddf6b",
+    "timing_sha256": "067677d2511722769a80893fc947fd616fa3657d1817791f4b58eb425c6092ab",
+    "wan_shots": [
+      7
+    ]
   }
 }
