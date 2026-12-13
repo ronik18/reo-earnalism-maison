@@ -403867,6 +403867,34 @@
       },
       "path": "jobs/edit-thakurda-ownerfix-20261213n/edit.ipynb",
       "sha256": "ac4c9dca1bb8bc0cda1a042a3eaf50d847c48aea793d6bbc38292e05b27dbb0c"
+    },
+    {
+      "bytes": 51302,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.7787500000000005,
+        "inputs_zip": "jobs/edit-thakurda-ownerfix-20261213o/inputs.zip",
+        "job_id": "edit-thakurda-ownerfix-20261213o",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-ownerfix-20261213o/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-ownerfix-20261213o/edit.ipynb",
+      "sha256": "9ae744758326d722d7ea9da49fb845912d655bc712e973df2349fb1eb900abde"
+    },
+    {
+      "bytes": 51302,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.7787500000000005,
+        "inputs_zip": "jobs/edit-thakurda-ownerfix-20261213p/inputs.zip",
+        "job_id": "edit-thakurda-ownerfix-20261213p",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-ownerfix-20261213p/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-ownerfix-20261213p/edit.ipynb",
+      "sha256": "9320f8fc746dac11552cfae633fd25def867dc8573ca2461c4414e5b03036866"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -435752,6 +435780,46 @@
       "at": "2026-12-13T20:16:27.954857+00:00",
       "detail": {
         "job_id": "edit-thakurda-ownerfix-20261213n",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-13T20:20:49.080442+00:00",
+      "detail": {
+        "forecast_units": 5.7787500000000005,
+        "job_id": "edit-thakurda-ownerfix-20261213o",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T20:20:49.587799+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261213o",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-13T20:21:51.008014+00:00",
+      "detail": {
+        "forecast_units": 5.7787500000000005,
+        "job_id": "edit-thakurda-ownerfix-20261213p",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T20:21:51.490351+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261213p",
         "kind": "edit",
         "target": "film-01"
       },

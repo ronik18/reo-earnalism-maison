@@ -6085,6 +6085,51 @@
     "modal_runs_issued": 1
   },
   {
+    "job_id": "edit-thakurda-ownerfix-20261213n",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 10.95375,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 10.95375,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-13T20:16:39+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "edit-thakurda-ownerfix-20261213o",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 5.7787500000000005,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 5.7787500000000005,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-13T20:21:57+00:00",
+    "modal_runs_issued": 1
+  },
+  {
+    "job_id": "edit-thakurda-ownerfix-20261213p",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 5.7787500000000005,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 5.7787500000000005,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-13T20:21:59+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -8476,22 +8521,25 @@
         "seconds": 0.0,
         "status": "pending",
         "usd": 11.96592925
+      },
+      {
+        "run_id": "edit-thakurda-ownerfix-20261213o#1",
+        "job_id": "edit-thakurda-ownerfix-20261213o",
+        "usd": 8.14436425,
+        "seconds": 0.0,
+        "at": "2026-12-13T20:21:57+00:00",
+        "status": "pending",
+        "backend": "runpod"
+      },
+      {
+        "run_id": "edit-thakurda-ownerfix-20261213p#1",
+        "job_id": "edit-thakurda-ownerfix-20261213p",
+        "usd": 8.14436425,
+        "seconds": 0.0,
+        "at": "2026-12-13T20:21:59+00:00",
+        "status": "pending",
+        "backend": "runpod"
       }
     ]
-  },
-  {
-    "job_id": "edit-thakurda-ownerfix-20261213n",
-    "title": "thakurda",
-    "month": "2026-12",
-    "units": 0.0,
-    "state": "reserved",
-    "forecast_units": 10.95375,
-    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
-    "root": "thakurda",
-    "reserved_units": 10.95375,
-    "colab_units": 0.0,
-    "runner": "modal",
-    "moved_to_modal_at": "2026-12-13T20:16:39+00:00",
-    "modal_runs_issued": 1
   }
 ]
