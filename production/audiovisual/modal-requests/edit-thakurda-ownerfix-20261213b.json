@@ -1,34 +1,5 @@
 {
   "colab_units": 0.0,
-  "error": "ConflictError: workspace ac-QWEmFLkswPR4ItIU7WFDPo is disabled",
-  "files": [
-    {
-      "bytes": 913457,
-      "path": "f01s005-11--c1.png",
-      "sha256": "493c099acc9e6beb550f67a919930f65d74ae436484e933e08f458416d0283aa"
-    },
-    {
-      "bytes": 932297,
-      "path": "f01s005-11--c2.png",
-      "sha256": "8711a0e8a5d8da6e54b2939ef448dd21899f78f368b3b7d5c9be989bc5081c7d"
-    },
-    {
-      "bytes": 918451,
-      "path": "f01s005-11--c3.png",
-      "sha256": "4ac651d788c9e71deb63fe22c18831676f957d450ed4cc93557d4a0c29575ce0"
-    },
-    {
-      "bytes": 4414970,
-      "path": "inputs.zip",
-      "sha256": "31f14c320ca785feca55aca3fc9223da1bb653d16cc1ca5aa65a55c2a8fd2e09"
-    },
-    {
-      "bytes": 1494,
-      "path": "sessions.jsonl",
-      "sha256": "731c827c6dc2da17b4f5533d03464971b2c8c676c768ab939e2010f4b822d2ba"
-    }
-  ],
-  "finished_at": "2026-12-13T03:54:42+00:00",
   "gpu": "A100-80GB",
   "inputs": {
     "bytes": 4414970,
@@ -36,22 +7,11 @@
     "sha256": "31f14c320ca785feca55aca3fc9223da1bb653d16cc1ca5aa65a55c2a8fd2e09"
   },
   "job_id": "edit-thakurda-ownerfix-20261213b",
-  "modal_contacted_at": "2026-12-13T03:44:03+00:00",
-  "pending_run_id": "edit-thakurda-ownerfix-20261213b#1",
-  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-ownerfix-20261213b/run-1/",
-  "requested_at": "2026-12-13T03:39:09+00:00",
-  "run": {
-    "error": "ConflictError: workspace ac-QWEmFLkswPR4ItIU7WFDPo is disabled",
-    "run_id": "edit-thakurda-ownerfix-20261213b#1",
-    "seconds": 628.115296363,
-    "status": "failed",
-    "usd": 1.3918640025447335
-  },
-  "running_at": "2026-12-13T03:43:56+00:00",
+  "pending_run_id": "edit-thakurda-ownerfix-20261213b#2",
+  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-ownerfix-20261213b/run-2/",
+  "requested_at": "2026-12-13T04:09:26+00:00",
   "schema": "earnalism.modal-request.v1",
-  "seconds": 628.115296363,
-  "status": "failed",
+  "status": "requested",
   "title_root": "production/audiovisual/thakurda",
-  "usd": 1.3918640025447335,
   "worst_case_usd": 8.502267
 }

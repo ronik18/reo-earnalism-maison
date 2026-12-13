@@ -5903,7 +5903,7 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-13T03:38:32+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 2
   },
   {
     "job_id": "edit-thakurda-ownerfix-20261213",
@@ -5928,7 +5928,7 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-13T03:39:09+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 2
   },
   {
     "job_id": "film-clips-thakurda-ownerfix-20261213-2",
@@ -8166,6 +8166,22 @@
         "at": "2026-12-13T03:39:26+00:00",
         "status": "ok",
         "settled_at": "2026-12-13T03:52:13.710231+00:00"
+      },
+      {
+        "run_id": "film-clips-thakurda-ownerfix-20261213-1#2",
+        "job_id": "film-clips-thakurda-ownerfix-20261213-1",
+        "usd": 5.608666666666667,
+        "seconds": 0.0,
+        "at": "2026-12-13T04:09:25+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "edit-thakurda-ownerfix-20261213b#2",
+        "job_id": "edit-thakurda-ownerfix-20261213b",
+        "usd": 8.502266666666667,
+        "seconds": 0.0,
+        "at": "2026-12-13T04:09:26+00:00",
+        "status": "pending"
       }
     ]
   }
