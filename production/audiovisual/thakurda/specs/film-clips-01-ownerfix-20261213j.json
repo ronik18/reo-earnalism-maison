@@ -1,0 +1,40 @@
+{
+ "scenes": [
+  "f01s006"
+ ],
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "items": [
+  {
+   "key": "f01s006-5-t6",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71970,
+   "width": 896,
+   "height": 512,
+   "prompt": "The old man holds the small striped rug out in front of his chest by its two top corners, one hand on each corner, and gives it two gentle shakes so it ripples softly; his face stays clear and visible above the rug the whole time and the rug keeps its shape and stripes. The air is clear and still: no dust, no smoke, no steam, no haze anywhere in the frame. The clothes on the line sway slightly in the breeze. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s006-5-t7",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71980,
+   "width": 896,
+   "height": 512,
+   "prompt": "The old man holds the small striped rug out in front of his chest by its two top corners, one hand on each corner, and gives it two gentle shakes so it ripples softly; his face stays clear and visible above the rug the whole time and the rug keeps its shape and stripes. The air is clear and still: no dust, no smoke, no steam, no haze anywhere in the frame. The clothes on the line sway slightly in the breeze. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s006-5-t8",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71990,
+   "width": 896,
+   "height": 512,
+   "prompt": "The old man holds the small striped rug out in front of his chest by its two top corners, one hand on each corner, and gives it two gentle shakes so it ripples softly; his face stays clear and visible above the rug the whole time and the rug keeps its shape and stripes. The air is clear and still: no dust, no smoke, no steam, no haze anywhere in the frame. The clothes on the line sway slightly in the breeze. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  }
+ ]
+}
