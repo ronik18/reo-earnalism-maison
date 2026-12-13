@@ -61,6 +61,7 @@ OPEN = ("requested", "running")
 FINISHED = ("done", "failed", "hard_stopped")
 REFUSED = "refused"  # refused before Modal was contacted: its pending row was released
 STATUSES = OPEN + FINISHED + (REFUSED,)
+BACKENDS = ("modal", "runpod")  # 13 Dec 2026: RunPod added beside Modal (references/runpod-route.md)
 RESULT_NAME = "_request-result.json"
 PROBE_DIR = "_probe/"
 FALLBACK_BRANCH = "modal-results/{job_id}"  # or modal-results/<job_id>-run-<GitHub run id> if taken
@@ -177,7 +178,15 @@ def validate(data, path) -> list:
     if not isinstance(prefix, str) or not prefix.startswith("gpu-jobs/") or not prefix.endswith("/") \
             or ".." in prefix.split("/"):
         errors.append(f"r2_prefix {prefix!r} is not under gpu-jobs/")
+    if data.get("backend", "modal") not in BACKENDS:
+        errors.append(f"backend {data.get('backend')!r} is not one of {', '.join(BACKENDS)}")
     return errors
+
+
+def backend(data) -> str:
+    """The GPU backend a request runs on: "modal" (the modal-jobs workflow; also every request written before
+    13 Dec 2026, which has no backend field) or "runpod" (the runpod-jobs workflow)."""
+    return data.get("backend", "modal") if isinstance(data, dict) else "modal"
 
 
 def locate(data, workspace):

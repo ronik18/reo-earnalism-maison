@@ -135,7 +135,9 @@
                           on the Colab caps and releases the rest of its CU reservation (Modal is capped in USD only);
                           appends the actual spend to the ledger; then import/close take --units only for Colab work
                           after the move)
-  python3 -m eav.cli modal-request <job_id> --root <dir> --colab-units <CU, 0 if none>
+  python3 -m eav.cli modal-request <job_id> --root <dir> --colab-units <CU, 0 if none> [--backend modal|runpod]
+                         (--backend runpod: the runpod-jobs workflow runs it on a RunPod Secure Cloud pod;
+                          same caps, row, R2 exchange, fetch and settle: references/runpod-route.md)
                          (no Modal access here: the same checks, move and pending worst-case row as modal-run,
                           then production/audiovisual/modal-requests/<job_id>.json for the modal-jobs workflow,
                           which runs `r2-probe`, `modal-run --request` (caps re-checked for the run month) and
@@ -365,7 +367,7 @@ from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import site, soundcues, spoken
 from . import adopt, bankcue, calibrate, callouts, cliptouch, compose, cue, edgegate, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
-from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
+from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan, runpod_run,
                narration_join, preview, quality, shotscore, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
@@ -5611,31 +5613,37 @@ def _modal_rates(args, ledger) -> dict:
         raise ValueError(f"the Modal caps are read from {path}, which cannot be read ({e})") from None
 
 
-def _modal_plan(args, ledger, job) -> dict:
+def _modal_plan(args, ledger, job, backend="modal") -> dict:
     """modal_run.plan for the job: film_clips, retouch and edit take their GPU, time limit and worst case from the
-    build manifest and the rates.json Modal table. ValueError when it cannot run on Modal."""
+    build manifest and the rates.json Modal table. ValueError when it cannot run on Modal. backend "runpod":
+    runpod_run.plan, priced from rates.json runpod_usd_per_hour (references/runpod-route.md)."""
+    if backend == "runpod":
+        build = _json(job["manifest"]) if job["kind"] in modal_run.BUILD_GPU_KINDS else None
+        return runpod_run.plan(job["notebook"], job["inputs_zip"], build=build, rates=_modal_rates(args, ledger))
     if job["kind"] not in modal_run.BUILD_GPU_KINDS:
         return modal_run.plan(job["notebook"], job["inputs_zip"])
     return modal_run.plan(job["notebook"], job["inputs_zip"], build=_json(job["manifest"]),
                           rates=_modal_rates(args, ledger))
 
 
-def _plan_or_stop(args, ledger, job) -> dict:
+def _plan_or_stop(args, ledger, job, backend="modal") -> dict:
     try:
-        return _modal_plan(args, ledger, job)
+        return _modal_plan(args, ledger, job, backend)
     except ValueError as e:
-        raise Stop(f"not requested: {e}. Modal was not contacted.",
-                   "Fix rates.json (modal_usd_per_hour), or split the job or run it on Colab")
+        name = "RunPod" if backend == "runpod" else "Modal"
+        raise Stop(f"not requested: {e}. {name} was not contacted.",
+                   f"Fix rates.json ({'runpod' if backend == 'runpod' else 'modal'}_usd_per_hour), or split the job "
+                   "or run it on Colab")
 
 
-def _reserve_modal(args, rec, job, colab_units, local=False):
+def _reserve_modal(args, rec, job, colab_units, local=False, backend="modal"):
     """Both Modal dollar caps against the worst case (deadline + timeout margin at the kind's GPU rate x
     MODAL_OVERHEAD_FACTOR, pending rows counted), the move to Modal, then the provisional worst-case pending row. The row
     counts against the caps until the actual spend replaces it; if the process dies (Ctrl-C, kill,
     an error after the paid run) it stays pending until `modal-settle`. Returns
     (ledger, run_id, worst_usd)."""
     ledger, month = _ledger(rec, args), _month()
-    plan = _plan_or_stop(args, ledger, job)
+    plan = _plan_or_stop(args, ledger, job, backend)
     worst = plan["worst_usd"]   # the function timeout at the GPU's rate (the dearer GPU of a fallback list)
     with ledger.locked():   # the cap check and the pending row it allows are one step
         try:
@@ -5652,7 +5660,8 @@ def _reserve_modal(args, rec, job, colab_units, local=False):
                        "history or the owner's figures, then rerun", code=3)
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         _move_to_modal(rec, ledger, args.job_id, colab_units, now)
-        run_id = ledger.record_modal_spend(month, args.job_id, worst, 0.0, "pending", now, local=local)
+        run_id = ledger.record_modal_spend(month, args.job_id, worst, 0.0, "pending", now, local=local,
+                                           backend=backend)
     return ledger, run_id, worst, plan
 
 
@@ -5685,7 +5694,7 @@ def _requested_run(args, rec, req_path, job):
         month = _month()
         try:
             caps = _modal_caps(args, ledger, rec.data["title_slug"])
-            plan = _modal_plan(args, ledger, job)
+            plan = _modal_plan(args, ledger, job, modal_requests.backend(req))
             ledger.check_modal(month, rec.data["title_slug"], row["usd"],
                                rec.data["source"].get("edition_id"), exclude_run_id=run_id, caps=caps)
             _check_spill(ledger, plan, row["usd"], caps, exclude_run_id=run_id)
@@ -5759,12 +5768,13 @@ def cmd_modal_run(args):
                    f"{PROG} modal-request {args.job_id} --root {args.root} --colab-units <CU>", code=3)
     rec = _record(args.root)
     job = _modal_job(rec, args.job_id, _ledger(rec, args))
+    req_path = modal_requests.request_path(rec.root, args.job_id)
+    backend = modal_requests.backend(modal_requests.read_request(req_path)) if req_path.is_file() else "modal"
     if args.dry_run:  # checks and the exact remote plan only; nothing is executed or contacted
-        plan = _plan_or_stop(args, _ledger(rec, args), job)
+        plan = _plan_or_stop(args, _ledger(rec, args), job, backend)
         print(json.dumps({**plan, "dry_run": True, "forecast_usd": round(plan["forecast_usd"], 4),
                           "next": f"{PROG} modal-run {args.job_id} --root {rec.root}"}, sort_keys=True))
         return
-    req_path = modal_requests.request_path(rec.root, args.job_id)
     if not args.request and _open_request(rec, args.job_id):  # before any other refusal
         raise Stop(f"job {args.job_id} has an open Modal request ({req_path}); the workflow runs "
                    "it and nothing was run here", f"Once it is done: {PROG} modal-fetch "
@@ -5797,13 +5807,21 @@ def cmd_modal_run(args):
             modal_requests.write_request(req_path, req)
     result = None
     try:
-        extra = ({"build": _json(job["manifest"]), "rates": _modal_rates(args, ledger)}
-                 if job["kind"] in modal_run.BUILD_GPU_KINDS else {})
-        result = modal_run.run_modal(job["notebook"], job["inputs_zip"], download, on_contact=contact,
-                                     expected_sha256=job["built_sha256"], run_id=run_id, **extra)
+        if backend == "runpod":   # references/runpod-route.md: the same request, row and outputs, another GPU host
+            result = runpod_run.run_runpod(
+                job["notebook"], job["inputs_zip"], download, on_contact=contact,
+                expected_sha256=job["built_sha256"], run_id=run_id, rates=_modal_rates(args, ledger),
+                build=_json(job["manifest"]) if job["kind"] in modal_run.BUILD_GPU_KINDS else None)
+        else:
+            extra = ({"build": _json(job["manifest"]), "rates": _modal_rates(args, ledger)}
+                     if job["kind"] in modal_run.BUILD_GPU_KINDS else {})
+            result = modal_run.run_modal(job["notebook"], job["inputs_zip"], download, on_contact=contact,
+                                         expected_sha256=job["built_sha256"], run_id=run_id, **extra)
     except BaseException as e:
-        if not contacted:  # failed before Modal was contacted: nothing was spent
+        if not contacted:  # failed before Modal (or RunPod) was contacted: nothing was spent
             _not_started(args, rec, ledger, run_id, req_path, f"{type(e).__name__}: {e}")
+            if isinstance(e, runpod_run.NotStarted):
+                raise Stop(f"RunPod was not contacted: {e}", "Fix the cause, then make a new request", code=3)
         raise
     finally:
         if result is not None:
@@ -5819,6 +5837,8 @@ def cmd_modal_run(args):
                 req = modal_requests.read_request(req_path)
                 req["run"] = {"run_id": run_id, "seconds": result["seconds"], "usd": result["usd"],
                               "status": result["status"], "error": result["error"]}
+                if backend == "runpod":   # which pod and GPU ran it (the RunPod console bill is by pod)
+                    req["run"].update(backend="runpod", pod_id=result.get("pod_id"), gpu=result.get("gpu"))
                 modal_requests.write_request(req_path, req)
     folder, status = result["folder"], result["status"]
     nxt = f"{PROG} import {args.job_id} --root {rec.root} --from {folder}"
@@ -5882,14 +5902,17 @@ def cmd_modal_request(args):
     if inputs["sha256"] != job["built_sha256"]:
         raise Stop(f"inputs.zip of {args.job_id} changed while it was stored; nothing was requested",
                    "Never run a bundle that changed since it was built; supersede it and rebuild")
-    ledger, run_id, worst, plan = _reserve_modal(args, rec, job, colab_units)
+    backend = getattr(args, "backend", None) or "modal"
+    if backend == "runpod" and job["kind"] not in modal_run.RUNNABLE_KINDS:
+        raise Stop(f"{job['kind']} jobs cannot run on RunPod", f"{PROG} status --root {rec.root}")
+    ledger, run_id, worst, plan = _reserve_modal(args, rec, job, colab_units, backend=backend)
     try:
         modal_requests.write_request(path, {
             "schema": modal_requests.SCHEMA, "job_id": args.job_id, "title_root": title_root,
             "requested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "status": "requested", "colab_units": colab_units, "pending_run_id": run_id,
             "worst_case_usd": round(worst, 6),
-            "gpu": plan["gpu"], "inputs": inputs,
+            "gpu": plan["gpu"], "inputs": inputs, "backend": backend,
             "r2_prefix": modal_requests.r2_prefix(rec.data["title_slug"], args.job_id, run_id)})
     except BaseException:  # no request file: the row it would carry must not stay pending
         try:
@@ -5901,11 +5924,12 @@ def cmd_modal_request(args):
         except Exception:
             pass  # never mask the original error
         raise
-    print(f"Modal request written: {path} (worst case {worst:.4f} USD pending on the ledger as "
-          f"{run_id}; {colab_units:g} CU of Colab work kept on the Colab caps). Modal was not "
+    name, flow = ("RunPod", "runpod-jobs") if backend == "runpod" else ("Modal", "modal-jobs")
+    print(f"{name} request written: {path} (worst case {worst:.4f} USD pending on the ledger as "
+          f"{run_id}; {colab_units:g} CU of Colab work kept on the Colab caps). {name} was not "
           "contacted.")
     print(f"Then: commit {path} with the ledger {ledger.path} and push to {modal_requests.BRANCH}; "
-          f"the modal-jobs workflow runs it; then {PROG} modal-fetch {args.job_id} --root {rec.root}")
+          f"the {flow} workflow runs it; then {PROG} modal-fetch {args.job_id} --root {rec.root}")
 
 
 def _abandon_request(args):
@@ -12938,6 +12962,9 @@ def _parser():
                    "reached Modal (no modal_contacted_at): release its row, restore the reservation")
     s.add_argument("--reason", help="with --abandon: why the run never reached Modal")
     s.add_argument("--rates", help="rates.json with the Modal caps (default: the rates.json beside the ledger)")
+    s.add_argument("--backend", choices=modal_requests.BACKENDS, default="modal",
+                   help="the GPU host: modal (the modal-jobs workflow) or runpod (the runpod-jobs workflow; "
+                        "references/runpod-route.md); same caps, ledger rows and R2 exchange")
     s = add("r2-upload")
     s.add_argument("job_id")
     s.add_argument("--from", dest="source", required=True, help="the downloaded job folder")

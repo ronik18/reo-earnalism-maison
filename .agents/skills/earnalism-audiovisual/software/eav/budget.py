@@ -486,7 +486,8 @@ class Ledger:
                 total += float(r["usd"])
                 continue
             settled = _when(r.get("settled_at"))
-            if cut is None or settled is None or settled > cut:
+            # a Modal bill never covers a RunPod row: those always count at their own figure
+            if cut is None or settled is None or settled > cut or r.get("backend", "modal") != "modal":
                 total += float(r["usd"])
         return total
 
@@ -684,7 +685,7 @@ class Ledger:
 
     @_locked
     def record_modal_spend(self, month: str, job_id: str, usd: float, seconds: float,
-                           status: str, at: str, local: bool = False) -> str:
+                           status: str, at: str, local: bool = False, backend: str = "modal") -> str:
         """Append one row to the month's modal_spend record. Returns the row's run_id.
         A "pending" row is a provisional worst-case charge written before Modal is contacted.
         local=True marks a row of a local modal-run (no request file follows its result).
@@ -716,6 +717,8 @@ class Ledger:
                "status": status}
         if local:
             row["local"] = True
+        if backend != "modal":   # 13 Dec 2026: a RunPod run (references/runpod-route.md); no field means Modal
+            row["backend"] = backend
         if status != "pending":   # a finished row written directly: it settles now
             row["settled_at"] = _utcnow()
         for rec in everything:

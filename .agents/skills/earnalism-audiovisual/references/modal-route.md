@@ -1,5 +1,9 @@
 # Modal route (one route: the `modal-jobs` workflow)
 
+> 13 Dec 2026: the same route has a second backend, RunPod (`eav modal-request <job> --backend runpod`, the
+> runpod-jobs workflow): same requests, caps, ledger rows, R2 exchange, fetch, import and settle; see
+> [runpod-route.md](runpod-route.md). modal-jobs skips requests whose backend is runpod.
+
 Owner decision, 29 November 2026 (`docs/COORDINATION.md`; `docs/OWNER_TASKS.md` on the integration line): Modal is
 reached through **one route only**, the integration line's GitHub Actions workflow
 `.github/workflows/modal-jobs.yml`, which runs `eav modal-run --request` (`software/eav/modal_run.py`,

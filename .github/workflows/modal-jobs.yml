@@ -74,8 +74,8 @@ jobs:
               except (OSError, ValueError) as e:
                   print(f"::warning::{p}: unreadable request ({e}); skipped", file=sys.stderr)
                   continue
-              if not isinstance(d, dict) or d.get("status") != "requested":
-                  continue
+              if not isinstance(d, dict) or d.get("status") != "requested" or d.get("backend", "modal") != "modal":
+                  continue  # a "backend": "runpod" request is run by runpod-jobs (13 Dec 2026)
               if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", stem) or ".." in stem:
                   print(f"::warning::{p}: the file name is not a job id; skipped", file=sys.stderr)
                   continue
