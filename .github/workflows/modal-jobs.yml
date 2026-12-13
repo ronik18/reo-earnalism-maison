@@ -74,8 +74,9 @@ jobs:
               except (OSError, ValueError) as e:
                   print(f"::warning::{p}: unreadable request ({e}); skipped", file=sys.stderr)
                   continue
-              if not isinstance(d, dict) or d.get("status") != "requested" or d.get("backend", "modal") != "modal":
-                  continue  # a "backend": "runpod" request is run by runpod-jobs (13 Dec 2026)
+              if not isinstance(d, dict) or d.get("status") != "requested" or d.get("backend") == "runpod":
+                  continue  # a "backend": "runpod" request is run by runpod-jobs (13 Dec 2026); any other is run (or
+                            # refused as invalid) here
               if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", stem) or ".." in stem:
                   print(f"::warning::{p}: the file name is not a job id; skipped", file=sys.stderr)
                   continue
@@ -126,8 +127,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           check="$(cd "$SW" && python3 -S -m eav.modal_requests check "$GITHUB_WORKSPACE/$REQ" --workspace "$GITHUB_WORKSPACE")"
           field() { python3 -S -c 'import json, sys; v = json.loads(sys.argv[1])[sys.argv[2]]; print("; ".join(v) if isinstance(v, list) else ("" if v is None else v))' "$check" "$1"; }
-          if [ "$(field status)" != requested ]; then
-            echo "go=false" >> "$GITHUB_OUTPUT"
+          backend="$(python3 -S -c 'import json, sys; print(json.load(open(sys.argv[1])).get("backend"))' "$REQ")"
+          if [ "$(field status)" != requested ] || [ "$backend" = runpod ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"  # not open, or runpod-jobs runs it
             exit 0
           fi
           if [ -n "$(field errors)" ]; then

@@ -115,7 +115,8 @@ class RunPodUnitTests(unittest.TestCase):
         p = runpod_run.plan(nb, inputs, rates=RATES)
         self.assertEqual((p["gpus"], p["gpu"], p["disk_gb"], p["cloud"]), (["L4", "L40S"], "L4+L40S", 60, "SECURE"))
         self.assertEqual(p["timeout_seconds"], 600 + modal_run.TIMEOUT_MARGIN_S)
-        want = (600 + modal_run.TIMEOUT_MARGIN_S + 1500) / 3600 * (1.0 + 60 * 0.0002) * runpod_run.MARGIN
+        life = 600 + modal_run.TIMEOUT_MARGIN_S + 1500 + runpod_run.DIE_SLACK_S + runpod_run.SWEEP_LAG_S
+        want = life / 3600 * (1.0 + 60 * 0.0002) * runpod_run.MARGIN
         self.assertAlmostEqual(p["worst_usd"], want)
 
     def test_plan_refuses_without_the_rates_table_or_its_sources(self):
@@ -197,6 +198,137 @@ class RunPodUnitTests(unittest.TestCase):
         self.assertNotIn("sk_live_SECRET", str(ctx.exception))
 
 
+class StubApi:
+    """RunPod's API with no relay behind it: create() is scripted per GPU id."""
+
+    def __init__(self, outcomes):
+        self.outcomes, self.created, self.terminated, self.live = dict(outcomes), [], [], []
+
+    def gpus(self):
+        return CATALOG
+
+    def pods(self):
+        return [x for x in self.live if x["id"] not in self.terminated]
+
+    def pod(self, pod_id):
+        return {"id": pod_id}
+
+    def create(self, body):
+        self.created.append(body)
+        how = self.outcomes.get(body["gpu"]["id"], "ok")
+        pod = {"id": f"pod{len(self.created)}", "name": body["name"]}
+        if how in ("ok", "unknown", "no-id"):
+            self.live.append(pod)   # RunPod made the pod whatever the answer said
+        if how == "unknown":
+            raise runpod_run.RunPodError("RunPod POST /v2/pods: no response timed out", None)
+        if how == "no-id":
+            return {"error": "?"}
+        if how == "refused":
+            raise runpod_run.RunPodError("There are no longer any instances available", 400)
+        return pod
+
+    def terminate(self, pod_id):
+        self.terminated.append(pod_id)
+
+
+class StubRelay:
+    def __init__(self, phases):
+        self.phases, self.calls = list(phases), []
+
+    def health(self):
+        return {"ok": True, "phase": "waiting"}
+
+    def upload(self, payload):
+        return 1
+
+    def start(self, parts, payload, hf_token=""):
+        self.calls.append("start")
+        return {"phase": "starting"}
+
+    def status(self):
+        return {"phase": self.phases.pop(0) if len(self.phases) > 1 else self.phases[0]}
+
+    def stop(self):
+        self.calls.append("stop")
+
+    def result(self):
+        raise AssertionError("no result is fetched")
+
+
+class RunPodFailureTests(unittest.TestCase):
+    """The review's cases (13 Dec 2026): an unknown create outcome never makes a second pod and its pod is ended; the
+    poll never outlives the pod's end; a container that comes back empty is a restart, never a second run."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.d = Path(tmp.name)
+        self.nb, self.inputs = notebook(self.d / "job", WORK)
+
+    def go(self, api, relay=None, clock=None):
+        t = {"now": 0.0}
+
+        def tick(s):
+            t["now"] += s
+        return runpod_run.run_runpod(self.nb, self.inputs, self.d / "dl", rates=RATES, run_id="rp-test-1#1", api=api,
+                                     relay_factory=lambda pid: relay or StubRelay(["finished"]),
+                                     clock=clock or (lambda: t["now"]), sleep=tick, hf_token="")
+
+    def test_an_unknown_create_outcome_never_tries_a_second_gpu_and_its_pod_is_terminated(self):
+        for how in ("unknown", "no-id"):
+            api = StubApi({"NVIDIA L4": how})
+            if how == "unknown":   # the pod is not listed when the runner first looks, only later
+                real = api.pods
+                seen = {"n": 0}
+
+                def pods():
+                    seen["n"] += 1
+                    return [] if seen["n"] <= 2 else real()
+                api.pods = pods
+            ticks = iter(range(0, 10 ** 6, 10))   # 10 s pass between any two readings of the clock
+            result = self.go(api, clock=lambda: next(ticks))
+            self.assertEqual(len(api.created), 1, how)   # the L40S was never tried
+            self.assertEqual(api.terminated, ["pod1"], how)
+            self.assertEqual(result["status"], "failed", how)
+            self.assertGreater(result["usd"], 0, how)
+
+    def test_definite_refusals_of_every_gpu_cost_nothing(self):
+        api = StubApi({"NVIDIA L4": "refused", "NVIDIA L40S": "refused"})
+        result = self.go(api)
+        self.assertEqual((len(api.created), api.terminated, result["status"], result["usd"]), (2, [], "failed", 0.0))
+
+    def test_a_phase_that_never_ends_is_bounded_by_the_pods_end(self):
+        api, relay = StubApi({}), StubRelay(["running", "packing"])
+        result = self.go(api, relay)
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("did not finish by the pod's end", result["error"])
+        self.assertIn("stop", relay.calls)
+        self.assertEqual(api.terminated, ["pod1"])
+        limit = runpod_run.PROVISION_S + 600 + modal_run.TIMEOUT_MARGIN_S + runpod_run.DIE_SLACK_S
+        self.assertLessEqual(result["seconds"], limit + 2 * runpod_run.POLL_S)
+
+    def test_a_container_back_without_its_disk_is_a_restart(self):
+        api = StubApi({})
+        result = self.go(api, StubRelay(["running", "waiting"]))
+        self.assertEqual(result["status"], "restarted")
+        self.assertEqual(api.terminated, ["pod1"])
+
+    def test_the_sweep_goes_on_past_a_pod_that_will_not_terminate(self):
+        api = StubApi({})
+        api.live = [{"id": "p1", "name": "eav-a-0123456789ab-0000001000"},
+                    {"id": "p2", "name": "eav-b-0123456789ab-0000001000"}]
+        real = api.terminate
+
+        def terminate(pod_id):
+            if pod_id == "p1":
+                raise runpod_run.RunPodError("500", 500)
+            real(pod_id)
+        api.terminate = terminate
+        with self.assertRaises(runpod_run.RunPodError):
+            runpod_run.sweep(api, now=lambda: 5000)
+        self.assertEqual(api.terminated, ["p2"])
+
+
 class RunPodEndToEndTests(unittest.TestCase):
     """The real relay and worker as local processes; only the RunPod API is faked."""
 
@@ -269,6 +401,40 @@ class RunPodEndToEndTests(unittest.TestCase):
         self.assertTrue((result["folder"] / "out.txt").is_file())
         self.assertLess(result["seconds"], 60)
 
+    def test_only_regular_files_come_back(self):
+        nb, inputs = notebook(self.d / "job", WORK + "os.symlink('out.txt', d / 'latest')\n(d / 'empty').mkdir()\n")
+        api = FakeApi(self.d)
+        result, _ = self.go(nb, inputs, api)
+        self.assertEqual(result["status"], "ok", result)
+        names = sorted(x.name for x in result["folder"].iterdir())
+        self.assertEqual(names, ["inputs.zip", "manifest.json", "out.txt"])
+
+    def test_a_repeated_start_is_answered_and_never_runs_twice(self):
+        api = FakeApi(self.d)
+        api.create(runpod_run.pod_body("eav-x-0123456789ab-1999999999", "NVIDIA L4", 60, "tok", 1999999999))
+        self.addCleanup(api.terminate, "pod1")
+        relay = runpod_run.Relay(f"http://127.0.0.1:{api.port}", "tok", sleep=lambda s: time.sleep(0.2))
+        for _ in range(50):
+            try:
+                relay.health()
+                break
+            except runpod_run.RunPodError:
+                time.sleep(0.1)
+        blob = b"not a tar"
+        relay.upload(blob)
+        first = relay.start(1, blob)
+        again = relay.start(1, blob)
+        self.assertEqual(first["phase"], "starting")
+        self.assertIn(again["phase"], ("starting", "start_failed"))
+        with self.assertRaises(runpod_run.RunPodError):
+            relay.start(1, b"another payload")
+        for _ in range(50):
+            st = relay.status()
+            if st["phase"] == "start_failed":
+                break
+            time.sleep(0.1)
+        self.assertEqual(st["phase"], "start_failed")
+
     def test_the_relay_refuses_a_request_without_the_run_token(self):
         nb, inputs = notebook(self.d / "job", WORK)
         api = FakeApi(self.d)
@@ -304,7 +470,9 @@ class RunPodWorkflowTests(unittest.TestCase):
 
     def test_each_request_goes_to_one_workflow(self):
         self.assertIn('d.get("backend") != "runpod"', self.text)
-        self.assertIn('d.get("backend", "modal") != "modal"', self.modal)
+        self.assertIn('d.get("backend") == "runpod"', self.modal)   # any other value is run, or refused, by modal-jobs
+        self.assertIn('[ "$backend" != runpod ]', self.text)          # the mark step checks the file at the branch head
+        self.assertIn('[ "$backend" = runpod ]', self.modal)
         self.assertEqual(self.flow["concurrency"]["group"], "runpod-jobs")
 
     def test_secrets_are_scoped_to_their_steps(self):
@@ -316,6 +484,11 @@ class RunPodWorkflowTests(unittest.TestCase):
                 if any("RUNPOD_API_KEY" in str(v) for v in env.values()):
                     users.append(step.get("name"))
         self.assertEqual(users, ["Terminate expired eav pods", "Run on RunPod", "Terminate this run's pods"])
+
+    def test_the_schedule_only_sweeps(self):
+        self.assertTrue(self.flow[True]["schedule"])   # yaml reads the key `on` as True
+        self.assertIn("github.event_name != 'schedule'", self.flow["jobs"]["list"]["if"])
+        self.assertNotIn("needs", self.flow["jobs"]["sweep"])
 
     def test_up_to_eight_legs_and_the_cleanup_always_runs(self):
         run_job = self.flow["jobs"]["run"]

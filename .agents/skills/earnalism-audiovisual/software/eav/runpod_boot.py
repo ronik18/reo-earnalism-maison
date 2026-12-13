@@ -8,18 +8,25 @@ takes the outputs out through this server.
 
   GET  /health              {"ok": true, "phase": ...}
   PUT  /payload?part=N      part N of payload.tar (a repeated part replaces itself: retries are safe)
-  POST /start?parts=N&size=S&sha256=H   body {"hf_token": "..."} or {}: join and verify the parts, unpack them
-                            under EAV_HOME and start the worker (python3 -m eav.runpod_worker); refused a second time
+  POST /start?parts=N&size=S&sha256=H   body {"hf_token": "..."} or {}: answers at once (phase "starting"), then
+                            joins and verifies the parts, unpacks them under EAV_HOME and starts the worker (python3 -m
+                            eav.runpod_worker) in the background (phase "running", or "start_failed"); a repeated start
+                            of the same payload answers with the phase (retries are safe), any other is refused
   GET  /status              the worker's state.json, the phase, the worker's exit code and the log's last lines
   POST /stop                end the worker now (the runner's time limit); the outputs are packed as they are
-  GET  /result              {"size", "sha256", "parts", "part_bytes"} once result.tar is packed, else 409
+  GET  /result              {"size", "sha256", "parts", "part_bytes"} once result.tar is packed (hashed once, when packed),
+                            else 409
   GET  /result?part=N       part N of result.tar
 
-result.tar holds the job folder (EAV_HOME/jobs/<job_id>/) as the worker left it, packed by this server when the
-worker exits for any reason, so a crash or a stop still returns what the folder holds.
+result.tar holds the regular files of the job folder (EAV_HOME/jobs/<job_id>/) as the worker left them (no symlinks,
+devices or empty folders: modal_run._download copies files only), packed by this server when the worker exits for any
+reason, so a crash or a stop still returns what the folder holds.
 A container restart (RunPod starts the container again) finds EAV_HOME/started and starts nothing: /status then
 says phase "restarted", and the run is never run twice. At EAV_DIE_AT (epoch seconds) the worker is ended in any
-case; the runner terminates the pod (and the workflow's sweep terminates any pod left past that time).
+case; at EAV_END_AT the relay asks RunPod to terminate this pod (DELETE EAV_API/v2/pods/$RUNPOD_POD_ID with the pod's
+own $RUNPOD_API_KEY, where RunPod gives the pod one; best effort). The runner terminates the pod first in every case,
+and the workflow's sweep terminates any pod left past EAV_END_AT. The worker's environment never holds the relay token,
+the boot source or a RunPod key.
 """
 import hashlib
 import hmac
@@ -31,6 +38,7 @@ import sys
 import tarfile
 import threading
 import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -38,6 +46,8 @@ HOME = os.environ.get("EAV_HOME", "/eav")
 TOKEN = os.environ.get("EAV_TOKEN", "")
 PORT = int(os.environ.get("EAV_PORT", "8000"))
 DIE_AT = float(os.environ.get("EAV_DIE_AT", "0") or 0)
+END_AT = float(os.environ.get("EAV_END_AT", "0") or 0)
+API = os.environ.get("EAV_API", "https://api.runpod.io").rstrip("/")
 PART_BYTES = 32 * 2 ** 20
 MAX_PARTS = 4096
 STATE = os.path.join(HOME, "state.json")
@@ -48,6 +58,9 @@ PARTS = os.path.join(HOME, "payload-parts")
 
 lock = threading.Lock()
 status = {"phase": "waiting", "exit_code": None}
+start_sha = {"value": None}
+# never passed to the worker: the relay's own token and source, and any RunPod key the pod was given
+WORKER_ENV_DROP = ("EAV_TOKEN", "EAV_BOOT", "EAV_API", "RUNPOD_API_KEY")
 worker = {"proc": None}
 
 
@@ -66,13 +79,25 @@ def _job_folder():
 
 
 def _pack():
-    """result.tar of the job folder (written aside, then renamed: a half-written tar is never served)."""
+    """result.tar of the job folder's regular files (written aside, then renamed: a half-written tar is never served),
+    hashed once here so /result answers at once."""
     folder = _job_folder()
     tmp = RESULT + ".tmp"
     with tarfile.open(tmp, "w") as tar:
         if folder and os.path.isdir(folder):
-            tar.add(folder, arcname=".")
+            for base, dirs, files in os.walk(folder):
+                dirs.sort()
+                for name in sorted(files):
+                    path = os.path.join(base, name)
+                    if os.path.isfile(path) and not os.path.islink(path):
+                        tar.add(path, arcname=os.path.relpath(path, folder), recursive=False)
+    digest = hashlib.sha256()
+    with open(tmp, "rb") as fh:
+        for block in iter(lambda: fh.read(2 ** 20), b""):
+            digest.update(block)
     os.replace(tmp, RESULT)
+    with lock:
+        status["result_sha256"], status["result_size"] = digest.hexdigest(), os.path.getsize(RESULT)
     _phase("finished")
 
 
@@ -105,13 +130,33 @@ def _stop_worker():
                 proc.kill()
 
 
+def _self_terminate():
+    """Best effort at EAV_END_AT: the pod asks RunPod to terminate itself (needs the pod's own RUNPOD_API_KEY and
+    RUNPOD_POD_ID, which RunPod sets in a pod's environment where it gives one); nothing else depends on it."""
+    key, pod_id = os.environ.get("RUNPOD_API_KEY", ""), os.environ.get("RUNPOD_POD_ID", "")
+    if not (key and pod_id):
+        return
+    req = urllib.request.Request(f"{API}/v2/pods/{pod_id}", method="DELETE",
+                                 headers={"Authorization": f"Bearer {key}"})
+    try:
+        urllib.request.urlopen(req, timeout=60).close()
+    except Exception:
+        pass
+
+
 def _deadline():
-    while DIE_AT:
-        if time.time() > DIE_AT:
+    stopped = False
+    while DIE_AT or END_AT:
+        now = time.time()
+        if DIE_AT and not stopped and now > DIE_AT:
             with lock:
                 status["deadline_passed"] = True
             _stop_worker()
-            return
+            stopped = True
+        if END_AT and now > END_AT:
+            _self_terminate()
+            time.sleep(300)
+            continue
         time.sleep(15)
 
 
@@ -125,8 +170,17 @@ def _safe_members(tar, dest):
 
 
 def _start(parts, size, sha256, hf_token):
-    if os.path.exists(STARTED):
-        raise PermissionError("this pod already started its run")
+    try:
+        _start_run(parts, size, sha256, hf_token)
+    except Exception as e:
+        with lock:
+            status["start_error"] = f"{type(e).__name__}: {e}"
+        _phase("start_failed")
+
+
+def _start_run(parts, size, sha256, hf_token):
+    if not 0 < parts <= MAX_PARTS:
+        raise ValueError(f"{parts} parts")
     digest, total = hashlib.sha256(), 0
     joined = os.path.join(HOME, "payload.tar")
     with open(joined, "wb") as out:
@@ -146,16 +200,18 @@ def _start(parts, size, sha256, hf_token):
             tar.extractall(HOME, members=members, filter="data")
         else:
             tar.extractall(HOME, members=members)
-    env = dict(os.environ, PYTHONPATH=HOME, PYTHONUNBUFFERED="1")
-    env.pop("EAV_TOKEN", None)
-    env.pop("EAV_BOOT", None)
+    env = {k: v for k, v in os.environ.items() if k not in WORKER_ENV_DROP}
+    env.update(PYTHONPATH=HOME, PYTHONUNBUFFERED="1")
     if hf_token:
         env["HF_TOKEN"] = env["HUGGING_FACE_HUB_TOKEN"] = hf_token
     log = open(LOG, "ab")
-    proc = subprocess.Popen([sys.executable, "-m", "eav.runpod_worker", HOME], cwd=HOME, env=env,
-                            stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-    worker["proc"] = proc
-    _phase("running")
+    with lock:
+        if status.get("stopped"):   # the runner's stop came while the payload was unpacking: never start
+            raise RuntimeError("stopped before the worker started")
+        proc = subprocess.Popen([sys.executable, "-m", "eav.runpod_worker", HOME], cwd=HOME, env=env,
+                                stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        worker["proc"] = proc
+        status["phase"] = "running"
     threading.Thread(target=_watch, args=(proc,), daemon=True).start()
 
 
@@ -175,8 +231,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _authorized(self):
-        got = self.headers.get("Authorization", "")
-        if TOKEN and hmac.compare_digest(got, "Bearer " + TOKEN):
+        got = self.headers.get("Authorization", "").encode("utf-8", "replace")
+        if TOKEN and hmac.compare_digest(got, ("Bearer " + TOKEN).encode()):
             return True
         self._send(401, {"error": "unauthorized"})
         return False
@@ -220,13 +276,10 @@ class Handler(BaseHTTPRequestHandler):
             if route == "/result":
                 if status["phase"] != "finished" or not os.path.exists(RESULT):
                     return self._send(409, {"error": f"no result yet (phase {status['phase']})"})
-                size = os.path.getsize(RESULT)
                 if "part" not in q:
-                    digest = hashlib.sha256()
-                    with open(RESULT, "rb") as fh:
-                        for block in iter(lambda: fh.read(2 ** 20), b""):
-                            digest.update(block)
-                    return self._send(200, {"size": size, "sha256": digest.hexdigest(), "part_bytes": PART_BYTES,
+                    with lock:
+                        size, sha = status["result_size"], status["result_sha256"]
+                    return self._send(200, {"size": size, "sha256": sha, "part_bytes": PART_BYTES,
                                             "parts": max(1, -(-size // PART_BYTES))})
                 part = int(q["part"])
                 with open(RESULT, "rb") as fh:
@@ -262,19 +315,20 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if route == "/start":
                 body = json.loads(self._body(2 ** 16) or b"{}")
+                parts, size, sha = int(q["parts"]), int(q["size"]), str(q["sha256"])
                 with lock:
-                    if status["phase"] != "waiting":
-                        return self._send(409, {"error": f"phase is {status['phase']}"})
-                    status["phase"] = "starting"
-                try:
-                    _start(int(q["parts"]), int(q["size"]), q["sha256"], (body or {}).get("hf_token") or "")
-                except PermissionError as e:
-                    _phase("restarted")
-                    return self._send(409, {"error": str(e)})
-                except Exception:
-                    _phase("waiting")
-                    raise
-                return self._send(200, {"phase": "running"})
+                    phase = status["phase"]
+                    if phase != "waiting":   # a retried start of the same payload is answered, never run again
+                        if start_sha["value"] == sha and phase not in ("restarted",):
+                            return self._send(200, {"phase": phase})
+                        return self._send(409, {"error": f"phase is {phase}"})
+                    if os.path.exists(STARTED):   # the container restarted after the run began
+                        status["phase"] = "restarted"
+                        return self._send(409, {"error": "this pod already started its run"})
+                    status["phase"], start_sha["value"] = "starting", sha
+                threading.Thread(target=_start, args=(parts, size, sha, (body or {}).get("hf_token") or ""),
+                                 daemon=True).start()
+                return self._send(200, {"phase": "starting"})
             if route == "/stop":
                 with lock:
                     status["stopped"] = True

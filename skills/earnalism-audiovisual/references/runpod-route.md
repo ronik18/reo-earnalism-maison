@@ -34,19 +34,27 @@ the run step:
    - CUDA 12.8 or later;
    - port 8000/http and no SSH.
 
-   Its start command decodes `eav/runpod_boot.py` from the EAV_BOOT variable and runs it. If a GPU has no stock, the
-   next one in the list is tried.
+   Its start command decodes `eav/runpod_boot.py` from the EAV_BOOT variable and runs it. If a GPU is refused outright
+   (a 4xx such as no stock), the next one in the list is tried. If a create's outcome is unknown (no answer, a 5xx, a
+   body that is not JSON or carries no pod id), no other GPU is tried: a second pod could exist beside one the run
+   never heard of. The runner then looks for the pod by its name and terminates every pod of that name at the end.
 4. The relay (runpod_boot.py, stdlib only) answers at `https://<pod>-8000.proxy.runpod.net` and requires the run's
    random bearer token. The runner then:
    - uploads payload.tar in 32 MB parts: cells.json, job.json, inputs.zip and eav/{__init__, modal_run, runpod_worker}.py;
-   - starts the worker, sending HF_TOKEN only in that call and only to the worker's environment;
-   - polls every 20 s.
+   - starts the worker, sending HF_TOKEN (when the secret is set, as on Modal) only in that call and only to the worker's
+     environment. The start answers at once; the relay joins, verifies and unpacks the payload in the background, so
+     no call waits on a large payload through the proxy, and a retried start of the same payload is answered, never
+     run twice;
+   - polls every 20 s. It never waits past the pod's end (start + 1500 s + the limit + 600 s), whatever phase the
+     relay reports; a relay found "waiting" again after the start is a restarted container that lost its disk, and the
+     run is recorded "restarted", never run twice.
 5. The worker (runpod_worker.py):
    - installs ffmpeg, git and libsndfile1, then the same pip layers as the Modal image
      (GPU_IMAGE_PACKAGES + image_extras, image_layers);
    - runs the cells with `modal_run.run_cells` in /eav/jobs/<job_id>/, the Colab folder layout.
 
-   When the worker exits for any reason, the relay packs that folder into result.tar.
+   When the worker exits for any reason, the relay packs the folder's regular files into result.tar and hashes it once
+   (symlinks, devices and empty folders stay behind, as Modal's download copies files only).
 6. At the time limit (the Modal limit: a built job's watchdog, else DEADLINE + 900 s) the runner calls /stop. The
    folder is still returned, and the run is recorded as failed.
 7. The runner downloads result.tar (checking its sha256), terminates the pod (DELETE) in every case, and extracts into
@@ -64,8 +72,10 @@ take an L4, or an L40S. The deadlines and hard stops are the build's own and are
 
 ## Safety
 
-- **No credentials on the pod.** No R2, GitHub or RunPod credential ever reaches it. The per-run token guards the relay;
-  the pod's environment never holds HF_TOKEN.
+- **No credentials on the pod.** No R2, GitHub or owner RunPod credential ever reaches it. The per-run token guards the
+  relay; the pod's environment never holds HF_TOKEN. The worker's environment never holds the relay token, the boot
+  source or any RunPod key the pod was given. Accepted: the worker runs our notebook code and its pip packages, which
+  could read the relay's token from /proc/1/environ; the token only reaches this one pod's relay.
 - **Secure Cloud only.** The owner's unreleased media never goes to community hosts.
 - **Run once.** The concurrency group allows one runpod-jobs run at a time. A run's pod name carries a hash of the run
   id, and a second pod for the same run is refused. The relay's `started` marker stops a restarted container from
@@ -73,10 +83,15 @@ take an L4, or an L40S. The deadlines and hard stops are the build's own and are
 - **Pod cleanup, in three layers:**
   1. run_runpod's `finally` terminates its own pod;
   2. each leg's always() step runs `python3 -S -m eav.runpod_run sweep --run <run_id>`;
-  3. every workflow run's sweep job terminates any `eav-` pod past the deadline written into its name (start + limit
-     + 1500 s + 1800 s).
+  3. the sweep job, in every runpod-jobs run and every 15 minutes on the schedule, terminates any `eav-` pod 300 s
+     past the end written into its name (start + 1500 s + limit + 600 s). The schedule runs only from the workflow's
+     copy on the repository's default branch, so until this branch is merged there the push runs alone sweep;
+  4. the relay ends the worker 300 s before that end and, at the end, asks RunPod to terminate its own pod with the
+     pod's `RUNPOD_API_KEY` and `RUNPOD_POD_ID`, where RunPod gives a pod them (best effort, unverified).
 
-  The relay also stops the worker at that deadline.
+  The pending worst case covers the pod's whole life: (limit + 1500 s start allowance + 600 s + 1200 s for the sweep)
+  at the dearest ceiling plus the disk, times 1.10. A run whose creates were all refused outright costs nothing and is
+  recorded at US$0.
 - **Hard backstop.** The RunPod account's prepaid balance, funded by the owner with auto top-up off, is the backstop,
   as the Modal workspace limit is for Modal.
 
@@ -101,10 +116,15 @@ Verified:
 - The API paths and body fields come from the runpod Python SDK 2.5.0 source (`runpod/api/ctl_commands.py`,
   `rest.py`, `_hosts.py`), read on 13 Dec 2026. docs.runpod.io was not reachable from the session.
 - The image tag comes from Docker Hub, 13 Dec 2026.
-- tests/test_runpod.py runs the real relay and worker against a fake API.
+- tests/test_runpod.py runs the real relay and worker against a fake API, plus the failure cases an independent review
+  raised on 13 Dec 2026: an unknown create outcome, a phase that never ends, a container back without its disk, a
+  symlink in the job folder, a retried start, and a sweep past a pod that will not terminate.
 
 Not verified:
 - How RunPod parses the `args` string (the bash -c start command).
+- Whether RunPod sets `RUNPOD_API_KEY` and `RUNPOD_POD_ID` in a pod, so the pod can end itself.
+- The pod's `cost` field name (if it differs, the estimate uses the catalog price) and whether a container restart
+  keeps the container disk (either way the run is never run twice).
 - Whether `allowedCudaVersions` accepts these values.
 - The proxy's limits on 32 MB parts.
 

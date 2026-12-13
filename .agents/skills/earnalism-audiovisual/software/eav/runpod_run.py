@@ -10,12 +10,13 @@ GET and DELETE /v2/pods/{id}, GET /v2/catalog/gpus) from a public PyTorch image 
 eav/runpod_boot.py, a stdlib relay server behind RunPod's HTTPS proxy. Through it the runner uploads the payload
 (the notebook's cells, inputs.zip and the three eav modules the pod needs), starts the worker, polls it, stops it at
 the time limit, downloads the job folder, and terminates the pod in every case. No R2, GitHub or RunPod credential
-ever reaches the pod; the relay takes a random per-run token; HF_TOKEN goes to the worker's environment only, in the
-start call, and only when the notebook needs a gated model.
+ever reaches the pod; the relay takes a random per-run token; HF_TOKEN, when the secret is set (as on Modal), goes to
+the worker's environment only, in the start call, never in the pod's configuration.
 
-Money: the forecast prices the run's time limit plus a start allowance at the dearest *ceiling* of its GPU classes
-(rates.json runpod_usd_per_hour, each row with its source) plus the container disk, times MARGIN; that worst case is
-what the caps check and the pending row hold. At run time the live catalog price of each GPU must be at or below its
+Money: the forecast prices the pod's longest life (the start allowance, the run's time limit, DIE_SLACK_S for the stop,
+packing and download, and SWEEP_LAG_S for the scheduled sweep to reach a pod a lost runner left) at the dearest
+*ceiling* of its GPU classes (rates.json runpod_usd_per_hour, each row with its source) plus the container disk, times
+MARGIN; that worst case is what the caps check and the pending row hold. At run time the live catalog price of each GPU must be at or below its
 ceiling, or that GPU is skipped (none left: refused before RunPod is contacted, nothing spent). The recorded estimate is
 the measured pod seconds (creation to termination) at the pod's own hourly cost (or the catalog price, whichever is
 higher) plus the disk; `eav modal-settle` replaces it with the billed amount from the RunPod console.
@@ -61,6 +62,11 @@ KIND_CLASSES = {"narration": ("L4", "L40S"), "music": ("L4", "L40S"), "stills": 
 DISK_GB = {"narration": 60, "music": 60, "stills": 120, "film_clips": 200, "retouch": 150, "edit": 150}
 MARGIN = 1.10
 PROVISION_S = 1500        # pod start, image pull and the relay answering; also part of the start allowance in rates.json
+DIE_SLACK_S = 600         # after the time limit: the stop, packing and the result download; the pod's end is written into
+                          # its name (start + PROVISION_S + limit + DIE_SLACK_S) and the runner never waits past it
+WORKER_END_S = 300        # the relay ends the worker itself this long before the pod's end (the runner's stop missing)
+SWEEP_GRACE_S = 300       # the sweep terminates a pod this long after the end in its name
+SWEEP_LAG_S = SWEEP_GRACE_S + 900   # plus the scheduled sweep's 15-minute interval
 POLL_S = 20
 PART_BYTES = 32 * 2 ** 20
 NAME_PREFIX = "eav-"
@@ -129,8 +135,8 @@ def _usd(seconds, gpu_rate, disk_gb, table, margin=MARGIN) -> float:
 def plan(notebook, inputs_zip, build=None, rates=None) -> dict:
     """What run_runpod would do, offline (nothing contacted). The time limit is the Modal route's (a built job's
     watchdog_seconds, else DEADLINE_SECONDS + TIMEOUT_MARGIN_S) and the same hard-stop check refuses a notebook that
-    changed since it was built; worst_usd = (limit + start allowance) at the dearest ceiling of the job's GPU classes
-    plus the disk, times MARGIN. ValueError when it cannot run on RunPod."""
+    changed since it was built; worst_usd = (limit + start allowance + DIE_SLACK_S + SWEEP_LAG_S: the pod's longest
+    life) at the dearest ceiling of the job's GPU classes plus the disk, times MARGIN. ValueError when it cannot run on RunPod."""
     cells, config, _ = modal_run._prepare(notebook, inputs_zip)
     kind, deadline = config["KIND"], int(config["DEADLINE_SECONDS"])
     if kind not in modal_run.RUNNABLE_KINDS:
@@ -154,7 +160,7 @@ def plan(notebook, inputs_zip, build=None, rates=None) -> dict:
     classes = gpu_classes(kind, build)
     disk = DISK_GB[kind]
     dearest = max(table[c] for c in classes)
-    worst = _usd(timeout + table["start_overhead_s"], dearest, disk, table)
+    worst = _usd(timeout + table["start_overhead_s"] + DIE_SLACK_S + SWEEP_LAG_S, dearest, disk, table)
     return {"backend": "runpod", "job_id": config["JOB_ID"], "kind": kind, "cells": len(cells), "image": IMAGE,
             "cloud": CLOUD, "gpu": "+".join(classes), "gpus": classes, "disk_gb": disk,
             "timeout_seconds": timeout, "forecast_seconds": timeout, "forecast_usd": worst, "worst_usd": worst}
@@ -209,7 +215,10 @@ class Api:
             except (urllib.error.URLError, OSError) as e:
                 status, raw = None, str(e).encode()
             if status is not None and status < 400:
-                return json.loads(raw) if raw.strip() else None
+                try:
+                    return json.loads(raw) if raw.strip() else None
+                except ValueError:   # an answer that is not JSON: the outcome is unknown (a create may have made a pod)
+                    raise RunPodError(f"RunPod {method} {path}: {status} with a body that is not JSON") from None
             if attempt < len(delays) and (status is None or status in RETRY_HTTP):
                 self._sleep(delays[attempt])
                 continue
@@ -275,8 +284,10 @@ class Relay:
 
     def start(self, parts, payload: bytes, hf_token=""):
         sha = hashlib.sha256(payload).hexdigest()
+        # retry-safe: the relay answers a repeated start of the same payload with the phase it is in; it joins,
+        # verifies and unpacks in the background (phase "starting"), so no call waits on a large payload
         return self._call("POST", f"/start?parts={parts}&size={len(payload)}&sha256={sha}",
-                          {"hf_token": hf_token} if hf_token else {}, attempts=1)
+                          {"hf_token": hf_token} if hf_token else {})
 
     def status(self):
         return self._call("GET", "/status")
@@ -329,10 +340,10 @@ def run_tag(run_id: str) -> str:
     return hashlib.sha256(run_id.encode()).hexdigest()[:12]
 
 
-def pod_name(job_id: str, run_id: str, die_at: int) -> str:
-    """eav-<job id, 32 chars>-<12 hex of the run id>-<die-at epoch>: the sweep reads the deadline from the name."""
+def pod_name(job_id: str, run_id: str, end_at: int) -> str:
+    """eav-<job id, 32 chars>-<12 hex of the run id>-<end epoch>: the sweep reads the pod's end from the name."""
     stem = re.sub(r"[^a-z0-9.-]", "-", job_id.lower())[:32].strip(".-")
-    return f"{NAME_PREFIX}{stem}-{run_tag(run_id)}-{int(die_at):010d}"
+    return f"{NAME_PREFIX}{stem}-{run_tag(run_id)}-{int(end_at):010d}"
 
 
 def choose(classes: list, catalog: list, table: dict) -> list:
@@ -347,20 +358,24 @@ def choose(classes: list, catalog: list, table: dict) -> list:
     return out
 
 
-def pod_body(name, gpu_id, disk_gb, token, die_at) -> dict:
+def pod_body(name, gpu_id, disk_gb, token, end_at) -> dict:
+    """The pod: EAV_END_AT is the pod's end (also in its name); the relay ends the worker WORKER_END_S before it and
+    then asks RunPod to terminate the pod itself, with the pod's own key where RunPod gives the pod one."""
     return {"name": name, "image": IMAGE, "cloud": CLOUD, "startSsh": False, "disk": disk_gb,
             "gpu": {"id": gpu_id, "count": 1, "allowedCudaVersions": list(ALLOWED_CUDA)},
             "ports": [f"{PORT}/http"], "args": BOOT_ARGS,
-            "env": {"EAV_TOKEN": token, "EAV_DIE_AT": str(int(die_at)), "EAV_PORT": str(PORT), "EAV_HOME": "/eav",
+            "env": {"EAV_TOKEN": token, "EAV_DIE_AT": str(int(end_at) - WORKER_END_S), "EAV_END_AT": str(int(end_at)),
+                    "EAV_API": API, "EAV_PORT": str(PORT), "EAV_HOME": "/eav",
                     "EAV_BOOT": base64.b64encode(boot_source().encode()).decode()}}
 
 
-def _extract(data: bytes, dest: Path) -> None:
-    """result.tar into dest exactly (a fresh sibling folder first, then it replaces dest), as modal_run._download."""
+def _extract(data, dest: Path) -> None:
+    """result.tar into dest exactly (a fresh sibling folder first, then it replaces dest), as modal_run._download;
+    data None leaves dest a fresh empty folder (nothing an earlier download left stays behind)."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(dir=dest.parent, prefix=f".{dest.name}-"))
     try:
-        with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        with tarfile.open(fileobj=io.BytesIO(data or _EMPTY_TAR)) as tar:
             root = tmp.resolve()
             for m in tar.getmembers():
                 target = (tmp / m.name).resolve()
@@ -377,6 +392,21 @@ def _extract(data: bytes, dest: Path) -> None:
     finally:
         if tmp.exists():
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _empty_tar() -> bytes:
+    buf = io.BytesIO()
+    tarfile.open(fileobj=buf, mode="w").close()
+    return buf.getvalue()
+
+
+_EMPTY_TAR = _empty_tar()
+
+
+def _unknown_outcome(e) -> bool:
+    """A create whose outcome is unknown (no answer, a 5xx, a body that is not JSON, any other error): RunPod may have
+    made the pod. A definite refusal (4xx, a 429 included) made none."""
+    return not isinstance(e, RunPodError) or e.status is None or e.status >= 500
 
 
 # ---------------------------------------------------------------- the run
@@ -397,8 +427,8 @@ def run_runpod(notebook, inputs_zip, download_dir, on_contact=None, expected_sha
     try:
         catalog = api.gpus()
         live = [pod for pod in api.pods() if f"-{run_tag(run_id)}-" in str(pod.get("name") or "")]
-    except RunPodError as e:
-        raise NotStarted(f"RunPod could not be read before any pod was made: {e}") from None
+    except Exception as e:   # an error, or an answer of an unexpected shape: nothing was made
+        raise NotStarted(f"RunPod could not be read before any pod was made: {type(e).__name__}: {e}") from None
     if live:
         raise NotStarted(f"a pod for run {run_id} already exists ({', '.join(str(x.get('id')) for x in live)}); "
                          "nothing was started (a run is never started twice)")
@@ -406,64 +436,88 @@ def run_runpod(notebook, inputs_zip, download_dir, on_contact=None, expected_sha
     if not picks:
         raise NotStarted(f"no Secure Cloud GPU of {', '.join(p['gpus'])} is listed at or below its rates.json ceiling "
                          f"({', '.join(f'{c} US${table[c]:.2f}/h' for c in p['gpus'])}); nothing was started")
-    die_at = int(now()) + p["timeout_seconds"] + PROVISION_S + 1800
-    token, body_payload = secrets.token_urlsafe(32), payload(cells, config, archive, build)
-    name = pod_name(job_id, run_id, die_at)
+    end_at = int(now()) + PROVISION_S + p["timeout_seconds"] + DIE_SLACK_S
+    try:
+        token, body_payload = secrets.token_urlsafe(32), payload(cells, config, archive, build)
+    except OSError as e:
+        raise NotStarted(f"the payload could not be made: {e}") from None
+    name = pod_name(job_id, run_id, end_at)
     if on_contact is not None:
         on_contact()
     started = clock()
+    hard_end = started + PROVISION_S + p["timeout_seconds"] + DIE_SLACK_S   # the runner never waits past the pod's end
     pod, gpu, hourly, errors, status, outcome_error = None, None, 0.0, [], "failed", None
+    unknown = False   # a create whose outcome is unknown: a pod may exist that this run never heard of
     dest = Path(download_dir) / job_id
     data = None
     try:
         for cls, gid, price in picks:
             try:
-                pod = api.create(pod_body(name, gid, p["disk_gb"], token, die_at))
-                gpu, hourly = gid, price
+                made = api.create(pod_body(name, gid, p["disk_gb"], token, end_at))
+                if not isinstance(made, dict) or not made.get("id"):
+                    raise RunPodError(f"the create answered without a pod id: {str(made)[:200]}")
+                pod, gpu, hourly = made, gid, price
                 break
-            except RunPodError as e:
-                errors.append(f"{gid}: {e}")
-                found = [x for x in api.pods() if x.get("name") == name]   # a create that failed after it made a pod
+            except Exception as e:
+                errors.append(f"{gid}: {type(e).__name__}: {e}")
+                unknown = unknown or _unknown_outcome(e)
+                try:   # a create that failed after it made a pod
+                    found = [x for x in api.pods() if x.get("name") == name and x.get("id")]
+                except Exception:
+                    found = []
                 if found:
                     pod, gpu, hourly = found[0], gid, price
+                    break
+                if unknown:   # never a second create while the first may have made a pod (the finally sweeps it)
                     break
         if pod is None:
             raise RunPodError("no pod could be created: " + "; ".join(errors))
         relay = (relay_factory or (lambda pid: Relay(PROXY.format(pod=pid, port=PORT), token, sleep=sleep)))(pod["id"])
         while True:   # the pod starts, pulls the image and the relay answers
             try:
-                if relay.health().get("phase") == "restarted":
-                    raise RunPodError("the pod's container restarted before the run began")
-                break
+                phase = relay.health().get("phase")
             except RunPodError as e:
-                if "restarted" in str(e) or clock() - started > PROVISION_S:
+                if clock() - started > PROVISION_S:
                     raise RunPodError(f"the pod's relay did not answer within {PROVISION_S} s ({e})")
                 sleep(POLL_S)
+                continue
+            if phase != "waiting":
+                raise RunPodError(f"the pod's relay is in phase {phase!r} before the run began (its container "
+                                  "restarted); nothing was run")
+            break
         parts = relay.upload(body_payload)
         relay.start(parts, body_payload, hf_token)
-        run_started, stopped = clock(), False
+        run_started, stopped, st = clock(), False, {}
         while True:
             sleep(POLL_S)
             st = relay.status()
             phase = st.get("phase")
-            if phase == "restarted":
+            if phase in ("restarted", "waiting"):   # "waiting" again: the container came back without its disk
                 status, outcome_error = "restarted", ("RunPod restarted the pod's container after the run began; the "
                                                       "relay's started marker stopped it, so it never ran twice")
+                break
+            if phase == "start_failed":
+                outcome_error = f"the relay could not start the run: {st.get('start_error')}"
                 break
             if phase in ("finished", "pack_failed"):
                 w = st.get("worker") or {}
                 status = {"ok": "ok", "hard_stopped": "hard_stopped"}.get(w.get("outcome"), "failed")
-                if stopped:
+                if stopped or st.get("deadline_passed"):
                     status, outcome_error = "failed", f"stopped at the time limit of {p['timeout_seconds']} s"
                 elif status == "failed":
                     outcome_error = w.get("error") or f"worker exit {st.get('exit_code')}: {st.get('log_tail', '')[-500:]}"
                 if phase == "pack_failed":
                     status, outcome_error = "failed", f"the outputs could not be packed: {st.get('pack_error')}"
                 break
+            if clock() > hard_end:
+                limit = PROVISION_S + p["timeout_seconds"] + DIE_SLACK_S
+                outcome_error = (f"the run did not finish by the pod's end ({limit} s after the first create; "
+                                 f"last phase {phase!r})")
+                break
             if not stopped and clock() - run_started > p["timeout_seconds"]:
                 relay.stop()
                 stopped = True
-        if status != "restarted" and (st.get("phase") == "finished"):
+        if st.get("phase") == "finished":
             data = relay.result()
     except Exception as e:   # remote failure: the seconds were still billed
         status, outcome_error = "failed", (outcome_error + "; " if outcome_error else "") + f"{type(e).__name__}: {e}"
@@ -476,18 +530,26 @@ def run_runpod(notebook, inputs_zip, download_dir, on_contact=None, expected_sha
                     hourly = float(cost)
             except Exception:
                 pass
+        # this run's pod and every other pod with its name (a create whose outcome was unknown may have made one)
+        doomed = [pod["id"]] if pod is not None else []
+        if pod is not None or unknown:
             try:
-                api.terminate(pod["id"])
+                doomed += [x["id"] for x in api.pods() if x.get("name") == name and x.get("id") not in doomed]
+            except Exception as e:
+                if unknown:
+                    outcome_error = (outcome_error + "; " if outcome_error else "") + (
+                        f"the pods could not be listed to find one an unknown create may have made ({e}): the "
+                        "workflow's sweep step terminates it")
+        for pod_id in doomed:
+            try:
+                api.terminate(pod_id)
             except Exception as e:
                 status = "failed"
                 outcome_error = (outcome_error + "; " if outcome_error else "") + (
-                    f"terminate {pod['id']} failed ({e}): the workflow's sweep step terminates it")
+                    f"terminate {pod_id} failed ({e}): the workflow's sweep step terminates it")
     seconds = clock() - started
     try:
-        if data is not None:
-            _extract(data, dest)
-        else:
-            dest.mkdir(parents=True, exist_ok=True)
+        _extract(data, dest)
     except Exception as e:
         status = "failed"
         outcome_error = (outcome_error + "; " if outcome_error else "") + f"download: {type(e).__name__}: {e}"
@@ -496,25 +558,33 @@ def run_runpod(notebook, inputs_zip, download_dir, on_contact=None, expected_sha
         outcome_error = outcome_error.replace(token, "***")
         if hf_token:
             outcome_error = outcome_error.replace(hf_token, "***")
-    usd = usd_estimate(seconds, hourly or max(table[c] for c in p["gpus"]), p["disk_gb"], rates)
+    if pod is None and not unknown:   # every create was refused outright: no pod ever existed, nothing was billed
+        usd = 0.0
+    else:
+        usd = usd_estimate(seconds, hourly or max(table[c] for c in p["gpus"]), p["disk_gb"], rates)
     return {"seconds": seconds, "usd": usd, "folder": dest, "status": status, "error": outcome_error,
             "pod_id": (pod or {}).get("id"), "gpu": gpu}
 
 
 # ---------------------------------------------------------------- sweep
 
-def sweep(api, now=time.time, run_id=None, grace_s=600) -> list:
+def sweep(api, now=time.time, run_id=None, grace_s=SWEEP_GRACE_S) -> list:
     """Terminate eav pods past their deadline (the epoch at the end of their name) plus grace_s, or, with run_id,
     every pod of that run. Returns the terminated pod ids. Pods not named by this route are never touched."""
-    done = []
+    done, failed = [], []
     for pod in api.pods():
         m = NAME_RE.match(str(pod.get("name") or ""))
         if not m:
             continue
         mine = run_id is not None and m.group(1) == run_tag(run_id)
         if mine or (run_id is None and now() > int(m.group(2)) + grace_s):
-            api.terminate(pod["id"])
-            done.append(pod["id"])
+            try:   # one pod that will not terminate never keeps the others running
+                api.terminate(pod["id"])
+                done.append(pod["id"])
+            except Exception as e:
+                failed.append(f"{pod.get('id')}: {e}")
+    if failed:
+        raise RunPodError(f"terminated {done}; could not terminate {'; '.join(failed)}")
     return done
 
 
