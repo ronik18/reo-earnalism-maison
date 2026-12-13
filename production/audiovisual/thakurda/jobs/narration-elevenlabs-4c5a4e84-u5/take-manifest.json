@@ -1,0 +1,277 @@
+{
+  "cast": {
+    "engine": "elevenlabs",
+    "gated": true,
+    "narrator_voice": "narrator",
+    "room_tone": {
+      "dbfs": -61.74,
+      "fade_ms": 10,
+      "measured_from": "the median floor of the takes' quiet frames (eav.eleven_import._floor_db)",
+      "method": "eav.narration_join.room_tone",
+      "smooth_ms": 0.5
+    },
+    "schema": "eav.cast/1",
+    "tone": {
+      "atmosphere": "wry, remorseful and tender",
+      "expressivity": "slightly expressive",
+      "pace": "moderate",
+      "rationale": "A first-person satire of a proud ruined zamindar and the narrator's cruel prank that turns, through the granddaughter's tears, into remorse, respect and a tender marriage proposal."
+    }
+  },
+  "cast_sha256": "6a73e5ae01f36da64f774e6761db7e096d55d2442b45c4508adfa2d31f3e4ad9",
+  "cast_voices_sha256": "841a73febb651431ba157bb682e8fcb0ffd97ebaae27e8d4e3c785b6257aa827",
+  "credits": 210.0,
+  "engine": "elevenlabs",
+  "estimated_boundaries": [],
+  "files": {
+    "jobs/narration-elevenlabs-4c5a4e84-u5/pieces/f01s008-001#0.wav": "f175a6da92ec0b21c8d724056fdce50d38f60521c316b0321395f1a4ed3929f5",
+    "jobs/narration-elevenlabs-4c5a4e84-u5/pieces/f01s008-002#0.wav": "b266a424f18f26ee87f34e0765a1cb3db9c175c3a751af4d0559c7f78caf4653",
+    "jobs/narration-elevenlabs-4c5a4e84-u5/pieces/f01s008-003#0.wav": "a019f6c7473439593a4bc4a1dd0dedc40dc991b2908a4fc0a654a74e41649d39",
+    "jobs/narration-elevenlabs-4c5a4e84-u5/scripts/f01s008-t01.txt": "c3a52b022e36d592505f4664f88b3ee1798d9af0bcab14340acf5f502f1c5adb",
+    "jobs/narration-elevenlabs-4c5a4e84-u5/takes/f01s008-t01.mp3": "b9d6c32149fa6e0ca75add98bef6d47ab0adbf4ef07fb0f73e2639684b26585d",
+    "jobs/narration-elevenlabs-4c5a4e84-u5/voicecheck/f01s008-t01.voicecheck.json": "9c6c7e4f47a972a0461e95ccdbb612d857e1c4534c8349e05ee861bcf89d5590",
+    "narration/narration-elevenlabs-4c5a4e84-u5/f01s008-001.wav": "f175a6da92ec0b21c8d724056fdce50d38f60521c316b0321395f1a4ed3929f5",
+    "narration/narration-elevenlabs-4c5a4e84-u5/f01s008-002.wav": "b266a424f18f26ee87f34e0765a1cb3db9c175c3a751af4d0559c7f78caf4653",
+    "narration/narration-elevenlabs-4c5a4e84-u5/f01s008-003.wav": "a019f6c7473439593a4bc4a1dd0dedc40dc991b2908a4fc0a654a74e41649d39"
+  },
+  "frames": [],
+  "job_id": "narration-elevenlabs-4c5a4e84-u5",
+  "kind": "narration",
+  "method": "eav.take.slice_take+eav.passages.join_passages",
+  "model": "eleven_v3",
+  "redo": {
+    "source_job_id": "narration-elevenlabs-4c5a4e84",
+    "takes": [
+      "f01s008-t01"
+    ],
+    "unit_keys": [
+      "f01s008-001",
+      "f01s008-002",
+      "f01s008-003"
+    ]
+  },
+  "replaced_takes": {
+    "f01s008-t01": [
+      "4213b8c15860059899b379401f76a5929f760e1cfc0f9532238f8bcf80e31e21"
+    ]
+  },
+  "roster_sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+  "schema": "earnalism.audiovisual-take-import.v2",
+  "takes": [
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u5/takes/f01s008-t01.mp3",
+      "audio_sha256": "b9d6c32149fa6e0ca75add98bef6d47ab0adbf4ef07fb0f73e2639684b26585d",
+      "boundaries": [
+        {
+          "after": "f01s008-001#0",
+          "at_s": 14.68,
+          "before": "f01s008-002#0",
+          "expected_s": 14.407,
+          "method": "silence",
+          "silence_s": [
+            14.36,
+            15.0
+          ]
+        },
+        {
+          "after": "f01s008-002#0",
+          "at_s": 22.82,
+          "before": "f01s008-003#0",
+          "expected_s": 21.879,
+          "method": "silence",
+          "silence_s": [
+            22.56,
+            23.08
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 420,
+      "credits": 210.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "fvnEYmSefXX9c580XN4X",
+        "generation_id": "9zm8Lf8LacwUEe8ex3nl",
+        "generations_count": 1,
+        "ledger_key": "407989e7be879ca71d340104fa9f6347a3a3318a56e27f3f8d6e3b983f297405",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:gurutoro-20261213",
+        "round": 2,
+        "session_id": "O61zA6dSu8d1TItXuvPQ",
+        "speed": 1.0,
+        "spoken": {
+          "forms": [
+            {
+              "book": "গুরুতর",
+              "spoken": "গুরুতরো"
+            }
+          ],
+          "forms_sha256": "9bb2bb253e5f8db751aea5d3f09cd0ce0b9e3174e13d01b44bf988190db9969e",
+          "sent_chars": 420,
+          "sent_script_sha256": "9587f88221a1ca8766baf9935767cd06bf49117066cc5383edcb58857b85f675"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1527624,
+      "scene": "f01s008",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u5/scripts/f01s008-t01.txt",
+      "script_sha256": "c3a52b022e36d592505f4664f88b3ee1798d9af0bcab14340acf5f502f1c5adb",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s008-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s008-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s008-t01",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u5/voicecheck/f01s008-t01.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    }
+  ],
+  "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+  "target": "film-01",
+  "unit_grid": "eav.voice default sentence units, clause-split over MAX_UNIT_CHARS (the grid of cast.json and split-takes)",
+  "units": [
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u5/pieces/f01s008-001#0.wav",
+          "piece_sha256": "f175a6da92ec0b21c8d724056fdce50d38f60521c316b0321395f1a4ed3929f5",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s008-t01",
+          "text": "এদিকে কৈলাসবাবু মাটির মানুষ হইলেও কথায় যে অহঙ্কার করিতেন সেটা যেন পূর্ব্বপুরুষদের প্রতি কর্ত্তব্য বোধে করিতেন; সকল লোকেই তাহাতে প্রশ্রয় দিত এবং বিশেষ আমোদ বোধ করিত।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "এদিকে কৈলাসবাবু মাটির মানুষ হইলেও কথায় যে অহঙ্কার করিতেন সেটা যেন পূর্ব্বপুরুষদের প্রতি কর্ত্তব্য বোধে করিতেন; সকল লোকেই তাহাতে প্রশ্রয় দিত এবং বিশেষ আমোদ বোধ করিত।",
+      "unit_key": "f01s008-001",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u5/f01s008-001.wav",
+      "wav_sha256": "f175a6da92ec0b21c8d724056fdce50d38f60521c316b0321395f1a4ed3929f5"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u5/pieces/f01s008-002#0.wav",
+          "piece_sha256": "b266a424f18f26ee87f34e0765a1cb3db9c175c3a751af4d0559c7f78caf4653",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s008-t01",
+          "text": "পাড়ার লোকে তাঁহাকে ঠাকুর্দ্দামশাই বলিত এবং তাঁহার ওখানে সর্ব্বদা বিস্তর লোক সমাগম হইত;",
+          "voice": "narrator"
+        }
+      ],
+      "text": "পাড়ার লোকে তাঁহাকে ঠাকুর্দ্দামশাই বলিত এবং তাঁহার ওখানে সর্ব্বদা বিস্তর লোক সমাগম হইত;",
+      "unit_key": "f01s008-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u5/f01s008-002.wav",
+      "wav_sha256": "b266a424f18f26ee87f34e0765a1cb3db9c175c3a751af4d0559c7f78caf4653"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "seam",
+        "ms": 495
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u5/pieces/f01s008-003#0.wav",
+          "piece_sha256": "a019f6c7473439593a4bc4a1dd0dedc40dc991b2908a4fc0a654a74e41649d39",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s008-t01",
+          "text": "কিন্তু দৈন্যাবস্থায় পাছে তাঁহার তামাকের খরচটা গুরুতর হইয়া উঠে এই জন্য প্রায়ই পাড়ার কেহ না কেহ দুই এক সের তামাক কিনিয়া লইয়া গিয়া তাঁহাকে বলিত,",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কিন্তু দৈন্যাবস্থায় পাছে তাঁহার তামাকের খরচটা গুরুতর হইয়া উঠে এই জন্য প্রায়ই পাড়ার কেহ না কেহ দুই এক সের তামাক কিনিয়া লইয়া গিয়া তাঁহাকে বলিত,",
+      "unit_key": "f01s008-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u5/f01s008-003.wav",
+      "wav_sha256": "a019f6c7473439593a4bc4a1dd0dedc40dc991b2908a4fc0a654a74e41649d39"
+    }
+  ],
+  "voice_style": null,
+  "voices": {
+    "female-1": {
+      "settings": {},
+      "voice_id": "bAflOx3qWJ0dSskWpOUH",
+      "voice_name": "Israt - Female Bangla Storyteller"
+    },
+    "male-1": {
+      "settings": {},
+      "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+      "voice_name": "Rahat"
+    },
+    "male-2": {
+      "settings": {},
+      "voice_id": "713Bv3p3NNV0DJn7YgBo",
+      "voice_name": "VALF - Natural Bengali Story Narrator"
+    },
+    "narrator": {
+      "settings": {},
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "voice_name": "Subhajit – Grounded Bengali Storyteller"
+    }
+  }
+}
