@@ -6108,7 +6108,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 5.7787500000000005,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -6116,7 +6116,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-13T20:21:57+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 1.031647,
+    "cu_equivalent": 10.32
   },
   {
     "job_id": "edit-thakurda-ownerfix-20261213p",
