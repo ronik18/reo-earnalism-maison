@@ -5895,7 +5895,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 5.175,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -5907,7 +5907,9 @@
     "released_runs": {
       "film-clips-thakurda-ownerfix-20261213-1#4": "2026-12",
       "film-clips-thakurda-ownerfix-20261213-1#5": "2026-12"
-    }
+    },
+    "usd": 4.203927,
+    "cu_equivalent": 42.04
   },
   {
     "job_id": "edit-thakurda-ownerfix-20261213",
