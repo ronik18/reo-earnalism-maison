@@ -136,7 +136,7 @@
         "points": 2.73,
         "value": {
           "dark_smooth": 3,
-          "median": 75.2,
+          "median": 74.5,
           "soft": 17
         }
       }
@@ -163,9 +163,9 @@
   },
   "delivery": "youtube",
   "duration_s": 1670.917,
-  "elapsed_s": 287.7,
+  "elapsed_s": 214.0,
   "film_path": "film/film-01/film-01.mp4",
-  "film_sha256": "66b73f2889556bb51762a54784b15affcbe604d5f2fbcf6e624fb71e9be4e5d7",
+  "film_sha256": "31e7537e1352f23424a7ca86782a097fbba20ef42e556e6f961920c9142a34bb",
   "findings": [
     {
       "at_s": 21.59,
@@ -266,7 +266,7 @@
     {
       "at_s": 284.76,
       "category": "picture",
-      "detail": "still f01s005-9 is soft (Laplacian variance 24, 0.31 x the film median)",
+      "detail": "still f01s005-9 is soft (Laplacian variance 24, 0.32 x the film median)",
       "fix": "regenerate_still:f01s005-9"
     },
     {
@@ -404,7 +404,7 @@
     {
       "at_s": 741.93,
       "category": "picture",
-      "detail": "dark still f01s012-12 (mean luminance 0.16 < 0.18) is smooth (0.26 x the film median): look whether it is soft or a night shot",
+      "detail": "dark still f01s012-12 (mean luminance 0.16 < 0.18) is smooth (0.27 x the film median): look whether it is soft or a night shot",
       "fix": "listen"
     },
     {
@@ -524,7 +524,7 @@
     {
       "at_s": 1059.75,
       "category": "picture",
-      "detail": "still f01s018-17 is soft (Laplacian variance 17, 0.22 x the film median)",
+      "detail": "still f01s018-17 is soft (Laplacian variance 17, 0.23 x the film median)",
       "fix": "regenerate_still:f01s018-17"
     },
     {
@@ -812,7 +812,7 @@
     {
       "at_s": 1622.4,
       "category": "picture",
-      "detail": "still f01s028-7 is soft (Laplacian variance 24, 0.31 x the film median)",
+      "detail": "still f01s028-7 is soft (Laplacian variance 24, 0.32 x the film median)",
       "fix": "regenerate_still:f01s028-7"
     },
     {
