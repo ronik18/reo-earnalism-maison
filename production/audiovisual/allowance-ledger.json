@@ -8720,11 +8720,12 @@
       {
         "run_id": "film-clips-thakurda-depth-ownerfix-20261213v#1",
         "job_id": "film-clips-thakurda-depth-ownerfix-20261213v",
-        "usd": 4.931111166666667,
-        "seconds": 0.0,
+        "usd": 0.053158750900996365,
+        "seconds": 90.65443071699997,
         "at": "2026-12-13T21:17:33+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-13T21:39:31.039209+00:00"
       },
       {
         "run_id": "film-clips-thakurda-depth-ownerfix-20261213w#1",
