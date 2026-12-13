@@ -627,8 +627,7 @@ def _gql(api, query):
 
 def probe(api, now=time.time, out=print) -> dict:
     """Read RunPod's live stock of the route's GPUs (the REST catalog and GraphQL lowestPrice, Secure Cloud), then, on the
-    first GPU said to be in stock, try the route's own pod body and variants with one setting changed at a time
-    (no CUDA filter; 40 GB disk; both), terminating each pod made at once. At most PROBE_MAX_CREATES creates; a pod
+    GPU said to be in stock (High first), try allowedCudaVersions in several forms, terminating each pod made at once. At most PROBE_MAX_CREATES creates; a pod
     lives seconds. Every line printed is JSON; no key or token is printed."""
     found = {"catalog": {}, "stock": {}, "creates": []}
     try:
@@ -656,17 +655,28 @@ def probe(api, now=time.time, out=print) -> dict:
             return bool(lp and lp.get("stockStatus") and lp.get("uninterruptablePrice"))
         except (TypeError, KeyError, IndexError):
             return False
-    target = next((g for g in PROBE_GPUS if in_stock(g)), None)
+    def stock(gid):
+        try:
+            return found["stock"][gid]["data"]["gpuTypes"][0]["lowestPrice"]["stockStatus"]
+        except (TypeError, KeyError, IndexError):
+            return None
+    target = next((g for g in PROBE_GPUS if in_stock(g) and stock(g) == "High"), None) \
+        or next((g for g in PROBE_GPUS if in_stock(g)), None)
     out(json.dumps({"target": target}))
     if target is None:
         return found
     token = secrets.token_urlsafe(16)
     end_at = int(now()) + 900
     base = pod_body(f"{NAME_PREFIX}probe-{run_tag(token)}-{end_at:010d}", target, 40, token, end_at)
-    variants = [("route body, 150 GB", dict(base, disk=150)),
-                ("no CUDA filter, 150 GB", dict(base, disk=150, gpu={"id": target, "count": 1})),
-                ("route body, 40 GB", dict(base)),
-                ("no CUDA filter, 40 GB", dict(base, gpu={"id": target, "count": 1}))]
+    def cuda(versions):
+        return dict(base, disk=150, gpu={"id": target, "count": 1, "allowedCudaVersions": list(versions)})
+    # Probe 1 (13 Dec 2026): the route body was refused and the same body without allowedCudaVersions was not, with
+    # the GPU in stock; this tries the filter in other forms to find which values RunPod accepts. Every form is tried
+    # (a refused create makes nothing; a made pod is terminated at once).
+    variants = [("CUDA 12.8 only", cuda(["12.8"])),
+                ("CUDA 12.4 to 12.9 (no 13.0)", cuda([v for v in ALLOWED_CUDA if v != "13.0"])),
+                ("CUDA 12.8, 12.9", cuda(["12.8", "12.9"])),
+                ("route body (CUDA 12.4 to 13.0)", cuda(ALLOWED_CUDA))]
     for label, body in variants[:PROBE_MAX_CREATES]:
         rec = {"variant": label, "gpu": target}
         try:
@@ -682,8 +692,6 @@ def probe(api, now=time.time, out=print) -> dict:
                 rec["terminate_error"] = f"{type(e).__name__}: {e}"[:300]
         found["creates"].append(rec)
         out(json.dumps(rec))
-        if rec.get("created"):
-            break   # one body that works is the answer; nothing more is made
     try:   # whatever happened, no probe pod stays
         for x in api.pods():
             if str(x.get("name") or "").startswith(f"{NAME_PREFIX}probe-"):
