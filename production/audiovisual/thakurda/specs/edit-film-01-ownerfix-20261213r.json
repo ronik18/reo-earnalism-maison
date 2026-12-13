@@ -1,0 +1,24 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s009-11",
+   "source": {
+    "job": "stills-42efe319-c1of2",
+    "file": "f01s009-11--c3.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Remove all the small men in the far background (by the bright doorway, the waving man, the turbaned men behind, the man by the cupboard) so the far floor and doorway are empty; keep only the five large men in front; redraw every remaining man's eyes cleanly with crisp ink outlines: two matching open eyes of equal size, round pupils both looking the same way toward the smiling old man; give the smiling old man the head of the man in the reference picture: bald crown, short white hair only at the sides, full white moustache, clean-shaven chin; keep the carved arched walls, the doorway, the pictures, the rug and the warm light as they are",
+   "negative": "crossed eyes, mismatched eyes, uneven eyes, smudged eyes, half-closed eye, blank eyes, wonky pupils, distorted face, extra face, crowd, small background people, full head of hair on the smiling old man, beard on the smiling old man, eyeglasses, extra fingers, fused fingers, text, letters, watermark, signature",
+   "seed": 61601,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}
