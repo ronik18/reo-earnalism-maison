@@ -1,21 +1,21 @@
 {
   "categories": {
-    "consistency": 9.34,
+    "consistency": 9.32,
     "delivery": 10.0,
-    "mix": 17.11,
+    "mix": 17.3,
     "pacing": 15.0,
-    "picture": 22.76,
+    "picture": 22.72,
     "sync": 20.0
   },
   "checks": {
     "consistency": {
       "drift": {
-        "loss": 0.0665,
-        "points": 9.34,
+        "loss": 0.0676,
+        "points": 9.32,
         "value": {
           "flagged": 7,
-          "median_delta_e": 14.15,
-          "pairs": 351
+          "median_delta_e": 14.34,
+          "pairs": 345
         }
       }
     },
@@ -24,8 +24,8 @@
         "loss": 0.0,
         "points": 3.33,
         "value": {
-          "expected_s": 1670.351,
-          "film_s": 1670.333
+          "expected_s": 1670.893,
+          "film_s": 1670.917
         }
       },
       "faststart": {
@@ -43,14 +43,14 @@
     },
     "mix": {
       "intelligibility": {
-        "loss": 0.5775,
-        "points": 2.11,
+        "loss": 0.5405,
+        "points": 2.3,
         "value": {
           "lag_ms": 5.0,
-          "masked": 89,
+          "masked": 82,
           "method": "mix residual",
-          "min_speech_over_music_db": -4.5,
-          "windows": 1541
+          "min_speech_over_music_db": -1.0,
+          "windows": 1517
         }
       },
       "jumps": {
@@ -58,7 +58,7 @@
         "points": 5.0,
         "value": {
           "jumps": 0,
-          "pairs": 492,
+          "pairs": 490,
           "source": "mix.wav"
         }
       },
@@ -66,7 +66,7 @@
         "loss": 0.0,
         "points": 5.0,
         "value": {
-          "lufs": -15.9,
+          "lufs": -16.0,
           "target": -16.0
         }
       },
@@ -93,7 +93,7 @@
           "shots": 404,
           "span_s": {
             "max": 11.6,
-            "median": 4.0,
+            "median": 4.1,
             "min": 1.4
           }
         }
@@ -132,11 +132,11 @@
         }
       },
       "sharpness": {
-        "loss": 0.4485,
-        "points": 2.76,
+        "loss": 0.4558,
+        "points": 2.72,
         "value": {
           "dark_smooth": 3,
-          "median": 75.0,
+          "median": 75.1,
           "soft": 17
         }
       }
@@ -146,9 +146,9 @@
         "loss": 0.0,
         "points": 10.0,
         "value": {
-          "cues": 505,
+          "cues": 506,
           "off": 0,
-          "units": 538
+          "units": 543
         }
       },
       "cuts": {
@@ -162,97 +162,43 @@
     }
   },
   "delivery": "youtube",
-  "duration_s": 1670.333,
-  "elapsed_s": 335.2,
+  "duration_s": 1670.917,
+  "elapsed_s": 212.0,
   "film_path": "film/film-01/film-01.mp4",
-  "film_sha256": "0eb74078835b8f77be3dff0fc5a521516e6261a337e00131f6cddaddd7cdea39",
+  "film_sha256": "7c0e9ca3974bedf8ad00632dd4814e09d35cb948dea2493aa21e3e872838a88e",
   "findings": [
     {
-      "at_s": 5.99,
-      "category": "mix",
-      "detail": "the score swells and drops in 375 short pauses between words (first at 6.0 s): smooth the duck",
-      "fix": "listen"
-    },
-    {
-      "at_s": 8.0,
-      "category": "mix",
-      "detail": "music within 6.7 dB of speech (8.0-9.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 16.0,
-      "category": "mix",
-      "detail": "music within 0.1 dB of speech (16.0-17.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 20.62,
+      "at_s": 21.59,
       "category": "picture",
       "detail": "still f01s001-5 is soft (Laplacian variance 25, 0.34 x the film median)",
       "fix": "regenerate_still:f01s001-5"
     },
     {
+      "at_s": 26.54,
+      "category": "mix",
+      "detail": "the score swells and drops in 343 short pauses between words (first at 26.5 s): smooth the duck",
+      "fix": "listen"
+    },
+    {
       "at_s": 39.0,
       "category": "mix",
-      "detail": "music within 8.9 dB of speech (39.0-40.0 s; needs 10)",
+      "detail": "music within 6.7 dB of speech (39.0-40.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 50.0,
-      "category": "mix",
-      "detail": "music within 9.9 dB of speech (50.0-51.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 59.0,
-      "category": "mix",
-      "detail": "music within 9.9 dB of speech (59.0-60.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 63.0,
-      "category": "mix",
-      "detail": "music within 2.3 dB of speech (63.0-67.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 69.0,
-      "category": "mix",
-      "detail": "music within 8.6 dB of speech (69.0-70.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 78.74,
+      "at_s": 79.46,
       "category": "picture",
       "detail": "still f01s002-4 is soft (Laplacian variance 18, 0.24 x the film median)",
       "fix": "regenerate_still:f01s002-4"
     },
     {
-      "at_s": 92.07,
+      "at_s": 92.26,
       "category": "picture",
       "detail": "still f01s002-8 is soft (Laplacian variance 23, 0.31 x the film median)",
       "fix": "regenerate_still:f01s002-8"
     },
     {
-      "at_s": 95.0,
-      "category": "mix",
-      "detail": "music within 5.8 dB of speech (95.0-96.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 117.0,
-      "category": "mix",
-      "detail": "music within 9.7 dB of speech (117.0-118.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 120.22,
-      "category": "mix",
-      "detail": "the score/ambience steps -6.3 dB across the scene join at 120.2 s: carry the score or ambience through the join",
-      "fix": "listen"
-    },
-    {
-      "at_s": 130.32,
+      "at_s": 130.28,
       "category": "picture",
       "detail": "still f01s003-4 is soft (Laplacian variance 20, 0.27 x the film median)",
       "fix": "regenerate_still:f01s003-4"
@@ -260,35 +206,35 @@
     {
       "at_s": 138.0,
       "category": "mix",
-      "detail": "music within 6.5 dB of speech (138.0-139.0 s; needs 10)",
+      "detail": "music within 4.7 dB of speech (138.0-139.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 189.04,
+      "at_s": 154.0,
+      "category": "mix",
+      "detail": "music within 9.5 dB of speech (154.0-155.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 189.0,
       "category": "picture",
       "detail": "dark still f01s004-1 (mean luminance 0.08 < 0.18) is smooth (0.27 x the film median): look whether it is soft or a night shot",
       "fix": "listen"
     },
     {
-      "at_s": 189.89,
+      "at_s": 189.85,
       "category": "mix",
-      "detail": "the score/ambience steps -7.9 dB across the scene join at 189.9 s: carry the score or ambience through the join",
+      "detail": "the score/ambience steps -10.4 dB across the scene join at 189.8 s: carry the score or ambience through the join",
       "fix": "listen"
     },
     {
-      "at_s": 192.79,
+      "at_s": 191.65,
       "category": "consistency",
-      "detail": "stills f01s004-1 -> f01s004-2 differ by 48.2 mean Lab (film median 14.2): possible look or character drift",
+      "detail": "stills f01s004-1 -> f01s004-2 differ by 48.2 mean Lab (film median 14.3): possible look or character drift",
       "fix": "listen"
     },
     {
-      "at_s": 206.0,
-      "category": "mix",
-      "detail": "music within 9.7 dB of speech (206.0-207.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 224.23,
+      "at_s": 223.25,
       "category": "picture",
       "detail": "still f01s004-10 is soft (Laplacian variance 20, 0.27 x the film median)",
       "fix": "regenerate_still:f01s004-10"
@@ -296,419 +242,437 @@
     {
       "at_s": 255.0,
       "category": "mix",
-      "detail": "music within 8.9 dB of speech (255.0-256.0 s; needs 10)",
+      "detail": "music within 9.5 dB of speech (255.0-256.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 263.0,
+      "at_s": 257.0,
       "category": "mix",
-      "detail": "music within 6.3 dB of speech (263.0-264.0 s; needs 10)",
+      "detail": "music within 8.9 dB of speech (257.0-258.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 265.0,
+      "at_s": 267.0,
       "category": "mix",
-      "detail": "music within 7.4 dB of speech (265.0-266.0 s; needs 10)",
+      "detail": "music within 5.4 dB of speech (267.0-268.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 284.51,
+      "at_s": 278.0,
+      "category": "mix",
+      "detail": "music within 7.4 dB of speech (278.0-279.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 284.76,
       "category": "picture",
       "detail": "still f01s005-9 is soft (Laplacian variance 24, 0.31 x the film median)",
       "fix": "regenerate_still:f01s005-9"
     },
     {
-      "at_s": 288.0,
+      "at_s": 302.0,
       "category": "mix",
-      "detail": "music within 7.0 dB of speech (288.0-289.0 s; needs 10)",
+      "detail": "music within 3.5 dB of speech (302.0-303.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 299.0,
+      "at_s": 356.0,
       "category": "mix",
-      "detail": "music within 9.4 dB of speech (299.0-300.0 s; needs 10)",
+      "detail": "music within 8.5 dB of speech (356.0-357.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 310.0,
+      "at_s": 367.0,
       "category": "mix",
-      "detail": "music within 9.6 dB of speech (310.0-311.0 s; needs 10)",
+      "detail": "music within 8.9 dB of speech (367.0-368.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 344.23,
+      "at_s": 386.6,
       "category": "mix",
-      "detail": "the score/ambience steps +11.2 dB across the scene join at 344.2 s: carry the score or ambience through the join",
+      "detail": "the score/ambience steps +7.9 dB across the scene join at 386.6 s: carry the score or ambience through the join",
       "fix": "listen"
     },
     {
-      "at_s": 346.0,
-      "category": "mix",
-      "detail": "music within 5.3 dB of speech (346.0-347.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 355.0,
-      "category": "mix",
-      "detail": "music within 8.1 dB of speech (355.0-356.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 373.0,
-      "category": "mix",
-      "detail": "music within 6.0 dB of speech (373.0-374.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 379.0,
-      "category": "mix",
-      "detail": "music within 6.3 dB of speech (379.0-380.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 394.23,
+      "at_s": 394.77,
       "category": "picture",
       "detail": "still f01s007-2 is soft (Laplacian variance 5, 0.07 x the film median)",
       "fix": "regenerate_still:f01s007-2"
     },
     {
-      "at_s": 400.0,
-      "category": "mix",
-      "detail": "music within 6.9 dB of speech (400.0-401.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 400.96,
+      "at_s": 401.5,
       "category": "picture",
       "detail": "still f01s007-4 is soft (Laplacian variance 20, 0.27 x the film median)",
       "fix": "regenerate_still:f01s007-4"
     },
     {
-      "at_s": 488.0,
+      "at_s": 406.0,
       "category": "mix",
-      "detail": "music within 8.0 dB of speech (488.0-489.0 s; needs 10)",
+      "detail": "music within 7.1 dB of speech (406.0-407.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 511.0,
+      "at_s": 422.0,
       "category": "mix",
-      "detail": "music within 4.9 dB of speech (511.0-512.0 s; needs 10)",
+      "detail": "music within 6.2 dB of speech (422.0-423.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 516.0,
+      "at_s": 434.18,
       "category": "mix",
-      "detail": "music within 7.5 dB of speech (516.0-517.0 s; needs 10)",
+      "detail": "the score/ambience steps +6.2 dB across the scene join at 434.2 s: carry the score or ambience through the join",
+      "fix": "listen"
+    },
+    {
+      "at_s": 437.0,
+      "category": "mix",
+      "detail": "music within 9.2 dB of speech (437.0-438.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 529.0,
+      "at_s": 477.0,
       "category": "mix",
-      "detail": "music within 3.5 dB of speech (529.0-530.0 s; needs 10)",
+      "detail": "music within 9.8 dB of speech (477.0-478.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 532.0,
+      "at_s": 489.0,
       "category": "mix",
-      "detail": "music within 8.4 dB of speech (532.0-534.0 s; needs 10)",
+      "detail": "music within 6.4 dB of speech (489.0-490.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 564.0,
+      "at_s": 533.0,
       "category": "mix",
-      "detail": "music within 6.5 dB of speech (564.0-565.0 s; needs 10)",
+      "detail": "music within 6.5 dB of speech (533.0-534.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 571.0,
+      "at_s": 576.0,
       "category": "mix",
-      "detail": "music within 9.5 dB of speech (571.0-572.0 s; needs 10)",
+      "detail": "music within 5.6 dB of speech (576.0-577.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 575.0,
+      "at_s": 582.0,
       "category": "mix",
-      "detail": "music within 8.8 dB of speech (575.0-576.0 s; needs 10)",
+      "detail": "music within 9.7 dB of speech (582.0-583.0 s; needs 10)",
       "fix": "remix"
     },
     {
       "at_s": 589.0,
       "category": "mix",
-      "detail": "music within -3.0 dB of speech (589.0-590.0 s; needs 10)",
+      "detail": "music within 7.8 dB of speech (589.0-590.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 592.0,
+      "at_s": 593.0,
       "category": "mix",
-      "detail": "music within 9.1 dB of speech (592.0-593.0 s; needs 10)",
+      "detail": "music within 4.5 dB of speech (593.0-594.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 601.0,
+      "at_s": 608.0,
       "category": "mix",
-      "detail": "music within 3.4 dB of speech (601.0-602.0 s; needs 10)",
+      "detail": "music within 9.1 dB of speech (608.0-609.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 617.0,
+      "at_s": 652.0,
       "category": "mix",
-      "detail": "music within 7.7 dB of speech (617.0-618.0 s; needs 10)",
+      "detail": "music within 9.9 dB of speech (652.0-653.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 633.0,
+      "at_s": 687.0,
       "category": "mix",
-      "detail": "music within 9.6 dB of speech (633.0-634.0 s; needs 10)",
+      "detail": "music within 9.5 dB of speech (687.0-688.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 674.0,
+      "at_s": 699.0,
       "category": "mix",
-      "detail": "music within 7.0 dB of speech (674.0-675.0 s; needs 10)",
+      "detail": "music within 9.8 dB of speech (699.0-700.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 678.0,
+      "at_s": 734.0,
       "category": "mix",
-      "detail": "music within 9.3 dB of speech (678.0-679.0 s; needs 10)",
+      "detail": "music within 8.1 dB of speech (734.0-735.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 705.0,
-      "category": "mix",
-      "detail": "music within 3.4 dB of speech (705.0-706.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 741.35,
+      "at_s": 741.93,
       "category": "picture",
       "detail": "dark still f01s012-12 (mean luminance 0.16 < 0.18) is smooth (0.26 x the film median): look whether it is soft or a night shot",
       "fix": "listen"
     },
     {
-      "at_s": 744.68,
+      "at_s": 745.26,
       "category": "picture",
       "detail": "still f01s012-13 is soft (Laplacian variance 25, 0.33 x the film median)",
       "fix": "regenerate_still:f01s012-13"
     },
     {
-      "at_s": 749.3,
+      "at_s": 749.88,
       "category": "picture",
       "detail": "still f01s012-14 is soft (Laplacian variance 23, 0.31 x the film median)",
       "fix": "regenerate_still:f01s012-14"
     },
     {
-      "at_s": 756.0,
+      "at_s": 765.0,
       "category": "mix",
-      "detail": "music within 8.7 dB of speech (756.0-757.0 s; needs 10)",
+      "detail": "music within 3.5 dB of speech (765.0-766.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 764.0,
+      "at_s": 769.0,
       "category": "mix",
-      "detail": "music within 6.7 dB of speech (764.0-765.0 s; needs 10)",
+      "detail": "music within 5.0 dB of speech (769.0-770.0 s; needs 10)",
       "fix": "remix"
     },
     {
       "at_s": 779.0,
       "category": "mix",
-      "detail": "music within 2.2 dB of speech (779.0-780.0 s; needs 10)",
+      "detail": "music within 2.1 dB of speech (779.0-781.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 801.0,
+      "at_s": 783.0,
       "category": "mix",
-      "detail": "music within 9.3 dB of speech (801.0-802.0 s; needs 10)",
+      "detail": "music within 7.9 dB of speech (783.0-784.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 810.0,
+      "at_s": 789.0,
       "category": "mix",
-      "detail": "music within 6.7 dB of speech (810.0-811.0 s; needs 10)",
+      "detail": "music within 8.1 dB of speech (789.0-790.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 826.0,
+      "at_s": 827.0,
       "category": "mix",
-      "detail": "music within 9.3 dB of speech (826.0-827.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 835.0,
-      "category": "mix",
-      "detail": "music within 8.6 dB of speech (835.0-836.0 s; needs 10)",
+      "detail": "music within 3.5 dB of speech (827.0-828.0 s; needs 10)",
       "fix": "remix"
     },
     {
       "at_s": 848.0,
       "category": "mix",
-      "detail": "music within 7.0 dB of speech (848.0-849.0 s; needs 10)",
+      "detail": "music within 3.8 dB of speech (848.0-850.0 s; needs 10)",
       "fix": "remix"
     },
     {
       "at_s": 853.0,
       "category": "mix",
-      "detail": "music within 7.8 dB of speech (853.0-854.0 s; needs 10)",
+      "detail": "music within 8.0 dB of speech (853.0-854.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 882.0,
+      "at_s": 874.0,
       "category": "mix",
-      "detail": "music within 2.5 dB of speech (882.0-883.0 s; needs 10)",
+      "detail": "music within -1.0 dB of speech (874.0-875.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 894.0,
+      "at_s": 888.0,
       "category": "mix",
-      "detail": "music within 3.3 dB of speech (894.0-895.0 s; needs 10)",
+      "detail": "music within 8.9 dB of speech (888.0-889.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 915.0,
+      "at_s": 895.0,
       "category": "mix",
-      "detail": "music within 9.1 dB of speech (915.0-917.0 s; needs 10)",
+      "detail": "music within 6.4 dB of speech (895.0-896.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 936.0,
+      "at_s": 909.0,
       "category": "mix",
-      "detail": "music within 8.0 dB of speech (936.0-937.0 s; needs 10)",
+      "detail": "music within 10.0 dB of speech (909.0-910.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 963.0,
+      "at_s": 916.0,
       "category": "mix",
-      "detail": "music within 8.3 dB of speech (963.0-964.0 s; needs 10)",
+      "detail": "music within 5.3 dB of speech (916.0-917.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 991.0,
+      "at_s": 964.0,
       "category": "mix",
-      "detail": "music within 5.8 dB of speech (991.0-992.0 s; needs 10)",
+      "detail": "music within 4.5 dB of speech (964.0-965.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1025.0,
+      "at_s": 981.0,
       "category": "mix",
-      "detail": "music within 6.6 dB of speech (1025.0-1026.0 s; needs 10)",
+      "detail": "music within 9.0 dB of speech (981.0-982.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1059.2,
+      "at_s": 1000.0,
+      "category": "mix",
+      "detail": "music within 9.6 dB of speech (1000.0-1001.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1017.0,
+      "category": "mix",
+      "detail": "music within 7.9 dB of speech (1017.0-1018.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1059.75,
       "category": "picture",
       "detail": "still f01s018-17 is soft (Laplacian variance 17, 0.23 x the film median)",
       "fix": "regenerate_still:f01s018-17"
     },
     {
-      "at_s": 1070.0,
+      "at_s": 1079.0,
       "category": "mix",
-      "detail": "music within 9.8 dB of speech (1070.0-1071.0 s; needs 10)",
+      "detail": "music within 8.6 dB of speech (1079.0-1080.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1082.0,
+      "at_s": 1093.0,
       "category": "mix",
-      "detail": "music within 6.8 dB of speech (1082.0-1083.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 1092.0,
-      "category": "mix",
-      "detail": "music within 9.3 dB of speech (1092.0-1093.0 s; needs 10)",
+      "detail": "music within 6.9 dB of speech (1093.0-1095.0 s; needs 10)",
       "fix": "remix"
     },
     {
       "at_s": 1109.0,
       "category": "mix",
-      "detail": "music within -4.5 dB of speech (1109.0-1111.0 s; needs 10)",
+      "detail": "music within 1.5 dB of speech (1109.0-1111.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1120.0,
+      "at_s": 1124.0,
       "category": "mix",
-      "detail": "music within -0.3 dB of speech (1120.0-1121.0 s; needs 10)",
+      "detail": "music within 9.9 dB of speech (1124.0-1125.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1129.0,
+      "at_s": 1133.0,
       "category": "mix",
-      "detail": "music within 5.0 dB of speech (1129.0-1130.0 s; needs 10)",
+      "detail": "music within 7.4 dB of speech (1133.0-1134.0 s; needs 10)",
       "fix": "remix"
     },
     {
       "at_s": 1139.0,
       "category": "mix",
-      "detail": "music within 8.6 dB of speech (1139.0-1140.0 s; needs 10)",
+      "detail": "music within 3.3 dB of speech (1139.0-1140.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1168.12,
+      "at_s": 1159.0,
+      "category": "mix",
+      "detail": "music within 9.3 dB of speech (1159.0-1160.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1161.0,
+      "category": "mix",
+      "detail": "music within 9.5 dB of speech (1161.0-1162.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1168.66,
       "category": "consistency",
-      "detail": "stills f01s020-8 -> f01s020-9 differ by 43.6 mean Lab (film median 14.2): possible look or character drift",
+      "detail": "stills f01s020-8 -> f01s020-9 differ by 43.6 mean Lab (film median 14.3): possible look or character drift",
       "fix": "listen"
     },
     {
       "at_s": 1181.0,
       "category": "mix",
-      "detail": "music within -2.8 dB of speech (1181.0-1182.0 s; needs 10)",
+      "detail": "music within 8.2 dB of speech (1181.0-1182.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1200.0,
+      "at_s": 1202.0,
       "category": "mix",
-      "detail": "music within 8.8 dB of speech (1200.0-1201.0 s; needs 10)",
+      "detail": "music within 9.4 dB of speech (1202.0-1203.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1210.0,
+      "category": "mix",
+      "detail": "music within 9.9 dB of speech (1210.0-1211.0 s; needs 10)",
       "fix": "remix"
     },
     {
       "at_s": 1212.0,
       "category": "mix",
-      "detail": "music within 8.5 dB of speech (1212.0-1213.0 s; needs 10)",
+      "detail": "music within 8.9 dB of speech (1212.0-1213.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1222.0,
+      "at_s": 1223.0,
       "category": "mix",
-      "detail": "music within 8.4 dB of speech (1222.0-1223.0 s; needs 10)",
+      "detail": "music within 9.4 dB of speech (1223.0-1224.0 s; needs 10)",
       "fix": "remix"
     },
     {
       "at_s": 1227.0,
       "category": "mix",
-      "detail": "music within 5.4 dB of speech (1227.0-1228.0 s; needs 10)",
+      "detail": "music within 10.0 dB of speech (1227.0-1228.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1242.29,
+      "at_s": 1240.0,
+      "category": "mix",
+      "detail": "music within 8.0 dB of speech (1240.0-1241.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1242.83,
       "category": "consistency",
-      "detail": "stills f01s021-9 -> f01s021-10 differ by 44.7 mean Lab (film median 14.2): possible look or character drift",
+      "detail": "stills f01s021-9 -> f01s021-10 differ by 44.7 mean Lab (film median 14.3): possible look or character drift",
       "fix": "listen"
     },
     {
       "at_s": 1255.0,
       "category": "mix",
-      "detail": "music within 2.8 dB of speech (1255.0-1256.0 s; needs 10)",
+      "detail": "music within 9.8 dB of speech (1255.0-1256.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1255.72,
+      "at_s": 1256.27,
       "category": "consistency",
-      "detail": "stills f01s022-1 -> f01s022-2 differ by 55.1 mean Lab (film median 14.2): possible look or character drift",
+      "detail": "stills f01s022-1 -> f01s022-2 differ by 55.1 mean Lab (film median 14.3): possible look or character drift",
       "fix": "listen"
     },
     {
-      "at_s": 1280.0,
+      "at_s": 1281.0,
       "category": "mix",
-      "detail": "music within 8.9 dB of speech (1280.0-1281.0 s; needs 10)",
+      "detail": "music within 8.9 dB of speech (1281.0-1282.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1281.38,
+      "at_s": 1281.92,
       "category": "consistency",
-      "detail": "stills f01s022-8 -> f01s022-9 differ by 44.9 mean Lab (film median 14.2): possible look or character drift",
+      "detail": "stills f01s022-8 -> f01s022-9 differ by 44.9 mean Lab (film median 14.3): possible look or character drift",
       "fix": "listen"
     },
     {
-      "at_s": 1324.85,
+      "at_s": 1295.0,
+      "category": "mix",
+      "detail": "music within 5.5 dB of speech (1295.0-1296.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1303.0,
+      "category": "mix",
+      "detail": "music within 7.8 dB of speech (1303.0-1304.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1309.0,
+      "category": "mix",
+      "detail": "music within 3.3 dB of speech (1309.0-1310.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1325.39,
       "category": "picture",
       "detail": "still f01s023-5 is soft (Laplacian variance 16, 0.22 x the film median)",
       "fix": "regenerate_still:f01s023-5"
@@ -716,158 +680,152 @@
     {
       "at_s": 1346.0,
       "category": "mix",
-      "detail": "music within 4.9 dB of speech (1346.0-1347.0 s; needs 10)",
+      "detail": "music within 8.6 dB of speech (1346.0-1347.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1356.0,
+      "at_s": 1368.0,
       "category": "mix",
-      "detail": "music within 7.9 dB of speech (1356.0-1357.0 s; needs 10)",
+      "detail": "music within 8.3 dB of speech (1368.0-1369.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1367.0,
+      "at_s": 1375.0,
       "category": "mix",
-      "detail": "music within 9.5 dB of speech (1367.0-1368.0 s; needs 10)",
+      "detail": "music within 9.9 dB of speech (1375.0-1376.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1374.49,
+      "at_s": 1375.07,
       "category": "consistency",
-      "detail": "stills f01s024-3 -> f01s024-4 differ by 49.4 mean Lab (film median 14.2): possible look or character drift",
+      "detail": "stills f01s024-3 -> f01s024-4 differ by 49.4 mean Lab (film median 14.3): possible look or character drift",
       "fix": "listen"
     },
     {
-      "at_s": 1380.0,
+      "at_s": 1414.0,
       "category": "mix",
-      "detail": "music within 8.9 dB of speech (1380.0-1381.0 s; needs 10)",
+      "detail": "music within 5.2 dB of speech (1414.0-1415.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1398.0,
-      "category": "mix",
-      "detail": "music within 4.5 dB of speech (1398.0-1399.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 1413.0,
-      "category": "mix",
-      "detail": "music within 7.3 dB of speech (1413.0-1414.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 1427.79,
+      "at_s": 1428.37,
       "category": "picture",
       "detail": "still f01s025-5 is soft (Laplacian variance 22, 0.30 x the film median)",
       "fix": "regenerate_still:f01s025-5"
     },
     {
-      "at_s": 1432.09,
+      "at_s": 1432.67,
       "category": "picture",
       "detail": "still f01s025-6 is soft (Laplacian variance 17, 0.23 x the film median)",
       "fix": "regenerate_still:f01s025-6"
     },
     {
-      "at_s": 1438.0,
-      "category": "mix",
-      "detail": "music within 9.6 dB of speech (1438.0-1439.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 1446.16,
+      "at_s": 1446.75,
       "category": "picture",
       "detail": "dark still f01s025-9 (mean luminance 0.12 < 0.18) is smooth (0.15 x the film median): look whether it is soft or a night shot",
       "fix": "listen"
     },
     {
-      "at_s": 1466.0,
+      "at_s": 1453.0,
       "category": "mix",
-      "detail": "music within 7.2 dB of speech (1466.0-1467.0 s; needs 10)",
+      "detail": "music within 10.0 dB of speech (1453.0-1454.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1512.63,
+      "at_s": 1478.0,
+      "category": "mix",
+      "detail": "music within 6.3 dB of speech (1478.0-1479.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1485.0,
+      "category": "mix",
+      "detail": "music within 9.6 dB of speech (1485.0-1486.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1490.0,
+      "category": "mix",
+      "detail": "music within 9.9 dB of speech (1490.0-1491.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1513.17,
       "category": "picture",
       "detail": "still f01s026-11 is soft (Laplacian variance 25, 0.34 x the film median)",
       "fix": "regenerate_still:f01s026-11"
     },
     {
-      "at_s": 1514.0,
+      "at_s": 1519.0,
       "category": "mix",
-      "detail": "music within 8.5 dB of speech (1514.0-1515.0 s; needs 10)",
+      "detail": "music within 7.7 dB of speech (1519.0-1520.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1518.0,
-      "category": "mix",
-      "detail": "music within 9.5 dB of speech (1518.0-1519.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 1519.49,
+      "at_s": 1520.03,
       "category": "picture",
       "detail": "still f01s026-13 is soft (Laplacian variance 19, 0.25 x the film median)",
       "fix": "regenerate_still:f01s026-13"
     },
     {
-      "at_s": 1525.0,
+      "at_s": 1532.0,
       "category": "mix",
-      "detail": "music within 9.4 dB of speech (1525.0-1526.0 s; needs 10)",
+      "detail": "music within 8.5 dB of speech (1532.0-1533.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1579.0,
+      "at_s": 1550.0,
       "category": "mix",
-      "detail": "music within 0.5 dB of speech (1579.0-1580.0 s; needs 10)",
+      "detail": "music within 9.9 dB of speech (1550.0-1551.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1579.74,
+      "at_s": 1562.0,
+      "category": "mix",
+      "detail": "music within 9.7 dB of speech (1562.0-1563.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1580.32,
       "category": "consistency",
-      "detail": "stills f01s027-13 -> f01s027-15 differ by 43.9 mean Lab (film median 14.2): possible look or character drift",
+      "detail": "stills f01s027-13 -> f01s027-15 differ by 43.9 mean Lab (film median 14.3): possible look or character drift",
       "fix": "listen"
     },
     {
-      "at_s": 1593.0,
+      "at_s": 1591.0,
       "category": "mix",
-      "detail": "music within 6.9 dB of speech (1593.0-1594.0 s; needs 10)",
+      "detail": "music within 9.4 dB of speech (1591.0-1592.0 s; needs 10)",
+      "fix": "remix"
+    },
+    {
+      "at_s": 1595.0,
+      "category": "mix",
+      "detail": "music within 7.7 dB of speech (1595.0-1596.0 s; needs 10)",
       "fix": "remix"
     },
     {
       "at_s": 1608.0,
       "category": "mix",
-      "detail": "music within 8.3 dB of speech (1608.0-1609.0 s; needs 10)",
+      "detail": "music within 8.9 dB of speech (1608.0-1609.0 s; needs 10)",
       "fix": "remix"
     },
     {
-      "at_s": 1621.86,
+      "at_s": 1622.4,
       "category": "picture",
       "detail": "still f01s028-7 is soft (Laplacian variance 24, 0.31 x the film median)",
       "fix": "regenerate_still:f01s028-7"
     },
     {
-      "at_s": 1638.0,
-      "category": "mix",
-      "detail": "music within 8.9 dB of speech (1638.0-1639.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
       "at_s": 1649.0,
       "category": "mix",
-      "detail": "music within 0.9 dB of speech (1649.0-1650.0 s; needs 10)",
-      "fix": "remix"
-    },
-    {
-      "at_s": 1660.0,
-      "category": "mix",
-      "detail": "music within 5.8 dB of speech (1660.0-1661.0 s; needs 10)",
+      "detail": "music within 7.8 dB of speech (1649.0-1650.0 s; needs 10)",
       "fix": "remix"
     }
   ],
   "gate": 80.0,
   "passed": true,
   "schema": "eav.film_quality/1",
-  "score": 94.2,
+  "score": 94.3,
   "target": "film-01",
   "unmeasured": []
 }
