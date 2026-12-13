@@ -1,117 +1,18 @@
 {
+  "backend": "runpod",
   "colab_units": 0.0,
-  "error": "ResourceExhaustedError: Workspace ac-QWEmFLkswPR4ItIU7WFDPo has exceeded its spend limit",
-  "files": [
-    {
-      "bytes": 349,
-      "path": "done.json",
-      "sha256": "2913acdb9a3030600dc0b1b884292b56f78cb5cbd8ba0c113586d817ad60b1df"
-    },
-    {
-      "bytes": 471988,
-      "path": "f01s002-9-t4-c1.last-depth.png",
-      "sha256": "d9addecfa8bcb390f723c4d53b7ffad9a056c320db0cc5366c6a6709ae7d0fac"
-    },
-    {
-      "bytes": 702029,
-      "path": "f01s002-9-t4-c1.last.png",
-      "sha256": "c3368315c78267be0d28d911f8be27e08f856b61f57db6e860abef654469c158"
-    },
-    {
-      "bytes": 22847535,
-      "path": "f01s002-9-t4-c1.mp4",
-      "sha256": "0b81cf39a24afaa377cf6364bb11b6c9111530e3e42d5be64ad58564e3dd0e8b"
-    },
-    {
-      "bytes": 477226,
-      "path": "f01s002-9-t4.last-depth.png",
-      "sha256": "2e44a5d43015eb1f00739a16f4877f9395744e2d0aa2b986b5f31d4d78c8a802"
-    },
-    {
-      "bytes": 704681,
-      "path": "f01s002-9-t4.last.png",
-      "sha256": "c7514b2651eab783e51fe810a26f6373a4eaf78a6fb4cda41fd62d45d88634c4"
-    },
-    {
-      "bytes": 23774888,
-      "path": "f01s002-9-t4.mp4",
-      "sha256": "570b97c5b7e9d1fc5964356f567bc49ac4d8493fcce20fbb084152ec6e1a2471"
-    },
-    {
-      "bytes": 450718,
-      "path": "f01s002-9-t5-c1.last-depth.png",
-      "sha256": "1ad87141d5f685b9a90698a99afa950f58017db89e8ee921aa6a0dd5e341725f"
-    },
-    {
-      "bytes": 558756,
-      "path": "f01s002-9-t5-c1.last.png",
-      "sha256": "b71832397092476894c4cf00366e6c795d699722a1b5de795d4613ee3abb99c0"
-    },
-    {
-      "bytes": 16632912,
-      "path": "f01s002-9-t5-c1.mp4",
-      "sha256": "861854e17ee943da53d2f0072e2756aaea8ad85ef5ea1512439e42c2e7da6266"
-    },
-    {
-      "bytes": 448273,
-      "path": "f01s002-9-t5.last-depth.png",
-      "sha256": "c72ddfddd590a9f495a87bcd665362cd502a61ba5eb7578fc530db87d87e2109"
-    },
-    {
-      "bytes": 578462,
-      "path": "f01s002-9-t5.last.png",
-      "sha256": "b123e84ea098267ecabc4aaa8bbf3d46e3b41304872fb62950e385d57ec71911"
-    },
-    {
-      "bytes": 20330831,
-      "path": "f01s002-9-t5.mp4",
-      "sha256": "64bef432dc008c1078135932980ff5d6615d59a7d292498b6562d7019d3083d5"
-    },
-    {
-      "bytes": 887398,
-      "path": "f01s002-9.depth.png",
-      "sha256": "1db12fbd08017078568b1213b0d3564d9ef9b87576ae503d237dc002a9a237c2"
-    },
-    {
-      "bytes": 896908,
-      "path": "f01s014-9.depth.png",
-      "sha256": "f1bf14eacc5d6555576e8946f736d66a7a9a7900ca09efe1e43df55f2e0a7fd4"
-    },
-    {
-      "bytes": 2487397,
-      "path": "inputs.zip",
-      "sha256": "116de1feac25ae7cf8b10993457b8300114c1596b465035435fdaa2a17bf2141"
-    },
-    {
-      "bytes": 1415,
-      "path": "sessions.jsonl",
-      "sha256": "18fa51b21c759f6e6b9cc32c39ce04d474593b9109c515a51bb38f09d0fda62a"
-    }
-  ],
-  "finished_at": "2026-12-13T04:37:23+00:00",
-  "gpu": "A100-40GB",
+  "gpu": "A100-80GB",
   "inputs": {
     "bytes": 2487397,
     "key": "media/sha256/11/116de1feac25ae7cf8b10993457b8300114c1596b465035435fdaa2a17bf2141.zip",
     "sha256": "116de1feac25ae7cf8b10993457b8300114c1596b465035435fdaa2a17bf2141"
   },
   "job_id": "film-clips-thakurda-ownerfix-20261213-1",
-  "modal_contacted_at": "2026-12-13T04:36:40+00:00",
-  "pending_run_id": "film-clips-thakurda-ownerfix-20261213-1#3",
-  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261213-1/run-3/",
-  "requested_at": "2026-12-13T04:33:18+00:00",
-  "run": {
-    "error": "ResourceExhaustedError: Workspace ac-QWEmFLkswPR4ItIU7WFDPo has exceeded its spend limit",
-    "run_id": "film-clips-thakurda-ownerfix-20261213-1#3",
-    "seconds": 0.35502162999998177,
-    "status": "failed",
-    "usd": 0.5970197159542778
-  },
-  "running_at": "2026-12-13T04:36:22+00:00",
+  "pending_run_id": "film-clips-thakurda-ownerfix-20261213-1#4",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261213-1/run-4/",
+  "requested_at": "2026-12-13T08:46:36+00:00",
   "schema": "earnalism.modal-request.v1",
-  "seconds": 0.35502162999998177,
-  "status": "failed",
+  "status": "requested",
   "title_root": "production/audiovisual/thakurda",
-  "usd": 0.5970197159542778,
-  "worst_case_usd": 5.608667
+  "worst_case_usd": 5.677687
 }
