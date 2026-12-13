@@ -379545,6 +379545,62 @@
       },
       "path": "film_clips/film-clips-thakurda-ownerfix-20261212h/clips/f01s026-10-r14.motion.json",
       "sha256": "9abbd752362e862b4d4eb1537b42e65ea48b3dd992412c38a523f37bf23b71aa"
+    },
+    {
+      "bytes": 38278,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.175,
+        "inputs_zip": "jobs/film-clips-thakurda-ownerfix-20261213-1/inputs.zip",
+        "job_id": "film-clips-thakurda-ownerfix-20261213-1",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-thakurda-ownerfix-20261213-1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-thakurda-ownerfix-20261213-1/film_clips.ipynb",
+      "sha256": "1991fdbcecaae09a8bf0b38836e7e31065fdaa77e5d5458e15f2e29dd7c30cd3"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 9.22875,
+        "inputs_zip": "jobs/edit-thakurda-ownerfix-20261213/inputs.zip",
+        "job_id": "edit-thakurda-ownerfix-20261213",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-ownerfix-20261213/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-ownerfix-20261213/edit.ipynb",
+      "sha256": "78a81fac63cf87fe9be6db496bf784e8ea20660d29ce6fab880ae47ebb2f2ff6"
+    },
+    {
+      "bytes": 51302,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 7.503749999999999,
+        "inputs_zip": "jobs/edit-thakurda-ownerfix-20261213b/inputs.zip",
+        "job_id": "edit-thakurda-ownerfix-20261213b",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-ownerfix-20261213b/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-ownerfix-20261213b/edit.ipynb",
+      "sha256": "b600a4350fb862d53068128fd71552948ef7a7633555e5b706bb64324a964099"
+    },
+    {
+      "bytes": 38278,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 2.020625,
+        "inputs_zip": "jobs/film-clips-thakurda-ownerfix-20261213-2/inputs.zip",
+        "job_id": "film-clips-thakurda-ownerfix-20261213-2",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-thakurda-ownerfix-20261213-2/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-thakurda-ownerfix-20261213-2/film_clips.ipynb",
+      "sha256": "36e2d9f6e6b456701bd249e0a6a8656cc0c02b68149de45ea194cb5592f1ed4f"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -410387,6 +410443,112 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-13T03:38:20.976897+00:00",
+      "detail": {
+        "forecast_units": 5.175,
+        "job_id": "film-clips-thakurda-ownerfix-20261213-1",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T03:38:21.427726+00:00",
+      "detail": {
+        "job_id": "film-clips-thakurda-ownerfix-20261213-1",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s002",
+          "f01s014"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-13T03:38:25.405550+00:00",
+      "detail": {
+        "forecast_units": 9.22875,
+        "job_id": "edit-thakurda-ownerfix-20261213",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T03:38:25.832100+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261213",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-13T03:39:03.290039+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261213",
+        "reason": "never run: rebuilt as edit-thakurda-ownerfix-20261213b with 2 candidates for the three C items to keep the round's worst case under US$25",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T03:39:03.733017+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261213",
+        "reason": "never run: rebuilt as edit-thakurda-ownerfix-20261213b with 2 candidates for the three C items to keep the round's worst case under US$25"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T03:39:05.051014+00:00",
+      "detail": {
+        "forecast_units": 7.503749999999999,
+        "job_id": "edit-thakurda-ownerfix-20261213b",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T03:39:05.507771+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261213b",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-13T03:39:23.384968+00:00",
+      "detail": {
+        "forecast_units": 2.020625,
+        "job_id": "film-clips-thakurda-ownerfix-20261213-2",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T03:39:23.807598+00:00",
+      "detail": {
+        "job_id": "film-clips-thakurda-ownerfix-20261213-2",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s026"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
