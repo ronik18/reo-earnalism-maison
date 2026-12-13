@@ -1,0 +1,91 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s027",
+  "f01s028"
+ ],
+ "items": [
+  {
+   "key": "f01s027-14-t4",
+   "shot": 14,
+   "image": "f01s027-14.png",
+   "continue_from": null,
+   "seed": 74300,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The beaming bald old man on the left, seated cross-legged on the divan, waves his raised open hand slowly from side to side in a cheerful greeting, then lowers it to rest on his knee and laughs, his shoulders shaking; the young man beside him smiles widely and nods. The candle flame flickers. Hands stay away from the faces. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s027-14-t4-c1",
+   "shot": 14,
+   "image": null,
+   "continue_from": "f01s027-14-t4",
+   "seed": 74301,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The old man leans back laughing softly with both hands resting on his knees, then turns his head to the young man and nods; the young man laughs and turns his head toward the old man. The candle flame flickers. Hands stay on the knees. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s027-14-t5",
+   "shot": 14,
+   "image": "f01s027-14.png",
+   "continue_from": null,
+   "seed": 74310,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The beaming bald old man on the left, seated cross-legged on the divan, waves his raised open hand slowly from side to side in a cheerful greeting, then lowers it to rest on his knee and laughs, his shoulders shaking; the young man beside him smiles widely and nods. The candle flame flickers. Hands stay away from the faces. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s027-14-t5-c1",
+   "shot": 14,
+   "image": null,
+   "continue_from": "f01s027-14-t5",
+   "seed": 74311,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The old man leans back laughing softly with both hands resting on his knees, then turns his head to the young man and nods; the young man laughs and turns his head toward the old man. The candle flame flickers. Hands stay on the knees. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s028-5-t6",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 75500,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The seated old man in white looks up at the young man and his face breaks into joy; he rises slowly from the edge of the red divan to stand on his feet, smiling warmly, and opens his arms a little in welcome. The young man with his back to us lifts his bowed head and takes one slow step toward him. Both men stay in the middle of the room, clearly outlined. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s028-5-t6-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5-t6",
+   "seed": 75501,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The old man in white smiles warmly at the young man and nods, his face full of joy; the young man stands facing him and nods back. Both men stay in place in the middle of the warm room, clearly outlined, the light steady. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s028-5-t7",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 75510,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The seated old man in white looks up at the young man with shining eyes and a broad smile, sits up straight and laughs with joy, nodding again and again, his hands resting on his knees. The young man with his back to us slowly lifts his bowed head and straightens his shoulders. Both men stay in place, clearly outlined. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s028-5-t7-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5-t7",
+   "seed": 75511,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The old man in white smiles warmly at the young man and nods, his face full of joy; the young man stands facing him and nods back. Both men stay in place in the middle of the warm room, clearly outlined, the light steady. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  }
+ ]
+}

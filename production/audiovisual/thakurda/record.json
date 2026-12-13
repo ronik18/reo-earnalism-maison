@@ -391052,6 +391052,34 @@
       },
       "path": "edit/edit-thakurda-ownerfix-20261213b/f01s028-5--c2.png",
       "sha256": "3ed83f034c5e72a9bc6d4b27260cd62a56f672f55aa89f11074ef093c93438f7"
+    },
+    {
+      "bytes": 38273,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.179375,
+        "inputs_zip": "jobs/film-clips-thakurda-ownerfix-20261213c/inputs.zip",
+        "job_id": "film-clips-thakurda-ownerfix-20261213c",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-thakurda-ownerfix-20261213c/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-thakurda-ownerfix-20261213c/film_clips.ipynb",
+      "sha256": "c2254339aaec95cac03c7f4329d1bba37535e54f0913f1992a340bb79547a129"
+    },
+    {
+      "bytes": 38273,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 3.91,
+        "inputs_zip": "jobs/film-clips-thakurda-ownerfix-20261213d/inputs.zip",
+        "job_id": "film-clips-thakurda-ownerfix-20261213d",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-thakurda-ownerfix-20261213d/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-thakurda-ownerfix-20261213d/film_clips.ipynb",
+      "sha256": "64c5284dbec15fde2273c1a58305b1fe85e2b333f2ee2a91df8ef827786b5a14"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -422316,6 +422344,54 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-13T15:34:13.159617+00:00",
+      "detail": {
+        "forecast_units": 5.179375,
+        "job_id": "film-clips-thakurda-ownerfix-20261213c",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T15:34:13.668239+00:00",
+      "detail": {
+        "job_id": "film-clips-thakurda-ownerfix-20261213c",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s005",
+          "f01s006"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-13T15:34:18.207803+00:00",
+      "detail": {
+        "forecast_units": 3.91,
+        "job_id": "film-clips-thakurda-ownerfix-20261213d",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-13T15:34:18.712575+00:00",
+      "detail": {
+        "job_id": "film-clips-thakurda-ownerfix-20261213d",
+        "kind": "film_clips",
+        "scenes": [
+          "f01s027",
+          "f01s028"
+        ],
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",

@@ -1,0 +1,31 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 3128,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/film-clips-thakurda-ownerfix-20261213d",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "b12e0afa0d9fb00498a17d01759817335633b0cd9307727698c929409d0fd636",
+  "job_id": "film-clips-thakurda-ownerfix-20261213d",
+  "kind": "film_clips",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+      "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 30,
+  "model": {
+    "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "64c5284dbec15fde2273c1a58305b1fe85e2b333f2ee2a91df8ef827786b5a14",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}
