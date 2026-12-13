@@ -1,0 +1,19 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s011-7",
+   "source": {
+    "job": "stills-ed96d9b7-c2of4",
+    "file": "f01s011-7--c1.png"
+   },
+   "refs": [],
+   "instruction": "Redraw the young man's raised right hand as an anatomically correct human hand, palm facing the viewer, relaxed and open: exactly four straight fingers of natural length side by side (index, middle, ring and a shorter little finger) and one thumb set lower on the side of the palm nearest his face, each finger with three clear joints and a fingernail, smooth clean ink outlines, joined naturally to his wrist and cream panjabi cuff; keep his face, moustache and upward gaze, the bookshelves, the window, the brass inkstand and the warm light exactly as they are",
+   "negative": "extra fingers, six fingers, missing fingers, fused fingers, bent finger, curled stub, twisted thumb, two thumbs, deformed hand, claw, extra hand, detached hand, blurry hand, text, letters, watermark, signature",
+   "seed": 61611,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

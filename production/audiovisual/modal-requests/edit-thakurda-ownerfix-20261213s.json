@@ -1,0 +1,18 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "gpu": "A100-80GB+H100-80GB+H200",
+  "inputs": {
+    "bytes": 985806,
+    "key": "media/sha256/07/0709268b3829c9dfa525bfeb41d75b8eec82deb95f008b5335b815b6b5e655a7.zip",
+    "sha256": "0709268b3829c9dfa525bfeb41d75b8eec82deb95f008b5335b815b6b5e655a7"
+  },
+  "job_id": "edit-thakurda-ownerfix-20261213s",
+  "pending_run_id": "edit-thakurda-ownerfix-20261213s#1",
+  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-ownerfix-20261213s/run-1/",
+  "requested_at": "2026-12-13T20:30:28+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "requested",
+  "title_root": "production/audiovisual/thakurda",
+  "worst_case_usd": 6.869586
+}
