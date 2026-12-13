@@ -1,21 +1,21 @@
 {
   "categories": {
-    "consistency": 9.32,
+    "consistency": 9.33,
     "delivery": 10.0,
     "mix": 17.3,
     "pacing": 15.0,
-    "picture": 22.72,
+    "picture": 22.73,
     "sync": 20.0
   },
   "checks": {
     "consistency": {
       "drift": {
-        "loss": 0.0676,
-        "points": 9.32,
+        "loss": 0.0674,
+        "points": 9.33,
         "value": {
           "flagged": 7,
-          "median_delta_e": 14.34,
-          "pairs": 345
+          "median_delta_e": 14.29,
+          "pairs": 346
         }
       }
     },
@@ -90,7 +90,7 @@
         "points": 7.5,
         "value": {
           "flagged": 0,
-          "shots": 404,
+          "shots": 405,
           "span_s": {
             "max": 11.6,
             "median": 4.1,
@@ -132,11 +132,11 @@
         }
       },
       "sharpness": {
-        "loss": 0.4558,
-        "points": 2.72,
+        "loss": 0.4545,
+        "points": 2.73,
         "value": {
           "dark_smooth": 3,
-          "median": 75.1,
+          "median": 75.2,
           "soft": 17
         }
       }
@@ -146,9 +146,9 @@
         "loss": 0.0,
         "points": 10.0,
         "value": {
-          "cues": 506,
+          "cues": 507,
           "off": 0,
-          "units": 543
+          "units": 544
         }
       },
       "cuts": {
@@ -163,9 +163,9 @@
   },
   "delivery": "youtube",
   "duration_s": 1670.917,
-  "elapsed_s": 212.0,
+  "elapsed_s": 287.7,
   "film_path": "film/film-01/film-01.mp4",
-  "film_sha256": "7c0e9ca3974bedf8ad00632dd4814e09d35cb948dea2493aa21e3e872838a88e",
+  "film_sha256": "66b73f2889556bb51762a54784b15affcbe604d5f2fbcf6e624fb71e9be4e5d7",
   "findings": [
     {
       "at_s": 21.59,
@@ -524,7 +524,7 @@
     {
       "at_s": 1059.75,
       "category": "picture",
-      "detail": "still f01s018-17 is soft (Laplacian variance 17, 0.23 x the film median)",
+      "detail": "still f01s018-17 is soft (Laplacian variance 17, 0.22 x the film median)",
       "fix": "regenerate_still:f01s018-17"
     },
     {
@@ -825,7 +825,7 @@
   "gate": 80.0,
   "passed": true,
   "schema": "eav.film_quality/1",
-  "score": 94.3,
+  "score": 94.4,
   "target": "film-01",
   "unmeasured": []
 }
