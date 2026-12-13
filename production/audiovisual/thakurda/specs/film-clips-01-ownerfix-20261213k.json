@@ -1,0 +1,70 @@
+{
+ "scenes": [
+  "f01s005"
+ ],
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "items": [
+  {
+   "key": "f01s005-11-t8",
+   "shot": 11,
+   "image": "f01s005-11.png",
+   "continue_from": null,
+   "seed": 72010,
+   "width": 896,
+   "height": 512,
+   "prompt": "The smiling bald old man with white hair at the sides and a white moustache, in the white chadar, keeps his palms joined in namaskar at his chest and gives a slow, gentle bow of greeting toward the young lad, then straightens up with a calm closed-lip smile; the lad stands still and looks up at him. The old man at the right stays perfectly still, both hands resting on his single bamboo stick. His joined hands stay pressed together at his chest the whole time; his mouth stays closed. Everyone keeps their place in the frame. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s005-11-t8-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11-t8",
+   "seed": 72011,
+   "width": 896,
+   "height": 512,
+   "prompt": "The smiling bald old man keeps his palms pressed together in namaskar at his chest and slowly nods twice toward the young lad with a calm closed-lip smile; his hands never separate and his mouth stays closed. The young lad stands still in the same place. The old man with the bamboo stick stays still. Static locked-off camera, smooth gentle motion."
+  },
+  {
+   "key": "f01s005-11-t9",
+   "shot": 11,
+   "image": "f01s005-11.png",
+   "continue_from": null,
+   "seed": 72020,
+   "width": 896,
+   "height": 512,
+   "prompt": "The smiling bald old man with white hair at the sides and a white moustache, in the white chadar, keeps his palms joined in namaskar at his chest and gives a slow, gentle bow of greeting toward the young lad, then straightens up with a calm closed-lip smile; the lad stands still and looks up at him. The old man at the right stays perfectly still, both hands resting on his single bamboo stick. His joined hands stay pressed together at his chest the whole time; his mouth stays closed. Everyone keeps their place in the frame. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s005-11-t9-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11-t9",
+   "seed": 72021,
+   "width": 896,
+   "height": 512,
+   "prompt": "The smiling bald old man keeps his palms pressed together in namaskar at his chest and slowly nods twice toward the young lad with a calm closed-lip smile; his hands never separate and his mouth stays closed. The young lad stands still in the same place. The old man with the bamboo stick stays still. Static locked-off camera, smooth gentle motion."
+  },
+  {
+   "key": "f01s005-11-t10",
+   "shot": 11,
+   "image": "f01s005-11.png",
+   "continue_from": null,
+   "seed": 72030,
+   "width": 896,
+   "height": 512,
+   "prompt": "The smiling bald old man with white hair at the sides and a white moustache, in the white chadar, keeps his palms joined in namaskar at his chest and gives a slow, gentle bow of greeting toward the young lad, then straightens up with a calm closed-lip smile; the lad stands still and looks up at him. The old man at the right stays perfectly still, both hands resting on his single bamboo stick. His joined hands stay pressed together at his chest the whole time; his mouth stays closed. Everyone keeps their place in the frame. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s005-11-t10-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11-t10",
+   "seed": 72031,
+   "width": 896,
+   "height": 512,
+   "prompt": "The smiling bald old man keeps his palms pressed together in namaskar at his chest and slowly nods twice toward the young lad with a calm closed-lip smile; his hands never separate and his mouth stays closed. The young lad stands still in the same place. The old man with the bamboo stick stays still. Static locked-off camera, smooth gentle motion."
+  }
+ ]
+}
