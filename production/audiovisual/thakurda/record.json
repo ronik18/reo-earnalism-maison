@@ -389343,6 +389343,16 @@
       },
       "path": "qc/report.json",
       "sha256": "c0e0ed81580308563395309853cc226b14e6b2f3074ce0e70cc68ec93b3ab4f4"
+    },
+    {
+      "bytes": 4588,
+      "kind": "evidence_draft",
+      "meta": {
+        "bundle": "/dev/shm/bundle-h",
+        "film": "film-01"
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "2044ad777ac4f6e5551208327d806c1f137b9689411a54ec4d50607255ebd2a8"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -420464,6 +420474,16 @@
       },
       "result": "pass",
       "stage": "qc"
+    },
+    {
+      "at": "2026-12-13T05:54:51.253191+00:00",
+      "detail": {
+        "bundle": "/dev/shm/bundle-h",
+        "mp4_sha256": "937e3368ede59663bec8a3367724d0115f0d6190d27ea12edb93c395ae0634b3",
+        "target": "film-01"
+      },
+      "result": "bundled",
+      "stage": "bundle_film"
     }
   ],
   "ledger": "../allowance-ledger.json",
