@@ -8196,10 +8196,11 @@
       {
         "run_id": "edit-thakurda-ownerfix-20261213b#3",
         "job_id": "edit-thakurda-ownerfix-20261213b",
-        "usd": 8.502266666666667,
-        "seconds": 0.0,
+        "usd": 0.6801663247643335,
+        "seconds": 0.14675714499998094,
         "at": "2026-12-13T04:33:19+00:00",
-        "status": "pending"
+        "status": "failed",
+        "settled_at": "2026-12-13T04:36:36.675925+00:00"
       }
     ]
   }
