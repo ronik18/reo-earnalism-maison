@@ -1,8 +1,6 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
-  "error": "modal-run failed before Modal was contacted: NotStarted: RUNPOD_API_KEY is not set (the owner's RunPod API key, a GitHub Actions secret); RunPod was not contacted",
-  "finished_at": "2026-12-13T08:50:26+00:00",
   "gpu": "A100-80GB",
   "inputs": {
     "bytes": 2487397,
@@ -10,12 +8,11 @@
     "sha256": "116de1feac25ae7cf8b10993457b8300114c1596b465035435fdaa2a17bf2141"
   },
   "job_id": "film-clips-thakurda-ownerfix-20261213-1",
-  "pending_run_id": "film-clips-thakurda-ownerfix-20261213-1#4",
-  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261213-1/run-4/",
-  "requested_at": "2026-12-13T08:46:36+00:00",
-  "running_at": "2026-12-13T08:50:20+00:00",
+  "pending_run_id": "film-clips-thakurda-ownerfix-20261213-1#5",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261213-1/run-5/",
+  "requested_at": "2026-12-13T08:51:31+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "refused",
+  "status": "requested",
   "title_root": "production/audiovisual/thakurda",
   "worst_case_usd": 5.677687
 }
