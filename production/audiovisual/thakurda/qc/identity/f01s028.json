@@ -129,10 +129,10 @@
      "shot": 5,
      "media": [
       {
-       "key": "f01s028-5-t4",
+       "key": "f01s028-5-t9",
        "kind": "clip",
-       "path": "film_clips/film-clips-thakurda-take5/clips/f01s028-5-t4.mp4",
-       "sha256": "3574a7b5585dae33442ea8a91f170d12bb2e178f8aeda5871bd47ab7997a251f",
+       "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9.mp4",
+       "sha256": "0ae90bde5fbb20c8fcc3a2600e9f616fc4a9702f3d84a003ed0f700391f6f58a",
        "frames": [
         12,
         60,
@@ -140,10 +140,10 @@
        ]
       },
       {
-       "key": "f01s028-5-t4-c1",
+       "key": "f01s028-5-t9-c1",
        "kind": "clip",
-       "path": "film_clips/film-clips-thakurda-take5/clips/f01s028-5-t4-c1.mp4",
-       "sha256": "2e5b309cd9df720111b885d4715846a69deff81175755720d106fa35da8a1edf",
+       "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9-c1.mp4",
+       "sha256": "7a5fd89b080e1b050b5d3ca50075bee58fd7a668cdbbece626321f8a87010bc5",
        "frames": [
         12,
         60,
@@ -151,16 +151,110 @@
        ]
       }
      ],
-     "verdict": "review",
-     "face": null,
-     "landmarks": null,
-     "sample": null,
-     "measures": null,
-     "vs_anchor": null,
-     "vs_shots": {},
+     "verdict": "fail",
+     "face": [
+      443,
+      235,
+      102,
+      135
+     ],
+     "landmarks": [
+      [
+       481.1723,
+       287.7485
+      ],
+      [
+       525.7319,
+       284.4519
+      ],
+      [
+       513.8759,
+       312.2353
+      ],
+      [
+       490.8348,
+       336.5133
+      ],
+      [
+       525.884,
+       333.7581
+      ]
+     ],
+     "sample": {
+      "media": "f01s028-5-t9",
+      "frame": 108
+     },
+     "measures": {
+      "ear_gold": 0.0,
+      "torso_red": 0.0036,
+      "bindi_area": 0.0002,
+      "bindi_fill": 1.0,
+      "torso_hue": [
+       0.9961,
+       0.0036,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.001
+      ],
+      "face_ratio": 1.1045,
+      "frontal": false
+     },
+     "vs_anchor": {
+      "ear_ratio": 9.0333,
+      "torso_red_delta": 0.159,
+      "identity_cos": 0.4866,
+      "bindi_fill_delta": 0.4454,
+      "torso_hue_dist": 0.566,
+      "face_ratio_delta": null,
+      "off": [
+       "ear_ratio",
+       "torso_red_delta"
+      ]
+     },
+     "vs_shots": {
+      "6": {
+       "ear_ratio": 1.0,
+       "torso_red_delta": 0.0028,
+       "identity_cos": 0.5534,
+       "bindi_fill_delta": 0.4,
+       "torso_hue_dist": 0.6238,
+       "face_ratio_delta": null,
+       "off": []
+      },
+      "11": {
+       "ear_ratio": 34.7333,
+       "torso_red_delta": 0.5069,
+       "identity_cos": 0.2574,
+       "bindi_fill_delta": 0.4344,
+       "torso_hue_dist": 0.2774,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      },
+      "15": {
+       "ear_ratio": 10.5,
+       "torso_red_delta": 0.0049,
+       "identity_cos": 0.3716,
+       "bindi_fill_delta": 0.4019,
+       "torso_hue_dist": 0.7123,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      }
+     },
      "reasons": [
-      "fewer than 2 judged frames",
-      "no face found in f01s028-5-t4-c1"
+      "ear_ratio off vs anchor and vs 2 of 3 other shot(s)",
+      "torso_red_delta vs anchor"
      ]
     },
     {
@@ -242,6 +336,15 @@
       ]
      },
      "vs_shots": {
+      "5": {
+       "ear_ratio": 1.0,
+       "torso_red_delta": 0.0028,
+       "identity_cos": 0.5534,
+       "bindi_fill_delta": 0.4,
+       "torso_hue_dist": 0.6238,
+       "face_ratio_delta": null,
+       "off": []
+      },
       "11": {
        "ear_ratio": 34.7333,
        "torso_red_delta": 0.5097,
@@ -267,7 +370,7 @@
       }
      },
      "reasons": [
-      "ear_ratio off vs anchor and vs 2 of 2 other shot(s)",
+      "ear_ratio off vs anchor and vs 2 of 3 other shot(s)",
       "torso_red_delta vs anchor"
      ]
     },
@@ -372,6 +475,18 @@
       ]
      },
      "vs_shots": {
+      "5": {
+       "ear_ratio": 34.7333,
+       "torso_red_delta": 0.5069,
+       "identity_cos": 0.2574,
+       "bindi_fill_delta": 0.4344,
+       "torso_hue_dist": 0.2774,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio",
+        "torso_red_delta"
+       ]
+      },
       "6": {
        "ear_ratio": 34.7333,
        "torso_red_delta": 0.5097,
@@ -397,7 +512,8 @@
       }
      },
      "reasons": [
-      "torso_red_delta off vs anchor and vs 2 of 2 other shot(s)",
+      "torso_red_delta off vs anchor and vs 3 of 3 other shot(s)",
+      "ear_ratio vs shot 5",
       "ear_ratio vs shot 6"
      ]
     },
@@ -479,6 +595,17 @@
       ]
      },
      "vs_shots": {
+      "5": {
+       "ear_ratio": 10.5,
+       "torso_red_delta": 0.0049,
+       "identity_cos": 0.3716,
+       "bindi_fill_delta": 0.4019,
+       "torso_hue_dist": 0.7123,
+       "face_ratio_delta": null,
+       "off": [
+        "ear_ratio"
+       ]
+      },
       "6": {
        "ear_ratio": 10.5,
        "torso_red_delta": 0.0077,
@@ -504,6 +631,7 @@
      },
      "reasons": [
       "torso_red_delta vs anchor",
+      "ear_ratio vs shot 5",
       "ear_ratio vs shot 6"
      ]
     }
@@ -598,10 +726,10 @@
      "shot": 5,
      "media": [
       {
-       "key": "f01s028-5-t4",
+       "key": "f01s028-5-t9",
        "kind": "clip",
-       "path": "film_clips/film-clips-thakurda-take5/clips/f01s028-5-t4.mp4",
-       "sha256": "3574a7b5585dae33442ea8a91f170d12bb2e178f8aeda5871bd47ab7997a251f",
+       "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9.mp4",
+       "sha256": "0ae90bde5fbb20c8fcc3a2600e9f616fc4a9702f3d84a003ed0f700391f6f58a",
        "frames": [
         12,
         60,
@@ -609,10 +737,10 @@
        ]
       },
       {
-       "key": "f01s028-5-t4-c1",
+       "key": "f01s028-5-t9-c1",
        "kind": "clip",
-       "path": "film_clips/film-clips-thakurda-take5/clips/f01s028-5-t4-c1.mp4",
-       "sha256": "2e5b309cd9df720111b885d4715846a69deff81175755720d106fa35da8a1edf",
+       "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9-c1.mp4",
+       "sha256": "7a5fd89b080e1b050b5d3ca50075bee58fd7a668cdbbece626321f8a87010bc5",
        "frames": [
         12,
         60,
@@ -628,9 +756,8 @@
      "vs_anchor": null,
      "vs_shots": {},
      "reasons": [
-      "no face found in f01s028-5-t4",
-      "no face found in f01s028-5-t4-c1",
-      "no face found"
+      "no face found in f01s028-5-t9",
+      "fewer than 2 judged frames"
      ]
     },
     {

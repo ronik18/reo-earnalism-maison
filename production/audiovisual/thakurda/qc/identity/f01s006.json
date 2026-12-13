@@ -193,12 +193,12 @@
        ]
       },
       "8": {
-       "ear_ratio": 1.8148,
-       "torso_red_delta": 0.1198,
-       "identity_cos": 0.577,
-       "bindi_fill_delta": 0.0606,
-       "torso_hue_dist": 0.001,
-       "face_ratio_delta": 0.0216,
+       "ear_ratio": 2.2943,
+       "torso_red_delta": 0.1604,
+       "identity_cos": 0.3503,
+       "bindi_fill_delta": 0.7177,
+       "torso_hue_dist": 0.0155,
+       "face_ratio_delta": 0.031,
        "off": [
         "torso_red_delta"
        ]
@@ -306,12 +306,12 @@
        ]
       },
       "8": {
-       "ear_ratio": 14.2642,
-       "torso_red_delta": 0.574,
-       "identity_cos": 0.5116,
-       "bindi_fill_delta": 0.0113,
-       "torso_hue_dist": 0.4981,
-       "face_ratio_delta": 0.1296,
+       "ear_ratio": 11.283,
+       "torso_red_delta": 0.6146,
+       "identity_cos": 0.519,
+       "bindi_fill_delta": 0.6684,
+       "torso_hue_dist": 0.5081,
+       "face_ratio_delta": 0.077,
        "off": [
         "ear_ratio",
         "torso_red_delta"
@@ -329,38 +329,38 @@
       {
        "key": "f01s006-8",
        "kind": "still",
-       "path": "stills/stills-ed96d9b7-c1of4/f01s006-8--c1.png",
-       "sha256": "12f8a4ff545c7d278b97bb11b930313ae42f9fda76cb7deff686d778710f52fd",
+       "path": "stills/adopt-f01s006-stills-467aaee833/f01s006-8--c1.png",
+       "sha256": "8192baa2db34a9f37ae728302b5b9c24bfe48ce29b566af465a2da52936b8e24",
        "frames": []
       }
      ],
      "verdict": "fail",
      "face": [
-      632,
-      186,
-      154,
-      192
+      635,
+      188,
+      143,
+      185
      ],
      "landmarks": [
       [
-       670.2665,
-       261.0103
+       670.6387,
+       262.0568
       ],
       [
-       745.9426,
-       257.4582
+       738.8226,
+       255.9208
       ],
       [
-       710.6954,
-       298.5695
+       707.7451,
+       294.9468
       ],
       [
-       679.9283,
-       324.9282
+       685.2914,
+       322.8423
       ],
       [
-       749.0142,
-       320.9324
+       745.4175,
+       316.1836
       ]
      ],
      "sample": {
@@ -368,13 +368,13 @@
       "frame": null
      },
      "measures": {
-      "ear_gold": 0.0756,
-      "torso_red": 0.0406,
-      "bindi_area": 0.028,
-      "bindi_fill": 0.6571,
+      "ear_gold": 0.0598,
+      "torso_red": 0.0,
+      "bindi_area": 0.0,
+      "bindi_fill": 0.0,
       "torso_hue": [
-       0.5318,
-       0.4682,
+       0.5112,
+       0.4888,
        0.0,
        0.0,
        0.0,
@@ -386,39 +386,39 @@
        0.0,
        0.0
       ],
-      "face_ratio": 0.845,
+      "face_ratio": 0.8976,
       "frontal": true
      },
      "vs_anchor": {
-      "ear_ratio": 2.7897,
-      "torso_red_delta": 0.122,
-      "identity_cos": 0.664,
-      "bindi_fill_delta": 0.1025,
-      "torso_hue_dist": 0.0919,
-      "face_ratio_delta": 0.1652,
+      "ear_ratio": 2.2066,
+      "torso_red_delta": 0.1626,
+      "identity_cos": 0.5978,
+      "bindi_fill_delta": 0.5546,
+      "torso_hue_dist": 0.0775,
+      "face_ratio_delta": 0.1126,
       "off": [
        "torso_red_delta"
       ]
      },
      "vs_shots": {
       "1": {
-       "ear_ratio": 1.8148,
-       "torso_red_delta": 0.1198,
-       "identity_cos": 0.577,
-       "bindi_fill_delta": 0.0606,
-       "torso_hue_dist": 0.001,
-       "face_ratio_delta": 0.0216,
+       "ear_ratio": 2.2943,
+       "torso_red_delta": 0.1604,
+       "identity_cos": 0.3503,
+       "bindi_fill_delta": 0.7177,
+       "torso_hue_dist": 0.0155,
+       "face_ratio_delta": 0.031,
        "off": [
         "torso_red_delta"
        ]
       },
       "5": {
-       "ear_ratio": 14.2642,
-       "torso_red_delta": 0.574,
-       "identity_cos": 0.5116,
-       "bindi_fill_delta": 0.0113,
-       "torso_hue_dist": 0.4981,
-       "face_ratio_delta": 0.1296,
+       "ear_ratio": 11.283,
+       "torso_red_delta": 0.6146,
+       "identity_cos": 0.519,
+       "bindi_fill_delta": 0.6684,
+       "torso_hue_dist": 0.5081,
+       "face_ratio_delta": 0.077,
        "off": [
         "ear_ratio",
         "torso_red_delta"

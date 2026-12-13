@@ -92,5 +92,16 @@
  "identity:f01s006-5:kailas": {
   "reason": "Root sheet review (13 Dec 2026, qc/identity/f01s006-kailas.jpg): stands - the torso crop is the red striped rug he holds at his chest (torso_red 0.61), and the ear crop is the large cartoon ear also seen in shot 1; the face is the same bald, white-moustached old man as shot 1 and the canon of decision 355.",
   "sha256": "3b0ff0b99f1e2e2e84eb482a45dab2275e418986a3e86118c89232322c40b02d"
+ },
+ "identity:f01s006-8:kailas": {
+  "reason": "Root sheet review (13 Dec 2026, qc/identity/f01s006-kailas.jpg): stands - the face is canon (bald crown, white side hair, white moustache, clean chin; decision 355, owner note A3), the same old man as shot 1; torso_red_delta fires because he wears the cream coat of shot 1, not the red rug of shot 5 or the anchor's brown, and ear_ratio is the large cartoon ear also in shot 1.",
+  "sha256": "8192baa2db34a9f37ae728302b5b9c24bfe48ce29b566af465a2da52936b8e24"
+ },
+ "identity:f01s028-5:kailas": {
+  "reason": "Root sheet and clip review (13 Dec 2026, qc/identity/f01s028-kailas.jpg and frames of t9/t9-c1): stands - wide two-shot, Kailas is canon throughout (bald crown, white side hair, white moustache, clean chin, white kurta on the red sofa, closed-lip smile and beckoning hand); ear_ratio fires on a small far face whose ear is a few pixels, torso_red_delta on the white kurta vs the anchor's brown.",
+  "sha256": [
+   "0ae90bde5fbb20c8fcc3a2600e9f616fc4a9702f3d84a003ed0f700391f6f58a",
+   "7a5fd89b080e1b050b5d3ca50075bee58fd7a668cdbbece626321f8a87010bc5"
+  ]
  }
 }
