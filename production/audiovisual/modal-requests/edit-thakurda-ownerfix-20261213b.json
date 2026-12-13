@@ -1,34 +1,5 @@
 {
   "colab_units": 0.0,
-  "error": "ResourceExhaustedError: Workspace ac-QWEmFLkswPR4ItIU7WFDPo has exceeded its spend limit",
-  "files": [
-    {
-      "bytes": 913457,
-      "path": "f01s005-11--c1.png",
-      "sha256": "493c099acc9e6beb550f67a919930f65d74ae436484e933e08f458416d0283aa"
-    },
-    {
-      "bytes": 932297,
-      "path": "f01s005-11--c2.png",
-      "sha256": "8711a0e8a5d8da6e54b2939ef448dd21899f78f368b3b7d5c9be989bc5081c7d"
-    },
-    {
-      "bytes": 918451,
-      "path": "f01s005-11--c3.png",
-      "sha256": "4ac651d788c9e71deb63fe22c18831676f957d450ed4cc93557d4a0c29575ce0"
-    },
-    {
-      "bytes": 4414970,
-      "path": "inputs.zip",
-      "sha256": "31f14c320ca785feca55aca3fc9223da1bb653d16cc1ca5aa65a55c2a8fd2e09"
-    },
-    {
-      "bytes": 1494,
-      "path": "sessions.jsonl",
-      "sha256": "731c827c6dc2da17b4f5533d03464971b2c8c676c768ab939e2010f4b822d2ba"
-    }
-  ],
-  "finished_at": "2026-12-13T04:13:05+00:00",
   "gpu": "A100-80GB",
   "inputs": {
     "bytes": 4414970,
@@ -36,22 +7,11 @@
     "sha256": "31f14c320ca785feca55aca3fc9223da1bb653d16cc1ca5aa65a55c2a8fd2e09"
   },
   "job_id": "edit-thakurda-ownerfix-20261213b",
-  "modal_contacted_at": "2026-12-13T04:12:54+00:00",
-  "pending_run_id": "edit-thakurda-ownerfix-20261213b#2",
-  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-ownerfix-20261213b/run-2/",
-  "requested_at": "2026-12-13T04:09:26+00:00",
-  "run": {
-    "error": "ResourceExhaustedError: Workspace ac-QWEmFLkswPR4ItIU7WFDPo has exceeded its spend limit",
-    "run_id": "edit-thakurda-ownerfix-20261213b#2",
-    "seconds": 0.14302074000002563,
-    "status": "failed",
-    "usd": 0.6801620901720001
-  },
-  "running_at": "2026-12-13T04:12:35+00:00",
+  "pending_run_id": "edit-thakurda-ownerfix-20261213b#3",
+  "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-ownerfix-20261213b/run-3/",
+  "requested_at": "2026-12-13T04:33:19+00:00",
   "schema": "earnalism.modal-request.v1",
-  "seconds": 0.14302074000002563,
-  "status": "failed",
+  "status": "requested",
   "title_root": "production/audiovisual/thakurda",
-  "usd": 0.6801620901720001,
   "worst_case_usd": 8.502267
 }
