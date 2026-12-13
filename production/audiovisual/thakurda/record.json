@@ -393292,6 +393292,889 @@
       },
       "path": "jobs/edit-thakurda-ownerfix-20261213f/edit.ipynb",
       "sha256": "eda4838b7501873aa99c5ce9e9907a0061c78bb936168f02113a223e8b08ee72"
+    },
+    {
+      "bytes": 746916,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10-c1.last-depth.png",
+      "sha256": "23492d81ff6db5fe022e05ce24d5c2a09b2bdccbaa60712325bc1b23f0a810f5"
+    },
+    {
+      "bytes": 696509,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10-c1.last.png",
+      "sha256": "d836eb722842dbf6bb5d8dabc9c31ad18d5668fcc5e64d8dc882bec6b221b47d"
+    },
+    {
+      "bytes": 17698097,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10-c1.mp4",
+      "sha256": "bda9401516c97ccbb34627276f716c7dec1ad08fbe4bf38a68193fbbc4bb1535"
+    },
+    {
+      "bytes": 723269,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10.last-depth.png",
+      "sha256": "48ee4259bddda979c6bfec6d2bccb75ab10824343e02fccd38df0b182d07d104"
+    },
+    {
+      "bytes": 659369,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10.last.png",
+      "sha256": "750b3e71fe659cdfb5033bdaa87036266b9042f58a910d64d4446915ffa09201"
+    },
+    {
+      "bytes": 16187818,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10.mp4",
+      "sha256": "c51c4d3d8314bbac03879f32e5b7c9e3f2cdebc21c2e1ad6052e6959b98f0b1c"
+    },
+    {
+      "bytes": 721180,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8-c1.last-depth.png",
+      "sha256": "c19491c09f8399f3262198feaf99be224df311a6cdbd67d9a902551f30bbed20"
+    },
+    {
+      "bytes": 771123,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8-c1.last.png",
+      "sha256": "ebdd4b9baa272a3c12f56dc9024ec02e914d85370980bdd61ebf3fcbffe60847"
+    },
+    {
+      "bytes": 18803228,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8-c1.mp4",
+      "sha256": "028762f10461768cf90d34e167802aa678691d039fcb7bfcd46a759877b30f23"
+    },
+    {
+      "bytes": 710014,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8.last-depth.png",
+      "sha256": "3ea5b8d4af50fd20ac0c2a64a2a4a7016fe2a8d123a69f059964acb04606a693"
+    },
+    {
+      "bytes": 700157,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8.last.png",
+      "sha256": "db226e4c8d3d0b3a20eb93d189d0421b411aa5642c0959496d237a2cd09754cc"
+    },
+    {
+      "bytes": 17217233,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8.mp4",
+      "sha256": "5ffb6b193437a8576a8a7d6fd63286676da825d7055fdb07b024b7d66e877f8b"
+    },
+    {
+      "bytes": 727005,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9-c1.last-depth.png",
+      "sha256": "2aecd1451510d2a9410600e2a7d8db828b8c2c0714a8e58bbadd797cee4f1f52"
+    },
+    {
+      "bytes": 717913,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9-c1.last.png",
+      "sha256": "4d6be30a072494a88022ef4bb17d97166d1a109e1bace335c6d9a727d749e2cd"
+    },
+    {
+      "bytes": 18154479,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9-c1.mp4",
+      "sha256": "7a5fd89b080e1b050b5d3ca50075bee58fd7a668cdbbece626321f8a87010bc5"
+    },
+    {
+      "bytes": 721988,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9.last-depth.png",
+      "sha256": "16d41aac3b5918f8bd034591791e55ccf6075d7cddae219b575fb9d6bed65b73"
+    },
+    {
+      "bytes": 672235,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9.last.png",
+      "sha256": "2105c2f16e7fec982103d950d82d49fda9b556526c02052cc38be7ec5942732e"
+    },
+    {
+      "bytes": 16475440,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9.mp4",
+      "sha256": "0ae90bde5fbb20c8fcc3a2600e9f616fc4a9702f3d84a003ed0f700391f6f58a"
+    },
+    {
+      "bytes": 796081,
+      "kind": "film_clips",
+      "meta": {
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/depth/f01s028-5.depth.png",
+      "sha256": "6fd3b43d8e6528b109439afcd13b738d92526f1c329e89920fcf18375ee0b79d"
+    },
+    {
+      "bytes": 1226,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s028-5-t10-c1.mp4",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10-c1.motion.json",
+      "sha256": "abe9134fec18d47e2d96af898b3f3e25c4c203333432ba4b7946899d72a189e3"
+    },
+    {
+      "bytes": 943,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s028-5-t10.mp4",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10.motion.json",
+      "sha256": "7f5394a90211a3392a46a1795c12208f029c103f9c617ead98131ba8cf474f6a"
+    },
+    {
+      "bytes": 2000,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s028-5-t8-c1.mp4",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8-c1.motion.json",
+      "sha256": "57f46050d76d02efc4dff71f3b217b53fb64cacb05151fe03763f12793fc9830"
+    },
+    {
+      "bytes": 1716,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s028-5-t8.mp4",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8.motion.json",
+      "sha256": "1c5f621d0fef55da0b9d8705ded16b6b9684a566080176020baa325c6b79f626"
+    },
+    {
+      "bytes": 1226,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s028-5-t9-c1.mp4",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9-c1.motion.json",
+      "sha256": "1a62fee905f48aad79474ddf0e56a07892335e495a872e00092456db13baa46c"
+    },
+    {
+      "bytes": 939,
+      "kind": "motion_gate",
+      "meta": {
+        "clip": "f01s028-5-t9.mp4",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "job_kind": "film_clips"
+      },
+      "path": "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9.motion.json",
+      "sha256": "b87a8acbb1e605f7c17ca4a3b5c574482466d312b0a962fd391ffcb747d1fa9b"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -424785,6 +425668,70 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-13T17:08:02.451355+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10-c1.last-depth.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10-c1.last.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10-c1.mp4",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10.last-depth.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10.last.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t10.mp4",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8-c1.last-depth.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8-c1.last.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8-c1.mp4",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8.last-depth.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8.last.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t8.mp4",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9-c1.last-depth.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9-c1.last.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9-c1.mp4",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9.last-depth.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9.last.png",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/clips/f01s028-5-t9.mp4",
+          "film_clips/film-clips-thakurda-ownerfix-20261213e/depth/f01s028-5.depth.png"
+        ],
+        "input_zip_sha256": "1991203efbb2b75a19a0b87b0920aaf35a64500c9f029edca21c0fb3e6a73fcc",
+        "job_id": "film-clips-thakurda-ownerfix-20261213e",
+        "kind": "film_clips",
+        "model": {
+          "depth_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "fps": 24,
+          "frames": 121,
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "guidance": 5.0,
+          "licences": {
+            "Wan-AI/Wan2.2-TI2V-5B-Diffusers": "apache-2.0",
+            "depth-anything/Depth-Anything-V2-Small-hf": "apache-2.0"
+          },
+          "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "seconds_per_clip": {
+            "f01s028-5-t10": 230.4,
+            "f01s028-5-t10-c1": 230.5,
+            "f01s028-5-t8": 230.2,
+            "f01s028-5-t8-c1": 230.9,
+            "f01s028-5-t9": 230.3,
+            "f01s028-5-t9-c1": 230.4
+          },
+          "steps": 24
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "ftfy": "6.3.1",
+          "huggingface_hub": "1.33.0",
+          "imageio": "2.38.2",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../allowance-ledger.json",
