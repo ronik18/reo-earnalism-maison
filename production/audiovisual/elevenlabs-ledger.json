@@ -515,18 +515,37 @@
       "billed_chars": 1172,
       "chars": 1172,
       "difference": 0.5009,
+      "explained_at": "2026-12-13T20:49:15+00:00",
+      "explanation": "eleven_v3 bills about 0.5 credit per character on this plan (account character_count 354425 -> 355010 for 1172 sent characters), as recorded in decision 310",
       "job_draft": "narration-elevenlabs-4c5a4e84",
       "monthly_credits": 441650,
       "remaining": 87225,
       "reset_confirmed": false,
       "settled_at": "2026-12-12T19:16:14+00:00",
       "settled_credits": 585.0,
-      "status": "mismatch",
+      "status": "explained",
       "takes": [
         "f01s001-t01",
         "f01s002-t01",
         "f01s002-t02",
         "f01s005-t03"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:49:15+00:00",
+      "batch": 15,
+      "billed_chars": 420,
+      "chars": 420,
+      "difference": 0.5,
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "monthly_credits": 441650,
+      "remaining": 86640,
+      "reset_confirmed": false,
+      "settled_at": "2026-12-13T20:50:45+00:00",
+      "settled_credits": 210.0,
+      "status": "mismatch",
+      "takes": [
+        "f01s008-t01"
       ]
     }
   ],
@@ -9729,6 +9748,48 @@
       "voice": "male-1",
       "voice_id": "2jEx4hVYePE2ZcBrZfqj",
       "words_sha256": "1be0bc75f6f506d6fd2f1909797be44f38ca6ea3a4c592373c72150738f0ed34"
+    },
+    {
+      "at": "2026-12-13T20:49:15+00:00",
+      "batch": 15,
+      "chars": 420,
+      "credits": 210.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "fvnEYmSefXX9c580XN4X",
+      "generation_id": "9zm8Lf8LacwUEe8ex3nl",
+      "issued_at": "2026-12-13T20:49:22+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "407989e7be879ca71d340104fa9f6347a3a3318a56e27f3f8d6e3b983f297405",
+      "model": "eleven_v3",
+      "reason": "redo:owner:gurutoro-20261213",
+      "redo_of": null,
+      "round": 2,
+      "script_sha256": "9c81525fe2649feab4f762c3c5a9a4ac8d2273f6a82ec780236f9fa85e218b5d",
+      "session_id": "O61zA6dSu8d1TItXuvPQ",
+      "settings": {},
+      "settled_at": "2026-12-13T20:50:45+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "গুরুতর",
+            "spoken": "গুরুতরো"
+          }
+        ],
+        "forms_sha256": "9bb2bb253e5f8db751aea5d3f09cd0ce0b9e3174e13d01b44bf988190db9969e",
+        "sent_chars": 420,
+        "sent_script_sha256": "9587f88221a1ca8766baf9935767cd06bf49117066cc5383edcb58857b85f675"
+      },
+      "status": "generated",
+      "take_id": "f01s008-t01",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 355220.0,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "034ef40765a936df46875a1f79dab557b9fb66c52fa0ce3506e31fcdeaefc3bd"
     }
   ],
   "schema": "eav.eleven-ledger/1"
