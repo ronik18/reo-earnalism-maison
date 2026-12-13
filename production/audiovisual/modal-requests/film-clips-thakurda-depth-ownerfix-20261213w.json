@@ -1,6 +1,50 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 733566,
+      "path": "f01s004-12.depth.png",
+      "sha256": "4cb1cff63fef2a6b7675a9071cfa946f3c25a9fe7aea26418fcfcbd6e69743e8"
+    },
+    {
+      "bytes": 836890,
+      "path": "f01s004-16.depth.png",
+      "sha256": "e5cdd41b8e2848b41f1010d0bca58a611e10319e838ef5b7737610ea8d022393"
+    },
+    {
+      "bytes": 874151,
+      "path": "f01s007-10.depth.png",
+      "sha256": "9f56b93208919468fa6bd9c07f9513523ec9de55652be698b1e2e3691602bcf9"
+    },
+    {
+      "bytes": 717075,
+      "path": "f01s007-7.depth.png",
+      "sha256": "95eaa99c19ff59234a2212cdd3c886fcb6042794f1d2a47db79a8aeb474ba5c5"
+    },
+    {
+      "bytes": 733116,
+      "path": "f01s007-8.depth.png",
+      "sha256": "d6841b2c497698ccd1e9dbafee72f01a6760ee97f5ee2ac8153162593d76d1cd"
+    },
+    {
+      "bytes": 4803151,
+      "path": "inputs.zip",
+      "sha256": "cc8dd73cff72155655bcf09bbe2d89ad09a7556ad5325b5c0194214f8a3b5511"
+    },
+    {
+      "bytes": 1612,
+      "path": "manifest.json",
+      "sha256": "a67ed8c4be2b0f79a49d453b8181bd52ed8e59ef85c6caf898926730f946e36e"
+    },
+    {
+      "bytes": 96,
+      "path": "sessions.jsonl",
+      "sha256": "bf50cc2a89430b360738452ce31314949a555e19c7ef523969229cd18ae9cb38"
+    }
+  ],
+  "finished_at": "2026-12-13T21:45:05+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 4803151,
@@ -8,12 +52,25 @@
     "sha256": "cc8dd73cff72155655bcf09bbe2d89ad09a7556ad5325b5c0194214f8a3b5511"
   },
   "job_id": "film-clips-thakurda-depth-ownerfix-20261213w",
+  "modal_contacted_at": "2026-12-13T21:43:26+00:00",
   "pending_run_id": "film-clips-thakurda-depth-ownerfix-20261213w#1",
   "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-depth-ownerfix-20261213w/run-1/",
   "requested_at": "2026-12-13T21:34:00+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "gpx6hhxb0c4r6h",
+    "run_id": "film-clips-thakurda-depth-ownerfix-20261213w#1",
+    "seconds": 83.99647083099995,
+    "status": "ok",
+    "usd": 0.04925459720117802
+  },
   "running_at": "2026-12-13T21:43:07+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 83.99647083099995,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.04925459720117802,
   "worst_case_usd": 4.920034
 }
