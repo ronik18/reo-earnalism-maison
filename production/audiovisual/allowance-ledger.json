@@ -8359,11 +8359,12 @@
       {
         "run_id": "edit-thakurda-ownerfix-20261213f#1",
         "job_id": "edit-thakurda-ownerfix-20261213f",
-        "usd": 8.14436425,
-        "seconds": 0.0,
+        "usd": 0.7854613980042165,
+        "seconds": 1339.48888338,
         "at": "2026-12-13T16:37:45+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-13T17:32:39.975886+00:00"
       },
       {
         "run_id": "film-clips-thakurda-ownerfix-20261213e#1",
