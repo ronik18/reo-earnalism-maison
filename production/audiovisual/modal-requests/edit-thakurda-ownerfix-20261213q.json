@@ -1,6 +1,40 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 983569,
+      "path": "f01s009-14--c1.png",
+      "sha256": "635719104a73f895046578aeff3b6a695fec24487cd26f432c1eab66900b7eac"
+    },
+    {
+      "bytes": 792472,
+      "path": "f01s009-14--c2.png",
+      "sha256": "b7fafcaa40365e37da10363bdc6e49f83cdb72303842b3799b9976ec7348bddd"
+    },
+    {
+      "bytes": 842616,
+      "path": "f01s009-14--c3.png",
+      "sha256": "fc642625683c09a3e195160be301ec334192faad509221c29dc7377ae8ba937e"
+    },
+    {
+      "bytes": 1063441,
+      "path": "inputs.zip",
+      "sha256": "8f1bb733a41714266b1c540ac6cab2fb1979a030085373e3cff1c1f32e7c9b29"
+    },
+    {
+      "bytes": 1668,
+      "path": "manifest.json",
+      "sha256": "8b2a832d86ca0883cf2d258099d439e1f2abd21d7829289f4e2aa4045edcabcd"
+    },
+    {
+      "bytes": 1344,
+      "path": "sessions.jsonl",
+      "sha256": "6772b07d08117c96a9a4463b156390d10d11d5ee0df827f42775cdd3ddb0ac0a"
+    }
+  ],
+  "finished_at": "2026-12-13T20:51:53+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 1063441,
@@ -8,12 +42,25 @@
     "sha256": "8f1bb733a41714266b1c540ac6cab2fb1979a030085373e3cff1c1f32e7c9b29"
   },
   "job_id": "edit-thakurda-ownerfix-20261213q",
+  "modal_contacted_at": "2026-12-13T20:40:15+00:00",
   "pending_run_id": "edit-thakurda-ownerfix-20261213q#1",
   "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-ownerfix-20261213q/run-1/",
   "requested_at": "2026-12-13T20:23:58+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "0cfhf2458wl3k3",
+    "run_id": "edit-thakurda-ownerfix-20261213q#1",
+    "seconds": 688.813728912,
+    "status": "ok",
+    "usd": 0.40391271714812
+  },
   "running_at": "2026-12-13T20:39:57+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 688.813728912,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.40391271714812,
   "worst_case_usd": 6.869586
 }
