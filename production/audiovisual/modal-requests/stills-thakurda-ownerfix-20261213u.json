@@ -1,6 +1,60 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 292,
+      "path": "f01s012-6--c1.gate.json",
+      "sha256": "fde727b999a01cb8f4efda747ff7ab598dae153c1fed7903aa3176132afe20d8"
+    },
+    {
+      "bytes": 1101273,
+      "path": "f01s012-6--c1.png",
+      "sha256": "a75cbadcae4eefe6d044ccc7dd61920b4229d2b048d6585b6e48bdfc89209bd2"
+    },
+    {
+      "bytes": 292,
+      "path": "f01s012-6--c2.gate.json",
+      "sha256": "fde727b999a01cb8f4efda747ff7ab598dae153c1fed7903aa3176132afe20d8"
+    },
+    {
+      "bytes": 847094,
+      "path": "f01s012-6--c2.png",
+      "sha256": "4ccce45964a5890f6da6c62a49e9878b80fa0d138b18012230c89131755dc708"
+    },
+    {
+      "bytes": 255,
+      "path": "f01s012-6--c3.gate.json",
+      "sha256": "e5d59dc5f72ef73d481143e94d06bad42f5322cf84f309e2a8589816ac241ef4"
+    },
+    {
+      "bytes": 1245498,
+      "path": "f01s012-6--c3.png",
+      "sha256": "ebb5d7ed0366a235581f4c719a24e28d2cfbd905b0ef0709d07c99a724c7d028"
+    },
+    {
+      "bytes": 3342,
+      "path": "inputs.zip",
+      "sha256": "8f811d380c6f47caf2e385470d52a8fb42af3749f707dfc9241752a6d3451369"
+    },
+    {
+      "bytes": 2766,
+      "path": "manifest.json",
+      "sha256": "1029d924b99efd793544aa5ff6e93e54af2833b5d67a0a2803058c3f9f6627c5"
+    },
+    {
+      "bytes": 666,
+      "path": "progress.jsonl",
+      "sha256": "1630acc7e8849c357e5bd1dfdc83cc7d897730beaaa6965cd4b9f561c9498592"
+    },
+    {
+      "bytes": 594,
+      "path": "sessions.jsonl",
+      "sha256": "9110a64813bc12cc7796b9d19515f6034022cb89c122821a6390620044ebc087"
+    }
+  ],
+  "finished_at": "2026-12-13T21:38:11+00:00",
   "gpu": "L40S+A100-80GB+H100-80GB",
   "inputs": {
     "bytes": 3342,
@@ -8,12 +62,25 @@
     "sha256": "8f811d380c6f47caf2e385470d52a8fb42af3749f707dfc9241752a6d3451369"
   },
   "job_id": "stills-thakurda-ownerfix-20261213u",
+  "modal_contacted_at": "2026-12-13T21:34:33+00:00",
   "pending_run_id": "stills-thakurda-ownerfix-20261213u#1",
   "r2_prefix": "gpu-jobs/thakurda/stills-thakurda-ownerfix-20261213u/run-1/",
   "requested_at": "2026-12-13T20:52:03+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "wcrli7gk1gyq18",
+    "run_id": "stills-thakurda-ownerfix-20261213u#1",
+    "seconds": 205.321718296,
+    "status": "ok",
+    "usd": 0.12015883225167022
+  },
   "running_at": "2026-12-13T21:34:16+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 205.321718296,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.12015883225167022,
   "worst_case_usd": 5.283758
 }

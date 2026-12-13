@@ -8710,11 +8710,12 @@
       {
         "run_id": "stills-thakurda-ownerfix-20261213u#1",
         "job_id": "stills-thakurda-ownerfix-20261213u",
-        "usd": 5.2837575999999995,
-        "seconds": 0.0,
+        "usd": 0.12015883225167022,
+        "seconds": 205.321718296,
         "at": "2026-12-13T20:52:03+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-13T21:37:58.400243+00:00"
       },
       {
         "run_id": "film-clips-thakurda-depth-ownerfix-20261213v#1",
