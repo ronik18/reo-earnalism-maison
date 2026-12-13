@@ -121,6 +121,14 @@
       "usd_per_hour": 2.2,
       "source": "ceiling, not a price: runpod.io/pricing listings seen in a 13 Dec 2026 web search (the docs host is not reachable from the session) gave A100 80GB Secure Cloud from US$1.64 (PCIe) to US$2.19 (SXM) an hour; a GPU whose live catalog price (GET /v2/catalog/gpus, price.secure) is above this is never taken"
     },
+    "H100-80GB": {
+      "usd_per_hour": 3.0,
+      "source": "ceiling, not a price: owner, 13 Dec 2026 ('Yes, I need results ASAP'), approving H100 and H200 as fallbacks behind the A100 80 GB at a US$3.00 an hour ceiling after the first RunPod test found no A100 80 GB in stock; the live catalog price (GET /v2/catalog/gpus, price.secure) must be at or below this"
+    },
+    "H200": {
+      "usd_per_hour": 3.0,
+      "source": "ceiling, not a price: owner, 13 Dec 2026 ('Yes, I need results ASAP'), approving H100 and H200 as fallbacks behind the A100 80 GB at a US$3.00 an hour ceiling after the first RunPod test found no A100 80 GB in stock; the live catalog price (GET /v2/catalog/gpus, price.secure) must be at or below this"
+    },
     "L40S": {
       "usd_per_hour": 1.0,
       "source": "ceiling, not a price: runpod.io/pricing listings seen in a 13 Dec 2026 web search (the docs host is not reachable from the session) gave L40S Secure Cloud US$0.86 an hour; the live catalog price must be at or below this"

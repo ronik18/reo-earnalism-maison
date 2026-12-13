@@ -21,6 +21,8 @@ from tests.test_modal_run import run
 
 RATES = {"runpod_usd_per_hour": {
     "A100-80GB": {"usd_per_hour": 2.2, "source": "test"},
+    "H100-80GB": {"usd_per_hour": 3.0, "source": "test"},
+    "H200": {"usd_per_hour": 3.0, "source": "test"},
     "L40S": {"usd_per_hour": 1.0, "source": "test"},
     "L4": {"usd_per_hour": 0.6, "source": "test"},
     "disk_gb_hour": {"usd_per_hour": 0.0002, "source": "test"},
@@ -130,8 +132,9 @@ class RunPodUnitTests(unittest.TestCase):
 
     def test_built_jobs_follow_the_build_manifest(self):
         self.assertEqual(runpod_run.gpu_classes("film_clips", {"gpu": {"preferred": "a100", "fallback": "l4"}}),
-                         ["A100-80GB", "L4"])
-        self.assertEqual(runpod_run.gpu_classes("edit", {"gpu": {"preferred": "a100"}}), ["A100-80GB"])
+                         ["A100-80GB", "H100-80GB", "H200", "L4"])
+        self.assertEqual(runpod_run.gpu_classes("edit", {"gpu": {"preferred": "a100"}}),
+                         ["A100-80GB", "H100-80GB", "H200"])
         self.assertEqual(runpod_run.gpu_classes("retouch", {"gpu": {"preferred": "l4"}}), ["L4"])
         with self.assertRaises(ValueError):
             runpod_run.gpu_classes("edit", {"gpu": {"preferred": "h100"}})
@@ -145,7 +148,8 @@ class RunPodUnitTests(unittest.TestCase):
         body = runpod_run.pod_body("eav-x-0123456789ab-1999999999", "NVIDIA L4", 60, "tok", 1999999999)
         self.assertEqual((body["cloud"], body["startSsh"], body["ports"], body["image"]),
                          ("SECURE", False, ["8000/http"], runpod_run.IMAGE))
-        self.assertEqual(body["gpu"], {"id": "NVIDIA L4", "count": 1, "allowedCudaVersions": ["12.8", "12.9", "13.0"]})
+        self.assertEqual(body["gpu"], {"id": "NVIDIA L4", "count": 1, "allowedCudaVersions": runpod_run.ALLOWED_CUDA})
+        self.assertEqual(runpod_run.ALLOWED_CUDA[0], "12.4")
         self.assertEqual(base64.b64decode(body["env"]["EAV_BOOT"]).decode(), runpod_run.boot_source())
         self.assertNotIn("RUNPOD_API_KEY", json.dumps(body))
 
@@ -295,7 +299,24 @@ class RunPodFailureTests(unittest.TestCase):
     def test_definite_refusals_of_every_gpu_cost_nothing(self):
         api = StubApi({"NVIDIA L4": "refused", "NVIDIA L40S": "refused"})
         result = self.go(api)
-        self.assertEqual((len(api.created), api.terminated, result["status"], result["usd"]), (2, [], "failed", 0.0))
+        rounds = runpod_run.CAPACITY_WAIT_S // runpod_run.CAPACITY_RETRY_S + 1   # it waits for stock, then gives up
+        self.assertEqual((len(api.created), api.terminated, result["status"], result["usd"]),
+                         (2 * rounds, [], "failed", 0.0))
+        self.assertIn(f"{rounds} round(s)", result["error"])
+
+    def test_stock_that_appears_while_it_waits_is_taken(self):
+        api = StubApi({"NVIDIA L4": "refused", "NVIDIA L40S": "refused"})
+        real = api.create
+
+        def create(body):
+            if len(api.created) >= 6:   # the fourth round finds an L4
+                api.outcomes.pop("NVIDIA L4", None)
+            return real(body)
+        api.create = create
+        result = self.go(api)
+        self.assertEqual((result["pod_id"], result["gpu"], len(api.created)), ("pod7", "NVIDIA L4", 7))
+        self.assertEqual(api.terminated, ["pod7"])
+        self.assertTrue(all(runpod_run.NAME_RE.match(b["name"]) for b in api.created))
 
     def test_a_phase_that_never_ends_is_bounded_by_the_pods_end(self):
         api, relay = StubApi({}), StubRelay(["running", "packing"])

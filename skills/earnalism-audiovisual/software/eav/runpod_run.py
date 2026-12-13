@@ -42,10 +42,12 @@ from . import modal_run
 API = "https://api.runpod.io"
 PROXY = "https://{pod}-{port}.proxy.runpod.net"
 KEY_ENV = "RUNPOD_API_KEY"
-# runpod/pytorch on Docker Hub, checked 13 Dec 2026: torch 2.9.1, CUDA 12.8.1, Ubuntu 24.04 (10.8 GB); the pods ask
-# for hosts whose driver runs CUDA 12.8 or later (ALLOWED_CUDA).
+# runpod/pytorch on Docker Hub, checked 13 Dec 2026: torch 2.9.1, CUDA 12.8.1, Ubuntu 24.04 (10.8 GB). The pods take
+# hosts whose driver runs CUDA 12.4 or later (ALLOWED_CUDA): PyTorch's CUDA 12 wheels bundle their runtime and run on
+# any CUDA 12 driver through CUDA's minor-version compatibility. Widened from 12.8+ on 13 Dec 2026, when the first
+# RunPod test found no A100 80 GB host "with the requested specifications".
 IMAGE = "runpod/pytorch:3.1.0-cu1281-torch291-ubuntu2404"
-ALLOWED_CUDA = ["12.8", "12.9", "13.0"]
+ALLOWED_CUDA = ["12.4", "12.5", "12.6", "12.7", "12.8", "12.9", "13.0"]
 CLOUD = "SECURE"   # owner's unreleased media: never the community cloud
 PORT = 8000
 APT = ["ffmpeg", "git", "libsndfile1"]
@@ -55,11 +57,16 @@ DISK_KEY, OVERHEAD_KEY = "disk_gb_hour", "start_overhead"
 # GPU classes and the RunPod GPU ids each may take (ids as the runpod SDK 2.5.0 lists them). A100-80GB stands in for
 # both Modal A100 sizes: the notebooks pick their precision from the VRAM they find (edit: bf16 from 70 GiB, the A100
 # 80 GB path; stills: bf16 from 30 GiB), so a RunPod run is never below the Modal run's quality.
+# H100-80GB and H200 (owner, 13 Dec 2026: "Yes, I need results ASAP", a US$3.00 an hour ceiling) stand behind the
+# A100 80 GB when it has no stock: the same or more VRAM, faster, never a lower precision.
 GPU_IDS = {"A100-80GB": ("NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB"),
+           "H100-80GB": ("NVIDIA H100 80GB HBM3", "NVIDIA H100 PCIe", "NVIDIA H100 NVL"),
+           "H200": ("NVIDIA H200",),
            "L40S": ("NVIDIA L40S",),
            "L4": ("NVIDIA L4",)}
-KIND_CLASSES = {"narration": ("L4", "L40S"), "music": ("L4", "L40S"), "stills": ("L40S", "A100-80GB")}
-DISK_GB = {"narration": 60, "music": 60, "stills": 120, "film_clips": 200, "retouch": 150, "edit": 150}
+BIG_CLASSES = ("A100-80GB", "H100-80GB", "H200")
+KIND_CLASSES = {"narration": ("L4", "L40S"), "music": ("L4", "L40S"), "stills": ("L40S", "A100-80GB", "H100-80GB")}
+DISK_GB = {"narration": 60, "music": 60, "stills": 120, "film_clips": 150, "retouch": 150, "edit": 150}
 MARGIN = 1.10
 PROVISION_S = 1500        # pod start, image pull and the relay answering; also part of the start allowance in rates.json
 DIE_SLACK_S = 600         # after the time limit: the stop, packing and the result download; the pod's end is written into
@@ -68,6 +75,8 @@ WORKER_END_S = 300        # the relay ends the worker itself this long before th
 SWEEP_GRACE_S = 300       # the sweep terminates a pod this long after the end in its name
 SWEEP_LAG_S = SWEEP_GRACE_S + 900   # plus the scheduled sweep's 15-minute interval
 POLL_S = 20
+CAPACITY_WAIT_S = 1200    # every GPU refused outright (no stock): try them all again each CAPACITY_RETRY_S, this long;
+CAPACITY_RETRY_S = 60     # no pod exists meanwhile, so nothing is billed
 PART_BYTES = 32 * 2 ** 20
 NAME_PREFIX = "eav-"
 NAME_RE = re.compile(r"^eav-[a-z0-9.-]*-([0-9a-f]{12})-([0-9]{10})$")
@@ -115,11 +124,11 @@ def usd_rates(rates: dict) -> dict:
 
 def gpu_classes(kind: str, build=None) -> list:
     """The GPU classes a job may take, in order. A built job (film_clips, retouch, edit) follows its build manifest:
-    A100 preferred -> A100-80GB, plus L4 when the build gives an L4 fallback; L4 preferred -> L4."""
+    A100 preferred -> A100-80GB, H100-80GB, H200, plus L4 when the build gives an L4 fallback; L4 preferred -> L4."""
     if kind in modal_run.BUILD_GPU_KINDS:
         gpu = (build or {}).get("gpu") or {}
         if gpu.get("preferred") == "a100":
-            return ["A100-80GB"] + (["L4"] if gpu.get("fallback") == "l4" else [])
+            return list(BIG_CLASSES) + (["L4"] if gpu.get("fallback") == "l4" else [])
         if gpu.get("preferred") == "l4":
             return ["L4"]
         raise ValueError(f"the build manifest prefers GPU {gpu.get('preferred')!r}; RunPod runs A100 or L4 builds only")
@@ -436,42 +445,56 @@ def run_runpod(notebook, inputs_zip, download_dir, on_contact=None, expected_sha
     if not picks:
         raise NotStarted(f"no Secure Cloud GPU of {', '.join(p['gpus'])} is listed at or below its rates.json ceiling "
                          f"({', '.join(f'{c} US${table[c]:.2f}/h' for c in p['gpus'])}); nothing was started")
-    end_at = int(now()) + PROVISION_S + p["timeout_seconds"] + DIE_SLACK_S
     try:
         token, body_payload = secrets.token_urlsafe(32), payload(cells, config, archive, build)
     except OSError as e:
         raise NotStarted(f"the payload could not be made: {e}") from None
-    name = pod_name(job_id, run_id, end_at)
     if on_contact is not None:
         on_contact()
     started = clock()
-    hard_end = started + PROVISION_S + p["timeout_seconds"] + DIE_SLACK_S   # the runner never waits past the pod's end
+    names = []   # every name a create used (one per round: the pod's end is in its name)
     pod, gpu, hourly, errors, status, outcome_error = None, None, 0.0, [], "failed", None
     unknown = False   # a create whose outcome is unknown: a pod may exist that this run never heard of
     dest = Path(download_dir) / job_id
     data = None
     try:
-        for cls, gid, price in picks:
-            try:
-                made = api.create(pod_body(name, gid, p["disk_gb"], token, end_at))
-                if not isinstance(made, dict) or not made.get("id"):
-                    raise RunPodError(f"the create answered without a pod id: {str(made)[:200]}")
-                pod, gpu, hourly = made, gid, price
+        give_up = clock() + CAPACITY_WAIT_S
+        rounds = 0
+        while True:   # each round tries every GPU in order; a round where all were refused outright waits and retries
+            rounds += 1
+            errors = []
+            end_at = int(now()) + PROVISION_S + p["timeout_seconds"] + DIE_SLACK_S
+            name = pod_name(job_id, run_id, end_at)
+            names.append(name)
+            for cls, gid, price in picks:
+                t0 = clock()
+                try:
+                    made = api.create(pod_body(name, gid, p["disk_gb"], token, end_at))
+                    if not isinstance(made, dict) or not made.get("id"):
+                        raise RunPodError(f"the create answered without a pod id: {str(made)[:200]}")
+                    pod, gpu, hourly, started = made, gid, price, t0
+                    break
+                except Exception as e:
+                    errors.append(f"{gid}: {type(e).__name__}: {e}")
+                    unknown = unknown or _unknown_outcome(e)
+                    if unknown:
+                        started = t0   # a pod may exist from this create on: the seconds count from here
+                    try:   # a create that failed after it made a pod
+                        found = [x for x in api.pods() if x.get("name") == name and x.get("id")]
+                    except Exception:
+                        found = []
+                    if found:
+                        pod, gpu, hourly, started = found[0], gid, price, t0
+                        break
+                    if unknown:   # never a second create while the first may have made a pod (the finally sweeps it)
+                        break
+            if pod is not None or unknown or clock() + CAPACITY_RETRY_S > give_up:
                 break
-            except Exception as e:
-                errors.append(f"{gid}: {type(e).__name__}: {e}")
-                unknown = unknown or _unknown_outcome(e)
-                try:   # a create that failed after it made a pod
-                    found = [x for x in api.pods() if x.get("name") == name and x.get("id")]
-                except Exception:
-                    found = []
-                if found:
-                    pod, gpu, hourly = found[0], gid, price
-                    break
-                if unknown:   # never a second create while the first may have made a pod (the finally sweeps it)
-                    break
+            sleep(CAPACITY_RETRY_S)   # no pod exists: nothing is billed while it waits for stock
         if pod is None:
-            raise RunPodError("no pod could be created: " + "; ".join(errors))
+            raise RunPodError(f"no pod could be created ({rounds} round(s) over {CAPACITY_WAIT_S // 60} min at most): "
+                              + "; ".join(errors))
+        hard_end = started + PROVISION_S + p["timeout_seconds"] + DIE_SLACK_S   # never waits past the pod's end
         relay = (relay_factory or (lambda pid: Relay(PROXY.format(pod=pid, port=PORT), token, sleep=sleep)))(pod["id"])
         while True:   # the pod starts, pulls the image and the relay answers
             try:
@@ -534,7 +557,7 @@ def run_runpod(notebook, inputs_zip, download_dir, on_contact=None, expected_sha
         doomed = [pod["id"]] if pod is not None else []
         if pod is not None or unknown:
             try:
-                doomed += [x["id"] for x in api.pods() if x.get("name") == name and x.get("id") not in doomed]
+                doomed += [x["id"] for x in api.pods() if x.get("name") in names and x.get("id") not in doomed]
             except Exception as e:
                 if unknown:
                     outcome_error = (outcome_error + "; " if outcome_error else "") + (

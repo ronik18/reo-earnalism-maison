@@ -64,6 +64,16 @@ the run step:
    `eav modal-settle <job> --root R --usd <billed> --run <run_id>`. A Modal bill (`modal-reconcile`) never covers a
    RunPod row.
 
+## When a GPU has no stock (13 Dec 2026)
+
+The first RunPod test found no A100 80 GB host. Since then:
+- A100 jobs may also take an H100 80 GB (HBM3, PCIe or NVL) or an H200, in that order, at a US$3.00 an hour ceiling
+  (owner, 13 Dec 2026: "Yes, I need results ASAP"). Stills may also take an H100 80 GB.
+- Hosts whose driver runs CUDA 12.4 or later are accepted (PyTorch's CUDA 12 wheels run on any CUDA 12 driver).
+- A film_clips pod asks for 150 GB of disk (it was 200 GB).
+- When every GPU is refused outright (no stock), the runner tries them all again each minute for up to 20 minutes.
+  No pod exists meanwhile, so nothing is billed; a pod found later gets its own end time and name.
+
 ## Quality is never traded for price
 
 A100 jobs take an A100 80 GB. The notebooks pick their precision from the VRAM they find, so the edit and stills cells
