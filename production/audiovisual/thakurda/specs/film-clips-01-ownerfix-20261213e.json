@@ -1,0 +1,70 @@
+{
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/clip-sources",
+ "min_vram_gib": 30,
+ "gpu_fallback": "none",
+ "scenes": [
+  "f01s028"
+ ],
+ "items": [
+  {
+   "key": "f01s028-5-t8",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 75520,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The seated old man in white looks up at the young man with shining, happy eyes and a warm closed-lip smile, sits up a little straighter and nods slowly twice, both hands resting on his knees. His white moustache, bald crown with white hair only at the sides, and white clothes stay exactly the same throughout. The young man with his back to us slowly lifts his bowed head and straightens his shoulders. Both men stay in place, clearly outlined. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s028-5-t8-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5-t8",
+   "seed": 75521,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The old man in white keeps smiling warmly with closed lips, tilts his head and lifts one open hand from his knee in a gentle beckoning gesture, then rests it again. His white moustache, bald crown with white hair only at the sides, and white clothes stay exactly the same throughout. The young man stands still facing him and nods. Both men stay in place, clearly outlined, the light steady. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s028-5-t9",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 75530,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The seated old man in white looks up at the young man with shining, happy eyes and a warm closed-lip smile, sits up a little straighter and nods slowly twice, both hands resting on his knees. His white moustache, bald crown with white hair only at the sides, and white clothes stay exactly the same throughout. The young man with his back to us slowly lifts his bowed head and straightens his shoulders. Both men stay in place, clearly outlined. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s028-5-t9-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5-t9",
+   "seed": 75531,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The old man in white keeps smiling warmly with closed lips, tilts his head and lifts one open hand from his knee in a gentle beckoning gesture, then rests it again. His white moustache, bald crown with white hair only at the sides, and white clothes stay exactly the same throughout. The young man stands still facing him and nods. Both men stay in place, clearly outlined, the light steady. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s028-5-t10",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 75540,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The seated old man in white looks up at the young man with shining, happy eyes and a warm closed-lip smile, sits up a little straighter and nods slowly twice, both hands resting on his knees. His white moustache, bald crown with white hair only at the sides, and white clothes stay exactly the same throughout. The young man with his back to us slowly lifts his bowed head and straightens his shoulders. Both men stay in place, clearly outlined. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  },
+  {
+   "key": "f01s028-5-t10-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5-t10",
+   "seed": 75541,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The old man in white keeps smiling warmly with closed lips, tilts his head and lifts one open hand from his knee in a gentle beckoning gesture, then rests it again. His white moustache, bald crown with white hair only at the sides, and white clothes stay exactly the same throughout. The young man stands still facing him and nods. Both men stay in place, clearly outlined, the light steady. Static locked-off camera, smooth gentle motion that changes the picture clearly across the shot."
+  }
+ ]
+}
