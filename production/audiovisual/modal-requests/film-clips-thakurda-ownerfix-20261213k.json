@@ -1,6 +1,8 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": "withdrawn by the owner before RunPod was contacted (13 Dec 2026: 'Yes, cancel'); built by an unidentified actor under an id root had chosen",
+  "finished_at": "2026-12-13T20:14:22+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 814652,
@@ -12,7 +14,7 @@
   "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261213k/run-1/",
   "requested_at": "2026-12-13T20:09:06+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "requested",
+  "status": "refused",
   "title_root": "production/audiovisual/thakurda",
   "worst_case_usd": 7.697592
 }
