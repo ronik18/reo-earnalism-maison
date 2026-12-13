@@ -1,9 +1,6 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
-  "error": "RunPodError: the pod's relay did not answer within 1500 s (relay GET /health: 403 error code: 1010\n); upload: the job folder /home/runner/work/_temp/modal-downloads/film-clips-thakurda-ownerfix-20261213-1 is empty",
-  "files": [],
-  "finished_at": "2026-12-13T10:54:09+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 2487397,
@@ -11,25 +8,11 @@
     "sha256": "116de1feac25ae7cf8b10993457b8300114c1596b465035435fdaa2a17bf2141"
   },
   "job_id": "film-clips-thakurda-ownerfix-20261213-1",
-  "modal_contacted_at": "2026-12-13T10:29:01+00:00",
-  "pending_run_id": "film-clips-thakurda-ownerfix-20261213-1#8",
-  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261213-1/run-8/",
-  "requested_at": "2026-12-13T10:25:31+00:00",
-  "run": {
-    "backend": "runpod",
-    "error": "RunPodError: the pod's relay did not answer within 1500 s (relay GET /health: 403 error code: 1010\n)",
-    "gpu": "NVIDIA A100 80GB PCIe",
-    "pod_id": "azywzztbw22007",
-    "run_id": "film-clips-thakurda-ownerfix-20261213-1#8",
-    "seconds": 1506.214478179,
-    "status": "failed",
-    "usd": 0.8832274342877413
-  },
-  "running_at": "2026-12-13T10:28:55+00:00",
+  "pending_run_id": "film-clips-thakurda-ownerfix-20261213-1#9",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261213-1/run-9/",
+  "requested_at": "2026-12-13T10:56:40+00:00",
   "schema": "earnalism.modal-request.v1",
-  "seconds": 1506.214478179,
-  "status": "failed",
+  "status": "requested",
   "title_root": "production/audiovisual/thakurda",
-  "usd": 0.8832274342877413,
   "worst_case_usd": 7.698515
 }
