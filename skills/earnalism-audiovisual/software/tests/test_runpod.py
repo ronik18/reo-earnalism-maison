@@ -148,8 +148,10 @@ class RunPodUnitTests(unittest.TestCase):
         body = runpod_run.pod_body("eav-x-0123456789ab-1999999999", "NVIDIA L4", 60, "tok", 1999999999)
         self.assertEqual((body["cloud"], body["startSsh"], body["ports"], body["image"]),
                          ("SECURE", False, ["8000/http"], runpod_run.IMAGE))
-        self.assertEqual(body["gpu"], {"id": "NVIDIA L4", "count": 1, "allowedCudaVersions": runpod_run.ALLOWED_CUDA})
-        self.assertEqual(runpod_run.ALLOWED_CUDA[0], "12.4")
+        # no CUDA filter: RunPod's v2 API refused every allowedCudaVersions form (13 Dec 2026); the image's own
+        # cuda>=12.8 start check is lifted and the relay refuses a driver older than CUDA 12
+        self.assertEqual(body["gpu"], {"id": "NVIDIA L4", "count": 1})
+        self.assertEqual(body["env"]["NVIDIA_DISABLE_REQUIRE"], "1")
         self.assertEqual(base64.b64decode(body["env"]["EAV_BOOT"]).decode(), runpod_run.boot_source())
         self.assertNotIn("RUNPOD_API_KEY", json.dumps(body))
 
@@ -595,6 +597,20 @@ class RunPodRequestTests(_tmr.ModalRequestTests):
 for _name in [n for n in dir(_tmr.ModalRequestTests) if n.startswith("test_")]:
     if getattr(RunPodRequestTests, _name) is getattr(_tmr.ModalRequestTests, _name):
         setattr(RunPodRequestTests, _name, None)
+
+
+
+class HostDriverTests(unittest.TestCase):
+    """The pod is made without a CUDA filter (RunPod refused every allowedCudaVersions form, 13 Dec 2026): the relay
+    records the host's driver and refuses a run only on a driver older than CUDA 12."""
+
+    def test_driver_older_than_cuda_12_is_refused_and_unknown_is_not(self):
+        from eav import runpod_boot
+        self.assertTrue(runpod_boot._driver_too_old({"cuda": "11.8"}))
+        self.assertFalse(runpod_boot._driver_too_old({"cuda": "12.4"}))
+        self.assertFalse(runpod_boot._driver_too_old({"cuda": "13.0"}))
+        self.assertFalse(runpod_boot._driver_too_old({}))
+        self.assertFalse(runpod_boot._driver_too_old({"cuda": "n/a"}))
 
 
 if __name__ == "__main__":

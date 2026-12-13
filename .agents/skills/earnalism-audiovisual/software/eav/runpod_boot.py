@@ -64,6 +64,36 @@ WORKER_ENV_DROP = ("EAV_TOKEN", "EAV_BOOT", "EAV_API", "RUNPOD_API_KEY")
 worker = {"proc": None}
 
 
+def _driver():
+    """The host's GPU, driver and the CUDA version its driver runs (nvidia-smi); {} where it cannot be read. The pod
+    is made without a CUDA filter (RunPod's v2 API refused every allowedCudaVersions form on 13 Dec 2026), so this is
+    how a run sees which driver it landed on; the image's CUDA requirement is lifted (NVIDIA_DISABLE_REQUIRE) and
+    PyTorch's CUDA 12 wheels run on any CUDA 12 driver, so only a driver older than CUDA 12 refuses the run."""
+    found = {}
+    try:
+        out = subprocess.run(["nvidia-smi"], capture_output=True, text=True, timeout=30).stdout
+        for key, label in (("driver", "Driver Version:"), ("cuda", "CUDA Version:")):
+            if label in out:
+                found[key] = out.split(label, 1)[1].split()[0]
+        names = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], capture_output=True,
+                               text=True, timeout=30).stdout.strip()
+        if names:
+            found["gpu"] = names.splitlines()[0].strip()
+    except Exception as e:
+        found["error"] = f"{type(e).__name__}: {e}"[:200]
+    return found
+
+
+def _driver_too_old(found):
+    try:
+        return int(str(found.get("cuda", "")).split(".")[0]) < 12
+    except ValueError:
+        return False
+
+
+status["host"] = _driver()
+
+
 def _phase(name):
     with lock:
         status["phase"] = name
@@ -179,6 +209,8 @@ def _start(parts, size, sha256, hf_token):
 
 
 def _start_run(parts, size, sha256, hf_token):
+    if _driver_too_old(status.get("host") or {}):
+        raise RuntimeError(f"the host's driver runs CUDA {status['host'].get('cuda')}; the image needs CUDA 12 or later")
     if not 0 < parts <= MAX_PARTS:
         raise ValueError(f"{parts} parts")
     digest, total = hashlib.sha256(), 0

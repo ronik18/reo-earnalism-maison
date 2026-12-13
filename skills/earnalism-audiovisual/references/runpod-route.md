@@ -31,7 +31,7 @@ the run step:
 3. `on_contact` writes `modal_contacted_at` (same field as Modal, so `--abandon` works unchanged). Then POST /v2/pods
    creates one pod with:
    - image `runpod/pytorch:3.1.0-cu1281-torch291-ubuntu2404`;
-   - CUDA 12.8 or later;
+   - no CUDA filter, and NVIDIA_DISABLE_REQUIRE=1 (see "No CUDA filter" below);
    - port 8000/http and no SSH.
 
    Its start command decodes `eav/runpod_boot.py` from the EAV_BOOT variable and runs it. If a GPU is refused outright
@@ -69,10 +69,24 @@ the run step:
 The first RunPod test found no A100 80 GB host. Since then:
 - A100 jobs may also take an H100 80 GB (HBM3, PCIe or NVL) or an H200, in that order, at a US$3.00 an hour ceiling
   (owner, 13 Dec 2026: "Yes, I need results ASAP"). Stills may also take an H100 80 GB.
-- Hosts whose driver runs CUDA 12.4 or later are accepted (PyTorch's CUDA 12 wheels run on any CUDA 12 driver).
 - A film_clips pod asks for 150 GB of disk (it was 200 GB).
 - When every GPU is refused outright (no stock), the runner tries them all again each minute for up to 20 minutes.
   No pod exists meanwhile, so nothing is billed; a pod found later gets its own end time and name.
+
+## No CUDA filter (13 Dec 2026)
+
+Runs #6 and #7 got no pod in 20 minutes. Two probes (`python3 -m eav.runpod_run probe`, run by the runpod-probe
+workflow when `.github/runpod-probe.txt` changes) found why:
+- RunPod listed the A100 SXM4, H100 80 GB HBM3 and H200 in High stock, the A100 PCIe and L4 Low, the L40S Medium.
+- POST /v2/pods answered "no longer any instances available" to every `allowedCudaVersions` form (12.8 alone,
+  12.8-12.9, 12.4-12.9, 12.4-13.0) and made the same pod without it, which the probe terminated at once.
+
+So the pod body carries no CUDA filter. The image's own `cuda>=12.8` start check is lifted with
+NVIDIA_DISABLE_REQUIRE=1: PyTorch's CUDA 12 wheels bundle their runtime and carry compiled kernels for these GPUs, so
+they run on any CUDA 12 driver. The relay reads `nvidia-smi` at boot and records the host's GPU, driver and CUDA
+version in its status. The runner prints them to the workflow log, and the relay refuses a run (start_failed) on a
+driver older than CUDA 12. The H100 HBM3 (US$4.39 an hour) and H200 (US$5.29) were listed above the owner's US$3.00
+ceiling, so A100 jobs take an A100 80 GB at today's prices (US$2.09 PCIe, US$2.19 SXM4, ceiling US$2.20).
 
 ## Quality is never traded for price
 
@@ -135,7 +149,7 @@ Not verified:
 - Whether RunPod sets `RUNPOD_API_KEY` and `RUNPOD_POD_ID` in a pod, so the pod can end itself.
 - The pod's `cost` field name (if it differs, the estimate uses the catalog price) and whether a container restart
   keeps the container disk (either way the run is never run twice).
-- Whether `allowedCudaVersions` accepts these values.
+- That the CUDA 12.8 image runs on every CUDA 12 driver RunPod hands out (the relay logs the driver of each run).
 - The proxy's limits on 32 MB parts.
 
 The first paid test run is what checks these. If it fails on one of them, the fix is a constant in runpod_run.py.

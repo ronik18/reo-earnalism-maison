@@ -1,9 +1,6 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
-  "error": "RunPodError: no pod could be created (20 round(s) over 20 min at most): NVIDIA A100 80GB PCIe: RunPodError: RunPod POST /v2/pods: 400 There are no longer any instances available with the requested specifications. Please refresh and try again.; NVIDIA A100-SXM4-80GB: RunPodError: RunPod POST /v2/pods: 400 There are no longer any instances available with the requested specifications. Please refresh and try again.; NVIDIA H100 PCIe: RunPodError: RunPod POST /v2/pods: 400 There are no longer any instances available with the requested specifications. Please refresh and try again.; upload: the job folder /home/runner/work/_temp/modal-downloads/film-clips-thakurda-ownerfix-20261213-1 is empty",
-  "files": [],
-  "finished_at": "2026-12-13T09:54:17+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 2487397,
@@ -11,25 +8,11 @@
     "sha256": "116de1feac25ae7cf8b10993457b8300114c1596b465035435fdaa2a17bf2141"
   },
   "job_id": "film-clips-thakurda-ownerfix-20261213-1",
-  "modal_contacted_at": "2026-12-13T09:34:43+00:00",
-  "pending_run_id": "film-clips-thakurda-ownerfix-20261213-1#7",
-  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261213-1/run-7/",
-  "requested_at": "2026-12-13T09:31:24+00:00",
-  "run": {
-    "backend": "runpod",
-    "error": "RunPodError: no pod could be created (20 round(s) over 20 min at most): NVIDIA A100 80GB PCIe: RunPodError: RunPod POST /v2/pods: 400 There are no longer any instances available with the requested specifications. Please refresh and try again.; NVIDIA A100-SXM4-80GB: RunPodError: RunPod POST /v2/pods: 400 There are no longer any instances available with the requested specifications. Please refresh and try again.; NVIDIA H100 PCIe: RunPodError: RunPod POST /v2/pods: 400 There are no longer any instances available with the requested specifications. Please refresh and try again.",
-    "gpu": null,
-    "pod_id": null,
-    "run_id": "film-clips-thakurda-ownerfix-20261213-1#7",
-    "seconds": 1173.0523598989998,
-    "status": "failed",
-    "usd": 0.0
-  },
-  "running_at": "2026-12-13T09:34:37+00:00",
+  "pending_run_id": "film-clips-thakurda-ownerfix-20261213-1#8",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-ownerfix-20261213-1/run-8/",
+  "requested_at": "2026-12-13T10:25:31+00:00",
   "schema": "earnalism.modal-request.v1",
-  "seconds": 1173.0523598989998,
-  "status": "failed",
+  "status": "requested",
   "title_root": "production/audiovisual/thakurda",
-  "usd": 0.0,
   "worst_case_usd": 7.698515
 }

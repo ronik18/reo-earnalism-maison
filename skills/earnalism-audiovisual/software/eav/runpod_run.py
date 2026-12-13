@@ -42,12 +42,14 @@ from . import modal_run
 API = "https://api.runpod.io"
 PROXY = "https://{pod}-{port}.proxy.runpod.net"
 KEY_ENV = "RUNPOD_API_KEY"
-# runpod/pytorch on Docker Hub, checked 13 Dec 2026: torch 2.9.1, CUDA 12.8.1, Ubuntu 24.04 (10.8 GB). The pods take
-# hosts whose driver runs CUDA 12.4 or later (ALLOWED_CUDA): PyTorch's CUDA 12 wheels bundle their runtime and run on
-# any CUDA 12 driver through CUDA's minor-version compatibility. Widened from 12.8+ on 13 Dec 2026, when the first
-# RunPod test found no A100 80 GB host "with the requested specifications".
+# runpod/pytorch on Docker Hub, checked 13 Dec 2026: torch 2.9.1, CUDA 12.8.1, Ubuntu 24.04 (10.8 GB). The pod body
+# carries no allowedCudaVersions: on 13 Dec 2026 RunPod's v2 API answered "no longer any instances available" to every
+# form of it (12.8 alone, 12.8-12.9, 12.4-12.9, 12.4-13.0) on GPUs it listed in High stock, and made the same pod
+# without it (runpod-probe runs 49097605862 and 49097871777). NVIDIA_DISABLE_REQUIRE lifts the image's cuda>=12.8 start
+# check: PyTorch's CUDA 12 wheels bundle their runtime and carry compiled kernels for these GPUs, so they run on any
+# CUDA 12 driver (minor-version compatibility); the relay records the host's driver and refuses a run on one older
+# than CUDA 12.
 IMAGE = "runpod/pytorch:3.1.0-cu1281-torch291-ubuntu2404"
-ALLOWED_CUDA = ["12.4", "12.5", "12.6", "12.7", "12.8", "12.9", "13.0"]
 CLOUD = "SECURE"   # owner's unreleased media: never the community cloud
 PORT = 8000
 APT = ["ffmpeg", "git", "libsndfile1"]
@@ -371,10 +373,10 @@ def pod_body(name, gpu_id, disk_gb, token, end_at) -> dict:
     """The pod: EAV_END_AT is the pod's end (also in its name); the relay ends the worker WORKER_END_S before it and
     then asks RunPod to terminate the pod itself, with the pod's own key where RunPod gives the pod one."""
     return {"name": name, "image": IMAGE, "cloud": CLOUD, "startSsh": False, "disk": disk_gb,
-            "gpu": {"id": gpu_id, "count": 1, "allowedCudaVersions": list(ALLOWED_CUDA)},
+            "gpu": {"id": gpu_id, "count": 1},
             "ports": [f"{PORT}/http"], "args": BOOT_ARGS,
             "env": {"EAV_TOKEN": token, "EAV_DIE_AT": str(int(end_at) - WORKER_END_S), "EAV_END_AT": str(int(end_at)),
-                    "EAV_API": API, "EAV_PORT": str(PORT), "EAV_HOME": "/eav",
+                    "EAV_API": API, "EAV_PORT": str(PORT), "EAV_HOME": "/eav", "NVIDIA_DISABLE_REQUIRE": "1",
                     "EAV_BOOT": base64.b64encode(boot_source().encode()).decode()}}
 
 
@@ -508,6 +510,10 @@ def run_runpod(notebook, inputs_zip, download_dir, on_contact=None, expected_sha
                 raise RunPodError(f"the pod's relay is in phase {phase!r} before the run began (its container "
                                   "restarted); nothing was run")
             break
+        try:   # which host and driver the pod landed on (the pod is made without a CUDA filter)
+            print(json.dumps({"pod": pod["id"], "gpu": gpu, "host": (relay.status() or {}).get("host")}), flush=True)
+        except Exception:
+            pass
         parts = relay.upload(body_payload)
         relay.start(parts, body_payload, hf_token)
         run_started, stopped, st = clock(), False, {}
@@ -674,9 +680,9 @@ def probe(api, now=time.time, out=print) -> dict:
     # the GPU in stock; this tries the filter in other forms to find which values RunPod accepts. Every form is tried
     # (a refused create makes nothing; a made pod is terminated at once).
     variants = [("CUDA 12.8 only", cuda(["12.8"])),
-                ("CUDA 12.4 to 12.9 (no 13.0)", cuda([v for v in ALLOWED_CUDA if v != "13.0"])),
+                ("CUDA 12.4 to 12.9 (no 13.0)", cuda(["12.4", "12.5", "12.6", "12.7", "12.8", "12.9"])),
                 ("CUDA 12.8, 12.9", cuda(["12.8", "12.9"])),
-                ("route body (CUDA 12.4 to 13.0)", cuda(ALLOWED_CUDA))]
+                ("CUDA 12.4 to 13.0", cuda(["12.4", "12.5", "12.6", "12.7", "12.8", "12.9", "13.0"]))]
     for label, body in variants[:PROBE_MAX_CREATES]:
         rec = {"variant": label, "gpu": target}
         try:
