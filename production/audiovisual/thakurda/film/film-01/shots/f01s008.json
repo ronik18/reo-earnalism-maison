@@ -1,12 +1,12 @@
 {
   "scene_id": "f01s008",
   "spine": "Kailas babu boasts of Nayanjor as a duty to his ancestors; the neighbourhood humours him, calls him Thakurdamashai, crowds his room, and, mindful of his poverty, keeps bringing him tobacco to try.",
-  "seconds": 43.412,
+  "seconds": 42.744,
   "shots": [
     {
       "n": 1,
       "start": 0.0,
-      "end": 4.429,
+      "end": 4.45,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -30,8 +30,8 @@
     },
     {
       "n": 2,
-      "start": 4.429,
-      "end": 10.152,
+      "start": 4.45,
+      "end": 10.248,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -53,8 +53,8 @@
     },
     {
       "n": 3,
-      "start": 10.152,
-      "end": 15.812,
+      "start": 10.248,
+      "end": 15.489,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -78,8 +78,8 @@
     },
     {
       "n": 4,
-      "start": 15.812,
-      "end": 19.668,
+      "start": 15.489,
+      "end": 19.163,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -104,8 +104,8 @@
     },
     {
       "n": 5,
-      "start": 19.668,
-      "end": 24.272,
+      "start": 19.163,
+      "end": 23.629,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -133,8 +133,8 @@
     },
     {
       "n": 6,
-      "start": 24.272,
-      "end": 29.896,
+      "start": 23.629,
+      "end": 29.184,
       "framing": "close-up",
       "camera": {
         "move": "drift",
@@ -158,8 +158,8 @@
     },
     {
       "n": 7,
-      "start": 29.896,
-      "end": 36.364,
+      "start": 29.184,
+      "end": 35.697,
       "framing": "medium shot",
       "camera": {
         "move": "none",
@@ -193,8 +193,8 @@
     },
     {
       "n": 8,
-      "start": 36.364,
-      "end": 41.712,
+      "start": 35.697,
+      "end": 41.044,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -218,8 +218,8 @@
     },
     {
       "n": 9,
-      "start": 41.712,
-      "end": 43.412,
+      "start": 41.044,
+      "end": 42.744,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -249,23 +249,12 @@
     "the neighbour's paper-wrapped tobacco packet tucked at his waist (f01s005), now held out to Kailas babu",
     "the marigold garland on the arched doorway (f01s005), now draped over the ancestor's portrait"
   ],
-  "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 9) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 9 (29.9-36.36 s, 6.47 s) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line.",
-  "speech_end": 41.412,
+  "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 8) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 8 (29.4-35.45 s in the 13 Dec গুরুতরো take; was beat 9 of the 12 Dec take) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line.",
+  "speech_end": 40.744,
   "compute": {
     "stills": 9,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-05T09:05:52+00:00",
-    "reviewer": "independent review agent aa520f9b0f7b0a8ea (read-only; fixes applied)",
-    "plan_sha256": "703d8a69ba4425c2906bc53b12b4ca5f5a5e3921021accfc480beb8d51d0d6d2",
-    "input_sha256": "b2b6319fce686f03cc86a7cce991906175002d8b331ce1259b1d10d5d1c92d39",
-    "timing_sha256": "db7cf28bccff5cd215cec4688ec5fc525f45e61bb93cab6058693ab712e2003b",
-    "wan_shots": [
-      7
-    ]
   }
 }
