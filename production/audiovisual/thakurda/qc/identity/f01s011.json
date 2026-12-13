@@ -1327,38 +1327,38 @@
       {
        "key": "f01s011-7",
        "kind": "still",
-       "path": "stills/stills-ed96d9b7-c2of4/f01s011-7--c1.png",
-       "sha256": "c5c0386df3d23b9d30d2d3edc32c3cc4d3d58c73bf2797081d095c6d9b394011",
+       "path": "stills/adopt-f01s011-stills-3be3d8f0ca/f01s011-7--c1.png",
+       "sha256": "e3bae3dc9fb172aae9d39f17789f10a0894637d1e6148b6837e53c1c785072d8",
        "frames": []
       }
      ],
      "verdict": "fail",
      "face": [
-      596,
-      124,
-      239,
-      288
+      629,
+      134,
+      223,
+      264
      ],
      "landmarks": [
       [
-       679.5008,
-       227.0721
+       705.2701,
+       230.979
       ],
       [
-       781.2192,
-       238.9029
+       802.9062,
+       235.5587
       ],
       [
-       733.5538,
-       296.986
+       762.6378,
+       292.9872
       ],
       [
-       675.5477,
-       335.8963
+       709.6906,
+       331.9514
       ],
       [
-       755.5395,
-       346.5052
+       788.0429,
+       335.1651
       ]
      ],
      "sample": {
@@ -1367,12 +1367,13 @@
      },
      "measures": {
       "ear_gold": 0.0,
-      "torso_red": 0.1297,
-      "bindi_area": 0.0588,
-      "bindi_fill": 0.8742,
+      "torso_red": 0.1653,
+      "bindi_area": 0.062,
+      "bindi_fill": 0.8997,
       "torso_hue": [
-       0.6969,
-       0.3002,
+       0.7234,
+       0.2714,
+       0.0052,
        0.0,
        0.0,
        0.0,
@@ -1381,19 +1382,18 @@
        0.0,
        0.0,
        0.0,
-       0.0,
-       0.0029
+       0.0
       ],
-      "face_ratio": 1.0666,
+      "face_ratio": 1.0274,
       "frontal": true
      },
      "vs_anchor": {
       "ear_ratio": 14.2,
-      "torso_red_delta": 0.1188,
-      "identity_cos": 0.5973,
-      "bindi_fill_delta": 0.321,
-      "torso_hue_dist": 0.536,
-      "face_ratio_delta": 0.0746,
+      "torso_red_delta": 0.1544,
+      "identity_cos": 0.4753,
+      "bindi_fill_delta": 0.3465,
+      "torso_hue_dist": 0.557,
+      "face_ratio_delta": 0.0354,
       "off": [
        "ear_ratio",
        "torso_red_delta"

@@ -181,12 +181,12 @@
      },
      "vs_shots": {
       "5": {
-       "ear_ratio": 25.8868,
-       "torso_red_delta": 0.4542,
-       "identity_cos": 0.3867,
-       "bindi_fill_delta": 0.0493,
-       "torso_hue_dist": 0.4975,
-       "face_ratio_delta": 0.108,
+       "ear_ratio": 45.7333,
+       "torso_red_delta": 0.2948,
+       "identity_cos": 0.3658,
+       "bindi_fill_delta": 0.0594,
+       "torso_hue_dist": 0.4067,
+       "face_ratio_delta": 0.1279,
        "off": [
         "ear_ratio",
         "torso_red_delta"
@@ -214,10 +214,10 @@
      "shot": 5,
      "media": [
       {
-       "key": "f01s006-5-t5",
+       "key": "f01s006-5-t8",
        "kind": "clip",
-       "path": "film_clips/film-clips-thakurda-ownerfix-20261213c/clips/f01s006-5-t5.mp4",
-       "sha256": "3b0ff0b99f1e2e2e84eb482a45dab2275e418986a3e86118c89232322c40b02d",
+       "path": "film_clips/film-clips-thakurda-ownerfix-20261213j/clips/f01s006-5-t8.mp4",
+       "sha256": "7ef99c7f2f01045a4d42d42e2016c33b5ab11529ec1665c3d52df8b94aa90e59",
        "frames": [
         12,
         60,
@@ -227,45 +227,45 @@
      ],
      "verdict": "fail",
      "face": [
-      406,
-      115,
-      111,
-      148
+      408,
+      118,
+      108,
+      147
      ],
      "landmarks": [
       [
-       438.0463,
-       175.2983
+       439.1309,
+       177.0184
       ],
       [
-       490.9138,
-       175.4129
+       488.883,
+       177.2142
       ],
       [
-       465.5427,
-       202.7741
+       464.4419,
+       204.6604
       ],
       [
-       443.8673,
-       223.4807
+       444.8831,
+       226.6572
       ],
       [
-       489.6252,
-       223.0099
+       486.847,
+       226.4657
       ]
      ],
      "sample": {
-      "media": "f01s006-5-t5",
+      "media": "f01s006-5-t8",
       "frame": 60
      },
      "measures": {
-      "ear_gold": 0.0053,
-      "torso_red": 0.6146,
-      "bindi_area": 0.0213,
-      "bindi_fill": 0.6684,
+      "ear_gold": 0.0018,
+      "torso_red": 0.4552,
+      "bindi_area": 0.0271,
+      "bindi_fill": 0.7771,
       "torso_hue": [
-       0.7674,
-       0.0273,
+       0.9061,
+       0.0417,
        0.0,
        0.0,
        0.0,
@@ -275,18 +275,18 @@
        0.0,
        0.0,
        0.0,
-       0.2053
+       0.0522
       ],
-      "face_ratio": 0.9746,
+      "face_ratio": 0.9945,
       "frontal": true
      },
      "vs_anchor": {
-      "ear_ratio": 5.1132,
-      "torso_red_delta": 0.452,
-      "identity_cos": 0.373,
-      "bindi_fill_delta": 0.1138,
-      "torso_hue_dist": 0.5624,
-      "face_ratio_delta": 0.0356,
+      "ear_ratio": 9.0333,
+      "torso_red_delta": 0.2926,
+      "identity_cos": 0.3545,
+      "bindi_fill_delta": 0.2225,
+      "torso_hue_dist": 0.4878,
+      "face_ratio_delta": 0.0157,
       "off": [
        "ear_ratio",
        "torso_red_delta"
@@ -294,24 +294,24 @@
      },
      "vs_shots": {
       "1": {
-       "ear_ratio": 25.8868,
-       "torso_red_delta": 0.4542,
-       "identity_cos": 0.3867,
-       "bindi_fill_delta": 0.0493,
-       "torso_hue_dist": 0.4975,
-       "face_ratio_delta": 0.108,
+       "ear_ratio": 45.7333,
+       "torso_red_delta": 0.2948,
+       "identity_cos": 0.3658,
+       "bindi_fill_delta": 0.0594,
+       "torso_hue_dist": 0.4067,
+       "face_ratio_delta": 0.1279,
        "off": [
         "ear_ratio",
         "torso_red_delta"
        ]
       },
       "8": {
-       "ear_ratio": 11.283,
-       "torso_red_delta": 0.6146,
-       "identity_cos": 0.519,
-       "bindi_fill_delta": 0.6684,
-       "torso_hue_dist": 0.5081,
-       "face_ratio_delta": 0.077,
+       "ear_ratio": 19.9333,
+       "torso_red_delta": 0.4552,
+       "identity_cos": 0.5105,
+       "bindi_fill_delta": 0.7771,
+       "torso_hue_dist": 0.4203,
+       "face_ratio_delta": 0.0969,
        "off": [
         "ear_ratio",
         "torso_red_delta"
@@ -413,12 +413,12 @@
        ]
       },
       "5": {
-       "ear_ratio": 11.283,
-       "torso_red_delta": 0.6146,
-       "identity_cos": 0.519,
-       "bindi_fill_delta": 0.6684,
-       "torso_hue_dist": 0.5081,
-       "face_ratio_delta": 0.077,
+       "ear_ratio": 19.9333,
+       "torso_red_delta": 0.4552,
+       "identity_cos": 0.5105,
+       "bindi_fill_delta": 0.7771,
+       "torso_hue_dist": 0.4203,
+       "face_ratio_delta": 0.0969,
        "off": [
         "ear_ratio",
         "torso_red_delta"
