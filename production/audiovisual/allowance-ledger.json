@@ -8249,11 +8249,12 @@
       {
         "run_id": "film-clips-thakurda-ownerfix-20261213-1#9",
         "job_id": "film-clips-thakurda-ownerfix-20261213-1",
-        "usd": 7.698515000000001,
-        "seconds": 0.0,
+        "usd": 0.9244887904544096,
+        "seconds": 1576.579652125,
         "at": "2026-12-13T10:56:40+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-13T11:26:11.366517+00:00"
       }
     ]
   }
