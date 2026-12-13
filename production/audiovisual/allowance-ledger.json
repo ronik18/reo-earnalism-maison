@@ -6071,6 +6071,21 @@
     "modal_runs_issued": 1
   },
   {
+    "job_id": "film-clips-thakurda-ownerfix-20261213m",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 5.1743749999999995,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda",
+    "reserved_units": 5.1743749999999995,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-13T20:12:02+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -8450,6 +8465,15 @@
         "usd": 7.697591916666667,
         "seconds": 0.0,
         "at": "2026-12-13T20:09:06+00:00",
+        "status": "pending",
+        "backend": "runpod"
+      },
+      {
+        "run_id": "film-clips-thakurda-ownerfix-20261213m#1",
+        "job_id": "film-clips-thakurda-ownerfix-20261213m",
+        "usd": 7.697591916666667,
+        "seconds": 0.0,
+        "at": "2026-12-13T20:12:02+00:00",
         "status": "pending",
         "backend": "runpod"
       }
