@@ -187,6 +187,7 @@ class ShotsCutScoreTests(unittest.TestCase):
         (self.root / "record.json").write_text(self.record, encoding="utf-8")
         self.fdir = self.root / "film" / "film-01"
         self.mp4 = self.fdir / "film-01.mp4"
+        (self.root / "review" / "still-review.json").unlink(missing_ok=True)   # each test starts unreviewed
 
     def events(self, result):
         return [e for e in Record.load(self.root).data["events"] if e["stage"] == "quality" and e["result"] == result]
@@ -201,6 +202,93 @@ class ShotsCutScoreTests(unittest.TestCase):
                 "findings": [{"category": "pacing", "at_s": 5.0, "detail": "shot 1 holds 7 s", "fix": "retime"}]}
         with mock.patch.object(film_quality, "score_film", return_value=fake):
             return run("film-score", "film-01", "--root", self.root)
+
+    def review(self, verdict="clean", defects=None, only=None):
+        """Sheet the cut and record one answer per item (all clean by default) through the CLI."""
+        out = self.d / f"sheet-{len(list(self.d.glob('sheet-*')))}"
+        code, text = run("still-review", "sheet", "--root", self.root, "--out", out, "--all")
+        self.assertEqual(code, 0, text)
+        items = json.loads((out / "manifest.json").read_text(encoding="utf-8"))["items"]
+        answers = [{"key": i["key"], "sha256": i["sha256"], "verdict": verdict, "defects": defects or []}
+                   for i in items if only is None or i["key"] in only]
+        (out / "answers.json").write_text(json.dumps(answers), encoding="utf-8")
+        code, text = run("still-review", "record", "--root", self.root, "--results", out / "answers.json",
+                         "--reviewer", "test")
+        self.assertEqual(code, 0, text)
+        return items, out
+
+    def scored(self, score):
+        fake = {"schema": film_quality.SCHEMA, "score": score, "gate": 80.0, "passed": film_quality.passed(score),
+                "categories": {c: 0.0 for c in film_quality.WEIGHTS}, "checks": {}, "duration_s": 1.0,
+                "delivery": "youtube", "unmeasured": [], "elapsed_s": 0.1, "findings": []}
+        with mock.patch.object(film_quality, "score_film", return_value=fake):
+            return run("film-score", "film-01", "--root", self.root)
+
+    def test_an_unreviewed_cut_is_held_below_the_gate(self):
+        """Owner, 14 Dec 2026: a 94.6 score over a film full of hand, horse and beard defects. The measured signals
+        cannot see them, so a cut whose stills have no visual review never passes."""
+        code, out = self.scored(96.0)
+        self.assertEqual(code, 0, out)
+        res = json.loads((self.root / "quality" / "film-01.json").read_text(encoding="utf-8"))
+        self.assertEqual(res["measured_score"], 96.0)
+        self.assertLess(res["score"], 80.0)
+        self.assertTrue(res["still_review"]["unreviewed"])
+        self.assertIn("not reviewed", res["still_review"]["blocked"][0])
+        self.assertIn("BLOCKED", out)
+        code, out = run("qc", "--root", self.root)
+        self.assertEqual(code, 5, out)
+
+    def test_a_reviewed_clean_cut_keeps_its_measured_score(self):
+        items, out = self.review()
+        self.assertTrue(items)
+        self.assertTrue(all((out / i["picture"]).is_file() for i in items))
+        canon = (out / "canon.md").read_text(encoding="utf-8")
+        self.assertIn("severities", canon)
+        code, text = self.scored(96.0)
+        self.assertEqual(code, 0, text)
+        res = json.loads((self.root / "quality" / "film-01.json").read_text(encoding="utf-8"))
+        self.assertEqual(res["score"], 96.0)
+        self.assertEqual(res["still_review"]["blocked"], [])
+        code, text = run("still-review", "sheet", "--root", self.root, "--out", self.d / "sheet-empty")
+        self.assertEqual(code, 0, text)
+        self.assertEqual(json.loads((self.d / "sheet-empty" / "manifest.json").read_text())["items"], [])
+
+    def test_an_owner_flag_blocks_qc_until_rescored_and_survives_a_clean_review(self):
+        items, _ = self.review()
+        self.assertEqual(self.scored(96.0)[0], 0)
+        key = items[0]["key"]
+        code, out = run("still-review", "flag", "--root", self.root, "--key", key, "--kind", "extra_figure",
+                        "--detail", "Extra horse in middle", "--reviewer", "owner")
+        self.assertEqual(code, 0, out)
+        code, out = run("qc", "--root", self.root)
+        self.assertEqual(code, 2, out)
+        self.assertIn("still review of film-01 changed", out)
+        self.scored(96.0)
+        res = json.loads((self.root / "quality" / "film-01.json").read_text(encoding="utf-8"))
+        self.assertEqual(res["still_review"]["open"]["high"], 1)
+        self.assertLess(res["score"], 80.0)
+        self.assertTrue(any(f["fix"] == f"regenerate_still:{key}" for f in res["findings"]))
+        self.review(only=[key])                                    # a later clean review keeps the owner's flag
+        rec = json.loads((self.root / "review" / "still-review.json").read_text(encoding="utf-8"))
+        mine = [r for r in rec["records"].values() if r["key"] == key]
+        self.assertEqual(mine[0]["verdict"], "defect")
+        self.assertEqual(mine[0]["defects"][0]["source"], "owner")
+        code, out = run("still-review", "status", "--root", self.root)
+        self.assertIn("Extra horse in middle", out)
+
+    def test_record_refuses_a_stale_sheet_and_a_defect_without_severity(self):
+        items, out = self.review()
+        bad = [{"key": items[0]["key"], "sha256": "0" * 64, "verdict": "clean", "defects": []}]
+        (out / "bad.json").write_text(json.dumps(bad), encoding="utf-8")
+        code, text = run("still-review", "record", "--root", self.root, "--results", out / "bad.json", "--reviewer", "t")
+        self.assertEqual(code, 2, text)
+        self.assertIn("not a still or clip of the current film-01 cut", text)
+        bad = [{"key": items[0]["key"], "sha256": items[0]["sha256"], "verdict": "defect",
+                "defects": [{"kind": "hands", "detail": "six fingers"}]}]
+        (out / "bad.json").write_text(json.dumps(bad), encoding="utf-8")
+        code, text = run("still-review", "record", "--root", self.root, "--results", out / "bad.json", "--reviewer", "t")
+        self.assertEqual(code, 2, text)
+        self.assertIn("severity", text)
 
     def test_the_cut_records_what_film_score_reads(self):
         meta = self.art()["meta"]
@@ -232,6 +320,7 @@ class ShotsCutScoreTests(unittest.TestCase):
         res = json.loads((self.root / "quality" / "film-01.json").read_text(encoding="utf-8"))
         self.assertEqual(res["film_sha256"], sha256_file(self.mp4))
         self.assertNotIn("fps", res["checks"]["delivery"]["format"]["value"]["wrong"])   # scored at 24 fps
+        self.review()                                                # the cut's stills reviewed clean (eav.stillreview)
         code, out = self.low()
         self.assertEqual(code, 0, out)
         code, out = run("qc", "--root", self.root)

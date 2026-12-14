@@ -368,7 +368,7 @@ from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc
 from . import site, soundcues, spoken
 from . import adopt, bankcue, calibrate, callouts, cliptouch, compose, cue, edgegate, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan, runpod_run,
-               narration_join, preview, quality, shotscore, social)
+               narration_join, preview, quality, shotscore, social, stillreview)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
 from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, block_parts, unit_anchors, unit_boundaries, voice_units
@@ -2140,7 +2140,8 @@ FILM_FIX_TEXT = {"regenerate_still": "regenerate the still (a stills job with th
                  "retime": "retime (narration pauses / subtitle cues; rerun film)",
                  "remix": "remix (rebalance the score bed; rerun film)",
                  "rerender": "rerender (rerun film)",
-                 "listen": "the owner looks or listens (advisory)"}
+                 "listen": "the owner looks or listens (advisory)",
+                 "review": "review the stills and clips by eye (eav still-review sheet, then record)"}
 
 
 def _film_id(value) -> str:
@@ -2228,6 +2229,11 @@ def _score_film_art(rec, art) -> dict:
             mix_wav=opt(folder / "mix.wav"), narration_wav=opt(folder / "narration.wav"),
             srt=opt(folder / f"{t}.srt"), size=size)
     result.update(target=t, film_path=art["path"], film_sha256=sha)
+    # the still review (owner, 14 Dec 2026): the measured signals cannot see a wrong hand, an extra horse or a beard
+    # on a clean-shaven man; every still and clip of the cut needs a visual review of its file, and an open high
+    # defect holds the score below the gate (eav.stillreview)
+    stillreview.apply(result, stillreview.evaluate(stillreview.load(rec.root), stillreview.media_of(art)),
+                      film_quality.FILM_QUALITY_MIN)
     path = _write_json(rec.root / "quality" / f"{t}.json", result)
     fixes = {}
     for f in result["findings"]:
@@ -2237,7 +2243,9 @@ def _score_film_art(rec, art) -> dict:
         "target": t, "score": result["score"], "categories": result["categories"],
         "film_quality_min": film_quality.FILM_QUALITY_MIN, "passed": film_quality.passed(result["score"]),
         "film_sha256": sha, "path": _rel(rec, path), "json_sha256": sha256_file(path),
-        "findings_by_fix": fixes, "unmeasured": len(result["unmeasured"])})
+        "findings_by_fix": fixes, "unmeasured": len(result["unmeasured"]),
+        "measured_score": result.get("measured_score"),
+        "still_review": {k: result["still_review"][k] for k in ("media", "reviewed", "open", "blocked", "digest")}})
     return result
 
 
@@ -2262,10 +2270,16 @@ def _print_film_score(rec, result):
              else f"below {film_quality.FILM_QUALITY_MIN:g}") + f"; {result['elapsed_s']:.0f} s)")
     print("  categories: " + ", ".join(f"{c} {v:g}/{film_quality.WEIGHTS[c]}"
                                        for c, v in result["categories"].items()))
+    sr = result.get("still_review")
+    if sr:
+        print(f"  still review: {sr['reviewed']}/{sr['media']} stills and clips reviewed; open defects high "
+              f"{sr['open']['high']}, medium {sr['open']['medium']}, low {sr['open']['low']}; measured "
+              f"{sr['measured_score']:.1f}, -{sr['penalty']:g}"
+              + (f"; BLOCKED: {'; '.join(sr['blocked'])}" if sr["blocked"] else ""))
     groups = {}
     for f in result["findings"]:
         groups.setdefault(f["fix"].split(":", 1)[0], []).append(f)
-    for kind in ("regenerate_still", "retime", "remix", "rerender", "listen"):
+    for kind in ("regenerate_still", "review", "retime", "remix", "rerender", "listen"):
         found = groups.get(kind)
         if not found:
             continue
@@ -2319,6 +2333,11 @@ def _film_score_gate(rec, args, cmd) -> dict:
                                              f"a film quality score ({st['score']:.1f}) of another cut "
                                              f"than {art['path']} now (sha256 differs)")
                        + f" (gate ≥ {film_quality.FILM_QUALITY_MIN:g})", f"{PROG} film-score {t} {r}")
+        ev = stillreview.evaluate(stillreview.load(rec.root), stillreview.media_of(art))
+        if (st["event"].get("still_review") or {}).get("digest") != stillreview.digest(ev):
+            raise Stop(f"{cmd}: the still review of {t} changed since its film score (or the score predates the "
+                       "still review): the score no longer describes the cut",
+                       f"{PROG} film-score {t} {r} (then rerun {cmd})")
         if st["passed"]:
             out[t] = {"score": st["score"], "film_sha256": st["sha256"], "accepted": False}
             continue
@@ -2351,6 +2370,141 @@ def cmd_film_score(args):
     if art is None:
         raise Stop(f"{t} is not assembled yet", next_action(rec.root))
     _print_film_score(rec, _score_film_art(rec, art))
+
+
+def _still_review_shot_text(rec, t) -> dict:
+    """(scene, shot n) -> {subject, vo} of a shots cut's shot plans (film/<t>/shots/<scene>.json)."""
+    out = {}
+    for f in sorted((rec.root / "film" / t / "shots").glob("*.json")):
+        try:
+            d = _json(f)
+        except (OSError, ValueError):
+            continue
+        for sh in d.get("shots") or []:
+            out[(d.get("scene_id"), sh.get("n"))] = {"subject": sh.get("subject"),
+                                                    "vo": (sh.get("sound") or {}).get("vo")}
+    return out
+
+
+def _still_review_sheet(rec, t, media, review, out, every, batch):
+    """One jpg per still (a clip as three frames side by side), manifest(-NN).json and canon.md in an empty folder."""
+    out = Path(out)
+    if out.exists() and any(out.iterdir()):
+        raise Stop(f"{out} is not empty", "Name a new or empty folder with --out")
+    out.mkdir(parents=True, exist_ok=True)
+    bible_p = rec.root / "specs" / "world-bible.json"
+    bible = _json(bible_p) if bible_p.is_file() else {}
+    (out / "canon.md").write_text(stillreview.canon_text(bible), encoding="utf-8")
+    text = _still_review_shot_text(rec, t)
+    items = [m for m in media if every or m["sha256"] not in review["records"]]
+    rows = []
+    for m in items:
+        src = rec.root / m["path"]
+        if not src.is_file():
+            raise Stop(f"{m['key']}: {m['path']} is missing", f"{PROG} media-pull --root {rec.root}")
+        jpg = out / f"{m['key']}.jpg"
+        if m["kind"] == "still":
+            cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", "scale=1280:-2", "-q:v", "3", str(jpg)]
+        else:
+            dur = film._duration(src)
+            ins = []
+            for f in (0.08, 0.5, 0.92):
+                ins += ["-ss", f"{dur * f:.3f}", "-i", str(src)]
+            cmd = ["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex",
+                   "[0:v]scale=640:-2[a];[1:v]scale=640:-2[b];[2:v]scale=640:-2[c];[a][b][c]hstack=3",
+                   "-frames:v", "1", "-q:v", "3", str(jpg)]
+        subprocess.run(cmd, check=True)
+        tx = text.get((m["scene"], m["shot"]), {})
+        rows.append({"key": m["key"], "kind": m["kind"], "sha256": m["sha256"], "picture": jpg.name,
+                     "scene": m["scene"], "shot": m["shot"], "subject": tx.get("subject"), "vo": tx.get("vo"),
+                     "known_defects": (review["records"].get(m["sha256"]) or {}).get("defects", [])})
+    size = batch if batch and batch > 0 else max(1, len(rows))
+    parts = [rows[i:i + size] for i in range(0, len(rows), size)] or [[]]
+    names = []
+    for i, part in enumerate(parts, 1):
+        name = "manifest.json" if len(parts) == 1 else f"manifest-{i:02d}.json"
+        _write_json(out / name, {"schema": "eav.still-review-sheet/1", "film": t, "items": part,
+                                 "canon": "canon.md", "answer": "a JSON list of {key, sha256, verdict "
+                                 "(clean|defect), defects: [{severity (high|medium|low), kind, detail}]}"})
+        names.append(name)
+    return rows, names
+
+
+def cmd_still_review(args):
+    rec = _record(args.root)
+    t = _film_id(args.film)
+    art = _latest_film_art(rec, t)
+    if art is None:
+        raise Stop(f"{t} is not assembled yet", next_action(rec.root))
+    media = stillreview.media_of(art)
+    review = stillreview.load(rec.root)
+    by_key = {}
+    for m in media:
+        by_key.setdefault(m["key"], m)
+    r = f"--root {rec.root}"
+    if args.action == "status":
+        ev = stillreview.evaluate(review, media)
+        print(f"{t}: {ev['reviewed']}/{ev['media']} stills and clips of the cut reviewed; open defects high "
+              f"{ev['open']['high']}, medium {ev['open']['medium']}, low {ev['open']['low']}")
+        for d in ev["defects"]:
+            print(f"  {d['key']}: {d['severity']} {d['kind']} ({d['source']}): {d['detail']}")
+        if ev["unreviewed"]:
+            print(f"  unreviewed: {', '.join(ev['unreviewed'][:30])}" + (" ..." if len(ev["unreviewed"]) > 30 else ""))
+        return
+    if args.action == "sheet":
+        if not args.out:
+            raise Stop("still-review sheet needs --out <empty folder>", f"{PROG} still-review sheet --out <dir> {r}")
+        rows, names = _still_review_sheet(rec, t, media, review, args.out, args.all, args.batch)
+        print(f"still-review sheet: {len(rows)} item(s) of {t} in {args.out} ({', '.join(names)}, canon.md). "
+              f"Review each picture against canon.md and its subject/vo, then {PROG} still-review record "
+              f"--results <answers.json> --reviewer <name> {r}")
+        return
+    if not str(args.reviewer or "").strip():
+        raise Stop(f"still-review {args.action} needs --reviewer", "Name who looked (root, an agent's name, owner)")
+    bible_p = rec.root / "specs" / "world-bible.json"
+    canon = sha256_file(bible_p) if bible_p.is_file() else None
+    if args.action == "record":
+        if not args.results:
+            raise Stop("still-review record needs --results <answers.json>", f"{PROG} still-review record --results F {r}")
+        answers = _json(Path(args.results))
+        if isinstance(answers, dict):
+            answers = answers.get("items") or answers.get("results") or []
+        if not isinstance(answers, list) or not answers:
+            raise Stop(f"{args.results}: no answers (a JSON list)", "Write one answer per reviewed item")
+        shas = {m["sha256"]: m for m in media}
+        done = []
+        for a in answers:
+            m = shas.get(a.get("sha256"))
+            if m is None or m["key"] != a.get("key"):
+                raise Stop(f"{args.results}: {a.get('key')} sha256 {str(a.get('sha256'))[:12]} is not a still or "
+                           f"clip of the current {t} cut (a stale sheet?)", f"{PROG} still-review sheet ... {r}")
+            try:
+                stillreview.put(review, m["sha256"], m["key"], m["kind"], a.get("verdict"), a.get("defects"),
+                                args.reviewer, canon_sha256=canon)
+            except ValueError as e:
+                raise Stop(f"{args.results}: {e}", "Fix that answer and rerun") from None
+            done.append(m["key"])
+        path = stillreview.save(rec.root, review)
+        rec.event("quality", "still_review_recorded", {"target": t, "reviewer": args.reviewer, "items": len(done),
+                                                       "path": _rel(rec, path), "json_sha256": sha256_file(path)})
+        ev = stillreview.evaluate(review, media)
+        print(f"still-review: recorded {len(done)} review(s) by {args.reviewer}; {ev['reviewed']}/{ev['media']} "
+              f"reviewed, open high {ev['open']['high']}, medium {ev['open']['medium']}, low {ev['open']['low']}")
+        return
+    # flag
+    m = by_key.get(args.key or "")
+    if m is None:
+        raise Stop(f"--key {args.key!r} is not a still or clip of the current {t} cut", f"{PROG} still-review status {r}")
+    if not args.kind or not args.detail:
+        raise Stop("still-review flag needs --kind and --detail", "Say what is wrong and where in the frame")
+    stillreview.flag(review, m["sha256"], m["key"], m["kind"],
+                     {"severity": args.severity, "kind": args.kind, "detail": args.detail, "source": args.source},
+                     reviewer=args.reviewer)
+    path = stillreview.save(rec.root, review)
+    rec.event("quality", "still_flagged", {"target": t, "key": m["key"], "sha256": m["sha256"],
+                                           "severity": args.severity, "kind": args.kind, "source": args.source,
+                                           "path": _rel(rec, path)})
+    print(f"still-review: flagged {m['key']} ({m['kind']}, {m['sha256'][:12]}) {args.severity} {args.kind}")
 
 
 def _import_quality(rec, job):
@@ -12722,6 +12876,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "bundle-audio": cmd_bundle_audio,
             "bundle-film": cmd_bundle_film, "adopt": cmd_adopt, "import-hosted": cmd_import_hosted, "import-sketch": cmd_import_sketch, "preview": cmd_preview, "social": cmd_social,
             "score": cmd_score, "film-score": cmd_film_score, "review": cmd_review,
+            "still-review": cmd_still_review,
             "orchestrate": cmd_orchestrate,
             "packaging": lambda a: _growth("packaging", "cmd_packaging", a),
             "packaging-pick": lambda a: _growth("packaging", "cmd_packaging_pick", a),
@@ -13360,6 +13515,20 @@ def _parser():
     s.add_argument("--rates", help="with --redo: the measured rates.json, as job narration takes")
     s = add("film-score")
     s.add_argument("film_id", help="the assembled film: 1, 01 or film-01")
+    s = add("still-review", help="the visual review of every still and clip a cut shows (film-score and qc enforce it)")
+    s.add_argument("action", choices=("sheet", "record", "flag", "status"))
+    s.add_argument("--film", default="1", help="the assembled film (1, 01 or film-01)")
+    s.add_argument("--out", help="sheet: an empty folder for the pictures, manifest.json and canon.md")
+    s.add_argument("--all", action="store_true", help="sheet: every item, not only the unreviewed ones")
+    s.add_argument("--batch", type=int, default=0, help="sheet: split the manifest into batches of this many")
+    s.add_argument("--results", help="record: a JSON list of {key, sha256, verdict, defects:[{severity, kind, "
+                   "detail}]}")
+    s.add_argument("--reviewer", help="record/flag: who looked (root, a sub-agent's name, owner)")
+    s.add_argument("--key", help="flag: the still or clip key in the cut")
+    s.add_argument("--severity", choices=stillreview.SEVERITIES, default="high", help="flag: default high")
+    s.add_argument("--kind", help="flag: anatomy, hands, extra_figure, identity, text, object, motion, ...")
+    s.add_argument("--detail", help="flag: what is wrong, where in the frame (the owner's words where given)")
+    s.add_argument("--source", choices=stillreview.SOURCES, default="owner", help="flag: default owner")
     s = add("social")
     s.add_argument("--accept-film-score", **accept_film)
     s.add_argument("--site", help="bare https origin, e.g. https://theearnalism.com; needed only while "
