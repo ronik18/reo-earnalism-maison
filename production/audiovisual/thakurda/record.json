@@ -428177,6 +428177,34 @@
       },
       "path": "jobs/edit-thakurda-sweep-20261214-i/edit.ipynb",
       "sha256": "c2d700891765a6cf3aa926cc6c6461aa81769c1f1ec48a9bc8ab32dc06124b8c"
+    },
+    {
+      "bytes": 51302,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 7.503749999999999,
+        "inputs_zip": "jobs/edit-thakurda-ownerfix-20261214f/inputs.zip",
+        "job_id": "edit-thakurda-ownerfix-20261214f",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-ownerfix-20261214f/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-ownerfix-20261214f/edit.ipynb",
+      "sha256": "54c0303a2ad9a5970f064ce390d3155768ad066bf0c45e8d521e04a046530e34"
+    },
+    {
+      "bytes": 51302,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 4.053749999999999,
+        "inputs_zip": "jobs/edit-thakurda-ownerfix-20261214g/inputs.zip",
+        "job_id": "edit-thakurda-ownerfix-20261214g",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-ownerfix-20261214g/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-ownerfix-20261214g/edit.ipynb",
+      "sha256": "fda4733274f45f00ceb66148b41ff5192f2d07d883236713b8ab1d33258c88f4"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -462123,6 +462151,172 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:51:59.745098+00:00",
+      "detail": {
+        "forecast_units": 7.503749999999999,
+        "job_id": "edit-thakurda-ownerfix-20261214f",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:52:00.160215+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214f",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:52:27.709070+00:00",
+      "detail": {
+        "forecast_units": 4.053749999999999,
+        "job_id": "edit-thakurda-ownerfix-20261214g",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:52:28.137194+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214g",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:53:05.485839+00:00",
+      "detail": {
+        "key": "f01s024-4",
+        "kind": "violence",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "e714960839d98fda75dc7c6ebf46183579a2c646f98d9a8afcb7cefaea59f743",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-14T04:53:06.685845+00:00",
+      "detail": {
+        "key": "f01s024-2",
+        "kind": "anatomy",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "908ae1f16709e589f8510e468a211dcb6789834a151eb01a2269ec4c8028e513",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-14T04:53:07.616708+00:00",
+      "detail": {
+        "key": "f01s023-10-t3",
+        "kind": "motion",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "48f21523c74e4aa82cc3a9b2c1ab8af7dac454618945f8d407235aff60dbaef0",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-14T04:53:08.585974+00:00",
+      "detail": {
+        "key": "f01s023-10-t3-c1",
+        "kind": "motion",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "a142798e71e079286ae10c0f3ee475ad6f8e8c582f24b482395228658972fb3c",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-14T04:53:09.453756+00:00",
+      "detail": {
+        "key": "f01s023-1",
+        "kind": "hands",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "0abdd65d54cb42f88c973a49762032765410c4d9e1a8a5ee790cbff83a6032a1",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-14T04:53:10.334654+00:00",
+      "detail": {
+        "key": "f01s022-12",
+        "kind": "hands",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "88b4eac4aad5ca4b178be1a446dcb8469464998662358d393f5e2e2847a39bb3",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-14T04:53:11.186058+00:00",
+      "detail": {
+        "key": "f01s019-11",
+        "kind": "identity",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "b10ec91027738fa802ec175ced821d7cf7c4a09c790f4b230f148a49fa4811c8",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-14T04:53:12.003134+00:00",
+      "detail": {
+        "key": "f01s020-6",
+        "kind": "extra_figure",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "3c736cfd507a99924009d73ed600c46b4e033f9e7bd4b8c8ecf8eba0d3415f0b",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-14T04:53:12.839505+00:00",
+      "detail": {
+        "key": "f01s020-8",
+        "kind": "anatomy",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "3d5a0d5099e06e18526e006d3bcdb61dc8aea3b05c624321de3cee31f6c531f3",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

@@ -622,15 +622,34 @@
       "billed_chars": 82,
       "chars": 82,
       "difference": 0.5,
+      "explained_at": "2026-12-14T04:48:51+00:00",
+      "explanation": "batch 19 settled 41 credits for 82 billed characters (50.0%): eleven_v3 bills about half a credit per character on this plan, as batches 13-18 did",
       "job_draft": "narration-elevenlabs-4c5a4e84",
       "monthly_credits": 441650,
       "remaining": 84877,
       "reset_confirmed": false,
       "settled_at": "2026-12-14T04:43:23+00:00",
       "settled_credits": 41.0,
-      "status": "mismatch",
+      "status": "explained",
       "takes": [
         "f01s023-t03"
+      ]
+    },
+    {
+      "at": "2026-12-14T04:48:51+00:00",
+      "batch": 20,
+      "billed_chars": 499,
+      "chars": 499,
+      "difference": 0.501,
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "monthly_credits": 441650,
+      "remaining": 84836,
+      "reset_confirmed": false,
+      "settled_at": "2026-12-14T04:49:45+00:00",
+      "settled_credits": 249.0,
+      "status": "mismatch",
+      "takes": [
+        "f01s024-t01"
       ]
     }
   ],
@@ -10441,6 +10460,52 @@
       "voice": "narrator",
       "voice_id": "j5PhP1QJv2DvlhRv3mEv",
       "words_sha256": "3bb014fd13885872b55f2ce8a45fb6c6d1662e93e2bcb0b0fb1cca64f42f81d4"
+    },
+    {
+      "at": "2026-12-14T04:48:51+00:00",
+      "batch": 20,
+      "chars": 499,
+      "credits": 249.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "kFnDtkNeFlMGoKRinm3y",
+      "generation_id": "r3RZO0YHg3frazBtaOq1",
+      "issued_at": "2026-12-14T04:48:52+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "894725f2f955dbe93de1aafbaba90a2121753c86ba07ed92dd99662fa81a95ed",
+      "model": "eleven_v3",
+      "reason": "redo:owner:14 Dec 2026 'pronunciations of the below two words need to be fixed as and where applicable. a. পদাহত -> পদাহতো b. কখন -> কখনো'",
+      "redo_of": null,
+      "round": 3,
+      "script_sha256": "1520eeaa8547a04d6da49fba2d24f874fbc219e9f54b866b8e6df950e8848f83",
+      "session_id": "4Iw1LqjeGA7efPaMxXcs",
+      "settings": {},
+      "settled_at": "2026-12-14T04:49:45+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "পদাহত",
+            "spoken": "পদাহতো"
+          },
+          {
+            "book": "কখন",
+            "spoken": "কখনো"
+          }
+        ],
+        "forms_sha256": "7d2ff78275fe7ebd50aad24718f54a5b127b74d14d716633faa124e4b37139af",
+        "sent_chars": 499,
+        "sent_script_sha256": "834427885e46fb0d2e14751ce41c706384467fc06612d9f37077d00864c14474"
+      },
+      "status": "generated",
+      "take_id": "f01s024-t01",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 357063.0,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "b615da635194fe4735ade2cd8f51b7bd6bd2da81b2e012730a65796a97f91913"
     }
   ],
   "schema": "eav.eleven-ledger/1"

@@ -1,0 +1,140 @@
+{
+ "schema": "eav.still-review/1",
+ "records": {
+  "b10ec91027738fa802ec175ced821d7cf7c4a09c790f4b230f148a49fa4811c8": {
+   "key": "f01s019-11",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "owner 14 Dec 2026, part 5 2:33: 'Hair is not having clear edges and vanished in few places. Fix it.'",
+     "source": "owner"
+    }
+   ],
+   "reviewer": "owner",
+   "at": "2026-12-14T04:53:11Z"
+  },
+  "3c736cfd507a99924009d73ed600c46b4e033f9e7bd4b8c8ecf8eba0d3415f0b": {
+   "key": "f01s020-6",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "owner 14 Dec 2026, part 5 3:24: 'Extra horse in middle - fix it accurately.'",
+     "source": "owner"
+    }
+   ],
+   "reviewer": "owner",
+   "at": "2026-12-14T04:53:11Z"
+  },
+  "3d5a0d5099e06e18526e006d3bcdb61dc8aea3b05c624321de3cee31f6c531f3": {
+   "key": "f01s020-8",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "anatomy",
+     "detail": "owner 14 Dec 2026, part 5 3:30: 'Hand and shoulder do not fit with each other. Fix it.'",
+     "source": "owner"
+    }
+   ],
+   "reviewer": "owner",
+   "at": "2026-12-14T04:53:12Z"
+  },
+  "88b4eac4aad5ca4b178be1a446dcb8469464998662358d393f5e2e2847a39bb3": {
+   "key": "f01s022-12",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "owner 14 Dec 2026, part 6 1:40: 'Two thumb fingers and needed to be fixed accurately.' (also a chin beard, off canon)",
+     "source": "owner"
+    }
+   ],
+   "reviewer": "owner",
+   "at": "2026-12-14T04:53:10Z"
+  },
+  "0abdd65d54cb42f88c973a49762032765410c4d9e1a8a5ee790cbff83a6032a1": {
+   "key": "f01s023-1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "owner 14 Dec 2026, part 6 1:55: 'Sudden wrist and fingers in opposite direction of the face which is not realistic.'",
+     "source": "owner"
+    }
+   ],
+   "reviewer": "owner",
+   "at": "2026-12-14T04:53:09Z"
+  },
+  "48f21523c74e4aa82cc3a9b2c1ab8af7dac454618945f8d407235aff60dbaef0": {
+   "key": "f01s023-10-t3",
+   "kind": "clip",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "motion",
+     "detail": "owner 14 Dec 2026, part 6 2:27: 'This motion/shot needs full fresh re-roll. All the characters are broken, damaged in this shot.'",
+     "source": "owner"
+    }
+   ],
+   "reviewer": "owner",
+   "at": "2026-12-14T04:53:07Z"
+  },
+  "a142798e71e079286ae10c0f3ee475ad6f8e8c582f24b482395228658972fb3c": {
+   "key": "f01s023-10-t3-c1",
+   "kind": "clip",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "motion",
+     "detail": "owner 14 Dec 2026, part 6 2:27: 'This motion/shot needs full fresh re-roll. All the characters are broken, damaged in this shot.'",
+     "source": "owner"
+    }
+   ],
+   "reviewer": "owner",
+   "at": "2026-12-14T04:53:08Z"
+  },
+  "908ae1f16709e589f8510e468a211dcb6789834a151eb01a2269ec4c8028e513": {
+   "key": "f01s024-2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "anatomy",
+     "detail": "owner 14 Dec 2026, part 6 2:50: 'The horse is behind the card and turned back. It does not fit in reality.' (also overhead wires, off period)",
+     "source": "owner"
+    }
+   ],
+   "reviewer": "owner",
+   "at": "2026-12-14T04:53:06Z"
+  },
+  "e714960839d98fda75dc7c6ebf46183579a2c646f98d9a8afcb7cefaea59f743": {
+   "key": "f01s024-4",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "violence",
+     "detail": "owner 14 Dec 2026, part 6 2:58: 'This shot needs to be removed. It shows blood and violence and should never be allowed.'",
+     "source": "owner"
+    }
+   ],
+   "reviewer": "owner",
+   "at": "2026-12-14T04:53:05Z"
+  }
+ }
+}
