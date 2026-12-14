@@ -1,0 +1,231 @@
+{
+  "binding": {
+    "clips": {
+      "5": {
+        "frames": 241,
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+        },
+        "needs_frames": 173,
+        "source": {
+          "input_zip_sha256": "f5eb726b6a73d925ab7ccbbb4138364d6672094afa19add121b727364d118e87",
+          "job_id": "film-clips-fccfc391",
+          "kind": "film_clips",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "takes": [
+          {
+            "file": "f01s024-6.mp4",
+            "frames": 121,
+            "key": "f01s024-6",
+            "motion_gate": "recorded at import",
+            "sha256": "e3a10bc0dc97abed6488f0c2553cb5547686dc5eff8f8b92dacf92cdbffec9aa"
+          },
+          {
+            "file": "f01s024-6-c1.mp4",
+            "frames": 121,
+            "key": "f01s024-6-c1",
+            "motion_gate": "recorded at import",
+            "sha256": "a1d83230a3e1603415e141d23577127f4bde1b2cf78cdb11b49460938d08b232"
+          }
+        ]
+      }
+    },
+    "depth": {
+      "f01s024-10": {
+        "file": "f01s024-11.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "f01cdd925475089f93a277e5eaf1d4a3238977bfeda11b6a572f8d647d384c70",
+        "source": {
+          "job_id": "film-clips-fccfc391",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "f7f280c67790e5e9d6487014b6e405796ad849ac2a3486b924f57800a1a8148a"
+      },
+      "f01s024-11": {
+        "file": "f01s024-12.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "02f18c38cbf7a188f91d4151c0f649599c999bad2af4ec4cb02ae927b16953c6",
+        "source": {
+          "job_id": "film-clips-fccfc391",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "b89b5d72070dcdc11088cc34345d78eabe81c7f03838f17748c796f0247acf1d"
+      },
+      "f01s024-4": {
+        "file": "f01s024-5.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "40cd4b71761e5041cd394f2c09de86e0cddf986438438dfece0031fcf622c3da",
+        "source": {
+          "job_id": "film-clips-fccfc391",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "df8e79534db4a128cc792c571c533c872c0982c42d6fccec2a9b40805a19c8c6"
+      },
+      "f01s024-6": {
+        "file": "f01s024-7.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "6779573c72c9f85317cc95992c468a83b7060d134fd868daf6e757c18d681f50",
+        "source": {
+          "job_id": "film-clips-fccfc391",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "474cacd1b8db96409e968f2aafc74e57fb592f4818d5de11fc93291b2faca39f"
+      },
+      "f01s024-7": {
+        "file": "f01s024-8.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "68a8a5f6bf6b09efb82f67342f7edc66aed9a4796191e1129b8200ad10794738",
+        "source": {
+          "job_id": "film-clips-thakurda-depth-redo9",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "ef5ec810ae1ea232557d90cb83a8d404af4e9823448746002a0aaa11a6a1e1a0"
+      },
+      "f01s024-8": {
+        "file": "f01s024-9.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "651822ab0375c390621d0b9ed461b72d975da962c82bab74cf7c7886033e93e3",
+        "source": {
+          "job_id": "film-clips-fccfc391",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "fd2d8b440ce7a497d06d17bcb56fedc54662faaff08410f0d35c99573947cbd4"
+      },
+      "f01s024-9": {
+        "file": "f01s024-10.depth.png",
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "depth-anything/Depth-Anything-V2-Small-hf"
+        },
+        "sha256": "af2e7702054011c6a1481168be9ac79e36fefb9394fab6baa701c2b65bb9a21a",
+        "source": {
+          "job_id": "film-clips-thakurda-depth-redo",
+          "origin": "record",
+          "record": "this record",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        },
+        "still_sha256": "00318040ad8bf73cec408f6f9810c9fb3b7eb2c7a7777506bdd521a215a33453"
+      }
+    }
+  },
+  "files": {
+    "clips/f01s024-6-c1.mp4": "a1d83230a3e1603415e141d23577127f4bde1b2cf78cdb11b49460938d08b232",
+    "clips/f01s024-6.mp4": "e3a10bc0dc97abed6488f0c2553cb5547686dc5eff8f8b92dacf92cdbffec9aa",
+    "depth/f01s024-10.depth.png": "f01cdd925475089f93a277e5eaf1d4a3238977bfeda11b6a572f8d647d384c70",
+    "depth/f01s024-11.depth.png": "02f18c38cbf7a188f91d4151c0f649599c999bad2af4ec4cb02ae927b16953c6",
+    "depth/f01s024-4.depth.png": "40cd4b71761e5041cd394f2c09de86e0cddf986438438dfece0031fcf622c3da",
+    "depth/f01s024-6.depth.png": "6779573c72c9f85317cc95992c468a83b7060d134fd868daf6e757c18d681f50",
+    "depth/f01s024-7.depth.png": "68a8a5f6bf6b09efb82f67342f7edc66aed9a4796191e1129b8200ad10794738",
+    "depth/f01s024-8.depth.png": "651822ab0375c390621d0b9ed461b72d975da962c82bab74cf7c7886033e93e3",
+    "depth/f01s024-9.depth.png": "af2e7702054011c6a1481168be9ac79e36fefb9394fab6baa701c2b65bb9a21a"
+  },
+  "job": {
+    "depth_stills": {
+      "f01s024-10.png": "f7f280c67790e5e9d6487014b6e405796ad849ac2a3486b924f57800a1a8148a",
+      "f01s024-11.png": "b89b5d72070dcdc11088cc34345d78eabe81c7f03838f17748c796f0247acf1d",
+      "f01s024-4.png": "df8e79534db4a128cc792c571c533c872c0982c42d6fccec2a9b40805a19c8c6",
+      "f01s024-6.png": "474cacd1b8db96409e968f2aafc74e57fb592f4818d5de11fc93291b2faca39f",
+      "f01s024-7.png": "ef5ec810ae1ea232557d90cb83a8d404af4e9823448746002a0aaa11a6a1e1a0",
+      "f01s024-8.png": "fd2d8b440ce7a497d06d17bcb56fedc54662faaff08410f0d35c99573947cbd4",
+      "f01s024-9.png": "00318040ad8bf73cec408f6f9810c9fb3b7eb2c7a7777506bdd521a215a33453"
+    },
+    "items": [
+      {
+        "continue_from": null,
+        "height": 704,
+        "image": "f01s024-6.png",
+        "key": "f01s024-6",
+        "seed": 73424,
+        "shot": 5,
+        "source_job": "film-clips-fccfc391",
+        "width": 1280
+      },
+      {
+        "continue_from": "f01s024-6",
+        "height": 704,
+        "image": null,
+        "key": "f01s024-6-c1",
+        "seed": 73425,
+        "shot": 5,
+        "source_job": "film-clips-fccfc391",
+        "width": 1280
+      }
+    ],
+    "scene": "f01s024"
+  },
+  "job_id": "adopt-f01s024-clips-29d3870ef7",
+  "kind": "film_clips",
+  "motion_gates": {
+    "f01s024-6": {
+      "needs_review": true,
+      "notes": [
+        "difference spike at frame 9 looks like motion, not an outlier: 6.0x the median",
+        "difference spike at frame 26 looks like motion, not an outlier: 4.4x the median",
+        "difference spike at frame 34 looks like motion, not an outlier: 20.7x the median",
+        "difference spike at frame 38 looks like motion, not an outlier: 12.6x the median",
+        "difference spike at frame 42 looks like motion, not an outlier: 14.8x the median",
+        "difference spike at frame 46 looks like motion, not an outlier: 15.0x the median",
+        "difference spike at frame 50 looks like motion, not an outlier: 15.0x the median",
+        "difference spike at frame 54 looks like motion, not an outlier: 12.6x the median",
+        "difference spike at frame 58 looks like motion, not an outlier: 13.7x the median",
+        "difference spike at frame 62 looks like motion, not an outlier: 13.6x the median",
+        "difference spike at frame 66 looks like motion, not an outlier: 12.4x the median",
+        "difference spike at frame 70 looks like motion, not an outlier: 5.2x the median",
+        "difference spike at frame 74 looks like motion, not an outlier: 21.6x the median",
+        "difference spike at frame 82 looks like motion, not an outlier: 4.6x the median",
+        "difference spike at frame 86 looks like motion, not an outlier: 4.5x the median",
+        "difference spike at frame 94 looks like motion, not an outlier: 7.9x the median",
+        "difference spike at frame 98 looks like motion, not an outlier: 6.3x the median"
+      ],
+      "pass": true
+    },
+    "f01s024-6-c1": {
+      "needs_review": false,
+      "notes": [],
+      "pass": true
+    }
+  },
+  "plan_sha256": "b6e7e026e0e264ca86edc7a102a0b3d2af115290bb6c79c683ef71bfb79eb58e",
+  "scene": "f01s024",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "specs/adopt-f01s024-remove4-20261214.json",
+    "sha256": "0a6a21aa1e9d9d248417d9684562e70fc32e6387f0b6465d78202c309c54172d"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

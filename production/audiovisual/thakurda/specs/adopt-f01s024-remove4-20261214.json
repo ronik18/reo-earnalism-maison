@@ -1,0 +1,82 @@
+{
+ "scene": "f01s024",
+ "stills": {
+  "f01s024-4": {
+   "job": "stills-ed96d9b7-c4of4",
+   "file": "f01s024-5--c1.png",
+   "reason": "renumbered from f01s024-5 (owner, 14 Dec 2026: the blood-like sari shot f01s024-4 removed; later shots move up one place)"
+  },
+  "f01s024-6": {
+   "job": "stills-ed96d9b7-c4of4",
+   "file": "f01s024-7--c1.png",
+   "reason": "renumbered from f01s024-7 (owner, 14 Dec 2026: the blood-like sari shot f01s024-4 removed; later shots move up one place)"
+  },
+  "f01s024-7": {
+   "file": "../stills/retouch/f01s024-8--c1-1.png",
+   "reason": "renumbered from f01s024-8 (owner, 14 Dec 2026: the blood-like sari shot f01s024-4 removed; later shots move up one place): the film's live still is this retouch of stills-ed96d9b7-c4of4 f01s024-8--c1",
+   "from": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s024-8--c1.png"
+   }
+  },
+  "f01s024-8": {
+   "job": "stills-ed96d9b7-c4of4",
+   "file": "f01s024-9--c1.png",
+   "reason": "renumbered from f01s024-9 (owner, 14 Dec 2026: the blood-like sari shot f01s024-4 removed; later shots move up one place)"
+  },
+  "f01s024-9": {
+   "job": "stills-thakurda-continuity",
+   "file": "f01s024-10--c2.png",
+   "reason": "renumbered from f01s024-10 (owner, 14 Dec 2026: the blood-like sari shot f01s024-4 removed; later shots move up one place)"
+  },
+  "f01s024-10": {
+   "job": "stills-ed96d9b7-c4of4",
+   "file": "f01s024-11--c1.png",
+   "reason": "renumbered from f01s024-11 (owner, 14 Dec 2026: the blood-like sari shot f01s024-4 removed; later shots move up one place)"
+  },
+  "f01s024-11": {
+   "job": "stills-42efe319-c2of2",
+   "file": "f01s024-12--c3.png",
+   "reason": "renumbered from f01s024-12 (owner, 14 Dec 2026: the blood-like sari shot f01s024-4 removed; later shots move up one place)"
+  }
+ },
+ "clips": {
+  "5": {
+   "job": "film-clips-fccfc391",
+   "takes": [
+    "f01s024-6",
+    "f01s024-6-c1"
+   ]
+  }
+ },
+ "depth": {
+  "f01s024-4": {
+   "job": "film-clips-fccfc391",
+   "file": "f01s024-5.depth.png"
+  },
+  "f01s024-6": {
+   "job": "film-clips-fccfc391",
+   "file": "f01s024-7.depth.png"
+  },
+  "f01s024-7": {
+   "job": "film-clips-thakurda-depth-redo9",
+   "file": "f01s024-8.depth.png"
+  },
+  "f01s024-8": {
+   "job": "film-clips-fccfc391",
+   "file": "f01s024-9.depth.png"
+  },
+  "f01s024-9": {
+   "job": "film-clips-thakurda-depth-redo",
+   "file": "f01s024-10.depth.png"
+  },
+  "f01s024-10": {
+   "job": "film-clips-fccfc391",
+   "file": "f01s024-11.depth.png"
+  },
+  "f01s024-11": {
+   "job": "film-clips-fccfc391",
+   "file": "f01s024-12.depth.png"
+  }
+ }
+}
