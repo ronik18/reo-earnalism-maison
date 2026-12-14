@@ -576,13 +576,15 @@
       "billed_chars": 2142,
       "chars": 2142,
       "difference": 0.5014,
+      "explained_at": "2026-12-14T04:40:47+00:00",
+      "explanation": "batch 17 settled 1068 credits for 2142 billed characters (50.1%): eleven_v3 bills about half a credit per character on this plan, as batches 13-16 did",
       "job_draft": "narration-elevenlabs-4c5a4e84",
       "monthly_credits": 441650,
       "remaining": 85994,
       "reset_confirmed": false,
       "settled_at": "2026-12-14T04:19:21+00:00",
       "settled_credits": 1068.0,
-      "status": "mismatch",
+      "status": "explained",
       "takes": [
         "f01s005-t03",
         "f01s008-t02",
@@ -593,6 +595,23 @@
         "f01s015-t02",
         "f01s017-t01",
         "f01s018-t04"
+      ]
+    },
+    {
+      "at": "2026-12-14T04:40:47+00:00",
+      "batch": 18,
+      "billed_chars": 98,
+      "chars": 98,
+      "difference": 0.5,
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "monthly_credits": 441650,
+      "remaining": 84926,
+      "reset_confirmed": false,
+      "settled_at": "2026-12-14T04:41:24+00:00",
+      "settled_credits": 49.0,
+      "status": "mismatch",
+      "takes": [
+        "f01s023-t02"
       ]
     }
   ],
@@ -10319,6 +10338,48 @@
       "voice": "male-1",
       "voice_id": "2jEx4hVYePE2ZcBrZfqj",
       "words_sha256": "3327316540e5cc2ef6749ac4776f08d1d144cad74d523581125d0e6898c57b4b"
+    },
+    {
+      "at": "2026-12-14T04:40:47+00:00",
+      "batch": 18,
+      "chars": 98,
+      "credits": 49.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "3Kga09btyjiyAnbOp0DQ",
+      "generation_id": "fXAl4aLuQOZAYecSJ3RD",
+      "issued_at": "2026-12-14T04:40:56+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "89e1c463474cdb38c0ddf95398064afcb435066df99037c648863338e3f0aa2c",
+      "model": "eleven_v3",
+      "reason": "redo:owner:14 Dec 2026 'Pronunciation should be fixed everywhere from এসেচ  -> এসেছো'",
+      "redo_of": null,
+      "round": 2,
+      "script_sha256": "2e8a4611310925e88ab2e85bd757e64d903bec7b8e040cf844797e4669949d64",
+      "session_id": "LCvpBPXB7jjDiISkXsan",
+      "settings": {},
+      "settled_at": "2026-12-14T04:41:24+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "এসেচ",
+            "spoken": "এসেছো"
+          }
+        ],
+        "forms_sha256": "dd81e4f38946fd12934c75f4def9c0be21e9dc54adc811252dfded2fe1109f2c",
+        "sent_chars": 98,
+        "sent_script_sha256": "4712fdca16b11d0ddaa396db33933769362916deba71dfdfc11ed1b386fe40a9"
+      },
+      "status": "generated",
+      "take_id": "f01s023-t02",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 356773.0,
+      "voice": "female-1",
+      "voice_id": "bAflOx3qWJ0dSskWpOUH",
+      "words_sha256": "67b8b1a0e6e39d36c9ba9e1ddd17183069e3bfaa7dc8d567cf7f7455e764a14b"
     }
   ],
   "schema": "eav.eleven-ledger/1"
