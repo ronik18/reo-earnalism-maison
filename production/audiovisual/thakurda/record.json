@@ -446925,6 +446925,170 @@
       },
       "path": "jobs/stills-thakurda-batch20261214-f01s028-11/stills.ipynb",
       "sha256": "d3387b527349edd4120a275900cf9c49140ee6414f095558ee62f242737d1662"
+    },
+    {
+      "bytes": 255,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "84fe603b5e4e7b0ff06039156b040775ad019aa24d7cef184ebbf7aad4e7d9f6",
+        "job_id": "stills-thakurda-batch20261214-f01s028-11",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 20.0,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.4.0",
+          "protobuf": "7.37.0",
+          "sentencepiece": "0.2.3",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.27.1"
+        }
+      },
+      "path": "stills/stills-thakurda-batch20261214-f01s028-11/f01s028-11--c1.gate.json",
+      "sha256": "e5d59dc5f72ef73d481143e94d06bad42f5322cf84f309e2a8589816ac241ef4"
+    },
+    {
+      "bytes": 1402553,
+      "kind": "stills",
+      "meta": {
+        "input_zip_sha256": "84fe603b5e4e7b0ff06039156b040775ad019aa24d7cef184ebbf7aad4e7d9f6",
+        "job_id": "stills-thakurda-batch20261214-f01s028-11",
+        "job_kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 20.0,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.4.0",
+          "protobuf": "7.37.0",
+          "sentencepiece": "0.2.3",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.27.1"
+        }
+      },
+      "path": "stills/stills-thakurda-batch20261214-f01s028-11/f01s028-11--c1.png",
+      "sha256": "83f883d0b2e9e20fe51739dcf18c4304aa526c30b8fd483c3489b232d8452f85"
+    },
+    {
+      "bytes": 58453,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.3621333333333334,
+        "inputs_zip": "jobs/stills-thakurda-batch20261214-f01s028-11-r1/inputs.zip",
+        "job_id": "stills-thakurda-batch20261214-f01s028-11-r1",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-thakurda-batch20261214-f01s028-11-r1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-thakurda-batch20261214-f01s028-11-r1/stills.ipynb",
+      "sha256": "61f552503ec1d43709db326590493ddaaa81e0a346bd2276dbfd9a00ec21ffdf"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -488950,6 +489114,106 @@
       "at": "2026-12-14T11:33:53.058028+00:00",
       "detail": {
         "job_id": "stills-thakurda-batch20261214-f01s028-11",
+        "kind": "stills",
+        "scene": "f01s028",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T11:46:47.767629+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "stills/stills-thakurda-batch20261214-f01s028-11/f01s028-11--c1.gate.json",
+          "stills/stills-thakurda-batch20261214-f01s028-11/f01s028-11--c1.png"
+        ],
+        "input_zip_sha256": "84fe603b5e4e7b0ff06039156b040775ad019aa24d7cef184ebbf7aad4e7d9f6",
+        "job_id": "stills-thakurda-batch20261214-f01s028-11",
+        "kind": "stills",
+        "model": {
+          "gate": {
+            "error": null,
+            "intended": true,
+            "models": {
+              "dinov2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+              },
+              "face_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null,
+                "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+              },
+              "hand_landmarker": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": null
+              },
+              "owlv2": {
+                "declared_licence": "apache-2.0",
+                "licence": "apache-2.0",
+                "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+              }
+            },
+            "ran": true,
+            "refused": [],
+            "seconds": 20.0,
+            "skipped": null,
+            "thresholds": {
+              "anchor_pass": 0.55,
+              "eye_open_ear": 0.15,
+              "frontal": [
+                0.38,
+                0.62
+              ],
+              "owl_fail": 0.3,
+              "owl_possible": 0.15,
+              "per_still_s": 6,
+              "person_score": 0.2,
+              "setup_s": 300
+            },
+            "ungated": []
+          },
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "prompt_order": "house style first",
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "revision": "169573f54945f633efbe126a40a5676b4228363c",
+          "steps": 4,
+          "t5_truncated": [],
+          "transformer_precision": "bf16"
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.43.0",
+          "mediapipe": "1.4.0",
+          "protobuf": "7.37.0",
+          "sentencepiece": "0.2.3",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.27.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T11:48:13.184618+00:00",
+      "detail": {
+        "forecast_units": 1.3621333333333334,
+        "job_id": "stills-thakurda-batch20261214-f01s028-11-r1",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T11:48:13.666471+00:00",
+      "detail": {
+        "job_id": "stills-thakurda-batch20261214-f01s028-11-r1",
         "kind": "stills",
         "scene": "f01s028",
         "target": "film-01"
