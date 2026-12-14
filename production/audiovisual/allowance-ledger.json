@@ -9134,11 +9134,12 @@
       {
         "run_id": "edit-thakurda-sweep-20261214-a#1",
         "job_id": "edit-thakurda-sweep-20261214-a",
-        "usd": 12.390547583333333,
-        "seconds": 0.0,
+        "usd": 0.0,
+        "seconds": 1174.015581427,
         "at": "2026-12-14T04:36:58+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "failed",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T05:13:04.510209+00:00"
       },
       {
         "run_id": "edit-thakurda-sweep-20261214-b#1",
