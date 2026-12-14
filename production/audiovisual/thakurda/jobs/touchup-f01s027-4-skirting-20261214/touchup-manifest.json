@@ -1,0 +1,43 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-f01s027-4-skirting-20261214/f01s027-4--c1.png",
+      "candidate_sha256": "1f77f00e373cb1c56e00324645473eb48365c7e09ff1345cdd3752886631f11c",
+      "key": "f01s027-4",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      },
+      "mask": "touchup/touchup-f01s027-4-skirting-20261214/f01s027-4--mask.png",
+      "mask_sha256": "4f44ae203ba6044820a50a4a103e05f3e68f0f44996a8af0f59c0691d50bd8c2",
+      "ops": [
+        {
+          "box": [
+            1000,
+            518,
+            1240,
+            612
+          ],
+          "feather": 4,
+          "note": "wall and skirting through the old pseudo-text and its smeared fill",
+          "op": "bridge",
+          "slope": 0.1125
+        }
+      ],
+      "source": "stills/stills-ed96d9b7-c4of4/f01s027-4--c1.png",
+      "source_file": "f01s027-4--c1.png",
+      "source_job": "stills-ed96d9b7-c4of4",
+      "source_kind": "stills",
+      "source_sha256": "d077a2cbff917b2767052405263be00f40402c65dc2c43cd0fbf4fd34e4de0fa"
+    }
+  ],
+  "job_id": "touchup-f01s027-4-skirting-20261214",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "scene": "f01s027",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "ba3f7415fedab565407217e74406abe791a0c259916172883b7e8bb686c3afef",
+  "target": "film-01"
+}

@@ -1,0 +1,9 @@
+{
+ "note": "f01s027 shot 4 (14 Dec 2026): independent review of the owner's part 7 1:28 flag found a smear baked into the still on the right-hand wall and skirting, the harmonic fill of the 12 Dec lettering sweep (stills/retouch/f01s027-4--c1-1.png, region x1009 y531 219x63) over AI pseudo-text. This touch-up replaces that retouch: one bridge over the source still runs the wall and the skirting straight through along the skirting's measured slope (top edge y 556 at x 1000, y 583 at x 1240), removing the pseudo-text and leaving no smear.",
+ "scene": "f01s027",
+ "items": [
+  {"key": "f01s027-4", "source": {"job": "stills-ed96d9b7-c4of4", "file": "f01s027-4--c1.png"},
+   "ops": [{"op": "bridge", "box": [1000, 518, 1240, 612], "slope": 0.1125, "feather": 4,
+            "note": "wall and skirting through the old pseudo-text and its smeared fill"}]}
+ ]
+}

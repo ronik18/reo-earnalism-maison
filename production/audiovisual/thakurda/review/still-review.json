@@ -181,6 +181,22 @@
    "reviewer": "owner",
    "at": "2026-12-14T04:53:05Z"
   },
+  "e7db5b37cb04661cc03f713adb4ede191eec4b3740033c144c0dad87245dddfa": {
+   "key": "f01s027-4",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "motion",
+     "detail": "owner 14 Dec 2026, part 7 1:28 ('অনেকক্ষণ চুপ করিয়া বসিয়া রহিলাম—'): 'Edge of the face is broken and missing in places.' The face edge in the still is clean; the depth-parallax glide tore it. Bound to that glide's camera.",
+     "source": "owner",
+     "camera_sha256": "ebdbd962aa83c4f54a3fec63cb89963f159ad30b9ceb38c3a4cdb586e0999cc8"
+    }
+   ],
+   "reviewer": "owner",
+   "at": "2026-12-14T05:13:30Z"
+  },
   "a3e6bd83576adff88f83cb2a2f46a663e9c6c4ae32da25c2baa8ba9cfc8e1e7e": {
    "key": "f01s027-5",
    "kind": "still",
