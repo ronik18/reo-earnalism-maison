@@ -1,0 +1,14 @@
+{
+ "schema": "eav.edition-roots/1",
+ "editions": {
+  "55a3f5e3-f713-40b2-a873-942cd97bb1b7": {
+   "roots": [
+    "the-selfish-giant",
+    "selfish-giant-ref"
+   ],
+   "ruled_by": "owner",
+   "ruled_on": "2026-12-14",
+   "ruling": "Owner, 14 Dec 2026: 'Use the new selfish-giant-ref folder.' One-off exception to R26 for The Selfish Giant: the reference-v1 pilot runs in selfish-giant-ref; the legacy root the-selfish-giant stays unchanged; both share the edition's one lifetime title cap."
+  }
+ }
+}

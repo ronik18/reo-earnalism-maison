@@ -1,0 +1,78 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-giant-prime",
+      "prompt": "the Giant, an enormous man three times a grown man's height, broad shoulders, ruddy weathered face, bushy brown beard, heavy brows, coarse brown woollen tunic with a wide leather belt, great boots",
+      "seed": 81101,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328
+    },
+    {
+      "key": "anchor-giant-old",
+      "prompt": "the Giant grown very old and feeble, the same enormous man with a long snow-white beard, thin white hair, gentle tired eyes, a grey woollen shawl over a brown tunic",
+      "seed": 81102,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328
+    },
+    {
+      "key": "anchor-boy-default",
+      "prompt": "a tiny four-year-old boy with fair curly hair, bare head, pale round cheeks, an ankle-length plain white smock and small bare feet",
+      "seed": 81103,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328
+    },
+    {
+      "key": "anchor-children-default",
+      "prompt": "a small group of five Victorian village schoolchildren aged six to ten, girls in pinafores over plain dresses, boys in caps, short jackets and boots",
+      "seed": 81104,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328
+    },
+    {
+      "key": "anchor-frost-default",
+      "prompt": "the Frost, a thin silver-skinned sprite, small and child-sized, in a silver tunic, holding a fine brush",
+      "seed": 81105,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328
+    },
+    {
+      "key": "plate-garden-spring-day",
+      "prompt": "a walled English garden of the 1880s with soft green grass, twelve peach trees in pink blossom and a grey stone wall, honey-gold morning sunlight",
+      "seed": 81201,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328
+    },
+    {
+      "key": "plate-garden-winter-day",
+      "prompt": "the same walled garden in deep winter, twelve bare peach trees with frost-covered silver branches, snow over the grass, slate-blue light",
+      "seed": 81202,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328
+    },
+    {
+      "key": "plate-garden-autumn-day",
+      "prompt": "the same walled garden in autumn, twelve peach trees heavy with ripe golden peaches, honey-gold afternoon light",
+      "seed": 81203,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328
+    },
+    {
+      "key": "plate-castle-day",
+      "prompt": "a grey stone castle beside the walled garden, a dusty country road along the wall, soft diffused daylight",
+      "seed": 81204,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328
+    }
+  ]
+}

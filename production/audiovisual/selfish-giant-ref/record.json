@@ -1,0 +1,66 @@
+{
+  "artifacts": [
+    {
+      "bytes": 13627,
+      "kind": "source",
+      "meta": {
+        "revision_id": "3988156b-2eee-4839-b542-2d3b8b253307"
+      },
+      "path": "source.json",
+      "sha256": "1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf"
+    },
+    {
+      "bytes": 29635,
+      "kind": "plan",
+      "meta": {
+        "films": 1,
+        "series": false
+      },
+      "path": "plan.json",
+      "sha256": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450"
+    }
+  ],
+  "created_at": "2026-12-14T15:13:00.723585+00:00",
+  "events": [
+    {
+      "at": "2026-12-14T15:13:00.726018+00:00",
+      "detail": {
+        "audio_rights_on_maison": false,
+        "slug": "the-selfish-giant",
+        "source_kind": "maison_export"
+      },
+      "result": "ok",
+      "stage": "init"
+    },
+    {
+      "at": "2026-12-14T15:13:09.377880+00:00",
+      "detail": {
+        "films": 1,
+        "flags": [],
+        "voice": "en_tisha::story"
+      },
+      "result": "ok",
+      "stage": "plan"
+    }
+  ],
+  "ledger": "../allowance-ledger.json",
+  "pipeline": "reference-v1",
+  "schema": "earnalism.audiovisual_record.v1",
+  "source": {
+    "content_sha256": "8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "export_sha256": "1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf",
+    "language": "en",
+    "public_domain_evidence": true,
+    "revision_id": "3988156b-2eee-4839-b542-2d3b8b253307",
+    "rights": {
+      "reader": [
+        "preview",
+        "read"
+      ]
+    },
+    "state": "live"
+  },
+  "title_caps": "../title-caps.json",
+  "title_slug": "the-selfish-giant"
+}

@@ -1,0 +1,60 @@
+{
+ "anchors": [
+  {
+   "name": "giant",
+   "state": "prime",
+   "prompt": "the Giant, an enormous man three times a grown man's height, broad shoulders, ruddy weathered face, bushy brown beard, heavy brows, coarse brown woollen tunic with a wide leather belt, great boots",
+   "seed": 81101
+  },
+  {
+   "name": "giant",
+   "state": "old",
+   "prompt": "the Giant grown very old and feeble, the same enormous man with a long snow-white beard, thin white hair, gentle tired eyes, a grey woollen shawl over a brown tunic",
+   "seed": 81102
+  },
+  {
+   "name": "boy",
+   "state": "default",
+   "prompt": "a tiny four-year-old boy with fair curly hair, bare head, pale round cheeks, an ankle-length plain white smock and small bare feet",
+   "seed": 81103
+  },
+  {
+   "name": "children",
+   "state": "default",
+   "prompt": "a small group of five Victorian village schoolchildren aged six to ten, girls in pinafores over plain dresses, boys in caps, short jackets and boots",
+   "seed": 81104
+  },
+  {
+   "name": "frost",
+   "state": "default",
+   "prompt": "the Frost, a thin silver-skinned sprite, small and child-sized, in a silver tunic, holding a fine brush",
+   "seed": 81105
+  }
+ ],
+ "plates": [
+  {
+   "location": "garden",
+   "tod": "spring-day",
+   "prompt": "a walled English garden of the 1880s with soft green grass, twelve peach trees in pink blossom and a grey stone wall, honey-gold morning sunlight",
+   "seed": 81201
+  },
+  {
+   "location": "garden",
+   "tod": "winter-day",
+   "prompt": "the same walled garden in deep winter, twelve bare peach trees with frost-covered silver branches, snow over the grass, slate-blue light",
+   "seed": 81202
+  },
+  {
+   "location": "garden",
+   "tod": "autumn-day",
+   "prompt": "the same walled garden in autumn, twelve peach trees heavy with ripe golden peaches, honey-gold afternoon light",
+   "seed": 81203
+  },
+  {
+   "location": "castle",
+   "tod": "day",
+   "prompt": "a grey stone castle beside the walled garden, a dusty country road along the wall, soft diffused daylight",
+   "seed": 81204
+  }
+ ]
+}
