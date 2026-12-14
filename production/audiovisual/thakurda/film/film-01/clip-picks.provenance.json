@@ -220,6 +220,13 @@
       "decided_by": "root-autonomous",
       "previous": "f01s023-10-t2-c1",
       "value": "f01s023-10-t3-c1"
+    },
+    {
+      "at": "2026-12-14T15:30:58+00:00",
+      "decided_by": "root-autonomous",
+      "previous": "f01s023-10-t3-c1",
+      "value": null,
+      "reason": "Wan shot withdrawn: t3/t3-c1 and t4/t4-c1 were rejected for face distortion and ghosting (owner report 14 Dec; legs-r3-04-extra.json). Shot 10 is now a glide (plan-f01s023-shot10.md)."
     }
   ],
   "f01s024/6": [

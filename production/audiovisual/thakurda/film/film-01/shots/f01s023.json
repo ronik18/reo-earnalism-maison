@@ -215,20 +215,20 @@
       "n": 9,
       "start": 29.714,
       "end": 32.417,
-      "framing": "close-up",
+      "framing": "medium shot",
       "camera": {
         "move": "pull_out",
-        "zoom": -0.05,
+        "zoom": -0.03,
         "pan_x": 0.0,
         "ease": "both",
-        "zoom0": 1.17,
-        "flat": true
+        "zoom0": 1.06
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "extreme close-up of Kusum's large dark tear-filled eyes flashing with anger, lashes wet, a single bar of light across them",
+      "subject": "Kusum in her faded blue sari stands tearful before the bed facing us, the narrator in his cream panjabi in the lit doorway behind her, the dim room with one bar of light",
       "bible_refs": [
-        "kusum"
+        "kusum",
+        "narrator"
       ],
       "sound": {
         "vo": "আমার মুখের উপর সজল বিপুল কৃষ্ণচক্ষের",
@@ -242,19 +242,19 @@
       "n": 10,
       "start": 32.417,
       "end": 36.065,
-      "framing": "medium shot",
+      "framing": "close-up",
       "camera": {
         "move": "push_in",
         "zoom": 0.04,
         "pan_x": 0.0,
-        "ease": "both"
+        "ease": "both",
+        "flat": true
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kusum in her faded blue sari stands before the plank bed facing us, tear-filled eyes fixed on the narrator, fists clenched, the narrator in his cream panjabi seen from behind in the doorway, the dim room with one bar of light between them",
+      "subject": "extreme close-up of Kusum's large dark eyes flashing with anger, brows knitted, a single bar of light across them",
       "bible_refs": [
-        "kusum",
-        "narrator"
+        "kusum"
       ],
       "sound": {
         "vo": "সুতীক্ষ্ণ বিদ্যুৎ বর্ষণ করিয়া কহিল—",
@@ -268,17 +268,16 @@
       "n": 11,
       "start": 36.065,
       "end": 41.656,
-      "framing": "wide",
+      "framing": "medium shot",
       "camera": {
-        "move": "pull_out",
-        "zoom": -0.05,
+        "move": "push_in",
+        "zoom": 0.03,
         "pan_x": 0.0,
-        "ease": "both",
-        "zoom0": 1.17
+        "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kailas babu in a white jamajora coat and pagri, centred in the arched front doorway seen from the bright lane, his face in smiling three-quarter view, palms joined in a last courteous bow toward a pair-horse carriage small and far down the lane, a little dust settling behind it, the dim passage dark behind him",
+      "subject": "Kailas babu in a white jamajora coat and white pagri, standing in a lantern-lit arched doorway facing us, gentle smile, palms joined at his chest in a courteous greeting",
       "bible_refs": [
         "kailas"
       ],
@@ -291,7 +290,7 @@
       "transition_in": "cut",
       "plants": [
         7,
-        9
+        10
       ]
     },
     {
@@ -300,10 +299,11 @@
       "end": 43.865,
       "framing": "medium shot",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.05,
+        "move": "pull_out",
+        "zoom": -0.04,
         "pan_x": 0.0,
         "ease": "both",
+        "zoom0": 1.06,
         "flat": true
       },
       "motion": "glide",
@@ -409,7 +409,7 @@
     "the whitewashed room's single bar of light through a barred or shuttered window (f01s005, f01s021), now falling on Kusum",
     "the narrator's polished black pumps and cream panjabi (f01s003-f01s004), now stopped at a threshold"
   ],
-  "fidelity": "Checked against the scene text, f01s022 (the narrator hidden in a side room, shaking with suppressed laughter; the chouki left bare) and f01s024 (the laughter gone, the narrator slips out in shame, the carriage still small and far in the lane): Kusum is the bible's grown young woman in her plain faded blue sari (calm anchor not used: she is tearful throughout), shown from behind, in close-ups and in dignified medium shots only; the narrator in his cream panjabi, white dhoti and pumps, drawn from behind in the Wan shot so his face stays out of that prompt; the grandfather appears once, front-facing and smiling in his jamajora and pagri (bible formal dress, widened to f01s023), bowing to the carriage that is a speck down the lane, as in f01s024's carriage shot (he knows nothing); the speck carriage is not sounded; the inner room is the bible's: plank bed, shuttered window with one bar of light, plain wall; midday outside, dim shuttered light inside. Review fixes applied: Wan shot 9 restated so the first frame already holds Kusum facing the narrator (actions: chin lift and one step; fierce speech with one arm lifted), 1280x704 for face and hands; shot 6 rewritten as a still-safe risen pose with a tilt-up (pan_y) carrying the rise; sobbing added to shot 3 as a J-cut; shot 4 a hand-and-mat detail; shot 7 mouth open; shot 11 a back view of the narrator, hand to ribs (calls back to shot 1), leaving the face close-up to f01s024 shot 1; shot 13 a standing back view at the window (differs from f01s024's seated Kusum); shot 14 pumps and dhoti hem on the threshold, with the soft sobbing carried into it and on into f01s024's first shot; lane ambience dropped (no flicker); peak plants the spring (shot 7) and the eyes (shot 9). Peak: peaks.json names the spring-up beat (23-36 s, 43-67% of the rebuilt 53.72 s take), which lies before R3's 70-85% window and is spoken at 23.0-25.3 s (43-47%), so the springing up is a glide (shot 6) and the Wan peak shot holds the turn of her eyes and her first words (32.4-39.6 s, peak 38.3 s = 71.3%, on her outburst 'আমার দাদামশায় তোমাদের কি'; moved from 37.4 s by root, 14 Dec 2026, review/remap-20261214/plan-review.md, because 37.4 s fell to 69.6% on the rebuilt take); the owner may wish to amend peaks.json to the accusation beat. The peak sits about 5.9 s into a 7.15 s Wan shot, possibly near the clip-1/clip-2 seam. R1: the first stretch (0.85-7.69 s) is cut in two at the measured pause 3.362-3.534 s (-38 dB 0.132 s) on breath_min 0.13 s (root, 14 Dec 2026, plan-review.md; the owner's 5 Dec 2026 grant of 0.15 s was on the old take): shot 1 the narrator bursting out of a side room's half-open door, hand to his ribs, cool shade; shot 2 hurrying down the whitewashed passage toward the bright far doorway. The cut sits between \"unable to hold on any longer\" and \"I ran\"; the word position inside the first row was estimated at an even rate, so the pictures may sit up to about 1 s off their words. Soft sobbing is Kusum's visible weeping; the narrator's laughter is not sounded (his own voice is the narration). Root, 14 Dec 2026 (after the owner's ghost report): Wan shot 10 is withdrawn. Both takes were rejected: t3-c1 in the master turns the narrator into a grinning distorted face at frames 25-53, and t4 ghosts Kusum's face at frames 10-11. Shot 10 is now a gentle push-in glide over the reviewed still (Kusum facing us before the plank bed, the narrator in the doorway). It holds beat 11 only, 32.42-36.06 s. R1 caps a glide at 6 s, so the accusation beats 12-13 move to shot 11, Kailas's courteous bow: the deceived grandfather appears as she asks what he has done to them. The peak (38.3 s, 71%) and its plants (7, 9) move with those beats to shot 11, now 36.06-41.66 s, 5.6 s.",
+  "fidelity": "Checked against the scene text, f01s022 (the narrator hidden in a side room, shaking with suppressed laughter; the chouki left bare) and f01s024 (the laughter gone, the narrator slips out in shame, the carriage still small and far in the lane): Kusum is the bible's grown young woman in her plain faded blue sari (calm anchor not used: she is tearful throughout), shown from behind, in close-ups and in dignified medium shots only; the narrator in his cream panjabi, white dhoti and pumps; the grandfather appears once, front-facing and smiling in his jamajora and pagri (bible formal dress, widened to f01s023), bowing to the carriage that is a speck down the lane, as in f01s024's carriage shot (he knows nothing); the speck carriage is not sounded; the inner room is the bible's: plank bed, shuttered window with one bar of light, plain wall; midday outside, dim shuttered light inside. Review fixes applied: shot 6 rewritten as a still-safe risen pose with a tilt-up (pan_y) carrying the rise; sobbing added to shot 3 as a J-cut; shot 4 a hand-and-mat detail; shot 7 mouth open; shot 11 a back view of the narrator, hand to ribs (calls back to shot 1), leaving the face close-up to f01s024 shot 1; shot 13 a standing back view at the window (differs from f01s024's seated Kusum); shot 14 pumps and dhoti hem on the threshold, with the soft sobbing carried into it and on into f01s024's first shot; lane ambience dropped (no flicker); peak plants the spring (shot 7) and the eyes (shot 9). Peak: peaks.json names the spring-up beat (23-36 s, 43-67% of the rebuilt 53.72 s take), which lies before R3's 70-85% window and is spoken at 23.0-25.3 s (43-47%), so the springing up is a glide (shot 6) and the peak sits on her accusation (peak 38.3 s = 71.3%, on her outburst 'আমার দাদামশায় তোমাদের কি'; moved from 37.4 s by root, 14 Dec 2026, review/remap-20261214/plan-review.md, because 37.4 s fell to 69.6% on the rebuilt take); the owner may wish to amend peaks.json to the accusation beat. R1: the first stretch (0.85-7.69 s) is cut in two at the measured pause 3.362-3.534 s (-38 dB 0.132 s) on breath_min 0.13 s (root, 14 Dec 2026, plan-review.md; the owner's 5 Dec 2026 grant of 0.15 s was on the old take): shot 1 the narrator bursting out of a side room's half-open door, hand to his ribs, cool shade; shot 2 hurrying down the whitewashed passage toward the bright far doorway. The cut sits between \"unable to hold on any longer\" and \"I ran\"; the word position inside the first row was estimated at an even rate, so the pictures may sit up to about 1 s off their words. Soft sobbing is Kusum's visible weeping; the narrator's laughter is not sounded (his own voice is the narration). Root, 14 Dec 2026 (after the owner's ghost report): the Wan shot is withdrawn, because both takes were rejected (t3-c1 in the master turns the narrator into a grinning distorted face at frames 25-53; t4 ghosts Kusum's face at frames 10-11). The scene now has no Wan shot. R1 caps a glide at 6 s, so the old 7.15 s shot is split at the pause after 'কহিল—' (36.06 s), and the independent plan review (review/batch-20261214-canon/plan-f01s023-shot10.md, option A2, no spend) is applied. Shot 9 (beat 10, 'আমার মুখের উপর সজল বিপুল কৃষ্ণচক্ষের') is the two-shot still: Kusum tearful before the bed, the narrator in the doorway. Shot 10 (beat 11, 'সুতীক্ষ্ণ বিদ্যুৎ বর্ষণ করিয়া কহিল—') is the angry close-up of her eyes. Shot 11 (beats 12-14, her accusation) is Kailas's courteous bow, the deceived grandfather shown as she asks what he has done to them. It carries the peak (38.3 s, 71.3%), planted by shots 7 and 10.",
   "breath_min": {
     "seconds": 0.13,
     "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 3.362-3.534 s inside unpunctuated clauses, measured on voice/f01s023.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."

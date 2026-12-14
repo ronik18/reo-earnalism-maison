@@ -1,0 +1,14 @@
+{
+ "scene": "f01s023",
+ "note": "14 Dec 2026, after the shot-10 plan change (Wan withdrawn, reviewed option A2). Shot 9 (beat 10) takes the two-shot still. Shot 10 (beat 11) takes the angry eye close-up that was shot 9's still. Shot 5 takes the round-3 pick.",
+ "stills": {
+  "f01s023-5": {"job": "edit-thakurda-batch-20261214-r3-03", "file": "f01s023-5--c2.png"},
+  "f01s023-9": {"file": "../clip-sources/f01s023-10-r2.png",
+                "from": {"job": "edit-thakurda-batch-20261214-r2-05", "file": "f01s023-10--c2.png"},
+                "reason": "Reviewed pick edit-thakurda-batch-20261214-r2-05 c2 for f01s023-10 (legs-r2-03-05.json: the requested edit was done cleanly). The CPU (OpenCV TELEA) inpaint removed the glyph in the wall frame (box 306,152-335,247). The black strips were cropped (26,15-1318,753) and the image Lanczos-scaled back to 1344x768. It moves to shot 9 under reviewed plan option A2 (review/batch-20261214-canon/plan-f01s023-shot10.md)."},
+  "f01s023-10": {"job": "edit-thakurda-batch-20261214-r2-05", "file": "f01s023-9--c1.png"}
+ },
+ "depth": {
+  "f01s023-9": {"job": "film-clips-thakurda-f01s023-10-t4", "file": "f01s023-10-r2.depth.png"}
+ }
+}
