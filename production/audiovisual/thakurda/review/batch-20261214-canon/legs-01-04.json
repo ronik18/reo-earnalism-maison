@@ -1,0 +1,778 @@
+{
+ "schema": "eav.batch-canon-review/1",
+ "reviewer": "independent still review (read-only)",
+ "date": "2026-12-14",
+ "legs": [
+  "edit-thakurda-batch-20261214-01",
+  "edit-thakurda-batch-20261214-02",
+  "edit-thakurda-batch-20261214-03",
+  "edit-thakurda-batch-20261214-04"
+ ],
+ "protocol": "skills/earnalism-audiovisual/references/anomaly-review.md",
+ "coordinates": "x0-x1 x y0-y1 in the 1344x768 still",
+ "pick_semantics": "pick = candidate to adopt in place of the source; rerequest = smallest follow-up still needed (null when the pick ships as is). A pick with a rerequest is an improvement that is not yet shippable.",
+ "items": [
+  {
+   "key": "f01s016-1",
+   "job": "edit-thakurda-batch-20261214-01",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "pass",
+     "defects": [
+      "moustache and clean chin done; head given the canon bald crown with white side hair (decision 355 / owner note A3) although the instruction said keep the hair: accepted as canon-correct",
+      "gaze moved from the cloth in his hands to the viewer, eyes wider (face 380-560 x 60-300); still a kind smile and allowed by the shot text, noted",
+      "inherited, not this fix: Kusum wears a white sari with green border (bible: faded blue sari); Kailas's raised left hand is half hidden in the cloth (590-650 x 410-500), fingertips only"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "moustache and clean chin done but the full tousled white head of hair stays (off canon bald crown, owner note A3)",
+      "new heavy red cheek blush and bulging eyes (400-500 x 150-230), stronger than the reference look"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": null,
+   "confidence": "medium",
+   "notes": "The only candidate that reaches the canon head; Kusum's sari colour is a standing source problem for the shot, not for this edit."
+  },
+  {
+   "key": "f01s016-5",
+   "job": "edit-thakurda-batch-20261214-01",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "Rerun the moustache/chin edit on stills-thakurda-identity-redo/f01s016-5--c1 WITHOUT the reference image (text only: full white moustache, smooth clean-shaven chin, remove the white goatee), or as a masked touchup on the mouth and chin box (390-530 x 270-380) only.",
+   "confidence": "high",
+   "notes": "Source also has Kailas holding the tray and Kusum with joined palms (shot: Kusum holds the tray, Kailas joins palms); not part of this fix."
+  },
+  {
+   "key": "f01s016-8",
+   "job": "edit-thakurda-batch-20261214-01",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone; the profile pose and the window-gazing composition are lost, chair left empty"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "pass",
+     "defects": [
+      "grey goatee removed, chin clean; full white moustache in profile; eyebrows turned white; side hair whitened and the receding crown kept; profile, smile, chair, window light and clasped hands unchanged",
+      "inherited, not this fix: grey shirt (bible white mirzai); clasped hands at 720-900 x 600-700 show 4 fingertips and a hidden thumb, same as source"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": null,
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s016-11",
+   "job": "edit-thakurda-batch-20261214-01",
+   "instruction": "Remove hand and stick behind left shoulder; keep face, beard, kurta, shawl",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "hand and stick removed cleanly, doorway edge and wall restored",
+      "face skin lightened to a paler orange and the beard made whiter and bulkier (560-760 x 300-470): identity drift",
+      "identity off canon (inherited and kept by the instruction): full beard, no moustache, full white hair (bible: smooth clean-shaven chin, white moustache)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "hand and stick removed, but the dark brown shawl is redrawn as a scarf wrapped round the neck (380-850 x 450-768): costume changed",
+      "mouth now open in a toothy grin (650-760 x 330-380)"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "review",
+     "defects": [
+      "hand and stick removed cleanly; skin tone and shawl kept",
+      "a thin grey moustache added over the beard (590-760 x 330-370): unrequested",
+      "identity off canon as in c1 (beard, full hair)"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "Use c3 as the new source and give Kailas the canon head with the f01s005-4 reference: smooth bald crown with short white side hair, full white moustache, clean-shaven chin with no beard; keep his smile, eyes, kurta, brown shawl, doorway and light.",
+   "confidence": "high",
+   "notes": "The fix itself is done in c1 and c3, but the instruction kept an off-canon beard; the still cannot ship as Kailas."
+  },
+  {
+   "key": "f01s017-3",
+   "job": "edit-thakurda-batch-20261214-01",
+   "instruction": "Remove the extra raised hand; two hands hold the red book",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "extra hand removed; book held by two hands on both sides, both joined to the sleeves; 4 fingers + hidden thumb each side, plausible; face, moustache, chair, lamps, safe kept",
+      "inherited pseudo-lettering ('NW DRUK...') faintly painted on the dark blue wall seen through the doorway (840-930 x 350-420), present in source and every candidate",
+      "inherited: narrator has a heavy handlebar moustache and grey kurta (bible: thin moustache, cream panjabi)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "only one hand (right, on the right page edge) is visible; the left hand is gone and nothing supports the left cover (560-640 x 470-640)",
+      "same faint wall lettering"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "fail",
+     "defects": [
+      "only one hand (under the book) is visible; the right hand is missing from the right sleeve (900-1000 x 580-660)",
+      "shawl re-draped over both shoulders",
+      "same faint wall lettering"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": "On c1, erase the faint pseudo-letters on the dark blue wall through the doorway (840-930 x 350-420) so the wall is plain; keep everything else.",
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s017-6",
+   "job": "edit-thakurda-batch-20261214-01",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "moustache drawn as one flat cream blob; goatee replaced by a flat yellow-tan patch with no shading across the lower face and jaw (630-740 x 300-380): mask-like seam",
+      "full hair kept (off canon crown)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "canon bald crown, white side hair, feathered white moustache, clean chin: the requested head is reached",
+      "lower face and jaw painted in a flatter, yellower tan than the cheeks and forehead: visible colour seam just under the cheekbones (640-740 x 330-390)",
+      "red cheek blush added",
+      "inherited: only one hand visible in the clasp at the waist (650-760 x 520-610), the other hidden in the sleeve; shot asks for folded hands greeting a neighbour"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "On c2, repaint the chin and jaw in the same skin tone and shading as the cheeks and forehead so no colour seam remains; keep the moustache, head, clothes, lane and light.",
+   "confidence": "medium",
+   "notes": null
+  },
+  {
+   "key": "f01s018-1",
+   "job": "edit-thakurda-batch-20261214-01",
+   "instruction": "Remove the knee and dark trousers at bottom right; show chair arm and floor",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "knee and trousers removed, but the carved chair arm at bottom right is also gone, replaced by plain floor and sheet (1150-1344 x 600-768); frame slightly re-composed",
+      "inherited pseudo-letter carving on the round basket rim at left (30-150 x 490-545)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "knee and trousers removed; carved chair arm and a chair leg kept at bottom right; hookah, sheet, window and smoke unchanged",
+      "inherited pseudo-letter carving on the round basket rim at left (30-150 x 490-545)"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "On c2, replace the letter-like carving on the round basket rim at left (30-150 x 490-545) with a plain band; keep everything else.",
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s018-4",
+   "job": "edit-thakurda-batch-20261214-02",
+   "instruction": "Remove the second stick and clasped hands; one hand on one stick",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "second stick and clasped hands removed, but a western shirt collar and black necktie appear on the coat front (820-950 x 470-620): costume changed, off bible chapkan"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "both sticks removed: the remaining fist floats at lower left with no stick in it (200-360 x 600-768)"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "pass",
+     "defects": [
+      "one stick in one right hand at left; clasped hands and second stick gone; coat front plain black with a high collar (chapkan-like); face, spectacles, side hair, ear stud and lane kept",
+      "inherited note: spectacles are thick black rims (bible: small steel-rimmed); this still is the deputy anchor"
+     ]
+    }
+   ],
+   "pick": "c3",
+   "rerequest": null,
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s018-8",
+   "job": "edit-thakurda-batch-20261214-02",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "white goatee removed, chin clean; moustache kept with its drooping wisps; interlaced hands, white kurta and doorway kept",
+      "full white head of hair kept (off canon bald crown, owner note A3)",
+      "left wall re-lit as a bright pillar (0-170 x 0-768)",
+      "inherited: dark choker cord with a pendant at the throat (bible has no jewellery); interlaced fingers (600-840 x 420-680) count cannot be verified at this size, same as source"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone inside the source's dark doorway"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": "On c1, give Kailas the canon head (ref f01s005-4): smooth bald crown with short white side hair, keeping the moustache, clean chin, smile, hands and room.",
+   "confidence": "medium",
+   "notes": null
+  },
+  {
+   "key": "f01s018-9",
+   "job": "edit-thakurda-batch-20261214-02",
+   "instruction": "Remove the floating cane; Kailas moustache and clean chin",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "floating cane removed, lane clean; moustache added",
+      "moustache ends droop into tufts beside the mouth toward the chin (380-440 x 290-330)",
+      "tousled full hair kept (off canon crown)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "floating cane removed; neat white moustache, clean chin",
+      "hair restyled to neat combed white hair (bible text: short neat white hair; still not the canon bald crown)"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "Shot-level, not this fix: the stout man is not the bible deputy (he has a full black beard and a black cap; bible: bald crown, grey side-whiskers, round steel-rimmed spectacles, clean-shaven chin, black chapkan) and the shot needs him nodding on his cane. Re-request on c2: redraw him as the deputy anchor with his cane planted in his hand.",
+   "confidence": "medium",
+   "notes": "Kailas also wears a grey collared shirt with a red sash (bible white mirzai)."
+  },
+  {
+   "key": "f01s018-10",
+   "job": "edit-thakurda-batch-20261214-02",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "grey goatee removed, chin clean; large white moustache added",
+      "the sly smile is lost: mouth now flat under the moustache (430-560 x 280-330); shot asks for eager bright eyes",
+      "black eyebrows and full tousled hair kept (off canon)",
+      "inherited: a two-fingered hand reaches across the black coat at the bottom edge (300-720 x 640-768): only two long fingers, rest cut by the frame"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": "On c1, remove the two-fingered hand at the bottom (300-720 x 640-768) so the black coat and Kailas's sleeve show there, and give Kailas the canon bald crown with a gentle eager smile under the moustache.",
+   "confidence": "medium",
+   "notes": "Deputy here has no spectacles and black side hair (off bible); inherited."
+  },
+  {
+   "key": "f01s018-11",
+   "job": "edit-thakurda-batch-20261214-02",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "full white moustache added; chin already clean, kept; face, cap, lane kept",
+      "skin tone lifted from deep brown to orange-brown across the face",
+      "inherited: khaki cap over the crown (not in bible), black eyebrows; background man walking in a blue shirt and trousers (490-560 x 350-510) reads modern"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "On c2, remove the small walking man in the blue shirt and trousers from the lane (490-560 x 350-510) so the lane is empty there; keep everything else.",
+   "confidence": "medium",
+   "notes": null
+  },
+  {
+   "key": "f01s018-13",
+   "job": "edit-thakurda-batch-20261214-02",
+   "instruction": "Remove the bare arm on the door frame; Kailas moustache and clean chin",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "bare arm and hand removed, door frame and lane restored; beard removed, chin clean; full white moustache, white eyebrows; shawl and kurta kept",
+      "full white hair kept (off canon crown)",
+      "inherited: two small passers-by in shirts and trousers in the lane (770-950 x 520-700), the yellow-shirted one reads modern"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "On c2, remove the two small passers-by in the lane (770-950 x 520-700) so the sunlit lane is empty; keep everything else.",
+   "confidence": "medium",
+   "notes": null
+  },
+  {
+   "key": "f01s018-14",
+   "job": "edit-thakurda-batch-20261214-02",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "moustache added, chin clean, eyebrows white (canon), receding crown kept; pose, deputy, door and roofs kept",
+      "light red cheek blush added",
+      "inherited: an antenna-like rod and thin poles stick out from the balcony at top right (1040-1100 x 330-370 and 1150-1200 x 430)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "moustache added, chin clean; black eyebrows kept; hair re-drawn as a fuller rounded white mass",
+      "same inherited antenna-like rod"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": "On c1, remove the antenna-like rod and the thin poles from the balcony edges at top right (1040-1200 x 320-440); keep everything else.",
+   "confidence": "medium",
+   "notes": "Kailas in a grey shirt and waistcoat, deputy from behind in a grey shirt: off bible costume, inherited."
+  },
+  {
+   "key": "f01s018-18",
+   "job": "edit-thakurda-batch-20261214-03",
+   "instruction": "Remove the two motor scooters from the lane",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "both scooters removed, lane paved; frame re-composed (door and arch shifted about 20 px)",
+      "inherited overhead wires inside the arch (430-750 x 30-150): period lexicon has no wires"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "both scooters removed; framing matches the source; door, balconies, bell-shaped post and light kept",
+      "inherited overhead wires inside the arch (430-750 x 30-150)"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "On c2, remove the overhead wires crossing the arch (430-750 x 30-150) so only sky shows; keep everything else.",
+   "confidence": "high",
+   "notes": "Shot also asks for a pair of old pumps on the threshold; none in source or candidates."
+  },
+  {
+   "key": "f01s019-1",
+   "job": "edit-thakurda-batch-20261214-03",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "beard removed, moustache added; white side hair, full white top",
+      "whole frame shifted left about 20 px",
+      "inherited fingerless mitten hands at the crossed arms (730-1000 x 600-768)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "beard removed, chin clean, full white moustache; bald crown with white side hair (canon); framing matches source",
+      "inherited: Kailas's hands at the crossed arms are fingerless mitten shapes (730-1000 x 600-768)",
+      "inherited: narrator in a green collared shirt, no moustache (bible: cream panjabi, thin moustache)"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "On c2, redraw Kailas's hands at his crossed arms (730-1000 x 600-768) tucked fully inside the sleeves so no fingerless hand shapes remain; keep everything else.",
+   "confidence": "medium",
+   "notes": null
+  },
+  {
+   "key": "f01s019-2",
+   "job": "edit-thakurda-batch-20261214-03",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "Rerun on stills-ed96d9b7-c3of4/f01s019-2--c1 without the reference image (text only: full white moustache over the upper lip, chin stays clean), or as a masked touchup on the mouth box (560-830 x 380-560).",
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s019-5",
+   "job": "edit-thakurda-batch-20261214-03",
+   "instruction": "Remove car, telescope pole and wires; low old rooftops on the horizon",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "car, pole and wires removed; tall buildings replaced by low hazy rooftops; drying cloth kept",
+      "a second telescope-like pipe remains on the far roof top left (200-260 x 70-115)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "car, pole, wires and the far pipe all removed; low hazy rooftops; door, box and light kept",
+      "drying cloth recoloured from beige to white (360-480 x 230-350): minor, still a cotton cloth",
+      "inherited: a loose brown cable/rope lies on the roof at bottom left (0-200 x 560-680) and reads as a wire"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "On c2, remove the loose brown cable/rope on the roof at bottom left (0-200 x 560-680) so the roof is plain; keep everything else.",
+   "confidence": "medium",
+   "notes": null
+  },
+  {
+   "key": "f01s019-6",
+   "job": "edit-thakurda-batch-20261214-03",
+   "instruction": "Turn the young man's head to be seen from behind",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "head seen from behind, but enlarged and re-framed so the crown is cut by the top letterbox (560-900 x 50-330); shoulders widened"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "pass",
+     "defects": [
+      "back of the head with natural black hair and both ears, sits on the neck and shoulders; framing, Kailas, round window grille and room match the source",
+      "inherited note: Kailas's moustache and eyebrows are grey (bible white moustache); he grins rather than looks startled"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "review",
+     "defects": [
+      "back of head drawn as a flat, untextured black bell shape (600-960 x 50-350); frame shifted"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": null,
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s019-7",
+   "job": "edit-thakurda-batch-20261214-03",
+   "instruction": "One horse in front of the carriage pulling it away; remove the looking-back head",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "the looking-back head is gone, but the new horse stands between the camera and the carriage, its rump and tail in the foreground and the shafts running toward the camera (500-900 x 260-768): the horse is behind the carriage, the opposite of the instruction and of the negative 'horse behind carriage'"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "same geometry as c1: horse rump in the foreground, carriage beyond it, reins running toward the camera",
+      "horse's head/mane covers the carriage back window"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "fail",
+     "defects": [
+      "same geometry as c1: horse between camera and carriage"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "On the source, remove the horse head and the foreground hood entirely and show only the carriage's back with its window and passenger nearest us; add just the tips of two horse ears and the top of one horse's head above the far side of the carriage roof, facing away. Or re-plan the shot to the front view the shot file asks for.",
+   "confidence": "high",
+   "notes": "Shot file f01s019 shot 7 asks for a pair-horse carriage seen from the front; the edit instruction asks for a rear view. Root should reconcile."
+  },
+  {
+   "key": "f01s019-8",
+   "job": "edit-thakurda-batch-20261214-04",
+   "instruction": "Remove the headless figure in front of the doorway",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "headless figure removed, door and wall restored",
+      "the two men on the right re-posed and shifted; the black-bearded man's grey hair turned black (980-1080 x 260-380): identity change"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "pass",
+     "defects": [
+      "headless figure removed; dark door and frame restored; both men on the right, the foreground old man, faces, clothes and light match the source; no stray limb",
+      "inherited note: overhead wires (kept by the instruction; the period lexicon has none) at 900-1344 x 0-250"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "review",
+     "defects": [
+      "headless figure removed; the middle man's left shoulder is clipped against the door edge and the two men shifted slightly right"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": "Optional, period canon: on c2, remove the overhead wires in the bright lane at top right (900-1344 x 0-250); the instruction asked to keep them.",
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s019-10",
+   "job": "edit-thakurda-batch-20261214-04",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "Rerun on stills-ed96d9b7-c3of4/f01s019-10--c1 without the reference image (text only: full white moustache under the nose, chin stays clean), or as a masked touchup on the mouth box (480-840 x 400-620).",
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s019-11",
+   "job": "edit-thakurda-batch-20261214-04",
+   "instruction": "Canon head: bald crown, clean white side hair, white moustache, clean chin",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "canon head reached; but the kurta's buttons and placket are removed and the front is a plain smock (700-1000 x 360-768): costume changed"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "pass",
+     "defects": [
+      "bald crown with short white side hair in one clean outline, full white moustache, clean chin; smile, eyes, ears, buttoned kurta with pocket, room, picture, shelf, pot, table, orange blind and light kept; kurta lightened toward the bible white"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "fail",
+     "defects": [
+      "whitewashed wall turned blue-grey across the whole room (0-1100 x 0-768): light and room colour changed"
+     ]
+    }
+   ],
+   "pick": "c2",
+   "rerequest": null,
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s019-14",
+   "job": "edit-thakurda-batch-20261214-04",
+   "instruction": "White mirzai and dhoti instead of grey shirt/belt/trousers; moustache and clean chin",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "review",
+     "defects": [
+      "grey shirt, belt and trousers replaced by a white jacket and white dhoti with a beige border; moustache white, chin clean, bald crown with white hair at the back",
+      "inherited: the hand on the chest has fused fingers (230-300 x 300-420): a thumb and a single block of fingers"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "review",
+     "defects": [
+      "white jacket and dhoti; bald crown, white side hair, moustache, clean chin",
+      "same fused-finger hand on the chest, drawn even more mitten-like"
+     ]
+    },
+    {
+     "c": "c3",
+     "verdict": "fail",
+     "defects": [
+      "an extra seated Kailas-like man in white with a maroon sash added at right (750-1344 x 120-768)",
+      "the bowing man keeps a grey moustache patch"
+     ]
+    }
+   ],
+   "pick": "c1",
+   "rerequest": "On c1, redraw the bowing man's hands as two palms joined before his chest with five separate fingers each (shot text), or one hand with five clear fingers; keep everything else.",
+   "confidence": "medium",
+   "notes": null
+  },
+  {
+   "key": "f01s019-16",
+   "job": "edit-thakurda-batch-20261214-04",
+   "instruction": "Kailas: full white moustache, clean chin; change nothing else",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "whole frame replaced by the reference picture edit-thakurda-ownerfix-20261212/f01s005-4--c1 (seated man in tan shirt and maroon sash on an orange divan, carved side table, pots): the source scene, pose, costume and every other person are gone"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "Rerun on stills-ed96d9b7-c3of4/f01s019-16--c1 without the reference image (text only: full white moustache under the nose, chin stays clean), or as a masked touchup on the mouth box (500-800 x 340-480).",
+   "confidence": "high",
+   "notes": null
+  },
+  {
+   "key": "f01s019-18",
+   "job": "edit-thakurda-batch-20261214-04",
+   "instruction": "Remove the orange bucket and cane; Kailas moustache and clean chin",
+   "candidates": [
+    {
+     "c": "c1",
+     "verdict": "fail",
+     "defects": [
+      "bucket and cane removed and a moustache added, but the white chin beard stays under it (590-660 x 340-380)",
+      "new anomaly: a black beard patch appears on the narrator's jaw seen from behind (540-570 x 220-300), off bible clean-shaven",
+      "frame re-composed (figures larger)"
+     ]
+    },
+    {
+     "c": "c2",
+     "verdict": "fail",
+     "defects": [
+      "bucket and cane removed; moustache added, but the white chin beard remains below it (600-660 x 360-395): clean chin not achieved",
+      "inherited: letter-like scratches '!?' and '&' on the left wall (20-60 x 280-480) and at 230-245 x 270-330"
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": "On c2, remove the white chin beard so Kailas has a smooth clean-shaven chin under the moustache, and erase the letter-like scratches on the left wall (20-60 x 280-480, 230-245 x 270-330); keep everything else.",
+   "confidence": "high",
+   "notes": null
+  }
+ ]
+}
