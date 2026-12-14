@@ -2,6 +2,7 @@
 
   python manage.py market_pass ensure --market US|GB --by <staff email>
   python manage.py market_pass status --market US|GB
+  python manage.py market_pass approve-merchant --market US|GB --by <staff email>   (live Paddle only)
   python manage.py market_pass activate --market US|GB --by <staff email>
 """
 from django.contrib.auth import get_user_model
@@ -16,7 +17,7 @@ class Command(BaseCommand):
     help = 'Create, inspect or activate the US/GB Pass plans (audited).'
 
     def add_arguments(self, parser):
-        parser.add_argument('action', choices=['ensure', 'status', 'activate'])
+        parser.add_argument('action', choices=['ensure', 'status', 'approve-merchant', 'activate'])
         parser.add_argument('--market', required=True, choices=['US', 'GB'])
         parser.add_argument('--by')
 
@@ -36,6 +37,9 @@ class Command(BaseCommand):
             if action == 'ensure':
                 plans = market_pass.ensure_market_plans(actor, market)
                 self.stdout.write(f'{market} Pass plans ready: ' + ', '.join(f'{p.offer.code} v{p.offer.version}' for p in plans.values()))
+            elif action == 'approve-merchant':
+                market_pass.approve_market_merchant(actor, market)
+                self.stdout.write(f'{market} Pass plans merchant-approved')
             else:
                 market_pass.activate_market_plans(actor, market)
                 self.stdout.write(f'{market} Pass plans activated')

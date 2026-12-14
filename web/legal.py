@@ -106,3 +106,42 @@ def terms(request, locale):return _notice(request,locale,'terms',TERMS)
 
 @require_GET
 def contact(request, locale):return _notice(request,locale,'contact',[])
+
+
+def _money(currency, minor):
+    whole, cents = divmod(minor, 100)
+    return f'{currency} {whole}' if not cents else f'{currency} {whole}.{cents:02d}'
+
+
+def pass_price_lines():
+    """Public Pass price list, read from the same specs that create the offers, so the site always matches the
+    provider catalogs (India: Razorpay; US/UK: Paddle price ids configured for these amounts)."""
+    from billing.founding import SPECS as INDIA
+    from billing.market_pass import SPECS as MARKET
+    lines = [f"India: {_money('INR', INDIA['month']['price_minor'])} for one month or {_money('INR', INDIA['year']['price_minor'])} for one year, prepaid, no automatic renewal; GST not charged (supplier not registered)."]
+    for market, name, tax in (('US', 'United States', 'sales tax added at checkout where it applies'), ('GB', 'United Kingdom', 'VAT included')):
+        month = next(s for s in MARKET.values() if s['market'] == market and s['unit'] == 'month')
+        year = next(s for s in MARKET.values() if s['market'] == market and s['unit'] == 'year')
+        cur = 'USD' if market == 'US' else 'GBP'
+        lines.append(f"{name}: {_money(cur, month['price_minor'])} per month or {_money(cur, year['price_minor'])} per year, renewing automatically until cancelled; {tax}.")
+    return lines
+
+
+REFUNDS = [
+ ('What the Pass is', 'The Earnalism Pass adds narrated audio (Play story) to the free reading library. Reading stays free. Prices: {prices}'),
+ ('United States and United Kingdom', 'In the United States and the United Kingdom, Paddle.com is the merchant of record and handles your payment, invoice and refunds under Paddle\u2019s buyer terms (paddle.com/legal/checkout-buyer-terms). You can ask for a full refund within 14 days of a purchase or a renewal, without giving a reason. To ask, reply to your Paddle receipt email, use paddle.net, or write to sales@reoenterprise.org. Refunds go back to the original payment method.'),
+ ('India', 'In India, Reo Enterprise sells the Pass as a prepaid month or year through Razorpay. It does not renew automatically. To ask for a refund, sign in and choose Request refund review for the purchase in your account, or write to sales@reoenterprise.org with the email address on your account. Each request is reviewed and answered; an approved refund goes back to the original payment method through Razorpay, and a full refund ends the Pass access it paid for.'),
+ ('Cancelling', 'US and UK subscriptions can be cancelled at any time from your account (Review cancellation, then Confirm cancellation request). Access continues to the end of the period already paid and no further payment is taken. India Passes do not renew, so there is nothing to cancel.'),
+ ('Your rights', 'This policy does not limit any refund or cancellation right you have under the consumer law of your country.'),
+]
+
+
+@require_GET
+def refunds(request, locale):
+    if locale not in ("en", "bn"): raise Http404
+    prices = ' '.join(pass_price_lines())
+    sections = [{'heading': h, 'body': b.format(prices=prices)} for h, b in REFUNDS]
+    return page(request, 'en', 'web/terms.html', legal_title='Refund and cancellation policy', legal_draft='Updated 11 December 2026',
+                legal_review='How refunds and cancellations work for the Earnalism Pass, by country.', legal_sections=sections,
+                support_configured=bool(getattr(settings, 'SUPPORT_EMAIL', '')), operator_address=OPERATOR_ADDRESS,
+                grievance_role=GRIEVANCE_ROLE)

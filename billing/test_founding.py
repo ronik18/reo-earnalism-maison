@@ -2,7 +2,7 @@ import uuid
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.utils import timezone
 from core.api import DomainError
 from core.models import AuditEvent
@@ -42,27 +42,61 @@ class FoundingPlanTests(TestCase):
                 founding.ensure_founding_plans(actor)
         self.assertEqual(BillingPlan.objects.count(), 0)
 
-    def test_activation_needs_eight_audio_titles_and_merchant_approval(self):
+    def test_activation_needs_merchant_approval_only(self):
         plans = founding.ensure_founding_plans(self.staff)
         with self.assertRaises(DomainError) as e:
-            founding.activate_founding_plans(self.staff, audio_titles=7)
-        self.assertEqual(e.exception.code, 'FOUNDING_START_CONDITION')
-        with self.assertRaises(DomainError) as e:
-            founding.activate_founding_plans(self.staff, audio_titles=8)
+            founding.activate_founding_plans(self.staff)
         self.assertEqual(e.exception.code, 'FOUNDING_MERCHANT_UNAPPROVED')
         self.assertFalse(Offer.objects.filter(active=True).exists())
         BillingPlan.objects.filter(pk=plans['month'].pk).update(merchant_approved_at=timezone.now())
         with self.assertRaises(DomainError) as e:
-            founding.activate_founding_plans(self.staff, audio_titles=8)
+            founding.activate_founding_plans(self.staff)
         self.assertEqual(e.exception.code, 'FOUNDING_MERCHANT_UNAPPROVED')
         BillingPlan.objects.update(merchant_approved_at=timezone.now())
-        founding.activate_founding_plans(self.staff, audio_titles=8)
+        founding.activate_founding_plans(self.staff)  # no audio-title start condition (owner decision, 11 Dec 2026)
         self.assertEqual(Offer.objects.filter(active=True, approved=True).count(), 2)
         self.assertEqual(AuditEvent.objects.filter(action='billing.founding_plans_activated').count(), 1)
 
+    def test_live_mode_creates_new_non_test_version_then_approve_and_activate(self):
+        test_plans = founding.ensure_founding_plans(self.staff)
+        self.assertTrue(all(p.offer.test_only for p in test_plans.values()))
+        with self.assertRaises(DomainError) as e:
+            founding.approve_founding_merchant(self.staff)
+        self.assertEqual(e.exception.code, 'provider_not_live')
+        live = dict(RAZORPAY_ENABLED=True, RAZORPAY_MODE='live', RAZORPAY_LIVE_APPROVED=True)
+        with override_settings(**live):
+            plans = founding.ensure_founding_plans(self.staff)
+            again = founding.ensure_founding_plans(self.staff)
+            self.assertEqual({k: p.pk for k, p in plans.items()}, {k: p.pk for k, p in again.items()})
+            for unit, plan in plans.items():
+                o = plan.offer
+                self.assertEqual((o.version, o.test_only, o.approved, o.active, o.market, o.provider), (2, False, False, False, 'IN', 'razorpay'))
+                self.assertEqual(o.price_minor, founding.SPECS[unit]['price_minor'])
+            with self.assertRaises(DomainError) as e:
+                founding.activate_founding_plans(self.staff)
+            self.assertEqual(e.exception.code, 'FOUNDING_MERCHANT_UNAPPROVED')
+            founding.approve_founding_merchant(self.staff)
+            founding.activate_founding_plans(self.staff)
+            self.assertTrue(founding.founding_plans_open())
+        # the sandbox versions stay inactive and test-only
+        self.assertFalse(Offer.objects.filter(version=1, active=True).exists())
+        self.assertEqual(AuditEvent.objects.filter(action='billing.founding_merchant_approved').count(), 1)
+
+    def test_merchant_approval_refused_without_live_approval_or_live_versions(self):
+        with override_settings(RAZORPAY_ENABLED=True, RAZORPAY_MODE='live', RAZORPAY_LIVE_APPROVED=False):
+            with self.assertRaises(DomainError) as e:
+                founding.approve_founding_merchant(self.staff)
+            self.assertEqual(e.exception.code, 'provider_not_live')
+        founding.ensure_founding_plans(self.staff)  # test-only versions
+        with override_settings(RAZORPAY_ENABLED=True, RAZORPAY_MODE='live', RAZORPAY_LIVE_APPROVED=True):
+            with self.assertRaises(DomainError) as e:
+                founding.approve_founding_merchant(self.staff)
+            self.assertEqual(e.exception.code, 'FOUNDING_PLAN_STALE')
+        self.assertFalse(BillingPlan.objects.filter(merchant_approved_at__isnull=False).exists())
+
     def test_activation_without_plans_is_refused(self):
         with self.assertRaises(DomainError) as e:
-            founding.activate_founding_plans(self.staff, audio_titles=9)
+            founding.activate_founding_plans(self.staff)
         self.assertEqual(e.exception.code, 'FOUNDING_MERCHANT_UNAPPROVED')
 
     def test_price_change_leaves_existing_subscribers_on_founding_plan(self):
@@ -107,6 +141,8 @@ class FoundingPlanTests(TestCase):
             call_command('founding_pass', 'create', '--by', 'nobody@example.test')
         with self.assertRaises(CommandError):
             call_command('founding_pass', 'activate', '--by', self.staff.email)
+        with self.assertRaises(CommandError):
+            call_command('founding_pass', 'approve-merchant', '--by', self.staff.email)
         call_command('founding_pass', 'status')
 
     def test_count_audio_titles_with_no_editions(self):
