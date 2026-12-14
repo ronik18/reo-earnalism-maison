@@ -385,6 +385,7 @@ class HostedTests(unittest.TestCase):
         self.assertFalse([j for j in cli._jobs(Record.load(self.root)) if j["adopted"] and j["kind"] == "film_clips"])
         self.assertFalse((self.root / "decisions.jsonl").exists())
 
+    @mock.patch.object(hosted, "MONTH_CREDIT_CAP", 3600)   # the month-cap mechanism at its old 3,600 (lifted 14 Dec 2026)
     def test_over_the_month_cap_is_refused_across_titles(self):
         self.seed([self.row(900, f"job_a{i}", title=f"other-{i}", film_t="film-01") for i in range(3)]
                   + [self.row(890, "job_b", title="other-4")])                  # 3,590 in December across other titles
@@ -395,6 +396,7 @@ class HostedTests(unittest.TestCase):
         self.assertIn("over the 3600 per month", out)
         self.assertNotIn("job_test-0001", self.credits.read_text())
 
+    @mock.patch.object(hosted, "MONTH_CREDIT_CAP", 3600)   # the month-cap mechanism at its old 3,600 (lifted 14 Dec 2026)
     def test_month_bucket_is_the_import_clock_never_the_spec(self):
         """I1: 3,600 already this month: a backdated retrieved_at (an audit value only) does not escape the cap."""
         self.seed([self.row(900, f"job_a{i}", title=f"other-{i}") for i in range(4)])
@@ -828,6 +830,7 @@ class HostedToolsTests(unittest.TestCase):
 
     NO_CAPS = {}
 
+    @mock.patch.object(hosted, "MONTH_CREDIT_CAP", 3600)   # the month-cap mechanism at its old 3,600 (lifted 14 Dec 2026)
     def test_vidiq_caps_are_unchanged_and_not_applied_to_elevenlabs_credits(self):
         led = self.ledger()
         led.append([self.row("veo-3.1-lite", "v1", hosted.FILM_CREDIT_CAP - 20)])      # vidIQ film at cap - 20
@@ -849,6 +852,7 @@ class HostedToolsTests(unittest.TestCase):
         with self.assertRaisesRegex(hosted.Refused, "per film"):                         # ... and vidIQ is still capped after
             led.check([self.row("veo-3.1-lite", "v4", 21)], "t", "film-01", caps=self.NO_CAPS)
 
+    @mock.patch.object(hosted, "MONTH_CREDIT_CAP", 3600)   # the month-cap mechanism at its old 3,600 (lifted 14 Dec 2026)
     def test_the_vidiq_month_cap_and_dollar_cap_count_vidiq_rows_only(self):
         led = self.ledger()
         led.append([self.row("kling-4", f"e{i}", 7120, title=f"o{i}") for i in range(4)])        # 28,480 ElevenLabs in Dec

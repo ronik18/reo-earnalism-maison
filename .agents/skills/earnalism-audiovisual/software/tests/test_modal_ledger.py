@@ -189,6 +189,7 @@ class LedgerModalTests(unittest.TestCase):
         with self.ledger.locked():                    # re-entrant in one process: no self-deadlock
             self.ledger.reserve("t", "2026-11", 1.0, "d")
 
+    @mock.patch.object(budget, "MONTH_CAP", 100.0)   # the routing rule, checked at the old 100 CU month cap
     def test_modal_route_entries_are_outside_the_colab_month_cap_but_inside_the_title_cap(self):
         """Controller ruling: Modal jobs count against the title CU cap, the US$ cap and cost-report, not the 100 CU
         Colab month cap."""
