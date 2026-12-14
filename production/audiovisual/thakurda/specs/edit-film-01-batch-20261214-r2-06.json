@@ -1,0 +1,70 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s023-11",
+   "source": {
+    "job": "adopt-f01s023-stills-8076a74b80",
+    "file": "f01s023-11--c1.png"
+   },
+   "instruction": "Make two small changes only. Repaint the chin and jaw below the white moustache of the old man in the white pagri in the doorway (Kailas babu) in the same warm skin tone and shading as his cheeks, so no grey shadow remains there, and keep the jaw its natural length; his head stays a neatly folded white pagri turban on his head, short white hair showing below it at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble, his chin and jaw bare skin the same colour as his cheeks. Turn the squiggles on the small framed placard on the back wall, to the right of and below his head, into a plain dark panel. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, grey chin, stubble shadow, mauve jaw, long jaw, pseudo-script, squiggles, missing pagri, bare head, coloured turban, crown, king's crown, tiara",
+   "seed": 62320,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-15",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-15--c1.png"
+   },
+   "instruction": "Change only the pair of polished black pumps under the white dhoti hem: make them two separate matching black pumps standing side by side with a small gap between them, one under each ankle, both toes pointing toward the camera. Keep the legs, the dhoti hem, the red-oxide floor and the bar of bright light. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "fused shoes, shoe growing from shoe, merged shoes, extra shoe, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature, shoe in profile, overlapping shoes, shoe behind shoe, mismatched shoes, hidden heel, one shoe, three shoes, extra foot, extra leg, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, crown, king's crown, tiara, hat",
+   "seed": 62330,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s025-4",
+   "source": {
+    "job": "adopt-f01s025-stills-ff3043710c",
+    "file": "f01s025-4--c1.png"
+   },
+   "instruction": "Change only the clothes of the young man walking away from us (the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a cream shawl over one shoulder, polished black pumps): seen from behind, he wears the long cream silk panjabi falling below the knee and the fine white dhoti under his cream shawl, in place of the short-sleeved shirt, belt and dark trousers. Keep his black hair, both arms, his stride, the carved arch, the door and the lantern. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "extra person, man in the background, missing arm, shapeless lump, stump, extra fingers, fused fingers, extra hand, floating hand, distorted face, text, letters, watermark, signature, belt, trousers, short-sleeved shirt, rolled sleeves, modern shirt, jeans, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, missing fingers, crown, king's crown, tiara, hat",
+   "seed": 62340,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s025-12",
+   "source": {
+    "job": "adopt-f01s025-stills-ff3043710c",
+    "file": "f01s025-12--c1.png"
+   },
+   "instruction": "Change only the colour of the heap of coins in the right-hand pan of the brass balance: make them silver rupee coins, cool grey-white silver with bright silver highlights and blank faces, in place of gold. Keep the brass balance, its level beam, the chains, both pans, the folded blue cloth, the desk and the lamp. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "one pan, broken balance, bracket, lower arm, malformed scale, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature, gold coins, golden coins, brass coins, yellow coins, coin faces, embossed portraits, numerals, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, crown, king's crown, tiara, hat",
+   "seed": 62350,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s026-9",
+   "source": {
+    "job": "adopt-f01s026-stills-213fbaedd7",
+    "file": "f01s026-9--c1.png"
+   },
+   "instruction": "Make two changes only. Change the head of the seated old man in white (Kailas babu): give him a bald head, the top of his head smooth bare skin, with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble, his chin and jaw bare skin the same colour as his cheeks; the full white hair on top becomes smooth bare skin and his black eyebrows turn white. Keep his face, moustache, eyes and expression. Paint out the faint tally-like strokes on the back wall near the top edge, above and to the right of his head, so the wall is plain there. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, tally marks, wall strokes, scratches, crown, king's crown, tiara, hat",
+   "seed": 62360,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}
