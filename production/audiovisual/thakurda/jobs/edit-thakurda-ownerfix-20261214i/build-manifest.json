@@ -1,0 +1,30 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 4623,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/edit-thakurda-ownerfix-20261214i",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "45e3230b13c7fe836c53748e3f980515d4af21bf1ba4ba3c225b385ccf617bee",
+  "job_id": "edit-thakurda-ownerfix-20261214i",
+  "kind": "edit",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "42c75de41285d5da888e0dafce823b1f9c9f1961d0d9210f77ffdb299949e027",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}

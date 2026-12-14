@@ -428599,6 +428599,398 @@
       },
       "path": "film_clips/adopt-f01s024-clips-29d3870ef7/clips/f01s024-6-c1.motion.json",
       "sha256": "0c657b2035a709bee3c52b783a44233b05911239826e44906a345c53251cb459"
+    },
+    {
+      "bytes": 11921,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s021-stills-283cc492c7/adoption.json",
+        "scene": "f01s021"
+      },
+      "path": "jobs/adopt-f01s021-stills-283cc492c7/adoption.json",
+      "sha256": "2f1171a94ea08b93672aec132c6e7966ddbe8582d8f2e31b593969f13566eee2"
+    },
+    {
+      "bytes": 1158122,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/retouch/f01s021-9--c1-1.png",
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-10"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-10--c1.png",
+      "sha256": "070e22890794c310c310cc36d1c010d87f2379735130d0870ebdef9bd7a33256"
+    },
+    {
+      "bytes": 1147776,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-ed96d9b7-c3of4/f01s021-10--c1.png",
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-11"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-11--c1.png",
+      "sha256": "e513e5988f97f9dd84e4e1e6c54fa9b8049b03c705fa0514d1a6a398cd4bcdb9"
+    },
+    {
+      "bytes": 193,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-11"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-11--c1.gate.json",
+      "sha256": "90825d3a565007ab299a0b1286db3c6ce9d1af3c5b25cb11832fc2295d3a251e"
+    },
+    {
+      "bytes": 1026367,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-thakurda-defects/f01s021-11--c2.png",
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-12"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-12--c1.png",
+      "sha256": "781474576ae80be321fec831847f91bb2472a16a01c0dfa9936687a309907931"
+    },
+    {
+      "bytes": 421,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-12"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-12--c1.gate.json",
+      "sha256": "c4f067436cf36c6129156b5b6cbb83ade367b53fd89059254c1a4982dea04bc2"
+    },
+    {
+      "bytes": 1050359,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-ed96d9b7-c3of4/f01s021-3--c1.png",
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-4"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-4--c1.png",
+      "sha256": "c5d6ac60e7c25857c781078115d0a026aa3ff358bcba8b4f66475bbf529acd1e"
+    },
+    {
+      "bytes": 143,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-4"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-4--c1.gate.json",
+      "sha256": "86e4d775cbc7d931d761d7fd3692128b6a7cf048b4726be55e8c9c48dee01f2f"
+    },
+    {
+      "bytes": 1005522,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-ed96d9b7-c3of4/f01s021-4--c1.png",
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-5"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-5--c1.png",
+      "sha256": "913c59dc0a338d930d9d989ffbaa0cd58283d0c2b877c21b6c2128226c217809"
+    },
+    {
+      "bytes": 143,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-5"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-5--c1.gate.json",
+      "sha256": "86e4d775cbc7d931d761d7fd3692128b6a7cf048b4726be55e8c9c48dee01f2f"
+    },
+    {
+      "bytes": 1132157,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-ed96d9b7-c3of4/f01s021-5--c1.png",
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-6"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-6--c1.png",
+      "sha256": "bc769ec886dd758384448051051544118b7355f016f5487cc7875d7348d8331b"
+    },
+    {
+      "bytes": 143,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-6"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-6--c1.gate.json",
+      "sha256": "74125f64d917c7650c6bfb94f07cf9d8375a128b0b723a1787c8899ae0f9173d"
+    },
+    {
+      "bytes": 1290719,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-ed96d9b7-c3of4/f01s021-6--c1.png",
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-7"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-7--c1.png",
+      "sha256": "104b9b73ee8e4b9b21bed72d249ba144bb94e1adcd998773a48b4f5f25b2a4c8"
+    },
+    {
+      "bytes": 143,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-7"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-7--c1.gate.json",
+      "sha256": "86e4d775cbc7d931d761d7fd3692128b6a7cf048b4726be55e8c9c48dee01f2f"
+    },
+    {
+      "bytes": 866692,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/stills-ed96d9b7-c3of4/f01s021-7--c1.png",
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-8"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-8--c1.png",
+      "sha256": "b114ca8fa5f26726bf5daedee05c492991045a95ce5f72bfb354238c5edaf3fa"
+    },
+    {
+      "bytes": 143,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-8"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-8--c1.gate.json",
+      "sha256": "74125f64d917c7650c6bfb94f07cf9d8375a128b0b723a1787c8899ae0f9173d"
+    },
+    {
+      "bytes": 1192862,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/stills/retouch/f01s021-8--c1-1.png",
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "job_kind": "stills",
+        "key": "f01s021-9"
+      },
+      "path": "stills/adopt-f01s021-stills-283cc492c7/f01s021-9--c1.png",
+      "sha256": "157bbd7eeacd5f67ddf661792dd99aaab569d1dc26301bae08d6cc7cff0bfba8"
+    },
+    {
+      "bytes": 1939,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s021-10": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s021-stills-283cc492c7/f01s021-10--c1.png",
+            "sha256": "070e22890794c310c310cc36d1c010d87f2379735130d0870ebdef9bd7a33256"
+          },
+          "f01s021-11": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s021-stills-283cc492c7/f01s021-11--c1.png",
+            "sha256": "e513e5988f97f9dd84e4e1e6c54fa9b8049b03c705fa0514d1a6a398cd4bcdb9"
+          },
+          "f01s021-12": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s021-stills-283cc492c7/f01s021-12--c1.png",
+            "sha256": "781474576ae80be321fec831847f91bb2472a16a01c0dfa9936687a309907931"
+          },
+          "f01s021-4": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s021-stills-283cc492c7/f01s021-4--c1.png",
+            "sha256": "c5d6ac60e7c25857c781078115d0a026aa3ff358bcba8b4f66475bbf529acd1e"
+          },
+          "f01s021-5": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s021-stills-283cc492c7/f01s021-5--c1.png",
+            "sha256": "913c59dc0a338d930d9d989ffbaa0cd58283d0c2b877c21b6c2128226c217809"
+          },
+          "f01s021-6": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s021-stills-283cc492c7/f01s021-6--c1.png",
+            "sha256": "bc769ec886dd758384448051051544118b7355f016f5487cc7875d7348d8331b"
+          },
+          "f01s021-7": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s021-stills-283cc492c7/f01s021-7--c1.png",
+            "sha256": "104b9b73ee8e4b9b21bed72d249ba144bb94e1adcd998773a48b4f5f25b2a4c8"
+          },
+          "f01s021-8": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s021-stills-283cc492c7/f01s021-8--c1.png",
+            "sha256": "b114ca8fa5f26726bf5daedee05c492991045a95ce5f72bfb354238c5edaf3fa"
+          },
+          "f01s021-9": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s021-stills-283cc492c7/f01s021-9--c1.png",
+            "sha256": "157bbd7eeacd5f67ddf661792dd99aaab569d1dc26301bae08d6cc7cff0bfba8"
+          }
+        },
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s021-stills-283cc492c7.pick-1.json",
+      "sha256": "8a038ae0b5797d1d02b249e50a15e226d5a8e533e0ce6e968eedc6a09b1bbd2d"
+    },
+    {
+      "bytes": 6188,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s021-clips-265e1f0714",
+        "job_kind": "film_clips",
+        "manifest": "jobs/adopt-f01s021-clips-265e1f0714/adoption.json",
+        "scene": "f01s021"
+      },
+      "path": "jobs/adopt-f01s021-clips-265e1f0714/adoption.json",
+      "sha256": "cb701c3bfa4cdabf6b6fb9c6a8ca8bbb2ef2d3a363dbc372ba0d7259871caa7a"
+    },
+    {
+      "bytes": 803746,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film_clips/film-clips-thakurda-depth-redo7/depth/f01s021-9.depth.png",
+        "job_id": "adopt-f01s021-clips-265e1f0714",
+        "job_kind": "film_clips",
+        "key": "f01s021-10"
+      },
+      "path": "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-10.depth.png",
+      "sha256": "c494950f11ddc700a3ab266c4c58169d53f4ff6e9132129013ebf39fff11bc04"
+    },
+    {
+      "bytes": 798947,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film_clips/film-clips-fccfc391/depth/f01s021-10.depth.png",
+        "job_id": "adopt-f01s021-clips-265e1f0714",
+        "job_kind": "film_clips",
+        "key": "f01s021-11"
+      },
+      "path": "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-11.depth.png",
+      "sha256": "6c08f50b5e5832b559d86adcc6e727f60bce95a3a61541bc49fe970a7ee7b526"
+    },
+    {
+      "bytes": 782247,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film_clips/film-clips-thakurda-take7/depth/f01s021-11.depth.png",
+        "job_id": "adopt-f01s021-clips-265e1f0714",
+        "job_kind": "film_clips",
+        "key": "f01s021-12"
+      },
+      "path": "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-12.depth.png",
+      "sha256": "fd2179924b1d472a4a3cdc444778dd1534697a1a200368c0e6992483e894c1fb"
+    },
+    {
+      "bytes": 743849,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film_clips/film-clips-fccfc391/depth/f01s021-4.depth.png",
+        "job_id": "adopt-f01s021-clips-265e1f0714",
+        "job_kind": "film_clips",
+        "key": "f01s021-5"
+      },
+      "path": "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-5.depth.png",
+      "sha256": "a746050f3cee316b0d3718da24d7610cd06f7fdadef94f4eafbd48f08f9a1d1d"
+    },
+    {
+      "bytes": 903577,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film_clips/film-clips-fccfc391/depth/f01s021-5.depth.png",
+        "job_id": "adopt-f01s021-clips-265e1f0714",
+        "job_kind": "film_clips",
+        "key": "f01s021-6"
+      },
+      "path": "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-6.depth.png",
+      "sha256": "19cce48442af9b14962188e65494cff95737a0b06367bd23dae573c3d23093bb"
+    },
+    {
+      "bytes": 872756,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film_clips/film-clips-fccfc391/depth/f01s021-6.depth.png",
+        "job_id": "adopt-f01s021-clips-265e1f0714",
+        "job_kind": "film_clips",
+        "key": "f01s021-7"
+      },
+      "path": "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-7.depth.png",
+      "sha256": "aef572328046605bb8b86b6f02d6e7654f0bb72517a73a8d4d49e88fed0044d3"
+    },
+    {
+      "bytes": 759107,
+      "kind": "film_clips",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film_clips/film-clips-thakurda-depth-redo9/depth/f01s021-8.depth.png",
+        "job_id": "adopt-f01s021-clips-265e1f0714",
+        "job_kind": "film_clips",
+        "key": "f01s021-9"
+      },
+      "path": "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-9.depth.png",
+      "sha256": "8ab5e19c0ef1a518b8be3dfedb607555cd48aea5c75f65f549545e05967c14cb"
+    },
+    {
+      "bytes": 51302,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.7787500000000005,
+        "inputs_zip": "jobs/edit-thakurda-ownerfix-20261214i/inputs.zip",
+        "job_id": "edit-thakurda-ownerfix-20261214i",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-ownerfix-20261214i/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-ownerfix-20261214i/edit.ipynb",
+      "sha256": "42c75de41285d5da888e0dafce823b1f9c9f1961d0d9210f77ffdb299949e027"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -462860,6 +463252,115 @@
       },
       "result": "still_flagged",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-14T05:05:42.691594+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "kind": "stills",
+        "scene": "f01s021",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T05:05:49.700099+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "2f1171a94ea08b93672aec132c6e7966ddbe8582d8f2e31b593969f13566eee2",
+        "files": [
+          "stills/adopt-f01s021-stills-283cc492c7/f01s021-10--c1.png",
+          "stills/adopt-f01s021-stills-283cc492c7/f01s021-11--c1.png",
+          "stills/adopt-f01s021-stills-283cc492c7/f01s021-12--c1.png",
+          "stills/adopt-f01s021-stills-283cc492c7/f01s021-4--c1.png",
+          "stills/adopt-f01s021-stills-283cc492c7/f01s021-5--c1.png",
+          "stills/adopt-f01s021-stills-283cc492c7/f01s021-6--c1.png",
+          "stills/adopt-f01s021-stills-283cc492c7/f01s021-7--c1.png",
+          "stills/adopt-f01s021-stills-283cc492c7/f01s021-8--c1.png",
+          "stills/adopt-f01s021-stills-283cc492c7/f01s021-9--c1.png"
+        ],
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T05:05:50.501539+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s021-10": 1,
+          "f01s021-11": 1,
+          "f01s021-12": 1,
+          "f01s021-4": 1,
+          "f01s021-5": 1,
+          "f01s021-6": 1,
+          "f01s021-7": 1,
+          "f01s021-8": 1,
+          "f01s021-9": 1
+        },
+        "job_id": "adopt-f01s021-stills-283cc492c7",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T05:05:51.330096+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s021-clips-265e1f0714",
+        "kind": "film_clips",
+        "scene": "f01s021",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T05:05:54.651476+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "cb701c3bfa4cdabf6b6fb9c6a8ca8bbb2ef2d3a363dbc372ba0d7259871caa7a",
+        "files": [
+          "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-10.depth.png",
+          "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-11.depth.png",
+          "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-12.depth.png",
+          "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-5.depth.png",
+          "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-6.depth.png",
+          "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-7.depth.png",
+          "film_clips/adopt-f01s021-clips-265e1f0714/depth/f01s021-9.depth.png"
+        ],
+        "job_id": "adopt-f01s021-clips-265e1f0714",
+        "kind": "film_clips"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T05:06:11.310548+00:00",
+      "detail": {
+        "forecast_units": 5.7787500000000005,
+        "job_id": "edit-thakurda-ownerfix-20261214i",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T05:06:11.725752+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214i",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",

@@ -1,0 +1,86 @@
+{
+ "scene": "f01s021",
+ "stills": {
+  "f01s021-4": {
+   "job": "stills-ed96d9b7-c3of4",
+   "file": "f01s021-3--c1.png",
+   "reason": "the old shot 3 frame bound under the new key f01s021-4 only as the source of its edit job (edit-thakurda-ownerfix-20261214i); never shipped as it is"
+  },
+  "f01s021-5": {
+   "job": "stills-ed96d9b7-c3of4",
+   "file": "f01s021-4--c1.png",
+   "reason": "renumbered from f01s021-4 (owner, 14 Dec 2026: the Wan shot 3 was replaced by two still shots; later shots move up one place)"
+  },
+  "f01s021-6": {
+   "job": "stills-ed96d9b7-c3of4",
+   "file": "f01s021-5--c1.png",
+   "reason": "renumbered from f01s021-5 (owner, 14 Dec 2026: the Wan shot 3 was replaced by two still shots; later shots move up one place)"
+  },
+  "f01s021-7": {
+   "job": "stills-ed96d9b7-c3of4",
+   "file": "f01s021-6--c1.png",
+   "reason": "renumbered from f01s021-6 (owner, 14 Dec 2026: the Wan shot 3 was replaced by two still shots; later shots move up one place)"
+  },
+  "f01s021-8": {
+   "job": "stills-ed96d9b7-c3of4",
+   "file": "f01s021-7--c1.png",
+   "reason": "renumbered from f01s021-7 (owner, 14 Dec 2026: the Wan shot 3 was replaced by two still shots; later shots move up one place)"
+  },
+  "f01s021-9": {
+   "file": "../stills/retouch/f01s021-8--c1-1.png",
+   "reason": "renumbered from f01s021-8 (owner, 14 Dec 2026: the Wan shot 3 was replaced by two still shots; later shots move up one place): the film's live still is this retouch of stills-ed96d9b7-c3of4 f01s021-8--c1",
+   "from": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s021-8--c1.png"
+   }
+  },
+  "f01s021-10": {
+   "file": "../stills/retouch/f01s021-9--c1-1.png",
+   "reason": "renumbered from f01s021-9 (owner, 14 Dec 2026: the Wan shot 3 was replaced by two still shots; later shots move up one place): the film's live still is this retouch of stills-ed96d9b7-c3of4 f01s021-9--c1",
+   "from": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s021-9--c1.png"
+   }
+  },
+  "f01s021-11": {
+   "job": "stills-ed96d9b7-c3of4",
+   "file": "f01s021-10--c1.png",
+   "reason": "renumbered from f01s021-10 (owner, 14 Dec 2026: the Wan shot 3 was replaced by two still shots; later shots move up one place)"
+  },
+  "f01s021-12": {
+   "job": "stills-thakurda-defects",
+   "file": "f01s021-11--c2.png",
+   "reason": "renumbered from f01s021-11 (owner, 14 Dec 2026: the Wan shot 3 was replaced by two still shots; later shots move up one place)"
+  }
+ },
+ "depth": {
+  "f01s021-5": {
+   "job": "film-clips-fccfc391",
+   "file": "f01s021-4.depth.png"
+  },
+  "f01s021-6": {
+   "job": "film-clips-fccfc391",
+   "file": "f01s021-5.depth.png"
+  },
+  "f01s021-7": {
+   "job": "film-clips-fccfc391",
+   "file": "f01s021-6.depth.png"
+  },
+  "f01s021-9": {
+   "job": "film-clips-thakurda-depth-redo9",
+   "file": "f01s021-8.depth.png"
+  },
+  "f01s021-10": {
+   "job": "film-clips-thakurda-depth-redo7",
+   "file": "f01s021-9.depth.png"
+  },
+  "f01s021-11": {
+   "job": "film-clips-fccfc391",
+   "file": "f01s021-10.depth.png"
+  },
+  "f01s021-12": {
+   "job": "film-clips-thakurda-take7",
+   "file": "f01s021-11.depth.png"
+  }
+ }
+}
