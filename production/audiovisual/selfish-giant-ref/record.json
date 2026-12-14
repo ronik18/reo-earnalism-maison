@@ -191,6 +191,42 @@
       },
       "result": "exchange_uploaded",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:44:00.042749+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T16:42:35.805654+00:00",
+        "inputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-20261214-l1/inputs.zip",
+        "inputs_sha256": "f9f2e1ce6cd3da42153eac8aa54bd1b58b90fa4aba557600f890e7d81380f196",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-20261214-l1/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:44:00.425804+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T16:43:00.699286+00:00",
+        "inputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-20261214-l2/inputs.zip",
+        "inputs_sha256": "03391ee8e12027e567108d80010d9f2524010df707f5293e10d28a2114d58c5c",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-20261214-l2/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:44:00.821144+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T16:42:59.725372+00:00",
+        "inputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-20261214-l3/inputs.zip",
+        "inputs_sha256": "9716d53e7157ac079a6090ce249b8c718eea3f04bb6cade0a1d32e0f3bd15191",
+        "job_id": "sheets-selfish-giant-20261214-l3",
+        "outputs_key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-20261214-l3/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",

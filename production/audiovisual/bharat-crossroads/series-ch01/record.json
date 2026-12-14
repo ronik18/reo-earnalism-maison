@@ -431891,6 +431891,121 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T16:36:07.997322+00:00",
+      "detail": {
+        "bytes": 15357,
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l1of5/inputs.zip",
+        "sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:36:09.908689+00:00",
+      "detail": {
+        "bytes": 15294,
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l2of5/inputs.zip",
+        "sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:36:13.119537+00:00",
+      "detail": {
+        "bytes": 15075,
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l3of5/inputs.zip",
+        "sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:36:15.139647+00:00",
+      "detail": {
+        "bytes": 14994,
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l4of5/inputs.zip",
+        "sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:36:16.785345+00:00",
+      "detail": {
+        "bytes": 10740,
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l5of5/inputs.zip",
+        "sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:44:01.365056+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T16:43:03+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l1of5/inputs.zip",
+        "inputs_sha256": "2d1af5def705d5afbdedcf93bce32d5fb5bd8ac2bb6449669069be68d8a03c53",
+        "job_id": "bharat-ch01-sheets-l1of5",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l1of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:44:02.664010+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T16:42:43.912677+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l2of5/inputs.zip",
+        "inputs_sha256": "0dc201cd589451fafaf6e93c873c5db4712d79024a34b77b54dfceaa23e30db5",
+        "job_id": "bharat-ch01-sheets-l2of5",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l2of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:44:03.555606+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T16:42:50.689392+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l3of5/inputs.zip",
+        "inputs_sha256": "1b71e068adcc9d155b8f24ea2ce9fc5ef166d080469392a8b71e90a9425b1d02",
+        "job_id": "bharat-ch01-sheets-l3of5",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l3of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:44:04.563968+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T16:43:02.865287+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l4of5/inputs.zip",
+        "inputs_sha256": "02dcff1c256c3cbed74697f24e16d05a183d4a88e2efb59d0d50e159093c047f",
+        "job_id": "bharat-ch01-sheets-l4of5",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l4of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:44:05.436100+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T16:41:17.688746+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l5of5/inputs.zip",
+        "inputs_sha256": "675ecff509b7977c552dde33ee5ee28ac1fee7eeaef6bf3a28838cf6bc7d23b0",
+        "job_id": "bharat-ch01-sheets-l5of5",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-l5of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../../allowance-ledger.json",
