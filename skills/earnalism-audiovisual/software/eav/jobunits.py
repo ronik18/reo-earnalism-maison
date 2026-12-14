@@ -196,6 +196,28 @@ def pause_edits(root, rows: dict) -> tuple:
     return out, {"file": PAUSE_EDITS, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "add_ms": dict(out)}
 
 
+EDIT_FLOOR_WINDOW_S, EDIT_FLOOR_FRAME_S, EDIT_FLOOR_PCT, EDIT_FLOOR_DB = 0.3, 0.01, 20, (-80.0, -45.0)
+
+
+def edit_floor_db(piece, nxt, sr: int, default: float) -> float:
+    """The room level for a pause edit: the EDIT_FLOOR_PCT percentile of 10 ms frame levels over the last 0.3 s
+    of `piece` and the first 0.3 s of `nxt`, clamped to EDIT_FLOOR_DB. Inside a take the unit ends on its own speech
+    decay and the silence is the next unit's head, so a plain RMS of the cut sets the tone 15-20 dB over the pause
+    (Kabuliwala, 14 Dec 2026); the quiet frames are the pause itself."""
+    import numpy as np
+    w, f = int(EDIT_FLOOR_WINDOW_S * sr), max(1, int(EDIT_FLOOR_FRAME_S * sr))
+    x = np.concatenate([np.asarray(piece[-w:], dtype=np.float64), np.asarray(nxt[:w], dtype=np.float64)])
+    n = len(x) // f
+    if n == 0:
+        return default
+    rms = np.sqrt(np.mean(x[:n * f].reshape(n, f) ** 2, axis=1))
+    rms = rms[rms > 0]
+    if rms.size == 0:
+        return default
+    db = float(np.percentile(20 * np.log10(rms), EDIT_FLOOR_PCT))
+    return min(EDIT_FLOOR_DB[1], max(EDIT_FLOOR_DB[0], db))
+
+
 def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict, head_db: float | None = None,
                edits: dict | None = None) -> list:
     """The film/Listen track of an ElevenLabs v2 job (review I1): its unit WAVs in order, one continuous take.
@@ -207,8 +229,8 @@ def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict, head_db:
     head_db: where a head edge is cut, the first sample above this level counts as the speech (default
     passages.EDGE_DB); a reel passes cli.REEL_HEAD_DB, the level qc.speech_onset measures its hook at, so a quiet
     breath before the first word is laid under room tone instead of delaying the hook.
-    edits: {unit_key: add_ms} pause edits (pause_edits): add_ms of room tone after that unit, at the RMS level of the
-    silence either side of its cut (50 ms each side), so the take's own pause grows without a change of floor.
+    edits: {unit_key: add_ms} pause edits (pause_edits): add_ms of room tone after that unit, at the level of the quiet
+    frames either side of its cut (edit_floor_db), so the take's own pause grows without a change of floor.
     Writes `out` (mono, retime.SR) and returns [{"unit_key", "start", "end"}] in seconds, as film.narration_track."""
     import numpy as np
     from . import expressive, film, narration_join, passages, retime
@@ -248,11 +270,8 @@ def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict, head_db:
                 t += n
             add = int(round((edits or {}).get(k, 0) / 1000 * sr))
             if add > 0:
-                w = int(0.05 * sr)
-                nxt = retime.read(film.unit_wav(wav_dir, units[i + 1]["unit_key"]))[:w]
-                floor = np.concatenate([piece[-w:], nxt]).astype(np.float64)
-                rms = float(np.sqrt(np.mean(floor ** 2))) if floor.size else 0.0
-                db = min(-40.0, max(-80.0, 20 * math.log10(rms))) if rms > 0 else room["dbfs"]
+                db = edit_floor_db(piece, retime.read(film.unit_wav(wav_dir, units[i + 1]["unit_key"])), sr,
+                                   room["dbfs"])
                 parts.append(np.asarray(narration_join.room_tone(add, sr, db, expressive.gap_seed(f"{k}:edit"),
                                                                  room.get("fade_ms", 10), room.get("smooth_ms", 0.5)),
                                         dtype=np.float32)[:add])

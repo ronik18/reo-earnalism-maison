@@ -665,8 +665,10 @@ Inside a take the units abut sample for sample, so a sentence end that the voice
 in the track. Take manifests are hash-pinned and are never edited; the fix is
 `narration/pause-edits.json` (`{"schema": "eav.pause-edits/1", "edits": {"<unit>": {"add_ms": N, "reason":
 "..."}}}`), which the take track (`jobunits.take_track`, through `cli._measured_track`) reads on every build.
-Each edit adds `add_ms` (40–1500) of room tone after the unit, at the RMS of the 50 ms either side of the cut
-(clamped −80 to −40 dBFS), so the pause grows without a change of floor. It is refused unless the unit's gap is
+Each edit adds `add_ms` (40–1500) of room tone after the unit, at the level of the quiet frames round the cut
+(`jobunits.edit_floor_db`: the 20th percentile of 10 ms frames over 0.3 s either side, clamped −80 to −45 dBFS;
+a plain RMS of the cut reads the speech decay and set the tone 15–20 dB over the pause), so the pause grows
+without a change of floor. It is refused unless the unit's gap is
 `take` and its text ends a sentence (`।?!॥.` after closing quotes); a run that does not end a sentence is
 never split. A bad edit stops the build, and a pause-edits file on a non-take job stops it too. Provenance
 records the file's sha256 and the edits used under `take_track.pause_edits`.
