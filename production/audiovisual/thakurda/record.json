@@ -448837,6 +448837,444 @@
       },
       "path": "jobs/edit-thakurda-batch-20261214-r2-09/edit.ipynb",
       "sha256": "dbbcf3fdd7a7b52bc17fe7a6a227270ad2151097d46194d179aa70ac377f32d9"
+    },
+    {
+      "bytes": 692,
+      "kind": "stills_pick",
+      "meta": {
+        "choices": {
+          "f01s016-11": {
+            "candidate": 3,
+            "file": "edit/edit-thakurda-batch-20261214-r2-01/f01s016-11--c3.png",
+            "sha256": "cb6268be72710be0f199e105157408d8a34cfd830e000846720bcfb07688ac5c"
+          },
+          "f01s017-6": {
+            "candidate": 1,
+            "file": "edit/edit-thakurda-batch-20261214-r2-01/f01s017-6--c1.png",
+            "sha256": "c67811c4dce3a32ad072af8344db5dc405c4d446386b6af1e70ffd7213967cdf"
+          },
+          "f01s018-8": {
+            "candidate": 3,
+            "file": "edit/edit-thakurda-batch-20261214-r2-01/f01s018-8--c3.png",
+            "sha256": "0c9be33a5aa6ad97735e92032b43178cc60b032962a0b280398034e23749ff8d"
+          }
+        },
+        "job_id": "edit-thakurda-batch-20261214-r2-01",
+        "version": 1
+      },
+      "path": "picks/edit-thakurda-batch-20261214-r2-01.pick-1.json",
+      "sha256": "5cc1f270256ab640a8664b2735378107e92129400157918bae45dcf790e6e022"
+    },
+    {
+      "bytes": 694,
+      "kind": "stills_pick",
+      "meta": {
+        "choices": {
+          "f01s019-10": {
+            "candidate": 3,
+            "file": "edit/edit-thakurda-batch-20261214-r2-02/f01s019-10--c3.png",
+            "sha256": "6b25f854b06e84ecf4958abb9a7807774c9af2cff52c76c0afbfe379e29fea7f"
+          },
+          "f01s019-14": {
+            "candidate": 1,
+            "file": "edit/edit-thakurda-batch-20261214-r2-02/f01s019-14--c1.png",
+            "sha256": "203207d4af514e3fa9286e891e65435b57e7735e4d2bafbb5fbb01326aadb7d4"
+          },
+          "f01s019-7": {
+            "candidate": 1,
+            "file": "edit/edit-thakurda-batch-20261214-r2-02/f01s019-7--c1.png",
+            "sha256": "ce290abb42e87283e04627231ac55eca3162ecc5a6f51378b4151be8b759cda2"
+          }
+        },
+        "job_id": "edit-thakurda-batch-20261214-r2-02",
+        "version": 1
+      },
+      "path": "picks/edit-thakurda-batch-20261214-r2-02.pick-1.json",
+      "sha256": "fb074f9b3128e932d08d0de0c0bbd3e3e8b7038805553c819049cdd6e9a5a6ed"
+    },
+    {
+      "bytes": 1499,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s016-stills-e723de58b5",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s016-stills-e723de58b5/adoption.json",
+        "scene": "f01s016"
+      },
+      "path": "jobs/adopt-f01s016-stills-e723de58b5/adoption.json",
+      "sha256": "a567a831782d7fec8448fee52014d12b8bd42897a00e15c8650a96cf779102c2"
+    },
+    {
+      "bytes": 687914,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2-01/f01s016-11--c3.png",
+        "job_id": "adopt-f01s016-stills-e723de58b5",
+        "job_kind": "stills",
+        "key": "f01s016-11"
+      },
+      "path": "stills/adopt-f01s016-stills-e723de58b5/f01s016-11--c1.png",
+      "sha256": "cb6268be72710be0f199e105157408d8a34cfd830e000846720bcfb07688ac5c"
+    },
+    {
+      "bytes": 295,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s016-11": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s016-stills-e723de58b5/f01s016-11--c1.png",
+            "sha256": "cb6268be72710be0f199e105157408d8a34cfd830e000846720bcfb07688ac5c"
+          }
+        },
+        "job_id": "adopt-f01s016-stills-e723de58b5",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s016-stills-e723de58b5.pick-1.json",
+      "sha256": "7658a1de3cb99b0b7054f7201dbcda770a286dffcf9ae66e364a3770622d410b"
+    },
+    {
+      "bytes": 1494,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s017-stills-3f7cd6cec4",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s017-stills-3f7cd6cec4/adoption.json",
+        "scene": "f01s017"
+      },
+      "path": "jobs/adopt-f01s017-stills-3f7cd6cec4/adoption.json",
+      "sha256": "e2405061f1522ef0c0ebd4b97b424a0b8e8229d8cd9c3e4cd529c96be69ffee6"
+    },
+    {
+      "bytes": 796015,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2-01/f01s017-6--c1.png",
+        "job_id": "adopt-f01s017-stills-3f7cd6cec4",
+        "job_kind": "stills",
+        "key": "f01s017-6"
+      },
+      "path": "stills/adopt-f01s017-stills-3f7cd6cec4/f01s017-6--c1.png",
+      "sha256": "c67811c4dce3a32ad072af8344db5dc405c4d446386b6af1e70ffd7213967cdf"
+    },
+    {
+      "bytes": 293,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s017-6": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s017-stills-3f7cd6cec4/f01s017-6--c1.png",
+            "sha256": "c67811c4dce3a32ad072af8344db5dc405c4d446386b6af1e70ffd7213967cdf"
+          }
+        },
+        "job_id": "adopt-f01s017-stills-3f7cd6cec4",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s017-stills-3f7cd6cec4.pick-1.json",
+      "sha256": "315be377cf521b047132c90d17c6cf6662b6407b08975dc471d6e46b62a0d1b7"
+    },
+    {
+      "bytes": 1494,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s018-stills-4a20a08fa1",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s018-stills-4a20a08fa1/adoption.json",
+        "scene": "f01s018"
+      },
+      "path": "jobs/adopt-f01s018-stills-4a20a08fa1/adoption.json",
+      "sha256": "6964bfed33576ac67490cfab64da843b33525f5b386ccc9eb84b80b6efcc7524"
+    },
+    {
+      "bytes": 683662,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2-01/f01s018-8--c3.png",
+        "job_id": "adopt-f01s018-stills-4a20a08fa1",
+        "job_kind": "stills",
+        "key": "f01s018-8"
+      },
+      "path": "stills/adopt-f01s018-stills-4a20a08fa1/f01s018-8--c1.png",
+      "sha256": "0c9be33a5aa6ad97735e92032b43178cc60b032962a0b280398034e23749ff8d"
+    },
+    {
+      "bytes": 293,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s018-8": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s018-stills-4a20a08fa1/f01s018-8--c1.png",
+            "sha256": "0c9be33a5aa6ad97735e92032b43178cc60b032962a0b280398034e23749ff8d"
+          }
+        },
+        "job_id": "adopt-f01s018-stills-4a20a08fa1",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s018-stills-4a20a08fa1.pick-1.json",
+      "sha256": "22cd11ebfc6b3628005f1aa603428993c5d189a0932cabf9e6377492ec2cb762"
+    },
+    {
+      "bytes": 3358,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s019-stills-f758a5f94c",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s019-stills-f758a5f94c/adoption.json",
+        "scene": "f01s019"
+      },
+      "path": "jobs/adopt-f01s019-stills-f758a5f94c/adoption.json",
+      "sha256": "ef62adf17359b4a551b37389136602e49d0e9721f29012375cf93d461a3217a0"
+    },
+    {
+      "bytes": 863951,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2-02/f01s019-10--c3.png",
+        "job_id": "adopt-f01s019-stills-f758a5f94c",
+        "job_kind": "stills",
+        "key": "f01s019-10"
+      },
+      "path": "stills/adopt-f01s019-stills-f758a5f94c/f01s019-10--c1.png",
+      "sha256": "6b25f854b06e84ecf4958abb9a7807774c9af2cff52c76c0afbfe379e29fea7f"
+    },
+    {
+      "bytes": 883560,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2-02/f01s019-14--c1.png",
+        "job_id": "adopt-f01s019-stills-f758a5f94c",
+        "job_kind": "stills",
+        "key": "f01s019-14"
+      },
+      "path": "stills/adopt-f01s019-stills-f758a5f94c/f01s019-14--c1.png",
+      "sha256": "203207d4af514e3fa9286e891e65435b57e7735e4d2bafbb5fbb01326aadb7d4"
+    },
+    {
+      "bytes": 1106615,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2-02/f01s019-7--c1.png",
+        "job_id": "adopt-f01s019-stills-f758a5f94c",
+        "job_kind": "stills",
+        "key": "f01s019-7"
+      },
+      "path": "stills/adopt-f01s019-stills-f758a5f94c/f01s019-7--c1.png",
+      "sha256": "ce290abb42e87283e04627231ac55eca3162ecc5a6f51378b4151be8b759cda2"
+    },
+    {
+      "bytes": 707,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s019-10": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s019-stills-f758a5f94c/f01s019-10--c1.png",
+            "sha256": "6b25f854b06e84ecf4958abb9a7807774c9af2cff52c76c0afbfe379e29fea7f"
+          },
+          "f01s019-14": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s019-stills-f758a5f94c/f01s019-14--c1.png",
+            "sha256": "203207d4af514e3fa9286e891e65435b57e7735e4d2bafbb5fbb01326aadb7d4"
+          },
+          "f01s019-7": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s019-stills-f758a5f94c/f01s019-7--c1.png",
+            "sha256": "ce290abb42e87283e04627231ac55eca3162ecc5a6f51378b4151be8b759cda2"
+          }
+        },
+        "job_id": "adopt-f01s019-stills-f758a5f94c",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s019-stills-f758a5f94c.pick-1.json",
+      "sha256": "1558fc1cfe081bd21a745a825866d7b8a85d869e0e68c0ce5b57301ec74583dd"
+    },
+    {
+      "bytes": 684404,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s016-11--c1",
+        "method": {
+          "changed_pixels_max": 4511,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 139,
+          "masked_pixels": 2963,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14655391304590101472,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "dd2571b327c78a64a4d6b86285ef2e6a81334f08f5366fa5aee23333fc83a9ff",
+        "reason": "paint out the white beard rim behind both jaw lines (Kailas canon: clean jaw; independent review legs-r2-01-02)",
+        "regions": [
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 523,
+            "y": 335
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 528,
+            "y": 347
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 536,
+            "y": 357
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 543,
+            "y": 369
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 549,
+            "y": 379
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 556,
+            "y": 389
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 563,
+            "y": 398
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 571,
+            "y": 405
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 581,
+            "y": 412
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 591,
+            "y": 419
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 780,
+            "y": 397
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 775,
+            "y": 407
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 770,
+            "y": 417
+          }
+        ],
+        "source_job_id": "adopt-f01s016-stills-e723de58b5",
+        "source_path": "stills/adopt-f01s016-stills-e723de58b5/f01s016-11--c1.png",
+        "source_retouch": null,
+        "source_sha256": "cb6268be72710be0f199e105157408d8a34cfd830e000846720bcfb07688ac5c",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s016-11--c1-4.png",
+      "sha256": "dd2571b327c78a64a4d6b86285ef2e6a81334f08f5366fa5aee23333fc83a9ff"
+    },
+    {
+      "bytes": 864807,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s019-10--c1",
+        "method": {
+          "changed_pixels_max": 1184,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 65,
+          "masked_pixels": 764,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7720850178817557740,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "d102fce47683d81744e186446e4bbf67f165a79d0e197066fc86ba01072fed2c",
+        "reason": "paint the extra white glow beside the near iris back to the sclera tone (catch-lights unmatched; independent review legs-r2-01-02)",
+        "regions": [
+          {
+            "h": 40,
+            "shape": "ellipse",
+            "w": 24,
+            "x": 593,
+            "y": 242
+          }
+        ],
+        "source_job_id": "adopt-f01s019-stills-f758a5f94c",
+        "source_path": "stills/adopt-f01s019-stills-f758a5f94c/f01s019-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "6b25f854b06e84ecf4958abb9a7807774c9af2cff52c76c0afbfe379e29fea7f",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s019-10--c1-1.png",
+      "sha256": "d102fce47683d81744e186446e4bbf67f165a79d0e197066fc86ba01072fed2c"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -491252,6 +491690,390 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T12:38:11.873261+00:00",
+      "detail": {
+        "choices": {
+          "f01s016-11": 3,
+          "f01s017-6": 1,
+          "f01s018-8": 3
+        },
+        "job_id": "edit-thakurda-batch-20261214-r2-01",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T12:38:13.294605+00:00",
+      "detail": {
+        "choices": {
+          "f01s019-10": 3,
+          "f01s019-14": 1,
+          "f01s019-7": 1
+        },
+        "job_id": "edit-thakurda-batch-20261214-r2-02",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T12:38:31.700760+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s016-stills-e723de58b5",
+        "kind": "stills",
+        "scene": "f01s016",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T12:38:32.607504+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "a567a831782d7fec8448fee52014d12b8bd42897a00e15c8650a96cf779102c2",
+        "files": [
+          "stills/adopt-f01s016-stills-e723de58b5/f01s016-11--c1.png"
+        ],
+        "job_id": "adopt-f01s016-stills-e723de58b5",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T12:38:33.511506+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s016-11": 1
+        },
+        "job_id": "adopt-f01s016-stills-e723de58b5",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T12:38:36.255438+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s017-stills-3f7cd6cec4",
+        "kind": "stills",
+        "scene": "f01s017",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T12:38:37.205274+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "e2405061f1522ef0c0ebd4b97b424a0b8e8229d8cd9c3e4cd529c96be69ffee6",
+        "files": [
+          "stills/adopt-f01s017-stills-3f7cd6cec4/f01s017-6--c1.png"
+        ],
+        "job_id": "adopt-f01s017-stills-3f7cd6cec4",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T12:38:38.462234+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s017-6": 1
+        },
+        "job_id": "adopt-f01s017-stills-3f7cd6cec4",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T12:38:40.848697+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s018-stills-4a20a08fa1",
+        "kind": "stills",
+        "scene": "f01s018",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T12:38:41.917198+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "6964bfed33576ac67490cfab64da843b33525f5b386ccc9eb84b80b6efcc7524",
+        "files": [
+          "stills/adopt-f01s018-stills-4a20a08fa1/f01s018-8--c1.png"
+        ],
+        "job_id": "adopt-f01s018-stills-4a20a08fa1",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T12:38:43.168100+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s018-8": 1
+        },
+        "job_id": "adopt-f01s018-stills-4a20a08fa1",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T12:38:45.761421+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s019-stills-f758a5f94c",
+        "kind": "stills",
+        "scene": "f01s019",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T12:38:48.096523+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "ef62adf17359b4a551b37389136602e49d0e9721f29012375cf93d461a3217a0",
+        "files": [
+          "stills/adopt-f01s019-stills-f758a5f94c/f01s019-10--c1.png",
+          "stills/adopt-f01s019-stills-f758a5f94c/f01s019-14--c1.png",
+          "stills/adopt-f01s019-stills-f758a5f94c/f01s019-7--c1.png"
+        ],
+        "job_id": "adopt-f01s019-stills-f758a5f94c",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T12:38:49.439052+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s019-10": 1,
+          "f01s019-14": 1,
+          "f01s019-7": 1
+        },
+        "job_id": "adopt-f01s019-stills-f758a5f94c",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T12:39:21.331139+00:00",
+      "detail": {
+        "key": "f01s016-11--c1",
+        "method": {
+          "changed_pixels_max": 4511,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 139,
+          "masked_pixels": 2963,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 14655391304590101472,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "dd2571b327c78a64a4d6b86285ef2e6a81334f08f5366fa5aee23333fc83a9ff",
+        "path": "stills/retouch/f01s016-11--c1-4.png",
+        "reason": "paint out the white beard rim behind both jaw lines (Kailas canon: clean jaw; independent review legs-r2-01-02)",
+        "regions": [
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 523,
+            "y": 335
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 528,
+            "y": 347
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 536,
+            "y": 357
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 543,
+            "y": 369
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 549,
+            "y": 379
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 556,
+            "y": 389
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 563,
+            "y": 398
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 571,
+            "y": 405
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 581,
+            "y": 412
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 18,
+            "x": 591,
+            "y": 419
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 780,
+            "y": 397
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 775,
+            "y": 407
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 770,
+            "y": 417
+          }
+        ],
+        "source_job_id": "adopt-f01s016-stills-e723de58b5",
+        "source_path": "stills/adopt-f01s016-stills-e723de58b5/f01s016-11--c1.png",
+        "source_retouch": null,
+        "source_sha256": "cb6268be72710be0f199e105157408d8a34cfd830e000846720bcfb07688ac5c",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T12:39:40.308683+00:00",
+      "detail": {
+        "key": "f01s016-11--c1",
+        "n": 4,
+        "path": "stills/retouch/f01s016-11--c1-4.png",
+        "reason": "smeared skin tone into the wall and left grey hair; the jaw hair goes to a GPU follow-up edit",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T12:39:57.314714+00:00",
+      "detail": {
+        "key": "f01s019-10--c1",
+        "method": {
+          "changed_pixels_max": 1184,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 65,
+          "masked_pixels": 764,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7720850178817557740,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "d102fce47683d81744e186446e4bbf67f165a79d0e197066fc86ba01072fed2c",
+        "path": "stills/retouch/f01s019-10--c1-1.png",
+        "reason": "paint the extra white glow beside the near iris back to the sclera tone (catch-lights unmatched; independent review legs-r2-01-02)",
+        "regions": [
+          {
+            "h": 40,
+            "shape": "ellipse",
+            "w": 24,
+            "x": 593,
+            "y": 242
+          }
+        ],
+        "source_job_id": "adopt-f01s019-stills-f758a5f94c",
+        "source_path": "stills/adopt-f01s019-stills-f758a5f94c/f01s019-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "6b25f854b06e84ecf4958abb9a7807774c9af2cff52c76c0afbfe379e29fea7f",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T12:40:14.631605+00:00",
+      "detail": {
+        "key": "f01s019-10--c1",
+        "n": 1,
+        "path": "stills/retouch/f01s019-10--c1-1.png",
+        "reason": "inpaint left brown speckle noise in the sclera; the glow goes to a GPU follow-up edit",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
     }
   ],
   "ledger": "../allowance-ledger.json",

@@ -1,0 +1,923 @@
+{
+ "schema": "eav.batch-canon-review/1",
+ "reviewer": "independent still reviewer (Claude, read-only)",
+ "date": "2026-12-14",
+ "legs": [
+  "edit-thakurda-batch-20261214-r2-01",
+  "edit-thakurda-batch-20261214-r2-02"
+ ],
+ "protocol": "skills/earnalism-audiovisual/references/anomaly-review.md, layer 2 and 6: full-size and zoomed crops of faces, chins, hands, edges; doubt is a defect. Hard canon (Kailas bald crown, white fringe only at sides/back, white brows, white moustache, no beard/tuft, no hat or mark) is enforced on every candidate even where inherited from the source",
+ "coordinates": "pixels in the 1344x768 candidate image, box = [x0,y0,x1,y1]; [0,0,0,0] means no defect",
+ "status": "complete",
+ "items": [
+  {
+   "key": "f01s016-11",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "full white beard kept and enlarged over chin and jaw; canon is a clean-shaven chin",
+       "box": [
+        530,
+        300,
+        790,
+        485
+       ]
+      },
+      {
+       "what": "white sideburns run down both jaw lines from the ears",
+       "box": [
+        510,
+        165,
+        580,
+        390
+       ]
+      },
+      {
+       "what": "inherited from the source, not caused by this edit: black letterbox strips top (0-23 px), bottom (747-768) and a 44 px black strip down the right edge; crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "full white beard kept (bulky flat white beard covering chin and jaw)",
+       "box": [
+        570,
+        300,
+        810,
+        480
+       ]
+      },
+      {
+       "what": "white sideburn band down the left cheek to the beard",
+       "box": [
+        519,
+        150,
+        590,
+        425
+       ]
+      },
+      {
+       "what": "inherited from the source, not caused by this edit: black letterbox strips top (0-23 px), bottom (747-768) and a 44 px black strip down the right edge; crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "bald crown, white side fringe, white brows, full white moustache, chin clean and smile kept, but a band of white hair runs down behind the left jaw line from the ear to the jaw angle: a beard rim/sideburn tuft, canon says none",
+       "box": [
+        525,
+        330,
+        605,
+        432
+       ]
+      },
+      {
+       "what": "matching white sliver of beard rim along the right jaw line",
+       "box": [
+        768,
+        385,
+        800,
+        432
+       ]
+      },
+      {
+       "what": "face rounder and smoother than the source (fewer lines); non-blocking",
+       "box": [
+        600,
+        90,
+        820,
+        470
+       ]
+      },
+      {
+       "what": "inherited from the source, not caused by this edit: black letterbox strips top (0-23 px), bottom (747-768) and a 44 px black strip down the right edge; crop before use",
+       "box": [
+        0,
+        0,
+        1344,
+        768
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "cpu_retouch",
+    "what": "on c3 only: paint out the white hair behind the jaw line (boxes 525,330,605,432 and 768,385,800,432) with the dark wall/neck tones so the white fringe stops at ear level; then crop the inherited black strips (crop 15,23,1286,747 and Lanczos-scale to 1344x768); nothing else changes"
+   }
+  },
+  {
+   "key": "f01s017-6",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: lower face, chin and jaw now one even warm tone with the cheeks, no seam, no red blush; bald crown, white fringe, white brows, full white moustache, clean chin; eyes one pupil each; changes confined to the head. Inherited and unchanged: one-hand clasp at the waist, the shot asks for folded hands",
+       "box": [
+        650,
+        520,
+        760,
+        610
+       ]
+      },
+      {
+       "what": "non-blocking: whole face a shade lighter than the source's upper face",
+       "box": [
+        650,
+        200,
+        800,
+        400
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "a new small dark mole dot beside the right eye (not in the source or bible)",
+       "box": [
+        746,
+        277,
+        757,
+        288
+       ]
+      },
+      {
+       "what": "otherwise seam and blush gone, head canon",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "near (left) eye iris turned teal/blue-grey and the gaze shifted sideways; eyes smaller with a doubled catch-light: identity and gaze drift",
+       "box": [
+        672,
+        258,
+        750,
+        290
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": 1,
+   "rerequest": null
+  },
+  {
+   "key": "f01s018-8",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "left moustache end lengthened into a long hanging wisp past the jaw line beside the chin, reads as a chin/side tuft",
+       "box": [
+        612,
+        312,
+        655,
+        375
+       ]
+      },
+      {
+       "what": "inherited: choker cord with pendant at the throat (not in bible or anchor)",
+       "box": [
+        715,
+        395,
+        785,
+        445
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: bald crown, white fringe at sides and back, white brows, moustache kept with its source wisps, clean chin (two curved lip-crease lines, not stubble), grin and eyes kept",
+       "box": [
+        700,
+        352,
+        724,
+        361
+       ]
+      },
+      {
+       "what": "inherited: choker with pendant; red nose and blush as source",
+       "box": [
+        715,
+        395,
+        785,
+        445
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: bald crown smooth, white fringe at sides and back, white brows, cleanest moustache, smooth clean chin, eyes one pupil and catch-light each, smile kept; changes confined to the head",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "what": "inherited, not changed by this edit: choker cord with pendant (bible lists no jewellery); interlaced steepled fingers same as source, count plausible but not certain",
+       "box": [
+        590,
+        330,
+        850,
+        700
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": 3,
+   "rerequest": null
+  },
+  {
+   "key": "f01s018-9",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "deputy has a grey moustache: not in the bible text or the anchor (anchor-deputy-1 is clean-shaven)",
+       "box": [
+        835,
+        240,
+        960,
+        285
+       ]
+      },
+      {
+       "what": "coat open over a white kurta instead of a black chapkan buttoned over a white dhoti",
+       "box": [
+        790,
+        370,
+        960,
+        768
+       ]
+      },
+      {
+       "what": "cane foot out of frame, 'planted on the bricks' not shown (minor)",
+       "box": [
+        790,
+        660,
+        900,
+        768
+       ]
+      },
+      {
+       "what": "inherited: Kailas keeps a full head of white hair (canon bald crown) and gestures with an open palm instead of bowing with joined palms",
+       "box": [
+        265,
+        125,
+        470,
+        265
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "deputy grey moustache not in bible/anchor",
+       "box": [
+        855,
+        232,
+        952,
+        270
+       ]
+      },
+      {
+       "what": "coat open over a white kurta, not buttoned over the dhoti",
+       "box": [
+        850,
+        330,
+        980,
+        700
+       ]
+      },
+      {
+       "what": "inherited: Kailas full white hair, open-palm gesture",
+       "box": [
+        265,
+        125,
+        470,
+        265
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "far eye missing: the far spectacle lens shows only glare, no eye or pupil",
+       "box": [
+        852,
+        170,
+        890,
+        215
+       ]
+      },
+      {
+       "what": "deputy grey moustache not in bible/anchor",
+       "box": [
+        868,
+        228,
+        948,
+        262
+       ]
+      },
+      {
+       "what": "cane top is a spade-style D handle, not a walking-cane crook",
+       "box": [
+        955,
+        580,
+        1045,
+        768
+       ]
+      },
+      {
+       "what": "inherited: Kailas full white hair",
+       "box": [
+        265,
+        125,
+        470,
+        265
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c1: change only the deputy: remove his grey moustache so his upper lip is bare skin, and close his black chapkan coat, buttoned to the collar so no white kurta shows on the chest; keep his spectacles, smile, side hair, hand on the cane, Kailas and the lane. Then a second edit (or the same leg) for Kailas: canon bald crown with white side/back fringe and joined palms, as the shot asks; the still is not canon until both are done"
+   }
+  },
+  {
+   "key": "f01s018-11",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "walking man removed, but the woman in the magenta sari and the far green-sari figure were also removed; the instruction kept every other person",
+       "box": [
+        580,
+        370,
+        790,
+        768
+       ]
+      },
+      {
+       "what": "inherited hat: Kailas wears a khaki cap over the crown (canon: bald, no hat)",
+       "box": [
+        930,
+        0,
+        1250,
+        190
+       ]
+      },
+      {
+       "what": "inherited: black eyebrows (canon white)",
+       "box": [
+        595,
+        95,
+        905,
+        185
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "walking man removed, but the foreground magenta-sari woman removed and replaced by pots; far green-sari figure kept",
+       "box": [
+        605,
+        400,
+        790,
+        768
+       ]
+      },
+      {
+       "what": "inherited hat: khaki cap",
+       "box": [
+        930,
+        0,
+        1250,
+        190
+       ]
+      },
+      {
+       "what": "inherited: black eyebrows",
+       "box": [
+        595,
+        95,
+        905,
+        185
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "walking man removed together with the magenta-sari woman and far figure (other people removed)",
+       "box": [
+        580,
+        370,
+        790,
+        768
+       ]
+      },
+      {
+       "what": "inherited hat: khaki cap",
+       "box": [
+        930,
+        0,
+        1250,
+        190
+       ]
+      },
+      {
+       "what": "inherited: black eyebrows",
+       "box": [
+        595,
+        95,
+        905,
+        185
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c3 (lane now empty, which suits the shot 'sunlit lane softly blurred behind him'; root to accept the lost passers-by with a note): change only Kailas's head: remove the khaki cap so the top of his head is smooth bare skin with a fringe of short white hair at the sides and back, and make his eyebrows white; keep his moustache, eyes, expression, kurta and the lane"
+   }
+  },
+  {
+   "key": "f01s018-13",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested fix done cleanly (both passers-by gone, lane intact, face unchanged), but inherited off-canon head kept: Kailas has a full spiky head of white hair, canon is a bald crown",
+       "box": [
+        375,
+        40,
+        725,
+        350
+       ]
+      },
+      {
+       "what": "inherited: small grey tuft hanging below the ear lobe at the back of the jaw",
+       "box": [
+        442,
+        392,
+        478,
+        435
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "passers-by gone, but face redrawn (brows, wrinkles and eyes shifted)",
+       "box": [
+        500,
+        200,
+        720,
+        330
+       ]
+      },
+      {
+       "what": "inherited: full spiky white hair",
+       "box": [
+        375,
+        40,
+        725,
+        350
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "passers-by gone, but face redrawn like c2",
+       "box": [
+        500,
+        200,
+        720,
+        330
+       ]
+      },
+      {
+       "what": "inherited: full spiky white hair",
+       "box": [
+        375,
+        40,
+        725,
+        350
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "on c1: change only Kailas's head: the full white hair on top becomes smooth bare skin with a short white fringe at the sides and back only, no tuft below the ear; keep white brows, moustache, clean chin, eyes, shawl, doorway and the empty lane"
+   }
+  },
+  {
+   "key": "f01s019-1",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "hands not hidden: left hand with four fingers on the arm",
+       "box": [
+        770,
+        565,
+        890,
+        655
+       ]
+      },
+      {
+       "what": "right hand a fingerless mitten stump merging into the sleeve",
+       "box": [
+        965,
+        620,
+        1085,
+        710
+       ]
+      },
+      {
+       "what": "inherited: Kailas has thick black eyebrows (canon white)",
+       "box": [
+        848,
+        105,
+        1000,
+        190
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "hands not hidden: left hand with fingers",
+       "box": [
+        770,
+        580,
+        900,
+        670
+       ]
+      },
+      {
+       "what": "right side a fingerless skin stump out of the sleeve",
+       "box": [
+        975,
+        640,
+        1110,
+        710
+       ]
+      },
+      {
+       "what": "inherited: black eyebrows",
+       "box": [
+        848,
+        105,
+        1000,
+        190
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "hands not hidden (two plausible four-finger hands on the arms, contrary to the instruction)",
+       "box": [
+        765,
+        585,
+        1200,
+        705
+       ]
+      },
+      {
+       "what": "shawl/coat recoloured from dark brown to near-black green",
+       "box": [
+        1000,
+        180,
+        1344,
+        768
+       ]
+      },
+      {
+       "what": "inherited: black eyebrows",
+       "box": [
+        848,
+        105,
+        1000,
+        190
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "cpu_retouch",
+    "what": "hands have now failed two GPU edits: reframe instead. On c2 crop 190,0,1170,560 (aspect 1.75, both faces kept, arms below 560 out of frame) and Lanczos-scale to 1344x768, then recolour Kailas's two eyebrows from black to the canon white; check line softness after the 1.37x scale, else gpu_edit on the source with the arms out of frame. Inherited too: narrator in a green shirt, bible says cream panjabi"
+   }
+  },
+  {
+   "key": "f01s019-7",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: pair of brown horses side by side seen from the front, harnessed, trotting toward camera, carriage close behind, looking-back head and foreground hood gone; legs and hooves plausible, eyes one each, lane, houses and arch kept. Non-blocking: no coachman on the box, and the shadow runs long toward camera (as in the source light)",
+       "box": [
+        630,
+        280,
+        770,
+        330
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "a loose wooden crossbar lies across the front of both horses' chests, harness geometry wrong",
+       "box": [
+        610,
+        500,
+        770,
+        528
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: front view pair, harnessed, carriage behind; horses large and fill the arch, carriage mostly hidden. Non-blocking: no coachman",
+       "box": [
+        540,
+        260,
+        900,
+        768
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": 1,
+   "rerequest": null
+  },
+  {
+   "key": "f01s019-10",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "skin turned paler and greyer than the source (cheek mean RGB 132,80,60 vs 104,50,35; 'paler skin' was in the negative): identity drift",
+       "box": [
+        300,
+        40,
+        1100,
+        768
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "white side hair runs up over the crown to the top edge of the frame, crown not clearly bald",
+       "box": [
+        195,
+        0,
+        385,
+        280
+       ]
+      },
+      {
+       "what": "stray white hair strands sticking up at the back of the crown",
+       "box": [
+        820,
+        0,
+        935,
+        170
+       ]
+      },
+      {
+       "what": "skin paler than the source",
+       "box": [
+        300,
+        40,
+        1100,
+        768
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "bald crown, white fringe, white brows, full white moustache, clean chin, warm skin and wide shining eyes all right, but the near eye carries an extra large white glow in the sclera beside the iris that the far eye does not: catch-lights do not match",
+       "box": [
+        590,
+        240,
+        625,
+        282
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "cpu_retouch",
+    "what": "on c3 only: paint the soft white glow beside the near iris (box 590,240,625,282) back to the sclera tone, keeping the small round catch-light dot; nothing else changes"
+   }
+  },
+  {
+   "key": "f01s019-14",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: fused hand gone, palms joined before the chest, near hand a thumb and four separate fingers pointing up; changes confined to the hands. Not the edge-on view asked for (back of the near hand shows), accepted since the anatomy is clean. Inherited: flat white moustache, a lean rather than the deep bow of the shot",
+       "box": [
+        480,
+        300,
+        560,
+        460
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "palms not joined: both hands hang at his side, overlapping",
+       "box": [
+        380,
+        580,
+        455,
+        725
+       ]
+      },
+      {
+       "what": "posture redrawn more upright",
+       "box": [
+        100,
+        100,
+        450,
+        768
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: palms joined, thumb and four fingers, arms held a little forward; head, room and divan as source",
+       "box": [
+        600,
+        330,
+        690,
+        470
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": 1,
+   "rerequest": null
+  }
+ ],
+ "pass_rate": 0.4,
+ "summary": {
+  "pass_rate": 0.4,
+  "items": 10,
+  "items_with_pick": 4,
+  "crown_count": 0,
+  "hat_count": 3,
+  "forehead_mark_count": 0,
+  "beard_count": 3,
+  "per_leg": {
+   "edit-thakurda-batch-20261214-r2-01": {
+    "items": 5,
+    "picks": 2,
+    "crown": 0,
+    "hat": 3,
+    "forehead_mark": 0,
+    "beard": 3
+   },
+   "edit-thakurda-batch-20261214-r2-02": {
+    "items": 5,
+    "picks": 2,
+    "crown": 0,
+    "hat": 0,
+    "forehead_mark": 0,
+    "beard": 0
+   }
+  },
+  "note": "Four of ten items have a passing candidate: f01s017-6 c1 (seam and blush gone), f01s018-8 c3 (canon head), f01s019-7 c1 (front-view pair of horses) and f01s019-14 c1 (clean joined palms). No crown, tiara or forehead mark appeared anywhere, so the 'crown, king's crown, tiara, hat' negatives held; the only hat is the khaki cap Kailas already wore in the f01s018-11 source, kept in all three candidates (counted as hat_count 3, inherited). Beards: all three f01s016-11 candidates (c1 and c2 full beards, c3 a white beard rim down the jaw lines); none in r2-02. Recurring problems: the edit model removes unrequested people (f01s018-11 lost the sari woman), cannot hide hands on request (f01s019-1 twice, so reframe by crop), drifts skin tone paler (f01s019-10 c1/c2), and adds an unrequested moustache to the deputy. Several sources carry off-canon Kailas heads the edit was not asked to fix (full hair in f01s018-9 and f01s018-13, cap and black brows in f01s018-11, black brows in f01s019-1); these fail on canon and get head-fix rerequests. Three items need only small CPU retouches on a near-good candidate (f01s016-11 c3 jaw rim and black strips, f01s019-10 c3 eye glow, f01s019-1 crop and brow recolour)."
+ }
+}
