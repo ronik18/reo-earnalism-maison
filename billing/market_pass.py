@@ -95,6 +95,23 @@ def ensure_market_plans(actor, market: str) -> dict[str, BillingPlan]:
     return plans
 
 
+def approve_market_merchant(actor, market: str) -> None:
+    """Owner step: record merchant approval on the market's latest live (non-test) plans. Live Paddle only. Audited."""
+    _require_staff(actor)
+    if not (getattr(settings, 'PADDLE_ENABLED', False) and settings.PADDLE_ENV == 'live' and getattr(settings, 'PADDLE_LIVE_APPROVED', False)):
+        raise DomainError('provider_not_live', 'Paddle must be enabled, in live mode and live-approved first.', 409)
+    specs = market_specs(market)
+    price_ids = _price_ids(specs)
+    with transaction.atomic():
+        plans = latest_market_plans(market, lock=True)
+        for code, spec in specs.items():
+            plan = plans[spec['unit']]
+            if plan is None or not _current(plan, spec, price_ids[code], False):
+                raise DomainError('MARKET_PLAN_STALE', f'The latest {code} plan is not a live version; run ensure first.', 409)
+        BillingPlan.objects.filter(pk__in=[p.pk for p in plans.values()], merchant_approved_at__isnull=True).update(merchant_approved_at=timezone.now())
+        audit(actor, 'billing.market_merchant_approved', plans['month'], {'market': market})
+
+
 def activate_market_plans(actor, market: str) -> None:
     _require_staff(actor)
     specs = market_specs(market)

@@ -2,6 +2,7 @@
 
   python manage.py founding_pass create --by <staff email>
   python manage.py founding_pass status
+  python manage.py founding_pass approve-merchant --by <staff email>   (live Razorpay only)
   python manage.py founding_pass activate --by <staff email>
 """
 from django.contrib.auth import get_user_model
@@ -16,12 +17,12 @@ class Command(BaseCommand):
     help = 'Create, inspect or activate the founding member Pass plans (audited).'
 
     def add_arguments(self, parser):
-        parser.add_argument('action', choices=['create', 'status', 'activate'])
+        parser.add_argument('action', choices=['create', 'status', 'approve-merchant', 'activate'])
         parser.add_argument('--by')
 
     def handle(self, *args, action, by, **options):
         if action == 'status':
-            self.stdout.write(f'audio titles: {founding.count_audio_titles()} (need {founding.MIN_AUDIO_TITLES})')
+            self.stdout.write(f'audio titles: {founding.count_audio_titles()} (informational; no longer a start condition)')
             codes = [s['code'] for s in founding.SPECS.values()]
             for plan in BillingPlan.objects.filter(offer__code__in=codes).select_related('offer').order_by('offer__code'):
                 o = plan.offer
@@ -34,8 +35,11 @@ class Command(BaseCommand):
             if action == 'create':
                 plans = founding.ensure_founding_plans(actor)
                 self.stdout.write('Founding plans ready: ' + ', '.join(p.offer.code for p in plans.values()))
+            elif action == 'approve-merchant':
+                founding.approve_founding_merchant(actor)
+                self.stdout.write('Founding plans merchant-approved')
             else:
-                founding.activate_founding_plans(actor, audio_titles=founding.count_audio_titles())
+                founding.activate_founding_plans(actor)
                 self.stdout.write('Founding plans activated')
         except DomainError as error:
             raise CommandError(f'{error.code}: {error.message}')
