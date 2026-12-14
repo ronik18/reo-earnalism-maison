@@ -347,6 +347,7 @@ dollars only; both are read from --rates or the rates.json beside the ledger and
 narration, stills, music, film_clips, retouch and edit (the last three on the GPU their build manifest prefers).
 """
 import argparse
+import importlib
 import hashlib
 import json
 import math
@@ -13632,7 +13633,20 @@ def _parser():
     s = add("retro", help="what happened to root's autonomous picks afterwards: outcome rows into learning/ledger.jsonl, "
                           "the overrule and rework rates, a lesson candidate for any pattern seen twice (eav/learn_ledger.py)")
     s.add_argument("--film", type=int, required=True, help="the film number whose picks are read")
+    for module in LANE_MODULES:   # reference pipeline lanes (14 Dec 2026): each registers its own commands
+        try:
+            lane = importlib.import_module(f"eav.{module}")
+        except ModuleNotFoundError as e:
+            if e.name != f"eav.{module}":
+                raise
+            continue
+        lane.register(add, COMMANDS)
     return p
+
+
+# The reference pipeline (owner, 14 Dec 2026) is built in lanes that each own one module; a lane's module defines
+# register(add, commands): add(name, **kw) makes a subcommand with --root, and commands maps its name to cmd(args).
+LANE_MODULES = ("cli_refpipe", "cli_checkloop", "cli_motion")
 
 
 def main(argv=None) -> int:
