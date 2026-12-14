@@ -9753,11 +9753,12 @@
       {
         "run_id": "stills-thakurda-batch20261214-f01s028-11#1",
         "job_id": "stills-thakurda-batch20261214-f01s028-11",
-        "usd": 5.246885600000001,
-        "seconds": 0.0,
+        "usd": 0.15121667870467043,
+        "seconds": 258.391894502,
         "at": "2026-12-14T11:33:56+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T11:44:06.058194+00:00"
       }
     ]
   }
