@@ -128,15 +128,11 @@ class HostedTests(unittest.TestCase):
         doc = json.loads(hosted.TERMS_PATH.read_text(encoding="utf-8"))
         self.assertEqual(doc["schema"], "eav.hosted-terms/1")
         self.assertEqual(sorted(doc["models"]), sorted(hosted.MODELS))
-        # the owner accepted the Veo terms in chat on 7 Dec 2026 and every other listed tool on 9 Dec 2026 (recorded);
-        # MiniMax H3's stay null: neither acceptance names it
+        # the owner accepted the Veo terms in chat on 7 Dec 2026, every other listed tool on 9 Dec 2026 and MiniMax H3's
+        # (the vidIQ Terms of Service) on 11 Dec 2026; all are recorded
         for m, row in doc["models"].items():
-            if m == "minimax-h3":
-                self.assertEqual([row[k] for k in ("terms_version", "read_on", "read_by", "commercial_use")], [None] * 4, m)
-                self.assertTrue(hosted.terms_problems(m))
-            else:
-                self.assertIs(row["commercial_use"], True, m)
-                self.assertFalse(hosted.terms_problems(m), m)
+            self.assertIs(row["commercial_use"], True, m)
+            self.assertFalse(hosted.terms_problems(m), m)
         self.write_spec()
         code, out = self.go(terms=False)
         self.assertEqual(code, 2, out)
@@ -742,7 +738,8 @@ class HostedToolsTests(unittest.TestCase):
             self.assertIn(quote, row["recorded_by_owner"], model)
             self.assertIn("Root did not independently verify", row["recorded_by_owner"], model)
             self.assertFalse(hosted.terms_problems(model), model)
-        self.assertIsNone(doc["minimax-h3"]["commercial_use"])        # the quote does not name MiniMax H3
+        # the 9 Dec quote does not name MiniMax H3: its terms were recorded on its own acceptance, 11 Dec 2026
+        self.assertEqual((doc["minimax-h3"]["read_on"], doc["minimax-h3"]["commercial_use"]), ("2026-12-11", True))
 
     # ------------------------------------------------------------------ models, providers, sizes, terms
     def test_every_accepted_tool_vets_at_its_own_resolution_size_and_provider(self):
