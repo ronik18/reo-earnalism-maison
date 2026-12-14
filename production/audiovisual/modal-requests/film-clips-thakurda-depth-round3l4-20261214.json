@@ -1,6 +1,8 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": "modal-run failed before Modal was contacted: NotStarted: no Secure Cloud GPU of L4 is listed at or below its rates.json ceiling (L4 US$0.60/h); nothing was started",
+  "finished_at": "2026-12-14T15:44:24+00:00",
   "gpu": "L4",
   "inputs": {
     "bytes": 51047786,
@@ -13,7 +15,7 @@
   "requested_at": "2026-12-14T15:41:08+00:00",
   "running_at": "2026-12-14T15:44:16+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "status": "refused",
   "title_root": "production/audiovisual/thakurda",
   "worst_case_usd": 1.053872
 }
