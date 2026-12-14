@@ -1,6 +1,9 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": "RunPodError: no pod could be created (20 round(s) over 20 min at most): NVIDIA A100 80GB PCIe: RunPodError: RunPod POST /v2/pods: 402 Your account balance is too low to rent a pod. Please add funds to your account.; NVIDIA A100-SXM4-80GB: RunPodError: RunPod POST /v2/pods: 402 Your account balance is too low to rent a pod. Please add funds to your account.; NVIDIA H100 PCIe: RunPodError: RunPod POST /v2/pods: 400 There are no longer any instances available with the requested specifications. Please refresh and try again.; upload: the job folder /home/runner/work/_temp/modal-downloads/edit-thakurda-sweep-20261214-b is empty",
+  "files": [],
+  "finished_at": "2026-12-14T05:13:59+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 7263090,
@@ -8,12 +11,25 @@
     "sha256": "623f54a7f2ad862751427915857c3404f6ee4e7ffa9a3b14d89e753ad26f2f63"
   },
   "job_id": "edit-thakurda-sweep-20261214-b",
+  "modal_contacted_at": "2026-12-14T04:54:18+00:00",
   "pending_run_id": "edit-thakurda-sweep-20261214-b#1",
   "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-sweep-20261214-b/run-1/",
   "requested_at": "2026-12-14T04:37:04+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": "RunPodError: no pod could be created (20 round(s) over 20 min at most): NVIDIA A100 80GB PCIe: RunPodError: RunPod POST /v2/pods: 402 Your account balance is too low to rent a pod. Please add funds to your account.; NVIDIA A100-SXM4-80GB: RunPodError: RunPod POST /v2/pods: 402 Your account balance is too low to rent a pod. Please add funds to your account.; NVIDIA H100 PCIe: RunPodError: RunPod POST /v2/pods: 400 There are no longer any instances available with the requested specifications. Please refresh and try again.",
+    "gpu": null,
+    "pod_id": null,
+    "run_id": "edit-thakurda-sweep-20261214-b#1",
+    "seconds": 1180.370287324,
+    "status": "failed",
+    "usd": 0.0
+  },
   "running_at": "2026-12-14T04:54:00+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 1180.370287324,
+  "status": "failed",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.0,
   "worst_case_usd": 11.965929
 }
