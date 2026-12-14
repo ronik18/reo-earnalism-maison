@@ -428205,6 +428205,20 @@
       },
       "path": "jobs/edit-thakurda-ownerfix-20261214g/edit.ipynb",
       "sha256": "fda4733274f45f00ceb66148b41ff5192f2d07d883236713b8ab1d33258c88f4"
+    },
+    {
+      "bytes": 51302,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 4.053749999999999,
+        "inputs_zip": "jobs/edit-thakurda-ownerfix-20261214h/inputs.zip",
+        "job_id": "edit-thakurda-ownerfix-20261214h",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-ownerfix-20261214h/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-ownerfix-20261214h/edit.ipynb",
+      "sha256": "6a150b95b264a398115bb26bd9a2674f26d5a5fc8459af6cfcff20388e47ec9e"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -462312,6 +462326,40 @@
         "path": "review/still-review.json",
         "severity": "high",
         "sha256": "3d5a0d5099e06e18526e006d3bcdb61dc8aea3b05c624321de3cee31f6c531f3",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-14T04:57:33.740340+00:00",
+      "detail": {
+        "forecast_units": 4.053749999999999,
+        "job_id": "edit-thakurda-ownerfix-20261214h",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:57:34.154022+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214h",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:57:50.031258+00:00",
+      "detail": {
+        "key": "f01s021-6",
+        "kind": "hands",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "104b9b73ee8e4b9b21bed72d249ba144bb94e1adcd998773a48b4f5f25b2a4c8",
         "source": "owner",
         "target": "film-01"
       },
