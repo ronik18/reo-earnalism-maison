@@ -9943,11 +9943,12 @@
       {
         "run_id": "edit-thakurda-batch-20261214-r2-08#1",
         "job_id": "edit-thakurda-batch-20261214-r2-08",
-        "usd": 11.96592925,
-        "seconds": 0.0,
+        "usd": 1.4434446165482704,
+        "seconds": 2461.582482034,
         "at": "2026-12-14T12:25:29+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T13:14:25.721978+00:00"
       },
       {
         "run_id": "edit-thakurda-batch-20261214-r2-09#1",
