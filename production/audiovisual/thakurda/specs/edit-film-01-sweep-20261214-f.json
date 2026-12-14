@@ -1,0 +1,157 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s017-6",
+   "source": {
+    "job": "stills-aa0a82b3",
+    "file": "f01s017-6--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61754,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-8",
+   "source": {
+    "job": "stills-thakurda-identity-redo",
+    "file": "f01s018-8--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61755,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-10",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s018-10--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61756,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-11",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s018-11--c2.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61757,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-14",
+   "source": {
+    "job": "stills-6aff4b67",
+    "file": "f01s018-14--c2.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61758,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-1",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-1--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61759,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-2",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-2--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61760,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-10",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-10--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61761,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

@@ -427995,6 +427995,188 @@
       },
       "path": "jobs/edit-thakurda-ownerfix-20261214c/edit.ipynb",
       "sha256": "f685e6c56de0c3dd68fc4833b099770e0cd262e457b707137bb52542c2f6a8d5"
+    },
+    {
+      "bytes": 51290,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 43.15375,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214d/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214d",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214d/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214d/edit.ipynb",
+      "sha256": "2bfdcff2b5380a104bb9574d56c164eb938c4f5e7ef99eb16e11262177fb05ec"
+    },
+    {
+      "bytes": 51300,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 12.678749999999999,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-01/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-01",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-01/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-01/edit.ipynb",
+      "sha256": "7df728705eade8a590e6eb3d2c0846d3b9c8d59d7dfdb5b8b8c9481234b51fcf"
+    },
+    {
+      "bytes": 51300,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 13.25375,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-02/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-02",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-02/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-02/edit.ipynb",
+      "sha256": "c1beed415802df40a770e9e490cc2dd53b238d44180fbef2f0409ab997330b6d"
+    },
+    {
+      "bytes": 51300,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 13.82875,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-03/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-03",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-03/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-03/edit.ipynb",
+      "sha256": "d0b6492dc58cc51fed2212d15d63accd0ed3299069554dd4a76ab887a100bfa4"
+    },
+    {
+      "bytes": 51292,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 11.528749999999999,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-a/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-a",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-a/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-a/edit.ipynb",
+      "sha256": "45be3e541038cb11674f33217e8c28ef244d1b3312d1e4478a6a73129cfbbec1"
+    },
+    {
+      "bytes": 51292,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-b/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-b",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-b/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-b/edit.ipynb",
+      "sha256": "7efcbcd9bad0020b62d25f3841521891b760b66a24a6193eeb192da02d448aab"
+    },
+    {
+      "bytes": 51292,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 11.528749999999999,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-c/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-c",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-c/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-c/edit.ipynb",
+      "sha256": "9cda58c47e99f9f27b46769c270b3804bcf6083d4e046a85fac0c510f85e7d4a"
+    },
+    {
+      "bytes": 51292,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-d/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-d",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-d/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-d/edit.ipynb",
+      "sha256": "e1416e309001a7036751f07955529506bdecc11aef371d39810d3739e6539704"
+    },
+    {
+      "bytes": 51292,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-e/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-e",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-e/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-e/edit.ipynb",
+      "sha256": "603e0117fb4e860c6fc64dc8f23b64171751e5630d1e7eeb7fea2455717170bd"
+    },
+    {
+      "bytes": 51292,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 11.528749999999999,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-f/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-f",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-f/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-f/edit.ipynb",
+      "sha256": "bb09028ca9cc3747a15f1e1d29ed636f6771f31df5ae722b72763e2f3d8ccc03"
+    },
+    {
+      "bytes": 51292,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 11.528749999999999,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-g/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-g",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-g/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-g/edit.ipynb",
+      "sha256": "d2ec62d36a7eabb935787229437740fae3b0238d77ac15ecc82526399a97a552"
+    },
+    {
+      "bytes": 51292,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 11.528749999999999,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-h/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-h",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-h/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-h/edit.ipynb",
+      "sha256": "900b5c999a61c67b01dee97344b2cae181f89cf0da43d54819acce9e18b534c8"
+    },
+    {
+      "bytes": 51292,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 9.22875,
+        "inputs_zip": "jobs/edit-thakurda-sweep-20261214-i/inputs.zip",
+        "job_id": "edit-thakurda-sweep-20261214-i",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-sweep-20261214-i/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-sweep-20261214-i/edit.ipynb",
+      "sha256": "c2d700891765a6cf3aa926cc6c6461aa81769c1f1ec48a9bc8ab32dc06124b8c"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -461588,6 +461770,354 @@
       "at": "2026-12-14T04:28:44.412350+00:00",
       "detail": {
         "job_id": "edit-thakurda-ownerfix-20261214c",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:35:38.250540+00:00",
+      "detail": {
+        "forecast_units": 43.15375,
+        "job_id": "edit-thakurda-sweep-20261214d",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:35:38.647488+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214d",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:36:13.783895+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214d",
+        "reason": "never run: refused by the 10800 s route limit; split into chunks 14d1-14d4",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:14.216145+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214d",
+        "ran": true,
+        "reason": "never run: refused by the 10800 s route limit; split into chunks 14d1-14d4",
+        "units": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:26.043574+00:00",
+      "detail": {
+        "forecast_units": 12.678749999999999,
+        "job_id": "edit-thakurda-sweep-20261214-01",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:26.464937+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-01",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:36:30.937253+00:00",
+      "detail": {
+        "forecast_units": 13.25375,
+        "job_id": "edit-thakurda-sweep-20261214-02",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:31.359931+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-02",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:36:35.358521+00:00",
+      "detail": {
+        "forecast_units": 13.82875,
+        "job_id": "edit-thakurda-sweep-20261214-03",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:35.763943+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-03",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:36:51.264742+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-01",
+        "reason": "never run: over the 10800 s route limit; re-split at 16 generations",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:51.673120+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-01",
+        "ran": true,
+        "reason": "never run: over the 10800 s route limit; re-split at 16 generations",
+        "units": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:52.433597+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-02",
+        "reason": "never run: over the 10800 s route limit; re-split at 16 generations",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:52.836436+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-02",
+        "ran": true,
+        "reason": "never run: over the 10800 s route limit; re-split at 16 generations",
+        "units": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:53.610767+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-03",
+        "reason": "never run: over the 10800 s route limit; re-split at 16 generations",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:54.023947+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-03",
+        "ran": true,
+        "reason": "never run: over the 10800 s route limit; re-split at 16 generations",
+        "units": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:55.370155+00:00",
+      "detail": {
+        "forecast_units": 11.528749999999999,
+        "job_id": "edit-thakurda-sweep-20261214-a",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:36:55.790755+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-a",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:36:59.783771+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "edit-thakurda-sweep-20261214-b",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:37:00.206698+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-b",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:37:05.580131+00:00",
+      "detail": {
+        "forecast_units": 11.528749999999999,
+        "job_id": "edit-thakurda-sweep-20261214-c",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:37:05.997752+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-c",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:37:11.131124+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "edit-thakurda-sweep-20261214-d",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:37:11.548241+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-d",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:37:16.090298+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "edit-thakurda-sweep-20261214-e",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:37:16.504956+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-e",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:37:20.414529+00:00",
+      "detail": {
+        "forecast_units": 11.528749999999999,
+        "job_id": "edit-thakurda-sweep-20261214-f",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:37:20.893198+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-f",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:37:26.377842+00:00",
+      "detail": {
+        "forecast_units": 11.528749999999999,
+        "job_id": "edit-thakurda-sweep-20261214-g",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:37:26.934678+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-g",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:37:31.082470+00:00",
+      "detail": {
+        "forecast_units": 11.528749999999999,
+        "job_id": "edit-thakurda-sweep-20261214-h",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:37:31.525975+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-h",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T04:37:36.145982+00:00",
+      "detail": {
+        "forecast_units": 9.22875,
+        "job_id": "edit-thakurda-sweep-20261214-i",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T04:37:36.841348+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-i",
         "kind": "edit",
         "target": "film-01"
       },

@@ -1,0 +1,117 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s024-2",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s024-2--c2.png"
+   },
+   "refs": [],
+   "instruction": "Remove the horse walking behind the carriage, so only the black carriage remains in the lane, moving away; keep the narrow lane, the shuttered walls and the hazy light exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "horse behind the carriage, horse pushing the carriage, extra horse, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61714,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-7",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s020-7--c2.png"
+   },
+   "refs": [],
+   "instruction": "Remove the three peons in the background on the left, so only the foreground peon in the red turban and white tunic with the red sash and the brass badge remains; the lattice window and the wall show plainly where they stood; keep the foreground peon exactly as he is. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "extra person, crowd, background men, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61715,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s022-4",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s022-4--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the three small men standing in the background (the man with a black face covering and the two men in hats), so the panelled room behind shows plainly; keep the bearded man in the top hat in front exactly as he is. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "extra person, background men, face mask, crowd, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61716,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-5",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-5--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the small modern car on the rooftop, the telescope-like pole and the wires on it, so only old flat Calcutta rooftops with parapets remain; replace the tall modern buildings on the horizon with low old rooftops in haze; keep the drying cloth, the box, the wooden door and the light as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "car, automobile, antenna, telescope, modern building, high-rise, skyscraper, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61717,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-18",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s018-18--c3.png"
+   },
+   "refs": [],
+   "instruction": "Remove the two motor scooters parked in the lane on the right, so the old paved lane is empty there; keep the arched door, the open wooden door, the balconies, the bell-shaped post and the light exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "scooter, motorbike, motorcycle, bicycle, vehicle, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61718,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-1",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s018-1--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the knee and the dark trousers that intrude at the bottom right corner, so the carved chair arm and the floor show plainly there; keep the hookah, the white cloth, the window and the smoke as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "knee, trousers, leg, person, body part, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61719,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-9",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-9--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the man in the collared shirt standing in the blurred background on the left, so only the warm wall, the shelf and the candle show there; make the young woman's hair one even blue-black colour on both sides of her face; keep her face and eyes exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "extra person, man in the background, lanyard, brown hair, two-tone hair, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61720,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s027-3",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s027-3--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the small man in the grey suit standing in the lit background between the door edges, so the room behind is empty; keep the young man's face peering round the door exactly as it is. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "extra person, man in a suit, background man, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61721,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}
