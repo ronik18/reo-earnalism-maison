@@ -1,0 +1,268 @@
+{
+  "binding": {
+    "stills": {
+      "f01s018-1": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s018-1--c2.png",
+          "input_zip_sha256": "cb46419ca21b198acfad63b9fa1175226c206cf7ba44aaa13e093d69b0e35a9b",
+          "job_id": "edit-thakurda-batch-20261214-01",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "45721f42fc77a5ed9796b79caa58f3597a5fd47c91bb4e7ae7c64d8091f62986",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s018-10": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s018-10--c1.png",
+          "input_zip_sha256": "7f1525bd5ce4e676caa8fea2fc1f842d6045afb1fe81c23af6eaade534626f9e",
+          "job_id": "edit-thakurda-batch-20261214-02",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "3a826b9ba3f1b2ebba8212bfc1104f404431fb698f912f99d2aa2cdf68dbe6f9",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s018-11": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s018-11--c2.png",
+          "input_zip_sha256": "7f1525bd5ce4e676caa8fea2fc1f842d6045afb1fe81c23af6eaade534626f9e",
+          "job_id": "edit-thakurda-batch-20261214-02",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "8fdcdd7bc4f0b569b23defa25afe925346b32496f6f9838e186413487025ce6d",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s018-13": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s018-13--c2.png",
+          "input_zip_sha256": "7f1525bd5ce4e676caa8fea2fc1f842d6045afb1fe81c23af6eaade534626f9e",
+          "job_id": "edit-thakurda-batch-20261214-02",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "06d4ac85d825d2a78a228f6ba569adcca01fb3393638495562afc1adb6f90724",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s018-14": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s018-14--c1.png",
+          "input_zip_sha256": "7f1525bd5ce4e676caa8fea2fc1f842d6045afb1fe81c23af6eaade534626f9e",
+          "job_id": "edit-thakurda-batch-20261214-02",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "b3f87607c37efb4077cc884ce4a63dfd2f6adfbb4bae32b79cc8077b4376281d",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s018-18": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s018-18--c2.png",
+          "input_zip_sha256": "77ab38eb3ee59f9bf9d8e23a304f3a15c799c320e96dafc4b4dc3b33f1abe684",
+          "job_id": "edit-thakurda-batch-20261214-03",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "0e01e431cf6b8981a9a9f562eb774e3302691f8a35806a580d2ebd6ad4edb8d3",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s018-4": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s018-4--c3.png",
+          "input_zip_sha256": "7f1525bd5ce4e676caa8fea2fc1f842d6045afb1fe81c23af6eaade534626f9e",
+          "job_id": "edit-thakurda-batch-20261214-02",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "c053b447f9234b15d0d48be4b9f565296075e94fc048a5dec3828ba7c2e830e7",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s018-8": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s018-8--c1.png",
+          "input_zip_sha256": "7f1525bd5ce4e676caa8fea2fc1f842d6045afb1fe81c23af6eaade534626f9e",
+          "job_id": "edit-thakurda-batch-20261214-02",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "efe06e6334ed639d8ad11e5666762adfb6b5f7a8fb3f92b04cf67c158fcf1dff",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s018-9": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s018-9--c2.png",
+          "input_zip_sha256": "7f1525bd5ce4e676caa8fea2fc1f842d6045afb1fe81c23af6eaade534626f9e",
+          "job_id": "edit-thakurda-batch-20261214-02",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "cc07da11e20217c78cb566b03b6aaae035df47bd7e5bc1d1128556a9f35031c4",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      }
+    }
+  },
+  "files": {
+    "f01s018-1--c1.png": "45721f42fc77a5ed9796b79caa58f3597a5fd47c91bb4e7ae7c64d8091f62986",
+    "f01s018-10--c1.png": "3a826b9ba3f1b2ebba8212bfc1104f404431fb698f912f99d2aa2cdf68dbe6f9",
+    "f01s018-11--c1.png": "8fdcdd7bc4f0b569b23defa25afe925346b32496f6f9838e186413487025ce6d",
+    "f01s018-13--c1.png": "06d4ac85d825d2a78a228f6ba569adcca01fb3393638495562afc1adb6f90724",
+    "f01s018-14--c1.png": "b3f87607c37efb4077cc884ce4a63dfd2f6adfbb4bae32b79cc8077b4376281d",
+    "f01s018-18--c1.png": "0e01e431cf6b8981a9a9f562eb774e3302691f8a35806a580d2ebd6ad4edb8d3",
+    "f01s018-4--c1.png": "c053b447f9234b15d0d48be4b9f565296075e94fc048a5dec3828ba7c2e830e7",
+    "f01s018-8--c1.png": "efe06e6334ed639d8ad11e5666762adfb6b5f7a8fb3f92b04cf67c158fcf1dff",
+    "f01s018-9--c1.png": "cc07da11e20217c78cb566b03b6aaae035df47bd7e5bc1d1128556a9f35031c4"
+  },
+  "job": {
+    "items": [
+      {
+        "base": "f01s018-1",
+        "candidate": 1,
+        "key": "f01s018-1--c1"
+      },
+      {
+        "base": "f01s018-10",
+        "candidate": 1,
+        "key": "f01s018-10--c1"
+      },
+      {
+        "base": "f01s018-11",
+        "candidate": 1,
+        "key": "f01s018-11--c1"
+      },
+      {
+        "base": "f01s018-13",
+        "candidate": 1,
+        "key": "f01s018-13--c1"
+      },
+      {
+        "base": "f01s018-14",
+        "candidate": 1,
+        "key": "f01s018-14--c1"
+      },
+      {
+        "base": "f01s018-18",
+        "candidate": 1,
+        "key": "f01s018-18--c1"
+      },
+      {
+        "base": "f01s018-4",
+        "candidate": 1,
+        "key": "f01s018-4--c1"
+      },
+      {
+        "base": "f01s018-8",
+        "candidate": 1,
+        "key": "f01s018-8--c1"
+      },
+      {
+        "base": "f01s018-9",
+        "candidate": 1,
+        "key": "f01s018-9--c1"
+      }
+    ],
+    "scene": "f01s018"
+  },
+  "job_id": "adopt-f01s018-stills-d2676ad3ef",
+  "kind": "stills",
+  "motion_gates": {},
+  "plan_sha256": "f399d27a69f3bf4b92b91a25bb51a1215b6284f0c4297b17ecffd00dabbbd218",
+  "scene": "f01s018",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "specs/adopt-f01s018-batch-20261214.json",
+    "sha256": "1d459f0a690f290fab2eb01d4033339fb0e9bb9915d6fe86a4c982591cff2e94"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}
