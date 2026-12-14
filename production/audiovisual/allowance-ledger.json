@@ -10125,11 +10125,12 @@
       {
         "run_id": "film-clips-thakurda-f01s023-10-t4#1",
         "job_id": "film-clips-thakurda-f01s023-10-t4",
-        "usd": 5.379729666666667,
-        "seconds": 0.0,
+        "usd": 0.4545805939456722,
+        "seconds": 775.22034022,
         "at": "2026-12-14T14:19:53+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T14:36:56.937317+00:00"
       }
     ]
   }
