@@ -603,15 +603,34 @@
       "billed_chars": 98,
       "chars": 98,
       "difference": 0.5,
+      "explained_at": "2026-12-14T04:42:56+00:00",
+      "explanation": "batch 18 settled 49 credits for 98 billed characters (50.0%): eleven_v3 bills about half a credit per character on this plan, as batches 13-17 did",
       "job_draft": "narration-elevenlabs-4c5a4e84",
       "monthly_credits": 441650,
       "remaining": 84926,
       "reset_confirmed": false,
       "settled_at": "2026-12-14T04:41:24+00:00",
       "settled_credits": 49.0,
-      "status": "mismatch",
+      "status": "explained",
       "takes": [
         "f01s023-t02"
+      ]
+    },
+    {
+      "at": "2026-12-14T04:42:56+00:00",
+      "batch": 19,
+      "billed_chars": 82,
+      "chars": 82,
+      "difference": 0.5,
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "monthly_credits": 441650,
+      "remaining": 84877,
+      "reset_confirmed": false,
+      "settled_at": "2026-12-14T04:43:23+00:00",
+      "settled_credits": 41.0,
+      "status": "mismatch",
+      "takes": [
+        "f01s023-t03"
       ]
     }
   ],
@@ -10380,6 +10399,48 @@
       "voice": "female-1",
       "voice_id": "bAflOx3qWJ0dSskWpOUH",
       "words_sha256": "67b8b1a0e6e39d36c9ba9e1ddd17183069e3bfaa7dc8d567cf7f7455e764a14b"
+    },
+    {
+      "at": "2026-12-14T04:42:56+00:00",
+      "batch": 19,
+      "chars": 82,
+      "credits": 41.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "sOEIttfcHY3dTrKt5xIu",
+      "generation_id": "ZYSOShy0eMTRlCF6QZEw",
+      "issued_at": "2026-12-14T04:42:56+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "0ddee6134898f5e751a272ee97771c34fb0951809aeda679f9f3f658bbef0517",
+      "model": "eleven_v3",
+      "reason": "redo:owner:14 Dec 2026 'Pronunciation fix in clip 6 -> জুটিল -> জুটিলো'",
+      "redo_of": null,
+      "round": 2,
+      "script_sha256": "758b1ae73410c7d986c3ab044863e0e7c61784ccb7651ffbe713a31e6632dac6",
+      "session_id": "v8PfzAqtULXaULuUB1Az",
+      "settings": {},
+      "settled_at": "2026-12-14T04:43:23+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "জুটিল",
+            "spoken": "জুটিলো"
+          }
+        ],
+        "forms_sha256": "6a6badbbf8e75bd997fe9bad0f89cd563f200ed8cebe5d4b298d1cfc8053438d",
+        "sent_chars": 82,
+        "sent_script_sha256": "108708f365cab079792357f87e90853252edf43341bd109299df2953791d3329"
+      },
+      "status": "generated",
+      "take_id": "f01s023-t03",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 356814.0,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "3bb014fd13885872b55f2ce8a45fb6c6d1662e93e2bcb0b0fb1cca64f42f81d4"
     }
   ],
   "schema": "eav.eleven-ledger/1"
