@@ -82,50 +82,50 @@
     },
     {
       "start": 36.36,
-      "end": 39.244,
-      "text": "“আমার দাদামশায় তোমাদের কি করেছেন—",
+      "end": 38.952,
+      "text": "“আমার দাদামশায় তোমাদের কি",
       "split": "pause",
       "unit_key": "f01s023-004"
     },
     {
-      "start": 39.489,
-      "end": 39.647,
-      "text": "কেন",
-      "split": "pause",
-      "unit_key": "f01s023-004"
-    },
-    {
-      "start": 39.875,
-      "end": 41.806,
-      "text": "তোমরা তাঁকে ঠকাতে এসেচ—",
+      "start": 39.215,
+      "end": 39.478,
+      "text": "করেছেন—",
       "split": "position",
       "unit_key": "f01s023-004"
     },
     {
-      "start": 42.204,
-      "end": 43.633,
+      "start": 39.661,
+      "end": 41.51,
+      "text": "কেন তোমরা তাঁকে ঠকাতে এসেচ—",
+      "split": "pause",
+      "unit_key": "f01s023-004"
+    },
+    {
+      "start": 41.803,
+      "end": 43.62,
       "text": "কেন এসেচ তোমরা”—",
       "split": "pause",
       "unit_key": "f01s023-004"
     },
     {
-      "start": 44.119,
-      "end": 45.803,
+      "start": 44.111,
+      "end": 45.95,
       "text": "অবশেষে আর কোন কথা জুটিল না—",
       "split": "pause",
       "unit_key": "f01s023-004"
     },
     {
-      "start": 46.565,
-      "end": 48.083,
-      "text": "বাক্‌রুদ্ধ হইয়া মুখে",
+      "start": 46.613,
+      "end": 49.25,
+      "text": "বাক্‌রুদ্ধ হইয়া মুখে কাপড়",
       "split": "pause",
       "unit_key": "f01s023-004"
     },
     {
-      "start": 48.595,
-      "end": 50.444,
-      "text": "কাপড় দিয়া কঁদিয়া উঠিল।",
+      "start": 49.511,
+      "end": 51.724,
+      "text": "দিয়া কঁদিয়া উঠিল।",
       "split": "position",
       "unit_key": "f01s023-004"
     }
@@ -162,13 +162,13 @@
       "unit_key": "f01s023-003"
     },
     {
-      "start": 39.647,
-      "end": 39.875,
+      "start": 38.952,
+      "end": 39.215,
       "unit_key": "f01s023-004"
     },
     {
-      "start": 48.083,
-      "end": 48.595,
+      "start": 49.25,
+      "end": 49.511,
       "unit_key": "f01s023-004"
     }
   ],
@@ -191,17 +191,17 @@
     {
       "unit_key": "f01s023-004",
       "start": 36.36,
-      "end": 50.444
+      "end": 51.724
     }
   ],
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
-  "length_s": 52.444,
+  "length_s": 53.724,
   "speech_start": 0.85,
-  "speech_end": 50.444,
+  "speech_end": 51.724,
   "lead_in_s": 0.85,
   "tail_s": 2.0,
   "r9_lead_in_ok": true,
-  "voice_sha256": "bece317db08502295a9ced38310d5613b55c659fccfc295b2e8f61a1ea22aabe",
+  "voice_sha256": "26805d4c3996f5b64b055496f4ba1dd4c3605b1ae694ae97c0438ba50903b21a",
   "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
   "threshold_db": -38.0,
   "min_pause_s": 0.15

@@ -1,7 +1,7 @@
 {
   "scene_id": "f01s009",
   "spine": "Kailas babu praises the neighbours' gift tobacco and spins the tale of his rare costly tobacco, offering a taste; everyone knows the key will be lost and old Ganesh will meekly take the blame, so they answer with one voice that their own will do.",
-  "seconds": 52.622,
+  "seconds": 50.627,
   "shots": [
     {
       "n": 1,
@@ -261,7 +261,7 @@
     {
       "n": 11,
       "start": 40.866,
-      "end": 44.296,
+      "end": 44.295,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -277,7 +277,7 @@
         "neighbours"
       ],
       "sound": {
-        "vo": "এই জন্য সকলেই একবাক্যে বলিত,",
+        "vo": "এই জন্য সকলেই একবাক্যে বলিত, ঠাকুর্দ্দামশায়",
         "sfx": [],
         "music": "drone"
       },
@@ -286,8 +286,8 @@
     },
     {
       "n": 12,
-      "start": 44.296,
-      "end": 48.281,
+      "start": 44.295,
+      "end": 47.736,
       "framing": "close-up",
       "camera": {
         "move": "drift",
@@ -302,7 +302,7 @@
         "neighbours"
       ],
       "sound": {
-        "vo": "ঠাকুর্দ্দামশায় কাজ নেই, সে তামাক আমাদের সহ্য হবে না,",
+        "vo": "কাজ নেই, সে তামাক আমাদের সহ্য হবে না,",
         "sfx": [],
         "music": "drone"
       },
@@ -311,8 +311,8 @@
     },
     {
       "n": 13,
-      "start": 48.281,
-      "end": 50.922,
+      "start": 47.736,
+      "end": 48.927,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -334,8 +334,8 @@
     },
     {
       "n": 14,
-      "start": 50.922,
-      "end": 52.622,
+      "start": 48.927,
+      "end": 50.627,
       "framing": "medium shot",
       "camera": {
         "move": "pull_out",
@@ -367,22 +367,11 @@
     "the neighbour's paper-wrapped tobacco packet (f01s008), now the gift he praises and then declines to taste more of"
   ],
   "fidelity": "Checked against the scene text and f01s008 (the gift packet; his room, hookah and chouki, daylight): Kailas babu appears in everyday dress; the neighbours are a group with no single face; Ganesh appears from shot 8 as his bible entry describes him (coarse white dhoti, checked gamchha) and nowhere before his name in the text; the key and the tale of the costly tobacco are told by objects and a gesture (a padlocked chest, a pinched finger and thumb, a jumbled floor and shelf), so no price numeral or lettering appears anywhere; the tale is shown as Kailas babu's gesture in the present layer, not a flashback, so no dissolve; the sound is room tone plus the crowd in the one wide shot; the only Wan shot (shot 10, beat 12) is the peak: Ganesh's silent acceptance of the blame, one figure and one gesture. The text's last clause ('ours is good') is answered by the humble hookah. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review a0ca2b30d5005fd66 (read-only) fixes applied: Wan at 1280x704 with one slow nod and no meeting hands, the gift packet shown in shot 1, a key shelf instead of a second jumble, fewer people and hand poses for stills; the reviewer's light worry about f01s010 does not hold (f01s010 shot 1 is warm daylight), so the threshold stays sunlit. The 5.0 s Wan shot costs two clips (planner estimate); the owner may accept or re-time.",
-  "speech_end": 50.622,
+  "speech_end": 48.627,
   "compute": {
     "stills": 14,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-05T09:05:53+00:00",
-    "reviewer": "independent review agent a0ca2b30d5005fd66 (read-only; fixes applied)",
-    "plan_sha256": "82c28e3f7454cf5873d54cbd56e408d70dd599fd787bf6ffc3fc7c7801d11a5f",
-    "input_sha256": "3837fb3f5dbe45534434a6be39bcf39f971111bf4d12e951920523ae1711dd3f",
-    "timing_sha256": "bac49d4b30c74cf70cedec538467bafc71a91071c6be0da36f7d7b24dd6702cf",
-    "wan_shots": [
-      10
-    ]
   }
 }

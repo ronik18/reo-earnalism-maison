@@ -324,13 +324,5 @@
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-14T05:05:23+00:00",
-    "reviewer": "independent review agent a9405f7bdaaa4445d (read-only; must-fix split flags fixed, advisories 6, 8, 9 applied; 7 kept: the source frame has the arched window)",
-    "plan_sha256": "f01cb4abad083b6991a6e1539755266546816947a79d75412be632221e5d446a",
-    "input_sha256": "6880e2304ffec7387876ed29da932ce15fd538e68edb6a2b78800dd0f7ea472a",
-    "wan_shots": []
   }
 }

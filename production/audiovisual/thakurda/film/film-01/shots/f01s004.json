@@ -426,15 +426,5 @@
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 0.611
-  },
-  "approved": {
-    "by": "root",
-    "at": "2026-12-12T21:24:21+00:00",
-    "reviewer": "independent sonnet reviewer, 12 Dec 2026 (retimed plan; timing row split at the measured pause 47.499-47.630 s)",
-    "plan_sha256": "de585a930f0a820aa4526159ed8a80fecee359c499a5f3f8544c891266357df6",
-    "input_sha256": "2f96872e37de9c8569ef6f4702e0d051c0981ff3b3dbba0aff109b97ef25d87b",
-    "wan_shots": [
-      11
-    ]
   }
 }

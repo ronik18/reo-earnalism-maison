@@ -68,70 +68,77 @@
     },
     {
       "start": 17.461,
-      "end": 20.323,
-      "text": "আমি বড়মানুষের ছেলে হইয়াও যথাকালে এম্‌,",
+      "end": 19.391,
+      "text": "আমি বড়মানুষের ছেলে হইয়াও",
       "split": "pause",
       "unit_key": "f01s013-004"
     },
     {
-      "start": 20.475,
-      "end": 20.863,
-      "text": "এ,",
-      "split": "pause",
+      "start": 19.571,
+      "end": 20.407,
+      "text": "যথাকালে এম্‌, এ,",
+      "split": "position",
       "unit_key": "f01s013-004"
     },
     {
-      "start": 21.016,
-      "end": 22.093,
+      "start": 20.622,
+      "end": 22.356,
       "text": "পাস্‌ করিয়াছি,",
       "split": "pause",
       "unit_key": "f01s013-004"
     },
     {
-      "start": 22.75,
-      "end": 24.109,
+      "start": 22.63,
+      "end": 24.13,
       "text": "যৌবন সত্ত্বেও কোন",
       "split": "pause",
       "unit_key": "f01s013-004"
     },
     {
-      "start": 24.301,
-      "end": 27.556,
+      "start": 24.281,
+      "end": 27.606,
       "text": "প্রকার কুসংসর্গ কুৎসিত আমোদে যোগ দিই নাই,",
       "split": "position",
       "unit_key": "f01s013-004"
     },
     {
-      "start": 27.556,
-      "end": 34.976,
+      "start": 27.606,
+      "end": 35.071,
       "text": "এবং অভিভাবকের মৃত্যুর পরে স্বয়ং কর্ত্তা হইয়াও আমার স্বভাবের কোন প্রকার বিকৃতি উপস্থিত হয় নাই।",
       "split": "pause",
       "unit_key": "f01s013-005"
     },
     {
-      "start": 34.976,
-      "end": 35.603,
-      "text": "তাহা ছাড়া",
+      "start": 35.071,
+      "end": 36.723,
+      "text": "তাহা ছাড়া চেহারাটা এমন যে,",
       "split": "pause",
       "unit_key": "f01s013-006"
     },
     {
-      "start": 35.801,
-      "end": 37.485,
-      "text": "চেহারাটা এমন যে,",
+      "start": 36.914,
+      "end": 38.146,
+      "text": "তাহাকে আমি নিজ",
+      "split": "pause",
+      "unit_key": "f01s013-006"
+    },
+    {
+      "start": 38.379,
+      "end": 41.086,
+      "text": "মুখে সুশ্রী বলিলে অহঙ্কার হইতে",
       "split": "position",
       "unit_key": "f01s013-006"
     },
     {
-      "start": 37.688,
-      "end": 41.588,
-      "text": "তাহাকে আমি নিজ মুখে সুশ্রী বলিলে অহঙ্কার হইতে পারে কিন্তু",
-      "split": "pause",
+      "start": 41.244,
+      "end": 42.233,
+      "text": "পারে কিন্তু",
+      "split": "position",
       "unit_key": "f01s013-006"
     },
     {
-      "start": 42.172,
-      "end": 43.541,
+      "start": 42.717,
+      "end": 44.021,
       "text": "মিথ্যাবাদ হয় না।",
       "split": "position",
       "unit_key": "f01s013-006"
@@ -164,18 +171,28 @@
       "unit_key": "f01s013-003"
     },
     {
-      "start": 24.109,
-      "end": 24.301,
+      "start": 19.391,
+      "end": 19.571,
       "unit_key": "f01s013-004"
     },
     {
-      "start": 35.603,
-      "end": 35.801,
+      "start": 24.13,
+      "end": 24.281,
+      "unit_key": "f01s013-004"
+    },
+    {
+      "start": 38.146,
+      "end": 38.379,
       "unit_key": "f01s013-006"
     },
     {
-      "start": 41.588,
-      "end": 42.172,
+      "start": 41.086,
+      "end": 41.244,
+      "unit_key": "f01s013-006"
+    },
+    {
+      "start": 42.233,
+      "end": 42.717,
       "unit_key": "f01s013-006"
     }
   ],
@@ -198,27 +215,27 @@
     {
       "unit_key": "f01s013-004",
       "start": 17.461,
-      "end": 27.556
+      "end": 27.606
     },
     {
       "unit_key": "f01s013-005",
-      "start": 27.556,
-      "end": 34.976
+      "start": 27.606,
+      "end": 35.071
     },
     {
       "unit_key": "f01s013-006",
-      "start": 34.976,
-      "end": 43.541
+      "start": 35.071,
+      "end": 44.021
     }
   ],
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
-  "length_s": 45.541,
+  "length_s": 46.021,
   "speech_start": 0.85,
-  "speech_end": 43.541,
+  "speech_end": 44.021,
   "lead_in_s": 0.85,
   "tail_s": 2.0,
   "r9_lead_in_ok": true,
-  "voice_sha256": "8db7da08d086feef1142cfd79bfa0b79df4e3e79e1324d2366382fc9e729e6de",
+  "voice_sha256": "24c4af8ec539187ca982810e43a4125231a6201c4fcea7a2a99100f7c3ac5a1a",
   "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
   "threshold_db": -38.0,
   "min_pause_s": 0.15

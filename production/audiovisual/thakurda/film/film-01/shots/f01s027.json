@@ -505,15 +505,5 @@
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-14T05:20:08+00:00",
-    "reviewer": "independent review agent a7d95f8a803d582b2, 14 Dec 2026: camera.flat on shot 4 is a valid flat glide (no depth map needed), the face edge of the still is clean, and the reworded note puts only the face tear on the parallax render and names the smear baked into the still (removed by touch-up); PASS",
-    "plan_sha256": "7a4138f27df049db40e45a7e38885d30d3313d8ef166e2cd244ce382525189b8",
-    "input_sha256": "c726c862252a6d18248c7adc148532d23dfde92fb254d7c3ec6a5ad9c4e2011a",
-    "wan_shots": [
-      14
-    ]
   }
 }

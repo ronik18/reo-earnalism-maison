@@ -397,23 +397,5 @@
     "wan_clips": 2,
     "cu": 0.611,
     "hosted_shots": 6
-  },
-  "approved": {
-    "by": "root",
-    "at": "2026-12-12T21:24:05+00:00",
-    "reviewer": "independent sonnet reviewer, 12 Dec 2026 (retimed plans after owner-approved narration fixes)",
-    "plan_sha256": "e54af6327f4c22c164adabfc1d7805167b39e0b065f8418bd77df8876fa15e22",
-    "input_sha256": "c089d367c284c5da614c9fb39472786e1db19f940b660be87f75fbe39249c5f5",
-    "wan_shots": [
-      12
-    ],
-    "hosted_shots": [
-      2,
-      7,
-      10,
-      13,
-      14,
-      15
-    ]
   }
 }

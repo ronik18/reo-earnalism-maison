@@ -308,15 +308,5 @@
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-14T05:00:14+00:00",
-    "reviewer": "independent review agent aef4a9d0722288518 (read-only; PASS on removing the sari shot and cutting the row at the measured pause 13.58-14.28 s); re-applied through f01s024.input.json, identical shots, cut 13.93 s",
-    "plan_sha256": "d87df1d0fe6dff53f94399bce71b5c129acb33d4d1ab8dc2bac8034215946a3f",
-    "input_sha256": "168884d66a6fd182e3749b301751401d33219ef13feef904ce08bfb178850659",
-    "wan_shots": [
-      5
-    ]
   }
 }

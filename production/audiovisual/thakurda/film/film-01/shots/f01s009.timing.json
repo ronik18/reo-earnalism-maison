@@ -97,27 +97,20 @@
     {
       "start": 40.866,
       "end": 44.041,
-      "text": "এই জন্য সকলেই একবাক্যে বলিত,",
+      "text": "এই জন্য সকলেই একবাক্যে বলিত, ঠাকুর্দ্দামশায়",
       "split": "pause",
       "unit_key": "f01s009-005"
     },
     {
-      "start": 44.551,
-      "end": 45.868,
-      "text": "ঠাকুর্দ্দামশায় কাজ নেই,",
-      "split": "pause",
+      "start": 44.55,
+      "end": 47.609,
+      "text": "কাজ নেই, সে তামাক আমাদের সহ্য হবে না,",
+      "split": "position",
       "unit_key": "f01s009-005"
     },
     {
-      "start": 46.137,
-      "end": 48.099,
-      "text": "সে তামাক আমাদের সহ্য হবে না,",
-      "split": "pause",
-      "unit_key": "f01s009-005"
-    },
-    {
-      "start": 48.462,
-      "end": 50.622,
+      "start": 47.864,
+      "end": 48.627,
       "text": "আমাদের এই ভাল।",
       "split": "pause",
       "unit_key": "f01s009-005"
@@ -153,6 +146,11 @@
       "start": 33.983,
       "end": 34.427,
       "unit_key": "f01s009-003"
+    },
+    {
+      "start": 44.041,
+      "end": 44.55,
+      "unit_key": "f01s009-005"
     }
   ],
   "boundaries": [
@@ -179,17 +177,17 @@
     {
       "unit_key": "f01s009-005",
       "start": 40.866,
-      "end": 50.622
+      "end": 48.627
     }
   ],
   "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
-  "length_s": 52.622,
+  "length_s": 50.627,
   "speech_start": 0.85,
-  "speech_end": 50.622,
+  "speech_end": 48.627,
   "lead_in_s": 0.85,
-  "tail_s": 2.0,
+  "tail_s": 1.999,
   "r9_lead_in_ok": true,
-  "voice_sha256": "564ea17226db50d1d14e9739a824638c043aec9d7994c543cc4f0c86bd622868",
+  "voice_sha256": "8a56260f3d5730933ccaf19dc4ee2922c3f1ce12cbcffe61022c8a28395a3af3",
   "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
   "threshold_db": -38.0,
   "min_pause_s": 0.15

@@ -568,16 +568,5 @@
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2
-  },
-  "approved": {
-    "by": "Claude",
-    "at": "2026-12-05T09:25:40+00:00",
-    "reviewer": "independent review agent a6fbd62070237ddcf (read-only; fixes applied)",
-    "plan_sha256": "c3fc427339cc411a6e53e91f52fecfefa39555f1025431ac07b4d781e6d42a31",
-    "input_sha256": "231895b65a1b696012d4c5ed27db5faf238e3db9a3731fe76f246bb7033b34fe",
-    "timing_sha256": "7328f6346e261eb10abb79cd6ac3c810f50190c0e2b39ba3f230610636d2fc04",
-    "wan_shots": [
-      16
-    ]
   }
 }
