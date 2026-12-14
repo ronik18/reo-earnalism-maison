@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build one Colab notebook that runs several built Colab jobs back to back in a single runtime (one GPU allocation).
 
-usage: python3 batch_notebook.py TITLE_ROOT SLUG JOB_ID [JOB_ID...] [--budget-hours 6] [--branch BRANCH]
+usage: python3 batch_notebook.py TITLE_ROOT SLUG JOB_ID [OTHER_TITLE_ROOT::JOB_ID ...] [--budget-hours 6] [--branch BRANCH] [--exchange]
+A job of another title is written OTHER_TITLE_ROOT::JOB_ID; it runs from its own Drive folder (its build manifest's
+drive_dir), so one runtime can serve several titles. The batch itself lives under the first TITLE_ROOT.
 Writes <TITLE_ROOT>/batches/<SLUG>/colab_batch.ipynb and batch.json, and the Codex prompt
 production/audiovisual/codex-prompts/owner-colab-batch-<date>-<time>-<SLUG>-1.md (it names every job id, so handover_check.py finds it).
 
@@ -24,6 +26,11 @@ from pathlib import Path
 
 args = sys.argv[1:]
 budget_h, branch = 6.0, None
+# --exchange: every job's inputs arrive through the signed R2 exchange (exchange.json, written after signing), so the
+# Codex prompt never asks for an inputs.zip download even when the batch is built before the URLs are signed.
+all_exchange = "--exchange" in args
+if all_exchange:
+    args.remove("--exchange")
 for flag in ("--budget-hours", "--branch"):
     if flag in args:
         i = args.index(flag); val = args[i + 1]; del args[i:i + 2]
@@ -34,7 +41,16 @@ for flag in ("--budget-hours", "--branch"):
 root, slug, jobs = Path(args[0]).resolve(), args[1], args[2:]
 if not jobs:
     sys.exit("give at least one job id")
-repo = root.parents[2]
+# The repository is the ancestor that holds production/audiovisual (a title root may be nested, e.g.
+# production/audiovisual/<series>/<chapter>); the Drive folder is named after the jobs' own title slug (the build
+# manifest's "title", which may differ from the folder name), else the folder name.
+def _repo_of(r):
+    return next((p for p in r.parents if (p / "production" / "audiovisual").is_dir() and r.is_relative_to(p / "production")),
+                r.parents[2])
+
+
+repo = _repo_of(root)
+rel_root = root.relative_to(repo).as_posix()
 title = root.name
 branch = branch or subprocess.run(["git", "-C", str(repo), "branch", "--show-current"], capture_output=True, text=True).stdout.strip()
 gh = subprocess.run(["git", "-C", str(repo), "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip().split("github.com")[-1].strip(":/").removesuffix(".git")
@@ -48,9 +64,10 @@ def sha(p):
     return h.hexdigest()
 
 
-entries, pins = [], set()
-for j in jobs:
-    d = root / "jobs" / j
+entries, pins, job_titles = [], set(), set()
+for spec in jobs:
+    jroot, j = (Path(spec.split("::", 1)[0]).resolve(), spec.split("::", 1)[1]) if "::" in spec else (root, spec)
+    d = jroot / "jobs" / j
     b = json.load(open(d / "build-manifest.json"))
     if b["kind"] == "reel_clips":
         sys.exit(f"{j}: reel_clips jobs cannot run in a batch")
@@ -58,9 +75,23 @@ for j in jobs:
     if sha(nb) != b["notebook_sha256"]:
         sys.exit(f"{j}: the notebook on disk differs from its build manifest; rebuild the job")
     pins.add(b.get("diffusers"))
+    jtitle = b.get("title") or jroot.name
+    if jroot == root:
+        job_titles.add(jtitle)
     entries.append({"job_id": j, "kind": b["kind"], "notebook": nb.name, "notebook_sha256": b["notebook_sha256"],
                     "inputs_sha256": b["inputs_sha256"], "deadline_seconds": int(b["deadline_seconds"]),
-                    "min_vram_gib": int(b.get("min_vram_gib") or 0)})
+                    "min_vram_gib": int(b.get("min_vram_gib") or 0), "title": jtitle,
+                    "drive_dir": b.get("drive_dir") or f"/content/drive/MyDrive/earnalism-audiovisual/{jtitle}/{j}",
+                    "exchange": all_exchange or (d / "exchange.json").is_file(),
+                    "rel_root": jroot.relative_to(_repo_of(jroot)).as_posix()})
+    if len({e["job_id"] for e in entries}) < len(entries):
+        sys.exit(f"{j}: the same job id twice in one batch")
+if len(job_titles) > 1:
+    sys.exit(f"the jobs of {root} name different titles {sorted(job_titles)}; give the other title's jobs as ROOT::JOB")
+title = job_titles.pop() if job_titles else title
+# An 80 GB job (sheets: Qwen-Image bf16) cannot run on Colab's L4 or 40 GB A100: ask for the H100 (80 GB) only.
+big = max(e["min_vram_gib"] for e in entries) > 40
+gpu_ask = "H100 GPU (80 GB; no L4 or 40 GB A100 fallback)" if big else "A100 GPU (or L4)"
 if len(pins) > 1:
     sys.exit(f"the jobs pin different diffusers versions {sorted(map(str, pins))}; run them in separate batches")
 budget_s = int(budget_h * 3600)
@@ -72,13 +103,14 @@ CONFIG = f'''if RUN is not True:
     raise RuntimeError("RUN is False; set RUN = True in the first cell to run this batch")
 BATCH_ID = {slug!r}
 TITLE = {title!r}
-DRIVE_ROOT = '/content/drive/MyDrive/earnalism-audiovisual/{title}'
-BATCH_DIR = DRIVE_ROOT + '/batch-' + BATCH_ID
+# Each job runs from its own Drive folder (JOBS[i]["drive_dir"]), whatever title it belongs to.
+BATCH_DIR = '/content/drive/MyDrive/earnalism-audiovisual/{title}/batch-' + BATCH_ID
 # Seconds this batch may run in one runtime. A job starts only if its hard stop plus 900 s of set-up still fits.
 BATCH_BUDGET_S = {budget_s}
 # End the runtime when the batch is over so no compute units burn after the last job.
 UNASSIGN_AT_END = True
-JOBS = {json.dumps(entries, indent=1)}
+JOBS = {json.dumps([{k: v for k, v in e.items() if k not in ('exchange', 'rel_root')} for e in entries], indent=1)}
+GPU_ASK = {gpu_ask!r}
 '''
 
 GPU = '''if RUN is not True:
@@ -90,13 +122,13 @@ _smi = shutil.which("nvidia-smi")
 _q = subprocess.run([_smi, "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"], capture_output=True, text=True) if _smi else None
 if not _smi or _q.returncode != 0 or not _q.stdout.strip():
     raise RuntimeError("No GPU attached: Runtime -> Disconnect and delete runtime, then Runtime -> Change runtime type -> "
-                       "A100 GPU (or L4), Save, Connect, and Run all again")
+                       + GPU_ASK + ", Save, Connect, and Run all again")
 _name, _mib = [x.strip() for x in _q.stdout.strip().splitlines()[0].rsplit(",", 1)]
 GPU_NAME, GPU_GIB = _name, float(_mib) / 1024
 _need = max(j["min_vram_gib"] for j in JOBS)
 if GPU_GIB < _need - 1.5:
-    raise RuntimeError("gpu chosen: %s with %.1f GiB; these jobs need %d GiB. Runtime -> Disconnect and delete runtime, "
-                       "then Change runtime type -> A100 GPU (or L4), Save, Connect, and Run all again" % (GPU_NAME, GPU_GIB, _need))
+    raise RuntimeError(("gpu chosen: %s with %.1f GiB; these jobs need %d GiB. Runtime -> Disconnect and delete runtime, "
+                        "then Change runtime type -> " % (GPU_NAME, GPU_GIB, _need)) + GPU_ASK + ", Save, Connect, and Run all again")
 print("gpu chosen: %s, %.1f GiB; %d job(s); budget %d s" % (GPU_NAME, GPU_GIB, len(JOBS), BATCH_BUDGET_S))
 BATCH_T0 = time.time()
 pathlib.Path(BATCH_DIR).mkdir(parents=True, exist_ok=True)
@@ -161,7 +193,7 @@ def _log(rec):
 
 
 def _precheck(job):
-    folder = pathlib.Path(DRIVE_ROOT) / job["job_id"]
+    folder = pathlib.Path(job["drive_dir"])
     nb = folder / job["notebook"]
     if not nb.is_file():
         return None, "missing_notebook"
@@ -270,7 +302,7 @@ if UNASSIGN_AT_END:
     _real_runtime.unassign()
 '''
 
-INTRO = f"""# Earnalism Colab batch `{slug}` ({title})
+INTRO = f"""# Earnalism Colab batch `{slug}` ({', '.join(sorted({e['title'] for e in entries}))})
 
 Runs {len(entries)} built job(s) back to back in this one runtime, so the GPU is allocated once: {', '.join(e['job_id'] for e in entries)}.
 Each job's own notebook is read from its Drive folder and checked against its build (sha256), and runs unchanged with its own hard stop;
@@ -305,17 +337,34 @@ while list(pdir.glob(f"owner-colab-batch-*-{slug}-{n}.md")):
     n += 1
 ppath = pdir / f"owner-colab-batch-{now:%Y-%m-%d-%H%M%S}-{slug}-{n}.md"
 drive_base = f"earnalism-audiovisual/{title}"
-rel_batch = f"production/audiovisual/{title}/batches/{slug}"
+titles_all = sorted({e["title"] for e in entries})
+if big:   # these jobs need 80 GB: Colab's H100 only (its A100 is 40 GB and the L4 24 GB; the GPU cell refuses both)
+    step2_gpu, step3_gpu, step3_order, runtime_line = ("**H100 GPU** (80 GB; these jobs need about 70 GiB, so do not take an A100 "
+                                                       "or an L4: the first cell refuses them)", "an H100",
+                                                       "H100 only", "H100")
+else:
+    step2_gpu, step3_gpu, step3_order, runtime_line = ("**A100 GPU** first (an L4 only if no A100 is offered)",
+                                                       "an A100 or an L4", "A100 first and then L4", "A100 or L4")
+rel_batch = f"{rel_root}/batches/{slug}"
 def _mb(path):
     return f"{path.stat().st_size / 1e6:.1f} MB" if path.is_file() else "size unknown"
 
 
-folders = "\n".join(
-    f"   - `{drive_base}/{e['job_id']}/`: `inputs.zip` ({_mb(root / 'jobs' / e['job_id'] / 'inputs.zip')}) and `{e['notebook']}` "
-    f"({_mb(root / 'jobs' / e['job_id'] / e['notebook'])}). Download both from "
-    f"https://github.com/{gh}/blob/{branch}/production/audiovisual/{title}/jobs/{e['job_id']}/ (Download raw file button, signed in as the owner) "
-    f"and upload them into that Drive folder (create the folder if it is absent)." for e in entries)
-ppath.write_text(f"""# Codex prompt: Colab batch {slug} ({title}), {len(entries)} job(s) in ONE runtime
+def _folder_line(e):
+    jdir = repo / e["rel_root"] / "jobs" / e["job_id"]
+    dpath = f"earnalism-audiovisual/{e['title']}/{e['job_id']}"
+    if e["exchange"]:   # inputs arrive through the signed R2 exchange: the folder holds exchange.json and the notebook only
+        return (f"   - `{dpath}/`: `exchange.json` and `{e['notebook']}` ({_mb(jdir / e['notebook'])}). Root uploads these; "
+                f"check only that both are listed. Never open `exchange.json`. If `{e['notebook']}` is missing, download it from "
+                f"https://github.com/{gh}/blob/{branch}/{e['rel_root']}/jobs/{e['job_id']}/ (Download raw file button) and upload it there.")
+    return (f"   - `{dpath}/`: `inputs.zip` ({_mb(jdir / 'inputs.zip')}) and `{e['notebook']}` "
+            f"({_mb(jdir / e['notebook'])}). Download both from "
+            f"https://github.com/{gh}/blob/{branch}/{e['rel_root']}/jobs/{e['job_id']}/ (Download raw file button, signed in as the owner) "
+            f"and upload them into that Drive folder (create the folder if it is absent).")
+
+
+folders = "\n".join(_folder_line(e) for e in entries)
+ppath.write_text(f"""# Codex prompt: Colab batch {slug} ({', '.join(titles_all)}), {len(entries)} job(s) in ONE runtime
 
 You are operating Google Colab and Google Drive in the owner's signed-in browser (Colab Pro) for the Earnalism project. This is a single
 notebook that runs all the jobs below back to back in one runtime, so you ask Colab for a GPU once, not once per job.
@@ -336,8 +385,8 @@ Jobs in this batch (in this order): {', '.join(e['job_id'] for e in entries)}
 {folders}
    Then open each of those folders in Drive and check that both files are listed with about the sizes above. **If any file is missing or
    any download or upload fails, stop here: do not open Colab, do not run anything, and report which file and what the page said.**
-2. Open `colab_batch.ipynb` from `{drive_base}/batch-{slug}/` in Colab. Runtime → Change runtime type → **A100 GPU** first (an L4 only if no A100 is offered). Save. Do this **before** connecting, so Colab allocates the GPU you chose in one step.
-3. If Colab does not give you an A100 or an L4 (a T4, no GPU, or "unavailable"): Runtime → Disconnect and delete runtime, wait one minute, and try again, A100 first and then L4. Stop after 6 tries and report exactly what Colab said each time. Never keep a T4 runtime.
+2. Open `colab_batch.ipynb` from `{drive_base}/batch-{slug}/` in Colab. Runtime → Change runtime type → {step2_gpu}. Save. Do this **before** connecting, so Colab allocates the GPU you chose in one step.
+3. If Colab does not give you {step3_gpu} (a T4, no GPU, or "unavailable"): Runtime → Disconnect and delete runtime, wait one minute, and try again, {step3_order}. Stop after 6 tries and report exactly what Colab said each time. Never keep a T4 runtime.
 4. Open the resources panel (Runtime → View resources) and write down the **compute units balance**.
 5. In the **first cell** change `RUN = False` to `RUN = True`. Change nothing else.
 6. Runtime → Run all, **once**. Allow the Google Drive mount for the owner's account. If a Secrets prompt offers notebook access to `HF_TOKEN`, allow it.
@@ -348,8 +397,8 @@ Report back in exactly this form:
 
 ```
 Batch: {slug}
-Staging verified (each job folder lists inputs.zip and its notebook, sizes): yes / no
-Runtime: <A100 or L4>
+Staging verified (each job folder lists its notebook and inputs.zip or exchange.json): yes / no
+Runtime: <{runtime_line}>
 Allocation tries: <number> (what Colab said on each failed try)
 Balance before: <number>
 Balance after: <number>

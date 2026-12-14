@@ -129,5 +129,71 @@ class BatchNotebookTest(unittest.TestCase):
             self.assertIn("differs from its build manifest", r.stderr)
 
 
+    def test_nested_root_uses_the_jobs_title_and_asks_for_an_80gb_gpu(self):
+        """A chapter root nested under a series folder (production/audiovisual/<series>/<chapter>): the Drive folder is the
+        build manifest's title slug, the GitHub links name the nested path, and an 80 GB job asks for the H100 only."""
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            root = td / "production" / "audiovisual" / "series" / "ch01"
+            (td / "production/audiovisual/codex-prompts").mkdir(parents=True)
+            d = root / "jobs" / "job-s"
+            d.mkdir(parents=True)
+            nb = d / "sheets.ipynb"
+            nb.write_text(json.dumps(_nb(_job_cells("job-s", OK_BODY))))
+            (d / "inputs.zip").write_bytes(b"zip")
+            (d / "build-manifest.json").write_text(json.dumps({
+                "kind": "sheets", "notebook_sha256": hashlib.sha256(nb.read_bytes()).hexdigest(),
+                "inputs_sha256": hashlib.sha256(b"zip").hexdigest(), "deadline_seconds": 100, "min_vram_gib": 70,
+                "diffusers": "diffusers==0.37.0", "title": "series-ch01"}))
+            r = subprocess.run([sys.executable, str(SCRIPT), str(root), "t3", "job-s"], capture_output=True, text=True, cwd=td)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            batch = json.loads((root / "batches/t3/batch.json").read_text())
+            self.assertEqual(batch["title"], "series-ch01")
+            nbk = (root / "batches/t3/colab_batch.ipynb").read_text()
+            self.assertIn("earnalism-audiovisual/series-ch01", nbk)
+            self.assertIn("H100", nbk)
+            prompt = next((td / "production/audiovisual/codex-prompts").glob("owner-colab-batch-*-t3-1.md")).read_text()
+            self.assertIn("production/audiovisual/series/ch01/jobs/job-s/", prompt)
+            self.assertIn("earnalism-audiovisual/series-ch01/job-s/", prompt)
+            self.assertIn("**H100 GPU**", prompt)
+            self.assertNotIn("**A100 GPU**", prompt)
+
+    def test_one_batch_runs_jobs_of_several_titles_from_their_own_drive_folders(self):
+        """ROOT::JOB adds another title's job: its JOBS entry carries that job's own drive_dir (from its build manifest),
+        the driver checks that folder, and an --exchange batch asks for exchange.json, not an inputs.zip download."""
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            (td / "production/audiovisual/codex-prompts").mkdir(parents=True)
+            roots = {"aa": td / "production/audiovisual/aa", "bb": td / "production/audiovisual/series/bb"}
+            for t, r in roots.items():
+                d = r / "jobs" / f"job-{t}"
+                d.mkdir(parents=True)
+                nb = d / "sheets.ipynb"
+                nb.write_text(json.dumps(_nb(_job_cells(f"job-{t}", OK_BODY))))
+                (d / "build-manifest.json").write_text(json.dumps({
+                    "kind": "sheets", "notebook_sha256": hashlib.sha256(nb.read_bytes()).hexdigest(),
+                    "inputs_sha256": "1" * 64, "deadline_seconds": 100, "min_vram_gib": 70, "diffusers": "diffusers==0.37.0",
+                    "title": f"title-{t}", "drive_dir": f"/content/drive/MyDrive/earnalism-audiovisual/title-{t}/job-{t}"}))
+            r = subprocess.run([sys.executable, str(SCRIPT), str(roots["aa"]), "m1", "job-aa", f"{roots['bb']}::job-bb", "--exchange"],
+                               capture_output=True, text=True, cwd=td)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            batch = json.loads((roots["aa"] / "batches/m1/batch.json").read_text())
+            self.assertEqual(batch["title"], "title-aa")
+            self.assertEqual([j["drive_dir"] for j in batch["jobs"]],
+                             ["/content/drive/MyDrive/earnalism-audiovisual/title-aa/job-aa",
+                              "/content/drive/MyDrive/earnalism-audiovisual/title-bb/job-bb"])
+            nbk = (roots["aa"] / "batches/m1/colab_batch.ipynb").read_text()
+            self.assertIn("earnalism-audiovisual/title-aa/batch-", nbk)
+            self.assertIn('pathlib.Path(job[\\"drive_dir\\"])', nbk)
+            prompt = next((td / "production/audiovisual/codex-prompts").glob("owner-colab-batch-*-m1-1.md")).read_text()
+            self.assertIn("earnalism-audiovisual/title-bb/job-bb/`: `exchange.json`", prompt)
+            self.assertIn("production/audiovisual/series/bb/jobs/job-bb/", prompt)
+            self.assertNotIn("inputs.zip` (", prompt)
+            # the same job twice is refused
+            r = subprocess.run([sys.executable, str(SCRIPT), str(roots["aa"]), "m2", "job-aa", f"{roots['aa']}::job-aa"],
+                               capture_output=True, text=True, cwd=td)
+            self.assertNotEqual(r.returncode, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
