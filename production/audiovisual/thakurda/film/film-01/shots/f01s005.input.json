@@ -402,7 +402,7 @@
   {
    "beats": [
     28,
-    29
+    28
    ],
    "subject": "a moustached neighbour of about 40 in a white dhoti and cotton shirt, nodding with a relieved smile, seen over Kailas babu's white-chadared shoulder in soft midday light",
    "framing": "medium shot",
@@ -428,7 +428,7 @@
   },
   {
    "beats": [
-    30,
+    29,
     31
    ],
    "subject": "an empty cane chair on a lane verandah with a clean brass tumbler on the floor beside it, in still midday light",
@@ -526,6 +526,10 @@
  "peak": {
   "shot": 16,
   "at": 66.53
+ },
+ "breath_min": {
+  "seconds": 0.08,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 28.019-28.171 s, 52.214-52.365 s inside unpunctuated clauses, measured on voice/f01s005.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  },
  "timing": [
   {
@@ -704,79 +708,75 @@
    "unit_key": "f01s005-008"
   },
   {
-   "start": 64.728,
-   "end": 65.526,
+   "start": 64.689,
+   "end": 65.657,
    "text": "ভাল ত?",
    "split": "pause",
    "unit_key": "f01s005-008"
   },
   {
-   "start": 65.526,
-   "end": 67.426,
+   "start": 65.657,
+   "end": 67.297,
    "text": "শশি ভাল আছে?",
    "split": "pause",
    "unit_key": "f01s005-009"
   },
   {
-   "start": 67.426,
-   "end": 69.821,
+   "start": 67.297,
+   "end": 69.617,
    "text": "আমাদের বড় বাবু ভাল আছেন?",
    "split": "pause",
    "unit_key": "f01s005-010"
   },
   {
-   "start": 69.821,
-   "end": 72.489,
-   "text": "মধুর ছেলেটির জ্বর হয়েছিল শুনে",
+   "start": 69.617,
+   "end": 74.497,
+   "text": "মধুর ছেলেটির জ্বর হয়েছিল শুনে ছিলুম সে এখন ভাল আছে ত?",
    "split": "pause",
    "unit_key": "f01s005-011"
   },
   {
-   "start": 73.202,
-   "end": 75.081,
-   "text": "ছিলুম সে এখন ভাল আছে ত?",
-   "split": "position",
-   "unit_key": "f01s005-011"
-  },
-  {
-   "start": 75.081,
-   "end": 78.01,
+   "start": 74.497,
+   "end": 77.193,
    "text": "হরিচরণ বাবুকে অনেককাল দেখিনি",
    "split": "pause",
    "unit_key": "f01s005-012"
   },
   {
-   "start": 78.192,
-   "end": 80.761,
-   "text": "তাঁর অসুখ বিসুখ কিছু হয় নি?",
+   "start": 77.452,
+   "end": 77.467,
+   "text": "তাঁর",
    "split": "position",
    "unit_key": "f01s005-012"
   },
   {
-   "start": 80.761,
-   "end": 83.351,
+   "start": 77.643,
+   "end": 80.052,
+   "text": "অসুখ বিসুখ কিছু হয় নি?",
+   "split": "position",
+   "unit_key": "f01s005-012"
+  },
+  {
+   "start": 80.052,
+   "end": 82.377,
    "text": "তোমাদের রাখালের খবর কি?",
    "split": "pause",
    "unit_key": "f01s005-013"
   },
   {
-   "start": 83.351,
-   "end": 85.641,
+   "start": 82.377,
+   "end": 84.562,
    "text": "বাড়ির এঁয়ারা সকলে ভাল আছেন?",
    "split": "pause",
    "unit_key": "f01s005-014"
   },
   {
-   "start": 86.494,
-   "end": 88.894,
+   "start": 85.415,
+   "end": 87.815,
    "text": "ইত্যাদি।",
    "split": "pause",
    "unit_key": "f01s005-015"
   }
  ],
- "length_s": 90.894,
- "breath_min": {
-  "seconds": 0.14,
-  "reason": "root: re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 28.0188-28.1714 s, 52.2144-52.3655 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
- }
+ "length_s": 89.815
 }

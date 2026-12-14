@@ -1,7 +1,7 @@
 {
   "scene_id": "f01s005",
   "spine": "The narrator, now older, thinks his old anger at Kailas babu's pride was pointless, and recalls that the whole lane loved the harmless old man, who greeted every neighbour with a long chain of kind questions after their families.",
-  "seconds": 90.894,
+  "seconds": 89.815,
   "shots": [
     {
       "n": 1,
@@ -361,7 +361,7 @@
     {
       "n": 15,
       "start": 58.798,
-      "end": 64.441,
+      "end": 64.421,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -388,8 +388,8 @@
     },
     {
       "n": 16,
-      "start": 64.441,
-      "end": 69.821,
+      "start": 64.421,
+      "end": 69.617,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -418,8 +418,8 @@
     },
     {
       "n": 17,
-      "start": 69.821,
-      "end": 75.081,
+      "start": 69.617,
+      "end": 74.497,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -446,8 +446,8 @@
     },
     {
       "n": 18,
-      "start": 75.081,
-      "end": 80.761,
+      "start": 74.497,
+      "end": 80.052,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -471,8 +471,8 @@
     },
     {
       "n": 19,
-      "start": 80.761,
-      "end": 83.351,
+      "start": 80.052,
+      "end": 82.377,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -496,8 +496,8 @@
     },
     {
       "n": 20,
-      "start": 83.351,
-      "end": 89.194,
+      "start": 82.377,
+      "end": 88.115,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -524,8 +524,8 @@
     },
     {
       "n": 21,
-      "start": 89.194,
-      "end": 90.894,
+      "start": 88.115,
+      "end": 89.815,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -559,10 +559,10 @@
   ],
   "fidelity": "Checked against the scene text and f01s004: the narrator appears once, from behind, in his bible dress (his younger self in story time, present layer as in f01s004), his father is not drawn; Kailas babu appears in everyday white dress as in f01s003-f01s004, and the neighbours are an unanchored group; no lettering or numerals anywhere (the desk is bare); the reported questions are answered only by the neighbours' faces and by objects (empty chair, water pot), not by invented named persons; the two long clauses (beats 12 and 19) are split on pauses measured at -30 dB with word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words; midday light for the lane, oil lamps only in the dusk shots. Independent review a94043980e4a513a6 (read-only) fixes applied: no invented deafness, Wan actions simplified to one gesture each with both figures already in frame, one dusk shot then a morning run then midday, no almsgiving image, a blank coin. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
   "breath_min": {
-    "seconds": 0.14,
-    "reason": "root: re-timed on the regenerated voice of 9 Dec 2026 (software/scripts/retime_rows.py): cuts only on measured pauses (ffmpeg silencedetect, -30 dB, 0.05 s) inside unpunctuated clauses: 28.0188-28.1714 s, 52.2144-52.3655 s; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated from the voiced time, so the pictures may sit up to about 1 s off their words."
+    "seconds": 0.08,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 28.019-28.171 s, 52.214-52.365 s inside unpunctuated clauses, measured on voice/f01s005.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
   },
-  "speech_end": 88.894,
+  "speech_end": 87.815,
   "compute": {
     "stills": 21,
     "wan_shots": 1,
