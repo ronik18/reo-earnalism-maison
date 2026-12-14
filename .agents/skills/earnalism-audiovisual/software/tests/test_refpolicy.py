@@ -139,12 +139,12 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(policy["schema"], "eav.model-policy/1")
         self.assertEqual(policy["pipeline"], "reference-v1")
         self.assertEqual(policy["roles"], {"sheets": ["Qwen/Qwen-Image"], "edit": ["Qwen/Qwen-Image-Edit-2511"],
-                                           "motion": ["kling-4", "veo-3.1-lite", "seedance-2.5"],
+                                           "motion": ["kling-4", "veo-3.1-lite", "seedance-2.5", "minimax-h3"],  # minimax-h3: owner, 14 Dec 2026
                                            "glide": ["camera"]})
         self.assertEqual(set(policy["refused_loads"]), {"FLUX.1-schnell", "Wan 2.2", "SDXL inpainting"})
         self.assertEqual(refpolicy.allowed("sheets"), ("Qwen/Qwen-Image",))
         self.assertEqual(refpolicy.allowed("edit"), ("Qwen/Qwen-Image-Edit-2511",))
-        self.assertEqual(refpolicy.allowed("motion"), ("kling-4", "veo-3.1-lite", "seedance-2.5"))
+        self.assertEqual(refpolicy.allowed("motion"), ("kling-4", "veo-3.1-lite", "seedance-2.5", "minimax-h3"))
         with self.assertRaises(ValueError):
             refpolicy.allowed("stills")
         # the builder's own pins are the policy's models

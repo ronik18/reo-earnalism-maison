@@ -1,6 +1,6 @@
 {
   "schema": "eav.tool-routing/1",
-  "updated": "2026-12-09",
+  "updated": "2026-12-14",
   "basis": "Thakurda f01s021 four-hardest-shots comparison (9 Dec 2026): the same shots on Seedance 2.5, Veo 3.1, Kling 4 and Runway Gen-4.5, then Seedance 2.5, Kling 4 and Veo 3.1 Lite again from repaired start frames. Re-rank when a new comparison lands; every change is logged in the title's decisions.jsonl.",
   "rules": {
     "identity_anchor": "Every shot with a recurring character is animated from a repaired, picked still of that shot (hands, face, outline and the bible's marks checked). A video model animates exactly what its start frame holds, so a start frame with a wrong beard or a floating prop gives a wrong clip.",
@@ -12,11 +12,13 @@
   "roles": {
     "kling-4": ["hands_prop", "two_character"],
     "veo-3.1-lite": ["acting_face"],
-    "seedance-2.5": ["environment_wide"]
+    "seedance-2.5": ["environment_wide"],
+    "minimax-h3": ["insert_object", "environment_wide"]
   },
   "reference_v1": {
     "max_motion_share": 0.1,
-    "tools": ["kling-4", "veo-3.1-lite", "seedance-2.5"]
+    "tools": ["kling-4", "veo-3.1-lite", "seedance-2.5", "minimax-h3"],
+    "minimax_h3_note": "Owner, 14 Dec 2026: \"Include vidIQ's minimax tool in the new pipeline of the eav-skill as well.\" Taken for object inserts and wide atmosphere shots with no recurring character (the six Thakurda f01s001 clips); not ranked for faces, hands or two characters until a same-shot comparison lands."
   },
   "shot_kinds": {
     "acting_face": {
@@ -56,6 +58,7 @@
         "seedance-2.5",
         "wan-2.2-local",
         "veo-3.1-lite",
+        "minimax-h3",
         "canva-video"
       ],
       "why": "Cheap and steady; Seedance gives the richest camera move for the price. The film's own Wan shots stay the default where the terms are not recorded."
@@ -76,6 +79,7 @@
         "seedance-2.5",
         "veo-3.1-lite",
         "kling-4",
+        "minimax-h3",
         "canva-video"
       ],
       "why": "No identity risk, so the cheapest tool wins."
@@ -121,6 +125,17 @@
       "clip_seconds": 5,
       "native": "1280x720",
       "audio": true
+    },
+    "minimax-h3": {
+      "route": "vidiq",
+      "model_id": "minimax-h3",
+      "needs_public_image_url": false,
+      "credits_per_clip": 30,
+      "currency": "vidiq credits",
+      "clip_seconds": 6,
+      "native": "1344x768",
+      "audio": true,
+      "note": "credits_per_clip from the six Thakurda f01s001 imports of 12 Dec 2026 (180 vidIQ credits for 6 clips); confirm the price with vidiq_generation_models_list before each request."
     },
     "runway-gen4.5": {
       "route": "elevenlabs",

@@ -89,9 +89,11 @@ for spec in jobs:
 if len(job_titles) > 1:
     sys.exit(f"the jobs of {root} name different titles {sorted(job_titles)}; give the other title's jobs as ROOT::JOB")
 title = job_titles.pop() if job_titles else title
-# An 80 GB job (sheets: Qwen-Image bf16) cannot run on Colab's L4 or 40 GB A100: ask for the H100 (80 GB) only.
+# An 80 GB job (sheets: Qwen-Image bf16) cannot run on Colab's L4 or 40 GB A100: ask for the H100 (80 GB) or, when the H100
+# is greyed out, the G4 (RTX PRO 6000 Blackwell, 96 GB). The GPU cell checks memory, not the name, so both pass it.
 big = max(e["min_vram_gib"] for e in entries) > 40
-gpu_ask = "H100 GPU (80 GB; no L4 or 40 GB A100 fallback)" if big else "A100 GPU (or L4)"
+gpu_ask = ("H100 GPU, or G4 GPU when the H100 is greyed out (80 GB or more; no L4 or 40 GB A100)" if big
+           else "A100 GPU (or L4)")
 if len(pins) > 1:
     sys.exit(f"the jobs pin different diffusers versions {sorted(map(str, pins))}; run them in separate batches")
 budget_s = int(budget_h * 3600)
@@ -311,6 +313,10 @@ its outputs and `manifest.json` land in that job's own folder. This notebook wri
 
 Set `RUN = True` in the first cell, then Run all, once. If the Colab Secrets panel offers notebook access to `HF_TOKEN`, allow it.
 Budget {budget_h:g} h; a job starts only if its hard stop plus 900 s of set-up still fits. The runtime is ended when the batch is over.
+
+GPU: Runtime -> Change runtime type -> {gpu_ask}, before you connect. Keep the tab open and answer any "Are you still there?"
+check. If Colab itself disconnects the runtime, connect again with the same GPU, set `RUN = True` and Run all once more: finished
+jobs are skipped and a partly done job resumes from its Drive progress inside the time it has left.
 """
 
 
@@ -338,10 +344,11 @@ while list(pdir.glob(f"owner-colab-batch-*-{slug}-{n}.md")):
 ppath = pdir / f"owner-colab-batch-{now:%Y-%m-%d-%H%M%S}-{slug}-{n}.md"
 drive_base = f"earnalism-audiovisual/{title}"
 titles_all = sorted({e["title"] for e in entries})
-if big:   # these jobs need 80 GB: Colab's H100 only (its A100 is 40 GB and the L4 24 GB; the GPU cell refuses both)
-    step2_gpu, step3_gpu, step3_order, runtime_line = ("**H100 GPU** (80 GB; these jobs need about 70 GiB, so do not take an A100 "
-                                                       "or an L4: the first cell refuses them)", "an H100",
-                                                       "H100 only", "H100")
+if big:   # these jobs need 80 GB: Colab's H100 (80 GB) or G4 (96 GB); its A100 is 40 GB and the L4 24 GB, both refused
+    step2_gpu, step3_gpu, step3_order, runtime_line = ("**H100 GPU**, or **G4 GPU** when the H100 is greyed out (these jobs "
+                                                       "need about 70 GiB: the H100 has 80 GB and the G4 96 GB; do not take an "
+                                                       "A100 or an L4: the first cell refuses them)", "an H100 or a G4",
+                                                       "H100 first and then G4", "H100 or G4")
 else:
     step2_gpu, step3_gpu, step3_order, runtime_line = ("**A100 GPU** first (an L4 only if no A100 is offered)",
                                                        "an A100 or an L4", "A100 first and then L4", "A100 or L4")
@@ -390,7 +397,7 @@ Jobs in this batch (in this order): {', '.join(e['job_id'] for e in entries)}
 4. Open the resources panel (Runtime → View resources) and write down the **compute units balance**.
 5. In the **first cell** change `RUN = False` to `RUN = True`. Change nothing else.
 6. Runtime → Run all, **once**. Allow the Google Drive mount for the owner's account. If a Secrets prompt offers notebook access to `HF_TOKEN`, allow it.
-7. Keep the tab open until the last cell prints `batch finished`. The notebook ends the runtime itself. A cell that stops on purpose or fails: copy its message exactly; do not work around it and do not press Run all again, even after a browser crash.
+7. Keep the tab open until the last cell prints `batch finished`, and answer any "Are you still there?" check Colab shows. The notebook ends the runtime itself. A cell that stops on purpose or fails: copy its message exactly; do not work around it and do not press Run all again. **Only if Colab itself disconnects the runtime** (an unanswered check, a browser crash, or Colab's 24-hour limit): Connect again with the same GPU type, set `RUN = True` and Run all once more. Jobs whose folder already holds a COMPLETE `manifest.json` are skipped, and a partly done job resumes from its Drive progress inside the time it has left. Do this at most twice, and report each disconnect with its time.
 8. Refresh the resources panel and write down the **balance after**.
 
 Report back in exactly this form:

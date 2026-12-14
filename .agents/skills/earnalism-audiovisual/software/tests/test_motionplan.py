@@ -37,6 +37,11 @@ class MotionPlanTests(unittest.TestCase):
         wrong_tool = shots(20, [(1, ("runway-gen4.5", "hands_prop"))])
         self.assertEqual(codes(motionplan.check(wrong_tool, routing())), ["M2"])
 
+    def test_minimax_h3_takes_object_and_wide_roles_only(self):
+        ok = shots(20, [(1, ("minimax-h3", "insert_object")), (2, ("minimax-h3", "environment_wide"))])
+        self.assertEqual(motionplan.check(ok, routing()), [])
+        self.assertEqual(codes(motionplan.check(shots(20, [(1, ("minimax-h3", "acting_face"))]), routing())), ["M3"])
+
     def test_text_to_video_refused(self):
         s = shots(20, [(1, ("kling-4", "hands_prop"))])
         del s[0]["start_still"]

@@ -131,7 +131,7 @@ class BatchNotebookTest(unittest.TestCase):
 
     def test_nested_root_uses_the_jobs_title_and_asks_for_an_80gb_gpu(self):
         """A chapter root nested under a series folder (production/audiovisual/<series>/<chapter>): the Drive folder is the
-        build manifest's title slug, the GitHub links name the nested path, and an 80 GB job asks for the H100 only."""
+        build manifest's title slug, the GitHub links name the nested path, and an 80 GB job asks for the H100, or the 96 GB G4 when the H100 is greyed out."""
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             root = td / "production" / "audiovisual" / "series" / "ch01"
@@ -156,6 +156,9 @@ class BatchNotebookTest(unittest.TestCase):
             self.assertIn("production/audiovisual/series/ch01/jobs/job-s/", prompt)
             self.assertIn("earnalism-audiovisual/series-ch01/job-s/", prompt)
             self.assertIn("**H100 GPU**", prompt)
+            self.assertIn("**G4 GPU**", prompt)
+            self.assertIn("G4 GPU", nbk)
+            self.assertIn("resumes from its Drive progress", prompt)
             self.assertNotIn("**A100 GPU**", prompt)
 
     def test_one_batch_runs_jobs_of_several_titles_from_their_own_drive_folders(self):

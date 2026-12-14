@@ -4,7 +4,7 @@
   "roles": {
     "sheets": ["Qwen/Qwen-Image"],
     "edit": ["Qwen/Qwen-Image-Edit-2511"],
-    "motion": ["kling-4", "veo-3.1-lite", "seedance-2.5"],
+    "motion": ["kling-4", "veo-3.1-lite", "seedance-2.5", "minimax-h3"],
     "glide": ["camera"]
   },
   "refused_loads": {

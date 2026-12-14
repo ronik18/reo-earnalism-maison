@@ -91,6 +91,7 @@ Seedance 2.5 also refused one shot through its content filter.
   - plates and sheets: `Qwen/Qwen-Image`;
   - shot stills and fixes: `Qwen/Qwen-Image-Edit-2511`;
   - motion: `kling-4`, `veo-3.1-lite`, `seedance-2.5` (hosted, image-to-video only), plus the camera glide.
+    Owner amendment, 14 Dec 2026: "Include vidIQ's minimax tool in the new pipeline of the eav-skill as well." `minimax-h3` (vidIQ) joins the motion tools for object inserts and wide atmosphere shots with no recurring character, inside the same 1-in-10 cap and one-retake rule.
 - Builders refuse FLUX.1-schnell stills jobs and Wan `film_clips` jobs for such a title, with a Stop that names the policy.
 
 ### 3.2 Reference sheets (owner's one approval sitting)
