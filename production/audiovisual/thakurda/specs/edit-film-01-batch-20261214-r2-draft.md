@@ -35,3 +35,32 @@ Format: key | source job/file | change | why this source
 - f01s023-9 | edit-thakurda-batch-20261214-08/f01s023-9--c2.png | Kusum hair natural deep black (no navy) | reviewer: 'touchup on c2' (background man already removed cleanly)
 - f01s023-10 | edit-thakurda-batch-20261214-08/f01s023-10--c1.png | Kusum: single long plait over the shoulder + tears | reviewer: 'touchup on c1' (narrator correct, sari kept); r1 anchor refs dropped (rule 1)
 - f01s018-18 | edit-thakurda-batch-20261214-03 c2 (the pick) | remove all overhead wires | local retouch could not fill them without cutting the arch and finial
+
+## Legs 09-12 (appended; seeds 62320 up in steps of 10)
+
+- f01s023-11 | adopt-f01s023-stills-8076a74b80/f01s023-11--c1.png | chin/jaw re-tinted to cheek tone + placard script to a plain panel (formal head) | pick c2, adopted as adopt-f01s023-stills-8076a74b80; recolour + placard folded in (rulings 2, 3)
+- f01s023-15 | stills-ed96d9b7-c4of4/f01s023-15--c1.png | two separate black pumps side by side, toes forward | no acceptable candidate; the original source, as the review and ruling 5 ask (shot: pumps and dhoti hem only, no face)
+- f01s025-4 | adopt-f01s025-stills-ff3043710c/f01s025-4--c1.png | narrator costume to the bible (panjabi, dhoti, shawl) | pick c1, adopted as adopt-f01s025-stills-ff3043710c; narrator stated in bible words (ruling 7)
+- f01s025-12 | adopt-f01s025-stills-ff3043710c/f01s025-12--c1.png | coins recoloured gold to silver | pick c3, adopted as adopt-f01s025-stills-ff3043710c; recolour as a GPU item (ruling 3)
+- f01s026-9 | adopt-f01s026-stills-213fbaedd7/f01s026-9--c1.png | Kailas bald crown + white eyebrows + wall strokes painted out | pick c1, adopted as adopt-f01s026-stills-213fbaedd7; wall strokes folded in (ruling 2)
+- f01s027-1 | adopt-f01s027-stills-545df05a65/f01s027-1--c1.png | Kailas bald crown + hanging cord removed | pick c2, adopted as adopt-f01s027-stills-545df05a65; cord folded in (ruling 2)
+- f01s027-3 | adopt-f01s027-stills-545df05a65/f01s027-3--c1.png | narrator to the bible: thin moustache, young face, cream panjabi collar, tears | pick c2, adopted as adopt-f01s027-stills-545df05a65; narrator stated in bible words (ruling 7)
+- f01s027-5 | adopt-f01s027-stills-545df05a65/f01s027-5--c1.png | spectacles removed, eyes redrawn, bald crown | pick c2, adopted as adopt-f01s027-stills-545df05a65; spectacles removed per bible review_list (ruling 4); black bars left for CPU after round 2
+- f01s027-7 | adopt-f01s027-stills-545df05a65/f01s027-7--c1.png | Kusum bindi to black + cord loop removed (narrator costume left out) | pick c3, adopted as adopt-f01s027-stills-545df05a65; recolour + cord folded in (ruling 3)
+- f01s027-9 | adopt-f01s027-stills-545df05a65/f01s027-9--c1.png | narrator moustache restored; Kailas bald crown, white chadar, cheek blotch; cables removed | pick c2, adopted as adopt-f01s027-stills-545df05a65; cpu removals folded in (rulings 2, 4); narrator panjabi left out
+- f01s027-11 | adopt-f01s027-stills-545df05a65/f01s027-11--c1.png | Kailas white mirzai + chadar; narrator jaw band; corner scribble | pick c1, adopted as adopt-f01s027-stills-545df05a65; cpu removals folded in (ruling 2)
+- f01s027-15 | adopt-f01s027-stills-545df05a65/f01s027-15--c1.png | wristwatch and leftover stool leg removed | pick c1, adopted as adopt-f01s027-stills-545df05a65; removals drafted as a GPU item (ruling 3)
+- f01s028-3 | adopt-f01s028-stills-db67dad7af/f01s028-3--c1.png | Kailas bald crown, white eyebrows, white mirzai | pick c2, adopted as adopt-f01s028-stills-db67dad7af
+- f01s028-6 | stills-ed96d9b7-c4of4/f01s028-6--c1.png | suited man removed + Kailas canon head | no acceptable candidate; the original source, one item (ruling 5)
+- f01s028-8 | stills-ed96d9b7-c4of4/f01s028-8--c1-1.png | Kailas canon head (goatee, skullcap off) + scribble and passer-by removed | no acceptable candidate; the retouch source the reviewer named (stills/retouch/f01s028-8--c1-1.png) in the builder's retouch form; letterbox bars left for CPU after round 2
+- f01s028-15 | adopt-f01s028-stills-db67dad7af/f01s028-15--c1.png | Kailas bald crown, fuller moustache, faint smile | pick c2, adopted as adopt-f01s028-stills-db67dad7af; the optional joined palms left out
+
+## Regenerate instead of edit (separate stills draft)
+
+- f01s028-11 | specs/stills-film-01-r2-f01s028-11-draft.json (seed 62480, 3 candidates) | two open empty palms-up hands on a white dhoti, tight frame, no face | reviewer and shot text ask for a regeneration; the round-1 edit spec conflicted with the shot
+
+## CPU after round 2 (not in the GPU draft)
+
+- f01s026-4 | adopt-f01s026-stills-213fbaedd7/f01s026-4--c1.png | replace or crop the dark 8-9 px strip along the bottom edge (0-1344 x 759-768)
+- f01s027-5 | the round-2 pick of f01s027-5 | remove the black letterbox bars (rows 0-36 and 731-768): centre crop and rescale, after the GPU edit
+- f01s028-8 | the round-2 pick of f01s028-8 | remove the top and bottom letterbox bars, after the GPU edit
