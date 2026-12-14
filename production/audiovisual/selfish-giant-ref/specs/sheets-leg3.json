@@ -1,0 +1,14 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-castle-day",
+   "prompt": "a grey stone castle beside the walled garden, a dusty country road along the wall, soft diffused daylight",
+   "seed": 81204,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  }
+ ]
+}

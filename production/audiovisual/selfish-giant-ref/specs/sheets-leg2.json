@@ -1,0 +1,38 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-frost-default",
+   "prompt": "the Frost, a thin silver-skinned sprite, small and child-sized, in a silver tunic, holding a fine brush",
+   "seed": 81105,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "plate-garden-spring-day",
+   "prompt": "a walled English garden of the 1880s with soft green grass, twelve peach trees in pink blossom and a grey stone wall, honey-gold morning sunlight",
+   "seed": 81201,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "plate-garden-winter-day",
+   "prompt": "the same walled garden in deep winter, twelve bare peach trees with frost-covered silver branches, snow over the grass, slate-blue light",
+   "seed": 81202,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "plate-garden-autumn-day",
+   "prompt": "the same walled garden in autumn, twelve peach trees heavy with ripe golden peaches, honey-gold afternoon light",
+   "seed": 81203,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  }
+ ]
+}

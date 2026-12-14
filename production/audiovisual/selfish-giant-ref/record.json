@@ -18,6 +18,48 @@
       },
       "path": "plan.json",
       "sha256": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450"
+    },
+    {
+      "bytes": 31787,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/sheets-selfish-giant-20261214-l1/inputs.zip",
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-selfish-giant-20261214-l1/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-selfish-giant-20261214-l1/sheets.ipynb",
+      "sha256": "2f612eab2e5f02f5df7b5d39c0ccce03595e54df2a91d3e0a876c3c8d8cedf8c"
+    },
+    {
+      "bytes": 31787,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/sheets-selfish-giant-20261214-l2/inputs.zip",
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-selfish-giant-20261214-l2/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-selfish-giant-20261214-l2/sheets.ipynb",
+      "sha256": "44d9bebffe8be965b34288cd9b05ad703860beaceebe8695759192691f1150bf"
+    },
+    {
+      "bytes": 31787,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 4.484999999999999,
+        "inputs_zip": "jobs/sheets-selfish-giant-20261214-l3/inputs.zip",
+        "job_id": "sheets-selfish-giant-20261214-l3",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-selfish-giant-20261214-l3/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-selfish-giant-20261214-l3/sheets.ipynb",
+      "sha256": "2abf16c55a4cf9a299acf6b20eec34f5bd4324fb70db7b3688c0097f0a4d2222"
     }
   ],
   "created_at": "2026-12-14T15:13:00.723585+00:00",
@@ -41,6 +83,81 @@
       },
       "result": "ok",
       "stage": "plan"
+    },
+    {
+      "at": "2026-12-14T16:24:34.430974+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:24:34.431933+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-20261214-l1",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T16:24:34.902088+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:24:34.902844+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-20261214-l2",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T16:24:35.456846+00:00",
+      "detail": {
+        "forecast_units": 4.484999999999999,
+        "job_id": "sheets-selfish-giant-20261214-l3",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T16:24:35.457843+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-20261214-l3",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
