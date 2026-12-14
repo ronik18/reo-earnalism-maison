@@ -1,6 +1,100 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 731939,
+      "path": "f01s021-10--c1.png",
+      "sha256": "faf8adc097f11bad385d7fbfe1c57d331a3687ba7061dfeb2fab49e9a8389ef0"
+    },
+    {
+      "bytes": 745767,
+      "path": "f01s021-10--c2.png",
+      "sha256": "76cdb514fb0af84c3b813390f9076e5cee61585cd5c3fce93a427b806a22c5af"
+    },
+    {
+      "bytes": 649186,
+      "path": "f01s022-12--c1.png",
+      "sha256": "0cdfa52f4fe262ccabdc8a458842884b54fed73cbfdaf7c47c004c5efb1c7f5d"
+    },
+    {
+      "bytes": 628547,
+      "path": "f01s022-12--c2.png",
+      "sha256": "342ca29dc573d0cd5b03285044ce24b947f819fa0f5fb3d8defe7e032462a98b"
+    },
+    {
+      "bytes": 793190,
+      "path": "f01s022-12--c3.png",
+      "sha256": "1f4268714a9b3a79f6a501397c3fbe74e46e8e9697b33348481635b2abf63978"
+    },
+    {
+      "bytes": 1003843,
+      "path": "f01s022-4--c1.png",
+      "sha256": "db5349410dab38c6d8c66e039af7efdfec11e9c58f76e9ba17df2e2fb42bc06e"
+    },
+    {
+      "bytes": 1027343,
+      "path": "f01s022-4--c2.png",
+      "sha256": "6b15ea3a222915739aa44d1105d2e88d08f5a09c7e2051c25af0b740e842b659"
+    },
+    {
+      "bytes": 745953,
+      "path": "f01s022-5--c1.png",
+      "sha256": "02f4ab6962b642c9f89005b30cac446e9dfa59f0c924ed3dd5114e5d056c0b14"
+    },
+    {
+      "bytes": 711712,
+      "path": "f01s022-5--c2.png",
+      "sha256": "c0c1a9d9f34fbab2a6775e9b6957e9996f82ed058d9a07f344b646533560a6e7"
+    },
+    {
+      "bytes": 763851,
+      "path": "f01s022-6--c1.png",
+      "sha256": "bd055c3c1ca8930a6e93d73e4a544e64dd1af872ee5e80192a21e95a8797323c"
+    },
+    {
+      "bytes": 947825,
+      "path": "f01s022-6--c2.png",
+      "sha256": "72549b57d0b0f7e0bcbc264136cb142bc1bbb171222fbd8166484ddb2559ca7b"
+    },
+    {
+      "bytes": 1065729,
+      "path": "f01s022-7--c1.png",
+      "sha256": "38b4cf5d465d71564d096915cf503d9f9924024d9a7e1c53ba47e182d71b0455"
+    },
+    {
+      "bytes": 833314,
+      "path": "f01s022-7--c2.png",
+      "sha256": "67ecf3a390515343380d7f5f964ab9bc5745ddd99d71d1d46861bcb72c25fa9a"
+    },
+    {
+      "bytes": 735703,
+      "path": "f01s022-8--c1.png",
+      "sha256": "b8bf5d81d4523c2a41a11e5e2fadba9928c5351a1c14c3ad11137aeeaef8f347"
+    },
+    {
+      "bytes": 849420,
+      "path": "f01s022-8--c2.png",
+      "sha256": "cf6659d550fad9334cc544dc5e8991cacc954100262434203cb270d99fb159d1"
+    },
+    {
+      "bytes": 8252908,
+      "path": "inputs.zip",
+      "sha256": "9d18e03ff664ccba3a45255e224df022705d798e72549e280b733926cd84d369"
+    },
+    {
+      "bytes": 3148,
+      "path": "manifest.json",
+      "sha256": "a23521a748a1d3228f2855c3506f01fd1fa9f43ae631e56afb309bdb58b01fe1"
+    },
+    {
+      "bytes": 8257,
+      "path": "sessions.jsonl",
+      "sha256": "15f0a8f33bd602b420d2cbb0b2e849e0c54869fa1846db6db9b39e1502abf388"
+    }
+  ],
+  "finished_at": "2026-12-14T07:46:04+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 8252908,
@@ -8,12 +102,25 @@
     "sha256": "9d18e03ff664ccba3a45255e224df022705d798e72549e280b733926cd84d369"
   },
   "job_id": "edit-thakurda-batch-20261214-07",
+  "modal_contacted_at": "2026-12-14T06:47:34+00:00",
   "pending_run_id": "edit-thakurda-batch-20261214-07#1",
   "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-batch-20261214-07/run-1/",
   "requested_at": "2026-12-14T06:41:24+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "tkiez347ls1n4j",
+    "run_id": "edit-thakurda-batch-20261214-07#1",
+    "seconds": 3481.927250429,
+    "status": "ok",
+    "usd": 2.041763451571005
+  },
   "running_at": "2026-12-14T06:47:16+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 3481.927250429,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 2.041763451571005,
   "worst_case_usd": 11.965929
 }
