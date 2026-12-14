@@ -9195,29 +9195,32 @@
       {
         "run_id": "edit-thakurda-sweep-20261214-g#1",
         "job_id": "edit-thakurda-sweep-20261214-g",
-        "usd": 12.390547583333333,
-        "seconds": 0.0,
+        "usd": 0.0,
+        "seconds": 1183.150678228,
         "at": "2026-12-14T04:37:30+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "failed",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T05:37:57.031794+00:00"
       },
       {
         "run_id": "edit-thakurda-sweep-20261214-h#1",
         "job_id": "edit-thakurda-sweep-20261214-h",
-        "usd": 12.390547583333333,
-        "seconds": 0.0,
+        "usd": 0.0,
+        "seconds": 1174.884688825,
         "at": "2026-12-14T04:37:34+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "failed",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T05:36:56.001089+00:00"
       },
       {
         "run_id": "edit-thakurda-sweep-20261214-i#1",
         "job_id": "edit-thakurda-sweep-20261214-i",
-        "usd": 10.691151166666668,
-        "seconds": 0.0,
+        "usd": 0.0,
+        "seconds": 1186.4260288579999,
         "at": "2026-12-14T04:37:40+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "failed",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T05:37:46.116086+00:00"
       },
       {
         "run_id": "edit-thakurda-ownerfix-20261214f#1",
