@@ -146,7 +146,58 @@ def room_tone(summary, root=None, track=None, rate=None) -> dict:
     raise ValueError(f"room_tone {rt!r} gives neither dbfs, a file nor a span_s")
 
 
-def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict, head_db: float | None = None) -> list:
+# Pause edits (owner, 14 Dec 2026): a silence edit lengthens a too-short sentence-end pause inside a take, with no
+# re-voice. narration/pause-edits.json {"schema": PAUSE_EDITS_SCHEMA, "edits": {unit_key: {"add_ms", "reason"}}}: only
+# after a unit whose text ends a sentence (SENTENCE_END, closing quotes allowed after it) and whose gap is inside a take;
+# take_track lays add_ms of room tone at the unit's cut, at the level of the silence around that cut.
+PAUSE_EDITS = "narration/pause-edits.json"
+PAUSE_EDITS_SCHEMA = "eav.pause-edits/1"
+SENTENCE_END = "।?!॥."
+PAUSE_EDIT_MS = (40, 1500)
+_CLOSERS = "\"'”’)]»"
+
+
+def sentence_end(text: str) -> bool:
+    """The unit's text ends a sentence: its last mark (after closing quotes and space) is one of SENTENCE_END."""
+    t = (text or "").rstrip().rstrip(_CLOSERS).rstrip()
+    return bool(t) and t[-1] in SENTENCE_END
+
+
+def pause_edits(root, rows: dict) -> tuple:
+    """({unit_key: add_ms}, record or None) of the title's narration/pause-edits.json, checked against the job's unit
+    rows; ({}, None) without the file. ValueError for an edit that is not after a sentence end inside a take."""
+    import hashlib
+    path = Path(root) / PAUSE_EDITS
+    if not path.is_file():
+        return {}, None
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise ValueError(f"{PAUSE_EDITS} is not JSON: {e}") from None
+    if not isinstance(doc, dict) or doc.get("schema") != PAUSE_EDITS_SCHEMA or not isinstance(doc.get("edits"), dict):
+        raise ValueError(f"{PAUSE_EDITS} must be {{\"schema\": \"{PAUSE_EDITS_SCHEMA}\", \"edits\": {{...}}}}")
+    out = {}
+    for k, e in doc["edits"].items():
+        row = rows.get(k)
+        if row is None:
+            raise ValueError(f"pause edit {k}: no such unit in this narration job")
+        ms = (e or {}).get("add_ms")
+        if not isinstance(ms, int) or isinstance(ms, bool) or not PAUSE_EDIT_MS[0] <= ms <= PAUSE_EDIT_MS[1]:
+            raise ValueError(f"pause edit {k}: add_ms must be a whole number of ms in {PAUSE_EDIT_MS}")
+        if not str((e or {}).get("reason") or "").strip():
+            raise ValueError(f"pause edit {k}: give the reason")
+        if (row.get("gap_after") or {}).get("kind") != "take":
+            raise ValueError(f"pause edit {k}: only a pause inside a take can be edited (its gap is "
+                             f"{(row.get('gap_after') or {}).get('kind')!r}, set at import)")
+        if not sentence_end(row.get("text")):
+            raise ValueError(f"pause edit {k}: its text does not end a sentence ({SENTENCE_END}); a silence edit "
+                             "is never laid inside a sentence")
+        out[k] = ms
+    return out, {"file": PAUSE_EDITS, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "add_ms": dict(out)}
+
+
+def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict, head_db: float | None = None,
+               edits: dict | None = None) -> list:
     """The film/Listen track of an ElevenLabs v2 job (review I1): its unit WAVs in order, one continuous take.
     Inside a take the units abut sample for sample (the take's own pauses). Where a unit edge is a take edge
     (row `edges`), the take's edge silence is cut back to passages.EDGE_KEEP_S of the audible speech with room
@@ -156,6 +207,8 @@ def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict, head_db:
     head_db: where a head edge is cut, the first sample above this level counts as the speech (default
     passages.EDGE_DB); a reel passes cli.REEL_HEAD_DB, the level qc.speech_onset measures its hook at, so a quiet
     breath before the first word is laid under room tone instead of delaying the hook.
+    edits: {unit_key: add_ms} pause edits (pause_edits): add_ms of room tone after that unit, at the RMS level of the
+    silence either side of its cut (50 ms each side), so the take's own pause grows without a change of floor.
     Writes `out` (mono, retime.SR) and returns [{"unit_key", "start", "end"}] in seconds, as film.narration_track."""
     import numpy as np
     from . import expressive, film, narration_join, passages, retime
@@ -193,6 +246,17 @@ def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict, head_db:
             if n > 0:
                 parts.append(tone(n, f"{k}:gap"))
                 t += n
+            add = int(round((edits or {}).get(k, 0) / 1000 * sr))
+            if add > 0:
+                w = int(0.05 * sr)
+                nxt = retime.read(film.unit_wav(wav_dir, units[i + 1]["unit_key"]))[:w]
+                floor = np.concatenate([piece[-w:], nxt]).astype(np.float64)
+                rms = float(np.sqrt(np.mean(floor ** 2))) if floor.size else 0.0
+                db = min(-40.0, max(-80.0, 20 * math.log10(rms))) if rms > 0 else room["dbfs"]
+                parts.append(np.asarray(narration_join.room_tone(add, sr, db, expressive.gap_seed(f"{k}:edit"),
+                                                                 room.get("fade_ms", 10), room.get("smooth_ms", 0.5)),
+                                        dtype=np.float32)[:add])
+                t += add
     retime.write(Path(out), np.concatenate(parts))
     return timing
 

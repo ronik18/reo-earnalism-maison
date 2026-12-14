@@ -1,0 +1,30 @@
+{
+  "schema": "eav.pause-edits/1",
+  "note": "Silence after a sentence end inside an ElevenLabs take; see quality/pause-audit-20261214. Skipped: f01s001-002 (owner-accepted run-on, a 0.58 s pause already sits near the sentence end) and f01s020-002 (cut about 1.5 s past the estimated sentence end; an edit could split a phrase).",
+  "edits": {
+    "f01s002-004": {
+      "add_ms": 440,
+      "reason": "Owner, 14 Dec 2026: \"Fix the short sentence-end pauses with silence edits.\" Measured pause 0.16 s after the । at mix 74.6 s (review mix f84b56f7); lengthen to about 0.60 s."
+    },
+    "f01s007-006": {
+      "add_ms": 200,
+      "reason": "Owner, 14 Dec 2026: \"Fix the short sentence-end pauses with silence edits.\" Measured pause 0.25 s after the । at mix 306.2 s (review mix f84b56f7); lengthen to about 0.45 s, kept shorter because the quotation runs on."
+    },
+    "f01s014-002": {
+      "add_ms": 420,
+      "reason": "Owner, 14 Dec 2026: \"Fix the short sentence-end pauses with silence edits.\" Measured pause 0.18 s after the । at mix 651.8 s (review mix f84b56f7); lengthen to about 0.60 s."
+    },
+    "f01s016-002": {
+      "add_ms": 440,
+      "reason": "Owner, 14 Dec 2026: \"Fix the short sentence-end pauses with silence edits.\" Measured pause 0.16 s after the । at mix 774.3 s (review mix f84b56f7); lengthen to about 0.60 s."
+    },
+    "f01s021-002": {
+      "add_ms": 450,
+      "reason": "Owner, 14 Dec 2026: \"Fix the short sentence-end pauses with silence edits.\" Measured pause 0.15 s after the । at mix 1011.4 s (review mix f84b56f7); lengthen to about 0.60 s."
+    },
+    "f01s025-001": {
+      "add_ms": 440,
+      "reason": "Owner, 14 Dec 2026: \"Fix the short sentence-end pauses with silence edits.\" Measured pause 0.16 s after the । at mix 1198.8 s (review mix f84b56f7); lengthen to about 0.60 s."
+    }
+  }
+}

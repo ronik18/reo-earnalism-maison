@@ -1365,8 +1365,16 @@ def _measured_track(rec, units, job, out: Path):
             raise Stop(f"the room tone of {job['job_id']} cannot be used: {e}",
                        "Fix the room_tone of its take manifest cast, or drop it for the default")
         head_db = REEL_HEAD_DB if str(job.get("target") or "").startswith("reel-") else None
-        timing = jobunits.take_track(units, rows, wav_dir, out, take_room, head_db=head_db)
+        try:
+            edits, edit_rec = jobunits.pause_edits(rec.root, rows)
+        except ValueError as e:
+            raise Stop(str(e), f"Fix {jobunits.PAUSE_EDITS}: an edit only lengthens a sentence-end pause inside a take")
+        timing = jobunits.take_track(units, rows, wav_dir, out, take_room, head_db=head_db, edits=edits)
     else:
+        if (rec.root / jobunits.PAUSE_EDITS).is_file():
+            raise Stop(f"{jobunits.PAUSE_EDITS} applies only to an ElevenLabs take job; {job['job_id']} is not one",
+                       f"Remove {jobunits.PAUSE_EDITS} or voice the narration as ElevenLabs takes")
+        edit_rec = None
         timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
     provenance = {"method": "eav.film.narration_track", "measured_with": "ffprobe",
                   "narration_job_id": job["job_id"],
@@ -1405,6 +1413,9 @@ def _measured_track(rec, units, job, out: Path):
                 provenance["speaker_seams"] = seams
                 provenance["speaker_seams_rule"] = ("room tone joined at take seams inside the unit WAV "
                                                     "(passages.join_passages); a pause, read as a breath")
+    if edit_rec:   # owner-asked silence edits at sentence ends inside takes (jobunits.pause_edits)
+        provenance.setdefault("take_track", {})["pause_edits"] = dict(
+            edit_rec, add_ms={k: v for k, v in edit_rec["add_ms"].items() if k in {u["unit_key"] for u in units}})
     if room:  # the expressive layer: what each voice was asked for, each pause and the room tone
         for u in units:
             row = rows[u["unit_key"]]

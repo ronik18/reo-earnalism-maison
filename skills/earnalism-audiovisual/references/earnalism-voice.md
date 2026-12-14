@@ -658,3 +658,20 @@ single-voice lines of at least 40 characters; the rate tests judge lines of at l
 - **What it is not.** The score is signal-level: it cannot hear a mispronounced, wrong or repeated
   word, the wrong emotion or a voice mix-up. It finds lines worth redoing; the owner's listen of the
   first package stays the final approval, and every other dimension stays `unassessed`.
+
+## Pause edits inside an ElevenLabs take (14 Dec 2026)
+
+Inside a take the units abut sample for sample, so a sentence end that the voice ran on keeps its short pause
+in the track. Take manifests are hash-pinned and are never edited; the fix is
+`narration/pause-edits.json` (`{"schema": "eav.pause-edits/1", "edits": {"<unit>": {"add_ms": N, "reason":
+"..."}}}`), which the take track (`jobunits.take_track`, through `cli._measured_track`) reads on every build.
+Each edit adds `add_ms` (40–1500) of room tone after the unit, at the RMS of the 50 ms either side of the cut
+(clamped −80 to −40 dBFS), so the pause grows without a change of floor. It is refused unless the unit's gap is
+`take` and its text ends a sentence (`।?!॥.` after closing quotes); a run that does not end a sentence is
+never split. A bad edit stops the build, and a pause-edits file on a non-take job stops it too. Provenance
+records the file's sha256 and the edits used under `take_track.pause_edits`.
+
+Find candidates with a pause audit of the review mix (Kabuliwala `quality/pause-audit-20261214`): list every
+sentence end, check the cut lands on the real sentence end by speech time, and skip any whose cut is uncertain
+(more than about 0.3 s off) or that the owner already accepted. Aim for about 0.6 s after `।`, less inside a
+quotation that runs on. The owner's listen stays the approval.
