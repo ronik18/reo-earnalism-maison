@@ -440485,6 +440485,601 @@
       },
       "path": "stills/retouch/f01s020-8--c1-3.png",
       "sha256": "0a7f5af515462a55049f3b4bf538119351c8864027e335b746dc905844b34a6d"
+    },
+    {
+      "bytes": 841462,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 6240,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 117,
+          "masked_pixels": 3493,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 895708286874313664,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "5743a07ad7bbe909918de76771114f258b55dffbd902e092219ffe4c90480c53",
+        "reason": "pseudo-lettering squiggles on the framed picture on the right wall",
+        "regions": [
+          {
+            "h": 16,
+            "shape": "rect",
+            "w": 12,
+            "x": 1238,
+            "y": 219
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 20,
+            "x": 1198,
+            "y": 230
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 40,
+            "x": 1198,
+            "y": 243
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 21,
+            "x": 1228,
+            "y": 253
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 24,
+            "x": 1198,
+            "y": 268
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 14,
+            "x": 1230,
+            "y": 276
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 11,
+            "x": 1174,
+            "y": 246
+          },
+          {
+            "h": 11,
+            "shape": "rect",
+            "w": 6,
+            "x": 1171,
+            "y": 264
+          },
+          {
+            "h": 11,
+            "shape": "rect",
+            "w": 20,
+            "x": 1172,
+            "y": 278
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 20,
+            "x": 1171,
+            "y": 292
+          },
+          {
+            "h": 11,
+            "shape": "rect",
+            "w": 17,
+            "x": 1173,
+            "y": 309
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 22,
+            "x": 1234,
+            "y": 342
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 32,
+            "x": 1202,
+            "y": 406
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 12,
+            "x": 1250,
+            "y": 400
+          }
+        ],
+        "source_job_id": "adopt-f01s020-stills-bef6c698a0",
+        "source_path": "stills/adopt-f01s020-stills-bef6c698a0/f01s020-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "0c6e31f0f58463c011b9c2f7266f421dcbff33678303ea6a9c8287815b724cbf",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s020-8--c1-4.png",
+      "sha256": "5743a07ad7bbe909918de76771114f258b55dffbd902e092219ffe4c90480c53"
+    },
+    {
+      "bytes": 841633,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 6434,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 120,
+          "masked_pixels": 3811,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 895708286874313664,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "efc8164b7d7be5268495ec44e78081e4b8ae363319cd2addd12154b315eb4f4a",
+        "reason": "pseudo-lettering squiggles on the framed picture on the right wall",
+        "regions": [
+          {
+            "h": 16,
+            "shape": "rect",
+            "w": 12,
+            "x": 1238,
+            "y": 219
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 20,
+            "x": 1198,
+            "y": 230
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 40,
+            "x": 1198,
+            "y": 243
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 21,
+            "x": 1228,
+            "y": 253
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 24,
+            "x": 1198,
+            "y": 268
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 14,
+            "x": 1230,
+            "y": 276
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 11,
+            "x": 1174,
+            "y": 246
+          },
+          {
+            "h": 13,
+            "shape": "rect",
+            "w": 8,
+            "x": 1171,
+            "y": 262
+          },
+          {
+            "h": 24,
+            "shape": "rect",
+            "w": 22,
+            "x": 1171,
+            "y": 277
+          },
+          {
+            "h": 22,
+            "shape": "rect",
+            "w": 19,
+            "x": 1171,
+            "y": 300
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 22,
+            "x": 1234,
+            "y": 342
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 32,
+            "x": 1202,
+            "y": 406
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 12,
+            "x": 1250,
+            "y": 400
+          }
+        ],
+        "source_job_id": "adopt-f01s020-stills-bef6c698a0",
+        "source_path": "stills/adopt-f01s020-stills-bef6c698a0/f01s020-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "0c6e31f0f58463c011b9c2f7266f421dcbff33678303ea6a9c8287815b724cbf",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s020-8--c1-5.png",
+      "sha256": "efc8164b7d7be5268495ec44e78081e4b8ae363319cd2addd12154b315eb4f4a"
+    },
+    {
+      "bytes": 841602,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 6276,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 89,
+          "masked_pixels": 3676,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 895708286874313664,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "74c282759c3238a7bd97b79124ff31591adcf6b38b36c694442eb990e12bea98",
+        "reason": "pseudo-lettering squiggles on the framed picture on the right wall",
+        "regions": [
+          {
+            "h": 16,
+            "shape": "rect",
+            "w": 12,
+            "x": 1238,
+            "y": 219
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 20,
+            "x": 1198,
+            "y": 230
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 40,
+            "x": 1198,
+            "y": 243
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 21,
+            "x": 1228,
+            "y": 253
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 24,
+            "x": 1198,
+            "y": 268
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 14,
+            "x": 1230,
+            "y": 276
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 11,
+            "x": 1174,
+            "y": 246
+          },
+          {
+            "h": 13,
+            "shape": "rect",
+            "w": 8,
+            "x": 1171,
+            "y": 262
+          },
+          {
+            "h": 44,
+            "shape": "rect",
+            "w": 18,
+            "x": 1171,
+            "y": 277
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 22,
+            "x": 1234,
+            "y": 342
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 32,
+            "x": 1202,
+            "y": 406
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 12,
+            "x": 1250,
+            "y": 400
+          }
+        ],
+        "source_job_id": "adopt-f01s020-stills-bef6c698a0",
+        "source_path": "stills/adopt-f01s020-stills-bef6c698a0/f01s020-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "0c6e31f0f58463c011b9c2f7266f421dcbff33678303ea6a9c8287815b724cbf",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s020-8--c1-6.png",
+      "sha256": "74c282759c3238a7bd97b79124ff31591adcf6b38b36c694442eb990e12bea98"
+    },
+    {
+      "bytes": 841531,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 5800,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 82,
+          "masked_pixels": 3342,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 895708286874313664,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 7,
+        "output_sha256": "0657708b58dc7a0f2b6d330c55d7bf40d693c1925709a5092f3c1fabdaed8039",
+        "reason": "pseudo-lettering squiggles on the framed picture on the right wall",
+        "regions": [
+          {
+            "h": 16,
+            "shape": "rect",
+            "w": 12,
+            "x": 1238,
+            "y": 219
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 20,
+            "x": 1198,
+            "y": 230
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 40,
+            "x": 1198,
+            "y": 243
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 21,
+            "x": 1228,
+            "y": 253
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 24,
+            "x": 1198,
+            "y": 268
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 14,
+            "x": 1230,
+            "y": 276
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 10,
+            "x": 1176,
+            "y": 246
+          },
+          {
+            "h": 44,
+            "shape": "rect",
+            "w": 13,
+            "x": 1176,
+            "y": 277
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 22,
+            "x": 1234,
+            "y": 342
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 32,
+            "x": 1202,
+            "y": 406
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 12,
+            "x": 1250,
+            "y": 400
+          }
+        ],
+        "source_job_id": "adopt-f01s020-stills-bef6c698a0",
+        "source_path": "stills/adopt-f01s020-stills-bef6c698a0/f01s020-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "0c6e31f0f58463c011b9c2f7266f421dcbff33678303ea6a9c8287815b724cbf",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s020-8--c1-7.png",
+      "sha256": "0657708b58dc7a0f2b6d330c55d7bf40d693c1925709a5092f3c1fabdaed8039"
+    },
+    {
+      "bytes": 831729,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s022-7--c1",
+        "method": {
+          "changed_pixels_max": 3081,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 58,
+          "masked_pixels": 1745,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7488628164236759875,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "07633dc6a71e48e5cc33c83b5805e7975a40e0f319d5a3c631b809e05fdddb57",
+        "reason": "glyph-like marks on the walls: plaque face left of the arch, square mark below it, scribble and '11' behind the grille, square mark at upper left",
+        "regions": [
+          {
+            "h": 8,
+            "shape": "ink",
+            "w": 10,
+            "x": 809,
+            "y": 403
+          },
+          {
+            "h": 17,
+            "shape": "ink",
+            "w": 17,
+            "x": 804,
+            "y": 451
+          },
+          {
+            "h": 44,
+            "shape": "ink",
+            "w": 48,
+            "x": 147,
+            "y": 60
+          },
+          {
+            "h": 30,
+            "shape": "ink",
+            "w": 28,
+            "x": 418,
+            "y": 188
+          }
+        ],
+        "source_job_id": "adopt-f01s022-stills-0ba8c76dd6",
+        "source_path": "stills/adopt-f01s022-stills-0ba8c76dd6/f01s022-7--c1.png",
+        "source_retouch": null,
+        "source_sha256": "67ecf3a390515343380d7f5f964ab9bc5745ddd99d71d1d46861bcb72c25fa9a",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s022-7--c1-1.png",
+      "sha256": "07633dc6a71e48e5cc33c83b5805e7975a40e0f319d5a3c631b809e05fdddb57"
+    },
+    {
+      "bytes": 831677,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s022-7--c1",
+        "method": {
+          "changed_pixels_max": 208,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 24,
+          "masked_pixels": 70,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 532337104376449253,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "9ca2ce425581bedc521a85a086b615c900e58a92c4205a7e9ab824f21931b076",
+        "reason": "glyph on the plaque face left of the arch",
+        "regions": [
+          {
+            "h": 7,
+            "shape": "rect",
+            "w": 10,
+            "x": 809,
+            "y": 403
+          }
+        ],
+        "source_job_id": "adopt-f01s022-stills-0ba8c76dd6",
+        "source_path": "stills/retouch/f01s022-7--c1-1.png",
+        "source_retouch": "stills/retouch/f01s022-7--c1-1.png",
+        "source_sha256": "07633dc6a71e48e5cc33c83b5805e7975a40e0f319d5a3c631b809e05fdddb57",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s022-7--c1-2.png",
+      "sha256": "9ca2ce425581bedc521a85a086b615c900e58a92c4205a7e9ab824f21931b076"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -479215,6 +479810,649 @@
         "source_path": "stills/adopt-f01s020-stills-bef6c698a0/f01s020-8--c1.png",
         "source_retouch": null,
         "source_sha256": "0c6e31f0f58463c011b9c2f7266f421dcbff33678303ea6a9c8287815b724cbf",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:15:48.990033+00:00",
+      "detail": {
+        "key": "f01s020-8--c1",
+        "n": 3,
+        "path": "stills/retouch/f01s020-8--c1-3.png",
+        "reason": "left-column fills drew dark from the frame edge and left a smear; redo with tighter boxes",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:16:10.320288+00:00",
+      "detail": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 6240,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 117,
+          "masked_pixels": 3493,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 895708286874313664,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 4,
+        "output_sha256": "5743a07ad7bbe909918de76771114f258b55dffbd902e092219ffe4c90480c53",
+        "path": "stills/retouch/f01s020-8--c1-4.png",
+        "reason": "pseudo-lettering squiggles on the framed picture on the right wall",
+        "regions": [
+          {
+            "h": 16,
+            "shape": "rect",
+            "w": 12,
+            "x": 1238,
+            "y": 219
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 20,
+            "x": 1198,
+            "y": 230
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 40,
+            "x": 1198,
+            "y": 243
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 21,
+            "x": 1228,
+            "y": 253
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 24,
+            "x": 1198,
+            "y": 268
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 14,
+            "x": 1230,
+            "y": 276
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 11,
+            "x": 1174,
+            "y": 246
+          },
+          {
+            "h": 11,
+            "shape": "rect",
+            "w": 6,
+            "x": 1171,
+            "y": 264
+          },
+          {
+            "h": 11,
+            "shape": "rect",
+            "w": 20,
+            "x": 1172,
+            "y": 278
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 20,
+            "x": 1171,
+            "y": 292
+          },
+          {
+            "h": 11,
+            "shape": "rect",
+            "w": 17,
+            "x": 1173,
+            "y": 309
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 22,
+            "x": 1234,
+            "y": 342
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 32,
+            "x": 1202,
+            "y": 406
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 12,
+            "x": 1250,
+            "y": 400
+          }
+        ],
+        "source_job_id": "adopt-f01s020-stills-bef6c698a0",
+        "source_path": "stills/adopt-f01s020-stills-bef6c698a0/f01s020-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "0c6e31f0f58463c011b9c2f7266f421dcbff33678303ea6a9c8287815b724cbf",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:16:50.735510+00:00",
+      "detail": {
+        "key": "f01s020-8--c1",
+        "n": 4,
+        "path": "stills/retouch/f01s020-8--c1-4.png",
+        "reason": "left-column boxes left banded patches; redo with merged boxes",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:16:52.898328+00:00",
+      "detail": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 6434,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 120,
+          "masked_pixels": 3811,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 895708286874313664,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 5,
+        "output_sha256": "efc8164b7d7be5268495ec44e78081e4b8ae363319cd2addd12154b315eb4f4a",
+        "path": "stills/retouch/f01s020-8--c1-5.png",
+        "reason": "pseudo-lettering squiggles on the framed picture on the right wall",
+        "regions": [
+          {
+            "h": 16,
+            "shape": "rect",
+            "w": 12,
+            "x": 1238,
+            "y": 219
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 20,
+            "x": 1198,
+            "y": 230
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 40,
+            "x": 1198,
+            "y": 243
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 21,
+            "x": 1228,
+            "y": 253
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 24,
+            "x": 1198,
+            "y": 268
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 14,
+            "x": 1230,
+            "y": 276
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 11,
+            "x": 1174,
+            "y": 246
+          },
+          {
+            "h": 13,
+            "shape": "rect",
+            "w": 8,
+            "x": 1171,
+            "y": 262
+          },
+          {
+            "h": 24,
+            "shape": "rect",
+            "w": 22,
+            "x": 1171,
+            "y": 277
+          },
+          {
+            "h": 22,
+            "shape": "rect",
+            "w": 19,
+            "x": 1171,
+            "y": 300
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 22,
+            "x": 1234,
+            "y": 342
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 32,
+            "x": 1202,
+            "y": 406
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 12,
+            "x": 1250,
+            "y": 400
+          }
+        ],
+        "source_job_id": "adopt-f01s020-stills-bef6c698a0",
+        "source_path": "stills/adopt-f01s020-stills-bef6c698a0/f01s020-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "0c6e31f0f58463c011b9c2f7266f421dcbff33678303ea6a9c8287815b724cbf",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:17:07.670943+00:00",
+      "detail": {
+        "key": "f01s020-8--c1",
+        "n": 5,
+        "path": "stills/retouch/f01s020-8--c1-5.png",
+        "reason": "merged left box drew dark from the oval outline; redo narrower",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:17:09.572727+00:00",
+      "detail": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 6276,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 89,
+          "masked_pixels": 3676,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 895708286874313664,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 6,
+        "output_sha256": "74c282759c3238a7bd97b79124ff31591adcf6b38b36c694442eb990e12bea98",
+        "path": "stills/retouch/f01s020-8--c1-6.png",
+        "reason": "pseudo-lettering squiggles on the framed picture on the right wall",
+        "regions": [
+          {
+            "h": 16,
+            "shape": "rect",
+            "w": 12,
+            "x": 1238,
+            "y": 219
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 20,
+            "x": 1198,
+            "y": 230
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 40,
+            "x": 1198,
+            "y": 243
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 21,
+            "x": 1228,
+            "y": 253
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 24,
+            "x": 1198,
+            "y": 268
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 14,
+            "x": 1230,
+            "y": 276
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 11,
+            "x": 1174,
+            "y": 246
+          },
+          {
+            "h": 13,
+            "shape": "rect",
+            "w": 8,
+            "x": 1171,
+            "y": 262
+          },
+          {
+            "h": 44,
+            "shape": "rect",
+            "w": 18,
+            "x": 1171,
+            "y": 277
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 22,
+            "x": 1234,
+            "y": 342
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 32,
+            "x": 1202,
+            "y": 406
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 12,
+            "x": 1250,
+            "y": 400
+          }
+        ],
+        "source_job_id": "adopt-f01s020-stills-bef6c698a0",
+        "source_path": "stills/adopt-f01s020-stills-bef6c698a0/f01s020-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "0c6e31f0f58463c011b9c2f7266f421dcbff33678303ea6a9c8287815b724cbf",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:17:34.507541+00:00",
+      "detail": {
+        "key": "f01s020-8--c1",
+        "n": 6,
+        "path": "stills/retouch/f01s020-8--c1-6.png",
+        "reason": "left box took dark texture from the frame edge; redo away from the frame",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:17:36.161860+00:00",
+      "detail": {
+        "key": "f01s020-8--c1",
+        "method": {
+          "changed_pixels_max": 5800,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 82,
+          "masked_pixels": 3342,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 895708286874313664,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 7,
+        "output_sha256": "0657708b58dc7a0f2b6d330c55d7bf40d693c1925709a5092f3c1fabdaed8039",
+        "path": "stills/retouch/f01s020-8--c1-7.png",
+        "reason": "pseudo-lettering squiggles on the framed picture on the right wall",
+        "regions": [
+          {
+            "h": 16,
+            "shape": "rect",
+            "w": 12,
+            "x": 1238,
+            "y": 219
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 20,
+            "x": 1198,
+            "y": 230
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 40,
+            "x": 1198,
+            "y": 243
+          },
+          {
+            "h": 18,
+            "shape": "rect",
+            "w": 21,
+            "x": 1228,
+            "y": 253
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 24,
+            "x": 1198,
+            "y": 268
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 14,
+            "x": 1230,
+            "y": 276
+          },
+          {
+            "h": 10,
+            "shape": "rect",
+            "w": 10,
+            "x": 1176,
+            "y": 246
+          },
+          {
+            "h": 44,
+            "shape": "rect",
+            "w": 13,
+            "x": 1176,
+            "y": 277
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 22,
+            "x": 1234,
+            "y": 342
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 32,
+            "x": 1202,
+            "y": 406
+          },
+          {
+            "h": 12,
+            "shape": "rect",
+            "w": 12,
+            "x": 1250,
+            "y": 400
+          }
+        ],
+        "source_job_id": "adopt-f01s020-stills-bef6c698a0",
+        "source_path": "stills/adopt-f01s020-stills-bef6c698a0/f01s020-8--c1.png",
+        "source_retouch": null,
+        "source_sha256": "0c6e31f0f58463c011b9c2f7266f421dcbff33678303ea6a9c8287815b724cbf",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:18:33.575046+00:00",
+      "detail": {
+        "key": "f01s022-7--c1",
+        "method": {
+          "changed_pixels_max": 3081,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 58,
+          "masked_pixels": 1745,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7488628164236759875,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "07633dc6a71e48e5cc33c83b5805e7975a40e0f319d5a3c631b809e05fdddb57",
+        "path": "stills/retouch/f01s022-7--c1-1.png",
+        "reason": "glyph-like marks on the walls: plaque face left of the arch, square mark below it, scribble and '11' behind the grille, square mark at upper left",
+        "regions": [
+          {
+            "h": 8,
+            "shape": "ink",
+            "w": 10,
+            "x": 809,
+            "y": 403
+          },
+          {
+            "h": 17,
+            "shape": "ink",
+            "w": 17,
+            "x": 804,
+            "y": 451
+          },
+          {
+            "h": 44,
+            "shape": "ink",
+            "w": 48,
+            "x": 147,
+            "y": 60
+          },
+          {
+            "h": 30,
+            "shape": "ink",
+            "w": 28,
+            "x": 418,
+            "y": 188
+          }
+        ],
+        "source_job_id": "adopt-f01s022-stills-0ba8c76dd6",
+        "source_path": "stills/adopt-f01s022-stills-0ba8c76dd6/f01s022-7--c1.png",
+        "source_retouch": null,
+        "source_sha256": "67ecf3a390515343380d7f5f964ab9bc5745ddd99d71d1d46861bcb72c25fa9a",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:18:50.097840+00:00",
+      "detail": {
+        "key": "f01s022-7--c1",
+        "method": {
+          "changed_pixels_max": 208,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 24,
+          "masked_pixels": 70,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 532337104376449253,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "9ca2ce425581bedc521a85a086b615c900e58a92c4205a7e9ab824f21931b076",
+        "path": "stills/retouch/f01s022-7--c1-2.png",
+        "reason": "glyph on the plaque face left of the arch",
+        "regions": [
+          {
+            "h": 7,
+            "shape": "rect",
+            "w": 10,
+            "x": 809,
+            "y": 403
+          }
+        ],
+        "source_job_id": "adopt-f01s022-stills-0ba8c76dd6",
+        "source_path": "stills/retouch/f01s022-7--c1-1.png",
+        "source_retouch": "stills/retouch/f01s022-7--c1-1.png",
+        "source_sha256": "07633dc6a71e48e5cc33c83b5805e7975a40e0f319d5a3c631b809e05fdddb57",
         "target": "film-01"
       },
       "result": "applied",
