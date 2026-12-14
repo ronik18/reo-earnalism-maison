@@ -196,14 +196,15 @@ def pause_edits(root, rows: dict) -> tuple:
     return out, {"file": PAUSE_EDITS, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "add_ms": dict(out)}
 
 
-EDIT_FLOOR_WINDOW_S, EDIT_FLOOR_FRAME_S, EDIT_FLOOR_PCT, EDIT_FLOOR_DB = 0.3, 0.01, 20, (-80.0, -45.0)
+EDIT_FLOOR_WINDOW_S, EDIT_FLOOR_FRAME_S, EDIT_FLOOR_PCT, EDIT_FLOOR_DB = 0.3, 0.01, 5, (-80.0, -45.0)
 
 
 def edit_floor_db(piece, nxt, sr: int, default: float) -> float:
     """The room level for a pause edit: the EDIT_FLOOR_PCT percentile of 10 ms frame levels over the last 0.3 s
     of `piece` and the first 0.3 s of `nxt`, clamped to EDIT_FLOOR_DB. Inside a take the unit ends on its own speech
     decay and the silence is the next unit's head, so a plain RMS of the cut sets the tone 15-20 dB over the pause
-    (Kabuliwala, 14 Dec 2026); the quiet frames are the pause itself."""
+    (Kabuliwala, 14 Dec 2026), and a breath in the pause (-34 to -49 dB) pulled a 20th percentile up to breath level
+    beside a -55 to -64 dB silence (f01s016-002, f01s021-002): the quietest frames are the room."""
     import numpy as np
     w, f = int(EDIT_FLOOR_WINDOW_S * sr), max(1, int(EDIT_FLOOR_FRAME_S * sr))
     x = np.concatenate([np.asarray(piece[-w:], dtype=np.float64), np.asarray(nxt[:w], dtype=np.float64)])

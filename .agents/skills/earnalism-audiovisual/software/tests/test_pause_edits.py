@@ -128,11 +128,22 @@ class TakeTrackEditTest(unittest.TestCase):
         sr = retime.SR
         rng = np.random.default_rng(3)
         t = np.arange(int(0.6 * sr)) / sr
-        decay = 0.3 * np.sin(2 * np.pi * 200 * t) * np.exp(-t / 0.08)       # speech tail, no silence after it
+        decay = (0.3 * np.sin(2 * np.pi * 200 * t) * np.exp(-t / 0.08)       # speech tail, no silence after it,
+                 + rng.standard_normal(len(t)) * 10 ** (-65 / 20))            # over the take's room floor
         head = rng.standard_normal(int(0.3 * sr)) * 10 ** (-65 / 20)          # the take's pause, then the word
         nxt = np.concatenate([head, 0.3 * np.sin(2 * np.pi * 240 * t)])
         db = jobunits.edit_floor_db(decay, nxt, sr, -80.0)
         self.assertAlmostEqual(db, -65.0, delta=3.0)
+
+    def test_floor_ignores_a_breath_in_the_pause(self):
+        """f01s016-002 / f01s021-002: a breath (-34 to -49 dB) fills most of the pause around a -62 dB silence."""
+        sr = retime.SR
+        rng = np.random.default_rng(5)
+        room = lambda s: rng.standard_normal(int(s * sr)) * 10 ** (-62 / 20)
+        breath = rng.standard_normal(int(0.2 * sr)) * 10 ** (-40 / 20)
+        piece = np.concatenate([0.3 * np.sin(2 * np.pi * 200 * np.arange(int(0.4 * sr)) / sr), room(0.06)])
+        nxt = np.concatenate([breath, room(0.04), 0.3 * np.sin(2 * np.pi * 240 * np.arange(int(0.4 * sr)) / sr)])
+        self.assertAlmostEqual(jobunits.edit_floor_db(piece, nxt, sr, -80.0), -62.0, delta=3.0)
 
     def test_floor_is_clamped(self):
         sr = retime.SR
