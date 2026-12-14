@@ -1,0 +1,38 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-father-default",
+   "prompt": "the narrator's father, a lean 55-year-old Bengali man of business, a sharp shrewd clean-shaven face, grey hair cropped short, a short coarse white dhoti worn above the knee, a plain white vest, a ledger and a reed pen",
+   "seed": 92109,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "anchor-neighbours-default",
+   "prompt": "three Bengali neighbourhood men of 30 to 60, moustached, in white dhotis, white cotton shirts and chadars, one with a paper-wrapped packet of tobacco, no beards",
+   "seed": 92110,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "anchor-suppliants-default",
+   "prompt": "two Bengali gentlemen of about 50 and 58, eager and respectful, grey-flecked moustaches, clean white dhotis, white cotton coats, folded white chadars, thin gold rings, no beards",
+   "seed": 92111,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "anchor-nayanjorbabus-default",
+   "prompt": "the Nayanjor babus of old, plump Bengali zamindars with curled moustaches, borderless sheer white Dhaka muslin dhotis and chadars, heavy gold rings, gold-embroidered velvet slippers",
+   "seed": 92112,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  }
+ ]
+}

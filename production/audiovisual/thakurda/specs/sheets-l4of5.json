@@ -1,0 +1,38 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-chaprasi-default",
+   "prompt": "two liveried Bengali peons, lean men of about 35 with black moustaches, red turbans, long white tunics with a red sash and a plain polished brass badge plate on a red shoulder belt",
+   "seed": 92113,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "plate-kailas-room-day",
+   "prompt": "Kailas babu's small rented front room: whitewashed walls, red-oxide floor, a low wooden chouki divan with a white sheet, a wooden clothes rack with folded white clothes, a brass hookah on a stand, an iron-barred window, everything spotless, no people",
+   "seed": 92201,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "plate-kailas-roof-day",
+   "prompt": "the flat lime-plastered roof of Kailas babu's lodging with a parapet, a cotton clothes line with a quilt, a pillow cover and a small striped satranchi rug airing in the sun, no people",
+   "seed": 92202,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "plate-inner-room-night",
+   "prompt": "a small inner room of the lodging: a wooden takhtaposh plank bed with a thin mat, a shuttered window, a small brass lamp, a plain wall, no people",
+   "seed": 92203,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  }
+ ]
+}

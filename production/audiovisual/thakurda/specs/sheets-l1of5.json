@@ -1,0 +1,38 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-kailas-everyday",
+   "prompt": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, a bald head, the top smooth bare skin, with a fringe of short white hair at the sides and back, white eyebrows and a full white moustache, a spotless pleated white dhoti, a crisp white cotton mirzai jacket and a neatly folded white chadar over one shoulder; no hair at all on the top of the head, no beard",
+   "seed": 92101,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "anchor-kailas-formal",
+   "prompt": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, a bald head, the top smooth bare skin, with a fringe of short white hair at the sides and back, white eyebrows and a full white moustache, an old-fashioned white silk jamajora coat to the knee, a white folded pagri turban; no hair at all on the top of the head, no beard",
+   "seed": 92102,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "anchor-kusum-default",
+   "prompt": "Kusum, a slender 18-year-old Bengali young woman, a plain gentle oval face, large dark expressive eyes, long black hair in a single plait, a small black bindi, thin glass bangles, a plain faded blue cotton sari with a narrow white border, the end drawn over one shoulder; clearly a grown adult woman",
+   "seed": 92103,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  },
+  {
+   "key": "anchor-narrator-default",
+   "prompt": "the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a cream shawl over one shoulder, polished black pumps",
+   "seed": 92104,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328
+  }
+ ]
+}
