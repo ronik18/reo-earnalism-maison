@@ -152,8 +152,8 @@
       "source": "ceiling, not a price: runpod.io/pricing listings seen in a 13 Dec 2026 web search (the docs host is not reachable from the session) gave L40S Secure Cloud US$0.86 an hour; the live catalog price must be at or below this"
     },
     "L4": {
-      "usd_per_hour": 0.6,
-      "source": "ceiling, not a price: runpod.io/pricing listings seen in a 13 Dec 2026 web search (the docs host is not reachable from the session) gave no L4 figure; set below Modal's L4 (US$0.80 an hour before overheads) so a RunPod L4 is only taken when it is cheaper; the live catalog price must be at or below this"
+      "usd_per_hour": 0.8,
+      "source": "ceiling, not a price: raised from US$0.60 to US$0.80 an hour by the owner, 14 Dec 2026 ('Raise the L4 cap to US$0.80 and run it'), equal to Modal's L4 rate, after no Secure Cloud L4 was listed at US$0.60 (workflow run 49324912139). Earlier: runpod.io/pricing listings seen in a 13 Dec 2026 web search gave no L4 figure; the live catalog price must be at or below this"
     },
     "disk_gb_hour": {
       "usd_per_hour": 0.00014,

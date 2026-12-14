@@ -1,8 +1,6 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
-  "error": "modal-run failed before Modal was contacted: NotStarted: no Secure Cloud GPU of L4 is listed at or below its rates.json ceiling (L4 US$0.60/h); nothing was started",
-  "finished_at": "2026-12-14T15:44:24+00:00",
   "gpu": "L4",
   "inputs": {
     "bytes": 51047786,
@@ -10,12 +8,11 @@
     "sha256": "ac85cbdcf0f644968031328885e0185cf46d8c5169d2097e56ecac8d86f523d2"
   },
   "job_id": "film-clips-thakurda-depth-round3l4-20261214",
-  "pending_run_id": "film-clips-thakurda-depth-round3l4-20261214#1",
-  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-depth-round3l4-20261214/run-1/",
-  "requested_at": "2026-12-14T15:41:08+00:00",
-  "running_at": "2026-12-14T15:44:16+00:00",
+  "pending_run_id": "film-clips-thakurda-depth-round3l4-20261214#2",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-thakurda-depth-round3l4-20261214/run-2/",
+  "requested_at": "2026-12-14T15:54:44+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "refused",
+  "status": "requested",
   "title_root": "production/audiovisual/thakurda",
-  "worst_case_usd": 1.053872
+  "worst_case_usd": 1.393283
 }
