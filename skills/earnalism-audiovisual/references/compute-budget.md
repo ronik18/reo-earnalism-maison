@@ -1,7 +1,8 @@
 # Compute budget
 
-Standing owner allowance: a **per-title lifetime cap** (every month counts) and **100 CU per calendar
-month** across all titles. The default title cap is 60 CU; a title can have its own cap in
+Standing owner allowance: a **per-title lifetime cap** (every month counts). The month cap across all titles
+(100 CU until 14 Dec 2026) is lifted to the code ceiling `budget.MONTH_CAP` (owner, 14 Dec 2026: "Remove all per
+month cap on the resource usage"); Colab itself still stops when the account's units run out. The default title cap is 60 CU; a title can have its own cap in
 `title-caps.json` beside the ledger (`production/audiovisual/title-caps.json`, a JSON object of
 title slug → units; every value a finite number above 0). `init` pins that file in `record.json` (`title_caps`,
 or `--title-caps <file>`); a root whose ledger has none beside it (a scratch or test root inside a title's tree)

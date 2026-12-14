@@ -2,8 +2,8 @@
 
 Allowance: 60 units per title over the title's whole life (all months) unless the
 owner raised it in title-caps.json (pinned in the record, else next to the ledger or in the
-nearest folder above it), and 100 units per calendar
-month across titles. Reservations count as spent until
+nearest folder above it). The month cap across titles (100 units until 14 Dec 2026) is lifted to MONTH_CAP,
+a code ceiling that is no cap in practice (owner, 14 Dec 2026). Reservations count as spent until
 settled with the actual units.
 Modal (owner decision of 29 Nov 2026): one route, the modal-jobs workflow (`eav modal-request` /
 `modal-run`, modal_run.py), whose runs are append-only `modal_spend` rows (one record per month in the ledger
@@ -39,7 +39,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 TITLE_CAP = 60.0
-MONTH_CAP = 100.0
+# owner, 14 Dec 2026: "Remove all per month cap on the resource usage." The Colab month cap (was 100 CU, the Colab Pro
+# plan's monthly units) is lifted to this code ceiling, which is no cap in practice. Colab itself still stops when the
+# account runs out of units; the per-title caps (TITLE_CAP, title-caps.json) stand.
+MONTH_CAP = 100000.0
 # Modal (owner approval 29 Nov 2026, docs/PENDING_VALIDATIONS.md): up to US$100 per calendar month; the cap in force
 # is `modal_month_cap_usd` of rates.json (US$42.50, Modal's Starter plan limit), also set as Modal's own workspace
 # spending limit, and never above the approved US$100. A ledger entry of a job submitted to Modal carries "modal": {month, usd_forecast, ...};

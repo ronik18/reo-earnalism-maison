@@ -3,6 +3,7 @@ import io
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from eav import budget, cli
@@ -82,18 +83,23 @@ class BudgetTests(unittest.TestCase):
             self.ledger.reserve("bicharak", "2026-11", 1, "j1")
 
     def test_title_cap_is_lifetime_across_months(self):
-        """R11: 60 CU per title over its whole life; only the 100 CU cap resets monthly."""
+        """R11: 60 CU per title over its whole life; the month cap is lifted (owner, 14 Dec 2026)."""
         self.ledger.reserve("A", "2026-10", 40, "j1")
         with self.assertRaises(BudgetExceeded):
             self.ledger.reserve("A", "2026-11", 25, "j2")
         self.assertEqual(self.ledger.spent("A", None), 40)
         self.ledger.reserve("B", "2026-11", 25, "j3")  # another title is unaffected
 
-    def test_month_cap_100_across_titles(self):
+    def test_month_cap_is_lifted_but_still_enforced_at_its_ceiling(self):
+        """Owner, 14 Dec 2026: "Remove all per month cap on the resource usage." Two titles may now pass the old
+        100 CU month cap together; the check itself stays, at the code ceiling MONTH_CAP."""
+        self.assertEqual(budget.MONTH_CAP, 100000.0)
         self.ledger.reserve("A", "2026-11", 55, "j1")
-        with self.assertRaises(BudgetExceeded):
-            self.ledger.reserve("B", "2026-11", 50, "j2")
-        self.assertEqual(self.ledger.spent(None, "2026-11"), 55)
+        self.ledger.reserve("B", "2026-11", 50, "j2")
+        self.assertEqual(self.ledger.spent(None, "2026-11"), 105)
+        with mock.patch.object(budget, "MONTH_CAP", 120.0):
+            with self.assertRaises(BudgetExceeded):
+                self.ledger.reserve("C", "2026-11", 20, "j3")
 
     def test_previous_month_not_counted(self):
         self.ledger.reserve("A", "2026-10", 55, "j1")
@@ -195,6 +201,7 @@ class ModalSpendTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.ledger.record_modal_spend("2026-11", "j1", 1, 1, "weird", "d")
 
+    @mock.patch.object(budget, "MONTH_CAP", 100.0)   # the release arithmetic, checked at the old 100 CU month cap
     def test_move_to_modal_releases_the_cu_reservation_once(self):
         self.ledger.reserve("t", "2026-11", 40, "j1")
         self.ledger.reserve("u", "2026-11", 60, "j2")

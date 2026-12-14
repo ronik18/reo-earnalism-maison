@@ -672,7 +672,7 @@ class HostedUnits(unittest.TestCase):
 
     def test_allowed_models_and_caps_are_the_owners(self):
         self.assertEqual(sorted(hosted.MODELS), sorted(ALL_MODELS))
-        self.assertEqual((hosted.FILM_CREDIT_CAP, hosted.MONTH_CREDIT_CAP, hosted.TITLE_USD_CAP), (2640, 3600, 10.0))
+        self.assertEqual((hosted.FILM_CREDIT_CAP, hosted.MONTH_CREDIT_CAP, hosted.TITLE_USD_CAP), (2640, 100000000, 10.0))
         self.assertEqual({v[1] for v in hosted.MODELS.values()}, set(shotplan.HOSTED_RES))
 
     def test_the_shipped_policy_has_no_invented_rate(self):

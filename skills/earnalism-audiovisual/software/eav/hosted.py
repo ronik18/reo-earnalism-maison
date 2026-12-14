@@ -68,7 +68,7 @@ METERED = (PROVIDER, ELEVENLABS)
 CREDIT_UNIT = {PROVIDER: "vidIQ credits", ELEVENLABS: "ElevenLabs credits", CANVA: "Canva AI limit (plan quota, not priced by eav)",
                BLENDER: "none (local render)"}
 FILM_CREDIT_CAP = 2640     # vidIQ credits per film (vidIQ rows only: other providers have provider_caps in hosted-policy.json): a hard refusal. 900 until 7 Dec 2026, raised for the Bharat Chapter 1 hybrid film (22 Veo 3.1 Lite clips = 1,760 credits, plus one retake of half = 2,640) on the owner's words "Raise the month or title cap as much as needed. Do not compromise on quality."
-MONTH_CREDIT_CAP = 3600    # vidIQ credits per calendar month (UTC month of the import clock), all titles: a hard refusal
+MONTH_CREDIT_CAP = 100000000  # vidIQ credits per calendar month (UTC month of the import clock), all titles: 3600 until 14 Dec 2026, lifted to this code ceiling (no cap in practice) on the owner's words "Remove all per month cap on the resource usage."; the per-film cap stands
 TITLE_USD_CAP = 10.0       # US$ per title: checked only with the owner's usd_per_credit
 MIN_FPS, MAX_FPS = 23.5, 60.5   # below the film rate a clip would repeat frames; above, frames are dropped, never interpolated
 # Drift against the start still: first-cut, UNCALIBRATED (recorded in every receipt). The first frame of an image-to-video
