@@ -82,7 +82,7 @@
     {
       "n": 4,
       "start": 13.48,
-      "end": 18.407,
+      "end": 17.14,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -97,7 +97,7 @@
         "narrator"
       ],
       "sound": {
-        "vo": "দেখিতাম— ভাবিতাম, আমি পছন্দ করি নাই বলিয়া ও পড়িয়া আছে,",
+        "vo": "দেখিতাম— ভাবিতাম, আমি পছন্দ করি নাই বলিয়া",
         "sfx": [],
         "music": "drone"
       },
@@ -106,7 +106,7 @@
     },
     {
       "n": 5,
-      "start": 18.407,
+      "start": 17.14,
       "end": 23.125,
       "framing": "close-up",
       "camera": {
@@ -120,7 +120,7 @@
       "subject": "a small empty clay oil dish, dry and dark, on a worn stone doorstep at the edge of a lane, one soft shadow beside it, in dim even light",
       "bible_refs": [],
       "sound": {
-        "vo": "দৈবাৎ যাহার পছন্দ হইবে ও তাহারই হইবে।",
+        "vo": "ও পড়িয়া আছে, দৈবাৎ যাহার পছন্দ হইবে ও তাহারই হইবে।",
         "sfx": [],
         "music": "drone"
       },
@@ -346,7 +346,11 @@
     "the brass balance (f01s004, f01s005), now weighing a girl's cloth against dowry silver",
     "the lamp-lit window of the lodging next door (f01s004), now Kusum's own lamp beside her as she lays out her grandfather's cloth"
   ],
-  "fidelity": "Checked against the scene text and the neighbouring scenes (f01s024 ends in low late-afternoon light at the narrator's house, f01s026 opens on the sleepless night): the scene is the narrator's evening reflection at home, dusk lamplight, a narrator who has just wronged Kusum; the narrator appears in his bible dress in his own room and once walking away from a lodging door (beat 4, imagined); Kusum and her grandfather are drawn only as bible characters (Kusum four times, Kailas babu not at all, his folded chadar and dhoti stand for him); the 'protected goods' of beats 2-3 is a cloth parcel on a shelf and the 'left lying' of beats 5-6 an empty clay oil dish on a doorstep, objects never a girl on sale; the two 'infinite realms' of beats 11-12 are a lamp between two skies and a low river view, no persons; one imagined block (beats 1 to 12) is bracketed by the narrator's face before and after; coins are blank-faced and nothing carries lettering. Review fixes applied: the scene's one Wan shot moved from none to beat 10 (shot 8, 7.1 s, 1280x704 for face and hands), which removes that R1 stretch and plants the peak; the text names no gesture, so laying out the old man's clothes is an illustration from the bible (Kusum's daily care of Kailas), not from the words; shot 9 (peak) is a match cut from shot 8 with the lamp at the same screen position; shot 8 no longer names Kailas babu; shot 6 shows the lamp and its flame; the bundle of shot 5 became an empty clay oil dish (no foundling reading, no echo of f01s026-f01s027's bundle); lamp flame sfx kept only where a lit lamp is in frame (shots 1, 6, 8, 9, 13), water lapping added to the river shot; shot 12 swapped so the coins ride high and the cloth hangs low (a heart outweighs the dowry; check the still, FLUX may reverse the tilt); shot 10 low river view, shot 13 a low desk angle, shot 2 hands folded, shot 4 a plain walking stride. Honest limits: beat 4 (7.7-13.7 s, shot 3) is 6.01 s, 0.011 s over R1, no 0.15 s pause at -38 dB inside, so it stays one shot for an owner breath_min decision; the peak is the lamp between two skies, the moral of the scene, at 40 s (70.1 %, shot 9 of 5.7 s). Shot 3 (beat 4, 7.69-13.70 s) was 6.011 s with no pause inside it: the cut before shot 4 is set at 13.69 s with the planner's new `cut_at` (owner, 5 Dec 2026, \"Make the planner change for f01s025\"), inside the measured 13.432-13.973 s pause, so no word is cut and shot 3 runs 6.0 s. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
+  "fidelity": "Checked against the scene text and the neighbouring scenes (f01s024 ends in low late-afternoon light at the narrator's house, f01s026 opens on the sleepless night): the scene is the narrator's evening reflection at home, dusk lamplight, a narrator who has just wronged Kusum; the narrator appears in his bible dress in his own room and once walking away from a lodging door (beat 4, imagined); Kusum and her grandfather are drawn only as bible characters (Kusum four times, Kailas babu not at all, his folded chadar and dhoti stand for him); the 'protected goods' of beats 2-3 is a cloth parcel on a shelf and the 'left lying' of beats 5-6 an empty clay oil dish on a doorstep, objects never a girl on sale; the two 'infinite realms' of beats 11-12 are a lamp between two skies and a low river view, no persons; one imagined block (beats 1 to 12) is bracketed by the narrator's face before and after; coins are blank-faced and nothing carries lettering. Review fixes applied: the scene's one Wan shot moved from none to beat 10 (shot 8, 7.1 s, 1280x704 for face and hands), which removes that R1 stretch and plants the peak; the text names no gesture, so laying out the old man's clothes is an illustration from the bible (Kusum's daily care of Kailas), not from the words; shot 9 (peak) is a match cut from shot 8 with the lamp at the same screen position; shot 8 no longer names Kailas babu; shot 6 shows the lamp and its flame; the bundle of shot 5 became an empty clay oil dish (no foundling reading, no echo of f01s026-f01s027's bundle); lamp flame sfx kept only where a lit lamp is in frame (shots 1, 6, 8, 9, 13), water lapping added to the river shot; shot 12 swapped so the coins ride high and the cloth hangs low (a heart outweighs the dowry; check the still, FLUX may reverse the tilt); shot 10 low river view, shot 13 a low desk angle, shot 2 hands folded, shot 4 a plain walking stride. Honest limits: beat 4 (7.7-13.7 s, shot 3) is 6.01 s, 0.011 s over R1, no 0.15 s pause at -38 dB inside, so it stays one shot for an owner breath_min decision; the peak is the lamp between two skies, the moral of the scene, at 40 s (70.1 %, shot 9 of 5.7 s). Shot 3 (beat 4) was 6.011 s with no pause inside it: the cut before shot 4 is set with the planner's `cut_at` (owner, 5 Dec 2026, \"Make the planner change for f01s025\"); on the rebuilt take of 14 Dec 2026 shot 3 cuts in at 7.54 s and out at 13.48 s, inside the measured 13.461-13.870 s pause, so no word is cut and shot 3 runs 5.94 s. Re-mapped 14 Dec 2026 (root, standing delegation; review/remap-20261214/plan-review.md): the rebuilt row is split at the measured 0.29 s pause 16.877-17.171 s (-38 dB 17.048-17.170 s) after 'বলিয়া', and shot 5 cuts in at 17.14 s (cut_at), so the narrator walking away carries 'দেখিতাম— ভাবিতাম, আমি পছন্দ করি নাই বলিয়া' (3.66 s) and the empty clay dish appears on 'ও পড়িয়া আছে, দৈবাৎ যাহার পছন্দ হইবে ও তাহারই হইবে।' (5.985 s), the 'left lying' it was designed for. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 16.877-17.171 s inside unpunctuated clauses, measured on voice/f01s025.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 55.074,
   "compute": {
     "stills": 13,
