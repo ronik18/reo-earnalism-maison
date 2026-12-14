@@ -10113,11 +10113,12 @@
       {
         "run_id": "stills-thakurda-batch20261214-f01s028-11-r2#1",
         "job_id": "stills-thakurda-batch20261214-f01s028-11-r2",
-        "usd": 5.2837575999999995,
-        "seconds": 0.0,
+        "usd": 0.2035600991433342,
+        "seconds": 347.833850824,
         "at": "2026-12-14T14:19:50+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T14:30:12.664348+00:00"
       },
       {
         "run_id": "film-clips-thakurda-f01s023-10-t4#1",
