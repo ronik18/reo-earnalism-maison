@@ -10191,11 +10191,12 @@
       {
         "run_id": "film-clips-thakurda-depth-round3l4-20261214#2",
         "job_id": "film-clips-thakurda-depth-round3l4-20261214",
-        "usd": 1.3932826111111114,
-        "seconds": 0.0,
+        "usd": 0.0358474871350625,
+        "seconds": 181.50626397500002,
         "at": "2026-12-14T15:54:44+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T16:02:44.140169+00:00"
       }
     ]
   }
