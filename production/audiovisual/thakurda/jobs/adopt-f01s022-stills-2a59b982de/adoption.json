@@ -1,0 +1,79 @@
+{
+  "binding": {
+    "stills": {
+      "f01s022-13": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s022-13--c2.png",
+          "input_zip_sha256": "493a8d2569d31ac4290925c4c7f298db5c1a374495289ebc2ec52f376495e704",
+          "job_id": "edit-thakurda-batch-20261214-r3-03",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "445de2068e8050e9361771eff834ebb9df518d05cb76da2b606922a30d45ea4b",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s022-8": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s022-8--c2.png",
+          "input_zip_sha256": "493a8d2569d31ac4290925c4c7f298db5c1a374495289ebc2ec52f376495e704",
+          "job_id": "edit-thakurda-batch-20261214-r3-03",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "6031ba08c7dc14eaef16f3b611e79753d995b76b27ca6f0993013e938736fd3a",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      }
+    }
+  },
+  "files": {
+    "f01s022-13--c1.png": "445de2068e8050e9361771eff834ebb9df518d05cb76da2b606922a30d45ea4b",
+    "f01s022-8--c1.png": "6031ba08c7dc14eaef16f3b611e79753d995b76b27ca6f0993013e938736fd3a"
+  },
+  "job": {
+    "items": [
+      {
+        "base": "f01s022-13",
+        "candidate": 1,
+        "key": "f01s022-13--c1"
+      },
+      {
+        "base": "f01s022-8",
+        "candidate": 1,
+        "key": "f01s022-8--c1"
+      }
+    ],
+    "scene": "f01s022"
+  },
+  "job_id": "adopt-f01s022-stills-2a59b982de",
+  "kind": "stills",
+  "motion_gates": {},
+  "plan_sha256": "31dc8dbaa3de3316fa9aaae55047fc0b118e554d251d33f872667ab3fef0ea5e",
+  "scene": "f01s022",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "specs/adopt-f01s022-batch-20261214-r3.json",
+    "sha256": "974877b2b6bc19ac087ff30e8508e4909eab0b7417687966c9173656d8aa866a"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}
