@@ -1,0 +1,376 @@
+{
+ "schema": "eav.batch-canon-review/1",
+ "reviewer": "independent still reviewer (Claude, read-only)",
+ "date": "2026-12-14",
+ "legs": [
+  "edit-thakurda-batch-20261214-r2p2"
+ ],
+ "protocol": "skills/earnalism-audiovisual/references/anomaly-review.md, layer 2 and 6: full-size and zoomed crops of faces, chins, hands, edges; doubt is a defect",
+ "coordinates": "pixels in the 1344x768 candidate image, box = [x0,y0,x1,y1]; [0,0,0,0] means no defect",
+ "items": [
+  {
+   "key": "f01s016-5",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "golden crown with spikes on the head (hat/crown not asked for)",
+       "box": [
+        375,
+        100,
+        550,
+        245
+       ]
+      },
+      {
+       "what": "white goatee/chin beard remains",
+       "box": [
+        363,
+        300,
+        535,
+        370
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "red tilak/bindi dot on the forehead, a mark not in canon (anchor has none); otherwise bald crown, white fringe, white brows, moustache, clean chin, tray and hands intact, Kusum unchanged",
+       "box": [
+        490,
+        212,
+        514,
+        242
+       ]
+      },
+      {
+       "what": "small white sideburn tufts running down the jaw below the ear, borderline stubble read",
+       "box": [
+        395,
+        300,
+        445,
+        365
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "golden crown on the head",
+       "box": [
+        367,
+        73,
+        600,
+        220
+       ]
+      },
+      {
+       "what": "long full white beard, canon says clean-shaven chin",
+       "box": [
+        385,
+        315,
+        530,
+        525
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "cpu_retouch",
+    "what": "on c2 only, paint out the red forehead dot (box 490,212,514,242) with the surrounding skin tone; nothing else changes"
+   }
+  },
+  {
+   "key": "f01s018-10",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "golden crown with red jewels on the head",
+       "box": [
+        380,
+        44,
+        572,
+        170
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none; two-finger hand at bottom edge removed (coat and sleeve continuous), bald crown with white fringe, white brows, full white moustache, clean chin, open eager smile, bright eyes, deputy unchanged. Non-blocking: thin overhead wires in the top sky remain from the source (not asked in this edit)",
+       "box": [
+        1030,
+        0,
+        1344,
+        120
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": 2,
+   "rerequest": null
+  },
+  {
+   "key": "f01s019-2",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none: bald crown, white fringe behind ear, white brows, full white moustache, clean chin, gentle smile and head tilt kept, wall and door unchanged",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "gentle smile lost, mouth turned down and flat",
+       "box": [
+        620,
+        330,
+        900,
+        560
+       ]
+      },
+      {
+       "what": "stubble ticks on the chin",
+       "box": [
+        720,
+        672,
+        800,
+        702
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "stubble ticks on the chin",
+       "box": [
+        738,
+        668,
+        785,
+        685
+       ]
+      },
+      {
+       "what": "smile flattened relative to source, expression reads worried",
+       "box": [
+        620,
+        330,
+        900,
+        560
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": 1,
+   "rerequest": null
+  },
+  {
+   "key": "f01s020-9",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "gentle smile lost: mouth now a flat/downturned line under the moustache, face reads anxious, instruction said keep expression",
+       "box": [
+        600,
+        300,
+        750,
+        352
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "gentle smile lost, flat mouth, worried look; moustache tips droop",
+       "box": [
+        592,
+        300,
+        756,
+        352
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "gentle smile lost, flat mouth, worried look",
+       "box": [
+        580,
+        294,
+        760,
+        342
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "what": "re-run the f01s020-9 edit (new seed, 3 candidates) adding 'keep the same gentle closed smile: cheeks lifted, mouth corners up under the moustache' and 'frown, flat mouth' to the negative; pagri, white brows, moustache, clean chin, pose stay as in c2/c3. Pagri and coat read grey in the source too (non-blocking)"
+   }
+  },
+  {
+   "key": "f01s022-12",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "white goatee/beard remains",
+       "box": [
+        1000,
+        160,
+        1090,
+        250
+       ]
+      },
+      {
+       "what": "kept beard instead of clean-shaven chin",
+       "box": [
+        1000,
+        160,
+        1090,
+        250
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "short white goatee on chin",
+       "box": [
+        300,
+        570,
+        380,
+        640
+       ]
+      },
+      {
+       "what": "pagri is a short cap, not a neatly folded turban; wrong pose (frontal, looking down) versus three-quarter source",
+       "box": [
+        230,
+        395,
+        410,
+        515
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: pagri folded and white, white hair below, white brows, moustache, chin clean, chest hand removed, kurta and chadar continuous, calm smile kept. Minor: moustache right tip touches the nose edge",
+       "box": [
+        880,
+        540,
+        960,
+        610
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": 3,
+   "rerequest": null
+  },
+  {
+   "key": "f01s018-18",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "all wires gone, but balconies, drainpipe, left-hand row of buildings and the receding lane were erased into blank haze (lost scenery)",
+       "box": [
+        340,
+        0,
+        1000,
+        500
+       ]
+      },
+      {
+       "what": "right-hand wall shading and window frames flattened/removed beyond the wires",
+       "box": [
+        1030,
+        0,
+        1110,
+        200
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "whole lane, buildings, paving and far scenery replaced by a blank cream void; the threshold floor and left door edge changed",
+       "box": [
+        210,
+        0,
+        480,
+        700
+       ]
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "cpu_retouch",
+    "what": "paint out only the thin wires over the sky/lane and the thick wire across the building front in the source f01s018-18--c2 by local inpaint; do not regenerate the scene"
+   }
+  }
+ ],
+ "pass_rate": 0.5
+}

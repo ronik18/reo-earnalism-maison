@@ -445989,6 +445989,900 @@
       },
       "path": "edit/edit-thakurda-batch-20261214-r2p2/f01s022-12--c3.png",
       "sha256": "482dc90bcff58d67c007e9252da69ff47cb523fd0b86b98a3d852a2515738801"
+    },
+    {
+      "bytes": 1307,
+      "kind": "stills_pick",
+      "meta": {
+        "choices": {
+          "f01s016-5": {
+            "candidate": 2,
+            "file": "edit/edit-thakurda-batch-20261214-r2p2/f01s016-5--c2.png",
+            "sha256": "89eeba589f17e692c53b093d442a429d8a052b984d184564b9030bbecc5fcb64"
+          },
+          "f01s018-10": {
+            "candidate": 2,
+            "file": "edit/edit-thakurda-batch-20261214-r2p2/f01s018-10--c2.png",
+            "sha256": "6594fdf104796a7eff48e30dd863109dcf10d8c4f11d12a65f10eb67adfb6297"
+          },
+          "f01s018-18": {
+            "candidate": 1,
+            "file": "edit/edit-thakurda-batch-20261214-r2p2/f01s018-18--c1.png",
+            "sha256": "ae04259e6519f15422f34ee6a995afcba137c2aaaa59b09b41f70dd7b41c7494"
+          },
+          "f01s019-2": {
+            "candidate": 1,
+            "file": "edit/edit-thakurda-batch-20261214-r2p2/f01s019-2--c1.png",
+            "sha256": "4d396c33558c354cc5248309a7b7829fd76e53fe3d5379ccdcfa93d9c4ab82d8"
+          },
+          "f01s020-9": {
+            "candidate": 1,
+            "file": "edit/edit-thakurda-batch-20261214-r2p2/f01s020-9--c1.png",
+            "sha256": "19d6deb914b5710bd9528f7d190133a6679a1a797c7376d297ffe77aa3689f15"
+          },
+          "f01s022-12": {
+            "candidate": 3,
+            "file": "edit/edit-thakurda-batch-20261214-r2p2/f01s022-12--c3.png",
+            "sha256": "482dc90bcff58d67c007e9252da69ff47cb523fd0b86b98a3d852a2515738801"
+          }
+        },
+        "job_id": "edit-thakurda-batch-20261214-r2p2",
+        "version": 1
+      },
+      "path": "picks/edit-thakurda-batch-20261214-r2p2.pick-1.json",
+      "sha256": "51d2ecfbbad0f808723570764074120c667c31c6961fbaa233e9ec328ededb25"
+    },
+    {
+      "bytes": 1489,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s016-stills-4983c5af9b",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s016-stills-4983c5af9b/adoption.json",
+        "scene": "f01s016"
+      },
+      "path": "jobs/adopt-f01s016-stills-4983c5af9b/adoption.json",
+      "sha256": "598aa78bad8dd88ef30f2e4038b60879d8686fd4d9d7400c32609751301c60dc"
+    },
+    {
+      "bytes": 963292,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2p2/f01s016-5--c2.png",
+        "job_id": "adopt-f01s016-stills-4983c5af9b",
+        "job_kind": "stills",
+        "key": "f01s016-5"
+      },
+      "path": "stills/adopt-f01s016-stills-4983c5af9b/f01s016-5--c1.png",
+      "sha256": "89eeba589f17e692c53b093d442a429d8a052b984d184564b9030bbecc5fcb64"
+    },
+    {
+      "bytes": 293,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s016-5": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s016-stills-4983c5af9b/f01s016-5--c1.png",
+            "sha256": "89eeba589f17e692c53b093d442a429d8a052b984d184564b9030bbecc5fcb64"
+          }
+        },
+        "job_id": "adopt-f01s016-stills-4983c5af9b",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s016-stills-4983c5af9b.pick-1.json",
+      "sha256": "899af87d7961823ea0acf56c1037aa1ccc4970293011047f0a4a0e28e138bb90"
+    },
+    {
+      "bytes": 2425,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s018-stills-df9a9d2f63/adoption.json",
+        "scene": "f01s018"
+      },
+      "path": "jobs/adopt-f01s018-stills-df9a9d2f63/adoption.json",
+      "sha256": "5d924b190c5b8548c70bc3a3b00cddb7cc0bf0c69bc786ed03549a57f4c2c6d6"
+    },
+    {
+      "bytes": 877793,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2p2/f01s018-10--c2.png",
+        "job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "job_kind": "stills",
+        "key": "f01s018-10"
+      },
+      "path": "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-10--c1.png",
+      "sha256": "6594fdf104796a7eff48e30dd863109dcf10d8c4f11d12a65f10eb67adfb6297"
+    },
+    {
+      "bytes": 615151,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2p2/f01s018-18--c1.png",
+        "job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "job_kind": "stills",
+        "key": "f01s018-18"
+      },
+      "path": "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-18--c1.png",
+      "sha256": "ae04259e6519f15422f34ee6a995afcba137c2aaaa59b09b41f70dd7b41c7494"
+    },
+    {
+      "bytes": 502,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s018-10": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-10--c1.png",
+            "sha256": "6594fdf104796a7eff48e30dd863109dcf10d8c4f11d12a65f10eb67adfb6297"
+          },
+          "f01s018-18": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-18--c1.png",
+            "sha256": "ae04259e6519f15422f34ee6a995afcba137c2aaaa59b09b41f70dd7b41c7494"
+          }
+        },
+        "job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s018-stills-df9a9d2f63.pick-1.json",
+      "sha256": "931b8ba35f325bf21c5480194c47867ba4ef25e4cb773a398e5904add2d44951"
+    },
+    {
+      "bytes": 1489,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s019-stills-afd3d4b6bd",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s019-stills-afd3d4b6bd/adoption.json",
+        "scene": "f01s019"
+      },
+      "path": "jobs/adopt-f01s019-stills-afd3d4b6bd/adoption.json",
+      "sha256": "0530278cd494faadaffc372d1ee1e7ff91f9d40f033bcd87f0af2cee8d38b2d2"
+    },
+    {
+      "bytes": 817866,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2p2/f01s019-2--c1.png",
+        "job_id": "adopt-f01s019-stills-afd3d4b6bd",
+        "job_kind": "stills",
+        "key": "f01s019-2"
+      },
+      "path": "stills/adopt-f01s019-stills-afd3d4b6bd/f01s019-2--c1.png",
+      "sha256": "4d396c33558c354cc5248309a7b7829fd76e53fe3d5379ccdcfa93d9c4ab82d8"
+    },
+    {
+      "bytes": 293,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s019-2": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s019-stills-afd3d4b6bd/f01s019-2--c1.png",
+            "sha256": "4d396c33558c354cc5248309a7b7829fd76e53fe3d5379ccdcfa93d9c4ab82d8"
+          }
+        },
+        "job_id": "adopt-f01s019-stills-afd3d4b6bd",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s019-stills-afd3d4b6bd.pick-1.json",
+      "sha256": "2034169c288a0be7cf2b4b27d10609b7fde8bd02f329d6ba5963f4fd72ce4814"
+    },
+    {
+      "bytes": 1489,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s020-stills-7293920326",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s020-stills-7293920326/adoption.json",
+        "scene": "f01s020"
+      },
+      "path": "jobs/adopt-f01s020-stills-7293920326/adoption.json",
+      "sha256": "a91a6c0eb121ec992456026128b97b3a380d53d3cb4112cf18e9100321179713"
+    },
+    {
+      "bytes": 686552,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2p2/f01s020-9--c1.png",
+        "job_id": "adopt-f01s020-stills-7293920326",
+        "job_kind": "stills",
+        "key": "f01s020-9"
+      },
+      "path": "stills/adopt-f01s020-stills-7293920326/f01s020-9--c1.png",
+      "sha256": "19d6deb914b5710bd9528f7d190133a6679a1a797c7376d297ffe77aa3689f15"
+    },
+    {
+      "bytes": 293,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s020-9": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s020-stills-7293920326/f01s020-9--c1.png",
+            "sha256": "19d6deb914b5710bd9528f7d190133a6679a1a797c7376d297ffe77aa3689f15"
+          }
+        },
+        "job_id": "adopt-f01s020-stills-7293920326",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s020-stills-7293920326.pick-1.json",
+      "sha256": "be3cea543a672f29f95797a829f8ebf5a64ed9c860ce4cfbb8f8c94ff05e7919"
+    },
+    {
+      "bytes": 1494,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s022-stills-a8fe990c98",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s022-stills-a8fe990c98/adoption.json",
+        "scene": "f01s022"
+      },
+      "path": "jobs/adopt-f01s022-stills-a8fe990c98/adoption.json",
+      "sha256": "cd7a6d3c3776d445a7672c81d2d42b5e6ef2d6459218cc3b0e020dbc4705b0f6"
+    },
+    {
+      "bytes": 762500,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/edit/edit-thakurda-batch-20261214-r2p2/f01s022-12--c3.png",
+        "job_id": "adopt-f01s022-stills-a8fe990c98",
+        "job_kind": "stills",
+        "key": "f01s022-12"
+      },
+      "path": "stills/adopt-f01s022-stills-a8fe990c98/f01s022-12--c1.png",
+      "sha256": "482dc90bcff58d67c007e9252da69ff47cb523fd0b86b98a3d852a2515738801"
+    },
+    {
+      "bytes": 295,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s022-12": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s022-stills-a8fe990c98/f01s022-12--c1.png",
+            "sha256": "482dc90bcff58d67c007e9252da69ff47cb523fd0b86b98a3d852a2515738801"
+          }
+        },
+        "job_id": "adopt-f01s022-stills-a8fe990c98",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s022-stills-a8fe990c98.pick-1.json",
+      "sha256": "e492e150edbae3c7823dc1bf6879308e872a11a962a626bb040cd481d90f8727"
+    },
+    {
+      "bytes": 963162,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s016-5--c1",
+        "method": {
+          "changed_pixels_max": 1148,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 56,
+          "masked_pixels": 740,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9939086317442295442,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "b3019643f5409d70993af21dd6aaab9f72b9fc1a5e87ba95ed93a5177d1e30cd",
+        "reason": "red tilak drop on the forehead is not in Kailas's canon (independent review pilot-r2p2); flat skin mark away from eyes and brows",
+        "regions": [
+          {
+            "h": 36,
+            "shape": "ellipse",
+            "w": 26,
+            "x": 490,
+            "y": 210
+          }
+        ],
+        "source_job_id": "adopt-f01s016-stills-4983c5af9b",
+        "source_path": "stills/adopt-f01s016-stills-4983c5af9b/f01s016-5--c1.png",
+        "source_retouch": null,
+        "source_sha256": "89eeba589f17e692c53b093d442a429d8a052b984d184564b9030bbecc5fcb64",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s016-5--c1-1.png",
+      "sha256": "b3019643f5409d70993af21dd6aaab9f72b9fc1a5e87ba95ed93a5177d1e30cd"
+    },
+    {
+      "bytes": 962988,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s016-5--c1",
+        "method": {
+          "changed_pixels_max": 613,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 38,
+          "masked_pixels": 325,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9939086317442295442,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "3f3574233424c76b7ab5df1348a683bc4d459470434bb526f280ae5cbfb4c27b",
+        "reason": "red tilak drop on the forehead is not in Kailas's canon (independent review pilot-r2p2); flat skin mark away from eyes and brows; tight region on the measured dot pixels 496-504 x 217-237",
+        "regions": [
+          {
+            "h": 27,
+            "shape": "ellipse",
+            "w": 15,
+            "x": 493,
+            "y": 214
+          }
+        ],
+        "source_job_id": "adopt-f01s016-stills-4983c5af9b",
+        "source_path": "stills/adopt-f01s016-stills-4983c5af9b/f01s016-5--c1.png",
+        "source_retouch": null,
+        "source_sha256": "89eeba589f17e692c53b093d442a429d8a052b984d184564b9030bbecc5fcb64",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s016-5--c1-2.png",
+      "sha256": "3f3574233424c76b7ab5df1348a683bc4d459470434bb526f280ae5cbfb4c27b"
+    },
+    {
+      "bytes": 887538,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-10--c1",
+        "method": {
+          "changed_pixels_max": 18643,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 224,
+          "masked_pixels": 17500,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7319754505987910270,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "cee44642c8dc5ef6ebe338534f3cb6d7787ab83a9fd49874eb52932833803708",
+        "reason": "thin overhead wires over the plain sky between the buildings (independent review pilot-r2p2 note); 1900s lane, no wires",
+        "regions": [
+          {
+            "h": 100,
+            "shape": "rect",
+            "w": 175,
+            "x": 545,
+            "y": 0
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "source_path": "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "6594fdf104796a7eff48e30dd863109dcf10d8c4f11d12a65f10eb67adfb6297",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-10--c1-1.png",
+      "sha256": "cee44642c8dc5ef6ebe338534f3cb6d7787ab83a9fd49874eb52932833803708"
+    },
+    {
+      "bytes": 876229,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-10--c1",
+        "method": {
+          "changed_pixels_max": 6496,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 217,
+          "masked_pixels": 4852,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7319754505987910270,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "b6b4a8fa7950fe2cf5b668a6470be6eccdb41951cc2b33426a4af3b9e5331798",
+        "reason": "thin overhead wire over the plain sky (independent review pilot-r2p2 note); masked along the measured wire pixels only",
+        "regions": [
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 551,
+            "y": 11
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 551,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 11
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 35
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 35
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 47
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 587,
+            "y": 47
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 587,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 599,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 599,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 623,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 623,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 635,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 635,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 647,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 659,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 659,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 671,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 671,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 683,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 683,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 695,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 695,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 707,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 707,
+            "y": 95
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "source_path": "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "6594fdf104796a7eff48e30dd863109dcf10d8c4f11d12a65f10eb67adfb6297",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-10--c1-2.png",
+      "sha256": "b6b4a8fa7950fe2cf5b668a6470be6eccdb41951cc2b33426a4af3b9e5331798"
+    },
+    {
+      "bytes": 875994,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-10--c1",
+        "method": {
+          "changed_pixels_max": 6308,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 186,
+          "masked_pixels": 4694,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7319754505987910270,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "1900cba25ac5c80d99908eeea1e74273de6488476ae2957bb76ff0a7f7f67783",
+        "reason": "thin overhead wire over the plain sky (independent review pilot-r2p2 note); masked along the measured wire pixels only, tail stopped 4 px short of the building",
+        "regions": [
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 551,
+            "y": 11
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 551,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 11
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 35
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 35
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 47
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 587,
+            "y": 47
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 587,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 599,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 599,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 623,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 623,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 635,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 635,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 647,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 659,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 659,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 671,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 671,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 683,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 683,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 695,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 695,
+            "y": 95
+          },
+          {
+            "h": 22,
+            "shape": "rect",
+            "w": 9,
+            "x": 707,
+            "y": 85
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "source_path": "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "6594fdf104796a7eff48e30dd863109dcf10d8c4f11d12a65f10eb67adfb6297",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-10--c1-3.png",
+      "sha256": "1900cba25ac5c80d99908eeea1e74273de6488476ae2957bb76ff0a7f7f67783"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -487095,6 +487989,870 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-14T10:20:01.055520+00:00",
+      "detail": {
+        "choices": {
+          "f01s016-5": 2,
+          "f01s018-10": 2,
+          "f01s018-18": 1,
+          "f01s019-2": 1,
+          "f01s020-9": 1,
+          "f01s022-12": 3
+        },
+        "job_id": "edit-thakurda-batch-20261214-r2p2",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T10:20:02.493158+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s016-stills-4983c5af9b",
+        "kind": "stills",
+        "scene": "f01s016",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T10:20:03.607165+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "598aa78bad8dd88ef30f2e4038b60879d8686fd4d9d7400c32609751301c60dc",
+        "files": [
+          "stills/adopt-f01s016-stills-4983c5af9b/f01s016-5--c1.png"
+        ],
+        "job_id": "adopt-f01s016-stills-4983c5af9b",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T10:20:04.527447+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s016-5": 1
+        },
+        "job_id": "adopt-f01s016-stills-4983c5af9b",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T10:20:06.707369+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "kind": "stills",
+        "scene": "f01s018",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T10:20:08.324791+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "5d924b190c5b8548c70bc3a3b00cddb7cc0bf0c69bc786ed03549a57f4c2c6d6",
+        "files": [
+          "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-10--c1.png",
+          "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-18--c1.png"
+        ],
+        "job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T10:20:09.534464+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s018-10": 1,
+          "f01s018-18": 1
+        },
+        "job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T10:20:12.525147+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s019-stills-afd3d4b6bd",
+        "kind": "stills",
+        "scene": "f01s019",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T10:20:13.547857+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "0530278cd494faadaffc372d1ee1e7ff91f9d40f033bcd87f0af2cee8d38b2d2",
+        "files": [
+          "stills/adopt-f01s019-stills-afd3d4b6bd/f01s019-2--c1.png"
+        ],
+        "job_id": "adopt-f01s019-stills-afd3d4b6bd",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T10:20:14.613231+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s019-2": 1
+        },
+        "job_id": "adopt-f01s019-stills-afd3d4b6bd",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T10:20:17.158269+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s020-stills-7293920326",
+        "kind": "stills",
+        "scene": "f01s020",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T10:20:18.035058+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "a91a6c0eb121ec992456026128b97b3a380d53d3cb4112cf18e9100321179713",
+        "files": [
+          "stills/adopt-f01s020-stills-7293920326/f01s020-9--c1.png"
+        ],
+        "job_id": "adopt-f01s020-stills-7293920326",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T10:20:18.939511+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s020-9": 1
+        },
+        "job_id": "adopt-f01s020-stills-7293920326",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T10:20:21.344843+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s022-stills-a8fe990c98",
+        "kind": "stills",
+        "scene": "f01s022",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T10:20:22.227619+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "cd7a6d3c3776d445a7672c81d2d42b5e6ef2d6459218cc3b0e020dbc4705b0f6",
+        "files": [
+          "stills/adopt-f01s022-stills-a8fe990c98/f01s022-12--c1.png"
+        ],
+        "job_id": "adopt-f01s022-stills-a8fe990c98",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T10:20:23.152374+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s022-12": 1
+        },
+        "job_id": "adopt-f01s022-stills-a8fe990c98",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T10:20:45.925225+00:00",
+      "detail": {
+        "key": "f01s016-5--c1",
+        "method": {
+          "changed_pixels_max": 1148,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 56,
+          "masked_pixels": 740,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9939086317442295442,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "b3019643f5409d70993af21dd6aaab9f72b9fc1a5e87ba95ed93a5177d1e30cd",
+        "path": "stills/retouch/f01s016-5--c1-1.png",
+        "reason": "red tilak drop on the forehead is not in Kailas's canon (independent review pilot-r2p2); flat skin mark away from eyes and brows",
+        "regions": [
+          {
+            "h": 36,
+            "shape": "ellipse",
+            "w": 26,
+            "x": 490,
+            "y": 210
+          }
+        ],
+        "source_job_id": "adopt-f01s016-stills-4983c5af9b",
+        "source_path": "stills/adopt-f01s016-stills-4983c5af9b/f01s016-5--c1.png",
+        "source_retouch": null,
+        "source_sha256": "89eeba589f17e692c53b093d442a429d8a052b984d184564b9030bbecc5fcb64",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T10:21:14.186253+00:00",
+      "detail": {
+        "key": "f01s016-5--c1",
+        "n": 1,
+        "path": "stills/retouch/f01s016-5--c1-1.png",
+        "reason": "first fill left a lighter smudge; redo with a tight region",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T10:21:16.027489+00:00",
+      "detail": {
+        "key": "f01s016-5--c1",
+        "method": {
+          "changed_pixels_max": 613,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 38,
+          "masked_pixels": 325,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 9939086317442295442,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "3f3574233424c76b7ab5df1348a683bc4d459470434bb526f280ae5cbfb4c27b",
+        "path": "stills/retouch/f01s016-5--c1-2.png",
+        "reason": "red tilak drop on the forehead is not in Kailas's canon (independent review pilot-r2p2); flat skin mark away from eyes and brows; tight region on the measured dot pixels 496-504 x 217-237",
+        "regions": [
+          {
+            "h": 27,
+            "shape": "ellipse",
+            "w": 15,
+            "x": 493,
+            "y": 214
+          }
+        ],
+        "source_job_id": "adopt-f01s016-stills-4983c5af9b",
+        "source_path": "stills/adopt-f01s016-stills-4983c5af9b/f01s016-5--c1.png",
+        "source_retouch": null,
+        "source_sha256": "89eeba589f17e692c53b093d442a429d8a052b984d184564b9030bbecc5fcb64",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T10:21:49.510852+00:00",
+      "detail": {
+        "key": "f01s018-10--c1",
+        "method": {
+          "changed_pixels_max": 18643,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 224,
+          "masked_pixels": 17500,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7319754505987910270,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "cee44642c8dc5ef6ebe338534f3cb6d7787ab83a9fd49874eb52932833803708",
+        "path": "stills/retouch/f01s018-10--c1-1.png",
+        "reason": "thin overhead wires over the plain sky between the buildings (independent review pilot-r2p2 note); 1900s lane, no wires",
+        "regions": [
+          {
+            "h": 100,
+            "shape": "rect",
+            "w": 175,
+            "x": 545,
+            "y": 0
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "source_path": "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "6594fdf104796a7eff48e30dd863109dcf10d8c4f11d12a65f10eb67adfb6297",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T10:22:02.836095+00:00",
+      "detail": {
+        "key": "f01s018-10--c1",
+        "n": 1,
+        "path": "stills/retouch/f01s018-10--c1-1.png",
+        "reason": "rect fill smeared building tone into the sky; redo along the wire only",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T10:22:21.431649+00:00",
+      "detail": {
+        "key": "f01s018-10--c1",
+        "method": {
+          "changed_pixels_max": 6496,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 217,
+          "masked_pixels": 4852,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7319754505987910270,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "b6b4a8fa7950fe2cf5b668a6470be6eccdb41951cc2b33426a4af3b9e5331798",
+        "path": "stills/retouch/f01s018-10--c1-2.png",
+        "reason": "thin overhead wire over the plain sky (independent review pilot-r2p2 note); masked along the measured wire pixels only",
+        "regions": [
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 551,
+            "y": 11
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 551,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 11
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 35
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 35
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 47
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 587,
+            "y": 47
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 587,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 599,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 599,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 623,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 623,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 635,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 635,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 647,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 659,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 659,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 671,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 671,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 683,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 683,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 695,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 695,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 707,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 707,
+            "y": 95
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "source_path": "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "6594fdf104796a7eff48e30dd863109dcf10d8c4f11d12a65f10eb67adfb6297",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T10:22:37.730344+00:00",
+      "detail": {
+        "key": "f01s018-10--c1",
+        "n": 2,
+        "path": "stills/retouch/f01s018-10--c1-2.png",
+        "reason": "tail tiles touched the building and pulled its tone into the sky",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T10:22:40.266078+00:00",
+      "detail": {
+        "key": "f01s018-10--c1",
+        "method": {
+          "changed_pixels_max": 6308,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 186,
+          "masked_pixels": 4694,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 7319754505987910270,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "1900cba25ac5c80d99908eeea1e74273de6488476ae2957bb76ff0a7f7f67783",
+        "path": "stills/retouch/f01s018-10--c1-3.png",
+        "reason": "thin overhead wire over the plain sky (independent review pilot-r2p2 note); masked along the measured wire pixels only, tail stopped 4 px short of the building",
+        "regions": [
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 551,
+            "y": 11
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 551,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 11
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 563,
+            "y": 35
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 23
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 35
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 575,
+            "y": 47
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 587,
+            "y": 47
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 587,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 599,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 599,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 59
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 611,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 623,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 623,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 635,
+            "y": 71
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 635,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 647,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 659,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 659,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 671,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 671,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 683,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 683,
+            "y": 95
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 695,
+            "y": 83
+          },
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 14,
+            "x": 695,
+            "y": 95
+          },
+          {
+            "h": 22,
+            "shape": "rect",
+            "w": 9,
+            "x": 707,
+            "y": 85
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-df9a9d2f63",
+        "source_path": "stills/adopt-f01s018-stills-df9a9d2f63/f01s018-10--c1.png",
+        "source_retouch": null,
+        "source_sha256": "6594fdf104796a7eff48e30dd863109dcf10d8c4f11d12a65f10eb67adfb6297",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
     }
   ],
   "ledger": "../allowance-ledger.json",
