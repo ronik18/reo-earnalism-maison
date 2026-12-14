@@ -21,13 +21,13 @@ if [ -z "$got" ]; then echo "$(date -u +%FT%TZ) NO GPU after $TRIES rounds"; exi
 echo "$(date -u +%FT%TZ) ALLOCATED $got for $S"
 trap 'colab stop -s "$S"; echo "$(date -u +%FT%TZ) session $S stopped"' EXIT
 # Each new VM needs the owner's Google consent click (dfs_ephemeral): with no terminal the CLI reads stdin for "Enter after
-# you have granted access", so stdin gets a delayed Enter (240 s) instead of /dev/null, which went on before any click and
+# you have granted access", so stdin gets a delayed Enter (100 s: the VM's own mount gives up at 120 s) instead of /dev/null, which went on before any click and
 # failed propagation with HTTP 400 (14 Dec 2026). drivemount exits 0 even then, so the mount is checked from inside the VM,
 # and retried up to 8 times with a macOS notification each time.
 mounted=""
 for ((k=1; k<=8; k++)); do
   osascript -e "display notification \"Approve the Google Drive page in your browser within 4 minutes\" with title \"Colab A100 ready: $S\" sound name \"Glass\"" >/dev/null 2>&1
-  (sleep 240; echo) | colab drivemount -s "$S"
+  colab drivemount -s "$S" < <(sleep 100; echo)
   chk="$(colab exec -s "$S" -f "$D/mount_check.py" --timeout 60 2>&1)"
   if echo "$chk" | grep -q "MOUNTED" && ! echo "$chk" | grep -q "NOT_MOUNTED"; then mounted=1; break; fi
   echo "$(date -u +%FT%TZ) drive mount try $k failed"
