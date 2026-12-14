@@ -361,6 +361,10 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
                              "or aspect ratio is refused)")
         if motion != "hosted" and hres is not None:
             raise ValueError(f"shot {i} is not a hosted shot: hosted_res must be absent")
+        mtool, mrole = si.get("motion_tool"), si.get("motion_role")   # reference-v1: motionplan.check judges them
+        for key, val in (("motion_tool", mtool), ("motion_role", mrole)):
+            if val is not None and (motion != "hosted" or not isinstance(val, str) or not val.strip()):
+                raise ValueError(f"shot {i}: {key} belongs to a hosted shot only and must be a non-empty string")
         sk = si.get("sketch")
         if motion == "sketch":
             sk = sketch_spec(sk, i)
@@ -398,6 +402,10 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
                 "layer": si["layer"], "transition_in": si["transition_in"]}
         if motion == "hosted":   # only a hosted shot carries the key: every other plan keeps its exact shape
             shot["hosted_res"] = hres
+            if mtool is not None:
+                shot["motion_tool"] = mtool.strip()
+            if mrole is not None:
+                shot["motion_role"] = mrole.strip()
         if motion == "sketch":   # likewise only a sketch shot carries its person and label
             shot["sketch"] = sk
         if si.get("plants"):

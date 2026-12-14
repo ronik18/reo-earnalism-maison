@@ -1076,6 +1076,19 @@ def test_hosted_is_a_plan_motion_with_its_own_resolution_and_never_a_wan_shot():
     assert shotplan.wan_clips_needed(sp) == shotplan.wan_clips_needed(base)
 
 
+def test_a_hosted_shot_keeps_its_motion_tool_and_role_and_a_glide_may_not_name_them():
+    """reference-v1 (motionplan.check) judges motion_tool and motion_role on the derived plan, so plan() carries them."""
+    sc = _hosted_scene()
+    sc["shots"][0].update(motion_tool="minimax-h3", motion_role="insert_object")
+    sp = shotplan.plan(sc, FIX["timing"], FIX["bible"])
+    assert (sp["shots"][0]["motion_tool"], sp["shots"][0]["motion_role"]) == ("minimax-h3", "insert_object")
+    assert "motion_tool" not in shotplan.plan(_hosted_scene(), FIX["timing"], FIX["bible"])["shots"][0]
+    sc = _scene()
+    sc["shots"][0]["motion_tool"] = "kling-4"
+    with pytest.raises(ValueError, match="motion_tool"):
+        shotplan.plan(sc, FIX["timing"], FIX["bible"])
+
+
 @pytest.mark.parametrize("res", [None, "1920x1088", "1280x704", "1024x768", "2560x1440"])
 def test_a_hosted_shot_needs_a_hosted_res_of_an_allowed_aspect(res):
     sc = _hosted_scene()

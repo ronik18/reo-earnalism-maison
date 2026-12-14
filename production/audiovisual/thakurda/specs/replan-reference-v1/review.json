@@ -1,0 +1,788 @@
+[
+ {
+  "scene": "f01s001",
+  "shot": 2,
+  "verdict": "approve_with_changes",
+  "change": {
+   "motion_tool": "minimax-h3",
+   "motion_role": "insert_object"
+  },
+  "reason": "Owner contract update 14 Dec 2026: minimax-h3 is in reference_v1.tools (roles insert_object, environment_wide) and the owner keeps the six clips, so the artifact's tool flag and 'root/owner to decide' are void. Keep the clip; the plan shot must still name its tool and role, which it does not today: a carpeted divan with a silver albola hookah and a curl of smoke: a prop insert, medium shot, no person. Checked with motionplan.check: M1-M4 clean (6 of cap 40; start_still_sha256 is in the adoption record)."
+ },
+ {
+  "scene": "f01s001",
+  "shot": 3,
+  "verdict": "approve",
+  "change": null,
+  "reason": "'gathering' is a linter false positive (empty hall); 'occasion' keeps the beat and passes reference()."
+ },
+ {
+  "scene": "f01s001",
+  "shot": 7,
+  "verdict": "approve_with_changes",
+  "change": {
+   "motion_tool": "minimax-h3",
+   "motion_role": "insert_object"
+  },
+  "reason": "Owner contract update 14 Dec 2026: minimax-h3 is in reference_v1.tools (roles insert_object, environment_wide) and the owner keeps the six clips, so the artifact's tool flag and 'root/owner to decide' are void. Keep the clip; the plan shot must still name its tool and role, which it does not today: the threshold's dust-grey sandals and a single lamp: an object insert at medium framing; not a wide, so not environment_wide. Checked with motionplan.check: M1-M4 clean (6 of cap 40; start_still_sha256 is in the adoption record)."
+ },
+ {
+  "scene": "f01s001",
+  "shot": 9,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Close-up of one gold-ringed hand letting a strip fall is exactly what V1 allows; face-free close-up: check its medium per lesson 18."
+ },
+ {
+  "scene": "f01s001",
+  "shot": 10,
+  "verdict": "approve_with_changes",
+  "change": {
+   "motion_tool": "minimax-h3",
+   "motion_role": "insert_object"
+  },
+  "reason": "Owner contract update 14 Dec 2026: minimax-h3 is in reference_v1.tools (roles insert_object, environment_wide) and the owner keeps the six clips, so the artifact's tool flag and 'root/owner to decide' are void. Keep the clip; the plan shot must still name its tool and role, which it does not today: the kitten bride on a silver cushion: a tableau insert, no recurring character. Weak fit: the subject is a living animal, which neither minimax role names; the owner kept the clip, so watch it for a distorted kitten. Checked with motionplan.check: M1-M4 clean (6 of cap 40; start_still_sha256 is in the adoption record)."
+ },
+ {
+  "scene": "f01s001",
+  "shot": 12,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 53.14-55.14 s or 49.51-51.26 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "part A keeps the existing courtyard-ablaze still, the peak (51.26 s, >=4 s) and plants [11]; part B: a wide of the mansion's balconies and roof-edges glowing gold with clay lamps row on row against the night sky"
+  },
+  "reason": "Wan -> glide leaves a 6.37 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s001",
+  "shot": 13,
+  "verdict": "approve_with_changes",
+  "change": {
+   "motion_tool": "minimax-h3",
+   "motion_role": "environment_wide"
+  },
+  "reason": "Owner contract update 14 Dec 2026: minimax-h3 is in reference_v1.tools (roles insert_object, environment_wide) and the owner keeps the six clips, so the artifact's tool flag and 'root/owner to decide' are void. Keep the clip; the plan shot must still name its tool and role, which it does not today: a wide shower of zari threads over the courtyard: wide atmosphere, no person. Checked with motionplan.check: M1-M4 clean (6 of cap 40; start_still_sha256 is in the adoption record)."
+ },
+ {
+  "scene": "f01s001",
+  "shot": 14,
+  "verdict": "approve_with_changes",
+  "change": {
+   "motion_tool": "minimax-h3",
+   "motion_role": "insert_object"
+  },
+  "reason": "Owner contract update 14 Dec 2026: minimax-h3 is in reference_v1.tools (roles insert_object, environment_wide) and the owner keeps the six clips, so the artifact's tool flag and 'root/owner to decide' are void. Keep the clip; the plan shot must still name its tool and role, which it does not today: a close-up of threads settling on flagstones: a detail insert; a close-up is not a wide, so not environment_wide. Checked with motionplan.check: M1-M4 clean (6 of cap 40; start_still_sha256 is in the adoption record)."
+ },
+ {
+  "scene": "f01s001",
+  "shot": 15,
+  "verdict": "approve_with_changes",
+  "change": {
+   "motion_tool": "minimax-h3",
+   "motion_role": "environment_wide"
+  },
+  "reason": "Owner contract update 14 Dec 2026: minimax-h3 is in reference_v1.tools (roles insert_object, environment_wide) and the owner keeps the six clips, so the artifact's tool flag and 'root/owner to decide' are void. Keep the clip; the plan shot must still name its tool and role, which it does not today: the wide night courtyard with a guttering lamp: wide atmosphere, no person. Checked with motionplan.check: M1-M4 clean (6 of cap 40; start_still_sha256 is in the adoption record)."
+ },
+ {
+  "scene": "f01s002",
+  "shot": 9,
+  "verdict": "approve",
+  "change": null,
+  "reason": "4.9 s, within R1; push_in is fine (the scene's L4? 'only 2 moves' advice is pre-existing)."
+ },
+ {
+  "scene": "f01s003",
+  "shot": 1,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Bundle over the shoulder removes the hand; beat (leaving Nayanjor, two sets of footprints) kept."
+ },
+ {
+  "scene": "f01s003",
+  "shot": 17,
+  "verdict": "approve",
+  "change": null,
+  "reason": "'loaded with' removes the hold verb; 'plain unmarked papers' answers lettering."
+ },
+ {
+  "scene": "f01s004",
+  "shot": 11,
+  "verdict": "approve",
+  "change": null,
+  "reason": "5.9 s, within R1; the still carries the beat with VO/sfx."
+ },
+ {
+  "scene": "f01s005",
+  "shot": 10,
+  "verdict": "approve_with_changes",
+  "change": {
+   "framing": "medium shot (unchanged; do not make it close-up)",
+   "subject": "Kailas babu at an arched lane doorway hung with marigold garlands, smiling warmly at three moustached neighbours in white dhotis seen from behind in a loose row before him, his hands folded at his chest, in warm midday light"
+  },
+  "reason": "The artifact's close-up cannot hold a doorway, garlands, two neighbours' shoulders and joined palms; and cutting the neighbours to two contradicts the bible's 'neighbours' ref (three men together). Three neighbours seen from behind gives 1 face; hands folded at rest. Passes reference()."
+ },
+ {
+  "scene": "f01s005",
+  "shot": 11,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 43.31-48.04 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "part A keeps the existing still; part B: Kailas babu at the doorway smiling to the old man with the bamboo stick, his hands folded at his chest (the Wan namaskar as a still). Pre-existing: a young lad and an old man under bible_refs 'neighbours' contradict that group's bible text (three men of 30-60)"
+  },
+  "reason": "Wan -> glide leaves a 7.27 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s005",
+  "shot": 14,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Nod in greeting; hand gone; 2.2 s."
+ },
+ {
+  "scene": "f01s005",
+  "shot": 20,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Head lifted, hand gone; tiny figure, beat kept."
+ },
+ {
+  "scene": "f01s006",
+  "shot": 1,
+  "verdict": "approve",
+  "change": null,
+  "reason": "'holds' was a false positive on the rack."
+ },
+ {
+  "scene": "f01s006",
+  "shot": 5,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Kailas babu in his white dhoti, crisp white jacket and chadar standing on the sunlit flat roof of his lodging beside a cotton clothes line, a small striped rug he has just shaken out hanging on the line before him, quietly satisfied, in bright warm sunlight",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   }
+  },
+  "reason": "4.7 s, R1 fine. But the artifact's rug-on-the-line still nearly repeats shot 6 (L7?) and push_in makes three push_ins running (L4?). Keep Kailas in the picture (the text's 'with his own hands' beat) with the rug he has just shaken out; pull_out as in f01s018 shot 3. Passes reference()."
+ },
+ {
+  "scene": "f01s007",
+  "shot": 1,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 3.02-6.0 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "part A keeps the existing still; part B: close-up of the long white dhoti lying in crisp neat pleats across Kailas babu's knees, his hands out of frame"
+  },
+  "reason": "Wan -> glide leaves a 9.02 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat) and R2 (over 8 s without motion wan); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s008",
+  "shot": 1,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Close framing of the sweeping gesture is what V1 allows; new still."
+ },
+ {
+  "scene": "f01s008",
+  "shot": 5,
+  "verdict": "approve",
+  "change": null,
+  "reason": "'two men from behind' removes 2 faces; correct."
+ },
+ {
+  "scene": "f01s008",
+  "shot": 7,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 33.2-35.18 s or 29.7-31.7 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "part A keeps the existing two-shot (bundle tucked under the arm, as the artifact proposes); part B (>=4 s, holds the peak 33.2 s, takes plants [6]): Kailas babu on the white-sheeted chouki drawing himself up, eyebrows lifted, breaking into a pleased smile"
+  },
+  "reason": "Wan -> glide leaves a 6.51 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s009",
+  "shot": 1,
+  "verdict": "approve_with_changes",
+  "change": {
+   "framing": "medium shot (unchanged)",
+   "subject": "Kailas babu seated on the white-sheeted chouki, his lowered hand resting loosely on the pipe-stem of his brass hookah, a thin curl of smoke rising from his lips, eyes closed in savouring, a small open paper packet of plain unmarked dark tobacco on the white sheet beside him, in warm daylight"
+  },
+  "reason": "A close-up cannot contain a lowered hand, the smoking lips and the packet on the sheet. The hand is genuinely at rest, so say so ('hand resting loosely on the pipe-stem') and keep the medium shot. Passes reference()."
+ },
+ {
+  "scene": "f01s009",
+  "shot": 3,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Close framing of the pouch on the palm (the 60-65 rupee tobacco boast) is what V1 allows."
+ },
+ {
+  "scene": "f01s009",
+  "shot": 4,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Palm replaced by an inviting smile; beat (the offer) kept."
+ },
+ {
+  "scene": "f01s009",
+  "shot": 10,
+  "verdict": "approve",
+  "change": null,
+  "reason": "5.0 s, within R1."
+ },
+ {
+  "scene": "f01s009",
+  "shot": 11,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Head-shakes for the palms; polite refusal kept."
+ },
+ {
+  "scene": "f01s010",
+  "shot": 2,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Kailas babu's small whitewashed room, the backs of three neighbours in white dhotis at the arched doorway, the last stepping into the sunlit lane, the thin old man half-risen from his divan, his head lifted as if struck by a thought"
+  },
+  "reason": "Correct fix but the replacement drops a comma: '...half-risen from his divan his head lifted...' -> '...half-risen from his divan, his head lifted...'."
+ },
+ {
+  "scene": "f01s010",
+  "shot": 3,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Kailas babu leaning forward from his divan with eyebrows raised and a hopeful inviting smile, the backs of his guests departing through the arched doorway, in warm daylight"
+  },
+  "reason": "'one arm stretched toward' keeps a reaching hand in a medium shot (V1 in substance; the linter only misses the word) and 'guests as white backs' is awkward. Drop the reach, keep the hopeful invitation, guests as backs (backs within 3 words of 'guests'). Passes reference()."
+ },
+ {
+  "scene": "f01s010",
+  "shot": 6,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Kailas babu seated on his divan, a palm-leaf fan resting on his knee, a faint sheen on his brow, serene and smiling, in hot hazy daylight"
+  },
+  "reason": "Fanning oneself is a hand in action; deleting the word 'hand' from 'hand fan' only dodges the linter. Fan resting on the knee (as f01s012 shot 16); heat kept by the sheen and hazy light. Passes reference()."
+ },
+ {
+  "scene": "f01s010",
+  "shot": 9,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Close framing on the palm under the eave is what V1 allows."
+ },
+ {
+  "scene": "f01s010",
+  "shot": 13,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 64.5-67.25 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "part A keeps the existing still; part B: close-up of Kailas babu's smile softening, his gaze lowered"
+  },
+  "reason": "Wan -> glide leaves a 9.26 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat) and R2 (over 8 s without motion wan); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s011",
+  "shot": 5,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Kailas babu seated on his divan smiling warmly, three moustached neighbours seen from behind on a mat before him, in warm daylight"
+  },
+  "reason": "Cutting to two neighbours contradicts the bible ('neighbours' is used only for the three men together). Keep three, seen from behind: 1 face. Passes reference()."
+ },
+ {
+  "scene": "f01s011",
+  "shot": 8,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Balance pans: false positive; 'under' reads correctly."
+ },
+ {
+  "scene": "f01s011",
+  "shot": 10,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Neighbours from behind, finger dropped; counsel beat kept."
+ },
+ {
+  "scene": "f01s011",
+  "shot": 11,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Kailas babu standing with his chin high and his chest thrown out proudly, three moustached neighbours seen from behind listening politely, in warm daylight"
+  },
+  "reason": "Two neighbours contradicts the bible's three; 'one arm swept wide' is still a hand gesture in a medium shot. Chin high, chest out, three neighbours from behind. Passes reference()."
+ },
+ {
+  "scene": "f01s011",
+  "shot": 16,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 70.0-70.51 s or 66.63-68.63 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "cut in 66.63-68.63 s so part B (>=4 s) holds the peak 70.0 s and plants [15]; part A keeps the existing still with the artifact's wording ('each with his hands resting on his knees'); part B: Kailas babu on his low divan, head tilted, smile widening in delight, his hands resting on his knees"
+  },
+  "reason": "Wan -> glide leaves a 8.11 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat) and R2 (over 8 s without motion wan); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s012",
+  "shot": 4,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "a thin whitewashed plaster fort wall with a great breach blown through it, plaster dust hanging in the air, two black iron cannon on wooden wheels in side view in the foreground, white smoke drifting from their muzzles, in soft grey daylight"
+  },
+  "reason": "No living target, so the shot may stay; but 'smoke billowing ... beside a wall' is incoherent and an unsided cannon may be drawn muzzle-on to the viewer. State side view, the breached wall as the subject. Passes reference()."
+ },
+ {
+  "scene": "f01s012",
+  "shot": 6,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Gun at rest, barrel down, bird at ease: nothing aims at a living creature; beat (the hunter's wish) kept by implication. New still."
+ },
+ {
+  "scene": "f01s012",
+  "shot": 11,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 38.91-43.73 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "cut on the measured 0.57 s breath at 39.38-39.95 s (no unheard split); part A the poised boulder (existing); part B: the same hillside with the lip bare, a trail of dust and pebbles down the slope to the boulder resting at its foot"
+  },
+  "reason": "Wan -> glide leaves a 7.17 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s012",
+  "shot": 14,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Muzzle no longer faces the cockerel (the linter missed it; the artifact caught it); gun lying on the ground."
+ },
+ {
+  "scene": "f01s013",
+  "shot": 5,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Close framing of the certificate at the chest is what V1 allows."
+ },
+ {
+  "scene": "f01s013",
+  "shot": 9,
+  "verdict": "approve",
+  "change": null,
+  "reason": "'held' in 'head held high' was a false positive."
+ },
+ {
+  "scene": "f01s014",
+  "shot": 9,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 34.21-36.21 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "cut in 34.21-36.21 s so part B holds the peak 37.5 s; part A keeps the existing still; part B: close-up of the narrator's calm unsmiling face over the brass balance; plants [3, 8] stay on the peak part"
+  },
+  "reason": "Wan -> glide leaves a 9.27 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat) and R2 (over 8 s without motion wan); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s015",
+  "shot": 5,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 17.55-20.25 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "part A keeps the existing still with the artifact's backs-of-two-gentlemen wording; part B: the two suppliants seen from behind bowing low from the waist toward the narrator, who tilts his head back with a pleased smile"
+  },
+  "reason": "Wan -> glide leaves a 9.3 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat) and R2 (over 8 s without motion wan); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s015",
+  "shot": 9,
+  "verdict": "approve",
+  "change": null,
+  "reason": "'offering' was a false positive."
+ },
+ {
+  "scene": "f01s016",
+  "shot": 5,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "at the narrator's heavy front door in a soft golden glow, Kusum with eyes lowered, a brass tray of sweets and a marigold garland resting on her hands, and beside her Kailas babu in white bowing in greeting"
+  },
+  "reason": "The replacement is ungrammatical ('Kusum with eyes lowered a brass tray ... carried on her forearm') and a tray on a forearm still means hands holding it. Tray resting on her hands (static, at rest). Passes reference()."
+ },
+ {
+  "scene": "f01s016",
+  "shot": 9,
+  "verdict": "approve",
+  "change": null,
+  "reason": "'hands behind his back' is an away phrase; correct."
+ },
+ {
+  "scene": "f01s017",
+  "shot": 5,
+  "verdict": "approve",
+  "change": null,
+  "reason": "5.9 s, within R1; face close-up kept."
+ },
+ {
+  "scene": "f01s017",
+  "shot": 8,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 30.85-31.36 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "cut in 30.85-31.36 s: part A (holds the peak 28.0 s, plants [7]) keeps the artifact's 'sits over a pen, an inkwell and a blank sheet' still; part B: the narrator leaning back from the desk in lamplight with a sly satisfied smile, the pen laid down (no writing: lettering is V4)"
+  },
+  "reason": "Wan -> glide leaves a 11.49 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat) and R2 (over 8 s without motion wan); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s018",
+  "shot": 8,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Clasped -> folded (at rest)."
+ },
+ {
+  "scene": "f01s018",
+  "shot": 9,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Palms dropped; bow kept."
+ },
+ {
+  "scene": "f01s018",
+  "shot": 13,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Hand resting on the door-frame."
+ },
+ {
+  "scene": "f01s018",
+  "shot": 14,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Hand dropped; eager speech kept."
+ },
+ {
+  "scene": "f01s018",
+  "shot": 15,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 54.86-56.86 s or 50.99-52.99 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "6.13 s, over R1's 6.0 s; cut so the peak part (54.8 s) is >=4 s; part A the existing sideways-smile close-up, part B a closer shot of the deputy babu's spectacled eyes sliding sideways"
+  },
+  "reason": "Wan -> glide leaves a 6.13 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s019",
+  "shot": 7,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Good catch: 'pair-horse' is one token the linter misses; side view and two horses stated."
+ },
+ {
+  "scene": "f01s019",
+  "shot": 12,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Clasped -> folded."
+ },
+ {
+  "scene": "f01s019",
+  "shot": 14,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Joined palms -> folded at chest, a static bow."
+ },
+ {
+  "scene": "f01s020",
+  "shot": 1,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Head shake for the waved palm; 'no need to worry' kept."
+ },
+ {
+  "scene": "f01s020",
+  "shot": 6,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Side view and two horses; 'a pair (jodi) drew up' kept."
+ },
+ {
+  "scene": "f01s020",
+  "shot": 8,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "the liveried peon in a red turban and long white tunic, seen from behind, standing in the arched doorway facing the dim interior, his head raised as he calls into the room, bright noon lane at his back"
+  },
+  "reason": "'one arm lifted' keeps a raised hand in a medium shot; the announcement is carried by the raised head and the VO. Passes reference()."
+ },
+ {
+  "scene": "f01s020",
+  "shot": 12,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 50.12-52.12 s or 48.63-50.0 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "part A keeps the existing still; part B: Kailas babu in jamajora and pagri hurrying across the red-oxide floor toward the bright doorway, seen from the side, arms at his sides; the part holding the peak 50.0 s keeps plants [11] and >=4 s"
+  },
+  "reason": "Wan -> glide leaves a 8.51 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat) and R2 (over 8 s without motion wan); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s020",
+  "shot": 13,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Palms dropped; bowing kept."
+ },
+ {
+  "scene": "f01s020",
+  "shot": 15,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Side view and two bay horses stated (V3? and V5? cleared)."
+ },
+ {
+  "scene": "f01s021",
+  "shot": 4,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Kailas babu in a white silk jamajora coat and a white folded pagri, a smooth clean-shaven chin and a white moustache, standing at left in profile, lips slightly parted mid-speech, his hands folded before him; the disguised friend, full black beard, black frock coat and black top hat, sits still at right on the shawl-draped chouki, in bright midday light"
+  },
+  "reason": "Removing 'held' leaves a sheet at chest height that only hands can hold: the same picture, a linter dodge. Drop the sheet; the speech is carried by the parted lips and the VO. New still. Passes reference()."
+ },
+ {
+  "scene": "f01s021",
+  "shot": 7,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Ganesh, a wiry old servant in a clean white dhoti, white shirt and white chadar, standing stiffly proud beside the chouki, a small brass tray resting on his hands with a cut-glass and silver rose-water sprinkler and a small silver perfume box on it, in midday light"
+  },
+  "reason": "'carried against his chest' still means two hands gripping a sprinkler and a box in a medium shot. A brass tray resting on his hands keeps the treasures (they are the text's beat) with hands at rest. Passes reference()."
+ },
+ {
+  "scene": "f01s021",
+  "shot": 12,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Joined -> folded; seen from behind."
+ },
+ {
+  "scene": "f01s022",
+  "shot": 6,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Ganesh, a wiry old servant in a clean white dhoti and shirt, a small brass tray resting on his hands with a cut-glass and silver rose-water sprinkler and a small silver perfume box on it, chin lifted proudly, standing at attention behind Kailas babu in his white jamajora and pagri, who bows low, in midday light"
+  },
+  "reason": "Same as f01s021 shot 7: 'carried against his chest' is hands holding; tray resting on his hands; 'bows low' kept. Passes reference()."
+ },
+ {
+  "scene": "f01s022",
+  "shot": 7,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Side view stated; two horses already."
+ },
+ {
+  "scene": "f01s022",
+  "shot": 11,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 39.54-41.54 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "cut in 39.54-41.54 s so part B (>=4 s) holds the peak 45.4 s and plants [9, 10]; keep the artifact's side-view, two-horse carriage wording; part A the peons from behind at the doorway (existing), part B: the two peons seen from behind at the carriage step, the shawl, gold plate, sprinkler and perfume box laid on the carriage seat"
+  },
+  "reason": "Wan -> glide leaves a 7.19 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s022",
+  "shot": 12,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Palms dropped; nod kept."
+ },
+ {
+  "scene": "f01s023",
+  "shot": 1,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "the narrator seen from behind in his cream silk panjabi and white dhoti, bursting out of a side room's half-open door into a narrow whitewashed passage, shaking with suppressed laughter, his shoulders heaving, cool shade"
+  },
+  "reason": "The beat is uncontrollable laughter (VO: unable to hold back, then the laugh in shot 3); 'winded' reads as out of breath. Say the laughter. Passes reference()."
+ },
+ {
+  "scene": "f01s023",
+  "shot": 2,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "the narrator seen from behind in his cream silk panjabi and white dhoti, hurrying down the whitewashed passage toward a far doorway, bright midday light ahead, shaking with suppressed laughter, his shoulders heaving"
+  },
+  "reason": "As shot 1: laughter, not breathlessness. Passes reference()."
+ },
+ {
+  "scene": "f01s023",
+  "shot": 7,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Sari gathered at her waist; hand gone; consistent with the bible sari."
+ },
+ {
+  "scene": "f01s023",
+  "shot": 11,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Head dipped for palms; formal dress is within formal_when (f01s023)."
+ },
+ {
+  "scene": "f01s023",
+  "shot": 12,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Breath still short: the laughter frozen; fine."
+ },
+ {
+  "scene": "f01s024",
+  "shot": 2,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "the bright empty brick lane between shuttered houses, far down at its end a small dark carriage in side view drawn by two horses, leaving, a little dust hanging behind its wheels, in flat white midday light"
+  },
+  "reason": "'side view' contradicts 'rolling away down the lane' (a rear view). Put the carriage far down the lane in side view, leaving. Passes reference()."
+ },
+ {
+  "scene": "f01s024",
+  "shot": 5,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 19.67-24.37 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "part A keeps the existing still; part B: the narrator's head bowed, eyes lowered to the red-oxide floor"
+  },
+  "reason": "Wan -> glide leaves a 7.3 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s025",
+  "shot": 4,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Arms loose at his sides (away phrase)."
+ },
+ {
+  "scene": "f01s025",
+  "shot": 8,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 31.67-36.52 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "part A keeps the existing still; part B: close-up of Kusum's eyes lifted to the small brass lamp beside her (keep a flame sound for L5)"
+  },
+  "reason": "Wan -> glide leaves a 7.15 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s026",
+  "shot": 2,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Seen from behind: the hands are hidden, so removing 'held' changes nothing real."
+ },
+ {
+  "scene": "f01s026",
+  "shot": 4,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Seen from behind; as shot 2."
+ },
+ {
+  "scene": "f01s026",
+  "shot": 7,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Seen from behind; as shot 2."
+ },
+ {
+  "scene": "f01s026",
+  "shot": 10,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 43.0-44.59 s or 41.04-43.0 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "cut so the peak 43.0 s sits in a part >=4 s with plants [9]; part A keeps the existing still; part B: Kusum's face turned up to her grandfather, shining eyes, her hands resting in her lap"
+  },
+  "reason": "Wan -> glide leaves a 8.45 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat) and R2 (over 8 s without motion wan); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s027",
+  "shot": 5,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Kailas babu in his white dhoti and chadar at the doorway of the inner room, his story just finished, a satisfied smile, chin lifted, glowing with contentment, in soft morning light"
+  },
+  "reason": "'a closing flourish' still invites a hand gesture. Story just finished, chin lifted. Passes reference()."
+ },
+ {
+  "scene": "f01s027",
+  "shot": 11,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Palms dropped; the pranam bow kept."
+ },
+ {
+  "scene": "f01s027",
+  "shot": 13,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Palms dropped; rueful smile kept."
+ },
+ {
+  "scene": "f01s027",
+  "shot": 14,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 55.1-56.36 s or 53.77-55.1 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "cut so the peak 55.1 s sits in a part >=4 s with plants [11, 12]; part A keeps the artifact's reworded still; part B: Kailas babu throwing back his head laughing, the narrator smiling beside him"
+  },
+  "reason": "Wan -> glide leaves a 9.41 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat) and R2 (over 8 s without motion wan); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s027",
+  "shot": 15,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Packet on a knee: no hands."
+ },
+ {
+  "scene": "f01s028",
+  "shot": 2,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Joined -> folded at the waist."
+ },
+ {
+  "scene": "f01s028",
+  "shot": 5,
+  "verdict": "reject",
+  "change": {
+   "instead": "split into two glides (outer start/end unchanged, each part <= 6.0 s), cut_at inside 17.7-21.03 s; a cut with no measured breath is an unheard split to be marked `heard` by a listener; motion glide, wan_res null, drop actions; each part its own still (new edit, spend under the per-title cap)",
+   "suggestion": "part A keeps the existing two-shot; part B: close-up of Kailas babu holding the narrator to his chest, chin over his shoulder, eyes shining (the embrace is the text's beat; a close framing is what V1 allows)"
+  },
+  "reason": "Wan -> glide leaves a 8.67 s non-Wan shot: shotplan.check fails R1 (a shot holds over 6 s without a new shot or Wan beat) and R2 (over 8 s without motion wan); plan-shots --approve refuses it (I re-ran shotplan.check on the modified plan). Hosted is no escape: R1 counts any non-Wan shot. The owner's 14 Dec update keeps all 23 Wan shots as glides with no hosted promotion; this split keeps both parts glides."
+ },
+ {
+  "scene": "f01s028",
+  "shot": 6,
+  "verdict": "approve_with_changes",
+  "change": {
+   "subject": "Kailas babu standing in delighted wonder, laughing and speaking, his white head tilted back a little, in soft morning light"
+  },
+  "reason": "The replacement is broken: 'Kailas babu standing with in delighted wonder'. Remove 'with'."
+ },
+ {
+  "scene": "f01s028",
+  "shot": 15,
+  "verdict": "approve",
+  "change": null,
+  "reason": "Joined -> folded; prayerful hope kept."
+ },
+ {
+  "scene": "f01s018",
+  "shot": 4,
+  "verdict": "missed_hazard",
+  "change": {
+   "subject": "the deputy babu, portly with round steel-rimmed spectacles, grey side-whiskers and a bald head, the top smooth bare skin, in a black chapkan coat, both hands resting on the top of his walking cane planted before him, chin lifted pompously, mouth open mid-sentence, in the sunlit lane"
+  },
+  "reason": "Not in the artifact. 'a bald crown' is the listed lexical hazard (drew a gold king's crown, lesson 15); the stills/edit builders refuse it without lexical_ok. Use the bible's words: 'a bald head, the top smooth bare skin'. Same text is in f01s018.input.json (where plan-shots reads it). Lints clean."
+ }
+]
