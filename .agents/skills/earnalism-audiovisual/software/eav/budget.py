@@ -302,6 +302,42 @@ def _check_units(units) -> float:
     return units
 
 
+EDITION_ROOTS = "edition-roots.json"   # beside the ledger: the owner's rulings that one edition may hold two roots
+
+
+def allowed_roots(ledger_path, edition_id) -> set:
+    """R26 exception: the title roots (relative to the ledger's folder) that the owner ruled may share one
+    edition, from edition-roots.json beside the ledger; empty when there is no ruling for it. The lifetime
+    title cap stays keyed by edition_id, so a ruled sibling root shares the cap and never restarts it."""
+    path = Path(ledger_path).parent / EDITION_ROOTS
+    if edition_id is None or not path.is_file():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"{path} is not readable JSON: {exc}") from None
+    editions = data.get("editions") if isinstance(data, dict) else None
+    if data.get("schema") != "eav.edition-roots/1" or not isinstance(editions, dict):
+        raise ValueError(f"{path} needs schema eav.edition-roots/1 and an editions map")
+    row = editions.get(edition_id)
+    if row is None:
+        return set()
+    roots = row.get("roots") if isinstance(row, dict) else None
+    if (not isinstance(roots, list) or len(roots) < 2 or not all(isinstance(r, str) and r for r in roots)
+            or row.get("ruled_by") != "owner" or not str(row.get("ruling") or "").strip()
+            or not str(row.get("ruled_on") or "").strip()):
+        raise ValueError(f"{path}: edition {edition_id} needs roots (two or more), ruled_by \"owner\", "
+                         "ruled_on and the ruling text")
+    return set(roots)
+
+
+def unruled_roots(ledger_path, edition_id, here, roots) -> set:
+    """The roots of `roots` other than `here` that no owner ruling lets share the edition with `here`."""
+    others = set(roots) - {here}
+    allowed = allowed_roots(ledger_path, edition_id)
+    return others - allowed if here in allowed else others
+
+
 class Ledger:
     def __init__(self, path: Path, caps=None):
         self.path = Path(path)
@@ -396,8 +432,9 @@ class Ledger:
         if any(e["job_id"] == job_id for e in entries):
             raise ValueError(f"duplicate job_id: {job_id!r}")
         if edition_id is not None and root is not None:
-            others = {e.get("root") for e in entries
-                      if e.get("edition_id") == edition_id and e.get("root") not in (None, root)}
+            others = unruled_roots(self.path, edition_id, root,
+                                   {e.get("root") for e in entries
+                                    if e.get("edition_id") == edition_id and e.get("root") is not None})
             if others:
                 raise ValueError(f"edition {edition_id} already has a title root on this ledger "
                                  f"({', '.join(sorted(others))}); one root per edition")

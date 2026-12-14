@@ -1948,6 +1948,42 @@ class CliTests(RoundTwo, unittest.TestCase):
         self.assertIn("selfish-giant", out)
         self.assertFalse((other / "record.json").exists())
 
+    def _rule_sibling(self, roots):
+        (self.ledger.parent / "edition-roots.json").write_text(json.dumps({
+            "schema": "eav.edition-roots/1", "editions": {"e-1": {
+                "roots": roots, "ruled_by": "owner", "ruled_on": "2026-12-14",
+                "ruling": "use the new reference-v1 folder for this edition"}}}), encoding="utf-8")
+
+    def test_init_allows_a_second_root_the_owner_ruled_and_the_cap_stays_shared(self):
+        self.init_and_plan()
+        self.assertEqual(run("job", "narration", "--root", self.root, "--rates", self.rates)[0], 0)
+        self._rule_sibling(["selfish-giant", "giant-ref"])
+        other = self.d / "titles" / "giant-ref"
+        code, out = run("init", self.src, "--root", other, "--slug", "giant-ref")
+        self.assertEqual(code, 0, out)
+        self.assertTrue((other / "record.json").exists())
+        from eav.budget import Ledger
+        spent = Ledger(self.ledger).spent("giant-ref", None, "e-1")
+        self.assertGreater(spent, 0)   # the first root's reservation counts against the same lifetime cap
+
+    def test_an_owner_ruling_names_only_the_roots_it_allows(self):
+        self.init_and_plan()
+        self.assertEqual(run("job", "narration", "--root", self.root, "--rates", self.rates)[0], 0)
+        self._rule_sibling(["selfish-giant", "giant-ref"])
+        other = self.d / "titles" / "giant-third"
+        code, out = run("init", self.src, "--root", other, "--slug", "giant-third")
+        self.assertNotEqual(code, 0)
+        self.assertIn("one production record per edition", out)
+        self.assertFalse((other / "record.json").exists())
+
+    def test_a_malformed_edition_roots_ruling_refuses(self):
+        self.init_and_plan()
+        self.assertEqual(run("job", "narration", "--root", self.root, "--rates", self.rates)[0], 0)
+        (self.ledger.parent / "edition-roots.json").write_text(json.dumps({"editions": {"e-1": {"roots": "x"}}}))
+        code, out = run("init", self.src, "--root", self.d / "titles" / "giant-ref", "--slug", "giant-ref")
+        self.assertNotEqual(code, 0)
+        self.assertIn("edition-roots.json", out)
+
     def test_init_needs_the_edition_id(self):
         self.src.write_text(json.dumps({**SOURCE, "edition_id": None}), encoding="utf-8")
         code, out = run("init", "--pipeline", "legacy", self.src, "--root", self.root)

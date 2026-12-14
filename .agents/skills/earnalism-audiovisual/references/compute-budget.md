@@ -261,7 +261,13 @@ the owner if they are right).
 - The month is always the current UTC month; there is no flag to choose another one.
 - Reservations count as spent until settled. One writer at a time.
 - The title cap is keyed by the export's `edition_id` (entries also carry the title root);
-  `init` refuses a second title root for an edition already on the ledger.
+  `init` and every reservation refuse a second title root for an edition already on the ledger,
+  unless the owner ruled otherwise in `edition-roots.json` beside the ledger
+  (`{"schema": "eav.edition-roots/1", "editions": {"<edition_id>": {"roots": ["<root>", "<root>"],
+  "ruled_by": "owner", "ruled_on": "<date>", "ruling": "<the owner's words>"}}}`). Only the roots it
+  names may share the edition, and they share one lifetime title cap (it never restarts). Root
+  records the owner's ruling there only on the owner's explicit instruction, and logs it in the
+  title's decisions.jsonl; a malformed file refuses.
 - A built job that will never run (replaced before its Colab run) is released only with
   `supersede <job_id> --root <root> --reason "..."`: it settles the reservation at 0 and
   records `job/superseded`; imported jobs, settled entries and jobs with a Modal run (any Modal

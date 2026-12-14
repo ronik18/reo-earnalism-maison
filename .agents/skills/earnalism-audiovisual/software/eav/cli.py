@@ -3111,8 +3111,12 @@ def cmd_init(args):
         raise Stop(f"{root} already holds a production record", f"{PROG} status --root {root}")
     ledger = _requested_ledger(args) or (root.parent / "allowance-ledger.json").resolve()
     here = Path(os.path.relpath(root.resolve(), ledger.parent)).as_posix()
-    others = sorted(budget.Ledger(ledger).roots(src["edition_id"]) - {here})
-    if others:  # R26: a second root would restart the title's lifetime cap
+    try:   # R26: one root per edition, unless the owner ruled a sibling (edition-roots.json); the cap is shared
+        others = sorted(budget.unruled_roots(ledger, src["edition_id"], here,
+                                             budget.Ledger(ledger).roots(src["edition_id"])))
+    except ValueError as exc:
+        raise Stop(str(exc), f"Fix {budget.EDITION_ROOTS} beside the ledger (references/compute-budget.md, The ledger)")
+    if others:
         raise Stop(f"edition {src['edition_id']} already has a title root on this ledger "
                    f"({', '.join(others)}); one production record per edition",
                    f"Continue that root: {PROG} status --root {ledger.parent / others[0]}")

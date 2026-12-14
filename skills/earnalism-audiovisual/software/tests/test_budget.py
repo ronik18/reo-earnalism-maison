@@ -167,6 +167,39 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(self.ledger.spent("a", "2026-11"), 4)
 
 
+class EditionRootsTests(unittest.TestCase):
+    def setUp(self):
+        self.d = Path(tempfile.mkdtemp())
+        self.ledger = Ledger(self.d / "allowance-ledger.json")
+        self.ledger.reserve("giant", "2026-12", 1.0, "j1", edition_id="e-1", root="old")
+
+    def _rule(self, roots):
+        (self.d / "edition-roots.json").write_text(json.dumps({"schema": "eav.edition-roots/1", "editions": {
+            "e-1": {"roots": roots, "ruled_by": "owner", "ruled_on": "2026-12-14", "ruling": "r"}}}))
+
+    def test_reserve_refuses_an_unruled_second_root(self):
+        with self.assertRaises(ValueError):
+            self.ledger.reserve("giant", "2026-12", 1.0, "j2", edition_id="e-1", root="new")
+
+    def test_reserve_allows_a_ruled_sibling_root_within_the_shared_cap(self):
+        self._rule(["old", "new"])
+        self.ledger.reserve("giant-ref", "2026-12", 1.0, "j2", edition_id="e-1", root="new")
+        self.assertEqual(self.ledger.spent("giant-ref", None, "e-1"), 2.0)
+        with self.assertRaises(BudgetExceeded):   # the lifetime cap is the edition's, not restarted
+            self.ledger.reserve("giant-ref", "2026-12", budget.title_cap(self.ledger.path, "giant-ref"),
+                                "j3", edition_id="e-1", root="new")
+
+    def test_a_ruling_does_not_admit_a_third_root(self):
+        self._rule(["old", "new"])
+        with self.assertRaises(ValueError):
+            self.ledger.reserve("giant", "2026-12", 1.0, "j2", edition_id="e-1", root="third")
+
+    def test_allowed_roots_refuses_a_malformed_file(self):
+        (self.d / "edition-roots.json").write_text(json.dumps({"editions": {"e-1": {"roots": "old"}}}))
+        with self.assertRaises(ValueError):
+            budget.allowed_roots(self.ledger.path, "e-1")
+
+
 class ModalSpendTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
