@@ -111,7 +111,7 @@
   {
    "beats": [
     8,
-    10
+    9
    ],
    "subject": "a hazy white sky over flat rooftops and parapets beyond an iron-barred window, one small cloud far on the horizon, a brass tumbler of water on the sill, the air still and sultry",
    "framing": "medium shot",
@@ -132,8 +132,8 @@
   },
   {
    "beats": [
-    11,
-    12
+    10,
+    11
    ],
    "subject": "Kailas babu seated on his divan slowly fanning himself with a palm-leaf hand fan, a faint sheen on his brow, serene and smiling, in hot hazy daylight",
    "framing": "medium shot",
@@ -152,12 +152,13 @@
    "sound": {
     "sfx": [],
     "music": "drone"
-   }
+   },
+   "cut_at": 24.11
   },
   {
    "beats": [
-    13,
-    14
+    12,
+    13
    ],
    "subject": "slanting rain falling on a narrow brick lane in soft grey light, water running in the gutter, shuttered house fronts glistening, a few puddles",
    "framing": "wide",
@@ -177,12 +178,13 @@
      "rain and wind"
     ],
     "music": "drone"
-   }
+   },
+   "cut_at": 30.06
   },
   {
    "beats": [
-    15,
-    15
+    14,
+    14
    ],
    "subject": "two moustached neighbours in white dhotis sitting on a verandah step, their faces turned politely toward the falling rain, one idly twisting the end of his chadar, the open doorway of a small whitewashed room behind them",
    "framing": "medium shot",
@@ -203,12 +205,13 @@
      "rain and wind"
     ],
     "music": "drone"
-   }
+   },
+   "cut_at": 36.04
   },
   {
    "beats": [
-    16,
-    16
+    15,
+    15
    ],
    "subject": "a moustached neighbour in a white dhoti holding one palm out under the eave to catch the rain, shaking his head with a regretful smile, the drizzling lane behind him",
    "framing": "medium shot",
@@ -233,8 +236,8 @@
   },
   {
    "beats": [
-    17,
-    17
+    16,
+    18
    ],
    "subject": "the cramped little whitewashed room seen from its doorway, a low divan filling half the red-oxide floor, a wooden clothes rack of folded white cloths crowded against the wall, a brass hookah in the corner, everything spotless but small, in soft grey rain light",
    "framing": "medium shot",
@@ -254,12 +257,13 @@
      "rain and wind"
     ],
     "music": "drone"
-   }
+   },
+   "cut_at": 43.77
   },
   {
    "beats": [
-    18,
-    19
+    19,
+    20
    ],
    "subject": "a moustached neighbour of about forty seated on a woven mat, brow furrowed in grave sympathy, a slow regretful nod, the divan edge at frame side, in soft grey rain light",
    "framing": "medium shot",
@@ -280,12 +284,13 @@
      "rain and wind"
     ],
     "music": "drone"
-   }
+   },
+   "cut_at": 49.56
   },
   {
    "beats": [
-    20,
-    20
+    21,
+    22
    ],
    "subject": "a view over the crowded flat roofs and parapets of North Calcutta under low grey rain clouds, wet parapets glistening, houses pressed shoulder to shoulder to the far horizon, thin cooking smoke rising, every roof taken",
    "framing": "wide",
@@ -304,12 +309,13 @@
      "rain and wind"
     ],
     "music": "drone"
-   }
+   },
+   "cut_at": 55.43
   },
   {
    "beats": [
-    21,
-    22
+    23,
+    24
    ],
    "subject": "two moustached neighbours in white dhotis seated on a woven mat facing Kailas babu on his low divan, in soft grey rain light, all three in frame",
    "framing": "medium shot",
@@ -334,8 +340,8 @@
   },
   {
    "beats": [
-    23,
-    24
+    25,
+    27
    ],
    "subject": "Kailas babu's kind lined face in close-up, a closed-lip gentle smile, eyebrows lifted slightly, eyes glistening, gaze lowered, white moustache, in soft grey rain light from the doorway",
    "framing": "close-up",
@@ -363,8 +369,8 @@
   },
   {
    "beats": [
-    25,
-    26
+    28,
+    29
    ],
    "subject": "the open arched doorway of Kailas babu's small lodging, the doorways of the neighbouring houses crowding close across the narrow lane, in soft grey rain light",
    "framing": "medium shot",
@@ -383,12 +389,13 @@
      "rain and wind"
     ],
     "music": "drone"
-   }
+   },
+   "cut_at": 76.31
   },
   {
    "beats": [
-    27,
-    27
+    30,
+    30
    ],
    "subject": "the great shuttered mansion of Nayanjor in grey-green daylight, tall columns with peeling plaster, banyan roots creeping over its walls, an empty courtyard before it",
    "framing": "wide",
@@ -412,8 +419,8 @@
   },
   {
    "beats": [
-    28,
-    28
+    31,
+    31
    ],
    "subject": "Kailas babu seen from the side in the arched doorway of his lodging, one hand resting on the doorpost, gazing out at the rain-dark lane, in soft grey light",
    "framing": "medium shot",
@@ -460,6 +467,237 @@
  ],
  "peak": {
   "shot": 14,
-  "at": 68.8
+  "at": 71.9
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 5.725,
+   "text": "শুনিয়া ঠাকুর্দ্দা দ্বিরুক্তি না করিয়া ঈষৎ হাস্য করিতেন।",
+   "split": "pause",
+   "unit_key": "f01s010-001"
+  },
+  {
+   "start": 5.725,
+   "end": 8.031,
+   "text": "সকলে বিদায় লইবার কালে বৃদ্ধ",
+   "split": "pause",
+   "unit_key": "f01s010-002"
+  },
+  {
+   "start": 8.289,
+   "end": 10.209,
+   "text": "হঠাৎ বলিয়া উঠিতেন,",
+   "split": "position",
+   "unit_key": "f01s010-002"
+  },
+  {
+   "start": 10.897,
+   "end": 12.119,
+   "text": "সে যেন হল,",
+   "split": "pause",
+   "unit_key": "f01s010-002"
+  },
+  {
+   "start": 12.279,
+   "end": 14.627,
+   "text": "তোমরা কবে আমার এখানে খাবে বলদেখি ভাই?",
+   "split": "pause",
+   "unit_key": "f01s010-002"
+  },
+  {
+   "start": 15.466,
+   "end": 16.927,
+   "text": "অমনি সকলে",
+   "split": "pause",
+   "unit_key": "f01s010-003"
+  },
+  {
+   "start": 17.078,
+   "end": 17.214,
+   "text": "বলিত,",
+   "split": "position",
+   "unit_key": "f01s010-003"
+  },
+  {
+   "start": 17.746,
+   "end": 19.513,
+   "text": "সে একটা দিন ঠিক করে দেখা যাবে।",
+   "split": "pause",
+   "unit_key": "f01s010-003"
+  },
+  {
+   "start": 20.478,
+   "end": 22.474,
+   "text": "ঠাকুর্দ্দা মহাশয় বলিতেন,",
+   "split": "pause",
+   "unit_key": "f01s010-004"
+  },
+  {
+   "start": 22.918,
+   "end": 23.825,
+   "text": "সেই ভাল,",
+   "split": "pause",
+   "unit_key": "f01s010-004"
+  },
+  {
+   "start": 24.12,
+   "end": 26.576,
+   "text": "একটু বৃষ্টি পড়ুক, ঠাণ্ডা হোক্‌,",
+   "split": "pause",
+   "unit_key": "f01s010-004"
+  },
+  {
+   "start": 26.91,
+   "end": 29.796,
+   "text": "নইলে এ গরমে গুরু ভোজনটা কিছু নয়।",
+   "split": "pause",
+   "unit_key": "f01s010-004"
+  },
+  {
+   "start": 30.803,
+   "end": 32.367,
+   "text": "যখন বৃষ্টি পড়িত তখন",
+   "split": "pause",
+   "unit_key": "f01s010-005"
+  },
+  {
+   "start": 32.578,
+   "end": 35.998,
+   "text": "ঠাকুর্দ্দাকে কেহ তাঁহার প্রতিজ্ঞা স্মরণ",
+   "split": "position",
+   "unit_key": "f01s010-005"
+  },
+  {
+   "start": 36.482,
+   "end": 39.648,
+   "text": "করাইয়া দিত না— বরঞ্চ কথা উঠিলে সকলে বলিত,",
+   "split": "position",
+   "unit_key": "f01s010-005"
+  },
+  {
+   "start": 40.57,
+   "end": 42.892,
+   "text": "এই বৃষ্টি বাদলটা না ছাড়লে সুবিধে হচ্ছে না।",
+   "split": "pause",
+   "unit_key": "f01s010-005"
+  },
+  {
+   "start": 43.778,
+   "end": 45.864,
+   "text": "ক্ষুদ্র বাসাবাড়িতে বাস করাটা",
+   "split": "pause",
+   "unit_key": "f01s010-006"
+  },
+  {
+   "start": 46.084,
+   "end": 47.737,
+   "text": "তাঁহার পক্ষে ভাল দেখাইতেছে",
+   "split": "position",
+   "unit_key": "f01s010-006"
+  },
+  {
+   "start": 48.216,
+   "end": 49.556,
+   "text": "না এবং কষ্টও হইতেছে",
+   "split": "position",
+   "unit_key": "f01s010-006"
+  },
+  {
+   "start": 49.9,
+   "end": 54.457,
+   "text": "এ কথা তাঁহার বন্ধুবান্ধব সকলেই তাঁহার সমক্ষে স্বীকার করিত,",
+   "split": "position",
+   "unit_key": "f01s010-006"
+  },
+  {
+   "start": 54.457,
+   "end": 55.4191,
+   "text": "অথচ",
+   "split": "pause",
+   "unit_key": "f01s010-007"
+  },
+  {
+   "start": 55.5679,
+   "end": 59.765,
+   "text": "কলিকাতায় কিনিবার উপযুক্ত বাড়ি খুঁজিয়া পাওয়া যে কত কঠিন,",
+   "split": "position",
+   "unit_key": "f01s010-007"
+  },
+  {
+   "start": 60.02,
+   "end": 61.108,
+   "text": "সে বিষয়েও",
+   "split": "pause",
+   "unit_key": "f01s010-007"
+  },
+  {
+   "start": 61.381,
+   "end": 63.092,
+   "text": "কাহারও সন্দেহ ছিল না—",
+   "split": "position",
+   "unit_key": "f01s010-007"
+  },
+  {
+   "start": 63.092,
+   "end": 70.4674,
+   "text": "এমন কি আজ ছয় সাত বৎসর সন্ধান করিয়া ভাড়া লইবার মত একটা বড় বাড়ি পাড়ার কেহ দেখিতে",
+   "split": "pause",
+   "unit_key": "f01s010-008"
+  },
+  {
+   "start": 70.5424,
+   "end": 71.412,
+   "text": "পাইল না—",
+   "split": "position",
+   "unit_key": "f01s010-008"
+  },
+  {
+   "start": 72.347,
+   "end": 74.572,
+   "text": "অবশেষে ঠাকুর্দ্দা মশাই বলিতেন,",
+   "split": "pause",
+   "unit_key": "f01s010-008"
+  },
+  {
+   "start": 75.049,
+   "end": 76.297,
+   "text": "“তা হোক্‌ ভাই,",
+   "split": "pause",
+   "unit_key": "f01s010-009"
+  },
+  {
+   "start": 76.698,
+   "end": 78.202,
+   "text": "তোমাদের কাছাকাছি আছি",
+   "split": "pause",
+   "unit_key": "f01s010-009"
+  },
+  {
+   "start": 78.662,
+   "end": 79.63,
+   "text": "এই আমার সুখ,",
+   "split": "position",
+   "unit_key": "f01s010-009"
+  },
+  {
+   "start": 80.363,
+   "end": 82.47,
+   "text": "নয়নজোড়ে বড় বাড়ি ত পড়েই আছে",
+   "split": "pause",
+   "unit_key": "f01s010-009"
+  },
+  {
+   "start": 83.085,
+   "end": 84.565,
+   "text": "কিন্তু সেখানে কি মন টেঁকে?”",
+   "split": "position",
+   "unit_key": "f01s010-009"
+  }
+ ],
+ "length_s": 86.565,
+ "breath_min": {
+  "seconds": 0.07,
+  "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): to keep the Wan shot 13 within two clips: 'অথচ | কলিকাতায় কিনিবার উপযুক্ত বাড়ি' (shot 11 | 12; 55.419-55.568 s = 0.149 s at -30 dB, 55.423-55.522 s at -38 dB) and 'পাড়ার কেহ দেখিতে | পাইল না—' (shot 13 | 14; 70.467-70.542 s = 0.075 s at -30 dB, the closure before 'পাইল'): cut on the measured pauses 55.4191-55.5679 s, 70.4674-70.5424 s inside unpunctuated clauses, measured on voice/f01s010.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

@@ -100,7 +100,7 @@
   {
    "beats": [
     5,
-    5
+    6
    ],
    "subject": "a cut-glass and silver rose-water sprinkler, a small silver perfume box and a gold plate set together on a white cloth spread over the chouki, gleaming in warm window light",
    "framing": "medium shot",
@@ -121,8 +121,8 @@
   },
   {
    "beats": [
-    6,
-    6
+    7,
+    7
    ],
    "subject": "a silver albola hookah with its long coiled pipe standing on a brass tray, in warm window light",
    "framing": "close-up",
@@ -143,8 +143,8 @@
   },
   {
    "beats": [
-    7,
-    7
+    8,
+    8
    ],
    "subject": "a fine old cashmere shawl, a white silk jamajora coat and a folded white pagri turban laid side by side on the white-sheeted chouki, in warm window light",
    "framing": "medium shot",
@@ -165,7 +165,7 @@
   },
   {
    "beats": [
-    8,
+    9,
     9
    ],
    "subject": "Kailas babu, thin and upright, standing beside the shut brass-bound chest in the corner of his whitewashed room, one hand resting flat on its lid, looking down at it, in soft warm window light",
@@ -190,7 +190,7 @@
   {
    "beats": [
     10,
-    12
+    11
    ],
    "subject": "the brass-bound wooden chest with its lid thrown open against the whitewashed wall, a white silk jamajora coat and a cream cashmere shawl folded on top, one end of the shawl hanging over the brass rim, a gold plate and a silver sprinkler gleaming beside them, soft warm window light falling across it",
    "framing": "medium shot",
@@ -214,7 +214,7 @@
   },
   {
    "beats": [
-    13,
+    12,
     13
    ],
    "subject": "the white silk coat and the white shawl spread on the white-sheeted chouki, the silver hookah and the gold plate beside them, all in soft warm window light",
@@ -258,5 +258,110 @@
  "peak": {
   "shot": 9,
   "at": 40.0
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 7.467,
+   "text": "ভৃত্যাভাবে অনেক সময় ঘরের দ্বার রুদ্ধ করিয়া তিনি নিজের হস্তে অতিশয় পরিপাটি",
+   "split": "pause",
+   "unit_key": "f01s007-001"
+  },
+  {
+   "start": 7.625,
+   "end": 8.767,
+   "text": "করিয়া ধুতি",
+   "split": "position",
+   "unit_key": "f01s007-001"
+  },
+  {
+   "start": 9.273,
+   "end": 13.684,
+   "text": "কোঁচাইতেন এবং চাদর ও জামার আস্তিন বহুযত্নে ও পরিশ্রমে “গিলে”",
+   "split": "position",
+   "unit_key": "f01s007-001"
+  },
+  {
+   "start": 13.936,
+   "end": 15.33,
+   "text": "করিয়া রাখিতেন।",
+   "split": "position",
+   "unit_key": "f01s007-001"
+  },
+  {
+   "start": 16.18,
+   "end": 20.523,
+   "text": "তাঁহার বড় বড় জমিদারী ও বহুমূল্যের বিষয়সম্পত্তি লোপ পাইয়াছে,",
+   "split": "pause",
+   "unit_key": "f01s007-002"
+  },
+  {
+   "start": 21.086,
+   "end": 23.596,
+   "text": "কিন্তু একটি বহুমূল্য গোলাপপাশ,",
+   "split": "pause",
+   "unit_key": "f01s007-002"
+  },
+  {
+   "start": 24.054,
+   "end": 26.518,
+   "text": "আতরদান, একটি সোনার রেকাবী,",
+   "split": "pause",
+   "unit_key": "f01s007-002"
+  },
+  {
+   "start": 26.518,
+   "end": 28.258,
+   "text": "একটি রূপার আল্‌বোলা,",
+   "split": "pause",
+   "unit_key": "f01s007-003"
+  },
+  {
+   "start": 28.611,
+   "end": 32.387,
+   "text": "একটি বহুমূল্য শাল ও সেকেলে জামাযোড়া ও পাগড়ী",
+   "split": "pause",
+   "unit_key": "f01s007-003"
+  },
+  {
+   "start": 32.754,
+   "end": 37.108,
+   "text": "দারিদ্র্যের গ্রাস হইতে বহুচেষ্টায় তিনি রক্ষা করিয়াছিলেন।",
+   "split": "position",
+   "unit_key": "f01s007-003"
+  },
+  {
+   "start": 37.108,
+   "end": 39.952,
+   "text": "কোন একটা উপলক্ষ উপস্থিত হইলে এই",
+   "split": "pause",
+   "unit_key": "f01s007-004"
+  },
+  {
+   "start": 40.197,
+   "end": 41.4332,
+   "text": "গুলি বাহির হইত",
+   "split": "position",
+   "unit_key": "f01s007-004"
+  },
+  {
+   "start": 41.5365,
+   "end": 44.247,
+   "text": "এবং নয়নজোড়ের জগদ্বিখ্যাত বাবুদের",
+   "split": "position",
+   "unit_key": "f01s007-004"
+  },
+  {
+   "start": 44.411,
+   "end": 45.773,
+   "text": "গৌরব রক্ষা হইত।",
+   "split": "position",
+   "unit_key": "f01s007-004"
+  }
+ ],
+ "length_s": 47.773,
+ "breath_min": {
+  "seconds": 0.1,
+  "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): for the cut 'এই গুলি বাহির হইত | এবং নয়নজোড়ের জগদ্বিখ্যাত বাবুদের গৌরব রক্ষা হইত' between shot 9 (the open chest, the peak) and shot 10 (the treasures on the chouki), the 14 Dec take's only measured gap there being 41.433-41.537 s (0.103 s at -30 dB; none at -38 dB); R1 and R3 allow no other cut: cut on the measured pauses 41.4332-41.5365 s inside unpunctuated clauses, measured on voice/f01s007.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

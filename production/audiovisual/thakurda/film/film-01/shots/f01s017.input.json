@@ -34,7 +34,7 @@
   {
    "beats": [
     1,
-    1
+    2
    ],
    "subject": "the narrator alone at his barred window at dusk, looking next door at the lamp-lit window of Kailas babu's lodging",
    "framing": "medium shot",
@@ -57,8 +57,8 @@
   },
   {
    "beats": [
-    2,
-    2
+    3,
+    3
    ],
    "subject": "the narrator sitting composed in a cane chair with a book, the dutiful good son, his jaw still tight",
    "framing": "medium wide",
@@ -81,8 +81,8 @@
   },
   {
    "beats": [
-    3,
-    3
+    4,
+    4
    ],
    "subject": "a fork of lightning over the flat roofs and parapets of North Calcutta under a monsoon sky",
    "framing": "wide",
@@ -105,8 +105,8 @@
   },
   {
    "beats": [
-    4,
-    4
+    5,
+    7
    ],
    "subject": "the narrator's face half in lamplight, a sly sparkle of mischief rising in his eyes",
    "framing": "close-up",
@@ -128,8 +128,8 @@
   },
   {
    "beats": [
-    5,
-    5
+    8,
+    8
    ],
    "subject": "Kailas babu at his arched doorway next door, small and gentle, greeting a neighbour with folded hands",
    "framing": "wide",
@@ -152,8 +152,8 @@
   },
   {
    "beats": [
-    6,
-    6
+    9,
+    9
    ],
    "subject": "the narrator's face still, a restrained half-smile as he reflects he could never merely torment the old man",
    "framing": "close-up",
@@ -180,8 +180,8 @@
   },
   {
    "beats": [
-    7,
-    7
+    10,
+    11
    ],
    "subject": "the narrator at his teak desk by lamplight, a sly grin dawning as he dips a pen and begins to write out his plan",
    "framing": "medium shot",
@@ -210,5 +210,96 @@
  "peak": {
   "shot": 8,
   "at": 28.0
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 3.3,
+   "text": "শুনিয়া আমার বড় রাগ হইল।",
+   "split": "pause",
+   "unit_key": "f01s017-001"
+  },
+  {
+   "start": 3.3,
+   "end": 4.835,
+   "text": "সে রাগ অনেক দিন",
+   "split": "pause",
+   "unit_key": "f01s017-002"
+  },
+  {
+   "start": 4.985,
+   "end": 7.194,
+   "text": "পর্যন্ত আমার মনের মধ্যে ছিল—",
+   "split": "position",
+   "unit_key": "f01s017-002"
+  },
+  {
+   "start": 8.058,
+   "end": 11.27,
+   "text": "কেবল ভাল ছেলে বলিয়াই চুপচাপ করিয়াছিলাম।",
+   "split": "pause",
+   "unit_key": "f01s017-002"
+  },
+  {
+   "start": 11.27,
+   "end": 14.178,
+   "text": "যেমন বজ্রের সঙ্গে বিদ্যুৎ থাকে,",
+   "split": "pause",
+   "unit_key": "f01s017-003"
+  },
+  {
+   "start": 14.502,
+   "end": 14.532,
+   "text": "তেমনি",
+   "split": "pause",
+   "unit_key": "f01s017-003"
+  },
+  {
+   "start": 14.692,
+   "end": 18.007,
+   "text": "আমার চরিত্রে রাগের সঙ্গে সঙ্গে একটা",
+   "split": "position",
+   "unit_key": "f01s017-003"
+  },
+  {
+   "start": 18.19,
+   "end": 20.205,
+   "text": "কৌতুকপ্রিয়তা জড়িত ছিল।",
+   "split": "position",
+   "unit_key": "f01s017-003"
+  },
+  {
+   "start": 20.205,
+   "end": 23.3384,
+   "text": "বৃদ্ধকে শুদ্ধমাত্র নিপীড়ন করা আমার",
+   "split": "pause",
+   "unit_key": "f01s017-004"
+  },
+  {
+   "start": 23.5084,
+   "end": 25.07,
+   "text": "দ্বারা সম্ভব হইত না—",
+   "split": "position",
+   "unit_key": "f01s017-004"
+  },
+  {
+   "start": 25.659,
+   "end": 30.643,
+   "text": "কিন্তু একদিন হঠাৎ এমন একটা কৌতুকাবহ প্ল্যান্ মাথায় উদয় হইল, যে,",
+   "split": "pause",
+   "unit_key": "f01s017-004"
+  },
+  {
+   "start": 30.899,
+   "end": 34.85,
+   "text": "সেটা কাজে খাটাইবার প্রলোভন সম্বরণ করিতে পারিলাম না।",
+   "split": "pause",
+   "unit_key": "f01s017-004"
+  }
+ ],
+ "length_s": 36.85,
+ "breath_min": {
+  "seconds": 0.13,
+  "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): for the cut 'বৃদ্ধকে শুদ্ধমাত্র নিপীড়ন করা আমার | দ্বারা সম্ভব হইত না' between shot 6 (Kailas babu at his door) and shot 7 (the narrator's restrained half-smile), inside the 14 Dec take's one pause in that clause (23.34-23.67 s; measured gaps 23.338-23.508 and 23.530-23.671 s at -30 dB, 23.536-23.671 s = 0.134 s at -38 dB); the old cut 'শুদ্ধমাত্র | নিপীড়ন' has no measured pause in this take (its 0.05 s dips are stop closures inside words): cut on the measured pauses 23.3384-23.5084 s inside unpunctuated clauses, measured on voice/f01s017.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

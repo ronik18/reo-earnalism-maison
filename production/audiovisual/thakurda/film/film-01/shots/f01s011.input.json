@@ -168,7 +168,7 @@
   {
    "beats": [
     7,
-    8
+    7
    ],
    "subject": "a young man's fingers lifted mid-tap above a teak desk, a cream panjabi cuff, beside a brass inkstand, in clear daylight",
    "framing": "close-up",
@@ -194,8 +194,8 @@
   },
   {
    "beats": [
-    9,
-    9
+    8,
+    8
    ],
    "subject": "a brass balance tilted hard on a teak desk, the left pan sunk low holding one small clay pot, the right pan raised high holding a coil of iron chain, in clear daylight",
    "framing": "medium shot",
@@ -218,8 +218,8 @@
   },
   {
    "beats": [
-    10,
-    11
+    9,
+    10
    ],
    "subject": "Kailas babu listening with sharp thoughtful eyes, brow slightly furrowed, head tilted attentively, in warm daylight",
    "framing": "close-up",
@@ -244,7 +244,7 @@
   },
   {
    "beats": [
-    12,
+    11,
     12
    ],
    "subject": "three moustached neighbours bending earnestly toward seated Kailas babu, who raises one thoughtful finger to give his counsel, in warm daylight",
@@ -272,7 +272,7 @@
   {
    "beats": [
     13,
-    14
+    13
    ],
    "subject": "Kailas babu standing with his chin high and one arm swept wide, palm up, three moustached neighbours listening politely, in warm daylight",
    "framing": "medium shot",
@@ -299,8 +299,8 @@
   },
   {
    "beats": [
-    15,
-    15
+    14,
+    14
    ],
    "subject": "the old brass-bound wooden chest standing open in the swept whitewashed room, the lid thrown back, a cut-glass rose-water sprinkler and a small silver perfume box resting on folded white cloth inside, in warm daylight",
    "framing": "close-up",
@@ -323,8 +323,8 @@
   },
   {
    "beats": [
-    16,
-    16
+    15,
+    15
    ],
    "subject": "three moustached neighbours in white dhotis sitting in a row with fond closed-lip amused smiles, eyes twinkling, in warm daylight",
    "framing": "medium shot",
@@ -349,8 +349,8 @@
   },
   {
    "beats": [
-    17,
-    17
+    16,
+    16
    ],
    "subject": "a moustached neighbour's face in close-up, lips pressed tight, eyes wide and politely blank, in warm daylight",
    "framing": "close-up",
@@ -375,8 +375,8 @@
   },
   {
    "beats": [
-    18,
-    18
+    17,
+    17
    ],
    "subject": "a gigantic stretched dark shadow of a thin upright figure thrown up a plain whitewashed wall to the ceiling by a low shaft of golden afternoon sun from an open doorway, the bare floor below empty",
    "framing": "medium shot",
@@ -400,8 +400,8 @@
   },
   {
    "beats": [
-    19,
-    19
+    18,
+    18
    ],
    "subject": "Kailas babu seated on his low divan at right, one moustached neighbour seated cross-legged on a mat at left facing him with a clear gap between them, both men's hands resting on their knees, both in frame, warm afternoon daylight",
    "framing": "medium shot",
@@ -429,8 +429,8 @@
   },
   {
    "beats": [
-    20,
-    21
+    19,
+    20
    ],
    "subject": "Kailas babu's face in close-up, eyes shining, a wide childlike smile, eyebrows lifted, in warm daylight",
    "framing": "close-up",
@@ -455,8 +455,8 @@
   },
   {
    "beats": [
-    22,
-    22
+    21,
+    21
    ],
    "subject": "Kailas babu dozing upright against a bolster on his divan, head tilted, hands folded on his stomach, a faint smile, afternoon sun on the red floor",
    "framing": "medium shot",
@@ -481,8 +481,8 @@
   },
   {
    "beats": [
-    23,
-    23
+    22,
+    22
    ],
    "subject": "the narrator, a handsome young Bengali gentleman, seen from behind at his barred window with arms folded, looking across at the window of Kailas babu's lodging next door, in warm afternoon daylight",
    "framing": "medium shot",
@@ -531,5 +531,173 @@
  "peak": {
   "shot": 16,
   "at": 70.0
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 5.866,
+   "text": "আমার বিশ্বাস, ঠাকুর্দ্দাও জানিতেন যে, সকলে তাঁহার অবস্থা জানে,",
+   "split": "pause",
+   "unit_key": "f01s011-001"
+  },
+  {
+   "start": 5.866,
+   "end": 10.916,
+   "text": "এবং যখন তিনি ভূতপূর্ব্ব নয়নজোড়কে বর্ত্তমান বলিয়া ভান",
+   "split": "pause",
+   "unit_key": "f01s011-002"
+  },
+  {
+   "start": 11.235,
+   "end": 13.761,
+   "text": "করিতেন এবং অন্য সকলেও তাহাতে যোগ",
+   "split": "position",
+   "unit_key": "f01s011-002"
+  },
+  {
+   "start": 14.508,
+   "end": 18.465,
+   "text": "দিত তখন তিনি মনে মনে বুঝিতেন যে, পরস্পরের এই ছলনা",
+   "split": "position",
+   "unit_key": "f01s011-002"
+  },
+  {
+   "start": 18.859,
+   "end": 20.259,
+   "text": "কেবল পরস্পরের প্রতি",
+   "split": "position",
+   "unit_key": "f01s011-002"
+  },
+  {
+   "start": 20.556,
+   "end": 21.666,
+   "text": "সৌহার্দ্দ্যবশতঃ।",
+   "split": "position",
+   "unit_key": "f01s011-002"
+  },
+  {
+   "start": 22.572,
+   "end": 25.066,
+   "text": "কিন্তু আমার বিষম বিরক্তি বোধ হইত।",
+   "split": "pause",
+   "unit_key": "f01s011-003"
+  },
+  {
+   "start": 25.066,
+   "end": 29.861,
+   "text": "অল্প বয়সে পরের নিরীহ গর্ব্বও দমন করিতে ইচ্ছা করে এবং সহস্র",
+   "split": "pause",
+   "unit_key": "f01s011-004"
+  },
+  {
+   "start": 30.348,
+   "end": 35.786,
+   "text": "গুরুতর অপরাধের তুলনায় নির্ব্বুদ্ধিতাই সর্বাপেক্ষা অসহ্য বোধ হয়।",
+   "split": "position",
+   "unit_key": "f01s011-004"
+  },
+  {
+   "start": 35.786,
+   "end": 36.94,
+   "text": "কৈলাস বাবু ঠিক নির্ব্বোধ",
+   "split": "pause",
+   "unit_key": "f01s011-005"
+  },
+  {
+   "start": 38.324,
+   "end": 40.188,
+   "text": "ছিলেন না, কাজে কর্ম্মে",
+   "split": "position",
+   "unit_key": "f01s011-005"
+  },
+  {
+   "start": 40.763,
+   "end": 41.994,
+   "text": "তাঁহার সহায়তা এবং",
+   "split": "position",
+   "unit_key": "f01s011-005"
+  },
+  {
+   "start": 42.145,
+   "end": 45.126,
+   "text": "পরামর্শ সকলেই প্রার্থনীয় জ্ঞান করিত।",
+   "split": "position",
+   "unit_key": "f01s011-005"
+  },
+  {
+   "start": 45.126,
+   "end": 46.616,
+   "text": "কিন্তু নয়নজোড়ের গৌরব",
+   "split": "pause",
+   "unit_key": "f01s011-006"
+  },
+  {
+   "start": 47.744,
+   "end": 52.826,
+   "text": "প্রকাশ সম্বন্ধে তাঁহার কিছুমাত্র কাণ্ডজ্ঞান ছিল না!",
+   "split": "position",
+   "unit_key": "f01s011-006"
+  },
+  {
+   "start": 52.826,
+   "end": 56.9088,
+   "text": "সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন",
+   "split": "pause",
+   "unit_key": "f01s011-007"
+  },
+  {
+   "start": 57.076,
+   "end": 60.51,
+   "text": "অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি",
+   "split": "position",
+   "unit_key": "f01s011-007"
+  },
+  {
+   "start": 60.686,
+   "end": 64.121,
+   "text": "আপনার কথার পরিমাণ রক্ষা করিতে পারিতেন না।",
+   "split": "position",
+   "unit_key": "f01s011-007"
+  },
+  {
+   "start": 64.908,
+   "end": 72.544,
+   "text": "অন্য লোকেও যখন আমোদ করিয়া অথবা তাঁহাকে সন্তুষ্ট করিবার জন্য নয়নজোড়ের কীর্ত্তি কলাপ সম্বন্ধে বিপরীত মাত্রায়",
+   "split": "pause",
+   "unit_key": "f01s011-008"
+  },
+  {
+   "start": 72.708,
+   "end": 74.174,
+   "text": "অত্যুক্তি প্রয়োগ করিত,",
+   "split": "position",
+   "unit_key": "f01s011-008"
+  },
+  {
+   "start": 74.174,
+   "end": 76.671,
+   "text": "তিনি অকাতরে সমস্ত গ্রহণ করিতেন",
+   "split": "pause",
+   "unit_key": "f01s011-009"
+  },
+  {
+   "start": 76.936,
+   "end": 79.546,
+   "text": "এবং স্বপ্নেও সন্দেহ করিতেন না যে,",
+   "split": "position",
+   "unit_key": "f01s011-009"
+  },
+  {
+   "start": 79.707,
+   "end": 84.004,
+   "text": "অন্য কেহ এ সকল কথা লেশমাত্র অবিশ্বাস করিতে পারে।",
+   "split": "pause",
+   "unit_key": "f01s011-009"
+  }
+ ],
+ "length_s": 86.004,
+ "breath_min": {
+  "seconds": 0.11,
+  "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): for the cut 'সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন | অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি' between shot 13 (the fond neighbours) and shot 14 (the neighbour holding back), inside the 14 Dec take's one pause in that clause (56.67-57.08 s; measured gaps 56.674-56.819 and 56.909-57.076 s at -30 dB, 56.960-57.074 s = 0.114 s at -38 dB): cut on the measured pauses 56.9088-57.076 s inside unpunctuated clauses, measured on voice/f01s011.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

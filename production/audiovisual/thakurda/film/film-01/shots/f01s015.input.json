@@ -315,5 +315,152 @@
  "peak": {
   "shot": 8,
   "at": 36.8
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 3.285,
+   "text": "কি জানি জন্মিতে পারে মম সমতুল,",
+   "split": "pause",
+   "unit_key": "f01s015-001"
+  },
+  {
+   "start": 3.522,
+   "end": 5.092,
+   "text": "অসীম সময় আছে,",
+   "split": "pause",
+   "unit_key": "f01s015-001"
+  },
+  {
+   "start": 5.249,
+   "end": 6.63,
+   "text": "বসুধা বিপুল।",
+   "split": "pause",
+   "unit_key": "f01s015-001"
+  },
+  {
+   "start": 6.63,
+   "end": 9.873,
+   "text": "কিন্তু বর্ত্তমান কালে এবং ক্ষুদ্র বঙ্গদেশে",
+   "split": "pause",
+   "unit_key": "f01s015-002"
+  },
+  {
+   "start": 10.221,
+   "end": 13.006,
+   "text": "সেই অসম্ভব দুর্লভ পদার্থ জন্মিয়াছে",
+   "split": "position",
+   "unit_key": "f01s015-002"
+  },
+  {
+   "start": 13.238,
+   "end": 14.25,
+   "text": "কি না সন্দেহ।",
+   "split": "position",
+   "unit_key": "f01s015-002"
+  },
+  {
+   "start": 14.25,
+   "end": 22.713,
+   "text": "কন্যাদায়গ্রস্তগণ প্রতিনিয়ত নানা ছলে আমার স্তবস্তুতি এবং বিবিধোপচারে আমার পূজা করিতে",
+   "split": "pause",
+   "unit_key": "f01s015-003"
+  },
+  {
+   "start": 23.211,
+   "end": 23.555,
+   "text": "লাগিল।",
+   "split": "position",
+   "unit_key": "f01s015-003"
+  },
+  {
+   "start": 23.555,
+   "end": 25.843,
+   "text": "কন্যা পছন্দ হউক বা না হউক,",
+   "split": "pause",
+   "unit_key": "f01s015-004"
+  },
+  {
+   "start": 26.239,
+   "end": 26.944,
+   "text": "এই পূজা আমার",
+   "split": "pause",
+   "unit_key": "f01s015-004"
+  },
+  {
+   "start": 27.165,
+   "end": 28.29,
+   "text": "মন্দ লাগিল না।",
+   "split": "position",
+   "unit_key": "f01s015-004"
+  },
+  {
+   "start": 29.111,
+   "end": 30.281,
+   "text": "ভাল ছেলে বলিয়া,",
+   "split": "pause",
+   "unit_key": "f01s015-005"
+  },
+  {
+   "start": 30.485,
+   "end": 30.659,
+   "text": "কন্যার",
+   "split": "pause",
+   "unit_key": "f01s015-005"
+  },
+  {
+   "start": 30.848,
+   "end": 32.6981,
+   "text": "পিতৃগণের এই পূজা আমার",
+   "split": "position",
+   "unit_key": "f01s015-005"
+  },
+  {
+   "start": 32.8012,
+   "end": 35.041,
+   "text": "উচিতপ্রাপ্য স্থির করিয়াছিলাম।",
+   "split": "position",
+   "unit_key": "f01s015-005"
+  },
+  {
+   "start": 35.041,
+   "end": 37.6387,
+   "text": "শাস্ত্রে পড়া যায়, দেবতা বর",
+   "split": "pause",
+   "unit_key": "f01s015-006"
+  },
+  {
+   "start": 37.876,
+   "end": 41.5336,
+   "text": "দিন্ আর না দিন্‌, যথাবিধি পূজা না পাইলে",
+   "split": "position",
+   "unit_key": "f01s015-006"
+  },
+  {
+   "start": 41.7128,
+   "end": 43.831,
+   "text": "বিষম ক্রুদ্ধ হইয়া উঠেন।",
+   "split": "position",
+   "unit_key": "f01s015-006"
+  },
+  {
+   "start": 43.831,
+   "end": 45.879,
+   "text": "নিয়মিত পূজা পাইয়া আমারও",
+   "split": "pause",
+   "unit_key": "f01s015-007"
+  },
+  {
+   "start": 46.031,
+   "end": 49.431,
+   "text": "মনে সেইরূপ অত্যুচ্চ দেবভাব জন্মিয়াছিল।",
+   "split": "position",
+   "unit_key": "f01s015-007"
+  }
+ ],
+ "length_s": 51.431,
+ "breath_min": {
+  "seconds": 0.1,
+  "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): for three cuts the 14 Dec take runs together: 'কন্যার পিতৃগণের এই পূজা আমার | উচিতপ্রাপ্য স্থির করিয়াছিলাম' (shot 7 | 8; pause 32.49-32.80 s, measured gap 32.698-32.801 s = 0.103 s at -30 dB), 'শাস্ত্রে পড়া যায়, দেবতা বর | দিন্ আর না দিন্‌' (shot 8, the peak | 9; 37.639-37.876 s = 0.237 s at -30 dB, 37.769-37.873 s at -38 dB) and 'যথাবিধি পূজা না পাইলে | বিষম ক্রুদ্ধ হইয়া উঠেন' (shot 9 | 10; 41.534-41.713 s = 0.179 s at -30 dB, 41.619-41.706 s at -38 dB): cut on the measured pauses 32.6981-32.8012 s, 37.6387-37.876 s, 41.5336-41.7128 s inside unpunctuated clauses, measured on voice/f01s015.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }
