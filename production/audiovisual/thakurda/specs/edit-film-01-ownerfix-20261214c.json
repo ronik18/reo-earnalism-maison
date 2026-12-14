@@ -1,0 +1,29 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s019-11",
+   "source": {"job": "stills-ed96d9b7-c3of4", "file": "f01s019-11--c1.png"},
+   "refs": [{"job": "edit-thakurda-ownerfix-20261212", "file": "f01s005-4--c1.png"}],
+   "instruction": "Give the smiling old man the head of the man in the reference picture: a smooth bald crown, short neat white hair only at the sides above the ears drawn with one clean continuous ink outline, a full white moustache, and a clean-shaven chin with no beard; keep his face, his proud gentle smile, his eyes and eyebrows, his ears, his cream buttoned kurta, his pose, the whitewashed room, the framed picture, the shelf, the clay pot, the table, the orange blind and the warm light exactly as they are",
+   "negative": "beard, goatee, chin hair, missing moustache, sketchy hair, broken outline, faded hair edge, hair dissolving into the wall, stray hair strokes, full head of hair, extra ear, distorted face, crossed eyes, text, letters, watermark, signature",
+   "seed": 61646, "candidates": 3, "steps": 40, "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-6",
+   "source": {"job": "stills-ed96d9b7-c3of4", "file": "f01s020-6--c1-1.png"},
+   "refs": [],
+   "instruction": "Remove the small third horse head in the middle between the two big horses, so the green carriage hood and the dark carriage body show plainly there; remove the red turban from the head of the right horse so that horse has bare ears and a plain forehead like the left horse; exactly two bay horses in harness remain, side by side in front of the carriage; keep both big horses, their faces, blazes, harness and legs, the carriage, its wheel, the arched gateway, the doors and the warm light exactly as they are",
+   "negative": "third horse, extra horse, extra horse head, three horses, turban on a horse, hat on a horse, cloth on a horse head, extra ears, merged horses, distorted horse, text, letters, watermark, signature",
+   "seed": 61647, "candidates": 3, "steps": 40, "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-8",
+   "source": {"job": "stills-ed96d9b7-c3of4", "file": "f01s020-8--c1-2.png"},
+   "refs": [],
+   "instruction": "Remove the raised arm and the open hand stretched out to the left, so the man seen from behind has both arms hanging down naturally at his sides inside his long white tunic, both sleeves joined cleanly to his shoulders; the dark doorway, the open door with its lattice and the wall show plainly where the arm was; keep his red turban, his black hair and moustache, his white tunic, the carved arch, the bright sunlit lane, the framed pictures and the light exactly as they are",
+   "negative": "raised arm, outstretched hand, floating hand, arm detached from shoulder, extra arm, extra hand, extra fingers, sleeve without arm, distorted shoulder, text, letters, watermark, signature",
+   "seed": 61648, "candidates": 3, "steps": 40, "true_cfg_scale": 4.0
+  }
+ ]
+}
