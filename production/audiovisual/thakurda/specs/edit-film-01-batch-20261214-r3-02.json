@@ -1,0 +1,70 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s019-1",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-02",
+    "file": "f01s019-1--c2.png"
+   },
+   "instruction": "Change only Kailas babu's hands and eyebrows: both of his hands are folded together and hidden inside the ends of his white chadar at his lap, no fingers or hands visible; make his two eyebrows white instead of black; keep his bald head with the white fringe, white moustache, clean chin, the narrator, both faces, the room and the light. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, extra hand, extra fingers, fused fingers, missing fingers, mitten hand, two thumbs, floating hand, fingerless hands, hand shapes, crown, king's crown, tiara, hat, visible fingers, black eyebrows",
+   "seed": 62790,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s021-6",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-04",
+    "file": "f01s021-6--c3.png"
+   },
+   "instruction": "Change only his jaw and chin: remove the white beard rim along both jaw lines and under the chin, so his chin and jaw are smooth clean-shaven bare skin the same warm brown as his cheeks; keep his full white moustache, white pagri, white eyebrows, smile, both hands and the coins; keep the room and the light at the same brightness as they are now. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, bare head without the pagri, coloured turban, crown, king's crown, tiara, beard rim, chinstrap beard, brighter light, paler skin",
+   "seed": 62900,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s021-8",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-04",
+    "file": "f01s021-8--c1.png"
+   },
+   "instruction": "Change only two things: remove the white tuft of hair below and behind his ear lobe, so the short white hair stops at ear level with bare skin and the cloth behind it; and make his grey head cloth a clean white folded pagri; keep his face, eyes, white eyebrows, white moustache, clean-shaven chin, the window and the light. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, missing pagri, bare head, crown, king's crown, tiara, tuft below the ear, hair below the ear, grey head cloth",
+   "seed": 62910,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s021-10",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-04",
+    "file": "f01s021-10--c2.png"
+   },
+   "instruction": "Change his face and coat only: give his face the deep lines of a gentle man of seventy (forehead lines, crow's feet, deep folds from nose to mouth, slightly hollow cheeks), his skin the warm darker brown it had before, and a faint sheepish small smile with his head lowered; make his grey-lilac coat white; keep his white pagri, white eyebrows, white moustache, clean-shaven chin, his pose, the room and the light, and change nothing else.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, missing pagri, bare head, crown, king's crown, tiara, young face, smooth face, middle-aged face, pale skin, grey coat, lilac coat",
+   "seed": 62920,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s022-6",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-04",
+    "file": "f01s022-6--c2.png"
+   },
+   "instruction": "Change only the old man on the right: remove the red tilak so his forehead is plain skin, and lift his eyes open to look sideways at the man on the left, with his gentle smile; keep his pagri, white eyebrows, full white moustache, clean-shaven chin and joined palms; keep the man on the left exactly as he is, and the room and the light. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, missing pagri, bare head, missing tilak, full white beard, crown, king's crown, tiara, red mark on the forehead, closed eyes, lowered eyes",
+   "seed": 62940,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "gpu": "L40S+A100-80GB+H100-80GB",
+  "inputs": {
+    "bytes": 3501,
+    "key": "media/sha256/0e/0e0c6abaea0ab8f364080ce173b23aeac8041a0204a9bfc22a394ddace812f91.zip",
+    "sha256": "0e0c6abaea0ab8f364080ce173b23aeac8041a0204a9bfc22a394ddace812f91"
+  },
+  "job_id": "stills-thakurda-batch20261214-f01s028-11-r2",
+  "pending_run_id": "stills-thakurda-batch20261214-f01s028-11-r2#1",
+  "r2_prefix": "gpu-jobs/thakurda/stills-thakurda-batch20261214-f01s028-11-r2/run-1/",
+  "requested_at": "2026-12-14T14:19:50+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "requested",
+  "title_root": "production/audiovisual/thakurda",
+  "worst_case_usd": 5.283758
+}

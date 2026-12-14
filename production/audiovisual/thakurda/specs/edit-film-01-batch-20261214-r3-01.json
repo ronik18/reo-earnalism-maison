@@ -1,0 +1,70 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s016-11",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-01",
+    "file": "f01s016-11--c3.png"
+   },
+   "instruction": "Change only the hair behind his jaw: remove the white hair that hangs behind both jaw lines and below the ears, so the short white fringe stops at ear level and his neck and jaw show bare skin and the dark wall behind; his head stays canon: smooth bald top of the head with a short white fringe at the sides and back only, stopping at ear level; white eyebrows, a full white moustache and a clean-shaven chin and jaw. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "hand, fingers, walking stick, cane, pole, staff, floating hand, detached hand, extra fingers, deformed hand, text, letters, watermark, signature, beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, fused fingers, missing fingers, thin grey moustache over a beard, scarf round the neck, toothy grin, paler skin, crown, king's crown, tiara, hat, hair below the ear, hair along the jaw, sideburns",
+   "seed": 62720,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-10",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-02",
+    "file": "f01s019-10--c3.png"
+   },
+   "instruction": "Change only his near eye: the soft white glow beside the near iris becomes the same even off-white tone as the rest of the white of the eye, with no glow, haze or speckle; keep the one small round catch-light dot in the iris, the iris, the eyelids and the lashes. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, crown, king's crown, tiara, hat, glowing eye, white haze, speckles in the eye, extra catch-lights",
+   "seed": 62820,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-9",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-01",
+    "file": "f01s018-9--c1.png"
+   },
+   "instruction": "Change two things. First the deputy with the spectacles: remove his grey moustache so his upper lip is bare skin, and close his black chapkan coat, buttoned up to the collar, so no white kurta shows on his chest; keep his spectacles, smile, side hair and his hand on the cane. Second Kailas babu: his head becomes canon, a smooth bald top of the head with a short white fringe at the sides and back only, stopping at ear level; white eyebrows, a full white moustache and a clean-shaven chin and jaw, and his palms stay joined. Keep both men's skin tones and expressions, the lane and the light exactly as they are, and change nothing else.",
+   "negative": "floating cane, cane in the air, beard, goatee, chin beard, stubble, missing moustache, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature, black beard, black cap, waistcoat, cream shirt, two canes, cane without a hand, missing fingers, copy of another picture, different room, different person, crown, king's crown, tiara, hat, moustache on the deputy, open coat, white kurta on the chest, full head of hair on the old man",
+   "seed": 62750,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-11",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-01",
+    "file": "f01s018-11--c3.png"
+   },
+   "instruction": "Change only Kailas babu's head: remove the khaki cap so the top of his head is smooth bare skin with a short white fringe at the sides and back only, stopping at ear level, and make his eyebrows white; keep his full white moustache, clean-shaven chin, eyes, kurta and the sunlit lane softly blurred behind him. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, modern shirt, blue shirt, trousers, walking man, passer-by, crowd, crown, king's crown, tiara, hat, cap, khaki cap, black eyebrows, hair on top of the head",
+   "seed": 62770,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-13",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-r2-02",
+    "file": "f01s018-13--c1.png"
+   },
+   "instruction": "Change only Kailas babu's hair: the full white hair on top of his head becomes smooth bald bare skin, with a short white fringe at the sides and back only, stopping at ear level, no tuft below the ear; keep his white eyebrows, full white moustache, clean-shaven chin, eyes, shawl, the doorway and the empty lane. Keep his skin tone, his expression and his face exactly as they are, and change nothing else in the picture.",
+   "negative": "bare arm, detached arm, hand on door frame, arm from frame edge, beard, goatee, chin beard, stubble, missing moustache, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, modern shirt, yellow shirt, trousers, passer-by, crowd, crown, king's crown, tiara, hat, full head of hair, hair on top of the head, tuft below the ear",
+   "seed": 62780,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}
