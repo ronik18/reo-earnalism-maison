@@ -1,0 +1,177 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-soldier-y1962",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, an Indian soldier of the early nineteen-sixties in a woollen greatcoat and knitted cap, a bolt-action rifle slung, heavy boots",
+      "seed": 140101,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-soldier-y1948",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, an Indian soldier in mid-century kit and a greatcoat, a rifle slung",
+      "seed": 140102,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-soldier-unhelmet",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, an Indian soldier in a pale blue helmet, a rifle slung",
+      "seed": 140103,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-fighter-y1947",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, an armed tribal fighter of 1947 with a rifle",
+      "seed": 140104,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-troops-far",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, a soldier of a marching column in a padded winter coat with a pack on his back",
+      "seed": 140105,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-koreasoldier-padded",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, a soldier of the Korean War in a padded winter coat and cap",
+      "seed": 140106,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-delegate-default",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, a delegate of a mid-century assembly in a dark suit",
+      "seed": 140107,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-member-default",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, a member of India's Constituent Assembly in a white cap and pale coat",
+      "seed": 140108,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-crowd-default",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, one of a far-off crowd, a figure in a white cap and coat",
+      "seed": 140109,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-refugee-y1947",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, a refugee of 1947 walking with a cloth bundle",
+      "seed": 140110,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-guard-ceremonial",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, a palace guard of a princely state in a ceremonial turban",
+      "seed": 140111,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-trader-wool",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, a Himalayan trader in heavy wool robes",
+      "seed": 140112,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-rider-wool",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, a rider wrapped in heavy wool",
+      "seed": 140113,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-storyteller-default",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, an old storyteller in a plain woollen shawl and pale cap seated on a stone ledge",
+      "seed": 140114,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-villager-default",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, a mid-century Indian villager standing in a queue",
+      "seed": 140115,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-bullock-cart",
+      "prompt": "An animal reference sheet: the same animal shown three times side by side, front view, three-quarter view and side view, standing on a plain pale ground, a bullock of the Indian plains yoked to a wooden cart",
+      "seed": 140116,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-yak-pack",
+      "prompt": "An animal reference sheet: the same animal shown three times side by side, front view, three-quarter view and side view, standing on a plain pale ground, a Himalayan yak laden with wool bales and salt sacks",
+      "seed": 140117,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-mule-pack",
+      "prompt": "An animal reference sheet: the same animal shown three times side by side, front view, three-quarter view and side view, standing on a plain pale ground, a pack mule with supply loads",
+      "seed": 140118,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-pigeon-default",
+      "prompt": "An animal reference sheet: the same animal shown three times side by side, front view, three-quarter view and side view, standing on a plain pale ground, a pigeon",
+      "seed": 140119,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    }
+  ]
+}

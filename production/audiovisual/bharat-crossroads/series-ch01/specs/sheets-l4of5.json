@@ -1,0 +1,42 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-rider-wool",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, a rider wrapped in heavy wool",
+      "seed": 140113,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-storyteller-default",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, an old storyteller in a plain woollen shawl and pale cap seated on a stone ledge",
+      "seed": 140114,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-villager-default",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, a mid-century Indian villager standing in a queue",
+      "seed": 140115,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-bullock-cart",
+      "prompt": "An animal reference sheet: the same animal shown three times side by side, front view, three-quarter view and side view, standing on a plain pale ground, a bullock of the Indian plains yoked to a wooden cart",
+      "seed": 140116,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    }
+  ]
+}

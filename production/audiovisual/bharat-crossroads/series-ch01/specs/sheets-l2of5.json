@@ -1,0 +1,42 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-troops-far",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, a soldier of a marching column in a padded winter coat with a pack on his back",
+      "seed": 140105,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-koreasoldier-padded",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, a soldier of the Korean War in a padded winter coat and cap",
+      "seed": 140106,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-delegate-default",
+      "prompt": "A character reference sheet: the same figure shown three times side by side, front view, three-quarter view and profile, standing full length on a plain pale ground, both hands visible with five fingers each, a delegate of a mid-century assembly in a dark suit",
+      "seed": 140107,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    },
+    {
+      "key": "anchor-member-default",
+      "prompt": "A character reference sheet seen only from behind: the same figure shown three times side by side, back view, three-quarter back view and side-back view, no face shown, standing full length on a plain pale ground, a member of India's Constituent Assembly in a white cap and pale coat",
+      "seed": 140108,
+      "candidates": 3,
+      "width": 1664,
+      "height": 928,
+      "negative": "text, lettering, numbers, watermark, logo, insignia with letters, extra fingers, fused hands, extra limbs, extra people, blood"
+    }
+  ]
+}
