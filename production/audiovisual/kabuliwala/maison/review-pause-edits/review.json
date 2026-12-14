@@ -1,0 +1,475 @@
+{
+  "bed_throughout": false,
+  "chapters": [
+    {
+      "end_s": 1398.96,
+      "start_s": 0.0,
+      "unit_id": "496140dc-fec6-5157-ad51-97e1a6e470ee"
+    }
+  ],
+  "duration_s": 1398.96,
+  "edition_slug": "kabuliwala",
+  "file_sha256": "fb15a34b01224b8fda1237c038c2e56c6146cbb85e4b002cec27867d9d39e96e",
+  "flagged": [
+    {
+      "categories": [
+        "level",
+        "truncation"
+      ],
+      "end_s": 12.957,
+      "start_s": 12.347,
+      "unit_key": "f01s001-002"
+    },
+    {
+      "categories": [
+        "level"
+      ],
+      "end_s": 24.577,
+      "start_s": 12.957,
+      "unit_key": "f01s001-003"
+    },
+    {
+      "categories": [
+        "truncation"
+      ],
+      "end_s": 825.586,
+      "start_s": 824.386,
+      "unit_key": "f01s017-003"
+    },
+    {
+      "categories": [
+        "abrupt_end"
+      ],
+      "end_s": 935.503,
+      "start_s": 927.578,
+      "unit_key": "f01s019-005"
+    },
+    {
+      "categories": [
+        "edges"
+      ],
+      "end_s": 1148.188,
+      "start_s": 1140.025,
+      "unit_key": "f01s023-006"
+    },
+    {
+      "categories": [
+        "pacing"
+      ],
+      "end_s": 1267.395,
+      "start_s": 1264.72,
+      "unit_key": "f01s025-009"
+    },
+    {
+      "categories": [
+        "abrupt_end"
+      ],
+      "end_s": 1308.875,
+      "start_s": 1306.52,
+      "unit_key": "f01s026-005"
+    },
+    {
+      "categories": [
+        "abrupt_end"
+      ],
+      "end_s": 1349.515,
+      "start_s": 1335.08,
+      "unit_key": "f01s027-004"
+    }
+  ],
+  "frames": {
+    "author": "963b532c9dd5d04c3c98b2d089e51e41f7df4035267d6d691ced1ea0c9297f8b",
+    "closing": "ed5c90f2cffa8c48d71bf337c0cbe59186a068dc4a11b48b43a4de73c2a1b8d1",
+    "title": "2d06cc8dc30620d3a787d2e5cd60d84d7c5b736c0e27910d85f261c8ae7c08af"
+  },
+  "jobs": [
+    {
+      "job_id": "narration-elevenlabs-b4986301",
+      "score": 80.1,
+      "takes_set_sha256": "987c90dc3804140c5ff9c38e3866eee4d5a3ddb46d6abb338dc3256a0abe8b44"
+    }
+  ],
+  "listen": "the owner listens to the whole file; the v2 approval's owner_listen.file_sha256 is this hash",
+  "mix": "review-mix.mp3",
+  "schema": "eav.narration-review/1",
+  "score_bed": null,
+  "voicecheck_flags": [
+    {
+      "code": "brightness",
+      "scene": "f01s004",
+      "start_s": 138.007,
+      "t_s": 12.0,
+      "take_id": "f01s004-t01",
+      "unit_key": "f01s004-002",
+      "value": 3.47
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s004",
+      "start_s": 138.507,
+      "t_s": 12.5,
+      "take_id": "f01s004-t01",
+      "unit_key": "f01s004-002",
+      "value": 5.67
+    },
+    {
+      "code": "join",
+      "scene": "f01s004",
+      "start_s": 140.444,
+      "t_s": 0.0,
+      "take_id": "f01s004-t02",
+      "unit_key": "f01s004-003",
+      "value": -6.65
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s004",
+      "start_s": 160.406,
+      "t_s": 20.0,
+      "take_id": "f01s004-t02",
+      "unit_key": "f01s004-004",
+      "value": -2.53
+    },
+    {
+      "code": "join",
+      "scene": "f01s005",
+      "start_s": 197.087,
+      "t_s": 0.0,
+      "take_id": "f01s005-t02",
+      "unit_key": "f01s005-003",
+      "value": 4.52
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s005",
+      "start_s": 211.587,
+      "t_s": 14.5,
+      "take_id": "f01s005-t02",
+      "unit_key": "f01s005-004",
+      "value": 3.53
+    },
+    {
+      "code": "join",
+      "scene": "f01s006",
+      "start_s": 235.128,
+      "t_s": 0.0,
+      "take_id": "f01s006-t02",
+      "unit_key": "f01s006-005",
+      "value": 2.46
+    },
+    {
+      "code": "join",
+      "scene": "f01s007",
+      "start_s": 296.997,
+      "t_s": 0.0,
+      "take_id": "f01s007-t02",
+      "unit_key": "f01s007-005",
+      "value": 1.71
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s010",
+      "start_s": 426.254,
+      "t_s": 25.5,
+      "take_id": "f01s010-t01",
+      "unit_key": "f01s010-003",
+      "value": 2.09
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s012",
+      "start_s": 478.154,
+      "t_s": 5.0,
+      "take_id": "f01s012-t01",
+      "unit_key": "f01s012-001",
+      "value": 1.87
+    },
+    {
+      "code": "join",
+      "scene": "f01s012",
+      "start_s": 504.364,
+      "t_s": 0.0,
+      "take_id": "f01s012-t02",
+      "unit_key": "f01s012-006",
+      "value": 1.84
+    },
+    {
+      "code": "join",
+      "scene": "f01s012",
+      "start_s": 539.89,
+      "t_s": 0.0,
+      "take_id": "f01s012-t03",
+      "unit_key": "f01s012-010",
+      "value": -1.85
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s012",
+      "start_s": 543.89,
+      "t_s": 4.0,
+      "take_id": "f01s012-t03",
+      "unit_key": "f01s012-010",
+      "value": -2.48
+    },
+    {
+      "code": "join",
+      "scene": "f01s013",
+      "start_s": 605.074,
+      "t_s": 0.0,
+      "take_id": "f01s013-t02",
+      "unit_key": "f01s013-004",
+      "value": 2.36
+    },
+    {
+      "code": "brightness",
+      "scene": "f01s014",
+      "start_s": 645.068,
+      "t_s": 5.0,
+      "take_id": "f01s014-t01",
+      "unit_key": "f01s014-001",
+      "value": -2.22
+    },
+    {
+      "code": "join",
+      "scene": "f01s014",
+      "start_s": 683.908,
+      "t_s": 0.0,
+      "take_id": "f01s014-t03",
+      "unit_key": "f01s014-008",
+      "value": -10.36
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s014",
+      "start_s": 719.408,
+      "t_s": 35.5,
+      "take_id": "f01s014-t03",
+      "unit_key": "f01s014-010",
+      "value": -2.23
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s017",
+      "start_s": 811.606,
+      "t_s": 4.5,
+      "take_id": "f01s017-t01",
+      "unit_key": "f01s017-001",
+      "value": 1.71
+    },
+    {
+      "code": "join",
+      "scene": "f01s017",
+      "start_s": 826.685,
+      "t_s": 0.0,
+      "take_id": "f01s017-t02",
+      "unit_key": "f01s017-004",
+      "value": 3.52
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s017",
+      "start_s": 837.685,
+      "t_s": 11.0,
+      "take_id": "f01s017-t02",
+      "unit_key": "f01s017-005",
+      "value": 2.33
+    },
+    {
+      "code": "join",
+      "scene": "f01s018",
+      "start_s": 880.863,
+      "t_s": 0.0,
+      "take_id": "f01s018-t02",
+      "unit_key": "f01s018-004",
+      "value": 4.0
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s019",
+      "start_s": 917.123,
+      "t_s": 0.5,
+      "take_id": "f01s019-t01",
+      "unit_key": "f01s019-001",
+      "value": -1.74
+    },
+    {
+      "code": "join",
+      "scene": "f01s019",
+      "start_s": 936.402,
+      "t_s": 0.0,
+      "take_id": "f01s019-t02",
+      "unit_key": "f01s019-006",
+      "value": 5.47
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s020",
+      "start_s": 983.13,
+      "t_s": 22.0,
+      "take_id": "f01s020-t01",
+      "unit_key": "f01s020-004",
+      "value": -4.32
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s021",
+      "start_s": 1005.33,
+      "t_s": 3.0,
+      "take_id": "f01s021-t01",
+      "unit_key": "f01s021-001",
+      "value": 1.91
+    },
+    {
+      "code": "join",
+      "scene": "f01s021",
+      "start_s": 1023.131,
+      "t_s": 0.0,
+      "take_id": "f01s021-t02",
+      "unit_key": "f01s021-005",
+      "value": 5.37
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s021",
+      "start_s": 1031.131,
+      "t_s": 8.0,
+      "take_id": "f01s021-t02",
+      "unit_key": "f01s021-006",
+      "value": -2.13
+    },
+    {
+      "code": "join",
+      "scene": "f01s022",
+      "start_s": 1073.272,
+      "t_s": 0.0,
+      "take_id": "f01s022-t02",
+      "unit_key": "f01s022-003",
+      "value": -6.29
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s023",
+      "start_s": 1124.945,
+      "t_s": 13.5,
+      "take_id": "f01s023-t01",
+      "unit_key": "f01s023-003",
+      "value": -2.33
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s024",
+      "start_s": 1160.888,
+      "t_s": 11.5,
+      "take_id": "f01s024-t01",
+      "unit_key": "f01s024-001",
+      "value": -3.34
+    },
+    {
+      "code": "join",
+      "scene": "f01s024",
+      "start_s": 1169.359,
+      "t_s": 0.0,
+      "take_id": "f01s024-t02",
+      "unit_key": "f01s024-003",
+      "value": 2.87
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s024",
+      "start_s": 1183.847,
+      "t_s": 14.5,
+      "take_id": "f01s024-t02",
+      "unit_key": "f01s024-004",
+      "value": -3.63
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s025",
+      "start_s": 1227.807,
+      "t_s": 30.5,
+      "take_id": "f01s025-t01",
+      "unit_key": "f01s025-003",
+      "value": -3.44
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s025",
+      "start_s": 1240.417,
+      "t_s": 6.0,
+      "take_id": "f01s025-t02",
+      "unit_key": "f01s025-005",
+      "value": -3.17
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s026",
+      "start_s": 1298.675,
+      "t_s": 23.0,
+      "take_id": "f01s026-t01",
+      "unit_key": "f01s026-003",
+      "value": -2.59
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s027",
+      "start_s": 1335.575,
+      "t_s": 25.5,
+      "take_id": "f01s027-t01",
+      "unit_key": "f01s027-004",
+      "value": -1.73
+    },
+    {
+      "code": "brightness",
+      "scene": "f01s028",
+      "start_s": 1352.715,
+      "t_s": 2.0,
+      "take_id": "f01s028-t01",
+      "unit_key": "f01s028-001",
+      "value": -2.65
+    },
+    {
+      "code": "pitch_median",
+      "scene": "f01s028",
+      "start_s": 1360.715,
+      "t_s": 10.0,
+      "take_id": "f01s028-t01",
+      "unit_key": "f01s028-002",
+      "value": -1.85
+    },
+    {
+      "code": "brightness",
+      "frame": "author",
+      "t_s": 0.0,
+      "take_id": "frame-author",
+      "value": -4.48
+    },
+    {
+      "code": "brightness",
+      "frame": "closing",
+      "t_s": 0.0,
+      "take_id": "frame-closing",
+      "value": 2.01
+    },
+    {
+      "code": "pitch_median",
+      "frame": "closing",
+      "t_s": 0.0,
+      "take_id": "frame-closing",
+      "value": -4.58
+    },
+    {
+      "code": "jumps",
+      "frame": "closing",
+      "t_s": 0.37,
+      "take_id": "frame-closing",
+      "value": 3.03
+    },
+    {
+      "code": "pitch_median",
+      "frame": "title",
+      "t_s": 0.0,
+      "take_id": "frame-title",
+      "value": -1.62
+    }
+  ]
+}

@@ -62,3 +62,31 @@ Shorter unpunctuated breaths (0.35–0.6 s): 24, listed in pause-refined.json.
 ## What a fix costs
 
 A pause inside a take is the narrator's own reading: it can only be changed by re-voicing that take (ElevenLabs credits, the owner's spend) or by a silence edit at that spot (no spend, a root decision under the 5 Dec amendment, then a rebuilt mix and a new listen). Nothing is changed until the owner has heard the mix.
+
+## 4. Silence edits applied (14 Dec 2026, owner: "Fix the short sentence-end pauses with silence edits.")
+
+New review mix: `maison/review-pause-edits/review-mix.mp3`, sha256 `fb15a34b01224b8fda1237c038c2e56c6146cbb85e4b002cec27867d9d39e96e`,
+1398.96 s (+2.38 s), −18.4 LUFS, −3.0 dBFS peak, LRA 5.1 LU. The first mix (`maison/review`, f84b56f7…) is kept.
+Edits are in `narration/pause-edits.json`; the take manifests are unchanged.
+
+| New mix | Line | Pause before | Added | Room tone level vs the pause beside it |
+|---|---|---|---|---|
+| 1:14.8 | f01s002-004 | 0.16 s | 0.44 s | −69/−70 dB vs −69 dB |
+| 5:06.5 | f01s007-006 (inside a quotation) | 0.25 s | 0.20 s | −70/−71 dB vs −70 dB |
+| 10:52.2 | f01s014-002 | 0.18 s | 0.42 s | −69 dB vs −70 dB |
+| 12:55.4 | f01s016-002 | 0.16 s | 0.44 s | −54/−55 dB vs −55 dB (this take's room is noisier) |
+| 16:52.7 | f01s021-002 | 0.15 s | 0.45 s | −61/−62 dB vs −62 dB |
+| 20:00.7 | f01s025-001 | 0.16 s | 0.44 s | −75/−76 dB vs −76 dB |
+
+Checked against the first mix (`pause_compare.py` → `pause-compare.json`): every stretch between edits lines up at
+0 ms lag (gain 0.996–1.000), so nothing else moved; the silencedetect differences elsewhere (30–70 ms at −38 dB) are
+the re-encode. f01s016-002's speech-gap reading (+0.68 s) is a breath frame at −28 dB crossing the −30 dB speech
+threshold; the 40 ms frames show exactly 11 frames (0.44 s) added.
+
+Not edited, for the owner's ear: **0:12.7 f01s001-002** (accepted run-on; a 0.58 s pause already sits near the sentence
+end) and **about 16:10–16:14 f01s020-002** (the cut is about 1.5 s past the estimated sentence end, so an edit could
+split a phrase).
+
+Two builds before this one were rejected on their own measurement: the first set the tone from a plain RMS of the cut
+(the speech decay: −50 dB beside a −70 dB pause), the second from a 20th percentile (a breath: −46 to −49 dB beside
+−55 to −64 dB). The tone now comes from the 5th percentile of 10 ms frames over 0.3 s either side.
