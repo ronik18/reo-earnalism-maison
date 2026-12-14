@@ -9889,15 +9889,6 @@
         "settled_at": "2026-12-14T11:44:06.058194+00:00"
       },
       {
-        "run_id": "stills-thakurda-batch20261214-f01s028-11-r1#1",
-        "job_id": "stills-thakurda-batch20261214-f01s028-11-r1",
-        "usd": 5.2837575999999995,
-        "seconds": 0.0,
-        "at": "2026-12-14T11:48:16+00:00",
-        "status": "pending",
-        "backend": "runpod"
-      },
-      {
         "run_id": "edit-thakurda-batch-20261214-r2-03#1",
         "job_id": "edit-thakurda-batch-20261214-r2-03",
         "usd": 11.96592925,
@@ -9959,6 +9950,16 @@
         "at": "2026-12-14T12:25:34+00:00",
         "status": "pending",
         "backend": "runpod"
+      },
+      {
+        "run_id": "stills-thakurda-batch20261214-f01s028-11-r1#1",
+        "job_id": "stills-thakurda-batch20261214-f01s028-11-r1",
+        "usd": 0.12439843521355277,
+        "seconds": 212.56615092500002,
+        "at": "2026-12-14T11:48:16+00:00",
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T12:29:04.247544+00:00"
       }
     ]
   }
