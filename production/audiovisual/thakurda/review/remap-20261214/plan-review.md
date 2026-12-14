@@ -287,3 +287,59 @@ Unchanged voice. Peak shot 12 at 53.0 s (76.1 %).
 | f01s028 | no | approve | - |
 
 Totals: 12 approve, 7 approve-with-note, 9 change-needed. Every proposed value was simulated read-only through the planner and `shotplan.check`, and each passes the hard rules. The boundaries marked "listen" rest on syllable and envelope reasoning, as the agent's did. Every breath grant, text fix and peak move is root's autonomous decision to log in `decisions.jsonl`.
+
+---
+
+## Addendum (14 Dec 2026): scoped review of the f01s001 full re-map
+
+**Verdict: APPROVE.** One optional refinement is given at the end. It is not a condition of approval.
+
+**What I read:**
+- `film/film-01/shots/f01s001.input.json`, `.json` and `.av.md`;
+- the newest f01s001 entry in `decisions.jsonl` (08:21:05Z);
+- the hosted and Wan shot entries in `f01s001.json`.
+
+**What I ran (read-only):**
+- The approved plan (`98b0a6f`, on its own embedded rows) and the new plan, both laid out through `eav.shotplan.plan`, with the words under each shot compared.
+- `silencedetect` at -30 dB and -38 dB (d = 0.03 s) on `voice/f01s001.wav`.
+- One read-only planner test of the optional cut_at.
+
+### 1. Cuts: every cut is at a real pause
+- **Shots 1-7** keep their approved cuts and words exactly: 3.131, 8.008, 12.683, 17.593, 22.630, 26.706, 29.999. Units 1-4 are the same audio as before.
+- **Shots 8 and 9:** 35.736 is inside 35.47-35.95, and 41.050 is inside 40.65-41.46. The words are unchanged.
+- **Shot 10 / 11 at 45.630:** inside 45.330-45.928, seen at both thresholds. This is the sentence pause after «কথিত আছে,».
+- **Shot 11 / 12 at 49.139:** inside the -30 dB silence 48.966-49.313 (0.347 s). At -38 dB that pause shows as two pieces, 48.995-49.067 and 49.175-49.310, with low-level breath noise between them, so this is a breath and not a stop closure. The 49.139 cut sits on that breath noise.
+  - The split row's word position checks out by syllable rate. Rows 45.93-48.966 and 49.313-55.43 both run at about 0.20 s per syllable, which puts «করিবার | প্রতিজ্ঞা» at the pause.
+- **Shot 12 / 13 at 55.512:** inside 55.426-55.598, seen at both thresholds.
+- **Shot 13 / 14 at 57.908:** inside 57.793-58.023, seen at both thresholds.
+- **Shot 14 / tail at 59.49:** 0.30 s after the last word (59.19).
+- **«দিতেন | এবং»:** confirmed no legal cut. The only dip near the estimated boundary (about 44.28 s) is 44.241-44.284, 0.043 s at -30 dB. That is under the 0.05 s floor (`BREATH_FLOOR_S`), so it cannot be granted. The implementer's call stands.
+
+### 2. Hosted clips still show the right content for their words
+| Shot | Picture | Words now | Fit |
+|---|---|---|---|
+| 2 | silver albola on the divan | «জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন।» | unchanged |
+| 7 | worn steps, sandals at the door | «বিস্তর দুঃসাধ্য তপশ্চরণ করিতে হইত।» | unchanged |
+| 10 | kitten bride with blank silver coins | «তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন এবং কথিত আছে,» | the kitten wedding is fully under its words |
+| 13 | silver zari falling like sunbeams | «রূপার জরি উপর হইতে বর্ষণ» | better than before: it now opens on "silver zari", not on "in imitation of sunbeams" |
+| 14 | silver threads settling | «করাইয়াছিলেন।» | the rain of threads completing |
+| 15 | guttering lamp, the tail | (no words) | unchanged |
+
+**The kitten under «এবং কথিত আছে,»:** acceptable. The added words are a 1.2 s connective ("and it is said,") that names no person or object. They only open the next anecdote, so nothing on screen contradicts them. The take runs «দিতেন এবং» with no pause, so the only other legal cut, the sentence pause at 45.33-45.93, is what the implementer used.
+
+Frame use stays inside every adopted clip, using the decision's figures: 2: 118/156, 7: 80/105, 10: 111/123, 13: 59/122, 14: 48/106, 15: 60/106. My recomputation agrees for 13 and 14: 2.40 s + 1.58 s, plus transition halves.
+
+Keeping hosted 13 at the 55.43-55.60 row gap is right, rather than my in-row candidate 52.601. 52.601-52.659 is a 0.058 s dip seen at -30 dB only, and using it would overrun hosted 13's 122 frames.
+
+### 3. Word-picture fit of the other changed shots
+- **Shot 11** (the unlit courtyard; it plants the peak): it carried «এবং কথিত আছে,» and now carries «একবার কোন উৎসব উপলক্ষে রাত্রিকে দিন করিবার» (3.51 s). The dark courtyard under "once, at a festival, to make night into day" is a better fit.
+- **Wan shot 12** (the lamps flaring row on row): «প্রতিজ্ঞা করিয়া অসংখ্য দীপ জ্বালাইয়া সূর্য্যকিরণের অনুকরণে তাঁহারা সাঁচ্চা» (6.37 s). Both actions fit: the lamps flare under «দীপ জ্বালাইয়া», and the mansion blazes like noon under «সূর্য্যকিরণের অনুকরণে».
+  - **Peak:** 51.26 s (83.8 %) falls on «দীপ জ্বালাইয়া», just before the 51.48-51.88 breath. That is the flare, the scene's dramatic beat.
+  - **Clips:** 2 clips, on adopted chain f01s001-12-t12-c1 (241 frames, 163 needed).
+  - **Leftover word:** only «সাঁচ্চা» ("genuine") is left under the Wan shot, cut from «রূপার জরি». This is forced by the take's own pause at 55.43-55.60 and is harmless.
+- No shot now shows a person or object its words do not support. The fidelity note's new numbers match the plan.
+
+### Optional refinement (not required)
+Shot 12 `cut_at 49.24`. This moves the 11 / 12 cut from the breath-noise bump into the -38 dB silence 49.175-49.310, within the granted pause 48.966-49.313.
+
+I ran it read-only through the planner: shot 11 becomes 45.63-49.24, Wan 12 becomes 49.24-55.512 (6.27 s, still 2 clips, 0.611 CU), and no hard rule fails. This is cosmetic only, because the audio is continuous either way.

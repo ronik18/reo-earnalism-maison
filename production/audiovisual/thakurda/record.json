@@ -441836,6 +441836,125 @@
       },
       "path": "picks/adopt-f01s023-stills-1872101014.pick-1.json",
       "sha256": "5b80c3c9def4cce13dc94d6f01d338a039585eea57914988d00b3379a08c277f"
+    },
+    {
+      "bytes": 966927,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-1--c1",
+        "method": {
+          "changed_pixels_max": 4126,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 115,
+          "masked_pixels": 2770,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5004096508526044653,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "db43b4ceb68bf4c43568a0b24375f6980f9b04bde036dc6436c9aa78fedf5391",
+        "reason": "letter-like carving on the round basket rim, made a plain band",
+        "regions": [
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 64,
+            "x": 51,
+            "y": 505
+          },
+          {
+            "h": 11,
+            "shape": "rect",
+            "w": 22,
+            "x": 115,
+            "y": 504
+          },
+          {
+            "h": 17,
+            "shape": "rect",
+            "w": 96,
+            "x": 51,
+            "y": 531
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "45721f42fc77a5ed9796b79caa58f3597a5fd47c91bb4e7ae7c64d8091f62986",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-1--c1-1.png",
+      "sha256": "db43b4ceb68bf4c43568a0b24375f6980f9b04bde036dc6436c9aa78fedf5391"
+    },
+    {
+      "bytes": 967184,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-1--c1",
+        "method": {
+          "changed_pixels_max": 3952,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 114,
+          "masked_pixels": 2614,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5004096508526044653,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "2625dc3f42de3a76303f743158b5566dd973905e5603568ad949f555d3d1fb2e",
+        "reason": "letter-like carving on the round basket rim, made a plain band",
+        "regions": [
+          {
+            "h": 13,
+            "shape": "rect",
+            "w": 50,
+            "x": 51,
+            "y": 505
+          },
+          {
+            "h": 11,
+            "shape": "rect",
+            "w": 20,
+            "x": 101,
+            "y": 505
+          },
+          {
+            "h": 8,
+            "shape": "rect",
+            "w": 14,
+            "x": 121,
+            "y": 504
+          },
+          {
+            "h": 17,
+            "shape": "rect",
+            "w": 96,
+            "x": 51,
+            "y": 531
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "45721f42fc77a5ed9796b79caa58f3597a5fd47c91bb4e7ae7c64d8091f62986",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-1--c1-2.png",
+      "sha256": "2625dc3f42de3a76303f743158b5566dd973905e5603568ad949f555d3d1fb2e"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -481413,6 +481532,137 @@
       },
       "result": "recorded",
       "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T08:23:43.689786+00:00",
+      "detail": {
+        "key": "f01s018-1--c1",
+        "method": {
+          "changed_pixels_max": 4126,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 115,
+          "masked_pixels": 2770,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5004096508526044653,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "db43b4ceb68bf4c43568a0b24375f6980f9b04bde036dc6436c9aa78fedf5391",
+        "path": "stills/retouch/f01s018-1--c1-1.png",
+        "reason": "letter-like carving on the round basket rim, made a plain band",
+        "regions": [
+          {
+            "h": 14,
+            "shape": "rect",
+            "w": 64,
+            "x": 51,
+            "y": 505
+          },
+          {
+            "h": 11,
+            "shape": "rect",
+            "w": 22,
+            "x": 115,
+            "y": 504
+          },
+          {
+            "h": 17,
+            "shape": "rect",
+            "w": 96,
+            "x": 51,
+            "y": 531
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "45721f42fc77a5ed9796b79caa58f3597a5fd47c91bb4e7ae7c64d8091f62986",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:23:56.027045+00:00",
+      "detail": {
+        "key": "f01s018-1--c1",
+        "n": 1,
+        "path": "stills/retouch/f01s018-1--c1-1.png",
+        "reason": "inner band fill took light from the rim highlight; redo above it",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:23:58.025542+00:00",
+      "detail": {
+        "key": "f01s018-1--c1",
+        "method": {
+          "changed_pixels_max": 3952,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 114,
+          "masked_pixels": 2614,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 5004096508526044653,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "2625dc3f42de3a76303f743158b5566dd973905e5603568ad949f555d3d1fb2e",
+        "path": "stills/retouch/f01s018-1--c1-2.png",
+        "reason": "letter-like carving on the round basket rim, made a plain band",
+        "regions": [
+          {
+            "h": 13,
+            "shape": "rect",
+            "w": 50,
+            "x": 51,
+            "y": 505
+          },
+          {
+            "h": 11,
+            "shape": "rect",
+            "w": 20,
+            "x": 101,
+            "y": 505
+          },
+          {
+            "h": 8,
+            "shape": "rect",
+            "w": 14,
+            "x": 121,
+            "y": 504
+          },
+          {
+            "h": 17,
+            "shape": "rect",
+            "w": 96,
+            "x": 51,
+            "y": 531
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "45721f42fc77a5ed9796b79caa58f3597a5fd47c91bb4e7ae7c64d8091f62986",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
     }
   ],
   "ledger": "../allowance-ledger.json",
