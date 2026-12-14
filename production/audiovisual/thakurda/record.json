@@ -507384,6 +507384,66 @@
       },
       "result": "exchange_uploaded",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-14T17:02:00.439779+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T17:01:10+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-20261214-l1of5/inputs.zip",
+        "inputs_sha256": "312aa7d8ccbbdde7d5ee0a28b6b7bdffe0c07542fa9d2b0653015bcc2c9022d2",
+        "job_id": "sheets-thakurda-20261214-l1of5",
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-20261214-l1of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T17:02:01.598111+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T17:01:01.449898+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-20261214-l2of5/inputs.zip",
+        "inputs_sha256": "91e52e439a41863d4d83b3a3dffa63f224a06df7274b1e6886e9e77a9ecedfdc",
+        "job_id": "sheets-thakurda-20261214-l2of5",
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-20261214-l2of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T17:02:02.686228+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T17:01:02.382032+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-20261214-l3of5/inputs.zip",
+        "inputs_sha256": "b51b3acfe561d15b9aec2d2cb473f6107ef303904e7eece6c8cfd4485862441c",
+        "job_id": "sheets-thakurda-20261214-l3of5",
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-20261214-l3of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T17:02:03.742463+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T17:01:14+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-20261214-l4of5/inputs.zip",
+        "inputs_sha256": "c9b744e61b501efb03084c263cdee87122b31551001281d9804fba5a70c0da85",
+        "job_id": "sheets-thakurda-20261214-l4of5",
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-20261214-l4of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T17:02:05.108660+00:00",
+      "detail": {
+        "expires_at": "2026-12-15T16:59:10.560533+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-20261214-l5of5/inputs.zip",
+        "inputs_sha256": "a3723421682214b19af9a3ed4cf4935614dbca4933e27f517516b73666c423f0",
+        "job_id": "sheets-thakurda-20261214-l5of5",
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-20261214-l5of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
