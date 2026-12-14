@@ -432280,6 +432280,831 @@
       },
       "path": "edit/edit-thakurda-batch-20261214-03/f01s019-7--c3.png",
       "sha256": "bbc0a640b0fb7a84f9fe7ecbc87698b0366746b9de2300ef4c98368ecbf790fd"
+    },
+    {
+      "bytes": 728054,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s020-15--c1.png",
+      "sha256": "69d3c08bf92072d0ecb50e374c614319b316f55bcc103460346f592af4792374"
+    },
+    {
+      "bytes": 754119,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s020-15--c2.png",
+      "sha256": "26e6e3a02352e7dc74a355d5a0bb5d2c7bd86d2b60d7df0b7adc9aa6d1c09f50"
+    },
+    {
+      "bytes": 426472,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-3--c1.png",
+      "sha256": "8ed2eb089405c4a7b8ef2ef3ad1139090029d1f9ee378a4342e8386906d657ab"
+    },
+    {
+      "bytes": 525750,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-3--c2.png",
+      "sha256": "e83174e82f4e78c4409de56ad56b40af5691091f94299d6c9a05a0ce53d41fb5"
+    },
+    {
+      "bytes": 665127,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-3--c3.png",
+      "sha256": "8f1fb513bee62d578f8907517500364774a034fe7631c4be3b5af39784e5e067"
+    },
+    {
+      "bytes": 993149,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-4--c1.png",
+      "sha256": "3dc1489360a33ad60218bbdf9dfa624ba2beb7307c49cebd38c078c35e919e36"
+    },
+    {
+      "bytes": 890668,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-4--c2.png",
+      "sha256": "7ce7e3ed0d0cb069c93235616bd5225b8b3366dd801eb969e33bc829526f66a1"
+    },
+    {
+      "bytes": 912318,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-4--c3.png",
+      "sha256": "1fb2a71af969f4276de31b60b343fa7e6261c7da270e7bbb2b839d93659ea43b"
+    },
+    {
+      "bytes": 679418,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-6--c1.png",
+      "sha256": "5bf57f7d3e5933aca5c43081eb8a01b92750da567f7555f80c16f2d2c6f75f52"
+    },
+    {
+      "bytes": 747886,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-6--c2.png",
+      "sha256": "e55b8532f894c7e29f45c1449021b1daaf433ad0e20d621f4cf3d7748cf96277"
+    },
+    {
+      "bytes": 1086470,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-7--c1.png",
+      "sha256": "605ff2678b2201eef28d235405de8e30ccb61f0c726c03a1e172ea1fd0d64793"
+    },
+    {
+      "bytes": 1081444,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-7--c2.png",
+      "sha256": "848791c193131c4bf757650e04aac077921c256909a64fa20279a06989229a1e"
+    },
+    {
+      "bytes": 886531,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-7--c3.png",
+      "sha256": "49c9fd8f705cff5b4304aced4526ed847099dcc2c0a549891c0f9bc04aeaf697"
+    },
+    {
+      "bytes": 753697,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-8--c1.png",
+      "sha256": "0209c1bf5391b723b47bf757b5ca7b4adb8931ac021b622e33ac446128e1aee5"
+    },
+    {
+      "bytes": 737393,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-06/f01s021-8--c2.png",
+      "sha256": "5196b7e1c134191a0c38f2e20d8abd219f6cc13fc14259193f81bf4c4265a833"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -469346,6 +470171,78 @@
             "f01s019-7--c1": 140.8,
             "f01s019-7--c2": 138.9,
             "f01s019-7--c3": 138.4
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T07:39:29.131737+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "edit/edit-thakurda-batch-20261214-06/f01s020-15--c1.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s020-15--c2.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-3--c1.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-3--c2.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-3--c3.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-4--c1.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-4--c2.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-4--c3.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-6--c1.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-6--c2.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-7--c1.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-7--c2.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-7--c3.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-8--c1.png",
+          "edit/edit-thakurda-batch-20261214-06/f01s021-8--c2.png"
+        ],
+        "input_zip_sha256": "a080cabe934e643953be57ed81ac0420040362a658fd4b7b362e93307258aac2",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s020-15--c1": 146.7,
+            "f01s020-15--c2": 130.8,
+            "f01s021-3--c1": 194.9,
+            "f01s021-3--c2": 191.1,
+            "f01s021-3--c3": 191.1,
+            "f01s021-4--c1": 265.1,
+            "f01s021-4--c2": 264.0,
+            "f01s021-4--c3": 264.3,
+            "f01s021-6--c1": 190.9,
+            "f01s021-6--c2": 195.8,
+            "f01s021-7--c1": 145.8,
+            "f01s021-7--c2": 139.1,
+            "f01s021-7--c3": 133.8,
+            "f01s021-8--c1": 194.2,
+            "f01s021-8--c2": 197.9
           },
           "text_encoder_precision": "bf16",
           "transformer_kept_bf16": [],
