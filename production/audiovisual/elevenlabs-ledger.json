@@ -657,12 +657,16 @@
     {
       "at": "2026-12-14T05:10:40+00:00",
       "batch": 21,
+      "billed_chars": 484,
       "chars": 484,
+      "difference": 0.5,
       "job_draft": "narration-elevenlabs-4c5a4e84",
       "monthly_credits": 441650,
       "remaining": 84587,
       "reset_confirmed": false,
-      "status": "open",
+      "settled_at": "2026-12-14T05:12:34+00:00",
+      "settled_credits": 242.0,
+      "status": "mismatch",
       "takes": [
         "f01s027-t02"
       ]
@@ -10526,11 +10530,11 @@
       "at": "2026-12-14T05:10:40+00:00",
       "batch": 21,
       "chars": 484,
-      "credits": null,
+      "credits": 242.0,
       "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
       "estimate": null,
-      "flow_id": null,
-      "generation_id": null,
+      "flow_id": "Sa7C4Tj4MBRepJ7HCDdH",
+      "generation_id": "FMhU4YIhBWXEDO4OFTN5",
       "issued_at": "2026-12-14T05:10:40+00:00",
       "job_draft": "narration-elevenlabs-4c5a4e84",
       "key": "d62bf86743625211196f3eabc5340646e8824b2716d5980370c524f545fd7e5e",
@@ -10539,9 +10543,9 @@
       "redo_of": null,
       "round": 3,
       "script_sha256": "62ec0f9784f9a5bc32501f0bd316d9dd25ccaff3100842899e014376c7015974",
-      "session_id": null,
+      "session_id": "nI7eQHA69eZXhmYsFyvP",
       "settings": {},
-      "settled_at": null,
+      "settled_at": "2026-12-14T05:12:34+00:00",
       "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
       "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
       "spoken": {
@@ -10555,11 +10559,11 @@
         "sent_chars": 484,
         "sent_script_sha256": "2e89633c98b1388a784c2f7f8d574053f709782e91b26c319e57100bab77f67d"
       },
-      "status": "issued",
+      "status": "generated",
       "take_id": "f01s027-t02",
       "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
       "title": "thakurda",
-      "usage_after": null,
+      "usage_after": 357305.0,
       "voice": "narrator",
       "voice_id": "j5PhP1QJv2DvlhRv3mEv",
       "words_sha256": "71f7861740aaec98a910a4f6866971b12ab9f8f42989dc446c6d0e7223009b9f"
