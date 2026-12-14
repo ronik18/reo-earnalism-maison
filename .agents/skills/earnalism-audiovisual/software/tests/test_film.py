@@ -1058,7 +1058,7 @@ class IdentityFilmTests(unittest.TestCase):
         self.addCleanup(p.stop)
 
     def init_and_plan(self):
-        self.assertEqual(_run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(_run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(_run("plan", "--root", self.root)[0], 0)
 
     def person(self, path, **kw):

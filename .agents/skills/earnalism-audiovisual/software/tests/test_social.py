@@ -116,7 +116,7 @@ class SocialCommandTests(unittest.TestCase):
         self.rates.write_text(json.dumps(RATES), encoding="utf-8")
 
     def init_and_plan(self):
-        self.assertEqual(run("init", self.src, "--root", self.root, "--slug", "selfish-giant")[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root, "--slug", "selfish-giant")[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
     def social(self, *extra):

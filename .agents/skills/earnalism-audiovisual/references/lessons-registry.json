@@ -127,6 +127,280 @@
         "ref": "tests/test_edgegate.py::test_shotscore_edge_fail_is_review_until_calibrated"
       },
       "status": "gated"
+    },
+    {
+      "id": "LR-010",
+      "date": "2026-12-14",
+      "title": "An edit model given a face anchor pastes the anchor instead of editing the face",
+      "what": "Qwen-Image-Edit-2511 given a close-up anchor as image 2 for an identity fix on an existing still pasted it whole (16 of 22 candidates in legs 05-08, every item of leg 12; about a third of US$21.55). The import check (eav/importcheck.py) flags a candidate closer to a ref than to its source as ref_paste and pick refuses it without a recorded --override-ref-paste; the builder lint S1 refuses refs on an existing still without refs_purpose. An identity or costume fix of an existing still is text-only, in the bible's words.",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows); legs 05-08 and 12",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_a_candidate_that_is_its_reference_fails_and_an_edit_of_its_source_passes"
+      },
+      "status": "gated",
+      "defect_kind": "ref_paste"
+    },
+    {
+      "id": "LR-011",
+      "date": "2026-12-14",
+      "title": "A large GPU batch starts with a pilot",
+      "what": "A batch of more than 20 candidates starts with a pilot job of at most 6 items covering each instruction kind; the rest builds only after the pilot's canon review (eav.batch-canon-review/1) passes at least 0.8 of its items (eav/pilot.py, checked by job edit).",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_pilot_rules"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-012",
+      "date": "2026-12-14",
+      "title": "A RunPod job past the route limit was refused after it had reserved",
+      "what": "18 Qwen-edit candidates (worst case 11043 s) were refused at request time although the build had already reserved. Measured on an A100 80GB: about 185 s and US$0.12 per candidate, about 200 s model load. job edit now names the leg count and refuses before reserving when the worst case passes FUNCTION_TIMEOUT_S - 60 (colab_jobs.route_legs).",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_the_leg_count_is_named"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-013",
+      "date": "2026-12-14",
+      "title": "Edit picks reach film --shots only after adoption",
+      "what": "Picks from an edit job were ignored by film --shots until each was adopted into a scene-bound stills job. pick now writes picks/<job>.adopt-<scene>.json and prints the adopt command; film --shots warns about a newer unadopted edit pick of a shot's still.",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_edit.py::test_an_edit_pick_prints_its_adopt_command_and_writes_the_spec"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-014",
+      "date": "2026-12-14",
+      "title": "Seven scenes linted clean on embedded timing older than their timing file",
+      "what": "plan-shots refuses (Stop) when input.json's embedded timing differs from <scene>.timing.json in its rows, words or start/end beyond 1 ms.",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows); review/remap-20261214/plan-review.md",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_stale_embedded_timing_is_named"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-015",
+      "date": "2026-12-14",
+      "title": "The bible's anchor must be the owner's frozen pick and its text must describe that image",
+      "what": "Kailas's anchor showed a goatee, full hair and black brows while the owner had picked a bald crown and a white moustache; every fix that used it inherited the error. refpipe-freeze now binds each frozen anchor into the bible (anchor_files[state] by path and sha256) and tells root to rewrite the appearance text to that image.",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_refsheets.py::test_bind_bible_names_each_frozen_anchor_and_refuses_an_unknown_character"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-016",
+      "date": "2026-12-14",
+      "title": "A scene's costume state was left out of its instructions",
+      "what": "Kailas wears a formal white pagri on the visit day (f01s020-f01s022); round 1 omitted it. Builder lint S7 refuses an instruction that names a character but not the scene's costume-state words, unless the item carries that state's frozen anchor.",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_s7_the_scene_costume_state_words_are_named"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-017",
+      "date": "2026-12-14",
+      "title": "An instruction kept an item the bible's review_list forbids",
+      "what": "The round-1 f01s027-5 instruction kept spectacles. Builder lint S8 refuses an instruction that keeps or adds a review_list item of a character it names.",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_s8_keeping_a_review_list_item_is_refused_and_removing_it_is_not"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-018",
+      "date": "2026-12-14",
+      "title": "Edits returned letterbox bars and dark strips",
+      "what": "f01s027-5 and f01s028-8 came back with black bars and f01s026-4 with a dark 8-9 px bottom strip. The import check records black_bands as a defect row and pick prints the fix recipe centre_crop_rescale (local CPU).",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_a_dark_strip_with_a_step_is_a_band_and_a_dark_wall_is_not"
+      },
+      "status": "gated",
+      "defect_kind": "black_bands"
+    },
+    {
+      "id": "LR-019",
+      "date": "2026-12-14",
+      "title": "Re-mapped cuts split word pairs and were approved unheard",
+      "what": "f01s005, f01s024 and f01s001 split word pairs with less than breath_min of silence. plan-shots --approve lists them as unheard_splits, qc fails heard_splits until each is marked with eav heard (by whom, when) or moved.",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows); review/remap-20261214/plan-review.md",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_a_cut_after_a_short_breath_is_unheard_until_marked"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-020",
+      "date": "2026-12-14",
+      "title": "Each leg is canon-reviewed against the bible before picks",
+      "what": "Each leg's candidates were reviewed by an independent reviewer against the bible (schema eav.batch-canon-review/1) before picks; that review is the pilot gate's input and the required step before every pick (references/reference-pipeline.md, checklist).",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "pilot.REVIEW_SCHEMA"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-021",
+      "date": "2026-12-14",
+      "title": "CPU retouch handles small marks, never figures",
+      "what": "Local retouch (at most 3% of the frame per region, 6% in all) handled lettering, marks, thin rods and cables; faces, hands, figures and recolours are GPU work (references/reference-pipeline.md, decision table).",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "retouch.MAX_TOTAL_FRAC"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-022",
+      "date": "2026-12-14",
+      "title": "Next: named an unrelated old job after a build",
+      "what": "After job edit and supersede the CLI printed Next: for film-clips-c4d46833. The Next: printed after a build names the job just built.",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_next_names_the_job_just_built"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-023",
+      "date": "2026-12-14",
+      "title": "Spend facts sit beside every request",
+      "what": "modal-request --backend runpod prints the expected cost at the measured rate next to the worst case and the need of every open RunPod request, and stops on a balance read as low; the runpod-jobs workflow's preflight step reads the balance before any paid step and refuses an unread or short one (preflight-spend --runpod-requests).",
+      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_runpod.py::test_the_balance_preflight_gates_every_paid_step"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-024",
+      "date": "2026-12-14",
+      "title": "A word that names an object as well as a body part is drawn as the object",
+      "what": "The round-2 pilot told Qwen-Image-Edit-2511 to give Kailas \"a bald crown with a fringe of short white hair\"; 3 of the 7 candidates with that phrase drew a gold king's crown on his head. references/lexical-hazards.json lists such words (crown first, each with its evidence and the words to say instead: \"the top of his head, smooth bare skin\"); eav/lexlint.py refuses them in stills, sheets and edit builds, in refpipe-compose output and (speclint S9) in the world bible's appearance texts unless the item or character carries a \"lexical_ok\" reason, and an edit that changes a head needs \"crown, king's crown, tiara\" in its negative (compose adds it).",
+      "evidence": "Thakurda round-2 pilot edit-thakurda-batch-20261214-r2p2: f01s016-5 c1 and c3, f01s018-10 c1 (root, 14 Dec 2026)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_a_listed_word_is_refused_in_every_builder_kind_unless_the_item_says_why"
+      },
+      "status": "gated",
+      "defect_kind": "lexical_object"
+    },
+    {
+      "id": "LR-025",
+      "date": "2026-12-14",
+      "title": "A job's candidate count never overwrites an item's own count in silence",
+      "what": "job stills set every item to the --candidates flag or the title's stills_candidates, so a redo item that asked \"candidates\": 3 was built with c1 only and nothing said so. It now refuses (exit 2) and names each item whose own count differs, until the spec and the count agree (drop the item's count, pass --candidates with it, or build those items as their own job).",
+      "evidence": "Thakurda RunPod stills job stills-thakurda-batch20261214-f01s028-11: specs/stills-film-01-r2-f01s028-11-r1.json asks 3 for f01s028-11, inputs.zip job.json holds f01s028-11--c1 only (14 Dec 2026)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_shotplan.py::test_job_stills_candidates_flag_sets_every_item"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-026",
+      "date": "2026-12-14",
+      "title": "An intended gate check that did not run blocks the pick",
+      "what": "The same RunPod stills job's gate.json said \"face check did not run: model not loaded\" and \"hand check did not run: RuntimeError: hand model not loaded\" (pass false, needs_review true); pick only warned, because needs_review is advisory until gate-calibration.json exists. A face, hand, period or anchor check that did not run is now level \"unrun\": pick and adopt refuse it, calibrated or not, until the gate is rerun or a reviewer looks and records --override KEY=\"<what you saw>\"; import prints GATE NOT RUN with the candidate keys.",
+      "evidence": "Thakurda RunPod stills job stills-thakurda-batch20261214-f01s028-11 gate.json (14 Dec 2026); the RunPod pod installs mediapipe at run time inside the stills cell (templates/stills_cell.py.txt _load_models), on runpod/pytorch ubuntu2404, unlike the Modal image",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_cli.py::test_an_intended_gate_that_did_not_run_blocks_before_calibration_and_import_names_it"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-027",
+      "date": "2026-12-14",
+      "title": "A face-free close-up drifted to a photoreal look",
+      "what": "FLUX.1-schnell drew a hands-only close-up (f01s028-11) photoreal. Owed: a lead medium phrase in positive words (\"A hand-drawn 2D animated film frame, clean ink outlines and flat cel colours.\"), measured on face-free close-ups first. Not gated: the stills cell's look_first already encodes the house style first (the prompt's tail is not where the style sat at encode), and the wording of HOUSE_STYLE, look_first and the content-only prompt rule (references/visual-style.md) are the owner's approved style; a change needs the owner.",
+      "evidence": "Thakurda RunPod stills job stills-thakurda-batch20261214-f01s028-11: prompt of about 167 calibrated T5 tokens, style pack prefix first and house style last in job.json (14 Dec 2026)",
+      "covers": [],
+      "gate": null,
+      "status": "open",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-028",
+      "date": "2026-12-14",
+      "title": "An edit item names every canon fault its source still already has",
+      "what": "Legs r2-01/02 passed independent review at 0.4: most failed candidates kept a canon fault of their source still (Kailas with a full head of hair, a cap or black eyebrows) while the instruction fixed something else (a passer-by, the hands). job edit runs the source canon pass (eav/sourcecanon.py, S10): an item whose source still's still-review record holds an open fault the item does not list in \"source_faults\" (fixed in its instruction) or \"source_faults_later\" (a sequenced job on the pick) is refused before anything is reserved; on reference-v1 a source with no canon review is refused too. Render defects bound to a camera are skipped; a frozen plate needs no review.",
+      "evidence": "Thakurda round 2, legs edit-thakurda-batch-20261214-r2-01 and r2-02: independent review pass rate 0.4 (coordinator, 14 Dec 2026)",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_reference_gates.py::test_a_source_fault_the_item_does_not_name_is_refused_on_every_pipeline"
+      },
+      "status": "gated",
+      "defect_kind": null
+    },
+    {
+      "id": "LR-029",
+      "date": "2026-12-14",
+      "title": "Light bands along an outline and glows in an eye's white are not CPU retouch",
+      "what": "The local inpaint retouch smeared skin tone into the wall and left grey hair where a light band of hair ran along a character's outline against a background of another colour, and pulled the iris colour into the white of an eye as speckle where a glow sat next to the iris. Both are GPU edits (reference-pipeline.md section 10). Owed: a retouch check that refuses a region touching an outline between two colour areas or an eye; until then the table is the rule.",
+      "evidence": "Thakurda round 2 local retouches (coordinator, 14 Dec 2026)",
+      "covers": [],
+      "gate": null,
+      "status": "open",
+      "defect_kind": null
     }
   ]
 }

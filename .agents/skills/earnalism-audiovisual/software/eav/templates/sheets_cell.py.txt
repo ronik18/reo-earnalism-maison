@@ -1,0 +1,59 @@
+# Sheets: reference-v1 character anchor sheets and empty location plates (Qwen-Image, Apache-2.0).
+# Text to image, 3 candidates per sheet or plate (<key>--c<N>.png), bf16 on an 80 GB GPU. The exact revision is
+# resolved now and recorded. The licence and pipeline preflights already ran (pinned diffusers installed). The
+# prompts arrive complete from the builder (house style, and a plate's "No people, no animals, no lettering.").
+if RUN is not True:
+    raise RuntimeError("RUN is False; set RUN = True in the first cell to run this job")
+import gc, os, time
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
+import diffusers
+import torch
+from huggingface_hub import HfApi
+
+if JOB["steps"] != STEPS:
+    raise RuntimeError("job.json steps %r differ from the pinned %r" % (JOB["steps"], STEPS))
+revision = HfApi().model_info(SHEETS_REPO).sha
+gpu = torch.cuda.get_device_properties(0)
+VRAM_GIB = gpu.total_memory / 2**30
+if VRAM_GIB < MIN_VRAM_GIB:   # the GPU cell already stopped below this; bf16 has no smaller path
+    raise RuntimeError("Qwen-Image runs bf16 only: %.1f GiB is below %d GiB; nothing downloaded" % (VRAM_GIB, MIN_VRAM_GIB))
+print("GPU", gpu.name, "%.1f GiB;" % VRAM_GIB, "Qwen-Image bf16,", JOB["steps"], "steps, true_cfg_scale",
+      JOB["true_cfg_scale"])
+if JOB.get("rate_basis"):   # the reserved compute comes from an unmeasured rate: say so, never call it measured
+    print("forecast basis: FORECAST, not measured -", JOB["rate_basis"].get("note") or JOB["rate_basis"].get("source"))
+
+pipe = diffusers.QwenImagePipeline.from_pretrained(SHEETS_REPO, revision=revision, torch_dtype=torch.bfloat16)
+pipe.to("cuda")
+pipe.set_progress_bar_config(disable=True)
+
+SECONDS = {}
+MODEL_INFO = {"repo": SHEETS_REPO, "revision": revision, "pipeline": SHEETS_PIPELINE,
+              "diffusers": diffusers.__version__, "diffusers_pin": DIFFUSERS_PIN, "licences": LICENCES,
+              "gpu": gpu.name, "vram_gib": round(VRAM_GIB, 1), "precision": "bf16", "steps": JOB["steps"],
+              "true_cfg_scale": JOB["true_cfg_scale"], "seconds_per_image": SECONDS}
+EXPECTED = [i["key"] + ".png" for i in JOB["items"]]
+DONE = resume_done(EXPECTED)  # finished in an earlier session: file present and sha256 logged
+todo = [i for i in JOB["items"] if i["key"] + ".png" not in DONE]
+print(len(DONE), "images already done;", len(todo), "to generate")
+last = last_item_seconds()  # the next image starts only if it can finish before the hard stop (R25)
+for item in todo:
+    if not may_start(last):
+        break
+    started = time.time()
+    gen = torch.Generator("cpu").manual_seed(item["seed"])
+    with torch.inference_mode():
+        image = pipe(prompt=item["prompt"], negative_prompt=item["negative"], width=item["width"],
+                     height=item["height"], num_inference_steps=JOB["steps"], true_cfg_scale=JOB["true_cfg_scale"],
+                     num_images_per_prompt=1, generator=gen).images[0]
+    image.convert("RGB").save(OUT_DIR / (item["key"] + ".png"))
+    last = time.time() - started
+    SECONDS[item["key"]] = round(last, 1)
+    record_item(item["key"], item["key"] + ".png", item_s=last)
+    print("wrote", item["key"], "%dx%d" % (item["width"], item["height"]), "in %.1f s" % last)
+if SECONDS:
+    print("seconds per image: mean %.1f, max %.1f over %d images (forecast: rates.json sheets s_per_step x steps)"
+          % (sum(SECONDS.values()) / len(SECONDS), max(SECONDS.values()), len(SECONDS)))
+del pipe
+gc.collect()
+torch.cuda.empty_cache()

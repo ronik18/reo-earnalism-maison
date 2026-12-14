@@ -105,7 +105,7 @@ class _Title(unittest.TestCase):
         self.root = self.d / "titles" / "selfish-giant"
         src = self.d / "selfish-giant.json"
         src.write_text(json.dumps(SOURCE), encoding="utf-8")
-        self.assertEqual(run("init", src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
         roster = copy.deepcopy(ROSTER)
         if self.ATEMPO is not None:

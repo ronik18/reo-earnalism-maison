@@ -88,7 +88,7 @@ def test_done_state_prints_one_next_done(tmp_path, capsys, monkeypatch):
 
 def test_quote_runs_nothing(tmp_path, capsys, inproc):
     src, root, rates = fresh(tmp_path)
-    cli.main(["init", str(src), "--root", str(root)])
+    cli.main(["init", "--pipeline", "legacy", str(src), "--root", str(root)])
     cli.main(["plan", "--root", str(root)])
     capsys.readouterr()
     before = snapshot(root)
@@ -179,7 +179,7 @@ def test_make_quote_prints_its_own_single_next(tmp_path, capsys, inproc):
 
 def test_quote_while_make_runs_is_busy_and_writes_nothing(tmp_path, capsys, inproc):
     src, root, rates = fresh(tmp_path)
-    cli.main(["init", str(src), "--root", str(root)])
+    cli.main(["init", "--pipeline", "legacy", str(src), "--root", str(root)])
     cli.main(["plan", "--root", str(root)])
     capsys.readouterr()
     lock = make._lock(root)   # held for the call

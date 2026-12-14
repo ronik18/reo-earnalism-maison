@@ -58,6 +58,15 @@
     "source": "MEASURED 2026-11-26: ~400 s/image at 40 steps on L4 NF4 with offload (first run); A100 int8 assumed no faster until measured",
     "basis": "Qwen-Image-Edit-2511, NF4 transformer + CPU offload on L4; ~58 GB download"
   },
+  "sheets": {
+    "s_per_step": 10.0,
+    "units_per_hour": 3.2,
+    "steps": 50,
+    "decode_s": 1500,
+    "export_s": 120,
+    "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run",
+    "basis": "unmeasured; edit rate as forecast (14 Dec 2026)"
+  },
   "film_clips": {
     "clip_s_hd": 900,
     "clip_s_hd_a100": 215,
@@ -116,6 +125,15 @@
   },
   "eleven_redo_share": 0.15,
   "eleven_redo_share_source": "Owner approval 3 Dec 2026: redo reserve = 15% of first-pass credits (owner message in the root session).",
+  "runpod_measured": {
+    "edit": {
+      "usd_per_item": 0.12,
+      "s_per_item": 185,
+      "load_s": 200,
+      "usd_per_hour": 2.11,
+      "source": "MEASURED 14 Dec 2026 (Thakurda batch-20261214, RunPod A100 80GB PCIe): about 185 s per Qwen-Image-Edit-2511 candidate (145-227 s), about 200 s model load per job, about US$2.11 an hour, about US$0.12 per candidate with the load and pod start; an expected figure for the owner, never the reservation (the worst case stays the reservation)"
+    }
+  },
   "runpod_usd_per_hour": {
     "A100-80GB": {
       "usd_per_hour": 2.2,

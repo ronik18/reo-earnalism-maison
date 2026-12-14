@@ -260,7 +260,7 @@ def test_init_refuses_clearance_copied_onto_other_text(work, tmp_path, monkeypat
     # and through init itself, no record is created
     root = tmp_path / "title"
     from tests.test_cli import run
-    code, out = run("init", path, "--root", root, "--slug", SLUG)
+    code, out = run("init", "--pipeline", "legacy", path, "--root", root, "--slug", SLUG)
     assert code != 0 and "text differs from the cleared input" in out
     assert not (root / "record.json").exists()
 

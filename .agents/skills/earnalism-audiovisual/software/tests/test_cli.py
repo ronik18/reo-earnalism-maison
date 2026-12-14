@@ -121,7 +121,7 @@ class RoundTwo:
     # --- R11: pinned ledger, lifetime cap, no --month --------------------------------------
     def test_ledger_is_pinned_at_init(self):
         pinned = self.d / "shared" / "ledger.json"
-        code, out = run("init", self.src, "--root", self.root, "--ledger", pinned)
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", self.root, "--ledger", pinned)
         self.assertEqual(code, 0, out)
         self.assertEqual(json.loads((self.root / "record.json").read_text())["ledger"],
                          "../../shared/ledger.json")
@@ -1014,7 +1014,7 @@ class RoundTwo:
         from; a pinned caps file that goes missing stops, never a silent 60."""
         (self.d / "title-caps.json").write_text(json.dumps({"selfish-giant": 100}), encoding="utf-8")
         scratch = self.d / "titles" / "pilot" / "v5" / "root"
-        code, out = run("init", self.src, "--root", scratch, "--slug", "selfish-giant")
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", scratch, "--slug", "selfish-giant")
         self.assertEqual(code, 0, out)
         self.assertEqual(Record.load(scratch).data["title_caps"], "../../../../title-caps.json")
         code, out = run("status", "--root", scratch)
@@ -1314,6 +1314,25 @@ class RoundTwo:
         self.assertNotEqual(code, 0)
         self.assertIn("not in the choices", out)
 
+    def test_an_intended_gate_that_did_not_run_blocks_before_calibration_and_import_names_it(self):
+        """Batch lesson 17: a RunPod stills job's gate.json said "face check did not run: model not loaded" and
+        "hand check did not run: RuntimeError: hand model not loaded"; that was only a warning at pick. A check that
+        could not run never passes: it blocks, calibrated or not, until rerun or a reviewer's --override."""
+        unrun = {**self.PASS, "pass": False, "needs_review": True, "eyes": None, "hands_detached": None,
+                 "notes": ["face check did not run: model not loaded",
+                           "hand check did not run: RuntimeError: hand model not loaded"]}
+        first, job = self.gated_ready({1: self.PASS, 2: unrun})
+        rec = Record.load(self.root)
+        self.assertEqual(cli._unrun_gates(rec, {"job_id": job}), [f"{first}--c2"])
+        code, out = self.pick(job, {first: 2})
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("did not run", out)
+        self.assertIn(f"--override {first}=", out)
+        self.assertFalse(self.picks())
+        code, out = self.pick_with(job, {first: 2}, "--override", f"{first}=looked: two hands, five fingers, one face")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.picks()[-1]["meta"]["overrides"][first]["level"], "unrun")
+
     def test_pick_of_an_ungated_legacy_job_is_unchanged(self):
         scenes, first, job = self.candidates_ready()                 # no gate.json, no recorded intent
         self.assertEqual(self.pick(job, {first: 1})[0], 0)
@@ -1568,7 +1587,7 @@ class CliTests(RoundTwo, unittest.TestCase):
         self.rates.write_text(json.dumps(RATES), encoding="utf-8")
 
     def init_and_plan(self):
-        self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
     def test_plan_refusal_with_jobs_names_rebase_source_with_its_exact_usage(self):
@@ -1586,7 +1605,7 @@ class CliTests(RoundTwo, unittest.TestCase):
         self.assertIn("python3 -m eav.cli init", out)
 
     def test_cli_status_on_fresh_root_says_next_step_is_plan(self):
-        code, out = run("init", self.src, "--root", self.root)
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", self.root)
         self.assertEqual(code, 0, out)
         code, out = run("status", "--root", self.root)
         self.assertEqual(code, 0)
@@ -1595,7 +1614,7 @@ class CliTests(RoundTwo, unittest.TestCase):
 
     def test_init_refuses_source_without_public_domain_clearance(self):
         self.src.write_text(json.dumps({**SOURCE, "public_domain_evidence": False}), encoding="utf-8")
-        code, out = run("init", self.src, "--root", self.root)
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", self.root)
         self.assertNotEqual(code, 0)
         self.assertIn("STOP", out)
         self.assertIn("public-domain", out)
@@ -1923,7 +1942,7 @@ class CliTests(RoundTwo, unittest.TestCase):
         entry = json.loads(self.ledger.read_text())[0]
         self.assertEqual((entry["edition_id"], entry["root"]), ("e-1", "selfish-giant"))
         other = self.d / "titles" / "giant-again"
-        code, out = run("init", self.src, "--root", other, "--slug", "giant-again")
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", other, "--slug", "giant-again")
         self.assertNotEqual(code, 0)
         self.assertIn("e-1", out)
         self.assertIn("selfish-giant", out)
@@ -1931,7 +1950,7 @@ class CliTests(RoundTwo, unittest.TestCase):
 
     def test_init_needs_the_edition_id(self):
         self.src.write_text(json.dumps({**SOURCE, "edition_id": None}), encoding="utf-8")
-        code, out = run("init", self.src, "--root", self.root)
+        code, out = run("init", "--pipeline", "legacy", self.src, "--root", self.root)
         self.assertNotEqual(code, 0)
         self.assertIn("edition_id", out)
 
@@ -2590,7 +2609,7 @@ class EnglishAuditionTests(unittest.TestCase):
         src.write_text(json.dumps(EN_SOURCE), encoding="utf-8")
         self.rates = self.d / "rates.json"
         self.rates.write_text(json.dumps(RATES), encoding="utf-8")
-        self.assertEqual(run("init", src, "--root", self.root, "--slug", self.TITLE)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", src, "--root", self.root, "--slug", self.TITLE)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
         self.units = cli._plan_units(json.loads((self.root / "plan.json").read_text()))
         doc = {"schema": "eav.cast/1", "title": self.TITLE,
@@ -3238,7 +3257,7 @@ class SfxJobCliTests(unittest.TestCase):
         self.rates.write_text(json.dumps({**RATES, "units_per_hour_cpu": 0.08}), encoding="utf-8")   # test fixture
         self.spec = self.d / "sfx.json"
         self.spec.write_text(json.dumps({"sfx": {"crows": "crows cawing"}}), encoding="utf-8")
-        self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
     def build(self):
@@ -3298,7 +3317,7 @@ class SfxJobCliTests(unittest.TestCase):
 
     def test_scene_and_film_routes_are_unaffected_by_an_sfx_import(self):
         base = self.d / "titles" / "other"
-        self.assertEqual(run("init", self.src, "--root", base)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", base)[0], 0)
         self.assertEqual(run("plan", "--root", base)[0], 0)
         scene = json.loads((self.root / "plan.json").read_text())["plan"]["films"][0]["scenes"][0]["scene_id"]
 
@@ -3534,7 +3553,7 @@ def test_clearance_with_unreadable_policy_refused(cleared, monkeypatch):
 def test_init_records_clearance_and_kind(cleared, tmp_path):
     out, doc, _ = cleared()
     root = tmp_path / "title"
-    code, text = run("init", out, "--root", root, "--slug", "the-giant")
+    code, text = run("init", "--pipeline", "legacy", out, "--root", root, "--slug", "the-giant")
     assert code == 0, text
     rec = Record.load(root)
     assert rec.data["title_slug"] == "the-giant"
@@ -3548,7 +3567,7 @@ def test_init_records_clearance_and_kind(cleared, tmp_path):
 def test_init_maison_record_unchanged(tmp_path):
     src = Path(__file__).resolve().parent / "fixtures" / "make" / "the-selfish-giant" / "source.json"
     root = tmp_path / "title"
-    code, text = run("init", src, "--root", root)
+    code, text = run("init", "--pipeline", "legacy", src, "--root", root)
     assert code == 0, text
     rec = Record.load(root)
     s = rec.data["source"]

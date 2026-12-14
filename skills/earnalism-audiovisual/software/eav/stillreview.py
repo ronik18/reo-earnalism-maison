@@ -152,7 +152,9 @@ def media_of(art) -> list:
     return out
 
 
-RENDER_KINDS = ("motion",)   # defect kinds of a glide's render (bound to its camera), not of the still's pixels
+# defect kinds of a glide's render (bound to its camera), not of the still's pixels: motion, and the reference-v1
+# taxonomy's edge_tear and ghosting (references/defect-kinds.json; Task R, 14 Dec 2026)
+RENDER_KINDS = ("motion", "edge_tear", "ghosting")
 
 
 def cameras_of(art) -> dict:

@@ -239,7 +239,7 @@ def build_child(root, lang, out=print) -> int:
         raise cli.Stop(f"{src_path} exists without a child record", "lang-root never overwrites; root inspects it")
     cli._write_json(src_path, doc)
     cli.cmd_init(argparse.Namespace(source=str(src_path), slug=rec.data["title_slug"], root=str(child),
-                                    ledger=None, title_caps=None))
+                                    ledger=None, title_caps=None, pipeline=rec.data.get("pipeline") or "legacy"))
     crec = Record.load(child)
     crec.data["source"].update({k: doc[k] for k in ("ai_translation", "label", "derived_from")})
     crec._save()

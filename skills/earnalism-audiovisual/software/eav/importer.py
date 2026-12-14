@@ -76,7 +76,7 @@ def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
             raise ImportHeld(f"a local job used no CU; {actual_units!r} was given")
     else:
         _preflight_ledger(ledger, job_id, actual_units)
-    if kind not in ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips", "sfx"):
+    if kind not in ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips", "sfx", "sheets"):
         raise ImportHeld(f"unknown job kind: {kind!r}")
     dest = record.root / kind / job_id
     if dest.exists():

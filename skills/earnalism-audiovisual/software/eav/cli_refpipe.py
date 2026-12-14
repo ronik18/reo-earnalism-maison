@@ -1,0 +1,171 @@
+"""Lane L1 commands of the reference pipeline (reference-v1, spec 2026-12-14): sheets specs, freezing the owner's
+picks, composing shot edits, batching, and the spend preflight. eav/cli.py registers them through LANE_MODULES.
+
+    refpipe-sheets-spec --root R --input SHEETS_IN.json [--out specs/sheets.json]
+    refpipe-freeze      --root R --picks PICKS.json --by WHO --quote "THE OWNER'S WORDS" [--replace NAME ...]
+    refpipe-compose     --root R --shots SHOTS.json [--guards GUARDS.json] [--candidates N] --out OUT.json
+    refpipe-compose     --root R --pending OUT.json --after-job EDIT_JOB --out PASS2.json
+    refpipe-batches     --root R --items ITEMS.json [--lo 40] [--hi 60] [--out BATCHES.json]
+    preflight-spend     --root R [--runpod-usd X | --runpod-requests] [--elevenlabs-credits N] [--vidiq-credits N]
+                        [--vidiq-balance N] [--require runpod,elevenlabs,vidiq] (default: every provider with a need)
+
+Every command writes only the file it names (never over an existing one) and refs/refs.json (freeze); none builds
+or runs a job, and only preflight-spend reads a provider (two balance reads, no mutation)."""
+import json
+from pathlib import Path
+
+from . import refsheets
+
+COMPOSE_SCHEMA = "eav.refpipe-compose/1"   # the file refpipe-compose writes: {schema, pass1 (an edit spec), pass2}
+NAMES = ("refpipe-sheets-spec", "refpipe-freeze", "refpipe-compose", "refpipe-batches", "preflight-spend")
+
+
+def _read(path, what):
+    if not path:
+        raise ValueError(f"pass {what}")
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def _write_new(path, doc) -> Path:
+    p = Path(path)
+    if p.exists():
+        raise ValueError(f"{p} already exists; pass a new --out (nothing is overwritten)")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return p
+
+
+def cmd_sheets_spec(args):
+    spec = refsheets.sheets_spec(_read(args.input, "--input <sheets input JSON>"))
+    out = _write_new(args.out or Path(args.root) / "specs" / "sheets.json", spec)
+    print(f"Wrote {out}: {len(spec['items'])} sheet(s) and plate(s), {refsheets.colab_jobs.SHEETS_CANDIDATES} "
+          f"candidates each, Qwen-Image ({refsheets.colab_jobs.SHEETS_REPO}).")
+
+
+def cmd_freeze(args):
+    picks = _read(args.picks, "--picks <{name: {job, file}} JSON>")
+    if not (args.by or "").strip() or not (args.quote or "").strip():
+        raise ValueError("pass --by <who picked> and --quote <the owner's own words choosing these picks>; a frozen "
+                         "pick is the owner's and the record shows it")
+    out = refsheets.freeze(args.root, picks, by=args.by, quote=args.quote, replace=list(args.replace or ()))
+    print(f"Froze {len(picks)} reference(s) in {out}, picked by {args.by.strip()}: {', '.join(sorted(picks))}.")
+    from .cli import REPO
+    bound = refsheets.bind_bible(args.root, REPO)   # the bible names the frozen refs; the check line reads them there
+    if bound:
+        print(f"World bible: anchor_file of {', '.join(sorted({w for w, _ in bound}))} now names the frozen sheet(s) "
+              f"({', '.join(f'{w} {s_}' for w, s_ in bound)}); rewrite each appearance text to describe its sheet.")
+
+
+def cmd_compose(args):
+    if not (args.shots or args.pending or args.after_job):
+        raise ValueError("pass --shots <shot rows JSON> (pass 1), or --pending and --after-job (pass 2)")
+    if not args.out:
+        raise ValueError("pass --out <file> for the composed spec")
+    if args.pending or args.after_job:
+        if not (args.pending and args.after_job):
+            raise ValueError("pass 2 needs both --pending <compose output> and --after-job <pass 1 edit job>")
+        pending = _read(args.pending, "--pending")
+        pending = pending.get("pass2") if isinstance(pending, dict) else pending
+        spec = refsheets.second_pass(args.root, pending, args.after_job)
+        out = _write_new(args.out, spec)
+        print(f"Wrote {out}: pass 2 of {len(spec['items'])} shot(s) from the picks of {args.after_job}.")
+        return
+    shots = _read(args.shots, "--shots <shot rows JSON>")
+    shots = shots.get("shots") if isinstance(shots, dict) else shots
+    if args.guards:
+        guards = _read(args.guards, "--guards")
+    else:   # spec 3.5: the title's learned rules, per kind (learning/rules.json), refreshed before the shot edits
+        from . import defects, learnrules
+        if defects.ledger_path(args.root).is_file():
+            learnrules.write(args.root, learnrules.derive(learnrules.rows_of(args.root, None)))
+        guards = learnrules.load(args.root)
+    got = refsheets.compose(args.root, shots, guards=guards, candidates=args.candidates)
+    out = _write_new(args.out, {"schema": COMPOSE_SCHEMA, **got})
+    dropped = sorted({k for p in got["guards"].values() for m in p.values() for k in m["dropped"]})
+    print(f"Wrote {out}: pass 1 of {len(got['pass1']['items'])} shot(s) for {got['pass1']['target']}"
+          + (f"; guards dropped for length on some shots (see its guards manifest): {', '.join(dropped)}"
+             if dropped else "")
+          + (f"; {len(got['pass2'])} shot(s) wait for pass 2 (refpipe-compose --pending {out} --after-job <job>)"
+             if got["pass2"] else "") + ".")
+
+
+def cmd_batches(args):
+    doc = _read(args.items, "--items <edit spec, compose output or item list JSON>")
+    items = doc
+    if isinstance(doc, dict):
+        items = (doc.get("pass1") or doc).get("items")
+    got = refsheets.batches(items, args.lo, args.hi)
+    print(f"{len(got)} batch(es): " + ", ".join(str(len(b)) for b in got) + " shot(s).")
+    if args.out:
+        _write_new(args.out, {"schema": "eav.refpipe-batches/1", "lo": args.lo, "hi": args.hi, "batches": got})
+
+
+def cmd_preflight_spend(args):
+    from . import modal_requests, spendcheck, spendneed
+    runpod = args.runpod_usd
+    if args.runpod_requests:   # the open RunPod reservations: what the queued pods may draw, never 0 by default
+        if runpod is not None:
+            raise ValueError("pass --runpod-usd or --runpod-requests, not both")
+        runpod, rows = spendneed.runpod_need(modal_requests.requests_dir(args.root))
+        print("RunPod need from the open requests: " + (", ".join(f"{j} US${u:.2f}" for j, u in rows) if rows else
+                                                        "none open (the need is unknown, not 0)"))
+    need = {"runpod_usd": runpod, "elevenlabs_credits": args.elevenlabs_credits,
+            "vidiq_credits": args.vidiq_credits}
+    if args.require is None:   # by default every provider with a need must be read and cover it
+        require = [name for name, key in spendcheck.PROVIDERS.items() if need[key] is not None]
+    else:
+        require = [r.strip() for r in args.require.split(",") if r.strip()]
+    result = spendcheck.check(need, spendcheck.real_fetchers(vidiq_balance=args.vidiq_balance), require=require)
+    for line in spendcheck.report(result):
+        print(line)
+    return 0 if result["covered"] else 1   # exit 0 only when every given need was read and covered
+
+
+def register(add, commands) -> None:
+    """Add the lane's subcommands (add(name, **kw) gives a parser with --root) and their functions to commands.
+
+    A name another command already holds is refused. cli._parser() runs on every main() and registers the lanes
+    each time into the module-level COMMANDS, so a name that already maps to this lane's own function is not a
+    clash."""
+    fns = dict(zip(NAMES, (cmd_sheets_spec, cmd_freeze, cmd_compose, cmd_batches, cmd_preflight_spend)))
+    taken = [n for n in NAMES if n in commands and commands[n] is not fns[n]]
+    if taken:
+        raise ValueError(f"command name(s) already registered: {', '.join(taken)}")
+    s = add("refpipe-sheets-spec", help="reference-v1: a Qwen-Image sheets job spec (anchor sheets, location plates, "
+                                        "3 candidates each) from a short input; writes the spec only")
+    s.add_argument("--input", help='{"anchors": [{name, state, prompt, seed}], "plates": [{location, tod, prompt, seed}]}')
+    s.add_argument("--out", help="the spec to write (default <root>/specs/sheets.json; never overwritten)")
+    s = add("refpipe-freeze", help="reference-v1: freeze the owner's sheet and plate picks by sha256 in refs/refs.json")
+    s.add_argument("--picks", help='{"anchor-<name>-<state>" | "plate-<location>-<tod>": {"job", "file"}}')
+    s.add_argument("--by", help="who picked (required; recorded in refs.json and the record)")
+    s.add_argument("--quote", help="the owner's own words choosing these picks (required; recorded)")
+    s.add_argument("--replace", action="append", metavar="NAME", help="a frozen name the new pick may replace")
+    s = add("refpipe-compose", help="reference-v1: shot rows to a Qwen-Image-Edit spec (plate source, anchor refs); "
+                                    "with --pending and --after-job, the pass-2 spec of three-character shots")
+    s.add_argument("--shots", help="[{key, subject, framing, location, tod, cast: [names]}]")
+    s.add_argument("--guards", help="learning/rules.json (eav.learned-rules/1) or its {kind: {positive, negative}} "
+                                     "guards; each shot gets only the kinds it can show, within the length limit "
+                                     "(default: the title's own learning/rules.json, derived again from its defects)")
+    s.add_argument("--candidates", type=int, default=refsheets.DEFAULT_CANDIDATES)
+    s.add_argument("--pending", help="a compose output (its pass2) or a list of pending pass-2 items")
+    s.add_argument("--after-job", help="the imported, picked pass-1 edit job")
+    s.add_argument("--out", help="the spec to write (never overwritten)")
+    s = add("refpipe-batches", help="reference-v1: cut shot items into batches of 40 to 60, never inside a scene")
+    s.add_argument("--items", help="an edit spec, a compose output or a list of items with keys")
+    s.add_argument("--lo", type=int, default=refsheets.BATCH_LO)
+    s.add_argument("--hi", type=int, default=refsheets.BATCH_HI)
+    s.add_argument("--out", help="write the batches here (never overwritten)")
+    s = add("preflight-spend", help="before any job: read the RunPod balance and the ElevenLabs credits, take the vidIQ "
+                                    "balance as given, and stop (exit 1) with what is missing; reads only")
+    s.add_argument("--runpod-usd", type=float, help="US$ the planned RunPod jobs need (required with --require runpod)")
+    s.add_argument("--elevenlabs-credits", type=int, help="ElevenLabs characters the narration needs (required with "
+                                                             "--require elevenlabs)")
+    s.add_argument("--vidiq-credits", type=int, help="vidIQ credits the hosted clips need (required with --require "
+                                                       "vidiq)")
+    s.add_argument("--vidiq-balance", type=float, help="the vidIQ balance read through the vidIQ MCP (vidiq_balance)")
+    s.add_argument("--runpod-requests", action="store_true",
+                   help="the RunPod need is the worst_case_usd of every open RunPod request (production/audiovisual/"
+                        "modal-requests); none open leaves it unknown, never 0")
+    s.add_argument("--require", help="providers whose balance must be read, comma-separated (runpod,elevenlabs,vidiq); "
+                                     "default: every provider with a need")
+    commands.update(fns)

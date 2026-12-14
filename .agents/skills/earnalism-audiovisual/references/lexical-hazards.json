@@ -1,0 +1,11 @@
+{
+ "schema": "eav.lexical-hazards/1",
+ "about": "Words that name an object as well as a body part or quality: a generation or edit model may draw the object. eav/lexlint.py refuses them in stills, sheets and edit prompts and instructions, in refpipe-compose output and in the world bible's appearance texts, unless the item (or the bible character) carries a \"lexical_ok\" reason. Add a word only with evidence (a candidate that drew the object); keep the list short. head_words mark an edit instruction as a head change, whose negative must then carry every head_negative term.",
+ "words": [
+  {"word": "crown", "forms": ["crown", "crowns", "crowned"], "draws": "a king's crown",
+   "instead": "the top of his head, smooth bare skin",
+   "evidence": "Thakurda round-2 pilot edit-thakurda-batch-20261214-r2p2 (14 Dec 2026): \"a bald crown with a fringe of short white hair\" drew a gold king's crown in 3 of the 7 candidates that carried the phrase (f01s016-5 c1 and c3, f01s018-10 c1)"}
+ ],
+ "head_words": ["head", "heads", "bald", "balding", "scalp", "hairline", "pate"],
+ "head_negative": ["crown", "king's crown", "tiara"]
+}

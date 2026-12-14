@@ -52,7 +52,7 @@ class Title:
             self.rates.write_text(json.dumps(rates or RATES), encoding="utf-8")
         src = self.d / f"{slug}.json"
         src.write_text(json.dumps({**SOURCE, "edition_id": f"e-{slug}"}), encoding="utf-8")
-        assert run("init", src, "--root", self.root, "--ledger", self.ledger, "--slug", slug)[0] == 0
+        assert run("init", "--pipeline", "legacy", src, "--root", self.root, "--ledger", self.ledger, "--slug", slug)[0] == 0
         assert run("plan", "--root", self.root)[0] == 0
         (self.root / "voice.json").write_text(json.dumps({"model_id": "eleven_v4"}), encoding="utf-8")
         self.fdir = self.root / "film" / "film-01"

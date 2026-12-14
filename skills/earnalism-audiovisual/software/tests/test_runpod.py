@@ -554,7 +554,23 @@ class RunPodWorkflowTests(unittest.TestCase):
                 env = step.get("env") or {}
                 if any("RUNPOD_API_KEY" in str(v) for v in env.values()):
                     users.append(step.get("name"))
-        self.assertEqual(users, ["Terminate expired eav pods", "Run on RunPod", "Terminate this run's pods"])
+        self.assertEqual(users, ["Terminate expired eav pods", "Preflight the RunPod balance (read only)", "Run on RunPod",
+                                 "Terminate this run's pods"])
+
+    def test_the_balance_preflight_gates_every_paid_step(self):
+        """Spec 3.7: the RunPod balance is read and must cover the open RunPod requests before the probe, the inputs and
+        the run; a failed preflight leaves RunPod uncontacted, so refuse-unstarted refuses the request."""
+        steps = self.flow["jobs"]["run"]["steps"]
+        names = [s_.get("name") for s_ in steps]
+        pre = steps[names.index("Preflight the RunPod balance (read only)")]
+        self.assertLess(names.index("Mark the request running (only the push token)"), names.index(pre["name"]))
+        self.assertIn("preflight-spend", pre["run"])
+        self.assertIn("--runpod-requests --require runpod", pre["run"])
+        self.assertTrue(pre.get("continue-on-error"))
+        probe = next(s_ for s_ in steps if s_.get("id") == "probe")
+        self.assertEqual(probe["if"], "steps.preflight.outcome == 'success'")
+        unstarted = next(s_ for s_ in steps if s_.get("id") == "unstarted")
+        self.assertIn("preflight=${{ steps.preflight.outcome }}", unstarted["env"]["OUTCOMES"])
 
     def test_the_schedule_only_sweeps(self):
         self.assertTrue(self.flow[True]["schedule"])   # yaml reads the key `on` as True

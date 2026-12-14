@@ -617,7 +617,7 @@ class ModalRunCliTests(unittest.TestCase):
         src.write_text(json.dumps(SOURCE))
         rates = self.d / "rates.json"
         rates.write_text(json.dumps({"narration": {**CLI_RATES["narration"], "s_per_step": 100.0}}))
-        self.assertEqual(run("init", src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", src, "--root", self.root)[0], 0)
         # the Modal caps live in the rates.json beside the ledger (production: US$42.50 a month and
         # US$6 a title); this fixture keeps a 30 USD month so the boundary tests read plainly
         (self.titles / "rates.json").write_text(json.dumps({"modal_month_cap_usd": 30.0,

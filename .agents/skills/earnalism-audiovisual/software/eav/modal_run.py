@@ -44,7 +44,7 @@ STARTUP_ALLOWANCE_S = 1800
 # film_clips, retouch and edit (ported from the retired HTTPS route, 29 Nov 2026): the GPU, the time limit and the
 # dollar forecast come from the job's build manifest (gpu_choice, watchdog_seconds, usd_forecast below), as they did
 # there; narration, stills and music keep GPU_FOR_KIND and DEADLINE_SECONDS + TIMEOUT_MARGIN_S.
-BUILD_GPU_KINDS = ("film_clips", "retouch", "edit")
+BUILD_GPU_KINDS = ("film_clips", "retouch", "edit", "sheets")   # sheets: reference-v1 Qwen-Image (14 Dec 2026)
 RUNNABLE_KINDS = ("narration", "stills", "music") + BUILD_GPU_KINDS
 # Hugging Face repos that need an accepted-terms read token; modal-run refuses them without HF_TOKEN.
 GATED_REPOS = {"ai4bharat/indic-parler-tts"}

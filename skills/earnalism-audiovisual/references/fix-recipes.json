@@ -1,0 +1,19 @@
+{
+ "schema": "eav.fix-recipes/1",
+ "about": "The reference-v1 check line's fix recipes (spec 2026-12-14 section 3.4): defect kind -> ordered actions. At most max_rounds fix rounds per shot, then the fallback; a kind without a recipe takes the fallback. Every round is logged in decisions.jsonl (eav fix-next).",
+ "max_rounds": 2,
+ "recipes": {
+  "hands": ["remove_or_hide_edit", "recompose_from_anchors", "reframe_crop", "swap_shot"],
+  "fingers": ["remove_or_hide_edit", "recompose_from_anchors", "reframe_crop", "swap_shot"],
+  "limbs": ["remove_or_hide_edit", "recompose_from_anchors", "reframe_crop", "swap_shot"],
+  "extra_figure": ["remove_or_hide_edit", "recompose_from_anchors", "reframe_crop", "swap_shot"],
+  "identity": ["recompose_anchor_first"],
+  "lettering": ["local_touchup"],
+  "blood_violence": ["recolour_or_remove", "recompose_from_anchors"],
+  "edge_tear": ["camera_flat"],
+  "ref_paste": ["text_only_identity_edit", "recompose_from_anchors", "swap_shot"],
+  "black_bands": ["centre_crop_rescale"],
+  "lexical_object": ["reword_listed_word", "recompose_from_anchors"]
+ },
+ "fallback": "swap_shot"
+}

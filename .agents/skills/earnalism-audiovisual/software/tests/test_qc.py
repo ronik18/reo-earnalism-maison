@@ -505,7 +505,7 @@ class IdentityQcTests(unittest.TestCase):
             "path": str(anchor), "sha256": hashlib.sha256(anchor.read_bytes()).hexdigest(), "face_box": list(idt.BOX)}}}}
 
     def init_and_plan(self):
-        self.assertEqual(_run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(_run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(_run("plan", "--root", self.root)[0], 0)
 
     def film(self, still):

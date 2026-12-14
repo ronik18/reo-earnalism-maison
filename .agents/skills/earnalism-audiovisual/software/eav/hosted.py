@@ -36,7 +36,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
-from . import film, shotplan
+from . import film, motionplan, shotplan
 from .adopt import Refused
 from .record import sha256_file
 
@@ -234,9 +234,20 @@ def geometry(width: int, height: int) -> dict:
 
 
 # ----------------------------------------------------------------------------------------------- one spec entry
-def vet_entry(entry, base: Path, n: int, shot: dict, need_frames: int, terms_path=None) -> dict:
+def vet_entry(entry, base: Path, n: int, shot: dict, need_frames: int, terms_path=None, root=None, scene=None) -> dict:
     """Everything about one clip that can be verified without the record: its fields, model, terms, hash, size, fps and
-    length. Returns {"path", "sha256", "receipt"} or raises Refused (nothing written)."""
+    length. Returns {"path", "sha256", "receipt"} or raises Refused (nothing written).
+    `root` is the title root: given, a reference-v1 title's request is first checked by motionplan.check_request
+    (role, tool, start still, 1-in-10 cap); a legacy title, or no root, is unchanged. `scene` is the scene of hosted.json
+    (the spec file's top-level "scene": the caller must pass it; a clip entry has none); without a plan on disk for it a
+    reference-v1 request is refused."""
+    if root is not None and isinstance(entry, dict):
+        try:
+            motionplan.check_request(root, {"shot": n, "scene": scene or entry.get("scene"), "model": entry.get("model"),
+                                            "role": entry.get("role") or shot.get("motion_role"),
+                                            "start_still": entry.get("start_still") or entry.get("start_still_sha256")})
+        except ValueError as e:
+            raise Refused(f"shot {n}: {e}") from None
     if not isinstance(entry, dict):
         raise Refused(f"clips entry for shot {n} is not an object")
     missing = [k for k in ENTRY_FIELDS if entry.get(k) in (None, "")]

@@ -67,8 +67,11 @@ GPU_IDS = {"A100-80GB": ("NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB"),
            "L40S": ("NVIDIA L40S",),
            "L4": ("NVIDIA L4",)}
 BIG_CLASSES = ("A100-80GB", "H100-80GB", "H200")
-KIND_CLASSES = {"narration": ("L4", "L40S"), "music": ("L4", "L40S"), "stills": ("L40S", "A100-80GB", "H100-80GB")}
-DISK_GB = {"narration": 60, "music": 60, "stills": 120, "film_clips": 150, "retouch": 150, "edit": 150}
+# sheets (reference-v1 Qwen-Image, bf16 only): an 80 GB class. It is a built kind (modal_run.BUILD_GPU_KINDS), so
+# gpu_classes follows its build manifest (A100 preferred: A100-80GB first); this row names the classes it may take.
+KIND_CLASSES = {"narration": ("L4", "L40S"), "music": ("L4", "L40S"), "stills": ("L40S", "A100-80GB", "H100-80GB"),
+                "sheets": ("A100-80GB", "H100-80GB")}
+DISK_GB = {"narration": 60, "music": 60, "stills": 120, "film_clips": 150, "retouch": 150, "edit": 150, "sheets": 150}
 MARGIN = 1.10
 PROVISION_S = 1500        # pod start, image pull and the relay answering; also part of the start allowance in rates.json
 DIE_SLACK_S = 600         # after the time limit: the stop, packing and the result download; the pod's end is written into

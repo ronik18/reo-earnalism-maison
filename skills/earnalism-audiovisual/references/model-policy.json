@@ -1,0 +1,19 @@
+{
+  "schema": "eav.model-policy/1",
+  "pipeline": "reference-v1",
+  "roles": {
+    "sheets": ["Qwen/Qwen-Image"],
+    "edit": ["Qwen/Qwen-Image-Edit-2511"],
+    "motion": ["kling-4", "veo-3.1-lite", "seedance-2.5"],
+    "glide": ["camera"]
+  },
+  "refused_loads": {
+    "FLUX.1-schnell": "FLUX.1-schnell stills (the stills job)",
+    "Wan 2.2": "Wan clips (a film_clips job with clips, every reel_clips job)",
+    "SDXL inpainting": "SDXL inpainting (the GPU retouch job)"
+  },
+  "allowed_notes": {
+    "film_clips": "a depth-only film_clips job (no clips, only depth_stills) loads Depth Anything V2 Small, not Wan, and stays allowed for the camera glide",
+    "retouch": "the local CPU retouch tool (eav retouch) is not a GPU job and stays allowed"
+  }
+}

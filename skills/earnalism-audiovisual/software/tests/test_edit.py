@@ -22,7 +22,7 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image, ImageStat
 
-from eav import cli, colab_jobs, exchange, importer
+from eav import cli, colab_jobs, exchange, importcheck, importer
 from eav.budget import MARGIN, Ledger
 from eav.importer import ImportHeld
 from eav.record import Record
@@ -951,6 +951,11 @@ class EditCli(CliTests):
         key = f"{sid}-2"
 
         def outputs(rec, job_id, job_dir, out):
+            src = f"sources/{base}--{key}.png"
+            with zipfile.ZipFile(job_dir / "inputs.zip", "w") as z:   # the import check reads the job's items
+                z.write(self.root / "stills" / base / f"{key}.png", src)
+                z.writestr("job.json", json.dumps({"items": [{"key": f"{key}--c{c}", "source": src, "refs": []}
+                                                             for c in (1, 2)]}))
             for c in (1, 2):
                 Image.new("RGB", (64, 36), (0, 50 * c, 200)).save(out / f"{key}--c{c}.png")
         return sid, base, key, self.fake_job("edit", "film-01", outputs)
@@ -961,6 +966,7 @@ class EditCli(CliTests):
         spec.write_text(json.dumps({"items": [{
             "key": key, "source": {"job": base, "file": f"{key}.png"},
             "refs": [{"job": base, "file": f"{sid}-1.png"}],
+            "refs_purpose": "the lighting of the room in image 2",   # lesson 1: a ref on an existing still says why
             "instruction": "Remove the beard; Judge Mohit is clean-shaven.", "negative": "beard",
             "seed": 5, "candidates": 2, "steps": 40, "true_cfg_scale": 4.0}], "min_vram_gib": 30}))
         rates = self.d / "rates-edit.json"
@@ -995,6 +1001,17 @@ class EditCli(CliTests):
         self.assertEqual(meta, {"base": base, "patches": [job]})
         self.assertEqual(files[key], (self.root / "edit" / job / f"{key}--c2.png").read_bytes())
         self.assertFalse([k for k in files if "--" in k])
+
+    def test_an_edit_pick_prints_its_adopt_command_and_writes_the_spec(self):
+        # lesson 4 (14 Dec 2026): an edit pick reaches film --shots only through a scene-bound adoption
+        sid, base, key, job = self.edit_ready()
+        code, out = self.pick(job, {key: 2})
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"Adopt into {sid}:", out)
+        self.assertIn(f"--scene {sid}", out)
+        spec = json.loads((self.root / "picks" / f"{job}.adopt-{sid}.json").read_text())
+        self.assertEqual(spec, {"scene": sid, "stills": {key: {"job": job, "file": f"{key}--c2.png"}}})
+        self.assertTrue(importcheck.report_path(self.root, job).is_file())   # lessons 1 and 9 ran before the pick
 
     def test_a_picked_edit_overrides_a_hold_for_its_key(self):
         sid, base, key, job = self.edit_ready()

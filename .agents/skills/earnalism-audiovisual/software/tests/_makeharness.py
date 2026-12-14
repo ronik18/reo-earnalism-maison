@@ -1332,9 +1332,11 @@ class Harness:
         return rows
 
     def strip_p3_marker(self) -> None:
-        """Make the record look as one written before P3: drop the `make/p3_aware` events a P3-aware make adds."""
+        """Make the record look as one written before P3: drop the `make/p3_aware` events a P3-aware make adds, and the
+        "pipeline" key a record written since 14 Dec 2026 carries (a pre-P3 record is legacy)."""
         p = self.root / "record.json"
         doc = json.loads(p.read_text(encoding="utf-8"))
+        doc.pop("pipeline", None)
         doc["events"] = [e for e in doc["events"] if (e["stage"], e["result"]) != make.P3_AWARE_EVENT]
         p.write_text(json.dumps(doc), encoding="utf-8")
         j = self.root / "make" / make.JOURNAL_FILE   # the journal replays what the record no longer holds

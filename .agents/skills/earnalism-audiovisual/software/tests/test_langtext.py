@@ -53,7 +53,7 @@ def init_root(tmp_path, src, name="titles/demo"):
     p = tmp_path / "export.json"
     p.write_text(json.dumps(src, ensure_ascii=False), encoding="utf-8")
     root = tmp_path / name
-    assert run("init", p, "--root", root, "--slug", "demo")[0] == 0
+    assert run("init", "--pipeline", "legacy", p, "--root", root, "--slug", "demo")[0] == 0
     assert run("plan", "--root", root)[0] == 0
     return root
 

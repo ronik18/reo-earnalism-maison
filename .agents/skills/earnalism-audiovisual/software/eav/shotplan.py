@@ -144,6 +144,77 @@ def beats(scene_text: str, timing: list, breath_min: float = BREATH_MIN_S) -> li
     return out
 
 
+def unheard_splits(scene: dict, timing: list) -> list:
+    """The cuts of a planner input that fall between two words with less than BREATH_MIN_S of measured silence (a
+    "breath" boundary allowed only by the scene's lowered breath_min): [{shot, at_s, pause_s, before, after}]. The
+    14 Dec 2026 re-map split word pairs this way (সকলেরই|কুশলসংবাদ, এতক্ষণ|তাহা) and they were approved unheard
+    (lesson 10): an approval lists them, and qc refuses the film until each is heard (`heard`) or moved."""
+    bm = scene.get("breath_min")
+    floor = BREATH_MIN_S if not isinstance(bm, dict) or not _num(bm.get("seconds")) else float(bm["seconds"])
+    bt = beats(scene["text"], timing, floor)
+    out = []
+    for i, si in enumerate(scene.get("shots") or [], 1):
+        b = si.get("beats") if isinstance(si, dict) else None
+        if i == 1 or not isinstance(b, list) or not b or not isinstance(b[0], int) or not 0 < b[0] < len(bt):
+            continue
+        prev = bt[b[0] - 1]
+        if prev["kind"] == "breath" and prev["pause_after"] < BREATH_MIN_S - 1e-9:
+            out.append({"shot": i, "at_s": round(bt[b[0]]["start"], 3), "pause_s": prev["pause_after"],
+                        "before": " ".join(prev["text"].split()[-2:]), "after": " ".join(bt[b[0]]["text"].split()[:2])})
+    return out
+
+
+HEARD_SCHEMA = "eav.heard-splits/1"
+
+
+def heard_path(film_dir, scene_id) -> Path:
+    return Path(film_dir) / "shots" / f"{scene_id}.heard.json"
+
+
+def unheard(film_dir, scene_id, sp=None) -> list:
+    """The approved plan's unheard_splits that no heard record of this plan (same plan_sha256 and at_s) covers."""
+    if sp is None:
+        p = paths(film_dir, scene_id)["plan"]
+        if not p.is_file():
+            return []
+        sp = json.loads(p.read_text(encoding="utf-8"))
+    splits = (sp.get("approved") or {}).get("unheard_splits") or []
+    if not splits:
+        return []
+    try:
+        doc = json.loads(heard_path(film_dir, scene_id).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        doc = {}
+    done = {(h.get("plan_sha256"), h.get("at_s")) for h in (doc.get("heard") or []) if isinstance(h, dict)
+            and h.get("by") and h.get("at")} if doc.get("schema") == HEARD_SCHEMA else set()
+    psha = sp["approved"].get("plan_sha256")
+    return [x for x in splits if (psha, x["at_s"]) not in done]
+
+
+def mark_heard(film_dir, scene_id, shot: int, by: str, at: str = None) -> dict:
+    """Record that `by` listened to the cut before `shot` of the approved plan and it holds (eav.heard-splits/1)."""
+    if not str(by or "").strip():
+        raise ValueError("a heard split names who listened (--by)")
+    p = paths(film_dir, scene_id)["plan"]
+    if not p.is_file():
+        raise ValueError(f"scene {scene_id} has no shot plan")
+    sp = json.loads(p.read_text(encoding="utf-8"))
+    split = next((x for x in (sp.get("approved") or {}).get("unheard_splits") or [] if x["shot"] == shot), None)
+    if split is None:
+        raise ValueError(f"shot {shot} of scene {scene_id} starts at no unheard split of the approved plan")
+    hp = heard_path(film_dir, scene_id)
+    try:
+        doc = json.loads(hp.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        doc = {"schema": HEARD_SCHEMA, "scene_id": scene_id, "heard": []}
+    row = {"plan_sha256": sp["approved"].get("plan_sha256"), "shot": shot, "at_s": split["at_s"],
+           "words": f"{split['before']} | {split['after']}", "by": by.strip(),
+           "at": at or datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    doc.setdefault("heard", []).append(row)
+    hp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return row
+
+
 def _need(shot: dict, n: int, key: str, kind=str):
     v = shot.get(key)
     if not isinstance(v, kind) or (kind is str and not v.strip()):
@@ -613,8 +684,9 @@ def input_sha256(path) -> str:
 
 def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str = None,
             timing_sha256: str = None, wan_limit: int = None, allow_wan_over: int = None, reason: str = None,
-            shared: dict = None) -> dict:
-    """A copy of the plan carrying {approved: {by, at, reviewer, input_sha256}}. Refused when the two are the same
+            shared: dict = None, unheard_splits: list = None) -> dict:
+    """A copy of the plan carrying {approved: {by, at, reviewer, input_sha256}}; `unheard_splits` (lesson 10) are
+    recorded in the approval when there are any, and qc refuses the film until each is heard. Refused when the two are the same
     person (owner decision 3: Claude plus an independent reviewer) or when a hard rule is violated. With a wan_limit
     (R12) a plan over it is refused unless the owner's override names the most Wan shots allowed (`allow_wan_over`, at
     least the plan's count) and a `reason`; both are recorded in the approval as wan_over."""
@@ -648,6 +720,8 @@ def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str 
         approved["hosted_shots"] = hosted_shots(sp)
     if sketch_shots(sp):   # `sketch` likewise: approved here only, by name (require_approved)
         approved["sketch_shots"] = sketch_shots(sp)
+    if unheard_splits:   # only a plan with such cuts carries the key: every other approval keeps its exact shape
+        approved["unheard_splits"] = list(unheard_splits)
     if over:
         approved["wan_over"] = {"limit": wan_limit, "allowed": allow_wan_over, "wan_shots": count, "by": by.strip(),
                                 "reason": reason.strip()}

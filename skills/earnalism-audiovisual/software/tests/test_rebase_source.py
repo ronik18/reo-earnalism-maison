@@ -53,7 +53,7 @@ class RebaseSourceTests(unittest.TestCase):
         self.new.write_text(json.dumps(corrected()), encoding="utf-8")
 
     def init_and_plan(self):
-        self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(run("init", "--pipeline", "legacy", self.src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
     def rebase(self, path=None):

@@ -19,7 +19,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import cast as cast_mod
+from . import lexlint
 from . import periodcheck
+from . import refpolicy
 from .budget import SESSION_S, BudgetExceeded, cpu_rate, forecast, forecast_seconds, gpu_seconds, run_seconds
 from .voice import audition_units, unit_boundaries, validate_directions, voice_units
 
@@ -78,6 +80,23 @@ EDIT_DEFAULT_CFG = 4.0
 EDIT_BF16_FROM_GIB = 70
 EDIT_INT8_FROM_GIB = 30
 EDIT_SKIP_MODULES = ("img_in", "txt_in", "time_text_embed", "norm_out", "proj_out")
+# Sheets (reference-v1, spec 2026-12-14 3.2): character anchor sheets and empty location plates from Qwen-Image, the
+# text-to-image sibling of the edit model (Apache-2.0), bf16 on an 80 GB GPU, 3 candidates each (<key>--c<N>.png).
+# The owner picks once and the picks are frozen by sha256 (refsheets.freeze); an edit then reads them as its plate
+# source and anchor refs. A plate's prompt always ends with SHEETS_PLATE_CLAUSE, added here, never by the template.
+SHEETS_REPO = "Qwen/Qwen-Image"
+SHEETS_PIPELINE = "QwenImagePipeline"
+SHEETS_DIFFUSERS = EDIT_DIFFUSERS
+SHEETS_LICENCES = {SHEETS_REPO: "apache-2.0"}
+SHEETS_LICENCE_ALLOWLIST = ("apache-2.0",)
+SHEETS_STEPS = 50
+SHEETS_CFG = 4.0
+SHEETS_CANDIDATES = 3
+SHEETS_MIN_VRAM_GIB = 70          # bf16 only (no quantized path): an A100 80 GB or larger
+SHEETS_TARGET = "refs"
+SHEETS_SIZES = ((1328, 1328), (1664, 928), (928, 1664), (1472, 1136), (1136, 1472), (1584, 1056), (1056, 1584))
+SHEETS_KEY = re.compile(r"(anchor|plate)-[a-z0-9]+(?:-[a-z0-9]+)+")   # anchor-<name>-<state>, plate-<location>-<tod>
+SHEETS_PLATE_CLAUSE = "No people, no animals, no lettering."
 # Optional top-level spec "min_vram_gib": the GPU cell stops before any download on a smaller GPU.
 MIN_VRAM_RANGE = (0, 80)
 MAX_EDIT_REFS = 2
@@ -85,6 +104,10 @@ MAX_INSTRUCTION = 900
 # Appended to every edit instruction: the edit changes only what it names.
 EDIT_KEEP = ("Keep everything else unchanged: the same 2D animated feature-film illustration style, "
              "line art, cel shading, colours, faces, composition and framing.")
+# Appended instead of EDIT_KEEP to a reference-v1 composition (source: a frozen location plate): the shot reframes the
+# plate and places the anchors, so composition and framing change by design; the look and the references must not.
+EDIT_COMPOSE_KEEP = ("Keep the same 2D animated feature-film illustration style, line art, cel shading and colours as "
+                     "the plate, and every character exactly as on their reference sheet.")
 # Portrait outpaint (owner 2026-12-12, "Make the Shorts your way, with the portrait pictures."): an item with
 # "canvas": {"width", "height", "mode": "outpaint"} turns a landscape picked still into a 9:16 picture. The cell
 # trims baked letterbox rows/columns off the source, scales it to the canvas width and centres it, then runs a
@@ -205,7 +228,7 @@ SFX_SOURCE = "commons.wikimedia.org (no model)"
 SFX_SETUP_S = 120
 SFX_WAV_S = 120
 SFX_WAV_MAX_S = 120
-KINDS = ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips", "sfx")
+KINDS = ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips", "sfx", "sheets")
 # Long narration/stills jobs are cut into consecutive chunks of at most this many forecast seconds
 # (margin included), so each chunk fits one GPU session and resumes cleanly. This is for session
 # length only: the caps are checked once against the sum of every chunk (chunk_forecasts).
@@ -450,6 +473,20 @@ if not hasattr(diffusers, INPAINT_PIPELINE):   # canvas items (portrait outpaint
     raise RuntimeError("diffusers " + diffusers.__version__ + " has no " + INPAINT_PIPELINE + "; install "
                        + DIFFUSERS_PIN + " (Runtime > Restart session, Run all); nothing downloaded")
 print("pipeline OK:", EDIT_PIPELINE, "and", INPAINT_PIPELINE)
+'''
+
+# Sheets only: install the pinned diffusers before the clock and refuse a build without QwenImagePipeline before any
+# weights download.
+_SHEETS_PREFLIGHT = _GUARD + '''import importlib, subprocess, sys
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", DIFFUSERS_PIN, "transformers", "accelerate",
+                "safetensors"], check=True)
+importlib.invalidate_caches()
+import diffusers
+print("diffusers", diffusers.__version__, "(pin: " + DIFFUSERS_PIN + ")")
+if not hasattr(diffusers, SHEETS_PIPELINE):
+    raise RuntimeError("diffusers " + diffusers.__version__ + " has no " + SHEETS_PIPELINE + "; install "
+                       + DIFFUSERS_PIN + " (Runtime > Restart session, Run all); nothing downloaded")
+print("pipeline OK:", SHEETS_PIPELINE)
 '''
 
 # film_clips only: install the pinned diffusers before the clock and refuse a build without the Wan
@@ -700,6 +737,7 @@ PACKAGES = {"film_clips": ("diffusers", "transformers", "accelerate", "safetenso
             "edit": ("diffusers", "transformers", "accelerate", "safetensors", "bitsandbytes",
                      "torch", "huggingface_hub"),
             "sfx": (),
+            "sheets": ("diffusers", "transformers", "accelerate", "safetensors", "torch", "huggingface_hub"),
             "music": ("ace-step", "acestep", "torch", "transformers", "diffusers", "huggingface_hub", "torchcodec", "torchaudio")}
 MANIFEST_RESERVE_S = 60
 
@@ -759,6 +797,35 @@ def gpu_plan(kind: str, spec: dict, min_vram: int, compute: dict, rates: dict) -
     return out
 
 
+ROUTE_LEG_KINDS = ("edit", "sheets")   # the Qwen kinds run on the RunPod/Modal route (lesson 3, 14 Dec 2026)
+
+
+def modal_run_setup_s() -> int:
+    from . import modal_run
+    return modal_run.SETUP_S
+
+
+def route_legs(kind: str, spec: dict, min_vram: int, compute: dict, rates: dict):
+    """None when the job's worst case fits the RunPod/Modal route, else {"watchdog_s", "limit_s", "legs",
+    "per_leg"}: the route's time limit is modal_run.watchdog_seconds (the longer of the preferred and the L4 fallback
+    hard stops, plus SETUP_S), refused past FUNCTION_TIMEOUT_S - 60. The builder refuses such a job before anything is
+    reserved and names the leg count (the 14 Dec batch reserved 18 candidates the route then refused at 11043 s)."""
+    from . import modal_run
+
+    def watchdog(c):
+        g = gpu_plan(kind, spec, min_vram, c, rates)
+        return modal_run.watchdog_seconds({"deadline_seconds": g["deadline_seconds"], "gpu": g})
+
+    limit = modal_run.FUNCTION_TIMEOUT_S - 60
+    worst = watchdog(compute)
+    if worst <= limit:
+        return None
+    items = int(compute["items"])
+    per = next((k for k in range(items - 1, 0, -1) if watchdog({**compute, "items": k}) <= limit), 0)
+    return {"watchdog_s": worst, "limit_s": limit, "legs": math.ceil(items / per) if per else None, "per_leg": per,
+            "items": items}
+
+
 _EDIT_HELPERS = {}
 
 
@@ -792,7 +859,7 @@ def _template_cells(kind, template: Path) -> list:
 
 def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, deadline_s,
               min_vram=0, clip_s=None, sfx=False, fallback=None) -> bytes:
-    retouch, edit, film = kind == "retouch", kind == "edit", kind == "film_clips"
+    retouch, edit, film, sheets = kind == "retouch", kind == "edit", kind == "film_clips", kind == "sheets"
     cpu = kind == "sfx"   # a CPU-only runtime: no GPU cell, no model access, no accelerator
     config = (_GUARD +
               f"import pathlib\nJOB_ID = {job_id!r}\nTITLE = {title!r}\nKIND = {kind!r}\n"
@@ -827,6 +894,10 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
                    f"# quantized loads keep SKIP_MODULES bf16\n"
                    f"BF16_FROM_GIB = {EDIT_BF16_FROM_GIB}\nINT8_FROM_GIB = {EDIT_INT8_FROM_GIB}\n"
                    f"SKIP_MODULES = {list(EDIT_SKIP_MODULES)!r}\n")
+    if sheets:
+        config += (f"LICENCE_ALLOWLIST = {SHEETS_LICENCE_ALLOWLIST!r}\nLICENCE_REPOS = (MODEL_REPO,)\n"
+                   f"SHEETS_REPO = MODEL_REPO\nSHEETS_PIPELINE = {SHEETS_PIPELINE!r}\n"
+                   f"DIFFUSERS_PIN = {SHEETS_DIFFUSERS!r}\n")
     if film:
         config += (f"GUIDANCE = {FILM_GUIDANCE!r}\nFRAMES = {FILM_FRAMES}\nFPS = {FILM_FPS}\n"
                    f"LICENCE_ALLOWLIST = {FILM_LICENCE_ALLOWLIST!r}\nDEPTH_REPO = {FILM_DEPTH_REPO!r}\n"
@@ -862,8 +933,9 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
     # The generation cell may call setup that sets OUT_DIR; the verify cell sets JOB/OUT_DIR.
     parts = [("markdown", intro), ("code", "RUN = False"), ("code", config), ("code", _RERUN),
              *([] if cpu else [("code", _GPU), ("code", _ACCESS)]),
-             *([("code", _LICENCE)] if retouch or edit or film else []),
+             *([("code", _LICENCE)] if retouch or edit or film or sheets else []),
              *([("code", _EDIT_PREFLIGHT)] if edit else []),
+             *([("code", _SHEETS_PREFLIGHT)] if sheets else []),
              *([("code", _FILM_PREFLIGHT)] if film else []), ("code", _CLOCK),
              ("code", _VERIFY),
              *([("code", (_TEMPLATES / "sfx_cell.py.txt").read_text(encoding="utf-8"))] if film and sfx else []),
@@ -927,6 +999,8 @@ def pinned_steps(kind: str) -> int:
         return RETOUCH_STEPS
     if kind == "edit":
         return EDIT_RATE_STEPS  # the steps the edit rate is measured at; items carry their own
+    if kind == "sheets":
+        return SHEETS_STEPS
     if kind == "reel_clips":
         return _load_wan_batch().w.PROFILES[REEL_PROFILE]["steps"]
     if kind == "film_clips":
@@ -945,6 +1019,20 @@ def reel_clip_seconds() -> float:
 def _measured(value, positive=False) -> bool:
     return (isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
             and (value > 0 if positive else value >= 0))
+
+
+def rate_basis(rates: dict, kind: str):
+    """{"basis": "forecast", "source", "note"} when rates.json's row for `kind` is a forecast, not a measurement (its
+    source starts with FORECAST or its basis with "unmeasured"), else None. A forecast rate still reserves and
+    cap-checks like a measured one; this only keeps it from being shown as measured (job.json, build manifest,
+    notebook print and the build result)."""
+    row = rates.get(kind) if isinstance(rates, dict) else None
+    if not isinstance(row, dict):
+        return None
+    source, note = str(row.get("source") or ""), str(row.get("basis") or "")
+    if source.upper().startswith("FORECAST") or note.lower().startswith("unmeasured"):
+        return {"basis": "forecast", "source": source, "note": note}
+    return None
 
 
 def derive_compute(kind: str, spec: dict, rates: dict, items: int) -> dict:
@@ -1095,6 +1183,9 @@ def job_items(kind: str, spec: dict) -> int:
         return cast_mod.pieces(narration_units(spec))
     if kind == "stills":
         return sum(_candidates(s) for s in spec.get("items") or [])
+    if kind == "sheets":   # three candidates per sheet or plate unless an item says otherwise (then refused)
+        return sum(_candidates({"candidates": SHEETS_CANDIDATES, **s} if isinstance(s, dict) else s, kind)
+                   for s in spec.get("items") or [])
     if kind in ("retouch", "edit"):
         return sum(_candidates(s, kind) for s in spec.get("items") or [])
     if kind == "film_clips":   # every clip and every depth-only still is generated work
@@ -1234,7 +1325,7 @@ def _edit_steps(item: dict) -> int:
     return n
 
 
-IMAGE_KINDS = ("stills", "retouch", "touchup", "edit")  # imported jobs whose images an edit may read;
+IMAGE_KINDS = ("stills", "retouch", "touchup", "edit", "sheets")  # imported jobs whose images an edit may read;
 # an edit output may start another edit (Thakurda Short B: the identity-fixed f01s023-3 and -11 then outpainted)
 
 
@@ -1305,18 +1396,54 @@ def _live_still_retouches(record, jobs) -> dict:
     return out
 
 
+class _PlannedShots:
+    """The shot keys of a reference-v1 title's approved paper edits (`key in` reads film/<target>/shots/<scene>.json
+    through shotplan.require_approved, once per scene): a composed edit's key is a planned still shot (not sketch)."""
+
+    def __init__(self, record, target):
+        self.film_dir = Path(record.root) / "film" / str(target)
+        self.target, self.scenes = target, {}
+
+    def __contains__(self, key) -> bool:
+        from . import shotplan
+        sid, _, n = str(key).rpartition("-")
+        if not sid or not n.isdigit():
+            return False
+        if sid not in self.scenes:
+            try:
+                sp = shotplan.require_approved(self.film_dir, sid)
+            except shotplan.NotApproved as e:
+                raise ValueError(f"edit key {key!r}: {e}") from None
+            self.scenes[sid] = {s["n"] for s in sp.get("shots") or [] if s.get("motion") != "sketch"}
+        if int(n) not in self.scenes[sid]:
+            raise ValueError(f"edit key {key!r} is not a still shot of the approved shot plan of scene {sid} "
+                             f"({self.target})")
+        return True
+
+
 def _edit_items(record, spec: dict) -> tuple:
     """Validate an edit spec against the record; returns (job items, zip members).
 
     The positive-only wording rule of stills and retouch does not apply: Qwen-Image-Edit has a real
     negative prompt (true CFG) and an edit instruction says what to change, "remove ..." included
-    (references/visual-style.md, Edit). Another look is still refused in the instruction."""
+    (references/visual-style.md, Edit). Another look is still refused in the instruction.
+
+    A reference-v1 title (record.json "pipeline": "reference-v1") composes its shot stills: an item's source may be
+    {"ref": "<plate name>"} and a ref {"ref": "<anchor name>"}, each resolved through refs/refs.json and refused when
+    its picture's sha256 differs from the frozen one; its keys are checked against the title's approved shot plans
+    (film/<target>/shots/<scene>.json), not against imported stills, since a composed shot has no earlier still.
+    Every other ref of such a title must be the item's own source picture: a {job, file} anchor that is not frozen
+    (a sheet candidate the owner did not pick, a retouch output) is refused. Legacy titles build exactly as before."""
     target = spec.get("target")
     jobs, files = _imported_images(record)
-    film_keys = {CANDIDATE_SUFFIX.sub("", Path(name).stem) for (jid, name) in files
-                 if jobs[jid] == ("stills", target)}
-    if not film_keys:
-        raise ValueError(f"{target!r} has no imported stills to edit")
+    reference = refpolicy.pipeline_of(getattr(record, "root", None)) == refpolicy.PIPELINE
+    if reference:
+        film_keys = _PlannedShots(record, target)
+    else:
+        film_keys = {CANDIDATE_SUFFIX.sub("", Path(name).stem) for (jid, name) in files
+                     if jobs[jid] == ("stills", target)}
+        if not film_keys:
+            raise ValueError(f"{target!r} has no imported stills to edit")
     retouched = _live_still_retouches(record, jobs)
 
     def recorded(key, what, ref, film=None):
@@ -1338,6 +1465,27 @@ def _edit_items(record, spec: dict) -> tuple:
                              f"record's {digest_rec[:12]}; the image changed since import")
         return job, name, data, digest
 
+    def frozen(key, what, ref, section):
+        """A reference-v1 {"ref": name}: the frozen pick, recorded and unchanged since it was frozen."""
+        from . import refsheets
+        name = ref.get("ref")
+        try:
+            if refsheets.section(name) != section:
+                raise refsheets.RefStop(f"{name!r} is not one of the {section}")
+            entry = refsheets.load(record.root)[section].get(name)
+        except refsheets.RefStop as e:
+            raise ValueError(f"edit {key!r}: {what} {e}") from None
+        if not isinstance(entry, dict):
+            raise ValueError(f"edit {key!r}: {what} {name} is not frozen in refs/refs.json (refpipe-freeze)")
+        job, fname, data, digest = recorded(key, what, {"job": entry.get("job"), "file": entry.get("file")})
+        if digest != entry.get("sha256"):
+            raise ValueError(f"edit {key!r}: {what} {name} ({job}/{fname}) sha256 {digest[:12]} differs from the "
+                             f"frozen {str(entry.get('sha256'))[:12]}; it changed since it was frozen")
+        return name, job, fname, data, digest
+
+    def is_ref(raw):
+        return reference and isinstance(raw, dict) and set(raw) == {"ref"}
+
     items, members, seen = [], {}, set()
     for s in spec.get("items") or []:
         key = s.get("key") if isinstance(s, dict) else None
@@ -1348,11 +1496,16 @@ def _edit_items(record, spec: dict) -> tuple:
         seen.add(key)
         if key not in film_keys:
             raise ValueError(f"edit key {key!r} is not a still of {target}")
-        job, name, data, digest = recorded(key, "source", s.get("source"), film=target)
-        own = retouched[(job, name)][2] if (job, name) in retouched and (job, name) not in files \
-            else CANDIDATE_SUFFIX.sub("", Path(name).stem)
-        if own != key:
-            raise ValueError(f"edit {key!r}: source {name!r} is another still's file")
+        source_ref = {}
+        if is_ref(s.get("source")):   # reference-v1: the frozen location plate is the picture to compose on
+            plate, job, name, data, digest = frozen(key, "source", s["source"], "plates")
+            source_ref = {"source_ref": plate}
+        else:
+            job, name, data, digest = recorded(key, "source", s.get("source"), film=target)
+            own = retouched[(job, name)][2] if (job, name) in retouched and (job, name) not in files \
+                else CANDIDATE_SUFFIX.sub("", Path(name).stem)
+            if own != key:
+                raise ValueError(f"edit {key!r}: source {name!r} is another still's file")
         canvas = _edit_canvas(key, s["canvas"]) if s.get("canvas") is not None else None
         source = f"sources/{job}--{name}"
         members[source] = data
@@ -1361,10 +1514,20 @@ def _edit_items(record, spec: dict) -> tuple:
             raise ValueError(f"edit {key!r} refs must be a list of 0 to {MAX_EDIT_REFS} {{job, file}}")
         refs = []
         for r in raw_refs:
-            rjob, rname, rdata, rdigest = recorded(key, "ref", r)
+            anchor = {}
+            if is_ref(r):   # reference-v1: a frozen character anchor sheet
+                aname, rjob, rname, rdata, rdigest = frozen(key, "ref", r, "anchors")
+                anchor = {"ref": aname}
+            else:
+                rjob, rname, rdata, rdigest = recorded(key, "ref", r)
+                if reference and (rjob, rname) != (job, name):   # I3: no unfrozen picture as an anchor
+                    raise ValueError(f"edit {key!r}: ref {rjob}/{rname} is neither a frozen reference "
+                                     "({\"ref\": \"anchor-<name>-<state>\"}, refs/refs.json) nor this item's own "
+                                     "source; a reference-v1 title takes its anchors only from the owner's frozen "
+                                     "picks (refpipe-freeze)")
             member = f"refs/{rjob}--{rname}"
             members[member] = rdata
-            refs.append({"member": member, "job": rjob, "file": rname, "sha256": rdigest})
+            refs.append({"member": member, "job": rjob, "file": rname, "sha256": rdigest, **anchor})
         instruction = _edit_text(key, "instruction", s.get("instruction"))
         clash = [w for w in STYLE_CONFLICTS if w in instruction.lower()]
         if clash:
@@ -1379,17 +1542,77 @@ def _edit_items(record, spec: dict) -> tuple:
         if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
             raise ValueError(f"edit {key!r} seed must be a non-negative integer, not {seed!r}")
         n, steps = _candidates(s, "edit"), _edit_steps(s)
-        keep = EDIT_OUTPAINT_KEEP if canvas else EDIT_KEEP
+        keep = EDIT_OUTPAINT_KEEP if canvas else EDIT_COMPOSE_KEEP if source_ref else EDIT_KEEP
         extra = {"canvas": {**canvas, "feather_px": EDIT_CANVAS_FEATHER_PX, "overlap_px": EDIT_CANVAS_OVERLAP_PX,
                             "blur_px": EDIT_CANVAS_BLUR_PX, "strength": EDIT_CANVAS_STRENGTH,
                             "trim": dict(EDIT_CANVAS_TRIM)}} if canvas else {}
         items += [{"key": f"{key}--c{c}", "base": key, "candidate": c, "seed": seed + c - 1,
-                   "source": source, "source_job": job, "source_file": name, "source_sha256": digest,
+                   "source": source, "source_job": job, "source_file": name, "source_sha256": digest, **source_ref,
                    "refs": refs, "instruction": instruction + " " + keep, "negative": negative,
                    "steps": steps, "true_cfg_scale": float(cfg), **extra} for c in range(1, n + 1)]
     if not items:
         raise ValueError("no stills to edit")
     return items, members
+
+
+def _sheets_items(record, spec: dict) -> list:
+    """Validate a sheets spec; returns the job items, one per candidate image (<key>--c<N>).
+
+    {"target": "refs", "min_vram_gib": 70, "items": [{"key": "anchor-<name>-<state>" | "plate-<location>-<tod>",
+    "prompt", "negative", "seed", "candidates": 3, "width": 1328, "height": 1328}]}. Qwen-Image has a real negative
+    prompt (true CFG), so the positive-only wording rule of FLUX stills does not apply; another look is refused. The
+    confirmed style pack's prefix and the house style are added as for stills, and a plate's prompt ends with
+    SHEETS_PLATE_CLAUSE."""
+    if spec.get("target") != SHEETS_TARGET:
+        raise ValueError(f"a sheets job's target is {SHEETS_TARGET!r} (the title's reference sheets and plates), "
+                         f"not {spec.get('target')!r}")
+    if min_vram_gib(spec) < SHEETS_MIN_VRAM_GIB:
+        raise ValueError(f"a sheets job needs min_vram_gib {SHEETS_MIN_VRAM_GIB} or more (Qwen-Image runs bf16 on an "
+                         f"80 GB GPU; there is no quantized path), not {min_vram_gib(spec)}")
+    if gpu_fallback("sheets", spec) != "none":
+        raise ValueError("a sheets job has no L4 fallback (bf16 only): gpu_fallback must be \"none\"")
+    pack = _confirmed_pack(record)
+    items, seen = [], set()
+    for s in spec.get("items") or []:
+        key = s.get("key") if isinstance(s, dict) else None
+        if not isinstance(key, str) or not SHEETS_KEY.fullmatch(key):
+            raise ValueError(f"sheets key {key!r} must be anchor-<name>-<state> or plate-<location>-<tod> "
+                             "(lowercase letters, digits and hyphens; no --cN)")
+        if key in seen:
+            raise ValueError(f"sheets key {key!r} appears twice; one item per sheet or plate")
+        seen.add(key)
+        prompt = s.get("prompt")
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError(f"sheets item {key!r} needs a non-empty prompt")
+        clash = [w for w in STYLE_CONFLICTS if w in prompt.lower()]
+        if clash:
+            raise ValueError(f"sheets prompt {key!r} asks for {clash[0]!r}, which conflicts with the house style "
+                             "(references/visual-style.md); describe the content only")
+        negative = s.get("negative", " ")
+        if not isinstance(negative, str) or len(negative) > MAX_INSTRUCTION:
+            raise ValueError(f"sheets item {key!r} negative must be a text of at most {MAX_INSTRUCTION} characters")
+        seed = s.get("seed")
+        if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
+            raise ValueError(f"sheets item {key!r} seed must be a non-negative integer, not {seed!r}")
+        n = _candidates({"candidates": SHEETS_CANDIDATES, **s}, "sheets")
+        if n != SHEETS_CANDIDATES:
+            raise ValueError(f"sheets item {key!r} candidates must be {SHEETS_CANDIDATES} (reference-v1: three "
+                             f"candidates per sheet and plate), not {n}")
+        size = (s.get("width", SHEETS_SIZES[0][0]), s.get("height", SHEETS_SIZES[0][1]))
+        if size not in SHEETS_SIZES:
+            raise ValueError(f"sheets item {key!r} size {size[0]}x{size[1]} is not a Qwen-Image size: "
+                             + ", ".join(f"{w}x{h}" for w, h in SHEETS_SIZES))
+        text = prompt.strip() + " " + HOUSE_STYLE
+        if pack:
+            text = pack["prefix"] + " " + text
+        if key.startswith("plate-"):
+            text += " " + SHEETS_PLATE_CLAUSE
+        items += [{"key": f"{key}--c{c}", "base": key, "candidate": c, "prompt": text,
+                   "negative": negative.strip() or " ", "seed": seed + c - 1, "width": size[0], "height": size[1]}
+                  for c in range(1, n + 1)]
+    if not items:
+        raise ValueError("no sheets or plates requested")
+    return items
 
 
 def film_min_vram(spec: dict) -> int:
@@ -1750,6 +1973,8 @@ def chunk_forecasts(compute: dict, rates: dict) -> list:
 
 def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
     """Validate the spec; return everything needed to write, without touching disk."""
+    # reference-v1 (references/model-policy.json): refused kinds and models stop before anything else is checked
+    refpolicy.check_job(getattr(record, "root", None), kind, spec)
     compute = derive_compute(kind, spec, rates, job_items(kind, spec))
     if kind == "narration":
         _check_model(kind, spec, NARRATION_REPO)
@@ -1873,10 +2098,22 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
         return {"payload": {"sfx": _film_sfx(spec), **({"scene": spec["scene"]} if spec.get("scene") else {})},
                 "repo": SFX_SOURCE, "revision": "none", "steps": 1, "compute": compute,
                 "licences": {"recorded": {}, "allowlist": ["CC0", "public domain by the author's own release"]}}
+    if kind == "sheets":
+        _check_model(kind, spec, SHEETS_REPO)
+        items = _sheets_items(record, spec)
+        basis = rate_basis(rates, kind)
+        extra = {"rate_basis": basis} if basis else {}
+        return {"payload": {"items": items, "target": SHEETS_TARGET, "pipeline": SHEETS_PIPELINE,
+                            "steps": SHEETS_STEPS, "true_cfg_scale": SHEETS_CFG, **extra}, **extra,
+                "repo": SHEETS_REPO, "revision": "resolved-at-run-time", "steps": SHEETS_STEPS,
+                "compute": compute, "diffusers": SHEETS_DIFFUSERS,
+                "licences": {"recorded": dict(SHEETS_LICENCES), "allowlist": list(SHEETS_LICENCE_ALLOWLIST)}}
     if kind == "edit":
         _check_model(kind, spec, EDIT_REPO)
         items, members = _edit_items(record, spec)
-        return {"payload": {"items": items, "target": spec["target"], "pipeline": EDIT_PIPELINE},
+        pilot = spec.get("pilot") if isinstance(spec.get("pilot"), dict) else {}
+        return {"payload": {"items": items, "target": spec["target"], "pipeline": EDIT_PIPELINE,
+                            **({"pilot": pilot["job"]} if pilot.get("job") else {})},   # lesson 2: the batch's pilot
                 "files": members, "repo": EDIT_REPO, "revision": "resolved-at-run-time",
                 "steps": compute["steps"], "compute": compute, "diffusers": EDIT_DIFFUSERS,
                 "licences": {"recorded": dict(EDIT_LICENCES), "allowlist": list(EDIT_LICENCE_ALLOWLIST)}}
@@ -2066,6 +2303,8 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     """
     if kind not in KINDS:
         raise ValueError(f"unknown job kind: {kind!r}")
+    # the policy binds every route of the builder, the chunk replacement that skips _plan included
+    refpolicy.check_job(getattr(record, "root", None), kind, spec)
     if kind == "music" and spec.get("route") == "local":     # composed on this machine: no reservation, no notebook
         if chunk is not None or replace is not None or redo is not None:
             raise ValueError("a local music job is never chunked, replaced or redone")
@@ -2122,6 +2361,20 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
                          "(split_film_spec; `job film_clips` splits a scene's spec itself)")
     units = forecast(plan["compute"], rates)    # the slower of the preferred and the fallback run
     gpu = None if kind == "reel_clips" else gpu_plan(kind, spec, min_vram, plan["compute"], rates)
+    if kind in ROUTE_LEG_KINDS:   # lesson 3: refused here, before the reservation, never at request time
+        legs = route_legs(kind, spec, min_vram, plan["compute"], rates)
+        if legs:
+            split = (f"split it into {legs['legs']} legs of at most {legs['per_leg']} candidates each and build each "
+                     "leg as its own job" if legs["legs"] else "even one candidate does not fit: check rates.json")
+            raise ValueError(f"this {kind} job's worst case is {legs['watchdog_s']} s ({legs['items']} candidates; the "
+                             "longer of its preferred and fallback hard stops plus "
+                             f"{modal_run_setup_s()} s set-up), past the RunPod/Modal route's limit of "
+                             f"{legs['limit_s']} s: {split}. Nothing was reserved.")
+
+    lexical = lexlint.spec_problems(kind, spec)   # lesson 15: "a bald crown" drew a king's crown
+    if lexical:
+        raise ValueError("the spec names a word the model can draw as an object (references/lexical-hazards.json): "
+                         + " | ".join(lexical) + ". Nothing was reserved.")
 
     edition_id = (record.data.get("source") or {}).get("edition_id")
     root = Path(os.path.relpath(record.root.resolve(), ledger.path.parent.resolve())).as_posix()
@@ -2156,10 +2409,11 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
         except Exception:
             pass  # never mask the original error
         raise
-    record.event("job", "built", {"job_id": job_id, "kind": kind, "forecast_units": units, **extra})
+    basis = {"rate_basis": plan["rate_basis"]} if "rate_basis" in plan else {}
+    record.event("job", "built", {"job_id": job_id, "kind": kind, "forecast_units": units, **extra, **basis})
     return {"job_id": job_id, "notebook": result["notebook"],
             "inputs_zip": result["inputs_zip"], "manifest": result["manifest"],
-            "forecast_units": units}
+            "forecast_units": units, **basis}
 
 
 def _build_local_music(record, spec: dict, out: Path) -> dict:
@@ -2277,6 +2531,8 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
         manifest["licences"] = plan["licences"]
     if "diffusers" in plan:
         manifest["diffusers"] = plan["diffusers"]
+    if "rate_basis" in plan:   # a forecast rate (rates.json row unmeasured) is never shown as measured
+        manifest["rate_basis"] = plan["rate_basis"]
     for k in ("chunk", "redo"):
         if k in plan:
             manifest[k] = plan[k]

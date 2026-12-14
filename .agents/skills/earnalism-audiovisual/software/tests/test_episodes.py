@@ -509,7 +509,7 @@ def _cli_title(tmp_path, specs, **kw):
     src = tmp_path / "src.json"
     src.write_text(json.dumps(SOURCE), encoding="utf-8")
     root = tmp_path / "t"
-    assert run("init", src, "--root", root)[0] == 0
+    assert run("init", "--pipeline", "legacy", src, "--root", root)[0] == 0
     root2, _ = _title(tmp_path / "x", specs, **kw)
     (root / "plan.json").write_text((root2 / "plan.json").read_text(encoding="utf-8"), encoding="utf-8")
     (root / "film").mkdir(exist_ok=True)

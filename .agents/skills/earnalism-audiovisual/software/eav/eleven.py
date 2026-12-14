@@ -708,7 +708,7 @@ def monthly_credits(rates: dict) -> int:
 
 
 def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None, reset_confirmed=False, *,
-            monthly_credits: int, order=None, spoken=None, owner_round=None) -> dict:
+            monthly_credits: int, order=None, spoken=None, owner_round=None, lang=None) -> dict:
     """Reserve one row per tagged script not yet generated; refused (ValueError, nothing written) as the module
     docstring lists. Returns {"batch", "chars", "rows", "kept", "open", "remaining", "new"}.
 
@@ -726,7 +726,10 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
     `owner_round`: {take_id: the owner's own words approving one more take} (eleven reserve --owner-round). After
     MAX_ROUND takes the owner listens; when the owner then approves another take of that line, this lets exactly one
     take past the cap for each take id it names (the next round only), and the row records `owner_round` with those
-    words. The take must also be a --redo. Without it the cap is unchanged."""
+    words. The take must also be a --redo. Without it the cap is unchanged.
+
+    `lang` (opt-in, `--lang`): the global spoken forms of that language (references/spoken-forms-<lang>.json) are applied
+    too, after the take's own (eav.spoken.for_take_with_global); `eleven spoken --lang` prints the same text."""
     plan_bytes = Path(plan_path).read_bytes()
     plan = json.loads(plan_bytes)
     if plan.get("schema") != PLAN_SCHEMA:
@@ -756,7 +759,8 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
         v = (plan.get("voices") or {}).get(entry["voice"])
         if not v or not _VOICE_ID.fullmatch(str(v.get("voice_id") or "")):
             raise ValueError(f"take {entry['take_id']}: the plan has no voice id for {entry['voice']!r}")
-        forms = spoken_mod.for_take(spoken, entry["take_id"])
+        forms = (spoken_mod.for_take_with_global(spoken, entry["take_id"], script, lang) if lang
+                 else spoken_mod.for_take(spoken, entry["take_id"]))
         sent = spoken_mod.apply(script, forms, entry["take_id"]) if forms else script
         sp = ({"forms": [{k: f[k] for k in ("book", "spoken")} for f in forms],
                "forms_sha256": spoken_mod.forms_sha256(forms), "sent_script_sha256": script_sha256(sent),
@@ -971,19 +975,21 @@ def settle(ledger, take_id, generation_id, flow_id, session_id, credits, usage_a
     return {"row": row, "batch": batch}
 
 
-def spoken_text(spoken_path, scripts, take_id) -> tuple:
+def spoken_text(spoken_path, scripts, take_id, lang=None) -> tuple:
     """(text to send, its script_sha256, forms) for take_id: the tagged script's text (outer whitespace stripped) with
-    the take's spoken forms applied, exactly as `reserve --spoken-forms` keyed and billed it."""
+    the take's spoken forms applied (and, with `lang`, the global forms its script holds), exactly as `reserve
+    --spoken-forms` (with the same --lang) keyed and billed it."""
     doc = spoken_mod.load(spoken_path)
     if doc is None:
         raise ValueError(f"--spoken-forms {spoken_path} is not a file")
     p = Path(scripts) / f"{take_id}.txt"
     if not p.is_file():
         raise ValueError(f"no tagged script {p}")
-    forms = spoken_mod.for_take(doc, take_id)
+    script = p.read_text(encoding="utf-8").strip()
+    forms = (spoken_mod.for_take_with_global(doc, take_id, script, lang) if lang else spoken_mod.for_take(doc, take_id))
     if not forms:
         raise ValueError(f"{spoken_path} names no spoken form for {take_id}: send the tagged script as it is")
-    text = spoken_mod.apply(p.read_text(encoding="utf-8").strip(), forms, take_id)
+    text = spoken_mod.apply(script, forms, take_id)
     return text, script_sha256(text), forms
 
 
@@ -1037,7 +1043,7 @@ def cmd_eleven(args):
         r = reserve(args.ledger, args.plan, args.scripts, args.remaining, _redo(args.redo), args.explain,
                     args.reset_confirmed, monthly_credits=monthly_credits(rates), order=getattr(args, "order", None),
                     spoken=spoken_mod.load(args.spoken_forms) if getattr(args, "spoken_forms", None) else None,
-                    owner_round=_redo(getattr(args, "owner_round", None)))
+                    owner_round=_redo(getattr(args, "owner_round", None)), lang=getattr(args, "lang", None))
         kept = f"; {len(r['kept'])} reserved earlier and not issued, kept" if r["kept"] else ""
         print(f"Reserved {r['rows']} take(s) in batch {r['batch']}: {r['chars']} billed characters{kept}. Open "
               f"reservations {r['open']} of the {r['remaining']} remaining less the {FLOOR} floor.")
@@ -1047,7 +1053,7 @@ def cmd_eleven(args):
               "then eleven settle with the credits shown"
               + ("; a take with spoken forms is sent as `eleven spoken` prints it" if getattr(args, "spoken_forms", None) else ""))
     elif c == "spoken":
-        text, sha, forms = spoken_text(args.spoken_forms, args.scripts, args.take)
+        text, sha, forms = spoken_text(args.spoken_forms, args.scripts, args.take, getattr(args, "lang", None))
         if args.out:
             out = Path(args.out)
             if out.resolve().parent == Path(args.scripts).resolve():

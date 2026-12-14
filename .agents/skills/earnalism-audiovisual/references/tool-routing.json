@@ -9,6 +9,15 @@
     "provider_terms": "Hosted and other-provider clips enter the film only after the owner has recorded the provider's terms (references/hosted-terms.json); until then they are comparison spikes and the film keeps its Wan and glide shots.",
     "spend": "Plan first, then spend: the plan prices every shot, refuses a shot that would pass a recorded cap, and the owner's word covers any spend the caps do not already allow."
   },
+  "roles": {
+    "kling-4": ["hands_prop", "two_character"],
+    "veo-3.1-lite": ["acting_face"],
+    "seedance-2.5": ["environment_wide"]
+  },
+  "reference_v1": {
+    "max_motion_share": 0.1,
+    "tools": ["kling-4", "veo-3.1-lite", "seedance-2.5"]
+  },
   "shot_kinds": {
     "acting_face": {
       "what": "a close or medium close shot of one character's face acting (regret, pride, fear), with at most one hand in frame",

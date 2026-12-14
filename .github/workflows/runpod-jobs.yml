@@ -16,7 +16,8 @@
 # file on the repository's default branch; until this branch is merged there, the push runs alone sweep). A pod also
 # asks RunPod to terminate itself at that end, where RunPod gives the pod its own key. The hard backstop is the RunPod account balance, which the owner funds
 # (auto top-up off), as the Modal workspace spend limit is for Modal.
-# Secrets: RUNPOD_API_KEY (the owner's RunPod API key; the sweep job, the run step and the terminate step only),
+# Secrets: RUNPOD_API_KEY (the owner's RunPod API key; the sweep job, the balance preflight, the run step and the
+# terminate step only),
 # CLOUDFLARE_R2_TOKEN (probe, inputs, upload), HF_TOKEN (the run step only, passed to the pod's worker in the start
 # call for a gated model, never in the pod's configuration). Write access to this branch is equivalent to access to
 # these secrets (the workflow runs the branch's own code with them).
@@ -155,9 +156,24 @@ jobs:
             echo "root=$root"
             echo "ledger=$ledger"
           } >> "$GITHUB_OUTPUT"
+      - name: Preflight the RunPod balance (read only)
+        # spec 2026-12-14 section 3.7 (14 Dec 2026: 17 Thakurda jobs failed with "balance too low"): the balance must
+        # be read and cover this request plus every other open RunPod request's worst case (preflight-spend
+        # --runpod-requests, eav/spendneed.py), or nothing below runs and the request is refused before RunPod runs it.
+        # One read of the balance (GraphQL myself.clientBalance); nothing is created or changed.
+        id: preflight
+        if: steps.start.outputs.go == 'true'
+        continue-on-error: true
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          ROOT: ${{ steps.start.outputs.root }}
+        run: |
+          set -euo pipefail
+          cd "$SW"
+          python3 -m eav.cli preflight-spend --root "$ROOT" --runpod-requests --require runpod
       - name: Probe R2 before the paid run
         id: probe
-        if: steps.start.outputs.go == 'true'
+        if: steps.preflight.outcome == 'success'
         continue-on-error: true
         env:
           CLOUDFLARE_R2_TOKEN: ${{ secrets.CLOUDFLARE_R2_TOKEN }}
@@ -212,7 +228,7 @@ jobs:
         if: always() && steps.start.outputs.go != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
-          OUTCOMES: install=${{ steps.install.outcome }} start=${{ steps.start.outcome }} probe=${{ steps.probe.outcome }} inputs=${{ steps.inputs.outcome }} runpod=${{ steps.runpod.outcome }}
+          OUTCOMES: install=${{ steps.install.outcome }} start=${{ steps.start.outcome }} preflight=${{ steps.preflight.outcome }} probe=${{ steps.probe.outcome }} inputs=${{ steps.inputs.outcome }} runpod=${{ steps.runpod.outcome }}
         run: |
           set -euo pipefail
           git config user.name "eav runpod-jobs"

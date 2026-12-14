@@ -312,7 +312,7 @@ assert decide([], [], [], [], None, False)["pass"] is True        # nothing dete
 
 # The gate's intent is recorded first: if anything below fails, the manifest still says it was meant to run.
 GATE_INFO = {"intended": True, "ran": False, "models": {}, "refused": [], "ungated": [], "skipped": None,
-             "error": None, "thresholds": {
+             "error": None, "load_errors": {}, "thresholds": {
                  "owl_fail": GATE_OWL_FAIL, "owl_possible": GATE_OWL_POSSIBLE, "person_score": GATE_PERSON_SCORE,
                  "eye_open_ear": GATE_EYE_OPEN_EAR, "frontal": list(GATE_FRONTAL),
                  "anchor_pass": GATE_ANCHOR_PASS, "setup_s": GATE_SETUP_S, "per_still_s": GATE_PER_STILL_S}}
@@ -375,7 +375,8 @@ def _load_models():
             HAND = mpv.HandLandmarker.create_from_options(mpv.HandLandmarkerOptions(
                 base_options=mpt.BaseOptions(model_asset_path=task_file("hand_landmarker")), num_hands=6))
         globals()["mp"] = mp
-    except Exception as e:
+    except Exception as e:   # kept in the manifest: a RunPod pod keeps no stdout (batch lesson 17)
+        GATE_INFO["load_errors"]["mediapipe"] = type(e).__name__ + ": " + str(e)[:300]
         print("gate: MediaPipe unavailable:", type(e).__name__, str(e)[:200])
     try:
         import torch
@@ -389,6 +390,7 @@ def _load_models():
             DINO = (AutoImageProcessor.from_pretrained(repo, revision=rev),
                     AutoModel.from_pretrained(repo, revision=rev).to("cuda").eval())
     except Exception as e:
+        GATE_INFO["load_errors"]["transformers"] = type(e).__name__ + ": " + str(e)[:300]
         print("gate: transformers models unavailable:", type(e).__name__, str(e)[:200])
     print("gate models ready: face", FACE is not None, "hand", HAND is not None, "owlv2", OWL is not None,
           "dinov2", DINO is not None)

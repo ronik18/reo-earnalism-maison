@@ -283,7 +283,7 @@ def _title(tmp_path, wan_limit=2):
     src = tmp_path / "src.json"
     src.write_text(json.dumps(SOURCE), encoding="utf-8")
     root = tmp_path / "t"
-    assert run("init", src, "--root", root)[0] == 0
+    assert run("init", "--pipeline", "legacy", src, "--root", root)[0] == 0
     (root / "specs").mkdir(parents=True)
     (root / "specs" / "world-bible.json").write_text(json.dumps(FIX["bible"]), encoding="utf-8")
     plan = {"language": "bn", "wpm": 130, "voice": {}, "plan": {"series": False, "films": [{"scenes": [
@@ -872,6 +872,13 @@ def test_job_stills_candidates_flag_sets_every_item(tmp_path):
     spec.write_text(json.dumps({"scene": "f01s014", "items": items}), encoding="utf-8")
     code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec,
                     "--candidates", 1, "--job-id", "s-one")
+    # batch lesson 16: an item's own count that differs is refused, never overwritten in silence
+    assert code == 2 and "f01s014-1 asks 3" in out and "Nothing" not in out, out
+    assert not (root / "jobs" / "s-one").exists()
+    items[0].pop("candidates")
+    spec.write_text(json.dumps({"scene": "f01s014", "items": items}), encoding="utf-8")
+    code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec,
+                    "--candidates", 1, "--job-id", "s-one")
     assert code == 0, out
     with zipfile.ZipFile(root / "jobs" / "s-one" / "inputs.zip") as z:
         job = json.loads(z.read("job.json"))
@@ -914,6 +921,11 @@ def test_status_and_a_manual_job_stills_of_a_parler_title_stay_pickable(tmp_path
     assert state == "stills_build" and '"candidates": 1' in text and "--candidates 1" in text, text
     rates, spec = _stills_spec(tmp_path, [{"key": "f01s014-1", "prompt": "a lamp", "seed": 1},
                                           {"key": "f01s014-2", "prompt": "a door", "seed": 2, "candidates": 3}])
+    code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec, "--job-id", "s-man")
+    # batch lesson 16: the item's own 3 is no longer cut to the title's 1 in silence; the operator makes them agree
+    assert code == 2 and "f01s014-2 asks 3" in out and "stills_candidates" in out, out
+    rates, spec = _stills_spec(tmp_path, [{"key": "f01s014-1", "prompt": "a lamp", "seed": 1},
+                                          {"key": "f01s014-2", "prompt": "a door", "seed": 2}])
     code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec, "--job-id", "s-man")
     assert code == 0, out
     assert _job_keys(root, "s-man") == ["f01s014-1--c1", "f01s014-2--c1"]

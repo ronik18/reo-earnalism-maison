@@ -135,8 +135,10 @@ def test_no_pack_names_a_title(packs):
     assert sum(hits.values()) == 1, hits
 
 
-# the budget bills ledger key "history" is not a pack use (frozen by file and line text)
-KNOWN_NON_PACK = {("budget.py", 'bills.get("history", [])'), ("budget.py", 'bills.setdefault("history", [])')}
+# the budget bills ledger key "history" and the narration approval file's "history" list are not pack uses (frozen by
+# file and line text)
+KNOWN_NON_PACK = {("budget.py", 'bills.get("history", [])'), ("budget.py", 'bills.setdefault("history", [])'),
+                  ("spoken.py", 'doc.items() if k != "history"}'), ("spoken.py", 'doc.get("history") or []')}
 
 
 def test_no_code_branches_on_a_pack_id():
