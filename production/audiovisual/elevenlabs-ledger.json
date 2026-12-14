@@ -641,15 +641,30 @@
       "billed_chars": 499,
       "chars": 499,
       "difference": 0.501,
+      "explained_at": "2026-12-14T05:10:40+00:00",
+      "explanation": "batch 20 settled 249 credits for 499 billed characters (49.9%): eleven_v3 bills about half a credit per character on this plan, as batches 13-19 did",
       "job_draft": "narration-elevenlabs-4c5a4e84",
       "monthly_credits": 441650,
       "remaining": 84836,
       "reset_confirmed": false,
       "settled_at": "2026-12-14T04:49:45+00:00",
       "settled_credits": 249.0,
-      "status": "mismatch",
+      "status": "explained",
       "takes": [
         "f01s024-t01"
+      ]
+    },
+    {
+      "at": "2026-12-14T05:10:40+00:00",
+      "batch": 21,
+      "chars": 484,
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "monthly_credits": 441650,
+      "remaining": 84587,
+      "reset_confirmed": false,
+      "status": "open",
+      "takes": [
+        "f01s027-t02"
       ]
     }
   ],
@@ -10506,6 +10521,48 @@
       "voice": "narrator",
       "voice_id": "j5PhP1QJv2DvlhRv3mEv",
       "words_sha256": "b615da635194fe4735ade2cd8f51b7bd6bd2da81b2e012730a65796a97f91913"
+    },
+    {
+      "at": "2026-12-14T05:10:40+00:00",
+      "batch": 21,
+      "chars": 484,
+      "credits": null,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": null,
+      "generation_id": null,
+      "issued_at": "2026-12-14T05:10:40+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "d62bf86743625211196f3eabc5340646e8824b2716d5980370c524f545fd7e5e",
+      "model": "eleven_v3",
+      "reason": "redo:owner:14 Dec 2026 'Clip 7 -> Need fixes in pronunciation: কোন -> কোনো'",
+      "redo_of": null,
+      "round": 3,
+      "script_sha256": "62ec0f9784f9a5bc32501f0bd316d9dd25ccaff3100842899e014376c7015974",
+      "session_id": null,
+      "settings": {},
+      "settled_at": null,
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "কোন",
+            "spoken": "কোনো"
+          }
+        ],
+        "forms_sha256": "b6726e831100df56d88347ae94944a25b3acebc183f9c1cdc8c06d5402630412",
+        "sent_chars": 484,
+        "sent_script_sha256": "2e89633c98b1388a784c2f7f8d574053f709782e91b26c319e57100bab77f67d"
+      },
+      "status": "issued",
+      "take_id": "f01s027-t02",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": null,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "71f7861740aaec98a910a4f6866971b12ab9f8f42989dc446c6d0e7223009b9f"
     }
   ],
   "schema": "eav.eleven-ledger/1"

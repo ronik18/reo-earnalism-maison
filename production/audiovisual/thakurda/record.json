@@ -463361,6 +463361,20 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T05:10:14.720276+00:00",
+      "detail": {
+        "key": "f01s028-11",
+        "kind": "hands",
+        "path": "review/still-review.json",
+        "severity": "high",
+        "sha256": "99c74fb6b62fd70d52ac08551d5ad00a98742da3476ef971513380f375283a99",
+        "source": "owner",
+        "target": "film-01"
+      },
+      "result": "still_flagged",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",
