@@ -290,5 +290,15 @@
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-14T08:09:00+00:00",
+    "reviewer": "independent review agent af78902d068ac3c99 (read-only; review/remap-20261214/plan-review.md)",
+    "plan_sha256": "d724d3c427f40296cb5425d7b3f2394ef29fe787d32c1ad1e2cfba41cf5cac5c",
+    "input_sha256": "7bd5654233cc8bebe63a7a9326184797ce82e80b8e664c1da813c0d527ef8b71",
+    "wan_shots": [
+      1
+    ]
   }
 }

@@ -241,5 +241,23 @@
     "wan_shots": 2,
     "wan_clips": 5,
     "cu": 1.527
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-14T08:09:03+00:00",
+    "reviewer": "independent review agent af78902d068ac3c99 (read-only; review/remap-20261214/plan-review.md)",
+    "plan_sha256": "d0f8a3a7fabc972abc6d2bac9986e3483f306686052ecd9b2fcc4b7b1d8aac7e",
+    "input_sha256": "bd0ecc8f33420cc24520aae9e86cee05c8be13a95e0ebe64eb62c58d2bdf47b4",
+    "wan_shots": [
+      5,
+      8
+    ],
+    "wan_over": {
+      "limit": 1,
+      "allowed": 2,
+      "wan_shots": 2,
+      "by": "Claude",
+      "reason": "Owner approved two Wan clips for the scene 17 pilot sample (4 Dec 2026): shot 5 (6.6 s clause) and shot 8 (11.6 s performed action) have no legal cut"
+    }
   }
 }
