@@ -1,6 +1,9 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": "RunPodError: relay GET /status: 404 ; upload: the job folder /home/runner/work/_temp/modal-downloads/edit-thakurda-ownerfix-20261214a is empty",
+  "files": [],
+  "finished_at": "2026-12-14T04:50:10+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 4310224,
@@ -8,12 +11,25 @@
     "sha256": "51d795f64e60ad852147eb91a649a8a506aa88d86575cc471cc393cb45cdb1ab"
   },
   "job_id": "edit-thakurda-ownerfix-20261214a",
+  "modal_contacted_at": "2026-12-14T04:16:51+00:00",
   "pending_run_id": "edit-thakurda-ownerfix-20261214a#1",
   "r2_prefix": "gpu-jobs/thakurda/edit-thakurda-ownerfix-20261214a/run-1/",
   "requested_at": "2026-12-14T04:11:12+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": "RunPodError: relay GET /status: 404 ",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "949mo8112dflfr",
+    "run_id": "edit-thakurda-ownerfix-20261214a#1",
+    "seconds": 1998.569424135,
+    "status": "failed",
+    "usd": 1.171938903985829
+  },
   "running_at": "2026-12-14T04:16:33+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 1998.569424135,
+  "status": "failed",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 1.171938903985829,
   "worst_case_usd": 10.691151
 }
