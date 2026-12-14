@@ -556,16 +556,43 @@
       "billed_chars": 872,
       "chars": 872,
       "difference": 0.5,
+      "explained_at": "2026-12-14T04:15:49+00:00",
+      "explanation": "eleven_v3 bills about 0.5 credit per character on this plan (batches 14-16 all settled at 50%); the reserve counts 1 credit per character, a safe over-reserve",
       "job_draft": "narration-elevenlabs-4c5a4e84",
       "monthly_credits": 441650,
       "remaining": 86430,
       "reset_confirmed": false,
       "settled_at": "2026-12-13T21:08:00+00:00",
       "settled_credits": 436.0,
-      "status": "mismatch",
+      "status": "explained",
       "takes": [
         "f01s011-t02",
         "f01s016-t01"
+      ]
+    },
+    {
+      "at": "2026-12-14T04:15:49+00:00",
+      "batch": 17,
+      "billed_chars": 2142,
+      "chars": 2142,
+      "difference": 0.5014,
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "monthly_credits": 441650,
+      "remaining": 85994,
+      "reset_confirmed": false,
+      "settled_at": "2026-12-14T04:19:21+00:00",
+      "settled_credits": 1068.0,
+      "status": "mismatch",
+      "takes": [
+        "f01s005-t03",
+        "f01s008-t02",
+        "f01s009-t04",
+        "f01s010-t06",
+        "f01s010-t09",
+        "f01s011-t02",
+        "f01s015-t02",
+        "f01s017-t01",
+        "f01s018-t04"
       ]
     }
   ],
@@ -9896,6 +9923,402 @@
       "voice": "narrator",
       "voice_id": "j5PhP1QJv2DvlhRv3mEv",
       "words_sha256": "2deeab3f639f98085d6342978e5bcad85a77ef16b03df0b3fca440b73e798cf8"
+    },
+    {
+      "at": "2026-12-14T04:15:49+00:00",
+      "batch": 17,
+      "chars": 255,
+      "credits": 127.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "cKVNYICpNGvgcPQuVfew",
+      "generation_id": "ZVNQJ6dMV3n7Q50Iu2pD",
+      "issued_at": "2026-12-14T04:16:11+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "8b3ae7e4b2759d8ca730c9a7b73f3a8590ae8d8e3478ebcc0e3213523c6d139a",
+      "model": "eleven_v3",
+      "owner_round": "owner, 14 Dec 2026, after watching version j: 'ভাল pronunciation fix should be applicable everywhere.'",
+      "reason": "redo:owner:bhalo-20261214",
+      "redo_of": null,
+      "round": 4,
+      "script_sha256": "4e5f63b6157ca5e56db2ab6e5570d1f7ccff1cd9e1745ca36d2833722cb6e2d0",
+      "session_id": "hrInXhHeRJrpizZ08nsw",
+      "settings": {},
+      "settled_at": "2026-12-14T04:19:20+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "শুনে ছিলুম",
+            "spoken": "শুনেছিলুম"
+          },
+          {
+            "book": "হয় নি?",
+            "spoken": "হয়নি তো?"
+          },
+          {
+            "book": "ভাল",
+            "spoken": "ভালো"
+          }
+        ],
+        "forms_sha256": "67582019690a1c847187b20ad4408d0ba996ba6adf6fa19d33f4d669a2ea935b",
+        "sent_chars": 255,
+        "sent_script_sha256": "76e24991a8b30f2ab6ba789d5da822b5de0b262ce2e6159aae3d2900be1f837f"
+      },
+      "status": "generated",
+      "take_id": "f01s005-t03",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 355783.0,
+      "voice": "male-1",
+      "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+      "words_sha256": "1be0bc75f6f506d6fd2f1909797be44f38ca6ea3a4c592373c72150738f0ed34"
+    },
+    {
+      "at": "2026-12-14T04:15:49+00:00",
+      "batch": 17,
+      "chars": 89,
+      "credits": 44.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "dUPzvRWs35phzwRpt8rF",
+      "generation_id": "3iVjTreIEyAecNI0pY94",
+      "issued_at": "2026-12-14T04:16:11+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "882a15203d931e8560676b5a08af950cdfb4976eaf66a52a6de3c1ff30199f45",
+      "model": "eleven_v3",
+      "owner_round": "owner, 14 Dec 2026, after watching version j: 'ভাল pronunciation fix should be applicable everywhere.'",
+      "reason": "redo:owner:bhalo-20261214",
+      "redo_of": null,
+      "round": 4,
+      "script_sha256": "e037cba515891031f114586b1ad4b296c95cd3fce94f99efa3c8a3fbe0c45197",
+      "session_id": "yUmVnHDCf6rsM0czewEw",
+      "settings": {},
+      "settled_at": "2026-12-14T04:19:20+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "ভাল",
+            "spoken": "ভালো"
+          }
+        ],
+        "forms_sha256": "eb8a37d27b86b8c723170f67076ed28fd5b3a32f3935e482eb8c96119899bb00",
+        "sent_chars": 89,
+        "sent_script_sha256": "6e48f32250ec87ef69a83b80ac17dd3f964b8d16159dc726ed5422d38b319c84"
+      },
+      "status": "generated",
+      "take_id": "f01s008-t02",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 355827.0,
+      "voice": "male-2",
+      "voice_id": "713Bv3p3NNV0DJn7YgBo",
+      "words_sha256": "1c09182b287158a506c08fdbb7a0e6c01390054c762b4bc426e3375473f2f2e6"
+    },
+    {
+      "at": "2026-12-14T04:15:49+00:00",
+      "batch": 17,
+      "chars": 81,
+      "credits": 40.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "RriHyvEGfl03JKUjvhpF",
+      "generation_id": "MnfJJfbe3150sBdilP6V",
+      "issued_at": "2026-12-14T04:16:11+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "f26facada18e4aa31efa28dc5f473b755ff546b0cac964065b601e86d4a40e45",
+      "model": "eleven_v3",
+      "owner_round": "owner, 14 Dec 2026, after watching version j: 'ভাল pronunciation fix should be applicable everywhere.'",
+      "reason": "redo:owner:bhalo-20261214",
+      "redo_of": null,
+      "round": 4,
+      "script_sha256": "6d0ed3f8197ed57fe4eacde9c06fee5ae60bf397994868f589313efea4549e0b",
+      "session_id": "OQKoHosr7KhlEKPHWnxJ",
+      "settings": {},
+      "settled_at": "2026-12-14T04:19:20+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "ভাল",
+            "spoken": "ভালো"
+          }
+        ],
+        "forms_sha256": "d2df6431c4c2d0cbd346a966cd4c2bc46a720df8048eeeeca71bb34d8f45ece4",
+        "sent_chars": 81,
+        "sent_script_sha256": "111936cffdfae0b5f4387eecc549e9f7048269ca882081db739631d415f1bef2"
+      },
+      "status": "generated",
+      "take_id": "f01s009-t04",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 355867.0,
+      "voice": "male-2",
+      "voice_id": "713Bv3p3NNV0DJn7YgBo",
+      "words_sha256": "106f56287df301b86cf53ec407044c79e31f0526cc449756555ab865d7dcea73"
+    },
+    {
+      "at": "2026-12-14T04:15:49+00:00",
+      "batch": 17,
+      "chars": 85,
+      "credits": 42.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "5HqouJHgcScNyOu9mlQe",
+      "generation_id": "d4mM3cPz526byYWRhn3D",
+      "issued_at": "2026-12-14T04:16:11+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "87630302fc676d0b5e48d354b89a6b8a407ef250f467fd5878a775814193dd6d",
+      "model": "eleven_v3",
+      "reason": "redo:owner:bhalo-20261214",
+      "redo_of": null,
+      "round": 2,
+      "script_sha256": "498941cb128fbc08e7e7c1ec5bf0c1f345417a27b6ffe054df67827fe3ff58be",
+      "session_id": "EazZ18Z7zz3CSGjvuNHz",
+      "settings": {},
+      "settled_at": "2026-12-14T04:19:20+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "ভাল",
+            "spoken": "ভালো"
+          }
+        ],
+        "forms_sha256": "564389e0e530e64db3cd82b10eb44549cc72e2672f3a9fa1a4663b1bdb62bb58",
+        "sent_chars": 85,
+        "sent_script_sha256": "aa1221ca3d8b9a8b854474db65cf17441f6e3b0f6482e8a52d78283adc9a8fe6"
+      },
+      "status": "generated",
+      "take_id": "f01s010-t06",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 355909.0,
+      "voice": "male-1",
+      "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+      "words_sha256": "bb2bf2e569a9925b8c1d25bc40e5f9fd5044ba1bb8291bd01bbe014c97ce8576"
+    },
+    {
+      "at": "2026-12-14T04:15:49+00:00",
+      "batch": 17,
+      "chars": 363,
+      "credits": 181.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "MWUgiklzhOElX7JbWRSg",
+      "generation_id": "xRTgxAk2T4Q9tkiKy7G0",
+      "issued_at": "2026-12-14T04:16:12+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "c5c3323ba681fc4f6a86812d463bca7dc7833a3309cd71f9ed7c6e867cec8870",
+      "model": "eleven_v3",
+      "owner_round": "owner, 14 Dec 2026, after watching version j: 'ভাল pronunciation fix should be applicable everywhere.'",
+      "reason": "redo:owner:bhalo-20261214",
+      "redo_of": null,
+      "round": 4,
+      "script_sha256": "9904ca9b7649b9bc90086186c14e48cf9e2fdc9675eadab734c1c9c51d7f36ce",
+      "session_id": "ZQIIHO77lOqFWdkc2xpp",
+      "settings": {},
+      "settled_at": "2026-12-14T04:19:20+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "ভাল",
+            "spoken": "ভালো"
+          }
+        ],
+        "forms_sha256": "e70fa3141e75c40b4275c871a4fcbccc580d32ceb848044452ba8634812f8a87",
+        "sent_chars": 363,
+        "sent_script_sha256": "e10611e9dd8bc340945ceba638e5c09145c0c7c4532625da52a88fe493ce2dd7"
+      },
+      "status": "generated",
+      "take_id": "f01s010-t09",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 356090.0,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "3bfbf8df8428edf39a349c34310617ab21f8630fc18d20da9b1917f5a4d4057f"
+    },
+    {
+      "at": "2026-12-14T04:15:49+00:00",
+      "batch": 17,
+      "chars": 513,
+      "credits": 256.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "R30AKSsAI5vHEW1H56jk",
+      "generation_id": "eM91sKXPkkhTHqxL9lx4",
+      "issued_at": "2026-12-14T04:16:12+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "4b66c4696b2dfa0459da7dd596f19d82e431d2139aaa17cfee544b6ec82b8e8c",
+      "model": "eleven_v3",
+      "owner_round": "owner, 14 Dec 2026, after watching version j: 'ভাল pronunciation fix should be applicable everywhere.'",
+      "reason": "redo:owner:bhalo-20261214",
+      "redo_of": null,
+      "round": 5,
+      "script_sha256": "59142845bc842332f4b80ee3aaefa3040e70b4fb6c034cffb47dc827961611f0",
+      "session_id": "GZZQ1bfIFfWBzHeBblpg",
+      "settings": {},
+      "settled_at": "2026-12-14T04:19:21+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "গুরুতর",
+            "spoken": "গুরুতরো"
+          },
+          {
+            "book": "ভালবাসিয়া",
+            "spoken": "ভালোবাসিয়া"
+          }
+        ],
+        "forms_sha256": "b3e03453fbe3fb9a7e615ae4dd6fbb0640c350a4c0f44202ea7bfbc7e45f108d",
+        "sent_chars": 513,
+        "sent_script_sha256": "811fd7258659bcf407ae5c7d66591c7157693b58619d1f5a5fae888729c89797"
+      },
+      "status": "generated",
+      "take_id": "f01s011-t02",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 356346.0,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "9ca61b55fe9f3ed7a3c9a1198c6ad3536ada91dff66cccc68e57c09d321362cf"
+    },
+    {
+      "at": "2026-12-14T04:15:49+00:00",
+      "batch": 17,
+      "chars": 252,
+      "credits": 126.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "o9qSAx2BSsb8j2bYvWMd",
+      "generation_id": "7k7cIabhftPQtD97N6I8",
+      "issued_at": "2026-12-14T04:16:12+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "055b12915cb67d2437002efdf7c28f080d64f64803453754fa11fa90a161c64c",
+      "model": "eleven_v3",
+      "reason": "redo:owner:bhalo-20261214",
+      "redo_of": null,
+      "round": 2,
+      "script_sha256": "182b0c2ffbd57204a6f81baae5efbb43f3f59a4590703e8211c9ab67c963a62b",
+      "session_id": "YqLbDRhCWO0kTQnaoiCk",
+      "settings": {},
+      "settled_at": "2026-12-14T04:19:21+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "ভাল",
+            "spoken": "ভালো"
+          }
+        ],
+        "forms_sha256": "ff6fa0d7aa7ae7a4196c83d45fa2578dd212dd1c290e4f6491769eda371a30fb",
+        "sent_chars": 252,
+        "sent_script_sha256": "717eeab410ab5ab7e0107556188d8ed368eefbf5b3d690dcf85fa07dd52a604f"
+      },
+      "status": "generated",
+      "take_id": "f01s015-t02",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 356472.0,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "9de113ce64e1755392c37dbd3737d2ec65eea711df0fbce254eb07fdf225e106"
+    },
+    {
+      "at": "2026-12-14T04:15:49+00:00",
+      "batch": 17,
+      "chars": 410,
+      "credits": 205.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "6FBQWRWO71kZi3uBX6IU",
+      "generation_id": "q9RyAiNYITWqYWWDTWjW",
+      "issued_at": "2026-12-14T04:16:12+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "66b5cb06a69bfbf06533bc5bf05f1bab60dad7d1590f60b08f45400c287790b5",
+      "model": "eleven_v3",
+      "reason": "redo:owner:bhalo-20261214",
+      "redo_of": null,
+      "round": 2,
+      "script_sha256": "35bd905a5deb4edfc24d84e004f18d648feb593314b07bf6af9b4cd734e8f6b8",
+      "session_id": "x6kUbkHlfznMwUaslFsn",
+      "settings": {},
+      "settled_at": "2026-12-14T04:19:21+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "ভাল",
+            "spoken": "ভালো"
+          }
+        ],
+        "forms_sha256": "5591e1aa3c1d0452ea1426643ab4fde96a6581fb5ed883f74c7feb97bd27d234",
+        "sent_chars": 410,
+        "sent_script_sha256": "1cb25d83fe9a92a199382462d6b88bba2f5fd2631b390c89f8a3776b6d11715d"
+      },
+      "status": "generated",
+      "take_id": "f01s017-t01",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 356677.0,
+      "voice": "narrator",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "words_sha256": "a55b4ffe335b99797be81f5b480ede7c54c695cd3c0528e1500cd45f9d6fd18f"
+    },
+    {
+      "at": "2026-12-14T04:15:49+00:00",
+      "batch": 17,
+      "chars": 94,
+      "credits": 47.0,
+      "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+      "estimate": null,
+      "flow_id": "1bC0PC4lkg1WRDjzVG6i",
+      "generation_id": "cvvZsGTtlyfUM7Wzlmaj",
+      "issued_at": "2026-12-14T04:16:12+00:00",
+      "job_draft": "narration-elevenlabs-4c5a4e84",
+      "key": "191ff7626f03fcdaf010bcdf70d4a4827d0aa2d12132938e0dfce1766735a880",
+      "model": "eleven_v3",
+      "owner_round": "owner, 14 Dec 2026, after watching version j: 'ভাল pronunciation fix should be applicable everywhere.'",
+      "reason": "redo:owner:bhalo-20261214",
+      "redo_of": null,
+      "round": 4,
+      "script_sha256": "2a1ee8d901134a3cd2aa3b3bf29ebc7c81e6e0c172b47f7f4e5b5eec52b2fb55",
+      "session_id": "hMqARS6UR11U0KIZKbwW",
+      "settings": {},
+      "settled_at": "2026-12-14T04:19:21+00:00",
+      "source_revision": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+      "source_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+      "spoken": {
+        "forms": [
+          {
+            "book": "ভাল",
+            "spoken": "ভালো"
+          }
+        ],
+        "forms_sha256": "d0f3865e0c6823ccaa52903e8e006cf4ed546721974a2e441660f4f7b5f27f07",
+        "sent_chars": 94,
+        "sent_script_sha256": "f97926d215e4dac1f3882f1e45df054d60ecdaec692945443d9efbbc3e5f4f0c"
+      },
+      "status": "generated",
+      "take_id": "f01s018-t04",
+      "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+      "title": "thakurda",
+      "usage_after": 356724.0,
+      "voice": "male-1",
+      "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+      "words_sha256": "3327316540e5cc2ef6749ac4776f08d1d144cad74d523581125d0e6898c57b4b"
     }
   ],
   "schema": "eav.eleven-ledger/1"
