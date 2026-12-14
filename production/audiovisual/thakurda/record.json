@@ -443459,6 +443459,69 @@
       },
       "path": "stills/retouch/f01s023-1--c1-2.png",
       "sha256": "0096a68e40501f51a2713800949387bc60789f91d1a580bbfc306479867a53a2"
+    },
+    {
+      "bytes": 706462,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s023-1--c1",
+        "method": {
+          "changed_pixels_max": 5290,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 44,
+          "masked_pixels": 3757,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11119627220213804400,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "85888e837691f6c6bf50ed6526cb557c962fe2b4b5fb835bd46b1bf20afbceed",
+        "reason": "tick-like marks on the notices pinned on the right wall",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "rect",
+            "w": 26,
+            "x": 1096,
+            "y": 88
+          },
+          {
+            "h": 41,
+            "shape": "rect",
+            "w": 27,
+            "x": 1115,
+            "y": 408
+          },
+          {
+            "h": 34,
+            "shape": "rect",
+            "w": 24,
+            "x": 1216,
+            "y": 641
+          },
+          {
+            "h": 22,
+            "shape": "rect",
+            "w": 29,
+            "x": 1136,
+            "y": 746
+          }
+        ],
+        "source_job_id": "adopt-f01s023-stills-1872101014",
+        "source_path": "stills/adopt-f01s023-stills-1872101014/f01s023-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "9a50da0adf9bad70a357598f42071b4a6bf6b477ff72dc004037d8ee51122854",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s023-1--c1-3.png",
+      "sha256": "85888e837691f6c6bf50ed6526cb557c962fe2b4b5fb835bd46b1bf20afbceed"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -483943,6 +484006,81 @@
             "shape": "rect",
             "w": 30,
             "x": 1135,
+            "y": 746
+          }
+        ],
+        "source_job_id": "adopt-f01s023-stills-1872101014",
+        "source_path": "stills/adopt-f01s023-stills-1872101014/f01s023-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "9a50da0adf9bad70a357598f42071b4a6bf6b477ff72dc004037d8ee51122854",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:27:56.784632+00:00",
+      "detail": {
+        "key": "f01s023-1--c1",
+        "n": 2,
+        "path": "stills/retouch/f01s023-1--c1-2.png",
+        "reason": "two boxes sat close to the notice outline and left dark smudges; redo further in",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:27:58.916973+00:00",
+      "detail": {
+        "key": "f01s023-1--c1",
+        "method": {
+          "changed_pixels_max": 5290,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 44,
+          "masked_pixels": 3757,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11119627220213804400,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "85888e837691f6c6bf50ed6526cb557c962fe2b4b5fb835bd46b1bf20afbceed",
+        "path": "stills/retouch/f01s023-1--c1-3.png",
+        "reason": "tick-like marks on the notices pinned on the right wall",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "rect",
+            "w": 26,
+            "x": 1096,
+            "y": 88
+          },
+          {
+            "h": 41,
+            "shape": "rect",
+            "w": 27,
+            "x": 1115,
+            "y": 408
+          },
+          {
+            "h": 34,
+            "shape": "rect",
+            "w": 24,
+            "x": 1216,
+            "y": 641
+          },
+          {
+            "h": 22,
+            "shape": "rect",
+            "w": 29,
+            "x": 1136,
             "y": 746
           }
         ],

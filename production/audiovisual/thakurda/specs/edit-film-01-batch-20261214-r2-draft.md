@@ -34,3 +34,4 @@ Format: key | source job/file | change | why this source
 - f01s023-5 | edit-thakurda-batch-20261214-08/f01s023-5--c2.png | Kusum: small black bindi + soften the orange light bar | reviewer: 'touchup on c2' (face revealed, sari kept)
 - f01s023-9 | edit-thakurda-batch-20261214-08/f01s023-9--c2.png | Kusum hair natural deep black (no navy) | reviewer: 'touchup on c2' (background man already removed cleanly)
 - f01s023-10 | edit-thakurda-batch-20261214-08/f01s023-10--c1.png | Kusum: single long plait over the shoulder + tears | reviewer: 'touchup on c1' (narrator correct, sari kept); r1 anchor refs dropped (rule 1)
+- f01s018-18 | edit-thakurda-batch-20261214-03 c2 (the pick) | remove all overhead wires | local retouch could not fill them without cutting the arch and finial

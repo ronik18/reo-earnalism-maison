@@ -390,6 +390,19 @@
    "candidates": 3,
    "steps": 40,
    "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-18",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-03",
+    "file": "f01s018-18--c2.png"
+   },
+   "instruction": "Remove every overhead wire and cable from the picture: the thick wire across the building front past the lantern and the window frames, and the thin wires strung over the lane and across the sky. Where a wire crossed the sky, the arch, the door finial or the wall, show the plain sky or the plain wall and keep every edge of the arch, the finial, the lantern and the windows. This is a lane in 1900s Bengal with no electricity. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "overhead wire, electric cable, telephone line, power line, antenna, pole with wires, blur, smear, broken arch, text, letters, watermark, extra person",
+   "seed": 62310,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
   }
  ]
 }
