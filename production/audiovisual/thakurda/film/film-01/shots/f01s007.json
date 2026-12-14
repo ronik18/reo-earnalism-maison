@@ -1,7 +1,7 @@
 {
   "scene_id": "f01s007",
   "spine": "Alone behind a shut door Kailas babu presses his own dhoti, chadar and jacket; his estates are gone, but he has saved a few precious things in his chest, and when an occasion comes they come out and keep the glory of Nayanjor's babus.",
-  "seconds": 47.589,
+  "seconds": 47.773,
   "shots": [
     {
       "n": 1,
@@ -81,7 +81,7 @@
     {
       "n": 4,
       "start": 15.755,
-      "end": 20.838,
+      "end": 20.804,
       "framing": "close-up",
       "camera": {
         "move": "pull_out",
@@ -104,8 +104,8 @@
     },
     {
       "n": 5,
-      "start": 20.838,
-      "end": 26.139,
+      "start": 20.804,
+      "end": 26.518,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -127,8 +127,8 @@
     },
     {
       "n": 6,
-      "start": 26.139,
-      "end": 27.937,
+      "start": 26.518,
+      "end": 28.434,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
@@ -150,8 +150,8 @@
     },
     {
       "n": 7,
-      "start": 27.937,
-      "end": 32.288,
+      "start": 28.434,
+      "end": 32.57,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -173,8 +173,8 @@
     },
     {
       "n": 8,
-      "start": 32.288,
-      "end": 36.76,
+      "start": 32.57,
+      "end": 37.108,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -189,7 +189,7 @@
         "kailas"
       ],
       "sound": {
-        "vo": "দারিদ্র্যের গ্রাস হইতে বহুচেষ্টায় তিনি রক্ষা",
+        "vo": "দারিদ্র্যের গ্রাস হইতে বহুচেষ্টায় তিনি রক্ষা করিয়াছিলেন।",
         "sfx": [],
         "music": "drone"
       },
@@ -198,8 +198,8 @@
     },
     {
       "n": 9,
-      "start": 36.76,
-      "end": 41.244,
+      "start": 37.108,
+      "end": 41.485,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -212,7 +212,7 @@
       "subject": "the brass-bound wooden chest with its lid thrown open against the whitewashed wall, a white silk jamajora coat and a cream cashmere shawl folded on top, one end of the shawl hanging over the brass rim, a gold plate and a silver sprinkler gleaming beside them, soft warm window light falling across it",
       "bible_refs": [],
       "sound": {
-        "vo": "করিয়াছিলেন। কোন একটা উপলক্ষ উপস্থিত হইলে এই গুলি বাহির হইত",
+        "vo": "কোন একটা উপলক্ষ উপস্থিত হইলে এই গুলি বাহির হইত",
         "sfx": [],
         "music": "phrase"
       },
@@ -224,8 +224,8 @@
     },
     {
       "n": 10,
-      "start": 41.244,
-      "end": 45.889,
+      "start": 41.485,
+      "end": 46.073,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -248,8 +248,8 @@
     },
     {
       "n": 11,
-      "start": 45.889,
-      "end": 47.589,
+      "start": 46.073,
+      "end": 47.773,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -280,7 +280,11 @@
     "the folded white chadar on his rack (f01s005-f01s006), now pressed with his own hands behind a shut door"
   ],
   "fidelity": "Checked against the scene text and f01s006 (the chest is shown shut there) and f01s008 (his room again, daylight): Kailas babu appears twice (shots 1 and 8), in everyday dress (the jamajora, pagri and shawl are shown only as objects: bible formal_when lists f01s007's inventory, but the formal-dress figure is kept for f01s020-f01s022); no other person is drawn; the papers are plain, unmarked and wrapped in cloth, the treasures are those of the bible's `treasures` list the text names (sprinkler, perfume box, gold plate, silver albola, shawl, jamajora, pagri; the asrafi mala is omitted as the text omits it) in the chest the bible names; the lost estates are told by an object (dusty tied papers), not by a flashback, so all shots are present layer and no dissolve is needed; no lamps, soft window light throughout. Shot 1 is the only Wan; it is the scene's R1 answer for the 7.55 s opening clause (0-7.55 s, no legal cut), whose two actions follow the narrated dhoti and pleating. The peak (the treasures coming out) falls at 40.0 s (84%); the narration's final turn, the glory kept (beat 13), falls after the window. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review a834456fa83893005 (read-only) fixes applied: Wan at 1280x704 with single-gesture actions, a person shot before the peak, no levitating coat, fewer repeats of the shut chest. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
-  "speech_end": 45.589,
+  "breath_min": {
+    "seconds": 0.1,
+    "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): for the cut 'এই গুলি বাহির হইত | এবং নয়নজোড়ের জগদ্বিখ্যাত বাবুদের গৌরব রক্ষা হইত' between shot 9 (the open chest, the peak) and shot 10 (the treasures on the chouki), the 14 Dec take's only measured gap there being 41.433-41.537 s (0.103 s at -30 dB; none at -38 dB); R1 and R3 allow no other cut: cut on the measured pauses 41.4332-41.5365 s inside unpunctuated clauses, measured on voice/f01s007.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
+  "speech_end": 45.773,
   "compute": {
     "stills": 11,
     "wan_shots": 1,
