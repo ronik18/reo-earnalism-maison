@@ -9060,11 +9060,12 @@
       {
         "run_id": "edit-thakurda-ownerfix-20261214a#1",
         "job_id": "edit-thakurda-ownerfix-20261214a",
-        "usd": 10.691151166666668,
-        "seconds": 0.0,
+        "usd": 1.171938903985829,
+        "seconds": 1998.569424135,
         "at": "2026-12-14T04:11:12+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "failed",
+        "backend": "runpod",
+        "settled_at": "2026-12-14T04:50:09.962661+00:00"
       },
       {
         "run_id": "edit-thakurda-ownerfix-20261214b#1",
