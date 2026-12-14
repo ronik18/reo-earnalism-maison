@@ -441955,6 +441955,1510 @@
       },
       "path": "stills/retouch/f01s018-1--c1-2.png",
       "sha256": "2625dc3f42de3a76303f743158b5566dd973905e5603568ad949f555d3d1fb2e"
+    },
+    {
+      "bytes": 768310,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-14--c1",
+        "method": {
+          "changed_pixels_max": 1015,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 65,
+          "masked_pixels": 526,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12968244902730070848,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "94c5ce987c58d8b3d2e1e7a37a5bd2a402fd5feea5b19d217467e223566ae66b",
+        "reason": "antenna-like rod and thin poles sticking out of the balcony edge at top right",
+        "regions": [
+          {
+            "h": 26,
+            "shape": "ink",
+            "w": 34,
+            "x": 1053,
+            "y": 340
+          },
+          {
+            "h": 14,
+            "shape": "ink",
+            "w": 10,
+            "x": 1058,
+            "y": 368
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-14--c1.png",
+        "source_retouch": null,
+        "source_sha256": "b3f87607c37efb4077cc884ce4a63dfd2f6adfbb4bae32b79cc8077b4376281d",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-14--c1-1.png",
+      "sha256": "94c5ce987c58d8b3d2e1e7a37a5bd2a402fd5feea5b19d217467e223566ae66b"
+    },
+    {
+      "bytes": 768521,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-14--c1",
+        "method": {
+          "changed_pixels_max": 627,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 45,
+          "masked_pixels": 297,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12968244902730070848,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "9099b26f2a0d2a742c190c80b14c5a3f5bd06c76754b2ae54984e60faac0c506",
+        "reason": "antenna-like rod and thin poles sticking out of the balcony edge at top right",
+        "regions": [
+          {
+            "h": 9,
+            "shape": "rect",
+            "w": 19,
+            "x": 1068,
+            "y": 342
+          },
+          {
+            "h": 9,
+            "shape": "rect",
+            "w": 9,
+            "x": 1061,
+            "y": 348
+          },
+          {
+            "h": 9,
+            "shape": "rect",
+            "w": 7,
+            "x": 1060,
+            "y": 355
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-14--c1.png",
+        "source_retouch": null,
+        "source_sha256": "b3f87607c37efb4077cc884ce4a63dfd2f6adfbb4bae32b79cc8077b4376281d",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-14--c1-2.png",
+      "sha256": "9099b26f2a0d2a742c190c80b14c5a3f5bd06c76754b2ae54984e60faac0c506"
+    },
+    {
+      "bytes": 768450,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-14--c1",
+        "method": {
+          "changed_pixels_max": 234,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 23,
+          "masked_pixels": 84,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10419555403414973044,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "762edeb2bfaa16f049bcd3073c21315218338d7b7c4c2cb670b159562a2af544",
+        "reason": "remnant of the antenna rod",
+        "regions": [
+          {
+            "h": 7,
+            "shape": "rect",
+            "w": 12,
+            "x": 1067,
+            "y": 349
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/retouch/f01s018-14--c1-2.png",
+        "source_retouch": "stills/retouch/f01s018-14--c1-2.png",
+        "source_sha256": "9099b26f2a0d2a742c190c80b14c5a3f5bd06c76754b2ae54984e60faac0c506",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-14--c1-3.png",
+      "sha256": "762edeb2bfaa16f049bcd3073c21315218338d7b7c4c2cb670b159562a2af544"
+    },
+    {
+      "bytes": 896604,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s018-18--c1",
+        "method": {
+          "changed_pixels_max": 8029,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 208,
+          "masked_pixels": 4450,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 1009338694092163457,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "be577f7f6fb2aa187678277b274e8ec9f1aeac0e4f8239f6f7c28a6824e602f1",
+        "reason": "overhead wires across the sky inside the arch (sky part only)",
+        "regions": [
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 18,
+            "x": 514,
+            "y": 43
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 520,
+            "y": 46
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 526,
+            "y": 49
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 532,
+            "y": 52
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 541,
+            "y": 55
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 547,
+            "y": 58
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 553,
+            "y": 61
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 562,
+            "y": 64
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 30,
+            "x": 568,
+            "y": 67
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 33,
+            "x": 577,
+            "y": 70
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 23,
+            "x": 589,
+            "y": 73
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 11,
+            "x": 601,
+            "y": 76
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 36,
+            "x": 457,
+            "y": 103
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 42,
+            "x": 463,
+            "y": 106
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 42,
+            "x": 472,
+            "y": 109
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 45,
+            "x": 478,
+            "y": 112
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 48,
+            "x": 487,
+            "y": 115
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 36,
+            "x": 448,
+            "y": 118
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 48,
+            "x": 496,
+            "y": 118
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 15,
+            "x": 448,
+            "y": 121
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 27,
+            "x": 466,
+            "y": 121
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 54,
+            "x": 502,
+            "y": 121
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 451,
+            "y": 124
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 27,
+            "x": 475,
+            "y": 124
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 57,
+            "x": 511,
+            "y": 124
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 18,
+            "x": 460,
+            "y": 127
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 466,
+            "y": 130
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 66,
+            "x": 529,
+            "y": 130
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 18,
+            "x": 475,
+            "y": 133
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 27,
+            "x": 538,
+            "y": 133
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 39,
+            "x": 568,
+            "y": 133
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 30,
+            "x": 547,
+            "y": 136
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 29,
+            "x": 583,
+            "y": 136
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 30,
+            "x": 559,
+            "y": 139
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 14,
+            "x": 598,
+            "y": 139
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 30,
+            "x": 532,
+            "y": 142
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 33,
+            "x": 571,
+            "y": 142
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 30,
+            "x": 544,
+            "y": 145
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 29,
+            "x": 583,
+            "y": 145
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 33,
+            "x": 553,
+            "y": 148
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 17,
+            "x": 595,
+            "y": 148
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 33,
+            "x": 565,
+            "y": 151
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 2,
+            "x": 610,
+            "y": 151
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 33,
+            "x": 577,
+            "y": 154
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 23,
+            "x": 589,
+            "y": 157
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 547,
+            "y": 160
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 11,
+            "x": 601,
+            "y": 160
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 556,
+            "y": 163
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 565,
+            "y": 166
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 574,
+            "y": 169
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 27,
+            "x": 583,
+            "y": 172
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 20,
+            "x": 592,
+            "y": 175
+          },
+          {
+            "h": 2,
+            "shape": "rect",
+            "w": 8,
+            "x": 604,
+            "y": 178
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-18--c1.png",
+        "source_retouch": null,
+        "source_sha256": "0e01e431cf6b8981a9a9f562eb774e3302691f8a35806a580d2ebd6ad4edb8d3",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s018-18--c1-1.png",
+      "sha256": "be577f7f6fb2aa187678277b274e8ec9f1aeac0e4f8239f6f7c28a6824e602f1"
+    },
+    {
+      "bytes": 706229,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s023-1--c1",
+        "method": {
+          "changed_pixels_max": 1481,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 23,
+          "masked_pixels": 446,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11119627220213804400,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "98a8c3654f3f550aa27c7b5edb1651d8965ce997889c68d1a55ee99fc85d4f1d",
+        "reason": "tick-like marks on the notices pinned on the right wall",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "ink",
+            "w": 27,
+            "x": 1095,
+            "y": 88
+          },
+          {
+            "h": 41,
+            "shape": "ink",
+            "w": 30,
+            "x": 1112,
+            "y": 408
+          },
+          {
+            "h": 34,
+            "shape": "ink",
+            "w": 27,
+            "x": 1213,
+            "y": 641
+          },
+          {
+            "h": 22,
+            "shape": "ink",
+            "w": 30,
+            "x": 1135,
+            "y": 746
+          }
+        ],
+        "source_job_id": "adopt-f01s023-stills-1872101014",
+        "source_path": "stills/adopt-f01s023-stills-1872101014/f01s023-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "9a50da0adf9bad70a357598f42071b4a6bf6b477ff72dc004037d8ee51122854",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s023-1--c1-1.png",
+      "sha256": "98a8c3654f3f550aa27c7b5edb1651d8965ce997889c68d1a55ee99fc85d4f1d"
+    },
+    {
+      "bytes": 584680,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-11--c1.png",
+      "sha256": "dee1dda3b31bdcf504debd8c6a998a5f925e0ce35725b49625ef6a543232b1a9"
+    },
+    {
+      "bytes": 748817,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-11--c2.png",
+      "sha256": "2adeaf77ac2d1d1b79ca5ff4ccc99ad4919c1dd9d9f589c2fe62d8d3a591ecbf"
+    },
+    {
+      "bytes": 633178,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-13--c1.png",
+      "sha256": "d297a55f71a66c3c8d451662bb75a83770daf8c3a9c7887b37426ca8210272e6"
+    },
+    {
+      "bytes": 532514,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-13--c2.png",
+      "sha256": "06db4b336431011ed3fee683b88cf041e181b4289315164a1c69b908c76ecc6d"
+    },
+    {
+      "bytes": 652503,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-13--c3.png",
+      "sha256": "81778888d1f5950bc52066563fe9df5673a2a84a901334c88931085027780b8e"
+    },
+    {
+      "bytes": 1102798,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-15--c1.png",
+      "sha256": "85b4c85a002adf61459f47e58136ed1edc0c00c35f2ccc0463347d2f33c04c1f"
+    },
+    {
+      "bytes": 1120474,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-15--c2.png",
+      "sha256": "ea38980178670e149d234bc4634b6a3bd30f0126d282ccad744803384ff6d88a"
+    },
+    {
+      "bytes": 1119154,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-15--c3.png",
+      "sha256": "490e4585ec76251244c7e80ae05009ca6d4a2a61ebf2d6b1d9f7042c9ca1c992"
+    },
+    {
+      "bytes": 991690,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-17--c1.png",
+      "sha256": "db298892be862fe36b2c1458789cd2aa1bd2e8a38d8b22766087580e96a67c08"
+    },
+    {
+      "bytes": 989210,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-17--c2.png",
+      "sha256": "58f5e4fdb34070e119a8affbd690302ecf9fd5615b9208dea0ccc6bbeb223533"
+    },
+    {
+      "bytes": 930867,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-18--c1.png",
+      "sha256": "9caf294bee877016f2a2a1a6dfe11300a15f492eb05d033f96170be02f4a4388"
+    },
+    {
+      "bytes": 890725,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-18--c2.png",
+      "sha256": "4530019f98d54071c43411be56616cdbe28aaf7d79c1b8d5446963d5681e32d1"
+    },
+    {
+      "bytes": 926210,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s027-18--c3.png",
+      "sha256": "ba73c16b08b99ac57312492638441d0d39f918f7e601d6f04265f892938bd8f0"
+    },
+    {
+      "bytes": 939680,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s028-3--c1.png",
+      "sha256": "6b2ed1123a614347c06b16b6ba7a060bb6b9c9601772ec6a08c81f342d609027"
+    },
+    {
+      "bytes": 904885,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-batch-20261214-11/f01s028-3--c2.png",
+      "sha256": "cd692faedf2b03db5464116b2de927711da71fdbacd7df7803b7cf7c3309bd01"
+    },
+    {
+      "bytes": 706520,
+      "kind": "still_retouch",
+      "meta": {
+        "key": "f01s023-1--c1",
+        "method": {
+          "changed_pixels_max": 5628,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 52,
+          "masked_pixels": 4050,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11119627220213804400,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "0096a68e40501f51a2713800949387bc60789f91d1a580bbfc306479867a53a2",
+        "reason": "tick-like marks on the notices pinned on the right wall",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "rect",
+            "w": 27,
+            "x": 1095,
+            "y": 88
+          },
+          {
+            "h": 41,
+            "shape": "rect",
+            "w": 30,
+            "x": 1112,
+            "y": 408
+          },
+          {
+            "h": 34,
+            "shape": "rect",
+            "w": 27,
+            "x": 1213,
+            "y": 641
+          },
+          {
+            "h": 22,
+            "shape": "rect",
+            "w": 30,
+            "x": 1135,
+            "y": 746
+          }
+        ],
+        "source_job_id": "adopt-f01s023-stills-1872101014",
+        "source_path": "stills/adopt-f01s023-stills-1872101014/f01s023-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "9a50da0adf9bad70a357598f42071b4a6bf6b477ff72dc004037d8ee51122854",
+        "target": "film-01"
+      },
+      "path": "stills/retouch/f01s023-1--c1-2.png",
+      "sha256": "0096a68e40501f51a2713800949387bc60789f91d1a580bbfc306479867a53a2"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -481659,6 +483163,793 @@
         "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-1--c1.png",
         "source_retouch": null,
         "source_sha256": "45721f42fc77a5ed9796b79caa58f3597a5fd47c91bb4e7ae7c64d8091f62986",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:24:36.286262+00:00",
+      "detail": {
+        "key": "f01s018-14--c1",
+        "method": {
+          "changed_pixels_max": 1015,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 65,
+          "masked_pixels": 526,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12968244902730070848,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "94c5ce987c58d8b3d2e1e7a37a5bd2a402fd5feea5b19d217467e223566ae66b",
+        "path": "stills/retouch/f01s018-14--c1-1.png",
+        "reason": "antenna-like rod and thin poles sticking out of the balcony edge at top right",
+        "regions": [
+          {
+            "h": 26,
+            "shape": "ink",
+            "w": 34,
+            "x": 1053,
+            "y": 340
+          },
+          {
+            "h": 14,
+            "shape": "ink",
+            "w": 10,
+            "x": 1058,
+            "y": 368
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-14--c1.png",
+        "source_retouch": null,
+        "source_sha256": "b3f87607c37efb4077cc884ce4a63dfd2f6adfbb4bae32b79cc8077b4376281d",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:24:56.733620+00:00",
+      "detail": {
+        "key": "f01s018-14--c1",
+        "n": 1,
+        "path": "stills/retouch/f01s018-14--c1-1.png",
+        "reason": "ink mask reached the balcony edge and left a grey smear; redo with sky-only boxes",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:24:58.601291+00:00",
+      "detail": {
+        "key": "f01s018-14--c1",
+        "method": {
+          "changed_pixels_max": 627,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 45,
+          "masked_pixels": 297,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 12968244902730070848,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "9099b26f2a0d2a742c190c80b14c5a3f5bd06c76754b2ae54984e60faac0c506",
+        "path": "stills/retouch/f01s018-14--c1-2.png",
+        "reason": "antenna-like rod and thin poles sticking out of the balcony edge at top right",
+        "regions": [
+          {
+            "h": 9,
+            "shape": "rect",
+            "w": 19,
+            "x": 1068,
+            "y": 342
+          },
+          {
+            "h": 9,
+            "shape": "rect",
+            "w": 9,
+            "x": 1061,
+            "y": 348
+          },
+          {
+            "h": 9,
+            "shape": "rect",
+            "w": 7,
+            "x": 1060,
+            "y": 355
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-14--c1.png",
+        "source_retouch": null,
+        "source_sha256": "b3f87607c37efb4077cc884ce4a63dfd2f6adfbb4bae32b79cc8077b4376281d",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:25:09.003118+00:00",
+      "detail": {
+        "key": "f01s018-14--c1",
+        "method": {
+          "changed_pixels_max": 234,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 23,
+          "masked_pixels": 84,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 10419555403414973044,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 3,
+        "output_sha256": "762edeb2bfaa16f049bcd3073c21315218338d7b7c4c2cb670b159562a2af544",
+        "path": "stills/retouch/f01s018-14--c1-3.png",
+        "reason": "remnant of the antenna rod",
+        "regions": [
+          {
+            "h": 7,
+            "shape": "rect",
+            "w": 12,
+            "x": 1067,
+            "y": 349
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/retouch/f01s018-14--c1-2.png",
+        "source_retouch": "stills/retouch/f01s018-14--c1-2.png",
+        "source_sha256": "9099b26f2a0d2a742c190c80b14c5a3f5bd06c76754b2ae54984e60faac0c506",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:26:41.908485+00:00",
+      "detail": {
+        "key": "f01s018-18--c1",
+        "method": {
+          "changed_pixels_max": 8029,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 208,
+          "masked_pixels": 4450,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 1009338694092163457,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "be577f7f6fb2aa187678277b274e8ec9f1aeac0e4f8239f6f7c28a6824e602f1",
+        "path": "stills/retouch/f01s018-18--c1-1.png",
+        "reason": "overhead wires across the sky inside the arch (sky part only)",
+        "regions": [
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 18,
+            "x": 514,
+            "y": 43
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 520,
+            "y": 46
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 526,
+            "y": 49
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 532,
+            "y": 52
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 541,
+            "y": 55
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 547,
+            "y": 58
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 553,
+            "y": 61
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 562,
+            "y": 64
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 30,
+            "x": 568,
+            "y": 67
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 33,
+            "x": 577,
+            "y": 70
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 23,
+            "x": 589,
+            "y": 73
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 11,
+            "x": 601,
+            "y": 76
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 36,
+            "x": 457,
+            "y": 103
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 42,
+            "x": 463,
+            "y": 106
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 42,
+            "x": 472,
+            "y": 109
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 45,
+            "x": 478,
+            "y": 112
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 48,
+            "x": 487,
+            "y": 115
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 36,
+            "x": 448,
+            "y": 118
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 48,
+            "x": 496,
+            "y": 118
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 15,
+            "x": 448,
+            "y": 121
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 27,
+            "x": 466,
+            "y": 121
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 54,
+            "x": 502,
+            "y": 121
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 451,
+            "y": 124
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 27,
+            "x": 475,
+            "y": 124
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 57,
+            "x": 511,
+            "y": 124
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 18,
+            "x": 460,
+            "y": 127
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 21,
+            "x": 466,
+            "y": 130
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 66,
+            "x": 529,
+            "y": 130
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 18,
+            "x": 475,
+            "y": 133
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 27,
+            "x": 538,
+            "y": 133
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 39,
+            "x": 568,
+            "y": 133
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 30,
+            "x": 547,
+            "y": 136
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 29,
+            "x": 583,
+            "y": 136
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 30,
+            "x": 559,
+            "y": 139
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 14,
+            "x": 598,
+            "y": 139
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 30,
+            "x": 532,
+            "y": 142
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 33,
+            "x": 571,
+            "y": 142
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 30,
+            "x": 544,
+            "y": 145
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 29,
+            "x": 583,
+            "y": 145
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 33,
+            "x": 553,
+            "y": 148
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 17,
+            "x": 595,
+            "y": 148
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 33,
+            "x": 565,
+            "y": 151
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 2,
+            "x": 610,
+            "y": 151
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 33,
+            "x": 577,
+            "y": 154
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 23,
+            "x": 589,
+            "y": 157
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 547,
+            "y": 160
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 11,
+            "x": 601,
+            "y": 160
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 556,
+            "y": 163
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 565,
+            "y": 166
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 24,
+            "x": 574,
+            "y": 169
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 27,
+            "x": 583,
+            "y": 172
+          },
+          {
+            "h": 3,
+            "shape": "rect",
+            "w": 20,
+            "x": 592,
+            "y": 175
+          },
+          {
+            "h": 2,
+            "shape": "rect",
+            "w": 8,
+            "x": 604,
+            "y": 178
+          }
+        ],
+        "source_job_id": "adopt-f01s018-stills-d2676ad3ef",
+        "source_path": "stills/adopt-f01s018-stills-d2676ad3ef/f01s018-18--c1.png",
+        "source_retouch": null,
+        "source_sha256": "0e01e431cf6b8981a9a9f562eb774e3302691f8a35806a580d2ebd6ad4edb8d3",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:26:52.900442+00:00",
+      "detail": {
+        "key": "f01s018-18--c1",
+        "n": 1,
+        "path": "stills/retouch/f01s018-18--c1-1.png",
+        "reason": "sky-only fill left blurred wire fragments at the arch, finial and facade edge, and the thick wire across the facade and the lane wires cannot be filled cleanly; left for the GPU round",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:27:24.552605+00:00",
+      "detail": {
+        "key": "f01s023-1--c1",
+        "method": {
+          "changed_pixels_max": 1481,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 23,
+          "masked_pixels": 446,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11119627220213804400,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 1,
+        "output_sha256": "98a8c3654f3f550aa27c7b5edb1651d8965ce997889c68d1a55ee99fc85d4f1d",
+        "path": "stills/retouch/f01s023-1--c1-1.png",
+        "reason": "tick-like marks on the notices pinned on the right wall",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "ink",
+            "w": 27,
+            "x": 1095,
+            "y": 88
+          },
+          {
+            "h": 41,
+            "shape": "ink",
+            "w": 30,
+            "x": 1112,
+            "y": 408
+          },
+          {
+            "h": 34,
+            "shape": "ink",
+            "w": 27,
+            "x": 1213,
+            "y": 641
+          },
+          {
+            "h": 22,
+            "shape": "ink",
+            "w": 30,
+            "x": 1135,
+            "y": 746
+          }
+        ],
+        "source_job_id": "adopt-f01s023-stills-1872101014",
+        "source_path": "stills/adopt-f01s023-stills-1872101014/f01s023-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "9a50da0adf9bad70a357598f42071b4a6bf6b477ff72dc004037d8ee51122854",
+        "target": "film-01"
+      },
+      "result": "applied",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:27:32.918029+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "edit/edit-thakurda-batch-20261214-11/f01s027-11--c1.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-11--c2.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-13--c1.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-13--c2.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-13--c3.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-15--c1.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-15--c2.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-15--c3.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-17--c1.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-17--c2.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-18--c1.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-18--c2.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s027-18--c3.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s028-3--c1.png",
+          "edit/edit-thakurda-batch-20261214-11/f01s028-3--c2.png"
+        ],
+        "input_zip_sha256": "d3bf4fe71e64f20a13b6019f843b7b9868c1f745c59b242df4de84399d063001",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "kind": "edit",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "f01s027-11--c1": 209.0,
+            "f01s027-11--c2": 194.5,
+            "f01s027-13--c1": 132.8,
+            "f01s027-13--c2": 132.4,
+            "f01s027-13--c3": 132.9,
+            "f01s027-15--c1": 133.3,
+            "f01s027-15--c2": 134.1,
+            "f01s027-15--c3": 132.7,
+            "f01s027-17--c1": 134.2,
+            "f01s027-17--c2": 134.2,
+            "f01s027-18--c1": 136.1,
+            "f01s027-18--c2": 137.8,
+            "f01s027-18--c3": 139.2,
+            "f01s028-3--c1": 198.8,
+            "f01s028-3--c2": 199.9
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-14T08:27:37.116575+00:00",
+      "detail": {
+        "key": "f01s023-1--c1",
+        "n": 1,
+        "path": "stills/retouch/f01s023-1--c1-1.png",
+        "reason": "ink caught only parts of the ticks; redo with rects inside the notices",
+        "target": "film-01"
+      },
+      "result": "undone",
+      "stage": "retouch"
+    },
+    {
+      "at": "2026-12-14T08:27:39.127651+00:00",
+      "detail": {
+        "key": "f01s023-1--c1",
+        "method": {
+          "changed_pixels_max": 5628,
+          "converged": true,
+          "feather_px": 3,
+          "highpass_box_radius": 2,
+          "iterations": 52,
+          "masked_pixels": 4050,
+          "max_iterations": 6000,
+          "mode": "RGB",
+          "name": "harmonic-sor+ring-texture+feather",
+          "noise": "ring high-pass residuals, sampled with numpy default_rng(noise_seed)",
+          "noise_seed": 11119627220213804400,
+          "ring_px": 6,
+          "tolerance": 0.01,
+          "version": 4
+        },
+        "n": 2,
+        "output_sha256": "0096a68e40501f51a2713800949387bc60789f91d1a580bbfc306479867a53a2",
+        "path": "stills/retouch/f01s023-1--c1-2.png",
+        "reason": "tick-like marks on the notices pinned on the right wall",
+        "regions": [
+          {
+            "h": 46,
+            "shape": "rect",
+            "w": 27,
+            "x": 1095,
+            "y": 88
+          },
+          {
+            "h": 41,
+            "shape": "rect",
+            "w": 30,
+            "x": 1112,
+            "y": 408
+          },
+          {
+            "h": 34,
+            "shape": "rect",
+            "w": 27,
+            "x": 1213,
+            "y": 641
+          },
+          {
+            "h": 22,
+            "shape": "rect",
+            "w": 30,
+            "x": 1135,
+            "y": 746
+          }
+        ],
+        "source_job_id": "adopt-f01s023-stills-1872101014",
+        "source_path": "stills/adopt-f01s023-stills-1872101014/f01s023-1--c1.png",
+        "source_retouch": null,
+        "source_sha256": "9a50da0adf9bad70a357598f42071b4a6bf6b477ff72dc004037d8ee51122854",
         "target": "film-01"
       },
       "result": "applied",
