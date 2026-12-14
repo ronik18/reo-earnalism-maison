@@ -57,7 +57,6 @@ The generated `.json` and `.av.md` match the input. The plan is marked NOT APPRO
 - The moves alternate at every cut from 9 to 12: pull, push, pull, push. That is mild but restless.
 - There is no jump cut between subjects of the same kind: ECU eyes, then the two-shot medium, then Kailas medium, then the narrator's back view.
 - Side note: `pan_x` and `pan_y` are pixels at 1080p in `glide.py`, so values such as 0.05 are effectively no pan anywhere in this plan.
-
 ## Integration conditions (not rule failures)
 1. `_film_stills` takes key f01s023-10 from the latest pick, which is edit r2-05 c2 (sha 8dc44a0d) with the glyph and the 15-row strips.
    It does not take `clip-sources/f01s023-10-r2.png`, which is only the Wan start image.
@@ -83,9 +82,38 @@ C. Shot 11 text (b): `framing` "medium shot". Rewrite the subject to match the s
    Drop the carriage, lane and dust, or replace the still.
 D. Fidelity note: delete or correct the stale Wan sentences (the narrator "from behind in the Wan shot", the "Wan peak shot ... 7.15 s").
 E. Complete integration conditions 1 and 2 before the master build. After the build, check frames 0, 1.8 and 3.6 s of shot 10 and 2.2 s of shot 11 (the peak) in the master.
-
 ## Verdict
 The new structure (shot 10 a glide, beats 12-14 and the peak on Kailas) is sound and passes R1-R3. As submitted, shot 10's picture contradicts its words: she shows meek grief, faces away from the narrator, and has no fists.
 In addition, the peak lands on a pull-out that crops the pagri, and shot 11's text does not describe its still.
 
 VERDICT: APPROVE WITH CHANGES. Required: A (A1, or A2 if no edit is authorised), B, C and D, plus integration conditions 1 and 2. I do not approve it as is.
+## Re-review (scoped, 14 Dec 2026)
+Scope: the coordinator's applied changes A2, B, C and D, root's L4 camera changes to shots 9 and 12, and the integration plan.
+I compared the input with HEAD and regenerated `f01s023.json`. `shotplan.check()` returns []. The peak is shot 11 at 38.3 s (71.3 %), plants [7, 10].
+- A2 applied correctly. Shot 9 (29.71-32.42 s, "আমার মুখের উপর সজল বিপুল কৃষ্ণচক্ষের") is the two-shot, medium shot, bible_refs kusum and narrator.
+  Its tear-filled large eyes now sit on the words for tear-filled large black eyes.
+  Shot 10 (32.42-36.06 s, "সুতীক্ষ্ণ বিদ্যুৎ বর্ষণ করিয়া কহিল—") is the angry eye close-up, push_in 0.04, flat. The glint in the eye lands on "lightning".
+  The glare then cuts to the grandfather on the accusation. (b) now passes.
+- B applied. Shot 11 is push_in 0.03 from base 1.03, with no zoom0. The pagri apex is trimmed by no more than about 15 px and the hands stay in frame, so the frame tightens as the peak lands. Passes.
+- C applied. Shot 11 is a medium shot, and its subject (lantern-lit arched doorway, facing us, palms joined at the chest) matches the still. Passes.
+- Root's camera changes:
+  - Shot 9 is pull_out -0.03, zoom0 1.06, with depth. The pull-back check gives 1.06 x (1 - 0.036) = 1.022, which is at least 1, so it passes.
+  - Shot 12 is pull_out -0.04, zoom0 1.06, flat. The check gives 1.06 x (1 - 0.048) = 1.009, which is at least 1, so it passes. The edge has little spare margin but no band.
+  - The moves from shot 8 to 12 run push, pull, push, push, pull. No move is reversed against an identical subject, and none appears three times running. (d) passes.
+- Accepted cost of A2: shot 8 (Kusum medium, crying out, fists) cuts to shot 9 (Kusum waist-up on the left third, grieving, a different background and the narrator added).
+  The composition and scale change enough that this is not a jump cut. The softer expression is covered by "সজল". Acceptable.
+- Integration plan: adopt cd61f22a as key f01s023-9 with the f01s023-10-r2 depth map, and 64e2de60 as key f01s023-10, then remove "f01s023/10" from clip-picks. This is correct.
+  Confirm that the depth map was computed from cd61f22a, which is the Wan t4 start image of the same bytes.
+  I did not review the adoption of f01s023-5 c2 from r3-03; it is outside this scope.
+Non-blocking notes (text and zero-spend retouch only):
+1. The fidelity note keeps three stale sentences:
+   - "bowing to the carriage that is a speck down the lane": shot 11 no longer shows a carriage.
+   - "peak plants the spring (shot 7) and the eyes (shot 9)": the eyes are now shot 10.
+   - The old "Review fixes applied" shot numbers, "shot 11 a back view of the narrator", "13 ...", "14 ...", which are now shots 12, 14 and 15. These predate this change.
+   Correct them when convenient. They do not change any picture.
+2. Shot 9's subject says "one bar of light", and shot 10's says "a single bar of light across them". Neither still has one: one has candle light and the other a warm background. These are text-only mismatches.
+3. The eye close-up still (64e2de60) has no bindi and has a drop earring. Both were already in the film (they were listed as inherited in legs-r2-03-05) and this change does not add them.
+   The cut from the two-shot (bindi visible) to the close-up (none) was also next to each other before the swap.
+   A zero-spend CPU retouch that paints a small black bindi between the brows is recommended but not required.
+
+RE-REVIEW VERDICT: APPROVE. Nothing blocks. The notes above are optional.

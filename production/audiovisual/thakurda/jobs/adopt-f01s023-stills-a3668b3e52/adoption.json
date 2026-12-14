@@ -1,0 +1,113 @@
+{
+  "binding": {
+    "stills": {
+      "f01s023-10": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s023-9--c1.png",
+          "input_zip_sha256": "486e3aace9bc78d06b6b2463998987d3e8ce026b7be60b783618187650f24a35",
+          "job_id": "edit-thakurda-batch-20261214-r2-05",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "64e2de60a2d2f0550adaa048caa1fd4491cf6593b3910eb14b8cea4803e215ec",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s023-5": {
+        "gate": {
+          "gate": null,
+          "level": null,
+          "why": null
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "source": {
+          "file": "f01s023-5--c2.png",
+          "input_zip_sha256": "493a8d2569d31ac4290925c4c7f298db5c1a374495289ebc2ec52f376495e704",
+          "job_id": "edit-thakurda-batch-20261214-r3-03",
+          "kind": "edit",
+          "origin": "record",
+          "record": "this record",
+          "sha256": "d6d02242e109f3de9e322c9a175ef43e48caeb5a9eaee71fba5e6ad2d6e866d3",
+          "verified_against": "the output sha256 recorded when eav imported the job"
+        }
+      },
+      "f01s023-9": {
+        "gate": {
+          "level": null,
+          "why": "hand-copied file with no gate result of its own"
+        },
+        "hand_copied": {
+          "declared_from": {
+            "file": "f01s023-10--c2.png",
+            "job_id": "edit-thakurda-batch-20261214-r2-05",
+            "relation": "derived by hand, as the operator declares (not byte-identical; not verified)",
+            "sha256": "8dc44a0d27f79cdb9e98e7f7234847eeb11cf5a13324ead943be8271cac8ce68"
+          },
+          "file": "clip-sources/f01s023-10-r2.png",
+          "reason": "Reviewed pick edit-thakurda-batch-20261214-r2-05 c2 for f01s023-10 (legs-r2-03-05.json: the requested edit was done cleanly). The CPU (OpenCV TELEA) inpaint removed the glyph in the wall frame (box 306,152-335,247). The black strips were cropped (26,15-1318,753) and the image Lanczos-scaled back to 1344x768. It moves to shot 9 under reviewed plan option A2 (review/batch-20261214-canon/plan-f01s023-shot10.md).",
+          "sha256": "cd61f22aab58c6e7c12d387b162db2d23d041aafcbec779840f483a31533c366",
+          "traced": [
+            {
+              "file": "f01s023-10-r2.png",
+              "job_id": "film-clips-thakurda-f01s023-10-t4",
+              "relation": "identical to the job's input image"
+            }
+          ]
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "Qwen/Qwen-Image-Edit-2511"
+        }
+      }
+    }
+  },
+  "files": {
+    "f01s023-10--c1.png": "64e2de60a2d2f0550adaa048caa1fd4491cf6593b3910eb14b8cea4803e215ec",
+    "f01s023-5--c1.png": "d6d02242e109f3de9e322c9a175ef43e48caeb5a9eaee71fba5e6ad2d6e866d3",
+    "f01s023-9--c1.png": "cd61f22aab58c6e7c12d387b162db2d23d041aafcbec779840f483a31533c366"
+  },
+  "job": {
+    "items": [
+      {
+        "base": "f01s023-10",
+        "candidate": 1,
+        "key": "f01s023-10--c1"
+      },
+      {
+        "base": "f01s023-5",
+        "candidate": 1,
+        "key": "f01s023-5--c1"
+      },
+      {
+        "base": "f01s023-9",
+        "candidate": 1,
+        "key": "f01s023-9--c1"
+      }
+    ],
+    "scene": "f01s023"
+  },
+  "job_id": "adopt-f01s023-stills-a3668b3e52",
+  "kind": "stills",
+  "motion_gates": {},
+  "plan_sha256": "35aa1c4b8a055a2c3f8e62e51415483e2fd37b5536738de2e2ffb4baf22e6521",
+  "scene": "f01s023",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "specs/adopt-f01s023-batch-20261214-r3.json",
+    "sha256": "4ada2aa474b9b1e79cb88f1c1a3e8cc8944ebccc715eee75cf33603ae73488ac"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}
