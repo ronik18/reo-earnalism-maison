@@ -461446,6 +461446,34 @@
       },
       "result": "assembled",
       "stage": "film"
+    },
+    {
+      "at": "2026-12-14T01:09:27.770868+00:00",
+      "detail": {
+        "categories": {
+          "consistency": 9.33,
+          "delivery": 10.0,
+          "mix": 17.39,
+          "pacing": 15.0,
+          "picture": 22.73,
+          "sync": 20.0
+        },
+        "film_quality_min": 80.0,
+        "film_sha256": "aa9734a71ad96d9791a7dcc92cacc2b628b2adbcb9f8f98878a2ecaf65c30ec8",
+        "findings_by_fix": {
+          "listen": 14,
+          "regenerate_still": 17,
+          "remix": 78
+        },
+        "json_sha256": "770bf64c6a159173d2fb827be20c3c8b53683d23617fcd373fd1e9f3f8df8ca9",
+        "passed": true,
+        "path": "quality/film-01.json",
+        "score": 94.5,
+        "target": "film-01",
+        "unmeasured": 0
+      },
+      "result": "film_scored",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",
