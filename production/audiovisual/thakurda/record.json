@@ -429095,6 +429095,174 @@
       },
       "path": "picks/touchup-f01s027-4-skirting-20261214.pick-1.json",
       "sha256": "c8b69a7a2a68a5579f176990707c0d6b8bb2c7f983c86b6524478b828d73cbaa"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 11.528749999999999,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-01/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-01",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-01/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-01/edit.ipynb",
+      "sha256": "5d8c062b1a286cd40d014f339e4ffef9cff76bd631bb3081921f2bd8f17bbfd3"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-02/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-02",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-02/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-02/edit.ipynb",
+      "sha256": "a3260e0d537a0c384e8215c74572b69190c820d62b63fa4769d1bb191b64c69c"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.37875,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-03/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-03",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-03/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-03/edit.ipynb",
+      "sha256": "a4ff5ba9d3fd95565680cb6dad89953a5b9e3165acffd64e1c2ebda55280b962"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-04/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-04",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-04/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-04/edit.ipynb",
+      "sha256": "3e8b0159d17fae388a058a5b6c688ed97709fcbb798f0a4003db905cdd1699bb"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 11.528749999999999,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-05/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-05",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-05/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-05/edit.ipynb",
+      "sha256": "70ce0045adf1203cbf9bc6f18db14887b5e41f4656ccb248a71cf6f27bf8cbb6"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-08/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-08",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-08/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-08/edit.ipynb",
+      "sha256": "4905a1380f5294510b36578731c887cc150d9f9b81e67ab1caed115c52b7f05e"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 11.528749999999999,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-10/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-10",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-10/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-10/edit.ipynb",
+      "sha256": "ae6467ef5f2a78e2ddaa0fa573c6f7959dc956ab6d82634ccfa4611f3a49053f"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-06/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-06/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-06/edit.ipynb",
+      "sha256": "da77e91301c919842787ab2a0191cebee802b792287e2d0b8a3d943e9d147674"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-07/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-07",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-07/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-07/edit.ipynb",
+      "sha256": "e78864de42a8e21bee80488d43dc79d745340f0fedd954cd4ee08d2db9f35c3f"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 11.528749999999999,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-09/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-09",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-09/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-09/edit.ipynb",
+      "sha256": "2cd2900b7053ff9909516f880194ee8e9ae7bbb79471980a4a444c656d3d17dd"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-11/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-11/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-11/edit.ipynb",
+      "sha256": "f51b5b5fea42bd187818246d75b053055abcf721e8b410f73a9e6543a483e648"
+    },
+    {
+      "bytes": 51297,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 7.503749999999999,
+        "inputs_zip": "jobs/edit-thakurda-batch-20261214-12/inputs.zip",
+        "job_id": "edit-thakurda-batch-20261214-12",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-batch-20261214-12/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-batch-20261214-12/edit.ipynb",
+      "sha256": "cc2b2edbf30f72c69a37360f6cc5117afc9ed80615aae11106f08738fd4207e5"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -463568,6 +463736,671 @@
       },
       "result": "recorded",
       "stage": "pick"
+    },
+    {
+      "at": "2026-12-14T06:37:29.804255+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214b",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its item is rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:30.225454+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-ownerfix-20261214b",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its item is rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:37.247513+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214c",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:37.680315+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-ownerfix-20261214c",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:38.513914+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214f",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:38.948291+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-ownerfix-20261214f",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:39.832051+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214g",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:40.266489+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-ownerfix-20261214g",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:41.104674+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214h",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:41.526925+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-ownerfix-20261214h",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:42.418349+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214i",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:42.864935+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-ownerfix-20261214i",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:43.762807+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214j",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:44.218758+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-ownerfix-20261214j",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:45.149367+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-a",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:45.655283+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-a",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:46.533603+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-b",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:47.107798+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-b",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:48.307135+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-c",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:48.900938+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-c",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:50.002787+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-d",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:50.579793+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-d",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:51.719891+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-e",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:52.313011+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-e",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:53.392736+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-f",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:53.836856+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-f",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:54.738588+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-g",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:55.170993+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-g",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:56.028150+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-h",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:56.464518+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-h",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:57.400032+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-sweep-20261214-i",
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:57.839017+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-sweep-20261214-i",
+        "ran": true,
+        "reason": "never ran: RunPod refused every pod (402 account balance too low, 14 Dec 2026); its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:58.766451+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-ownerfix-20261214a",
+        "reason": "ran on RunPod (US$1.17) but returned nothing: relay GET /status 404 and an empty job folder; its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:37:59.199361+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-thakurda-ownerfix-20261214a",
+        "ran": true,
+        "reason": "ran on RunPod (US$1.17) but returned nothing: relay GET /status 404 and an empty job folder; its items are rebuilt in the merged batch specs/edit-film-01-colab-batch-20261214.json",
+        "runner": "modal",
+        "units": 0.0,
+        "usd": 1.171939
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:39:35.944394+00:00",
+      "detail": {
+        "forecast_units": 11.528749999999999,
+        "job_id": "edit-thakurda-batch-20261214-01",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:39:36.414238+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-01",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:39:37.787153+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "edit-thakurda-batch-20261214-02",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:39:38.206093+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-02",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:39:39.562241+00:00",
+      "detail": {
+        "forecast_units": 10.37875,
+        "job_id": "edit-thakurda-batch-20261214-03",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:39:40.002009+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-03",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:39:41.403361+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "edit-thakurda-batch-20261214-04",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:39:42.074063+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-04",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:39:44.238643+00:00",
+      "detail": {
+        "forecast_units": 11.528749999999999,
+        "job_id": "edit-thakurda-batch-20261214-05",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:39:44.868661+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-05",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:39:47.494564+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "edit-thakurda-batch-20261214-08",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:39:47.934978+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-08",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:39:50.012682+00:00",
+      "detail": {
+        "forecast_units": 11.528749999999999,
+        "job_id": "edit-thakurda-batch-20261214-10",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:39:50.584313+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-10",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:41:00.599791+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:41:01.109381+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-06",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:41:02.665085+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "edit-thakurda-batch-20261214-07",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:41:03.201449+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-07",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:41:04.692426+00:00",
+      "detail": {
+        "forecast_units": 11.528749999999999,
+        "job_id": "edit-thakurda-batch-20261214-09",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:41:05.101339+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-09",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:41:06.441296+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:41:06.921065+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-11",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-14T06:41:08.348872+00:00",
+      "detail": {
+        "forecast_units": 7.503749999999999,
+        "job_id": "edit-thakurda-batch-20261214-12",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-14T06:41:08.972807+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-batch-20261214-12",
+        "kind": "edit",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",

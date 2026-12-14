@@ -347,6 +347,37 @@ class RunPodFailureTests(unittest.TestCase):
         limit = runpod_run.PROVISION_S + 600 + modal_run.TIMEOUT_MARGIN_S + runpod_run.DIE_SLACK_S
         self.assertLessEqual(result["seconds"], limit + 2 * runpod_run.POLL_S)
 
+    def test_a_brief_proxy_404_during_the_run_is_waited_out(self):
+        # run edit-thakurda-ownerfix-20261214a (14 Dec 2026): one 404 from RunPod's proxy 33 min into the run ended it,
+        # the pod was terminated and US$1.17 of work was lost. A short loss of the relay is now waited out.
+        class Flaky(StubRelay):
+            def __init__(self, phases):
+                super().__init__(phases)
+                self.n = 0
+
+            def status(self):
+                self.n += 1
+                if 3 <= self.n <= 6:   # about 80 s without an answer
+                    raise runpod_run.RunPodError("relay GET /status: 404 ", 404)
+                return super().status()
+        api, relay = StubApi({}), Flaky(["running", "running", "running", "running", "running", "running", "restarted"])
+        result = self.go(api, relay)
+        self.assertEqual(result["status"], "restarted")   # it kept polling past the 404s and saw the real outcome
+        self.assertNotIn("404", result["error"] or "")
+        self.assertEqual(api.terminated, ["pod1"])
+
+    def test_a_relay_lost_for_good_ends_after_the_grace_not_at_once_and_not_never(self):
+        class Gone(StubRelay):
+            def status(self):
+                raise runpod_run.RunPodError("relay GET /status: 404 ", 404)
+        api = StubApi({})
+        result = self.go(api, Gone(["running"]))
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("stopped answering", result["error"])
+        self.assertGreaterEqual(result["seconds"], runpod_run.RELAY_LOST_S)
+        self.assertLess(result["seconds"], runpod_run.RELAY_LOST_S + runpod_run.PROVISION_S)
+        self.assertEqual(api.terminated, ["pod1"])
+
     def test_a_container_back_without_its_disk_is_a_restart(self):
         api = StubApi({})
         result = self.go(api, StubRelay(["running", "waiting"]))

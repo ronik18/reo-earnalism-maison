@@ -1,0 +1,94 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s023-11",
+   "source": {
+    "job": "stills-thakurda-defects",
+    "file": "f01s023-11--c3.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61775,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-15",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s023-15--c1.png"
+   },
+   "refs": [],
+   "instruction": "Make the two black pumps two separate shoes side by side on the floor, one under each bare ankle, toes pointing forward; keep the white dhoti hem, the legs, the floor and the beam of light exactly as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "fused shoes, shoe growing from shoe, merged shoes, extra shoe, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61729,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s024-2",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s024-2--c2.png"
+   },
+   "refs": [],
+   "instruction": "Remove the horse standing behind the carriage, so the black hooded carriage is seen plainly from behind rolling away down the lane, its rear panel, hood, two big wheels and axle in full view, its horse hidden in front of it; remove every overhead wire and cable strung across the lane and the buildings, so the sky and the far house are clear; keep the carriage, its wheels and shadow, the brick lane, the shuttered houses, the balconies, the far white house and the warm sunlight exactly as they are",
+   "negative": "horse behind the carriage, horse facing away behind the carriage, extra horse, overhead wires, cables, power lines, telegraph wires, poles, distorted wheels, text, letters, watermark, signature",
+   "seed": 61801,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s024-6",
+   "source": {
+    "job": "adopt-f01s024-stills-5baf30f51c",
+    "file": "f01s024-6--c1.png"
+   },
+   "refs": [],
+   "instruction": "Redraw the thin brown stray dog with four correct legs, two front legs under its chest and two hind legs, standing on the ground; keep its head, ears, tail, the cracked wall, the stones and the light as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "extra leg, leg from the belly, missing leg, five legs, distorted dog, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61711,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s025-4",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s025-4--c1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the half-hidden man standing behind the arch on the right, so the lit passage there is empty; give the young man walking away from us two complete arms hanging at his sides under his shawl, both sleeves joined cleanly to his shoulders; keep the carved arch, the door, the lantern and the light as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "extra person, man in the background, missing arm, shapeless lump, stump, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61707,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s025-12",
+   "source": {
+    "job": "stills-ed96d9b7-c4of4",
+    "file": "f01s025-12--c1.png"
+   },
+   "refs": [],
+   "instruction": "Redraw the brass balance as a correct old hand-held beam balance on a stand: one straight level beam with two identical round brass pans hanging on chains, the pile of coins in one pan and the folded blue cloth in the other; keep the desk, the lamp, the window and the light as they are. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "one pan, broken balance, bracket, lower arm, malformed scale, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61728,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}

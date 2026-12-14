@@ -188,6 +188,9 @@ def usd_estimate(seconds: float, hourly: float, disk_gb: int, rates: dict) -> fl
 # Run #8 (13 Dec 2026) got a pod, but every relay call through RunPod's proxy answered "403 error code: 1010":
 # Cloudflare, in front of the proxy, refuses Python's default "Python-urllib" User-Agent. Every call names the client.
 USER_AGENT = "eav-runpod/1.0"
+# A relay that stops answering during a run (RunPod's proxy answered 404 for a while, 14 Dec 2026, run 14a) is waited
+# out this long before the run is called lost; the pod keeps working meanwhile and its outcome is read when it returns.
+RELAY_LOST_S = 600
 RELAY_BLOCKED_S = 300   # a relay refused (403) this long is blocked, not booting: stop instead of paying the full wait
 
 
@@ -532,9 +535,17 @@ def run_runpod(notebook, inputs_zip, download_dir, on_contact=None, expected_sha
         parts = relay.upload(body_payload)
         relay.start(parts, body_payload, hf_token)
         run_started, stopped, st = clock(), False, {}
+        lost_since = None
         while True:
             sleep(POLL_S)
-            st = relay.status()
+            try:
+                st = relay.status()
+                lost_since = None
+            except RunPodError as e:   # the proxy can drop the relay for a while; the pod goes on working
+                lost_since = lost_since if lost_since is not None else clock()
+                if clock() - lost_since > RELAY_LOST_S or clock() > hard_end:
+                    raise RunPodError(f"the pod's relay stopped answering for {RELAY_LOST_S} s or more (last: {e})")
+                continue
             phase = st.get("phase")
             if phase in ("restarted", "waiting"):   # "waiting" again: the container came back without its disk
                 status, outcome_error = "restarted", ("RunPod restarted the pod's container after the run began; the "
@@ -562,7 +573,15 @@ def run_runpod(notebook, inputs_zip, download_dir, on_contact=None, expected_sha
                 relay.stop()
                 stopped = True
         if st.get("phase") == "finished":
-            data = relay.result()
+            fetch_since = clock()
+            while True:   # a finished run's outputs are worth a wait through a passing proxy outage
+                try:
+                    data = relay.result()
+                    break
+                except RunPodError:
+                    if clock() - fetch_since > RELAY_LOST_S:
+                        raise
+                    sleep(POLL_S)
     except Exception as e:   # remote failure: the seconds were still billed
         status, outcome_error = "failed", (outcome_error + "; " if outcome_error else "") + f"{type(e).__name__}: {e}"
     finally:

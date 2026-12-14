@@ -1,0 +1,123 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s020-2",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s020-2--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61763,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-6",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s020-6--c1-1.png"
+   },
+   "refs": [],
+   "instruction": "Remove the small third horse head in the middle between the two big horses, so the green carriage hood and the dark carriage body show plainly there; remove the red turban from the head of the right horse so that horse has bare ears and a plain forehead like the left horse; exactly two bay horses in harness remain, side by side in front of the carriage; keep both big horses, their faces, blazes, harness and legs, the carriage, its wheel, the arched gateway, the doors and the warm light exactly as they are",
+   "negative": "third horse, extra horse, extra horse head, three horses, turban on a horse, hat on a horse, cloth on a horse head, extra ears, merged horses, distorted horse, text, letters, watermark, signature",
+   "seed": 61647,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-7",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s020-7--c2.png"
+   },
+   "refs": [],
+   "instruction": "Remove the three peons in the background on the left, so only the foreground peon in the red turban and white tunic with the red sash and the brass badge remains; the lattice window and the wall show plainly where they stood; keep the foreground peon exactly as he is. Keep everything else in the picture, every face, the clothes, the room or lane and the light, exactly as it is.",
+   "negative": "extra person, crowd, background men, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61715,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-8",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s020-8--c1-2.png"
+   },
+   "refs": [],
+   "instruction": "Remove the raised arm and the open hand stretched out to the left, so the man seen from behind has both arms hanging down naturally at his sides inside his long white tunic, both sleeves joined cleanly to his shoulders; the dark doorway, the open door with its lattice and the wall show plainly where the arm was; keep his red turban, his black hair and moustache, his white tunic, the carved arch, the bright sunlit lane, the framed pictures and the light exactly as they are",
+   "negative": "raised arm, outstretched hand, floating hand, arm detached from shoulder, extra arm, extra hand, extra fingers, sleeve without arm, distorted shoulder, text, letters, watermark, signature",
+   "seed": 61648,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-9",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s020-9--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61764,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-11",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s020-11--c3.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61765,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-13",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s020-13--c1.png"
+   },
+   "refs": [
+    {
+     "job": "edit-thakurda-ownerfix-20261212",
+     "file": "f01s005-4--c1.png"
+    }
+   ],
+   "instruction": "Give the white-haired old man (Kailas babu) the moustache and chin of the man in the reference picture: a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep his face, eyes, expression, hair, clothes and pose, every other person, the room or lane and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature",
+   "seed": 61766,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}
