@@ -1,6 +1,6 @@
 {
-  "bed": "f01s010.bed.3c814bcac179.wav",
-  "bed_sha256": "3c814bcac179fc7ccbc8654546a156e8d9222fdb4ba62c8f778d7441611cbbb4",
+  "bed": "f01s010.bed.0b59700ae7c3.wav",
+  "bed_sha256": "0b59700ae7c3c3cdfb322b8cfdf3c94753770faac75943d84b4d9906f0d9d83d",
   "feedback": [],
   "fx": {
     "ambience": [
@@ -9,7 +9,7 @@
         "dur": 6.125,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -40.26,
+        "gain_db": -40.63,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -22,11 +22,11 @@
         "start": 0.0
       },
       {
-        "at": 29.57,
-        "dur": 53.412,
+        "at": 29.76,
+        "dur": 56.805,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -40.26,
+        "gain_db": -40.63,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -39,11 +39,11 @@
         "start": 0.0
       },
       {
-        "at": 80.982,
+        "at": 84.565,
         "dur": 2.0,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -40.26,
+        "gain_db": -40.63,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -61,15 +61,16 @@
   "keep": [],
   "lineage": [
     "c59faaa4e6a884d5b16865134cb652f26ca33ee9dd0721e128535d669a09656c",
-    "fa2cffdbbe5daae35c5f10328d1bc950261f27139e994835bf634f76d235dcee"
+    "fa2cffdbbe5daae35c5f10328d1bc950261f27139e994835bf634f76d235dcee",
+    "0429f4eff60c54ebf778b6c30bb055d4b6f035e319ed82b3f5bbe696a6af0318"
   ],
   "listening": "unassessed",
-  "lufs": -15.9,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
-  "peak_at": 68.8,
-  "peak_limited_db": 0.2,
+  "peak_at": 71.9,
+  "peak_limited_db": 0.0,
   "scene": "f01s010",
-  "seconds": 82.982,
+  "seconds": 86.565,
   "steer": {
     "exclude": [],
     "margin_db": 17.0,
@@ -83,9 +84,9 @@
   },
   "stems_job": "music-f01s010-arc",
   "tail": "f01s010.tail.wav",
-  "true_peak": -2.9,
+  "true_peak": -2.5,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s010.wav",
   "voice_over_music_db": 17.0,
-  "voice_sha256": "b6b756fe6244d869f15579dbc3cf71cb3da501c2e6595ac2bbff8cc20789bab6",
+  "voice_sha256": "686d6a42ef2debbf6d5a0a549fdb3dee2fe80650d4112b90ae824bbc7cd6b69e",
   "voided_keep": []
 }

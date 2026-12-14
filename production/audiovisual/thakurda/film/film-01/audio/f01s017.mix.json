@@ -1,15 +1,15 @@
 {
-  "bed": "f01s017.bed.d45da8b24981.wav",
-  "bed_sha256": "d45da8b2498115a7c8e748ebb6f18d60a7f012063ab530cf81c8534fb436f389",
+  "bed": "f01s017.bed.da81d5b7758c.wav",
+  "bed_sha256": "da81d5b7758c6d09096a549cead1c7934242d5f0cba770b8f280043915edaa4f",
   "feedback": [],
   "fx": {
     "ambience": [
       {
         "at": 0.0,
-        "dur": 37.25,
+        "dur": 36.85,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -42.53,
+        "gain_db": -41.55,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -24,11 +24,11 @@
     ],
     "foley": [
       {
-        "at": 10.48,
-        "dur": 1.563,
+        "at": 11.52,
+        "dur": 2.82,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -39.53,
+        "gain_db": -38.55,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -40,11 +40,11 @@
         "sfx": "distant thunder"
       },
       {
-        "at": 25.922,
+        "at": 25.614,
         "dur": 3.819,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -39.53,
+        "gain_db": -38.55,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -63,12 +63,12 @@
     "7d99914c472314e269977be87b9f9a77dfe4ccee1ea9bfd1da695caa826e5fa3"
   ],
   "listening": "unassessed",
-  "lufs": -15.7,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 28.0,
-  "peak_limited_db": 2.4,
+  "peak_limited_db": 0.0,
   "scene": "f01s017",
-  "seconds": 37.25,
+  "seconds": 36.85,
   "steer": {
     "exclude": [],
     "margin_db": 17.0,
@@ -82,9 +82,9 @@
   },
   "stems_job": "music-f01s017-vcsl",
   "tail": "f01s017.tail.wav",
-  "true_peak": -2.6,
+  "true_peak": -2.7,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s017.wav",
   "voice_over_music_db": 17.0,
-  "voice_sha256": "76707b1e50c2912808e169edf466d61b079b08a2ecb7fab0c04b69278bac45ba",
+  "voice_sha256": "c5f11def97d5762aa732518143400e33e14db4625deeadab4a29850f5a9f4280",
   "voided_keep": []
 }

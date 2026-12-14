@@ -1,15 +1,15 @@
 {
-  "bed": "f01s027.bed.0418c051f51b.wav",
-  "bed_sha256": "0418c051f51b5ccdc6d3ee723230eb863ca3f5de6db96c337fa576dc7fffd045",
+  "bed": "f01s027.bed.d923b1e975a9.wav",
+  "bed_sha256": "d923b1e975a9f4b131ae9f7ba03da1848dd42ac2bede27d335b21930235cf762",
   "feedback": [],
   "fx": {
     "ambience": [
       {
         "at": 31.359,
-        "dur": 40.205,
+        "dur": 42.582,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -42.85,
+        "gain_db": -42.82,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -22,11 +22,11 @@
         "start": 0.0
       },
       {
-        "at": 58.274,
-        "dur": 13.29,
+        "at": 59.466,
+        "dur": 14.475,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -42.85,
+        "gain_db": -42.82,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -45,15 +45,16 @@
   "lineage": [
     "bbd58cfa14019ceb8dcb1b9531b87328620f2176f4659cbd7d3502aa4757ff11",
     "f969e011867f469a3fffc9de85a517988ac0ed2a80bc95766e3abc4dfd1e474c",
-    "c1c0570e1f2804c645715718faa398643a5c4e7933eca2ddd032041091c09c44"
+    "c1c0570e1f2804c645715718faa398643a5c4e7933eca2ddd032041091c09c44",
+    "0cacffa6b05e166cf6413ed9d8475796c45ef6f5af1dc6977768fc4d1168af92"
   ],
   "listening": "unassessed",
-  "lufs": -15.9,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 55.1,
-  "peak_limited_db": 2.1,
+  "peak_limited_db": 1.6,
   "scene": "f01s027",
-  "seconds": 71.564,
+  "seconds": 73.941,
   "steer": {
     "exclude": [],
     "margin_db": 17.0,
@@ -67,9 +68,9 @@
   },
   "stems_job": "music-f01s027-arc",
   "tail": "f01s027.tail.wav",
-  "true_peak": -2.8,
+  "true_peak": -2.3,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s027.wav",
   "voice_over_music_db": 17.0,
-  "voice_sha256": "1b750f13121ff0732fb6baa703b7383a2334589ad7239d740aec456388f09771",
+  "voice_sha256": "d933d313c9aa053b9bf8ebbab04781cda6e8c7280c642f3b0b609e4a4deef380",
   "voided_keep": []
 }

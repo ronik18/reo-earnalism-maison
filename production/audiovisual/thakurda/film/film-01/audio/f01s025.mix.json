@@ -1,15 +1,15 @@
 {
-  "bed": "f01s025.bed.edc00e182d14.wav",
-  "bed_sha256": "edc00e182d147a0f8ae18b61307f835d595e0b4433d5df9d0a70cfd6d4cc53de",
+  "bed": "f01s025.bed.692003bacf94.wav",
+  "bed_sha256": "692003bacf94e28095ed291c99533aa8885f8f48906b410cbf7965b3358cca46",
   "feedback": [],
   "fx": {
     "ambience": [
       {
         "at": 0.0,
-        "dur": 55.857,
+        "dur": 57.074,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -40.58,
+        "gain_db": -40.78,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -22,11 +22,11 @@
         "start": 0.0
       },
       {
-        "at": 41.824,
-        "dur": 3.913,
+        "at": 43.043,
+        "dur": 3.911,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -40.58,
+        "gain_db": -40.78,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -45,15 +45,16 @@
   "lineage": [
     "0de92bfc9f80a976a324e719b2790cd3e8ffa153027ecd904b6ad09be7234ad3",
     "c2fd47bbe8bc1df2ad5d138e030b78ebd87c267f4708709ccb459723c69c1f15",
-    "ec9d14f32d9d911672a30f005577d68d0f1856139681fa0ff3adca6b6e50782a"
+    "ec9d14f32d9d911672a30f005577d68d0f1856139681fa0ff3adca6b6e50782a",
+    "f42f1bfed16aa119a5017d38316c387e9dae51c358d88d8029b961ec800b9fdd"
   ],
   "listening": "unassessed",
-  "lufs": -15.9,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 40.0,
-  "peak_limited_db": 0.1,
+  "peak_limited_db": 0.0,
   "scene": "f01s025",
-  "seconds": 55.857,
+  "seconds": 57.074,
   "steer": {
     "exclude": [],
     "margin_db": 17.0,
@@ -67,9 +68,9 @@
   },
   "stems_job": "music-f01s025-arc",
   "tail": "f01s025.tail.wav",
-  "true_peak": -2.9,
+  "true_peak": -2.4,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s025.wav",
   "voice_over_music_db": 17.0,
-  "voice_sha256": "52f0df76ded866589b7a56a0a805e70906a1a24bb9891e40e7041c55f813a5c2",
+  "voice_sha256": "877f183aea52410d8be5091bfa3f07bf7fb0b835d538d045cf71863307d4bca6",
   "voided_keep": []
 }

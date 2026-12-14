@@ -1,24 +1,24 @@
 {
-  "bed": "f01s015.bed.1f8e054e00f1.wav",
-  "bed_sha256": "1f8e054e00f15a8ed330acfb92649655c94537fc61a9a202ec086b7fe028278b",
+  "bed": "f01s015.bed.fba7c1e039a9.wav",
+  "bed_sha256": "fba7c1e039a98adf4eb78be39bacb75ebc8798410a79abbd7501cd606065c413",
   "feedback": [],
   "fx": {
     "ambience": [
       {
         "at": 0.0,
-        "dur": 52.293,
+        "dur": 51.431,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -41.12,
+        "gain_db": -41.14,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
           "licence": "CC0-1.0",
           "record": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/licences.json",
-          "title": "distant morning birds, quiet lane"
+          "title": "lane ambience"
         },
-        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/distant-morning-birds-quiet-lane.wav",
-        "sfx": "distant morning birds, quiet lane",
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/sfx/lane-ambience.wav",
+        "sfx": "lane ambience",
         "start": 0.0
       }
     ],
@@ -27,15 +27,16 @@
   "keep": [],
   "lineage": [
     "0758f67a70cc49006cfc89b2d0009a34ae129704c1b6d6931bca6cdf8aea50a9",
-    "a10724e6963e3538ffaa2a74f616660512af1a2112111ce25579e1dd99970cfd"
+    "a10724e6963e3538ffaa2a74f616660512af1a2112111ce25579e1dd99970cfd",
+    "5910b0015e7c0e0dcb9c0d5148b9efeca83f0a44a6cbeee30de2f259215ab733"
   ],
   "listening": "unassessed",
-  "lufs": -15.8,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 36.8,
-  "peak_limited_db": 0.5,
+  "peak_limited_db": 0.0,
   "scene": "f01s015",
-  "seconds": 52.293,
+  "seconds": 51.431,
   "steer": {
     "exclude": [],
     "margin_db": 17.0,
@@ -49,9 +50,9 @@
   },
   "stems_job": "music-f01s015-arc",
   "tail": "f01s015.tail.wav",
-  "true_peak": -2.8,
+  "true_peak": -2.9,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s015.wav",
   "voice_over_music_db": 17.0,
-  "voice_sha256": "2a188b6f56d8da203980fb12b56abb2a990dcc9c7ea80d48ea0b4befa6096c01",
+  "voice_sha256": "185423c9bd91ed327e5084f98504a537b584295edf396e7324af3b1c283d8df1",
   "voided_keep": []
 }

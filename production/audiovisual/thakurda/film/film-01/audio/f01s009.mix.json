@@ -1,15 +1,15 @@
 {
-  "bed": "f01s009.bed.d6af626f3be3.wav",
-  "bed_sha256": "d6af626f3be352c994892ca2f05698fe262748be87d0eeb1921d263b942f475a",
+  "bed": "f01s009.bed.61849ed130bb.wav",
+  "bed_sha256": "61849ed130bbe6c7a22916bc5115e9aad24b4d145a41896c5c72131fa706958a",
   "feedback": [],
   "fx": {
     "ambience": [
       {
         "at": 0.0,
-        "dur": 52.622,
+        "dur": 50.627,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -40.95,
+        "gain_db": -40.61,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -28,15 +28,16 @@
   "lineage": [
     "78e271613284b7202fa0f3870fada4ec9224f7f8dad99c42ec83c9e0d71c91c8",
     "6ead32dc111820ebaeb47b8a8dace9813aaed5ce613121f96ac5d41d89280c45",
-    "aa6f40a1f42e226abbcf649632bdd6924e641cc7fb34ee8b5cfe2059e3a94f2a"
+    "aa6f40a1f42e226abbcf649632bdd6924e641cc7fb34ee8b5cfe2059e3a94f2a",
+    "67b6af14e8d3db8acea908cd47996c4684be3a67798372274d40e634ec5bed49"
   ],
   "listening": "unassessed",
-  "lufs": -15.9,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 38.5,
-  "peak_limited_db": 0.6,
+  "peak_limited_db": 0.0,
   "scene": "f01s009",
-  "seconds": 52.622,
+  "seconds": 50.627,
   "steer": {
     "exclude": [],
     "margin_db": 17.0,
@@ -50,9 +51,9 @@
   },
   "stems_job": "music-f01s009-arc",
   "tail": "f01s009.tail.wav",
-  "true_peak": -2.8,
+  "true_peak": -2.9,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s009.wav",
   "voice_over_music_db": 17.0,
-  "voice_sha256": "564ea17226db50d1d14e9739a824638c043aec9d7994c543cc4f0c86bd622868",
+  "voice_sha256": "8a56260f3d5730933ccaf19dc4ee2922c3f1ce12cbcffe61022c8a28395a3af3",
   "voided_keep": []
 }

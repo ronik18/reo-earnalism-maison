@@ -1,15 +1,15 @@
 {
-  "bed": "f01s012.bed.fbd119d6fd88.wav",
-  "bed_sha256": "fbd119d6fd88eca05559eac87e8f1e670eb7d80744a2fad6e8c44c0186fe5c13",
+  "bed": "f01s012.bed.468be18b91ca.wav",
+  "bed_sha256": "468be18b91ca71a361320e736f05c0d3558eb8b125d2653e2942643bc1c4f297",
   "feedback": [],
   "fx": {
     "ambience": [
       {
         "at": 0.0,
-        "dur": 70.45,
+        "dur": 70.258,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -40.77,
+        "gain_db": -40.59,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -28,7 +28,7 @@
         "dur": 4.44,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -37.77,
+        "gain_db": -37.59,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -44,7 +44,7 @@
         "dur": 1.8,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -37.77,
+        "gain_db": -37.59,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -56,11 +56,11 @@
         "sfx": "bird chirp"
       },
       {
-        "at": 38.02,
+        "at": 37.985,
         "dur": 6.4,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -37.77,
+        "gain_db": -37.59,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -77,15 +77,16 @@
   "lineage": [
     "280702b37c0d50ce71545070bb3ae0f4ee1f56058e39d6ff16df4d56b7a30bc0",
     "07447cf4348cd4a7cad1d5cdce808a875e07f207a58d728423f640ea58405df9",
-    "8e204eac17a718e1dc5cdde5ea5877242b30734c6d8110368ba7719fe3c31316"
+    "8e204eac17a718e1dc5cdde5ea5877242b30734c6d8110368ba7719fe3c31316",
+    "b3f6b2d7d83ddc09398e5f6836b0bddda663b410dd2e2f4181596b37c486ea10"
   ],
   "listening": "unassessed",
-  "lufs": -15.9,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 58.6,
-  "peak_limited_db": 0.5,
+  "peak_limited_db": 0.0,
   "scene": "f01s012",
-  "seconds": 70.45,
+  "seconds": 70.258,
   "steer": {
     "exclude": [],
     "margin_db": 17.0,
@@ -99,9 +100,9 @@
   },
   "stems_job": "music-f01s012-arc",
   "tail": "f01s012.tail.wav",
-  "true_peak": -2.8,
+  "true_peak": -2.6,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s012.wav",
   "voice_over_music_db": 17.0,
-  "voice_sha256": "7f582bf6ac973dad6be4863f7baebd88e96409a33148a790fb5e6b21b21fb074",
+  "voice_sha256": "34d53aa6b59f0e1d467e8cea055103385b7bbbfc0235980a467424313912a86e",
   "voided_keep": []
 }

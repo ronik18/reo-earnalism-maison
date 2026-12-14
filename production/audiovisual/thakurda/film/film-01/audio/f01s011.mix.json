@@ -1,15 +1,15 @@
 {
-  "bed": "f01s011.bed.683d5b286e4e.wav",
-  "bed_sha256": "683d5b286e4efc7f940a48baf0acec3385088e72fd661594c09214e2780fa473",
+  "bed": "f01s011.bed.74372f844851.wav",
+  "bed_sha256": "74372f844851d7025c9dd1ee3428bf0ccc9993185f9d25b424bba2a5822839ad",
   "feedback": [],
   "fx": {
     "ambience": [
       {
         "at": 0.0,
-        "dur": 84.455,
+        "dur": 86.004,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -41.25,
+        "gain_db": -41.03,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -26,7 +26,7 @@
         "dur": 11.475,
         "fin": 1.2,
         "fout": 1.5,
-        "gain_db": -41.25,
+        "gain_db": -41.03,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -41,11 +41,11 @@
     ],
     "foley": [
       {
-        "at": 25.532,
+        "at": 25.316,
         "dur": 2.187,
         "fin": 0.02,
         "fout": 0.6,
-        "gain_db": -38.25,
+        "gain_db": -38.03,
         "licence": {
           "author": "Earnalism (synthesised)",
           "basis": "cc0-synthesis",
@@ -64,12 +64,12 @@
     "aa0005d9769489fc0f44303d9998240a3528e079c9027efdcffdc8ed141ebd06"
   ],
   "listening": "unassessed",
-  "lufs": -15.9,
+  "lufs": -16.0,
   "music_bus_peak_rms_db": -200.0,
   "peak_at": 70.0,
-  "peak_limited_db": 0.2,
+  "peak_limited_db": 0.0,
   "scene": "f01s011",
-  "seconds": 84.455,
+  "seconds": 86.004,
   "steer": {
     "exclude": [],
     "margin_db": 17.0,
@@ -83,9 +83,9 @@
   },
   "stems_job": "music-f01s011-vcsl",
   "tail": "f01s011.tail.wav",
-  "true_peak": -2.9,
+  "true_peak": -2.8,
   "voice": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/voice/f01s011.wav",
   "voice_over_music_db": 17.0,
-  "voice_sha256": "fe42eba2d391ba3e5f1c4ea815a1df54b5406d10cb3f9529204646cdee082be8",
+  "voice_sha256": "5ee653502d166d8c8ef31342da005c55fe1a4277bf2a6e08cdcfd15e2ada728e",
   "voided_keep": []
 }
