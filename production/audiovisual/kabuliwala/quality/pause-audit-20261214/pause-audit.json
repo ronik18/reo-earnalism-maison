@@ -1,0 +1,3227 @@
+{
+ "thresholds": {
+  "sentence_end_min_s": 0.3,
+  "clause_end_min_s": 0.12,
+  "long_pause_max_s": 1.6,
+  "mid_line_pause_s": 0.35,
+  "silence_db": -38
+ },
+ "takes": 47,
+ "lines": 176,
+ "findings": [
+  {
+   "take": "f01s001-t01",
+   "unit": "f01s001-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.26,
+   "need_s": 0.3,
+   "at_s": 7.34,
+   "text_end": "নি এক দণ্ড কথা না কহিয়া থাকিতে পারে না।"
+  },
+  {
+   "take": "f01s001-t01",
+   "unit": "f01s001-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 16.19,
+   "pause_s": 0.41,
+   "near_text": "ক্ষণ সে জাগিয়া থাকে এক মুহূর্"
+  },
+  {
+   "take": "f01s002-t01",
+   "unit": "f01s002-003",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.22,
+   "need_s": 0.3,
+   "at_s": 23.1,
+   "text_end": " পূর্বেই সে দ্বিতীয় প্রসঙ্গে উপনীত হইল।"
+  },
+  {
+   "take": "f01s002-t01",
+   "unit": "f01s002-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 21.62,
+   "pause_s": 0.49,
+   "near_text": "ই সে দ্বিতীয় প্রসঙ্গে উপনীত হ"
+  },
+  {
+   "take": "f01s002-t01",
+   "unit": "f01s002-004",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 30.57,
+   "text_end": "াতি শুঁড় দিয়ে জল ফেলে, তাই বৃষ্টি হয়।"
+  },
+  {
+   "take": "f01s002-t01",
+   "unit": "f01s002-005",
+   "kind": "pause_without_punctuation",
+   "at_s": 32.84,
+   "pause_s": 0.62,
+   "near_text": "ো, ভোলা এত মিছিমিছি বকতে পারে!"
+  },
+  {
+   "take": "f01s003-t01",
+   "unit": "f01s003-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 5.24,
+   "pause_s": 1.07,
+   "near_text": "না করিয়া হঠাৎ জিজ্ঞাসা করিয়া"
+  },
+  {
+   "take": "f01s005-t01",
+   "unit": "f01s005-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 6.37,
+   "pause_s": 0.65,
+   "near_text": "ং আমাদের বাড়ির দিকে আসিতে লাগ"
+  },
+  {
+   "take": "f01s006-t02",
+   "unit": "f01s006-005",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.23,
+   "need_s": 0.3,
+   "at_s": 14.065,
+   "text_end": "দিগ্ধ নেত্রক্ষেপ করিয়া দাঁড়াইয়া রহিল।"
+  },
+  {
+   "take": "f01s006-t02",
+   "unit": "f01s006-005",
+   "kind": "pause_without_punctuation",
+   "at_s": 12.9,
+   "pause_s": 0.85,
+   "near_text": "রক্ষেপ করিয়া দাঁড়াইয়া রহিল।"
+  },
+  {
+   "take": "f01s006-t02",
+   "unit": "f01s006-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 15.61,
+   "pause_s": 0.36,
+   "near_text": "ুলি ঝুলির মধ্য হইতে কিস্‌মিস খ"
+  },
+  {
+   "take": "f01s006-t02",
+   "unit": "f01s006-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 24.91,
+   "pause_s": 0.96,
+   "near_text": "হাঁটুর কাছে সংলগ্ন হইয়া রহিল।"
+  },
+  {
+   "take": "f01s007-t01",
+   "unit": "f01s007-002",
+   "kind": "pause_without_punctuation",
+   "at_s": 11.72,
+   "pause_s": 0.53,
+   "near_text": "বসিয়া অনর্গল কথা কহিয়া যাইতে"
+  },
+  {
+   "take": "f01s007-t01",
+   "unit": "f01s007-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 17.16,
+   "pause_s": 0.46,
+   "near_text": "়া সহাস্যমুখে শুনিতেছে এবং মধ্"
+  },
+  {
+   "take": "f01s007-t01",
+   "unit": "f01s007-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 24.25,
+   "pause_s": 0.36,
+   "near_text": "মিনির পঞ্চবর্ষীয় "
+  },
+  {
+   "take": "f01s007-t02",
+   "unit": "f01s007-006",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.25,
+   "need_s": 0.3,
+   "at_s": 9.605,
+   "text_end": "ওয়ালাকে কহিলাম, “উহাকে এ-সব কেন দিয়াছ।"
+  },
+  {
+   "take": "f01s009-t01",
+   "unit": "f01s009-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 8.26,
+   "pause_s": 0.42,
+   "near_text": "প্রায় প্রত্যহ আসিয়া পেস্তাবা"
+  },
+  {
+   "take": "f01s009-t01",
+   "unit": "f01s009-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 37.41,
+   "pause_s": 0.37,
+   "near_text": "িন্দু যোগ করিয়া হাসিতে হাসিতে"
+  },
+  {
+   "take": "f01s010-t01",
+   "unit": "f01s010-002",
+   "kind": "pause_without_punctuation",
+   "at_s": 22.59,
+   "pause_s": 0.35,
+   "near_text": " সরল হাস্য দেখিয়া আমারও বেশ ল"
+  },
+  {
+   "take": "f01s011-t01",
+   "unit": "f01s011-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 32.68,
+   "pause_s": 0.46,
+   "near_text": " মোটা মুষ্টি আস্ফালন করিয়া বল"
+  },
+  {
+   "take": "f01s012-t01",
+   "unit": "f01s012-001",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 7.81,
+   "text_end": "ের দুরবস্থা কল্পনা করিয়া অত্যন্ত হাসিত।"
+  },
+  {
+   "take": "f01s012-t01",
+   "unit": "f01s012-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 6.46,
+   "pause_s": 0.94,
+   "near_text": "া কল্পনা করিয়া অত্যন্ত হাসিত।"
+  },
+  {
+   "take": "f01s012-t01",
+   "unit": "f01s012-004",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.18,
+   "need_s": 0.3,
+   "at_s": 23.14,
+   "text_end": "্যই আমার মনটা পৃথিবীময় ঘুরিয়া বেড়ায়।"
+  },
+  {
+   "take": "f01s012-t01",
+   "unit": "f01s012-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 21.95,
+   "pause_s": 0.82,
+   "near_text": "টা পৃথিবীময় ঘুরিয়া বেড়ায়।"
+  },
+  {
+   "take": "f01s012-t02",
+   "unit": "f01s012-007",
+   "kind": "pause_without_punctuation",
+   "at_s": 11.44,
+   "pause_s": 0.49,
+   "near_text": "দৃশ্য মনে উদয় হয় এবং একটা উল"
+  },
+  {
+   "take": "f01s012-t03",
+   "unit": "f01s012-011",
+   "kind": "pause_without_punctuation",
+   "at_s": 24.91,
+   "pause_s": 0.62,
+   "near_text": "্বদেশের গল্প করিত আর এই ছবি আম"
+  },
+  {
+   "take": "f01s014-t01",
+   "unit": "f01s014-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.18,
+   "need_s": 0.3,
+   "at_s": 12.36,
+   "text_end": " এইজন্য আমার স্ত্রীর মনে ভয় রহিয়া গেল।"
+  },
+  {
+   "take": "f01s014-t02",
+   "unit": "f01s014-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 12.96,
+   "pause_s": 0.56,
+   "near_text": "ি ফিরিতে হয় কিন্তু তবু একবার "
+  },
+  {
+   "take": "f01s014-t03",
+   "unit": "f01s014-009",
+   "kind": "pause_without_punctuation",
+   "at_s": 14.09,
+   "pause_s": 0.7,
+   "near_text": "া লম্বা লোকটাকে দেখিলে বাস্তবি"
+  },
+  {
+   "take": "f01s014-t03",
+   "unit": "f01s014-010",
+   "kind": "pause_without_punctuation",
+   "at_s": 30.49,
+   "pause_s": 0.38,
+   "near_text": "ী বন্ধুর মধ্যে পুরাতন সরল পরিহ"
+  },
+  {
+   "take": "f01s015-t01",
+   "unit": "f01s015-003",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.15,
+   "need_s": 0.3,
+   "at_s": 25.255,
+   "text_end": "াছে, সেই উত্তাপটুকু বেশ মধুর বোধ হইতেছে।"
+  },
+  {
+   "take": "f01s015-t01",
+   "unit": "f01s015-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 19.23,
+   "pause_s": 0.59,
+   "near_text": " নীচে আমার পায়ের উপর আসিয়া প"
+  },
+  {
+   "take": "f01s015-t01",
+   "unit": "f01s015-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 22.96,
+   "pause_s": 0.73,
+   "near_text": "ে, সেই উত্তাপটুকু বেশ মধুর বোধ"
+  },
+  {
+   "take": "f01s015-t01",
+   "unit": "f01s015-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 25.83,
+   "pause_s": 0.45,
+   "near_text": "বেলা বোধ করি আটটা হইবে"
+  },
+  {
+   "take": "f01s016-t01",
+   "unit": "f01s016-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 14.53,
+   "text_end": "ং একজন পাহারাওয়ালার হাতে রক্তাক্ত ছোরা।"
+  },
+  {
+   "take": "f01s016-t01",
+   "unit": "f01s016-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 15.84,
+   "pause_s": 0.91,
+   "near_text": "আমি দ্বারের বাহিরে গিয়া পাহা"
+  },
+  {
+   "take": "f01s016-t02",
+   "unit": "f01s016-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 3.56,
+   "pause_s": 0.63,
+   "near_text": "দংশ রহমতের কাছে শুনিয়া জানিলা"
+  },
+  {
+   "take": "f01s016-t02",
+   "unit": "f01s016-005",
+   "kind": "pause_without_punctuation",
+   "at_s": 15.3,
+   "pause_s": 0.6,
+   "near_text": "া সে অস্বীকার করে এবং তাহাই লই"
+  },
+  {
+   "take": "f01s016-t02",
+   "unit": "f01s016-005",
+   "kind": "pause_without_punctuation",
+   "at_s": 18.67,
+   "pause_s": 0.36,
+   "near_text": "া করিতে করিতে রহমত তাহাকে এক ছ"
+  },
+  {
+   "take": "f01s017-t01",
+   "unit": "f01s017-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.24,
+   "need_s": 0.3,
+   "at_s": 17.28,
+   "text_end": "...।"
+  },
+  {
+   "take": "f01s018-t01",
+   "unit": "f01s018-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 14.51,
+   "pause_s": 0.4,
+   "near_text": "ের পর দিন কাটাইতাম তখন একজন স্"
+  },
+  {
+   "take": "f01s018-t02",
+   "unit": "f01s018-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 4.56,
+   "pause_s": 0.41,
+   "near_text": "ত লজ্জাজনক তাহা তাহার বাপকেও স"
+  },
+  {
+   "take": "f01s018-t02",
+   "unit": "f01s018-005",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.22,
+   "need_s": 0.3,
+   "at_s": 15.68,
+   "text_end": "প্রথমে নবী সহিসের সহিত সখ্য স্থাপন করিল।"
+  },
+  {
+   "take": "f01s018-t02",
+   "unit": "f01s018-005",
+   "kind": "pause_without_punctuation",
+   "at_s": 14.9,
+   "pause_s": 0.54,
+   "near_text": "র সহিত সখ্য স্থাপন করিল।"
+  },
+  {
+   "take": "f01s018-t02",
+   "unit": "f01s018-008",
+   "kind": "pause_without_punctuation",
+   "at_s": 33.2,
+   "pause_s": 0.36,
+   "near_text": " সহিত একপ্রকার আড়ি করিয়াছি।"
+  },
+  {
+   "take": "f01s020-t01",
+   "kind": "long_pause",
+   "at_s": 20.67,
+   "pause_s": 1.61
+  },
+  {
+   "take": "f01s020-t01",
+   "unit": "f01s020-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 13.95,
+   "text_end": " হইতে কাঁদিয়া কাঁদিয়া বাজিয়া উঠিতেছে।"
+  },
+  {
+   "take": "f01s020-t01",
+   "unit": "f01s020-002",
+   "kind": "pause_without_punctuation",
+   "at_s": 11.17,
+   "pause_s": 0.82,
+   "near_text": "য হইতে কাঁদিয়া কাঁদিয়া বাজিয"
+  },
+  {
+   "take": "f01s021-t01",
+   "unit": "f01s021-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.15,
+   "need_s": 0.3,
+   "at_s": 10.615,
+   "text_end": "আমি প্রথমে তাহাকে চিনিতে পারিলাম না।"
+  },
+  {
+   "take": "f01s021-t01",
+   "unit": "f01s021-002",
+   "kind": "pause_without_punctuation",
+   "at_s": 8.59,
+   "pause_s": 0.72,
+   "near_text": "প্রথমে তাহাকে চিনিতে পারিলাম ন"
+  },
+  {
+   "take": "f01s022-t02",
+   "unit": "f01s022-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 35.92,
+   "pause_s": 0.38,
+   "near_text": "সে নিজের ঝুলিটি আর ছিল না।"
+  },
+  {
+   "take": "f01s023-t01",
+   "unit": "f01s023-003",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 18.52,
+   "text_end": "ু সেলাম’ বলিয়া দ্বারের বাহির হইয়া গেল।"
+  },
+  {
+   "take": "f01s023-t01",
+   "unit": "f01s023-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 17.41,
+   "pause_s": 0.78,
+   "near_text": "িয়া দ্বারের বাহির হইয়া গেল।"
+  },
+  {
+   "take": "f01s023-t01",
+   "unit": "f01s023-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 35.46,
+   "pause_s": 0.51,
+   "near_text": "র এবং কিঞ্চিৎ কিস্‌মিস বাদাম খ"
+  },
+  {
+   "take": "f01s024-t01",
+   "unit": "f01s024-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 2.26,
+   "pause_s": 0.5,
+   "near_text": "ি লইয়া দাম দিতে উদ্যত হইলে সে"
+  },
+  {
+   "take": "f01s025-t01",
+   "kind": "long_pause",
+   "at_s": 13.06,
+   "pause_s": 1.76
+  },
+  {
+   "take": "f01s025-t01",
+   "kind": "long_pause",
+   "at_s": 31.57,
+   "pause_s": 1.64
+  },
+  {
+   "take": "f01s025-t01",
+   "unit": "f01s025-001",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 3.87,
+   "text_end": "দেখিলাম, কাগজের উপর একটি ছোটো হাতের ছাপ।"
+  },
+  {
+   "take": "f01s025-t01",
+   "unit": "f01s025-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 19.93,
+   "pause_s": 0.43,
+   "near_text": "্রতি বৎসর কলিকাতার রাস্তায় মে"
+  },
+  {
+   "take": "f01s025-t02",
+   "unit": "f01s025-005",
+   "kind": "pause_without_punctuation",
+   "at_s": 5.1,
+   "pause_s": 0.87,
+   "near_text": "ি যে একজন বাঙালি সম্ভ্রান্তবংশ"
+  },
+  {
+   "take": "f01s025-t02",
+   "unit": "f01s025-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 14.68,
+   "pause_s": 1.19,
+   "near_text": "তাহার পর্বতগৃহবাসিনী ক্ষুদ্র "
+  },
+  {
+   "take": "f01s025-t02",
+   "unit": "f01s025-007",
+   "kind": "pause_without_punctuation",
+   "at_s": 22.48,
+   "pause_s": 0.69,
+   "near_text": "ি তৎক্ষণাৎ তাঁহাকে অন্তপুর হইত"
+  },
+  {
+   "take": "f01s025-t02",
+   "unit": "f01s025-010",
+   "kind": "pause_without_punctuation",
+   "at_s": 37.51,
+   "pause_s": 0.48,
+   "near_text": "িনী মিনি সলজ্জভাবে আমার কাছে আ"
+  },
+  {
+   "take": "f01s027-t01",
+   "unit": "f01s027-002",
+   "kind": "pause_without_punctuation",
+   "at_s": 18.4,
+   "pause_s": 0.42,
+   "near_text": "াকে ঠিক পূর্বের মতো তেমনটি আর "
+  },
+  {
+   "take": "f01s027-t01",
+   "unit": "f01s027-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 26.45,
+   "pause_s": 1.36,
+   "near_text": "সকালবেলায় শরতের স্নিগ্ধ রৌদ্"
+  },
+  {
+   "take": "f01s028-t01",
+   "unit": "f01s028-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 1.87,
+   "pause_s": 0.6,
+   "near_text": " একখানি নোট লইয়া তাহাকে দিলাম"
+  },
+  {
+   "take": "f01s028-t02",
+   "unit": "f01s028-004",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 19.25,
+   "text_end": "-আলোকে আমার শুভ উৎসব উজ্জ্বল হইয়া উঠিল।"
+  },
+  {
+   "take": "f01s028-t02",
+   "unit": "f01s028-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 11.62,
+   "pause_s": 0.78,
+   "near_text": "েরা অত্যন্ত অসন্তোষ প্রকাশ করি"
+  }
+ ],
+ "rows": [
+  {
+   "take": "f01s001-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s001-001",
+   "start_s": 0.0,
+   "end_s": 6.73,
+   "text": "কাবুলিওয়ালা",
+   "end_mark": "া",
+   "end_pause_s": 0.6,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s001-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s001-002",
+   "start_s": 6.73,
+   "end_s": 7.34,
+   "text": "আমার পাঁচ বছর বয়সের ছোটো মেয়ে মিনি এক দণ্ড কথা না কহিয়া থাকিতে পারে না।",
+   "end_mark": "।",
+   "end_pause_s": 0.26,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s001-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s001-003",
+   "start_s": 7.34,
+   "end_s": 18.96,
+   "text": "পৃথিবীতে জন্মগ্রহণ করিয়া ভাষা শিক্ষা করিতে সে কেবল একটি বৎসর কাল ব্যয় করিয়াছিল, তাহার পর হইতে যতক্ষণ সে জাগিয়া থাকে এক মুহূর্ত মৌনভাবে নষ্ট করে না।",
+   "end_mark": "।",
+   "end_pause_s": 0.6,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     12.82,
+     0.55
+    ],
+    [
+     16.19,
+     0.41
+    ]
+   ]
+  },
+  {
+   "take": "f01s001-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s001-004",
+   "start_s": 18.96,
+   "end_s": 25.64,
+   "text": "তাহার মা অনেক সময় ধমক দিয়া তাহার মুখ বন্ধ করিয়া দেয়, কিন্তু আমি তাহা পারি না।",
+   "end_mark": "।",
+   "end_pause_s": 0.81,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     23.22,
+     0.64
+    ]
+   ]
+  },
+  {
+   "take": "f01s001-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s001-005",
+   "start_s": 25.64,
+   "end_s": 32.27,
+   "text": "মিনি চুপ করিয়া থাকিলে এমনি অস্বাভাবিক দেখিতে হয় যে, সে আমার বেশিক্ষণ সহ্য হয় না।",
+   "end_mark": "।",
+   "end_pause_s": 0.63,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s001-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s001-006",
+   "start_s": 32.27,
+   "end_s": 37.49,
+   "text": "এইজন্য আমার সঙ্গে তাহার কথোপকথনটা কিছু উৎসাহের সহিত চলে।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s002-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s002-001",
+   "start_s": 0.0,
+   "end_s": 12.5,
+   "text": "সকালবেলায় আমার নভেলের সপ্তদশ পরিচ্ছেদে হাত দিয়াছি এমন সময় মিনি আসিয়াই আরম্ভ করিয়া দিল, “বাবা, রামদয়াল দরোয়ান কাককে কৌয়া বলছিল, সে কিচ্ছু জানে না।",
+   "end_mark": "।",
+   "end_pause_s": 0.32,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     6.16,
+     0.75
+    ],
+    [
+     10.73,
+     0.4
+    ]
+   ]
+  },
+  {
+   "take": "f01s002-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s002-002",
+   "start_s": 12.5,
+   "end_s": 13.63,
+   "text": "না?”",
+   "end_mark": "?",
+   "end_pause_s": 1.33,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s002-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s002-003",
+   "start_s": 13.63,
+   "end_s": 23.1,
+   "text": "আমি পৃথিবীতে ভাষার বিভিন্নতা সম্বন্ধে তাহাকে জ্ঞানদান করিতে প্রবৃত্ত হইবার পূর্বেই সে দ্বিতীয় প্রসঙ্গে উপনীত হইল।",
+   "end_mark": "।",
+   "end_pause_s": 0.22,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     21.62,
+     0.49
+    ]
+   ]
+  },
+  {
+   "take": "f01s002-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s002-004",
+   "start_s": 23.1,
+   "end_s": 30.57,
+   "text": "“দেখো বাবা, ভোলা বলছিল আকাশে হাতি শুঁড় দিয়ে জল ফেলে, তাই বৃষ্টি হয়।",
+   "end_mark": "।",
+   "end_pause_s": 0.16,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     28.45,
+     0.49
+    ]
+   ]
+  },
+  {
+   "take": "f01s002-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s002-005",
+   "start_s": 30.57,
+   "end_s": 34.48,
+   "text": "মা গো, ভোলা এত মিছিমিছি বকতে পারে!",
+   "end_mark": "!",
+   "end_pause_s": 0.35,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     32.84,
+     0.62
+    ]
+   ]
+  },
+  {
+   "take": "f01s002-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s002-006",
+   "start_s": 34.48,
+   "end_s": 35.97,
+   "text": "কেবলই বকে, দিনরাত বকে।”",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s003-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s003-001",
+   "start_s": 0.0,
+   "end_s": 9.06,
+   "text": "এ সম্বন্ধে আমার মতামতের জন্য কিছুমাত্র অপেক্ষা না করিয়া হঠাৎ জিজ্ঞাসা করিয়া বসিল, “বাবা, মা তোমার কে হয়।”",
+   "end_mark": "।",
+   "end_pause_s": 1.24,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     5.24,
+     1.07
+    ],
+    [
+     6.96,
+     0.37
+    ]
+   ]
+  },
+  {
+   "take": "f01s003-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s003-002",
+   "start_s": 9.06,
+   "end_s": 16.45,
+   "text": "মনে মনে কহিলাম শ্যালিকা; মুখে কহিলাম, “মিনি, তুই ভোলার সঙ্গে খেলা কর গে যা।",
+   "end_mark": "।",
+   "end_pause_s": 0.59,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     12.78,
+     0.79
+    ],
+    [
+     14.22,
+     0.37
+    ]
+   ]
+  },
+  {
+   "take": "f01s003-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s003-003",
+   "start_s": 16.45,
+   "end_s": 18.05,
+   "text": "আমার এখন কাজ আছে।”",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s003-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s003-004",
+   "start_s": 0.0,
+   "end_s": 12.68,
+   "text": "সে তখন আমার লিখিবার টেবিলের পার্শ্বে আমার পায়ের কাছে বসিয়া নিজের দুই হাঁটু এবং হাত লইয়া অতিদ্রুত উচ্চারণে ‘আগ্‌ডুম বাগ্‌ডুম’ খেলিতে আরম্ভ করিয়া দিল।",
+   "end_mark": "।",
+   "end_pause_s": 1.48,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s003-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s003-005",
+   "start_s": 12.68,
+   "end_s": 24.19,
+   "text": "আমার সপ্তদশ পরিচ্ছেদে প্রতাপসিংহ তখন কাঞ্চনমালাকে লইয়া অন্ধকার রাত্রে কারাগারের উচ্চ বাতায়ন হইতে নিম্নবর্তী নদীর জলে ঝাঁপ দিয়া পড়িতেছেন।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s004-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s004-001",
+   "start_s": 0.0,
+   "end_s": 2.0,
+   "text": "আমার ঘর পথের ধারে।",
+   "end_mark": "।",
+   "end_pause_s": 0.47,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s004-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s004-002",
+   "start_s": 2.0,
+   "end_s": 13.64,
+   "text": "হঠাৎ মিনি আগ্‌ডুম বাগ্‌ডুম খেলা রাখিয়া জানালার ধারে ছুটিয়া গেল এবং চীৎকার করিয়া ডাকিতে লাগিল, “কাবুলিওয়ালা, ও কাবুলিওয়ালা।”",
+   "inner_pauses": [
+    [
+     9.38,
+     0.53
+    ]
+   ]
+  },
+  {
+   "take": "f01s004-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s004-003",
+   "start_s": 0.0,
+   "end_s": 11.89,
+   "text": "ময়লা ঢিলা কাপড় পরা, পাগড়ি মাথায়, ঝুলি ঘাড়ে, হাতে গোটাদুই-চার আঙুরের বাক্স, এক লম্বা কাবুলিওয়ালা মৃদুমন্দ গমনে পথ দিয়া যাইতেছিল—",
+   "end_mark": "—",
+   "end_pause_s": 0.41,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     6.76,
+     0.46
+    ]
+   ]
+  },
+  {
+   "take": "f01s004-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s004-004",
+   "start_s": 11.89,
+   "end_s": 21.07,
+   "text": "তাহাকে দেখিয়া আমার কন্যারত্বের কিরূপ ভাবোদয় হইল বলা শক্ত, তাহাকে উর্ধ্বশ্বাসে ডাকাডাকি আরম্ভ করিয়া দিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.74,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     16.98,
+     0.82
+    ]
+   ]
+  },
+  {
+   "take": "f01s004-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s004-005",
+   "start_s": 21.07,
+   "end_s": 29.39,
+   "text": "আমি ভাবিলাম, এখনই ঝুলি ঘাড়ে একটা আপদ আসিয়া উপস্থিত হইবে, আমার সপ্তদশ পরিচ্ছেদ আর শেষ হইবে না।",
+   "inner_pauses": [
+    [
+     25.89,
+     0.55
+    ]
+   ]
+  },
+  {
+   "take": "f01s005-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s005-001",
+   "start_s": 0.0,
+   "end_s": 14.12,
+   "text": "কিন্তু, মিনির চীৎকারে যেমনি কাবুলিওয়ালা হাসিয়া মুখ ফিরাইল এবং আমাদের বাড়ির দিকে আসিতে লাগিল অমনি সে উর্ধ্বশ্বাসে অন্তঃপুরে দৌড় দিল, তাহার আর চিহ্ন দেখিতে পাওয়া গেল না।",
+   "end_mark": "।",
+   "end_pause_s": 1.27,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     6.37,
+     0.65
+    ]
+   ]
+  },
+  {
+   "take": "f01s005-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s005-002",
+   "start_s": 14.12,
+   "end_s": 25.23,
+   "text": "তাহার মনের মধ্যে একটা অন্ধ বিশ্বাসের মতো ছিল যে, ওই ঝুলিটার ভিতর সন্ধান করিলে তাহার মতো দুটো-চারটে জীবিত মানবসন্তান পাওয়া যাইতে পারে।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s005-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s005-003",
+   "start_s": 0.0,
+   "end_s": 5.55,
+   "text": "এ দিকে কাবুলিওয়ালা আসিয়া সহাস্যে আমাকে সেলাম করিয়া দাঁড়াইল—আমি ভাবিলাম,",
+   "end_mark": ",",
+   "end_pause_s": 0.21,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s005-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s005-004",
+   "start_s": 5.55,
+   "end_s": 16.67,
+   "text": "যদিচ’ প্রতাপসিংহ এবং কাঞ্চনমালার অবস্থা অত্যন্ত সংকটাপন্ন তথাপি লোকটাকে ঘরে ডাকিয়া আনিয়া তাহার কাছ হইতে কিছু না কেনাটা ভালো হয় না।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s006-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s006-001",
+   "start_s": 0.0,
+   "end_s": 1.29,
+   "text": "কিছু কেনা গেল।",
+   "end_mark": "।",
+   "end_pause_s": 0.63,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s006-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s006-002",
+   "start_s": 1.29,
+   "end_s": 4.71,
+   "text": "তাহার পর পাঁচটা কথা আসিয়া পড়িল।",
+   "end_mark": "।",
+   "end_pause_s": 0.74,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s006-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s006-003",
+   "start_s": 4.71,
+   "end_s": 12.65,
+   "text": "আবদুর রহমান, রুস, ইংরেজ প্রভৃতিকে লইয়া সীমান্তরক্ষানীতি সম্বন্ধে গল্প চলিতে লাগিল।",
+   "end_mark": "।",
+   "end_pause_s": 1.19,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     5.95,
+     0.41
+    ]
+   ]
+  },
+  {
+   "take": "f01s006-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s006-004",
+   "start_s": 12.65,
+   "end_s": 19.41,
+   "text": "অবশেষে উঠিয়া যাইবার সময় সে জিজ্ঞাসা করিল, “বাবু, তোমার লড়কী কোথায় গেল।”",
+   "inner_pauses": [
+    [
+     16.05,
+     0.77
+    ],
+    [
+     17.33,
+     0.53
+    ]
+   ]
+  },
+  {
+   "take": "f01s006-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s006-005",
+   "start_s": 0.0,
+   "end_s": 14.06,
+   "text": "আমি মিনির অমূলক ভয় ভাঙাইয়া দিবার অভিপ্রায়ে তাঁহাকে অন্তঃপুর হইতে ডাকাইয়া আনিলাম-সে আমার গা ঘেঁষিয়া কাবুলির মুখ এবং ঝুলির দিকে সন্দিগ্ধ নেত্রক্ষেপ করিয়া দাঁড়াইয়া রহিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.23,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     12.9,
+     0.85
+    ]
+   ]
+  },
+  {
+   "take": "f01s006-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s006-006",
+   "start_s": 14.06,
+   "end_s": 26.09,
+   "text": "কাবুলি ঝুলির মধ্য হইতে কিস্‌মিস খোবানি বাহির করিয়া তাহাকে দিতে গেল, সে কিছুতেই লইল না, দ্বিগুণ সন্দেহের সহিত আমার হাঁটুর কাছে সংলগ্ন হইয়া রহিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.31,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     15.61,
+     0.36
+    ],
+    [
+     18.35,
+     0.57
+    ],
+    [
+     20.03,
+     0.59
+    ],
+    [
+     22.41,
+     0.35
+    ],
+    [
+     24.91,
+     0.96
+    ]
+   ]
+  },
+  {
+   "take": "f01s006-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s006-007",
+   "start_s": 26.09,
+   "end_s": 28.68,
+   "text": "প্রথম পরিচয়টা এমনি ভাবে গেল।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s007-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s007-001",
+   "start_s": 0.0,
+   "end_s": 6.91,
+   "text": "কিছুদিন পরে একদিন সকালবেলায় আবশ্যকবশত বাড়ি হইতে বাহির হইবার সময় দেখি,",
+   "end_mark": ",",
+   "end_pause_s": 0.24,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s007-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s007-002",
+   "start_s": 6.91,
+   "end_s": 15.52,
+   "text": "আমার দুহিতাটি দ্বারের সমীপস্থ বেঞ্চির উপর বসিয়া অনর্গল কথা কহিয়া যাইতেছে এবং কাবুলিওয়ালা তাহার পদতলে",
+   "end_mark": "ে",
+   "end_pause_s": 0.27,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     11.72,
+     0.53
+    ]
+   ]
+  },
+  {
+   "take": "f01s007-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s007-003",
+   "start_s": 15.52,
+   "end_s": 23.91,
+   "text": "বসিয়া সহাস্যমুখে শুনিতেছে এবং মধ্যে মধ্যে প্রসঙ্গক্রমে নিজের মতামতও দো-আঁশলা বাংলায় ব্যক্ত করিতেছে।",
+   "end_mark": "।",
+   "end_pause_s": 1.38,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     17.16,
+     0.46
+    ]
+   ]
+  },
+  {
+   "take": "f01s007-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s007-004",
+   "start_s": 23.91,
+   "end_s": 31.24,
+   "text": "মিনির পঞ্চবর্ষীয় জীবনের অভিজ্ঞতায় বাবা ছাড়া এমন ধৈর্যবান শ্রোতা সে কখনো পায় নাই।",
+   "inner_pauses": [
+    [
+     24.25,
+     0.36
+    ]
+   ]
+  },
+  {
+   "take": "f01s007-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s007-005",
+   "start_s": 0.0,
+   "end_s": 5.2,
+   "text": "আবার দেখি, তাহার ক্ষুদ্র আঁচল বাদাম-কিসমিসে পরিপূর্ণ।",
+   "end_mark": "।",
+   "end_pause_s": 0.88,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s007-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s007-006",
+   "start_s": 5.2,
+   "end_s": 9.61,
+   "text": "আমি কাবুলিওয়ালাকে কহিলাম, “উহাকে এ-সব কেন দিয়াছ।",
+   "end_mark": "।",
+   "end_pause_s": 0.25,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s007-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s007-007",
+   "start_s": 9.61,
+   "end_s": 11.38,
+   "text": "অমন আর দিয়ো না।”",
+   "end_mark": "।",
+   "end_pause_s": 0.92,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s007-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s007-008",
+   "start_s": 11.38,
+   "end_s": 15.71,
+   "text": "বলিয়া পকেট হইতে একটা আধুলি লইয়া তাঁহাকে দিলাম।",
+   "end_mark": "।",
+   "end_pause_s": 0.57,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s007-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s007-009",
+   "start_s": 15.71,
+   "end_s": 19.64,
+   "text": "সে অসংকোচে আধুলি গ্রহণ করিয়া ঝুলিতে পুরিল।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s008-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s008-001",
+   "start_s": 0.0,
+   "end_s": 6.94,
+   "text": "বাড়িতে ফিরিয়া আসিয়া দেখি, সেই আধুলিটি লইয়া যোলো-আনা গোলযোগ বাধিয়া গেছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.78,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s008-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s008-002",
+   "start_s": 6.94,
+   "end_s": 17.19,
+   "text": "মিনির মা একটা শ্বেত চক্‌চকে গোলকার পদার্থ লইয়া ভর্ৎসনার স্বরে মিনিকে জিজ্ঞাসা করিতেছেন, “তুই এ আধুলি কোথায় পেলি।”",
+   "end_mark": "।",
+   "end_pause_s": 1.12,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     14.22,
+     0.94
+    ]
+   ]
+  },
+  {
+   "take": "f01s008-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s008-003",
+   "start_s": 17.19,
+   "end_s": 21.09,
+   "text": "মিনি বলিতেছে, “কাবুলিওয়ালা দিয়েছে।”",
+   "end_mark": "।",
+   "end_pause_s": 1.04,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     18.68,
+     0.44
+    ]
+   ]
+  },
+  {
+   "take": "f01s008-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s008-004",
+   "start_s": 21.09,
+   "end_s": 27.09,
+   "text": "তাহার মা বলিতেছেন, “কাবুলিওয়ালার কাছ হইতে আধুলি তুই কেন নিতে গেলি।”",
+   "end_mark": "।",
+   "end_pause_s": 1.25,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     22.79,
+     1.15
+    ]
+   ]
+  },
+  {
+   "take": "f01s008-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s008-005",
+   "start_s": 27.09,
+   "end_s": 33.91,
+   "text": "মিনি ক্রন্দনের উপক্রম করিয়া কহিল, “আমি চাই নি, সে আপনি দিলে।”",
+   "end_mark": "।",
+   "end_pause_s": 1.42,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     29.95,
+     0.38
+    ]
+   ]
+  },
+  {
+   "take": "f01s008-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s008-006",
+   "start_s": 33.91,
+   "end_s": 39.97,
+   "text": "আমি আসিয়া মিনিকে তাহার আসন্ন বিপদ হইতে উদ্ধার করিয়া বাহিরে লইয়া গেলাম।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s009-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s009-001",
+   "start_s": 0.0,
+   "end_s": 15.51,
+   "text": "সংবাদ পাইলাম, কাবুলিওয়ালার সহিত মিনির এই যে দ্বিতীয় সাক্ষাৎ তাহা নহে, ইতিমধ্যে সে প্রায় প্রত্যহ আসিয়া পেস্তাবাদাম ঘুষ দিয়া মিনির ক্ষুদ্র লুব্ধ হৃদয়টুকু অনেকটা অধিকার করিয়া লইয়াছে।",
+   "end_mark": "।",
+   "end_pause_s": 1.19,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     4.41,
+     0.47
+    ],
+    [
+     8.26,
+     0.42
+    ]
+   ]
+  },
+  {
+   "take": "f01s009-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s009-002",
+   "start_s": 15.51,
+   "end_s": 33.81,
+   "text": "দেখিলাম, এই দুটি বন্ধুর মধ্যে গুটিকতক বাঁধা, কথা এবং ঠাট্টা প্রচলিত আছে— যথা, রহমতকে দেখিবামাত্র আমার কন্যা হাসিতে হাসিতে জিজ্ঞাসা করিত, কাবুলিওয়ালা, ও কাবুলিওয়ালা, তোমার ও ঝুলির ভিতর কী।”",
+   "end_mark": "।",
+   "end_pause_s": 1.0,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     19.6,
+     0.45
+    ],
+    [
+     22.31,
+     0.58
+    ],
+    [
+     28.02,
+     0.41
+    ],
+    [
+     31.01,
+     0.61
+    ]
+   ]
+  },
+  {
+   "take": "f01s009-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s009-003",
+   "start_s": 33.81,
+   "end_s": 40.52,
+   "text": "রহমত একটা অনাবশ্যক চন্দ্রবিন্দু যোগ করিয়া হাসিতে হাসিতে উত্তর করিত, “হাঁঁতি।”",
+   "inner_pauses": [
+    [
+     37.41,
+     0.37
+    ],
+    [
+     39.33,
+     0.56
+    ]
+   ]
+  },
+  {
+   "take": "f01s010-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s010-001",
+   "start_s": 0.0,
+   "end_s": 6.74,
+   "text": "অর্থাৎ তাহার ঝুলির ভিতরে যে একটা হস্তী আছে এইটেই, তাহার পরিহাসের সূক্ষ্ম মর্ম।",
+   "end_mark": "।",
+   "end_pause_s": 1.24,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s010-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s010-002",
+   "start_s": 6.74,
+   "end_s": 24.48,
+   "text": "খুব যে বেশি সুক্ষ্ম তাহা বলা যায় না, তথাপি এই পরিহাসে উভয়েই বেশ একটু কৌতুক অনুভব করিত— এবং শরৎকালের প্রভাতে একটি বয়স্ক এবং একটি অপ্রাপ্তবয়স্ক শিশুর সরল হাস্য দেখিয়া আমারও বেশ লাগিত।",
+   "end_mark": "।",
+   "end_pause_s": 0.83,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     14.36,
+     1.52
+    ],
+    [
+     22.59,
+     0.35
+    ]
+   ]
+  },
+  {
+   "take": "f01s010-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s010-003",
+   "start_s": 24.48,
+   "end_s": 28.51,
+   "text": "উহাদের মধ্যে আরো একটা কথা প্রচলিত ছিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.9,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s010-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s010-004",
+   "start_s": 28.51,
+   "end_s": 33.49,
+   "text": "রহমত মিনিকে বলিত “খোখী, তোমি সসুরবাড়ি কখুনু যাবে না!”",
+   "inner_pauses": [
+    [
+     30.23,
+     0.55
+    ]
+   ]
+  },
+  {
+   "take": "f01s011-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s011-001",
+   "start_s": 0.0,
+   "end_s": 11.47,
+   "text": "বাঙালির ঘরের মেয়ে আজন্মকাল ‘শ্বশুরবাড়ি’ শব্দটার সহিত পরিচিত, কিন্তু আমরা কিছু একেলে ধরনের লোক হওয়াতে শিশু মেয়েকে শ্বশুরবাড়ি সম্বন্ধে সজ্ঞান করিয়া তোলা হয় নাই।",
+   "end_mark": "।",
+   "end_pause_s": 0.57,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     4.34,
+     0.6
+    ]
+   ]
+  },
+  {
+   "take": "f01s011-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s011-002",
+   "start_s": 11.47,
+   "end_s": 27.37,
+   "text": "এইজন্য রহমতের অনুরোধটা সে পরিষ্কার বুঝিতে পারিত না, অথচ কথাটার একটা-কোনো জবাব না দিয়া চুপ করিয়া থাকা নিতান্ত তাহার স্বভাববিরুদ্ধ—সে উল্‌টিয়া জিজ্ঞাসা করিত, “তুমি শ্বশুরবাড়ি যাবে?”",
+   "end_mark": "?",
+   "end_pause_s": 1.12,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     15.69,
+     0.9
+    ],
+    [
+     24.45,
+     1.13
+    ]
+   ]
+  },
+  {
+   "take": "f01s011-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s011-003",
+   "start_s": 27.37,
+   "end_s": 36.6,
+   "text": "রহমত কাল্পনিক শ্বশুরের প্রতি প্রকাণ্ড মোটা মুষ্টি আস্ফালন করিয়া বলিত, “হামি সসুরকে মারবে।”",
+   "inner_pauses": [
+    [
+     32.68,
+     0.46
+    ],
+    [
+     35.03,
+     0.97
+    ]
+   ]
+  },
+  {
+   "take": "f01s012-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-001",
+   "start_s": 0.0,
+   "end_s": 7.81,
+   "text": "শুনিয়া মিনি শ্বশুর-নামক কোনো-এক অপরিচিত জীবের দুরবস্থা কল্পনা করিয়া অত্যন্ত হাসিত।",
+   "end_mark": "।",
+   "end_pause_s": 0.16,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     6.46,
+     0.94
+    ]
+   ]
+  },
+  {
+   "take": "f01s012-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-002",
+   "start_s": 7.81,
+   "end_s": 9.99,
+   "text": "এখন শুভ্র শরৎকাল।",
+   "end_mark": "।",
+   "end_pause_s": 0.68,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s012-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-003",
+   "start_s": 9.99,
+   "end_s": 14.81,
+   "text": "প্রাচীনকালে এই সময়েই রাজারা দিগ্‌বিজয়ে বাহির হইতেন।",
+   "end_mark": "।",
+   "end_pause_s": 0.62,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s012-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-004",
+   "start_s": 14.81,
+   "end_s": 23.14,
+   "text": "আমি কলিকাতা ছাড়িয়া কখনো কোথাও যাই নাই, কিন্তু সেইজন্যই আমার মনটা পৃথিবীময় ঘুরিয়া বেড়ায়।",
+   "end_mark": "।",
+   "end_pause_s": 0.18,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     17.86,
+     0.56
+    ],
+    [
+     21.95,
+     0.82
+    ]
+   ]
+  },
+  {
+   "take": "f01s012-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-005",
+   "start_s": 23.14,
+   "end_s": 30.35,
+   "text": "আমি যেন আমার ঘরের কোণে চিরপ্রবাসী, বাহিরের পৃথিবীর জন্য আমার সর্বদা, মন কেমন করে।",
+   "inner_pauses": [
+    [
+     25.57,
+     0.64
+    ],
+    [
+     28.73,
+     0.55
+    ]
+   ]
+  },
+  {
+   "take": "f01s012-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-006",
+   "start_s": 0.0,
+   "end_s": 4.36,
+   "text": "একটা বিদেশের নাম শুনিলেই অমনি আমার চিত্ত ছুটিয়া যায়,",
+   "end_mark": ",",
+   "end_pause_s": 0.86,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s012-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-007",
+   "start_s": 4.36,
+   "end_s": 17.39,
+   "text": "তেমনি বিদেশী লোক দেখিলেই অমনি নদী পর্বত অরণ্যের মধ্যে একটা কুটিরের দৃশ্য মনে উদয় হয় এবং একটা উল্লাসপূর্ণ স্বাধীন জীবনযাত্রার কথা কল্পনায় জাগিয়া উঠে।",
+   "end_mark": "।",
+   "end_pause_s": 0.95,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     11.44,
+     0.49
+    ]
+   ]
+  },
+  {
+   "take": "f01s012-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-008",
+   "start_s": 17.39,
+   "end_s": 25.98,
+   "text": "এ দিকে আবার আমি এমনি উদ্ভিজ্জপ্রকৃতি যে, আমার কোণটুকু ছাড়িয়া একবার বাহির হইতে গেলে মাথায় বজ্রাঘাত হয়।",
+   "end_mark": "।",
+   "end_pause_s": 0.95,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s012-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-009",
+   "start_s": 25.98,
+   "end_s": 34.51,
+   "text": "এইজন্য সকালবেলায় আমার ছোটো ঘরে টেবিলের সামনে বসিয়া এই কাবুলির সঙ্গে গল্প করিয়া, আমার অনেকটা ভ্রমণের কাজ হইত।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s012-t03",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-010",
+   "start_s": 0.0,
+   "end_s": 15.65,
+   "text": "দুই ধারে বন্ধুর দুর্গম দগ্ধ রক্তবর্ণ উচ্চ গিরিশ্রেণী, মধ্যে সংকীর্ণ মরুপথ, বোঝাই-করা উষ্ট্রের শ্রেণী চলিয়াছে; পাগড়ি-পরা বণিক ও পথিকেরা কেহ বা উটের ’পরে, কেহ বা পদব্রজে,",
+   "end_mark": ",",
+   "end_pause_s": 0.51,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     4.68,
+     0.38
+    ],
+    [
+     7.07,
+     0.37
+    ],
+    [
+     9.69,
+     0.61
+    ],
+    [
+     13.86,
+     0.35
+    ]
+   ]
+  },
+  {
+   "take": "f01s012-t03",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s012-011",
+   "start_s": 15.65,
+   "end_s": 29.07,
+   "text": "কাহারও হাতে বর্শা, কাহারও হাতে সেকেলে চকমকি-ঠোকা বন্দুক— কাবুলি মেঘমন্দ্রস্বরে ভাঙা বাংলায় স্বদেশের গল্প করিত আর এই ছবি আমার চোখের সম্মুখ দিয়া চলিয়া যাইত।",
+   "inner_pauses": [
+    [
+     20.13,
+     0.49
+    ],
+    [
+     24.91,
+     0.62
+    ]
+   ]
+  },
+  {
+   "take": "f01s013-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s013-001",
+   "start_s": 0.0,
+   "end_s": 3.84,
+   "text": "মিনির মা অত্যন্ত শঙ্কিত স্বভাবের লোক।",
+   "end_mark": "।",
+   "end_pause_s": 0.74,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s013-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s013-002",
+   "start_s": 3.84,
+   "end_s": 13.73,
+   "text": "রাস্তায় একটা শব্দ শুনিলেই তাঁহার মনে হয়, পৃথিবীর সমস্ত মাতাল আমাদের বাড়িটাই বিশেষ লক্ষ্য করিয়া ছুটিয়া আসিতেছে।",
+   "end_mark": "।",
+   "end_pause_s": 1.34,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     7.12,
+     0.51
+    ]
+   ]
+  },
+  {
+   "take": "f01s013-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s013-003",
+   "start_s": 13.73,
+   "end_s": 33.96,
+   "text": "এই পৃথিবীটা যে সর্বত্রই চোর ডাকাত মাতাল সাপ বাঘ ম্যালেরিয়া শুঁয়াপোকা আর্‌সোলা এবং গোরার দ্বারা পরিপূর্ণ, এতদিন (খুব বেশি দিন নহে) পৃথিবীতে বাস করিয়াও সে বিভীষিকা তাঁহার মন হইতে দূর হইয়া যায় নাই।",
+   "inner_pauses": [
+    [
+     25.15,
+     0.66
+    ]
+   ]
+  },
+  {
+   "take": "f01s013-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s013-004",
+   "start_s": 0.0,
+   "end_s": 5.07,
+   "text": "রহমত কাবুলিওয়ালা, সম্বন্ধে তিনি সম্পূর্ণ নিঃসংশয় ছিলেন না।",
+   "end_mark": "।",
+   "end_pause_s": 0.54,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     1.44,
+     0.5
+    ]
+   ]
+  },
+  {
+   "take": "f01s013-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s013-005",
+   "start_s": 5.07,
+   "end_s": 10.91,
+   "text": "তাহার প্রতি বিশেষ দৃষ্টি রাখিবার জন্য তিনি আমাকে বারবার অনুরোধ করিয়াছিলেন।",
+   "end_mark": "।",
+   "end_pause_s": 0.59,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s013-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s013-006",
+   "start_s": 10.91,
+   "end_s": 22.81,
+   "text": "আমি তাঁহার সন্দেহ হাসিয়া উড়াইয়া দিবার চেষ্টা করিলে তিনি পর্যায়ক্রমে আমাকে গুটিকতক প্রশ্ন করিলেন, “কখনো কি কাহারও ছেলে চুরি যায় না।",
+   "end_mark": "।",
+   "end_pause_s": 0.8,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     18.42,
+     0.65
+    ]
+   ]
+  },
+  {
+   "take": "f01s013-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s013-007",
+   "start_s": 22.81,
+   "end_s": 26.41,
+   "text": "কাবুলদেশে কি দাসব্যবসায় প্রচলিত নাই।",
+   "end_mark": "।",
+   "end_pause_s": 0.61,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s013-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s013-008",
+   "start_s": 26.41,
+   "end_s": 33.88,
+   "text": "একজন প্রকাণ্ড কাবুলির পক্ষে একটি ছোটো ছেলে চুরি করিয়া লইয়া যাওয়া একেবারেই কি অসম্ভব।”",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s014-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s014-001",
+   "start_s": 0.0,
+   "end_s": 6.25,
+   "text": "আমাকে মানিতে হইল, ব্যাপারটা যে অসম্ভব তাহা নহে কিন্তু অবিশ্বাস্য।",
+   "end_mark": "।",
+   "end_pause_s": 1.16,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     1.41,
+     0.53
+    ]
+   ]
+  },
+  {
+   "take": "f01s014-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s014-002",
+   "start_s": 6.25,
+   "end_s": 12.36,
+   "text": "বিশ্বাস করিবার শক্তি সকলের সমান নহে, এইজন্য আমার স্ত্রীর মনে ভয় রহিয়া গেল।",
+   "end_mark": "।",
+   "end_pause_s": 0.18,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     9.68,
+     0.52
+    ]
+   ]
+  },
+  {
+   "take": "f01s014-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s014-003",
+   "start_s": 12.36,
+   "end_s": 19.88,
+   "text": "কিন্তু, তাই বলিয়া বিনা দোষে রহমতকে আমাদের বাড়িতে আসিতে নিষেধ করিতে পারিলাম না।",
+   "inner_pauses": [
+    [
+     13.5,
+     1.13
+    ]
+   ]
+  },
+  {
+   "take": "f01s014-t02",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s014-004",
+   "start_s": 0.0,
+   "end_s": 4.79,
+   "text": "প্রতি বৎসর মাঘ মাসের মাঝামাঝি রহমত দেশে চলিয়া যায়।",
+   "end_mark": "।",
+   "end_pause_s": 0.68,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s014-t02",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s014-005",
+   "start_s": 4.79,
+   "end_s": 10.96,
+   "text": "এই সময়টা সমস্ত পাওনার টাকা আদায় করিবার জন্য সে, বড়ো ব্যস্ত থাকে।",
+   "end_mark": "।",
+   "end_pause_s": 0.73,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s014-t02",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s014-006",
+   "start_s": 10.96,
+   "end_s": 16.03,
+   "text": "বাড়ি বাড়ি ফিরিতে হয় কিন্তু তবু একবার মিনিকে দর্শন দিয়া যায়।",
+   "end_mark": "।",
+   "end_pause_s": 0.5,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     12.96,
+     0.56
+    ]
+   ]
+  },
+  {
+   "take": "f01s014-t02",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s014-007",
+   "start_s": 16.03,
+   "end_s": 21.71,
+   "text": "দেখিলে বাস্তবিক মনে হয়, উভয়ের মধ্যে যেন একটা ষড়যন্ত্র চলিতেছে।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s014-t03",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s014-008",
+   "start_s": 0.0,
+   "end_s": 11.04,
+   "text": "সকালে যে দিন আসিতে পারে না সে দিন দেখি, সন্ধ্যার সময় আসিয়াছে; অন্ধকারে ঘরের কোণে সেই ঢিলেঢালা-জামা-পায়জামা-পরা,",
+   "end_mark": ",",
+   "end_pause_s": 0.21,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     3.3,
+     0.85
+    ],
+    [
+     5.65,
+     0.47
+    ]
+   ]
+  },
+  {
+   "take": "f01s014-t03",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s014-009",
+   "start_s": 11.04,
+   "end_s": 19.36,
+   "text": "সেই ঝোলাঝুলিওয়ালা লম্বা লোকটাকে দেখিলে বাস্তবিক হঠাৎ মনের ভিতরে একটা আশঙ্কা উপস্থিত হয়।",
+   "end_mark": "।",
+   "end_pause_s": 1.11,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     14.09,
+     0.7
+    ]
+   ]
+  },
+  {
+   "take": "f01s014-t03",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s014-010",
+   "start_s": 19.36,
+   "end_s": 36.6,
+   "text": "কিন্তু, যখন দেখি মিনি ‘কাবুলিওয়ালা, ও কাবুলিওয়ালা’ করিয়া হাসিতে হাসিতে ছুটিয়া আসে এবং দুই অসমবয়সী বন্ধুর মধ্যে পুরাতন সরল পরিহাস চলিতে থাকে, তখন সমস্ত হৃদয় প্রসন্ন হইয়া উঠে।",
+   "inner_pauses": [
+    [
+     30.49,
+     0.38
+    ]
+   ]
+  },
+  {
+   "take": "f01s015-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s015-001",
+   "start_s": 0.0,
+   "end_s": 4.15,
+   "text": "এক দিন সকালে আমার ছোটো ঘরে বসিয়া প্রুফ শীট সংশোধন করিতেছি।",
+   "end_mark": "।",
+   "end_pause_s": 0.46,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s015-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s015-002",
+   "start_s": 4.15,
+   "end_s": 13.65,
+   "text": "বিদায় লইবার পূর্বে আজ দিন-দুইতিন হইতে শীতটা খুব কন্‌কনে হইয়া উঠিয়াছে, চারি দিকে একেবারে হীহীকার পড়িয়া গেছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.83,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     9.96,
+     0.49
+    ]
+   ]
+  },
+  {
+   "take": "f01s015-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s015-003",
+   "start_s": 13.65,
+   "end_s": 25.25,
+   "text": "জানালা ভেদ করিয়া সকালের রোদ্রটি-টেবিলের নীচে আমার পায়ের উপর আসিয়া পড়িয়াছে, সেই উত্তাপটুকু বেশ মধুর বোধ হইতেছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.15,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     19.23,
+     0.59
+    ],
+    [
+     22.96,
+     0.73
+    ]
+   ]
+  },
+  {
+   "take": "f01s015-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s015-004",
+   "start_s": 25.25,
+   "end_s": 34.0,
+   "text": "বেলা বোধ করি আটটা হইবে— মাথায়-গলাবন্ধ-জড়ানো উষাচরগণ প্রাতভ্রমণ সমাধা করিয়া প্রায় সকলে ঘরে ফিরিয়া আসিয়াছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.7,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     25.83,
+     0.45
+    ]
+   ]
+  },
+  {
+   "take": "f01s015-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s015-005",
+   "start_s": 34.0,
+   "end_s": 37.88,
+   "text": "এমন সময় রাস্তায় ভারি একটা গোল শুনা গেল।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s016-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s016-001",
+   "start_s": 0.0,
+   "end_s": 8.97,
+   "text": "চাহিয়া দেখি, আমাদের রহমতকে দুই পাহারাওয়ালা বাঁধিয়া লইয়া আসিতেছে তাহার পশ্চাতে কৌতূহলী ছেলের দল চলিয়াছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.88,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s016-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s016-002",
+   "start_s": 8.97,
+   "end_s": 14.53,
+   "text": "রহমতের গাত্রবস্ত্রে রক্তচিহ্ন এবং একজন পাহারাওয়ালার হাতে রক্তাক্ত ছোরা।",
+   "end_mark": "।",
+   "end_pause_s": 0.16,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s016-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s016-003",
+   "start_s": 14.53,
+   "end_s": 22.28,
+   "text": "আমি দ্বারের বাহিরে গিয়া পাহারাওয়ালাকে দাঁড় করাইলাম, জিজ্ঞাসা করিলাম ব্যাপারটা কী।",
+   "inner_pauses": [
+    [
+     15.84,
+     0.91
+    ],
+    [
+     20.06,
+     0.55
+    ]
+   ]
+  },
+  {
+   "take": "f01s016-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s016-004",
+   "start_s": 0.0,
+   "end_s": 11.97,
+   "text": "কিয়দংশ তাহার কাছে, কিয়দংশ রহমতের কাছে শুনিয়া জানিলাম যে, আমাদের প্রতিবেশী একজন লোক রামপুরী চাদরের জন্য রহমতের কাছে কিঞ্চিৎ ধারিত—",
+   "end_mark": "—",
+   "end_pause_s": 0.58,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     3.56,
+     0.63
+    ]
+   ]
+  },
+  {
+   "take": "f01s016-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s016-005",
+   "start_s": 11.97,
+   "end_s": 21.89,
+   "text": "মিথ্যাপূর্বক সেই দেনা সে অস্বীকার করে এবং তাহাই লইয়া বচসা করিতে করিতে রহমত তাহাকে এক ছুরি বসাইয়া দিয়াছে।",
+   "inner_pauses": [
+    [
+     15.3,
+     0.6
+    ],
+    [
+     18.67,
+     0.36
+    ]
+   ]
+  },
+  {
+   "take": "f01s017-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s017-001",
+   "start_s": 0.0,
+   "end_s": 13.24,
+   "text": "রহমত সেই মিথ্যাবাদীর উদ্দেশে নানারূপ অশ্রাব্য গালি দিতেছে, এমন সময়ে ‘কাবুলিওয়ালা, ও কাবুলিওয়ালা’ করিয়া ডাকিতে ডাকতে মিনি ঘর হইতে বাহির হইয়া আসিল।",
+   "end_mark": "।",
+   "end_pause_s": 1.48,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     5.73,
+     0.55
+    ],
+    [
+     6.95,
+     0.5
+    ],
+    [
+     8.44,
+     0.49
+    ]
+   ]
+  },
+  {
+   "take": "f01s017-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s017-002",
+   "start_s": 13.24,
+   "end_s": 17.28,
+   "text": "...।",
+   "end_mark": "।",
+   "end_pause_s": 0.24,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s017-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s017-003",
+   "start_s": 17.28,
+   "end_s": 18.52,
+   "text": "রহমতের মুখ মুহুর্তের মধ্যে কৌতুকহাস্যে প্রফুল্ল হইয়া উঠিল।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s017-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s017-004",
+   "start_s": 0.0,
+   "end_s": 7.64,
+   "text": "তাহার স্কন্ধে আজ ঝুলি ছিল না, সুতরাং ঝুলি সম্বন্ধে তাহাদের অভ্যস্ত আলোচনা হইতে পারিল না।",
+   "end_mark": "।",
+   "end_pause_s": 0.69,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     2.3,
+     0.52
+    ]
+   ]
+  },
+  {
+   "take": "f01s017-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s017-005",
+   "start_s": 7.64,
+   "end_s": 13.7,
+   "text": "মিনি একেবারেই তাহাকে জিজ্ঞাসা করিল, “তুমি শ্বশুরবাড়ি যাবে?”",
+   "end_mark": "?",
+   "end_pause_s": 1.0,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     10.61,
+     0.82
+    ]
+   ]
+  },
+  {
+   "take": "f01s017-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s017-006",
+   "start_s": 13.7,
+   "end_s": 18.05,
+   "text": "রহমত হাসিয়া কহিল, “সিখানেই যাচ্ছে।”",
+   "end_mark": "।",
+   "end_pause_s": 1.07,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     15.62,
+     0.86
+    ]
+   ]
+  },
+  {
+   "take": "f01s017-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s017-007",
+   "start_s": 18.05,
+   "end_s": 28.6,
+   "text": "দেখিল উত্তরটা মিনির হাস্যজনক হইল না, তখন হাত দেখাইয়া বলিল, “সসুরাকে মারিতাম, কিন্তু কী করিব— হাত বাঁধা।”",
+   "inner_pauses": [
+    [
+     21.35,
+     0.4
+    ],
+    [
+     23.56,
+     0.66
+    ],
+    [
+     25.83,
+     0.57
+    ],
+    [
+     27.25,
+     0.54
+    ]
+   ]
+  },
+  {
+   "take": "f01s018-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s018-001",
+   "start_s": 0.0,
+   "end_s": 5.62,
+   "text": "সাংঘাতিক আঘাত করা অপরাধে কয়েক বৎসর রহমতের কারাদণ্ড হইল।",
+   "end_mark": "।",
+   "end_pause_s": 1.25,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s018-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s018-002",
+   "start_s": 5.62,
+   "end_s": 9.04,
+   "text": "তাহার কথা একপ্রকার ভুলিয়া গেলাম।",
+   "end_mark": "।",
+   "end_pause_s": 0.76,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s018-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s018-003",
+   "start_s": 9.04,
+   "end_s": 23.56,
+   "text": "আমরা যখন ঘরে বসিয়া চিরাভ্যস্ত-মতো নিত্য কাজের মধ্যে দিনের পর দিন কাটাইতাম তখন একজন স্বাধীন পর্বতচারী পুরুষ কারাপ্রাচীরের মধ্যে যে কেমন করিয়া বর্ষযাপন করিতেছে, তাহা আমাদের মনেও উদয় হইত না।",
+   "inner_pauses": [
+    [
+     14.51,
+     0.4
+    ]
+   ]
+  },
+  {
+   "take": "f01s018-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s018-004",
+   "start_s": 0.0,
+   "end_s": 7.28,
+   "text": "আর, চঞ্চলহৃদয়া মিনির আচরণ যে অত্যন্ত লজ্জাজনক তাহা তাহার বাপকেও স্বীকার করিতে হয়।",
+   "end_mark": "।",
+   "end_pause_s": 0.66,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     4.56,
+     0.41
+    ]
+   ]
+  },
+  {
+   "take": "f01s018-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s018-005",
+   "start_s": 7.28,
+   "end_s": 15.68,
+   "text": "সে স্বচ্ছন্দে তাহার পুরাতন বন্ধুকে বিস্তৃত হইয়া প্রথমে নবী সহিসের সহিত সখ্য স্থাপন করিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.22,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     14.9,
+     0.54
+    ]
+   ]
+  },
+  {
+   "take": "f01s018-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s018-006",
+   "start_s": 15.68,
+   "end_s": 24.26,
+   "text": "পরে ক্রমে যত তাহার বয়স বাড়িয়া উঠিতে লাগিল ততই সখার পরিবর্তে একটি একটি করিয়া সখী জুটিতে লাগিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.86,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s018-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s018-007",
+   "start_s": 24.26,
+   "end_s": 30.23,
+   "text": "এমন-কি, এখন তাহার বাবার লিখিবার ঘরেও তাহাকে আর দেখিতে পাওয়া যায় না।",
+   "end_mark": "।",
+   "end_pause_s": 1.38,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s018-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s018-008",
+   "start_s": 30.23,
+   "end_s": 34.59,
+   "text": "আমি তো তাহার সহিত একপ্রকার আড়ি করিয়াছি।",
+   "inner_pauses": [
+    [
+     33.2,
+     0.36
+    ]
+   ]
+  },
+  {
+   "take": "f01s019-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s019-001",
+   "start_s": 0.0,
+   "end_s": 1.82,
+   "text": "কত বৎসর কাটিয়া গেল।",
+   "end_mark": "।",
+   "end_pause_s": 0.56,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s019-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s019-002",
+   "start_s": 1.82,
+   "end_s": 4.39,
+   "text": "আর-একটি শরৎকাল আসিয়াছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.88,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s019-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s019-003",
+   "start_s": 4.39,
+   "end_s": 7.68,
+   "text": "আমার মিনির বিবাহের সম্বন্ধ স্থির হইয়াছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.4,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s019-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s019-004",
+   "start_s": 7.68,
+   "end_s": 10.96,
+   "text": "পূজার ছুটির মধ্যে তাহার বিবাহ হইবে।",
+   "end_mark": "।",
+   "end_pause_s": 0.75,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s019-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s019-005",
+   "start_s": 10.96,
+   "end_s": 18.91,
+   "text": "কৈলাসবাসিনীর সঙ্গে সঙ্গে আমার ঘরের আনন্দময়ী পিতৃভবন অন্ধকার করিয়া পতিগৃহে যাত্রা করিবে।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s019-t02",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s019-006",
+   "start_s": 0.0,
+   "end_s": 3.02,
+   "text": "প্রভাতটি অতি সুন্দর হইয়া উদয় হইয়াছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.65,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s019-t02",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s019-007",
+   "start_s": 3.02,
+   "end_s": 11.82,
+   "text": "বর্ষার পরে এই শরতের নূতনধৌত রৌদ্র যেন সোহাগায়-গলানো নির্মল সোনার মতো রঙ ধরিয়াছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.75,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s019-t02",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s019-008",
+   "start_s": 11.82,
+   "end_s": 23.72,
+   "text": "এমন-কি, কলিকাতার গলির ভিতরকার ইষ্টকজর্জর অপরিচ্ছন্ন ঘেঁঁষাঘেঁঁষি বাড়িগুলির উপরেও এই রৌদ্রের আভা একটি অপরূপ লাবণ্য বিস্তার করিয়াছে।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s020-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s020-001",
+   "start_s": 0.0,
+   "end_s": 4.62,
+   "text": "আমার ঘরে আজ রাত্রি শেষ হইতে না হইতে সানাই বাজিতেছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.77,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s020-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s020-002",
+   "start_s": 4.62,
+   "end_s": 13.95,
+   "text": "সে বাঁশি যেন আমার বুকের পিঞ্জরের হাড়ের মধ্য হইতে কাঁদিয়া কাঁদিয়া বাজিয়া উঠিতেছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.16,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     11.17,
+     0.82
+    ]
+   ]
+  },
+  {
+   "take": "f01s020-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s020-003",
+   "start_s": 13.95,
+   "end_s": 21.48,
+   "text": "করুণ ভৈরবী রাগিণীতে আমার আসন্ন বিচ্ছেদব্যথাকে শরতের রৌদ্রের সহিত সমস্ত বিশ্বজগৎময় ব্যাপ্ত করিয়া দিতেছে।",
+   "end_mark": "।",
+   "end_pause_s": 1.61,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s020-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s020-004",
+   "start_s": 21.48,
+   "end_s": 24.18,
+   "text": "আজ আমার মিনির বিবাহ।",
+   "end_mark": "।",
+   "end_pause_s": 1.17,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s020-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s020-005",
+   "start_s": 24.18,
+   "end_s": 28.21,
+   "text": "সকাল হইতে ভারি গোলমাল, লোকজনের আনাগোনা।",
+   "end_mark": "।",
+   "end_pause_s": 0.61,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s020-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s020-006",
+   "start_s": 28.21,
+   "end_s": 40.05,
+   "text": "উঠানে বাঁশ বাঁধিয়া পাল খাটানো হইতেছে; বাড়ির ঘরে ঘরে এবং বারান্দায় ঝড় টাঙাইবার ঠুং ঠাং শব্দ উঠিতেছে; হাঁকডাকের সীমা নাই।",
+   "inner_pauses": [
+    [
+     31.26,
+     0.63
+    ],
+    [
+     37.51,
+     0.69
+    ]
+   ]
+  },
+  {
+   "take": "f01s021-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s021-001",
+   "start_s": 0.0,
+   "end_s": 6.28,
+   "text": "আমি আমার লিখিবার ঘরে বসিয়া হিসাব দেখিতেছি, এমন সময় রহমত আসিয়া সেলাম করিয়া দাঁড়াইল।",
+   "end_mark": "।",
+   "end_pause_s": 0.53,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s021-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s021-002",
+   "start_s": 6.28,
+   "end_s": 10.62,
+   "text": "আমি প্রথমে তাহাকে চিনিতে পারিলাম না।",
+   "end_mark": "।",
+   "end_pause_s": 0.15,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     8.59,
+     0.72
+    ]
+   ]
+  },
+  {
+   "take": "f01s021-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s021-003",
+   "start_s": 10.62,
+   "end_s": 16.34,
+   "text": "তাহার সে ঝুলি নাই, তাহার সে লম্বা চুল নাই, তাহার শরীরে পূর্বের মতো সে তেজ নাই।",
+   "end_mark": "।",
+   "end_pause_s": 0.67,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     12.58,
+     0.44
+    ]
+   ]
+  },
+  {
+   "take": "f01s021-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s021-004",
+   "start_s": 16.34,
+   "end_s": 19.64,
+   "text": "অবশেষে তাহার হাসি দেখিয়া তাহাকে চিনিলাম।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s021-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s021-005",
+   "start_s": 0.0,
+   "end_s": 3.42,
+   "text": "কহিলাম, “কী রে রহমত, কবে আসিলি।”",
+   "end_mark": "।",
+   "end_pause_s": 1.03,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s021-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s021-006",
+   "start_s": 3.42,
+   "end_s": 9.51,
+   "text": "সে কহিল, “কাল সন্ধ্যাবেলা জেল হইতে খালাস পাইয়াছি।”",
+   "end_mark": "।",
+   "end_pause_s": 1.33,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     4.78,
+     0.86
+    ]
+   ]
+  },
+  {
+   "take": "f01s021-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s021-007",
+   "start_s": 9.51,
+   "end_s": 13.92,
+   "text": "কথাটা শুনিয়া কেমন কানে খট্‌ করিয়া উঠিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.8,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s021-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s021-008",
+   "start_s": 13.92,
+   "end_s": 23.06,
+   "text": "কোনো খুনীকে কখনো প্রত্যক্ষ দেখি নাই, ইহাকে দেখিয়া সমস্ত অন্তঃকরণ যেন সংকুচিত হইয়া গেল।",
+   "end_mark": "।",
+   "end_pause_s": 0.88,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     17.3,
+     0.44
+    ]
+   ]
+  },
+  {
+   "take": "f01s021-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s021-009",
+   "start_s": 23.06,
+   "end_s": 29.57,
+   "text": "আমার ইচ্ছা করিতে লাগিল, আজিকার এই শুভদিনে এ লোকটা এখান হইতে গেলেই ভালো হয়।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s022-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s022-001",
+   "start_s": 0.0,
+   "end_s": 6.84,
+   "text": "আমি তাহাকে কহিলাম, “আজ আমাদের বাড়িতে একটা কাজ আছে, আমি কিছু ব্যস্ত আছি, তুমি আজ যাও।”",
+   "end_mark": "।",
+   "end_pause_s": 1.11,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     3.43,
+     0.52
+    ]
+   ]
+  },
+  {
+   "take": "f01s022-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s022-002",
+   "start_s": 6.84,
+   "end_s": 18.6,
+   "text": "কথাটা শুনিয়াই সে তৎক্ষণাৎ চলিয়া যাইতে উদ্যত হইল, অবশেষে দরজার কাছে গিয়া একটু ইতস্তত করিয়া কহিল, “খোঁখীকে একবার দেখিতে পাইব না?”",
+   "inner_pauses": [
+    [
+     10.83,
+     0.37
+    ],
+    [
+     15.08,
+     0.96
+    ],
+    [
+     16.87,
+     0.38
+    ]
+   ]
+  },
+  {
+   "take": "f01s022-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s022-003",
+   "start_s": 0.0,
+   "end_s": 4.54,
+   "text": "তাহার মনে বুঝি বিশ্বাস ছিল, মিনি সেই ভাবেই আছে।",
+   "end_mark": "।",
+   "end_pause_s": 1.07,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s022-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s022-004",
+   "start_s": 4.54,
+   "end_s": 18.79,
+   "text": "সে যেন মনে করিয়াছিল, মিনি আবার সেই পূর্বের মতো ‘কাবুলিওয়ালা, ও কাবুলিওয়ালা’ করিয়া ছুটিয়া আসিবে, তাহাদের সেই অত্যন্ত কৌতুকাবহ পুরাতন হাস্যালাপের কোনোরূপ ব্যত্যয় হইবে না।",
+   "end_mark": "।",
+   "end_pause_s": 1.33,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s022-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s022-005",
+   "start_s": 18.79,
+   "end_s": 33.73,
+   "text": "এমন-কি, পূর্ববন্ধুত্ব স্মরণ করিয়া সে একবাক্স আঙুর এবং কাগজের মোড়কে কিঞ্চিৎ কিসমিস বাদাম বোধ করি কোনো স্বদেশীয় বন্ধুর নিকট হইতে চাহিয়া-চিন্তিয়া সংগ্রহ করিয়া আনিয়াছিল—",
+   "end_mark": "—",
+   "end_pause_s": 0.65,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s022-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s022-006",
+   "start_s": 33.73,
+   "end_s": 37.07,
+   "text": "তাহার সে নিজের ঝুলিটি আর ছিল না।",
+   "inner_pauses": [
+    [
+     35.92,
+     0.38
+    ]
+   ]
+  },
+  {
+   "take": "f01s023-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s023-001",
+   "start_s": 0.0,
+   "end_s": 5.85,
+   "text": "আমি কহিলাম, “আজ বাড়িতে কাজ আছে, আজ আর কাহারও সহিত দেখা হইতে পারিবে না।”",
+   "end_mark": "।",
+   "end_pause_s": 1.38,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     2.73,
+     0.42
+    ]
+   ]
+  },
+  {
+   "take": "f01s023-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s023-002",
+   "start_s": 5.85,
+   "end_s": 8.46,
+   "text": "সে যেন কিছু ক্ষুণ্ণ হইল।",
+   "end_mark": "।",
+   "end_pause_s": 0.67,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s023-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s023-003",
+   "start_s": 8.46,
+   "end_s": 18.52,
+   "text": "স্তব্ধভাবে দাঁড়াইয়া একবার স্থির দৃষ্টিতে আমার মুখের দিকে চাহিল, তার পরে ‘বাবু সেলাম’ বলিয়া দ্বারের বাহির হইয়া গেল।",
+   "end_mark": "।",
+   "end_pause_s": 0.16,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     13.33,
+     0.58
+    ],
+    [
+     17.41,
+     0.78
+    ]
+   ]
+  },
+  {
+   "take": "f01s023-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s023-004",
+   "start_s": 18.52,
+   "end_s": 21.39,
+   "text": "আমার মনে কেমন একটু ব্যথা বোধ হইল।",
+   "end_mark": "।",
+   "end_pause_s": 0.65,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s023-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s023-005",
+   "start_s": 21.39,
+   "end_s": 28.58,
+   "text": "মনে করিতেছি তাহাকে ফিরিয়া ডাকিব, এমন সময়ে দেখি সে আপনি ফিরিয়া আসিতেছে।",
+   "end_mark": "।",
+   "end_pause_s": 0.96,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     24.43,
+     0.8
+    ]
+   ]
+  },
+  {
+   "take": "f01s023-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s023-006",
+   "start_s": 28.58,
+   "end_s": 44.28,
+   "text": "কাছে আসিয়া কহিল, “এই আঙুর এবং কিঞ্চিৎ কিস্‌মিস বাদাম খোঁখীর জন্য আনিয়াছিলাম, তাহাকে দিবেন।”",
+   "inner_pauses": [
+    [
+     30.14,
+     0.94
+    ],
+    [
+     35.46,
+     0.51
+    ]
+   ]
+  },
+  {
+   "take": "f01s024-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s024-001",
+   "start_s": 0.0,
+   "end_s": 12.79,
+   "text": "আমি সেগুলি লইয়া দাম দিতে উদ্যত হইলে সে হঠাৎ আমার হাত চাপিয়া ধরিল; কহিল, “আপনার বহুৎ দয়া, আমার চিরকাল স্মরণ থাকিবে আমাকে পয়সা দিবেন না।",
+   "end_mark": "।",
+   "end_pause_s": 1.03,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     2.26,
+     0.5
+    ],
+    [
+     4.73,
+     0.72
+    ],
+    [
+     5.92,
+     0.49
+    ],
+    [
+     7.96,
+     0.63
+    ]
+   ]
+  },
+  {
+   "take": "f01s024-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s024-002",
+   "start_s": 12.79,
+   "end_s": 19.07,
+   "text": "বাবু, তোমার যেমন একটি লড়কী আছে, তেমনি দেশে আমারও একটি লড়কী আছে।",
+   "inner_pauses": [
+    [
+     16.29,
+     0.72
+    ]
+   ]
+  },
+  {
+   "take": "f01s024-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s024-003",
+   "start_s": 0.0,
+   "end_s": 10.13,
+   "text": "আমি তাহারই মুখখানি স্মরণ করিয়া তোমার খোঁখীর জন্য কিছু কিছু মেওয়া হাতে লইয়া আসি, আমি তো সওদা করিতে আসি না।”",
+   "end_mark": "।",
+   "end_pause_s": 1.3,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     6.65,
+     0.59
+    ]
+   ]
+  },
+  {
+   "take": "f01s024-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s024-004",
+   "start_s": 10.13,
+   "end_s": 20.77,
+   "text": "এই বলিয়া সে আপনার মস্ত ঢিলা জামাটার ভিতর হাত চালাইয়া দিয়া বুকের কাছে কোথা হইতে এক-টুকরা ময়লা কাগজ বাহির করিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.99,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s024-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s024-005",
+   "start_s": 20.77,
+   "end_s": 26.36,
+   "text": "বহু সযত্নে ভাঁজ খুলিয়া দুই হস্তে আমার টেবিলের উপর মেলিয়া ধরিল।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s025-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s025-001",
+   "start_s": 0.0,
+   "end_s": 3.87,
+   "text": "দেখিলাম, কাগজের উপর একটি ছোটো হাতের ছাপ।",
+   "end_mark": "।",
+   "end_pause_s": 0.16,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s025-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s025-002",
+   "start_s": 3.87,
+   "end_s": 13.93,
+   "text": "ফোটোগ্রাফ নহে, তেলের ছবি নহে, হাতে খানিকটা ভুষা মাখাইয়া কাগজের উপরে তাহার চিহ্ন ধরিয়া লইয়াছে।",
+   "end_mark": "।",
+   "end_pause_s": 1.78,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s025-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s025-003",
+   "start_s": 13.93,
+   "end_s": 32.38,
+   "text": "কন্যার এই স্মরণচিহ্নটুকু বুকের কাছে লইয়া রহমত প্রতি বৎসর কলিকাতার রাস্তায় মেওয়া বেচিতে আসে—যেন সেই সুকোমল ক্ষুদ্র শিশুহস্তটুকুর স্পর্শখানি তাহার বিরাট বিরহী বক্ষের মধ্যে সুধাসঞ্চার করিয়া রাখে।",
+   "end_mark": "।",
+   "end_pause_s": 1.63,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     19.93,
+     0.43
+    ],
+    [
+     22.51,
+     0.58
+    ]
+   ]
+  },
+  {
+   "take": "f01s025-t01",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s025-004",
+   "start_s": 32.38,
+   "end_s": 36.21,
+   "text": "দেখিয়া আমার চোখ ছল্‌ছল্‌ করিয়া আসিল।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s025-t02",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s025-005",
+   "start_s": 0.0,
+   "end_s": 13.54,
+   "text": "তখন সে যে একজন কাবুলি মেওয়াওয়ালা আর আমি যে একজন বাঙালি সম্ভ্রান্তবংশীয়, তাহা ভুলিয়া গেলাম—তখন বুঝিতে পারিলাম সেও যে আমিও সে, সেও পিতা আমিও পিতা।",
+   "end_mark": "।",
+   "end_pause_s": 0.64,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     5.1,
+     0.87
+    ],
+    [
+     6.98,
+     1.12
+    ],
+    [
+     9.32,
+     0.47
+    ],
+    [
+     11.7,
+     0.71
+    ]
+   ]
+  },
+  {
+   "take": "f01s025-t02",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s025-006",
+   "start_s": 13.54,
+   "end_s": 20.21,
+   "text": "তাহার পর্বতগৃহবাসিনী ক্ষুদ্র পার্বতীর সেই হস্তচিহ্ন আমারই মিনিকে স্মরণ করাইয়া দিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.36,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     14.68,
+     1.19
+    ]
+   ]
+  },
+  {
+   "take": "f01s025-t02",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s025-007",
+   "start_s": 20.21,
+   "end_s": 26.84,
+   "text": "আমি তৎক্ষণাৎ তাঁহাকে অন্তপুর হইতে ডাকাইয়া পাঠাইলাম।",
+   "end_mark": "।",
+   "end_pause_s": 0.65,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     22.48,
+     0.69
+    ]
+   ]
+  },
+  {
+   "take": "f01s025-t02",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s025-008",
+   "start_s": 26.84,
+   "end_s": 30.32,
+   "text": "অন্তঃপুরে ইহাতে অনেক আপত্তি উঠিয়াছিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.77,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s025-t02",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s025-009",
+   "start_s": 30.32,
+   "end_s": 33.0,
+   "text": "কিন্তু আমি কিছুতে কর্ণপাত করিলাম না।",
+   "end_mark": "।",
+   "end_pause_s": 0.68,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s025-t02",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s025-010",
+   "start_s": 33.0,
+   "end_s": 40.12,
+   "text": "রাঙাচেলি-পরা কপালে-চন্দন-আঁকা বধূবেশিনী মিনি সলজ্জভাবে আমার কাছে আসিয়া দাঁড়াইল।",
+   "inner_pauses": [
+    [
+     37.51,
+     0.48
+    ]
+   ]
+  },
+  {
+   "take": "f01s026-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s026-001",
+   "start_s": 0.0,
+   "end_s": 6.78,
+   "text": "তাহাকে দেখিয়া কাবুলিওয়ালা প্রথমটা থতমত খাইয়া গেল, তাহাদের পুরাতন আলাপ জমাইতে পারিল না।",
+   "end_mark": "।",
+   "end_pause_s": 0.81,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s026-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s026-002",
+   "start_s": 6.78,
+   "end_s": 12.3,
+   "text": "অবশেষে হাসিয়া কহিল, “খোঁখী, তোমি সসুরবাড়ি যাবিস?”",
+   "end_mark": "?",
+   "end_pause_s": 1.01,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     8.51,
+     0.78
+    ]
+   ]
+  },
+  {
+   "take": "f01s026-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s026-003",
+   "start_s": 12.3,
+   "end_s": 24.16,
+   "text": "মিনি এখন শ্বশুরবাড়ির অর্থ বোঝে, এখন আর সে পূর্বের মতো উত্তর দিতে পারিল না- রহমতের প্রশ্ন শুনিয়া লজ্জায় আরক্ত হইয়া মুখ ফিরাইয়া দাঁড়াইল।",
+   "end_mark": "।",
+   "end_pause_s": 0.93,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     15.17,
+     0.46
+    ],
+    [
+     18.15,
+     0.42
+    ]
+   ]
+  },
+  {
+   "take": "f01s026-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s026-004",
+   "start_s": 24.16,
+   "end_s": 30.84,
+   "text": "কাবুলিওয়ালার সহিত মিনির যে দিন প্রথম সাক্ষাৎ হইয়াছিল, আমার সেই দিনের কথা মনে পড়িল।",
+   "end_mark": "।",
+   "end_pause_s": 1.09,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     27.94,
+     0.39
+    ]
+   ]
+  },
+  {
+   "take": "f01s026-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s026-005",
+   "start_s": 30.84,
+   "end_s": 33.23,
+   "text": "মনটা কেমন ব্যথিত হইয়া উঠিল।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s027-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s027-001",
+   "start_s": 0.0,
+   "end_s": 6.2,
+   "text": "মিনি চলিয়া গেলে একটা গভীর দীর্ঘনিশ্বাস ফেলিয়া রহমত মাটিতে বসিয়া পড়িল।",
+   "end_mark": "।",
+   "end_pause_s": 0.79,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s027-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s027-002",
+   "start_s": 6.2,
+   "end_s": 20.62,
+   "text": "সে হঠাৎ স্পষ্ট বুঝিতে পারিল, তাহার মেয়েটিও ইতিমধ্যে এইরূপ বড়ো হইয়াছে, তাহার সঙ্গেও আবার নূতন আলাপ করিতে হইবে— তাহাকে ঠিক পূর্বের মতো তেমনটি আর পাইবে না।",
+   "end_mark": "।",
+   "end_pause_s": 1.42,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     12.04,
+     0.53
+    ],
+    [
+     15.7,
+     0.92
+    ],
+    [
+     18.4,
+     0.42
+    ]
+   ]
+  },
+  {
+   "take": "f01s027-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s027-003",
+   "start_s": 20.62,
+   "end_s": 25.0,
+   "text": "এ আট বৎসরে তাহার কী হইয়াছে তাই বা কে জানে।",
+   "end_mark": "।",
+   "end_pause_s": 0.97,
+   "method": "silence",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s027-t01",
+   "job": "narration-elevenlabs-b4986301-u2",
+   "unit": "f01s027-004",
+   "start_s": 25.0,
+   "end_s": 39.47,
+   "text": "সকালবেলায় শরতের স্নিগ্ধ রৌদ্রকিরণের মধ্যে সানাই বাজিতে লাগিল, রহমত কলিকাতার এক গলির ভিতরে বসিয়া আফগানিস্থানের এক মরুপর্বতের দৃশ্য দেখিতে লাগিল।",
+   "inner_pauses": [
+    [
+     26.45,
+     1.36
+    ],
+    [
+     32.7,
+     0.56
+    ]
+   ]
+  },
+  {
+   "take": "f01s028-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s028-001",
+   "start_s": 0.0,
+   "end_s": 3.43,
+   "text": "আমি একখানি নোট লইয়া তাহাকে দিলাম।",
+   "end_mark": "।",
+   "end_pause_s": 0.78,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     1.87,
+     0.6
+    ]
+   ]
+  },
+  {
+   "take": "f01s028-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s028-002",
+   "start_s": 3.43,
+   "end_s": 11.36,
+   "text": "বলিলাম, “রহমত, তুমি দেশে তোমার মেয়ের কাছে ফিরিয়া যাও; তোমাদের মিলনসুখে আমার মিনির কল্যাণ হউক।”",
+   "end_mark": "।",
+   "end_pause_s": 1.1,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     7.0,
+     0.51
+    ]
+   ]
+  },
+  {
+   "take": "f01s028-t01",
+   "job": "narration-elevenlabs-b4986301-u1",
+   "unit": "f01s028-003",
+   "start_s": 11.36,
+   "end_s": 17.71,
+   "text": "এই টাকাটা দান করিয়া হিসাব হইতে উৎসব-সমারোহের দুটো-একটা অঙ্গ ছাঁটিয়া দিতে হইল।",
+   "inner_pauses": []
+  },
+  {
+   "take": "f01s028-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s028-004",
+   "start_s": 0.0,
+   "end_s": 19.25,
+   "text": "যেমন মনে করিয়াছিলাম তেমন করিয়া ইলেকট্রিক আলো জ্বালাইতে পারিলাম না, গড়ের বাদ্যও আসিল না, অন্তঃপুরে মেয়েরা অত্যন্ত অসন্তোষ প্রকাশ করিতে লাগিলেন, কিন্তু মঙ্গল-আলোকে আমার শুভ উৎসব উজ্জ্বল হইয়া উঠিল।",
+   "end_mark": "।",
+   "end_pause_s": 0.16,
+   "method": "silence",
+   "inner_pauses": [
+    [
+     4.79,
+     0.67
+    ],
+    [
+     6.85,
+     0.47
+    ],
+    [
+     11.62,
+     0.78
+    ],
+    [
+     16.76,
+     1.26
+    ]
+   ]
+  },
+  {
+   "take": "f01s028-t02",
+   "job": "narration-elevenlabs-b4986301",
+   "unit": "f01s028-005",
+   "start_s": 19.25,
+   "end_s": 20.77,
+   "text": "অগ্রহায়ণ ১২৯৯",
+   "inner_pauses": []
+  }
+ ]
+}

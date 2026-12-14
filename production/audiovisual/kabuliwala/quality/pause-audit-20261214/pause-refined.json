@@ -1,0 +1,541 @@
+{
+ "anchor_drift_s": [
+  5.393,
+  -0.035,
+  -0.102,
+  -0.094,
+  -0.106,
+  -0.17,
+  -0.087,
+  -0.072,
+  -0.028,
+  -0.073,
+  -0.087,
+  -0.195,
+  -0.394,
+  -0.041,
+  -0.087,
+  -0.026,
+  -0.033,
+  -0.191,
+  -0.046,
+  -0.207,
+  -0.142,
+  -0.095,
+  -7.535,
+  -0.029,
+  -0.05,
+  -0.046,
+  -0.066,
+  -0.028,
+  -0.031
+ ],
+ "real_short_sentence_end": [
+  {
+   "take": "f01s001-t01",
+   "unit": "f01s001-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.26,
+   "need_s": 0.3,
+   "at_s": 7.34,
+   "text_end": "নি এক দণ্ড কথা না কহিয়া থাকিতে পারে না।",
+   "mix_s": 12.7,
+   "real_pause": []
+  },
+  {
+   "take": "f01s002-t01",
+   "unit": "f01s002-004",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 30.57,
+   "text_end": "াতি শুঁড় দিয়ে জল ফেলে, তাই বৃষ্টি হয়।",
+   "mix_s": 74.6,
+   "real_pause": []
+  },
+  {
+   "take": "f01s007-t02",
+   "unit": "f01s007-006",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.25,
+   "need_s": 0.3,
+   "at_s": 9.605,
+   "text_end": "ওয়ালাকে কহিলাম, “উহাকে এ-সব কেন দিয়াছ।",
+   "mix_s": 306.2,
+   "real_pause": []
+  },
+  {
+   "take": "f01s014-t01",
+   "unit": "f01s014-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.18,
+   "need_s": 0.3,
+   "at_s": 12.36,
+   "text_end": " এইজন্য আমার স্ত্রীর মনে ভয় রহিয়া গেল।",
+   "mix_s": 651.8,
+   "real_pause": []
+  },
+  {
+   "take": "f01s016-t01",
+   "unit": "f01s016-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 14.53,
+   "text_end": "ং একজন পাহারাওয়ালার হাতে রক্তাক্ত ছোরা।",
+   "mix_s": 774.3,
+   "real_pause": []
+  },
+  {
+   "take": "f01s017-t01",
+   "unit": "f01s017-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.24,
+   "need_s": 0.3,
+   "at_s": 17.28,
+   "text_end": "...।",
+   "mix_s": 822.9,
+   "real_pause": []
+  },
+  {
+   "take": "f01s020-t01",
+   "unit": "f01s020-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 13.95,
+   "text_end": " হইতে কাঁদিয়া কাঁদিয়া বাজিয়া উঠিতেছে।",
+   "mix_s": 973.6,
+   "real_pause": []
+  },
+  {
+   "take": "f01s021-t01",
+   "unit": "f01s021-002",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.15,
+   "need_s": 0.3,
+   "at_s": 10.615,
+   "text_end": "আমি প্রথমে তাহাকে চিনিতে পারিলাম না।",
+   "mix_s": 1011.4,
+   "real_pause": []
+  },
+  {
+   "take": "f01s025-t01",
+   "unit": "f01s025-001",
+   "kind": "short_end_pause",
+   "mark": "।",
+   "pause_s": 0.16,
+   "need_s": 0.3,
+   "at_s": 3.87,
+   "text_end": "দেখিলাম, কাগজের উপর একটি ছোটো হাতের ছাপ।",
+   "mix_s": 1198.8,
+   "real_pause": []
+  }
+ ],
+ "cut_artefacts": 8,
+ "mid_phrase_long": [
+  {
+   "take": "f01s002-t01",
+   "unit": "f01s002-005",
+   "kind": "pause_without_punctuation",
+   "at_s": 32.84,
+   "pause_s": 0.62,
+   "near_text": "ো, ভোলা এত মিছিমিছি বকতে পারে!",
+   "mix_s": 76.9
+  },
+  {
+   "take": "f01s003-t01",
+   "unit": "f01s003-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 5.24,
+   "pause_s": 1.07,
+   "near_text": "না করিয়া হঠাৎ জিজ্ঞাসা করিয়া",
+   "mix_s": 86.5
+  },
+  {
+   "take": "f01s005-t01",
+   "unit": "f01s005-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 6.37,
+   "pause_s": 0.65,
+   "near_text": "ং আমাদের বাড়ির দিকে আসিতে লাগ",
+   "mix_s": 177.0
+  },
+  {
+   "take": "f01s006-t02",
+   "unit": "f01s006-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 24.91,
+   "pause_s": 0.96,
+   "near_text": "হাঁটুর কাছে সংলগ্ন হইয়া রহিল।",
+   "mix_s": 259.6
+  },
+  {
+   "take": "f01s012-t03",
+   "unit": "f01s012-011",
+   "kind": "pause_without_punctuation",
+   "at_s": 24.91,
+   "pause_s": 0.62,
+   "near_text": "্বদেশের গল্প করিত আর এই ছবি আম",
+   "mix_s": 564.2
+  },
+  {
+   "take": "f01s014-t03",
+   "unit": "f01s014-009",
+   "kind": "pause_without_punctuation",
+   "at_s": 14.09,
+   "pause_s": 0.7,
+   "near_text": "া লম্বা লোকটাকে দেখিলে বাস্তবি",
+   "mix_s": 696.9
+  },
+  {
+   "take": "f01s016-t01",
+   "unit": "f01s016-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 15.84,
+   "pause_s": 0.91,
+   "near_text": "আমি দ্বারের বাহিরে গিয়া পাহা",
+   "mix_s": 775.6
+  },
+  {
+   "take": "f01s016-t02",
+   "unit": "f01s016-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 3.56,
+   "pause_s": 0.63,
+   "near_text": "দংশ রহমতের কাছে শুনিয়া জানিলা",
+   "mix_s": 786.5
+  },
+  {
+   "take": "f01s016-t02",
+   "unit": "f01s016-005",
+   "kind": "pause_without_punctuation",
+   "at_s": 15.3,
+   "pause_s": 0.6,
+   "near_text": "া সে অস্বীকার করে এবং তাহাই লই",
+   "mix_s": 798.2
+  },
+  {
+   "take": "f01s020-t01",
+   "unit": "f01s020-002",
+   "kind": "pause_without_punctuation",
+   "at_s": 11.17,
+   "pause_s": 0.82,
+   "near_text": "য হইতে কাঁদিয়া কাঁদিয়া বাজিয",
+   "mix_s": 970.8
+  },
+  {
+   "take": "f01s021-t01",
+   "unit": "f01s021-002",
+   "kind": "pause_without_punctuation",
+   "at_s": 8.59,
+   "pause_s": 0.72,
+   "near_text": "প্রথমে তাহাকে চিনিতে পারিলাম ন",
+   "mix_s": 1009.4
+  },
+  {
+   "take": "f01s025-t02",
+   "unit": "f01s025-005",
+   "kind": "pause_without_punctuation",
+   "at_s": 5.1,
+   "pause_s": 0.87,
+   "near_text": "ি যে একজন বাঙালি সম্ভ্রান্তবংশ",
+   "mix_s": 1237.1
+  },
+  {
+   "take": "f01s025-t02",
+   "unit": "f01s025-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 14.68,
+   "pause_s": 1.19,
+   "near_text": "তাহার পর্বতগৃহবাসিনী ক্ষুদ্র ",
+   "mix_s": 1246.7
+  },
+  {
+   "take": "f01s025-t02",
+   "unit": "f01s025-007",
+   "kind": "pause_without_punctuation",
+   "at_s": 22.48,
+   "pause_s": 0.69,
+   "near_text": "ি তৎক্ষণাৎ তাঁহাকে অন্তপুর হইত",
+   "mix_s": 1254.5
+  },
+  {
+   "take": "f01s027-t01",
+   "unit": "f01s027-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 26.45,
+   "pause_s": 1.36,
+   "near_text": "সকালবেলায় শরতের স্নিগ্ধ রৌদ্",
+   "mix_s": 1334.1
+  },
+  {
+   "take": "f01s028-t01",
+   "unit": "f01s028-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 1.87,
+   "pause_s": 0.6,
+   "near_text": " একখানি নোট লইয়া তাহাকে দিলাম",
+   "mix_s": 1350.2
+  },
+  {
+   "take": "f01s028-t02",
+   "unit": "f01s028-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 11.62,
+   "pause_s": 0.78,
+   "near_text": "েরা অত্যন্ত অসন্তোষ প্রকাশ করি",
+   "mix_s": 1378.8
+  }
+ ],
+ "mid_phrase_breaths": 24,
+ "long_pauses": [
+  {
+   "take": "f01s020-t01",
+   "kind": "long_pause",
+   "at_s": 20.67,
+   "pause_s": 1.61,
+   "mix_s": 980.3
+  },
+  {
+   "take": "f01s025-t01",
+   "kind": "long_pause",
+   "at_s": 13.06,
+   "pause_s": 1.76,
+   "mix_s": 1208.0
+  },
+  {
+   "take": "f01s025-t01",
+   "kind": "long_pause",
+   "at_s": 31.57,
+   "pause_s": 1.64,
+   "mix_s": 1226.5
+  }
+ ],
+ "breaths": [
+  {
+   "take": "f01s001-t01",
+   "unit": "f01s001-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 16.19,
+   "pause_s": 0.41,
+   "near_text": "ক্ষণ সে জাগিয়া থাকে এক মুহূর্",
+   "mix_s": 21.6
+  },
+  {
+   "take": "f01s006-t02",
+   "unit": "f01s006-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 15.61,
+   "pause_s": 0.36,
+   "near_text": "ুলি ঝুলির মধ্য হইতে কিস্‌মিস খ",
+   "mix_s": 250.3
+  },
+  {
+   "take": "f01s007-t01",
+   "unit": "f01s007-002",
+   "kind": "pause_without_punctuation",
+   "at_s": 11.72,
+   "pause_s": 0.53,
+   "near_text": "বসিয়া অনর্গল কথা কহিয়া যাইতে",
+   "mix_s": 276.3
+  },
+  {
+   "take": "f01s007-t01",
+   "unit": "f01s007-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 17.16,
+   "pause_s": 0.46,
+   "near_text": "়া সহাস্যমুখে শুনিতেছে এবং মধ্",
+   "mix_s": 281.7
+  },
+  {
+   "take": "f01s007-t01",
+   "unit": "f01s007-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 24.25,
+   "pause_s": 0.36,
+   "near_text": "মিনির পঞ্চবর্ষীয় ",
+   "mix_s": 288.8
+  },
+  {
+   "take": "f01s009-t01",
+   "unit": "f01s009-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 8.26,
+   "pause_s": 0.42,
+   "near_text": "প্রায় প্রত্যহ আসিয়া পেস্তাবা",
+   "mix_s": 366.8
+  },
+  {
+   "take": "f01s009-t01",
+   "unit": "f01s009-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 37.41,
+   "pause_s": 0.37,
+   "near_text": "িন্দু যোগ করিয়া হাসিতে হাসিতে",
+   "mix_s": 396.0
+  },
+  {
+   "take": "f01s010-t01",
+   "unit": "f01s010-002",
+   "kind": "pause_without_punctuation",
+   "at_s": 22.59,
+   "pause_s": 0.35,
+   "near_text": " সরল হাস্য দেখিয়া আমারও বেশ ল",
+   "mix_s": 422.7
+  },
+  {
+   "take": "f01s011-t01",
+   "unit": "f01s011-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 32.68,
+   "pause_s": 0.46,
+   "near_text": " মোটা মুষ্টি আস্ফালন করিয়া বল",
+   "mix_s": 467.5
+  },
+  {
+   "take": "f01s012-t02",
+   "unit": "f01s012-007",
+   "kind": "pause_without_punctuation",
+   "at_s": 11.44,
+   "pause_s": 0.49,
+   "near_text": "দৃশ্য মনে উদয় হয় এবং একটা উল",
+   "mix_s": 515.2
+  },
+  {
+   "take": "f01s014-t02",
+   "unit": "f01s014-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 12.96,
+   "pause_s": 0.56,
+   "near_text": "ি ফিরিতে হয় কিন্তু তবু একবার ",
+   "mix_s": 673.3
+  },
+  {
+   "take": "f01s014-t03",
+   "unit": "f01s014-010",
+   "kind": "pause_without_punctuation",
+   "at_s": 30.49,
+   "pause_s": 0.38,
+   "near_text": "ী বন্ধুর মধ্যে পুরাতন সরল পরিহ",
+   "mix_s": 713.3
+  },
+  {
+   "take": "f01s015-t01",
+   "unit": "f01s015-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 19.23,
+   "pause_s": 0.59,
+   "near_text": " নীচে আমার পায়ের উপর আসিয়া প",
+   "mix_s": 739.9
+  },
+  {
+   "take": "f01s015-t01",
+   "unit": "f01s015-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 25.83,
+   "pause_s": 0.45,
+   "near_text": "বেলা বোধ করি আটটা হইবে",
+   "mix_s": 746.5
+  },
+  {
+   "take": "f01s016-t02",
+   "unit": "f01s016-005",
+   "kind": "pause_without_punctuation",
+   "at_s": 18.67,
+   "pause_s": 0.36,
+   "near_text": "া করিতে করিতে রহমত তাহাকে এক ছ",
+   "mix_s": 801.6
+  },
+  {
+   "take": "f01s018-t01",
+   "unit": "f01s018-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 14.51,
+   "pause_s": 0.4,
+   "near_text": "ের পর দিন কাটাইতাম তখন একজন স্",
+   "mix_s": 869.5
+  },
+  {
+   "take": "f01s018-t02",
+   "unit": "f01s018-004",
+   "kind": "pause_without_punctuation",
+   "at_s": 4.56,
+   "pause_s": 0.41,
+   "near_text": "ত লজ্জাজনক তাহা তাহার বাপকেও স",
+   "mix_s": 883.9
+  },
+  {
+   "take": "f01s018-t02",
+   "unit": "f01s018-008",
+   "kind": "pause_without_punctuation",
+   "at_s": 33.2,
+   "pause_s": 0.36,
+   "near_text": " সহিত একপ্রকার আড়ি করিয়াছি।",
+   "mix_s": 912.6
+  },
+  {
+   "take": "f01s022-t02",
+   "unit": "f01s022-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 35.92,
+   "pause_s": 0.38,
+   "near_text": "সে নিজের ঝুলিটি আর ছিল না।",
+   "mix_s": 1107.2
+  },
+  {
+   "take": "f01s023-t01",
+   "unit": "f01s023-006",
+   "kind": "pause_without_punctuation",
+   "at_s": 35.46,
+   "pause_s": 0.51,
+   "near_text": "র এবং কিঞ্চিৎ কিস্‌মিস বাদাম খ",
+   "mix_s": 1145.0
+  },
+  {
+   "take": "f01s024-t01",
+   "unit": "f01s024-001",
+   "kind": "pause_without_punctuation",
+   "at_s": 2.26,
+   "pause_s": 0.5,
+   "near_text": "ি লইয়া দাম দিতে উদ্যত হইলে সে",
+   "mix_s": 1149.7
+  },
+  {
+   "take": "f01s025-t01",
+   "unit": "f01s025-003",
+   "kind": "pause_without_punctuation",
+   "at_s": 19.93,
+   "pause_s": 0.43,
+   "near_text": "্রতি বৎসর কলিকাতার রাস্তায় মে",
+   "mix_s": 1214.8
+  },
+  {
+   "take": "f01s025-t02",
+   "unit": "f01s025-010",
+   "kind": "pause_without_punctuation",
+   "at_s": 37.51,
+   "pause_s": 0.48,
+   "near_text": "িনী মিনি সলজ্জভাবে আমার কাছে আ",
+   "mix_s": 1269.5
+  },
+  {
+   "take": "f01s027-t01",
+   "unit": "f01s027-002",
+   "kind": "pause_without_punctuation",
+   "at_s": 18.4,
+   "pause_s": 0.42,
+   "near_text": "াকে ঠিক পূর্বের মতো তেমনটি আর ",
+   "mix_s": 1326.1
+  }
+ ]
+}
