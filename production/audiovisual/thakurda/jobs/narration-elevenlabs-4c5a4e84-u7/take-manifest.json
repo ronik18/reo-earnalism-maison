@@ -1,0 +1,2126 @@
+{
+  "cast": {
+    "engine": "elevenlabs",
+    "gated": true,
+    "narrator_voice": "narrator",
+    "room_tone": {
+      "dbfs": -61.74,
+      "fade_ms": 10,
+      "measured_from": "the median floor of the takes' quiet frames (eav.eleven_import._floor_db)",
+      "method": "eav.narration_join.room_tone",
+      "smooth_ms": 0.5
+    },
+    "schema": "eav.cast/1",
+    "tone": {
+      "atmosphere": "wry, remorseful and tender",
+      "expressivity": "slightly expressive",
+      "pace": "moderate",
+      "rationale": "A first-person satire of a proud ruined zamindar and the narrator's cruel prank that turns, through the granddaughter's tears, into remorse, respect and a tender marriage proposal."
+    }
+  },
+  "cast_sha256": "6a73e5ae01f36da64f774e6761db7e096d55d2442b45c4508adfa2d31f3e4ad9",
+  "cast_voices_sha256": "841a73febb651431ba157bb682e8fcb0ffd97ebaae27e8d4e3c785b6257aa827",
+  "credits": 1573.0,
+  "engine": "elevenlabs",
+  "estimated_boundaries": [],
+  "files": {
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s001-005#0.wav": "2e0fb24cd0ad7692ac00493c044bc0e78028e07f7d8528b24e8053db37e55655",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s001-006#0.wav": "3c4001206455cdfe1aabf7e8b8964bc9ee72c847b8492c2a0d7c662bf509845a",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s001-007#0.wav": "bb7174d34114886379b2f5f27a651388e68f50313d102c97a099675fd2083fc9",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s007-002#0.wav": "add2ac45b57ca0b410860f4cd8ffdf071f589f242a10079eb150577ac6c9a8e1",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s007-003#0.wav": "f8cb039e3db08ab16b9db956e54d2c342382692d60d734b5299ffa2b20c493e9",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s007-004#0.wav": "49610374d96d5b1bfb3f80f5805b0878912619b3be1dfc5ac6a2dde24dcfddcc",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s011-003#0.wav": "701009542d884497ddeb782df1920f494566bea9807539f84e1c0bee370a1855",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s011-004#0.wav": "dcc2a420613136c2ab328f52a975a9c12061b5e79cfa4a306e2fac7982e09b27",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s011-005#0.wav": "9111658f5cce7385c59c3fa66646b94052963049940acf27c3551ef7f0b40623",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s011-006#0.wav": "b6ef31b0ac89cffdd95cf4b7190bbc018f3ecb1d50104da0814e60450824d72a",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s011-007#0.wav": "1baf985fb691246dbeabcedc37451ebf3d3c1510850368f66b028cfcc008e67b",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s012-002#0.wav": "0ff67387e1bd7cf8d8e8899187d35337224d41c1d98871f50650c699a3749b29",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s012-003#0.wav": "d83550b93ba29e7b17a2c132ff1aac860e2b14e12429c198ce68aa9dd2a2a7d7",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s012-004#0.wav": "7d4337ba5fba689e248ba245d1aaca226ab353e284753b4838d07e7ace73315e",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s013-004#0.wav": "c6622d1c7f165dd9da398e3b6509c8fa968527bec37f0ac0faa9b4d4e17fcab9",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s013-005#0.wav": "c2832babaa9660bf0ed730c80209b164ec150454c6320c57478f8a296e33a51e",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s013-006#0.wav": "8ef70d66c950387a6d6272f6c53395dffac84604a6b945ad9e923f00acbd8919",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s016-005#0.wav": "6823e78801ff0f03867ea00c1d1b98d7358be644ac65e6ec10e7909b77a59924",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s016-006#0.wav": "c99a32bf0fc71bc2eaad5a841be0f9cc7be9fed9426b34c68f25cd8a240ae6bf",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s016-007#0.wav": "91e7889c5823da4a60d9b9c5c7fc78544661b9fa4792af7bca1efafbe2160168",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s023-004#1.wav": "c473fa254aff81aa6ae437a548759fe77aa177d47901749c10859ddf4383d70d",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-001#0.wav": "3258b7283bd3cce8eddf4e4545795e0791a2782a541150061a1fdfaa9ac0ab2b",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-002#0.wav": "d4d75666f497f98ccac0732946c1e668a7ab665df40b0c6fb41469db3bef74cf",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-003#0.wav": "456f3f00fb235507298cf93f51d3994fbeb42f7588042a7181c0819d91fdf00e",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-004#0.wav": "d33ef6ac82cb9c980f6703fa31919350f1e303466413b23d003acfce2a37db1b",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-005#0.wav": "bac6f2560d6a2cb3230240349d01040bcc6f1524a7d8522a69b42e0b2c8a38ef",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-006#0.wav": "a358d8fefe1ea4e8f9c5cce73ca3b5944014b235db8528268c9dc908e7aa98ae",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s025-001#0.wav": "e15b93ead1eb9339e3324efd627b6e7964cd36e18364465e3bf6369a65beb0ee",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s025-002#0.wav": "affc09b6095a3ddcddfda88cf2fcd3a0d295185e1941ae3edfdebcc6738ea392",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s025-003#0.wav": "361e112429fc9a28c7520c1435c3372a79235974254d935037fc8fd1d11fedb0",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s001-t02.txt": "3a38d506920ce1ce6f4b8557628754d658d47b19c30392cdcaa432a082408729",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s007-t02.txt": "34700528da9f90bff1ce167b3dd01ac7a7574441508a7ede02c0299359ac7f2c",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s011-t02.txt": "7e87393c914516e03a1a7e2a09b6411e9bfc2f7b7d8a0f46303f0b99c09106cc",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s012-t02.txt": "a78832b5bb4a442f6ba1f4e5935b98ccd2c6d9701e49497c7925645589694b4e",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s013-t02.txt": "f43b06613ff737957ee1cffcbf6fea66ee4bd5692e02caf21f441f5ab1e14079",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s016-t02.txt": "bb5e0bfd08b2802c3a53a34aebe1349c5ac2fc65b66506f405c354dbf782b108",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s023-t03.txt": "6d7e2710b5a18de82e7b8ff9d461ea27f67e94fa7f3f0bfa61ef8e2d550eb057",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s024-t01.txt": "d9c0ca97e80567043ee924dd44cd6dfcc5d952c9e17c439a7abd200e1e145004",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s025-t01.txt": "5bc320de6ba9615f765533e44e28b432f781bf25c7350d8e8bed89cd060760f9",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s001-t02.mp3": "07036f154c2e2fc8c1ede1b6267025d6f7c627e778a0285d74daf7105a91ee42",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s007-t02.mp3": "2418747989e017ca30e12283ffeb2814212ece2b6fa1b513622cb45e2d249576",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s011-t02.mp3": "4f3b5e4eced61d1e6008f49d493b334ee4e2644328fbc631fd34ecc7ddc04e12",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s012-t02.mp3": "7e59132a8522c8a264b4061a1cb40d3268ed1b7efb066749e6c2b883ee527997",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s013-t02.mp3": "b0008e7c98d05317f166935aa9a52926ecef79bae909defc64c2156e561bbd37",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s016-t02.mp3": "241a6e71472068b180ee326146246d78728a1328ed800d91ca1266abcc53a7f5",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s023-t03.mp3": "ce4cce4e82669c26e4b4006ad26eee24a635d5c6107768fada31f23e96f3ec4f",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s024-t01.mp3": "59a2926d70cea9ac2124779391d0893be5c3dd974a15d74656ac3776f646dc71",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s025-t01.mp3": "65dd5fd100a150f88a6322e9495a572c8a70839acd61e85674ba0cdd42fad26f",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s001-t02.voicecheck.json": "e5b70349f68d5efd1b5a0d7342b7fbb70116c41b3cc284945f9d35444229d7ef",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s007-t02.voicecheck.json": "e3deb7f8ba5330a876dbc6f680e909bddbbcc7ddd8ea34f5500505d51aab3c1b",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s011-t02.voicecheck.json": "03311fced282f46348b738a84f56f0f7a79c52bb8871b499d826b4939ad7d2a9",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s012-t02.voicecheck.json": "1330670670f5f7631dd55680b9338e8ad17af8e4f065bde1421dfa5348b27354",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s013-t02.voicecheck.json": "012d9b0ab3717ceda2c4ccd3865d3d01181c873e908e2ff64be7b85bde089fc5",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s016-t02.voicecheck.json": "7c855ed2f015ad62fe629e6db092d99bd8bbd23973859e64c988370f3d84d7e6",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s023-t03.voicecheck.json": "4c27fab9c6a58a8550ea2cec1b8ed0e62edc1253412c7168d485ad04e0432517",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s024-t01.voicecheck.json": "6b5d7eeab6bf8d09d60fa4a906cbcca1e500f651e1aa1bd087e8c667cefe8c07",
+    "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s025-t01.voicecheck.json": "909584702144c312218647941976aece28fa019883e6cd3ea03064c9e2ff6e7a",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s001-005.wav": "2e0fb24cd0ad7692ac00493c044bc0e78028e07f7d8528b24e8053db37e55655",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s001-006.wav": "3c4001206455cdfe1aabf7e8b8964bc9ee72c847b8492c2a0d7c662bf509845a",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s001-007.wav": "bb7174d34114886379b2f5f27a651388e68f50313d102c97a099675fd2083fc9",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s007-002.wav": "add2ac45b57ca0b410860f4cd8ffdf071f589f242a10079eb150577ac6c9a8e1",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s007-003.wav": "f8cb039e3db08ab16b9db956e54d2c342382692d60d734b5299ffa2b20c493e9",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s007-004.wav": "49610374d96d5b1bfb3f80f5805b0878912619b3be1dfc5ac6a2dde24dcfddcc",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s011-003.wav": "701009542d884497ddeb782df1920f494566bea9807539f84e1c0bee370a1855",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s011-004.wav": "dcc2a420613136c2ab328f52a975a9c12061b5e79cfa4a306e2fac7982e09b27",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s011-005.wav": "9111658f5cce7385c59c3fa66646b94052963049940acf27c3551ef7f0b40623",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s011-006.wav": "b6ef31b0ac89cffdd95cf4b7190bbc018f3ecb1d50104da0814e60450824d72a",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s011-007.wav": "1baf985fb691246dbeabcedc37451ebf3d3c1510850368f66b028cfcc008e67b",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s012-002.wav": "0ff67387e1bd7cf8d8e8899187d35337224d41c1d98871f50650c699a3749b29",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s012-003.wav": "d83550b93ba29e7b17a2c132ff1aac860e2b14e12429c198ce68aa9dd2a2a7d7",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s012-004.wav": "7d4337ba5fba689e248ba245d1aaca226ab353e284753b4838d07e7ace73315e",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s013-004.wav": "c6622d1c7f165dd9da398e3b6509c8fa968527bec37f0ac0faa9b4d4e17fcab9",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s013-005.wav": "c2832babaa9660bf0ed730c80209b164ec150454c6320c57478f8a296e33a51e",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s013-006.wav": "8ef70d66c950387a6d6272f6c53395dffac84604a6b945ad9e923f00acbd8919",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s016-005.wav": "6823e78801ff0f03867ea00c1d1b98d7358be644ac65e6ec10e7909b77a59924",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s016-006.wav": "c99a32bf0fc71bc2eaad5a841be0f9cc7be9fed9426b34c68f25cd8a240ae6bf",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s016-007.wav": "91e7889c5823da4a60d9b9c5c7fc78544661b9fa4792af7bca1efafbe2160168",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s023-004.wav": "6a9868cbedb670f0ff5dd62c07f0a0e36cdfefcc20e08a33ed085f3639888c25",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-001.wav": "3258b7283bd3cce8eddf4e4545795e0791a2782a541150061a1fdfaa9ac0ab2b",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-002.wav": "d4d75666f497f98ccac0732946c1e668a7ab665df40b0c6fb41469db3bef74cf",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-003.wav": "456f3f00fb235507298cf93f51d3994fbeb42f7588042a7181c0819d91fdf00e",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-004.wav": "d33ef6ac82cb9c980f6703fa31919350f1e303466413b23d003acfce2a37db1b",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-005.wav": "bac6f2560d6a2cb3230240349d01040bcc6f1524a7d8522a69b42e0b2c8a38ef",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-006.wav": "a358d8fefe1ea4e8f9c5cce73ca3b5944014b235db8528268c9dc908e7aa98ae",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s025-001.wav": "e15b93ead1eb9339e3324efd627b6e7964cd36e18364465e3bf6369a65beb0ee",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s025-002.wav": "affc09b6095a3ddcddfda88cf2fcd3a0d295185e1941ae3edfdebcc6738ea392",
+    "narration/narration-elevenlabs-4c5a4e84-u7/f01s025-003.wav": "361e112429fc9a28c7520c1435c3372a79235974254d935037fc8fd1d11fedb0"
+  },
+  "frames": [],
+  "job_id": "narration-elevenlabs-4c5a4e84-u7",
+  "kind": "narration",
+  "method": "eav.take.slice_take+eav.passages.join_passages",
+  "model": "eleven_v3",
+  "redo": {
+    "source_job_id": "narration-elevenlabs-4c5a4e84",
+    "takes": [
+      "f01s001-t02",
+      "f01s007-t02",
+      "f01s011-t02",
+      "f01s012-t02",
+      "f01s013-t02",
+      "f01s016-t02",
+      "f01s023-t03",
+      "f01s024-t01",
+      "f01s025-t01"
+    ],
+    "unit_keys": [
+      "f01s001-005",
+      "f01s001-006",
+      "f01s001-007",
+      "f01s007-002",
+      "f01s007-003",
+      "f01s007-004",
+      "f01s011-003",
+      "f01s011-004",
+      "f01s011-005",
+      "f01s011-006",
+      "f01s011-007",
+      "f01s012-002",
+      "f01s012-003",
+      "f01s012-004",
+      "f01s013-004",
+      "f01s013-005",
+      "f01s013-006",
+      "f01s016-005",
+      "f01s016-006",
+      "f01s016-007",
+      "f01s023-004",
+      "f01s024-001",
+      "f01s024-002",
+      "f01s024-003",
+      "f01s024-004",
+      "f01s024-005",
+      "f01s024-006",
+      "f01s025-001",
+      "f01s025-002",
+      "f01s025-003"
+    ]
+  },
+  "replaced_takes": {
+    "f01s001-t02": [
+      "d33c5aa00fb5dd25895e8959903868fdac979a72ba26ad184ec9da7c6c34777b"
+    ],
+    "f01s007-t02": [
+      "3309532216558b09f0226b04fe0751f068832fbd7e0db7d88bdd5702f792b99a"
+    ],
+    "f01s011-t02": [
+      "c0c0e36e4f5da1175c2ece87e880b41fe53a44bc52325b0e2e4ce685502ba647"
+    ],
+    "f01s012-t02": [
+      "8374bec1f7bbd56498e137b28513895bc60de5089888e7942fdbdfdc1451d4c4"
+    ],
+    "f01s013-t02": [
+      "f1aed105a96afb2b378f65d7c36a2cba6e46cb6165def2fbeb254dd407a844bc"
+    ],
+    "f01s016-t02": [
+      "48e655a26af890c4308de9f7784285123df88e5f200f8d0e0aa39c604d99f399"
+    ],
+    "f01s023-t03": [
+      "402da541f948783af1c3a2ab771a028ef6fef3f6a15a333715acf8fa31e8d2cc"
+    ],
+    "f01s024-t01": [
+      "3330bcf793fd4712b8c828fa7da52b6c4051bd21ceb72f3e9c83bedefcde19db"
+    ],
+    "f01s025-t01": [
+      "d39a12e8ee35a802400a61669d95608fe07915cf792ad8b702a45eaee61f58c0"
+    ]
+  },
+  "roster_sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34",
+  "schema": "earnalism.audiovisual-take-import.v2",
+  "takes": [
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s001-t02.mp3",
+      "audio_sha256": "07036f154c2e2fc8c1ede1b6267025d6f7c627e778a0285d74daf7105a91ee42",
+      "boundaries": [
+        {
+          "after": "f01s001-005#0",
+          "at_s": 10.66,
+          "before": "f01s001-006#0",
+          "expected_s": 10.585,
+          "method": "silence",
+          "silence_s": [
+            10.28,
+            11.04
+          ]
+        },
+        {
+          "after": "f01s001-006#0",
+          "at_s": 15.24,
+          "before": "f01s001-007#0",
+          "expected_s": 15.7183,
+          "method": "silence",
+          "silence_s": [
+            14.95,
+            15.53
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 365,
+      "credits": 182.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "jvM63uOgUEsmy2YmqtJQ",
+        "generation_id": "cRQanKhoDxqFCUDh9qEc",
+        "generations_count": 1,
+        "ledger_key": "dfe13247f3a22d8ec238acbc8788a0cecffcab64216342f707ca83912784e580",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:14 Dec 2026 'Fix the other 11 কোন to কোনো too.' (after understanding the full line and context)",
+        "round": 2,
+        "session_id": "M7cdGPqtHGJdn3WuQTVm",
+        "speed": 1.0,
+        "spoken": {
+          "forms": [
+            {
+              "book": "কোন",
+              "spoken": "কোনো"
+            }
+          ],
+          "forms_sha256": "a50a13f8c7a7e3bfc80aab414ad5c288ea21f26a21a71ac5995c704e8d700f57",
+          "sent_chars": 365,
+          "sent_script_sha256": "09a57f19621ce22cfc0e4f405f3c3aa022552c4bdc62d7e09716203dd625fcc1"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1270080,
+      "scene": "f01s001",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s001-t02.txt",
+      "script_sha256": "3a38d506920ce1ce6f4b8557628754d658d47b19c30392cdcaa432a082408729",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s001-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s001-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s001-t02",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [
+          {
+            "code": "pitch_median",
+            "t_s": 27.5,
+            "value": -1.63
+          }
+        ],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s001-t02.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "no_breath",
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s007-t02.mp3",
+      "audio_sha256": "2418747989e017ca30e12283ffeb2814212ece2b6fa1b513622cb45e2d249576",
+      "boundaries": [
+        {
+          "after": "f01s007-002#0",
+          "at_s": 10.345,
+          "before": "f01s007-003#0",
+          "expected_s": 10.4897,
+          "method": "silence",
+          "silence_s": [
+            10.24,
+            10.45
+          ]
+        },
+        {
+          "after": "f01s007-003#0",
+          "at_s": 20.935,
+          "before": "f01s007-004#0",
+          "expected_s": 21.2331,
+          "method": "silence",
+          "silence_s": [
+            20.51,
+            21.36
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 361,
+      "credits": 180.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "qu2hNLMvWH19U9Lp0gN3",
+        "generation_id": "sg2Nb33EYSmGGax2sKKZ",
+        "generations_count": 1,
+        "ledger_key": "5d539531131c9885e71c17e31a034173415b24e3ed8d538319f150328e85e684",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:14 Dec 2026 'Fix the other 11 কোন to কোনো too.' (after understanding the full line and context)",
+        "round": 3,
+        "session_id": "arMFG0c4ZVxQiqm2yFuq",
+        "speed": 1.0,
+        "spoken": {
+          "forms": [
+            {
+              "book": "কোন",
+              "spoken": "কোনো"
+            }
+          ],
+          "forms_sha256": "8df52777ba4bec458d4845f76db6b52d8a36c2cb0a7005e1573523627fb4d4e1",
+          "sent_chars": 361,
+          "sent_script_sha256": "24b09feb7ca726d56abdcf9ba7d7ba37c353088899c3c131c8f3d87562fefe5b"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1305360,
+      "scene": "f01s007",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s007-t02.txt",
+      "script_sha256": "34700528da9f90bff1ce167b3dd01ac7a7574441508a7ede02c0299359ac7f2c",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s007-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s007-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s007-t02",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s007-t02.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s011-t02.mp3",
+      "audio_sha256": "4f3b5e4eced61d1e6008f49d493b334ee4e2644328fbc631fd34ecc7ddc04e12",
+      "boundaries": [
+        {
+          "after": "f01s011-003#0",
+          "at_s": 2.545,
+          "before": "f01s011-004#0",
+          "expected_s": 3.0355,
+          "method": "silence",
+          "silence_s": [
+            2.25,
+            2.84
+          ]
+        },
+        {
+          "after": "f01s011-004#0",
+          "at_s": 13.265,
+          "before": "f01s011-005#0",
+          "expected_s": 14.0414,
+          "method": "silence",
+          "silence_s": [
+            13.16,
+            13.37
+          ]
+        },
+        {
+          "after": "f01s011-005#0",
+          "at_s": 22.605,
+          "before": "f01s011-006#0",
+          "expected_s": 23.1982,
+          "method": "silence",
+          "silence_s": [
+            22.48,
+            22.73
+          ]
+        },
+        {
+          "after": "f01s011-006#0",
+          "at_s": 30.305,
+          "before": "f01s011-007#0",
+          "expected_s": 29.7137,
+          "method": "silence",
+          "silence_s": [
+            29.9,
+            30.71
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 514,
+      "credits": 257.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "KUyGX0SvLn8d2ZceqOOp",
+        "generation_id": "Kn4dQpZc4UuxSBIQeN02",
+        "generations_count": 1,
+        "ledger_key": "992fc83eca2614801bf825214a9b1f614af53a348721771319654cba96086f1d",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:14 Dec 2026 'Fix the other 11 কোন to কোনো too.' (after understanding the full line and context)",
+        "round": 6,
+        "session_id": "6MMWKG1S2LTpA9liMqon",
+        "speed": 1.0,
+        "spoken": {
+          "forms": [
+            {
+              "book": "গুরুতর",
+              "spoken": "গুরুতরো"
+            },
+            {
+              "book": "ভালবাসিয়া",
+              "spoken": "ভালোবাসিয়া"
+            },
+            {
+              "book": "কোন",
+              "spoken": "কোনো"
+            }
+          ],
+          "forms_sha256": "a34c9d4e415998259248203b96e2b63176ae1a6fcce88cc6abd611a2e9b10652",
+          "sent_chars": 514,
+          "sent_script_sha256": "ff381db3cba6f2847b84bd62b937b91576051d7e1caca760be94b25f9d9e119c"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1834560,
+      "scene": "f01s011",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s011-t02.txt",
+      "script_sha256": "7e87393c914516e03a1a7e2a09b6411e9bfc2f7b7d8a0f46303f0b99c09106cc",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s011-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s011-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s011-t02",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [
+          {
+            "code": "pitch_median",
+            "t_s": 29.5,
+            "value": 2.37
+          }
+        ],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s011-t02.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s012-t02.mp3",
+      "audio_sha256": "7e59132a8522c8a264b4061a1cb40d3268ed1b7efb066749e6c2b883ee527997",
+      "boundaries": [
+        {
+          "after": "f01s012-002#0",
+          "at_s": 7.735,
+          "before": "f01s012-003#0",
+          "expected_s": 7.9732,
+          "method": "silence",
+          "silence_s": [
+            7.35,
+            8.12
+          ]
+        },
+        {
+          "after": "f01s012-003#0",
+          "at_s": 16.44,
+          "before": "f01s012-004#0",
+          "expected_s": 16.7989,
+          "method": "silence",
+          "silence_s": [
+            16.08,
+            16.8
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 386,
+      "credits": 193.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "9YW9KAImRCP0ddVl5kXx",
+        "generation_id": "jTmJeHK1tKJVoMl3GnZp",
+        "generations_count": 1,
+        "ledger_key": "a983da472a7d5aa1f0d35d0ee6857c27e42439c5ed3d2757799c8366cd7e9ce3",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:14 Dec 2026 'Fix the other 11 কোন to কোনো too.' (after understanding the full line and context)",
+        "round": 2,
+        "session_id": "t7OqcQJk4hTz8Ws0GJFJ",
+        "speed": 1.0,
+        "spoken": {
+          "forms": [
+            {
+              "book": "কোন",
+              "spoken": "কোনো"
+            }
+          ],
+          "forms_sha256": "3593a79e2628bac46eea3e9ec1b2dabc4a4adc7ae8ddc85e5c6cfd0358c5276a",
+          "sent_chars": 386,
+          "sent_script_sha256": "03b4fbfdfbb98a6f8608b1645bc06823b0a1fe444823dafa772f37d43757238d"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1333584,
+      "scene": "f01s012",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s012-t02.txt",
+      "script_sha256": "a78832b5bb4a442f6ba1f4e5935b98ccd2c6d9701e49497c7925645589694b4e",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s012-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s012-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s012-t02",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [
+          {
+            "code": "brightness",
+            "t_s": 23.0,
+            "value": 2.22
+          }
+        ],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s012-t02.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s013-t02.mp3",
+      "audio_sha256": "b0008e7c98d05317f166935aa9a52926ecef79bae909defc64c2156e561bbd37",
+      "boundaries": [
+        {
+          "after": "f01s013-004#0",
+          "at_s": 10.145,
+          "before": "f01s013-005#0",
+          "expected_s": 9.9704,
+          "method": "silence",
+          "silence_s": [
+            9.91,
+            10.38
+          ]
+        },
+        {
+          "after": "f01s013-005#0",
+          "at_s": 17.61,
+          "before": "f01s013-006#0",
+          "expected_s": 17.9734,
+          "method": "silence",
+          "silence_s": [
+            17.28,
+            17.94
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 344,
+      "credits": 172.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "cPTH2UZHIcmvIOOxX0z5",
+        "generation_id": "hA2mBdSq6g1QZ1fZsavt",
+        "generations_count": 1,
+        "ledger_key": "976bf1c2f9f4cc85ae52a2942c85ba739d1065572d2ba39dcf9b72088ce5bde1",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:14 Dec 2026 'Fix the other 11 কোন to কোনো too.' (after understanding the full line and context)",
+        "round": 2,
+        "session_id": "EDqpmZ4zz2v9vYAhXzZB",
+        "speed": 1.0,
+        "spoken": {
+          "forms": [
+            {
+              "book": "কোন",
+              "spoken": "কোনো"
+            }
+          ],
+          "forms_sha256": "e1dd0a8917a2f8c65dd1b5d35a8f9aae0078b0bd3a949d39344d74024581ab27",
+          "sent_chars": 344,
+          "sent_script_sha256": "9cd717474a7df2671d1ca5d98c730a4ab3682d226a9f2b7012800baea44bf5b8"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1171296,
+      "scene": "f01s013",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s013-t02.txt",
+      "script_sha256": "f43b06613ff737957ee1cffcbf6fea66ee4bd5692e02caf21f441f5ab1e14079",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s013-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s013-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s013-t02",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s013-t02.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s016-t02.mp3",
+      "audio_sha256": "241a6e71472068b180ee326146246d78728a1328ed800d91ca1266abcc53a7f5",
+      "boundaries": [
+        {
+          "after": "f01s016-005#0",
+          "at_s": 2.1,
+          "before": "f01s016-006#0",
+          "expected_s": 2.1787,
+          "method": "silence",
+          "silence_s": [
+            1.54,
+            2.66
+          ]
+        },
+        {
+          "after": "f01s016-006#0",
+          "at_s": 12.695,
+          "before": "f01s016-007#0",
+          "expected_s": 12.5074,
+          "method": "silence",
+          "silence_s": [
+            12.42,
+            12.97
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 254,
+      "credits": 127.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "8GvdwMseQnCEf8OWv8ws",
+        "generation_id": "8L5ZCLtRMsElYeERKIty",
+        "generations_count": 1,
+        "ledger_key": "53e6f69b340cc4136ebf696a8cc06677954114843a90c28247c7d75daacffa88",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:14 Dec 2026 'Fix the other 11 কোন to কোনো too.' (after understanding the full line and context)",
+        "round": 4,
+        "session_id": "oVOgyQeNTlpmHuULosEj",
+        "speed": 1.0,
+        "spoken": {
+          "forms": [
+            {
+              "book": "কোন",
+              "spoken": "কোনো"
+            }
+          ],
+          "forms_sha256": "8dee613bd5fa24f6a77655c17cbec1d968f324d796aec942a2cfba3cf4dc0683",
+          "sent_chars": 254,
+          "sent_script_sha256": "0755a38a1dc7a4655bd84ced91245ee41cf2dde350dcdb289c32301d714945d4"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 822024,
+      "scene": "f01s016",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s016-t02.txt",
+      "script_sha256": "bb5e0bfd08b2802c3a53a34aebe1349c5ac2fc65b66506f405c354dbf782b108",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s016-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-006"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s016-007"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s016-t02",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [
+          {
+            "code": "pitch_median",
+            "t_s": 1.0,
+            "value": -3.68
+          },
+          {
+            "code": "brightness",
+            "t_s": 12.5,
+            "value": -2.01
+          }
+        ],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s016-t02.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s023-t03.mp3",
+      "audio_sha256": "ce4cce4e82669c26e4b4006ad26eee24a635d5c6107768fada31f23e96f3ec4f",
+      "boundaries": [],
+      "channels": 1,
+      "chars_billed": 83,
+      "credits": 41.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "KRWGuHNbHG58OERuRQnk",
+        "generation_id": "P35KcWNdKHTAtP46P8w6",
+        "generations_count": 1,
+        "ledger_key": "b6e23e58eaba4e4759310b2a41464bb5b7ebf7be7fe2ff1e881122c782ab0ee0",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:14 Dec 2026 'Fix the other 11 কোন to কোনো too.' (after understanding the full line and context)",
+        "round": 3,
+        "session_id": "BgBuk3DTDa62HHCkxOIc",
+        "speed": 1.0,
+        "spoken": {
+          "forms": [
+            {
+              "book": "জুটিল",
+              "spoken": "জুটিলো"
+            },
+            {
+              "book": "কোন",
+              "spoken": "কোনো"
+            }
+          ],
+          "forms_sha256": "b1b6a5476ca4f8b461a1c07313375c3fd026e1fe5f30d2f23241c5fbf1bfb92d",
+          "sent_chars": 83,
+          "sent_script_sha256": "d7b5f70753dab6dade51faed187c95993aa5354f4b1628172842a38b034231ec"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 338688,
+      "scene": "f01s023",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s023-t03.txt",
+      "script_sha256": "6d7e2710b5a18de82e7b8ff9d461ea27f67e94fa7f3f0bfa61ef8e2d550eb057",
+      "spans": [
+        {
+          "segment": 1,
+          "unit_key": "f01s023-004"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s023-t03",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s023-t03.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s024-t01.mp3",
+      "audio_sha256": "59a2926d70cea9ac2124779391d0893be5c3dd974a15d74656ac3776f646dc71",
+      "boundaries": [
+        {
+          "after": "f01s024-001#0",
+          "at_s": 2.175,
+          "before": "f01s024-002#0",
+          "expected_s": 2.6088,
+          "method": "silence",
+          "silence_s": [
+            1.98,
+            2.37
+          ]
+        },
+        {
+          "after": "f01s024-002#0",
+          "at_s": 17.52,
+          "before": "f01s024-003#0",
+          "expected_s": 17.5486,
+          "method": "silence",
+          "silence_s": [
+            17.19,
+            17.85
+          ]
+        },
+        {
+          "after": "f01s024-003#0",
+          "at_s": 32.745,
+          "before": "f01s024-004#0",
+          "expected_s": 32.4884,
+          "method": "silence",
+          "silence_s": [
+            31.96,
+            33.53
+          ]
+        },
+        {
+          "after": "f01s024-004#0",
+          "at_s": 35.84,
+          "before": "f01s024-005#0",
+          "expected_s": 35.7107,
+          "method": "silence",
+          "silence_s": [
+            35.52,
+            36.16
+          ]
+        },
+        {
+          "after": "f01s024-005#0",
+          "at_s": 40.76,
+          "before": "f01s024-006#0",
+          "expected_s": 40.7883,
+          "method": "silence",
+          "silence_s": [
+            40.14,
+            41.38
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 500,
+      "credits": 250.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "TaSWzlayrD3FXnXYNPVV",
+        "generation_id": "7MFjM41qmI5lCIL4nhRB",
+        "generations_count": 1,
+        "ledger_key": "b430b4ba832d5ad75edf078c5547bb464493193b6c96b7fce7ad2f50fe50a923",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:14 Dec 2026 'Fix the other 11 কোন to কোনো too.' (after understanding the full line and context)",
+        "round": 4,
+        "session_id": "MGFKYE3s9xoy3i4gDenD",
+        "speed": 1.0,
+        "spoken": {
+          "forms": [
+            {
+              "book": "পদাহত",
+              "spoken": "পদাহতো"
+            },
+            {
+              "book": "কখন",
+              "spoken": "কখনো"
+            },
+            {
+              "book": "কোন",
+              "spoken": "কোনো"
+            }
+          ],
+          "forms_sha256": "b0d5b7bd436810ca9b08df9738565f205b16b90165d9d5aa161f71eee60a443f",
+          "sent_chars": 500,
+          "sent_script_sha256": "acea59c5f8c22a796773132bfced1b8e1a61cf8c66b45d3586aa215236fb27fb"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1996848,
+      "scene": "f01s024",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s024-t01.txt",
+      "script_sha256": "d9c0ca97e80567043ee924dd44cd6dfcc5d952c9e17c439a7abd200e1e145004",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s024-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-003"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-004"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-005"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s024-006"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s024-t01",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [
+          {
+            "code": "brightness",
+            "t_s": 35.5,
+            "value": 2.47
+          }
+        ],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s024-t01.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": [
+          "tail"
+        ]
+      }
+    },
+    {
+      "audio": "jobs/narration-elevenlabs-4c5a4e84-u7/takes/f01s025-t01.mp3",
+      "audio_sha256": "65dd5fd100a150f88a6322e9495a572c8a70839acd61e85674ba0cdd42fad26f",
+      "boundaries": [
+        {
+          "after": "f01s025-001#0",
+          "at_s": 4.045,
+          "before": "f01s025-002#0",
+          "expected_s": 4.9217,
+          "method": "silence",
+          "silence_s": [
+            3.65,
+            4.44
+          ]
+        },
+        {
+          "after": "f01s025-002#0",
+          "at_s": 22.275,
+          "before": "f01s025-003#0",
+          "expected_s": 22.7353,
+          "method": "silence",
+          "silence_s": [
+            22.14,
+            22.41
+          ]
+        }
+      ],
+      "channels": 1,
+      "chars_billed": 343,
+      "credits": 171.0,
+      "estimated": [],
+      "generation": {
+        "flow_id": "f8tvzxlWZSDS5nY9t1WL",
+        "generation_id": "rIhQmoZy2V43rBnMa8El",
+        "generations_count": 1,
+        "ledger_key": "f696e157044f0c379591b49eb127c40812cd130f8d4b39c04f56a74b7349c4fa",
+        "model_id": "eleven_v3",
+        "reason": "redo:owner:14 Dec 2026 'Fix the other 11 কোন to কোনো too.' (after understanding the full line and context)",
+        "round": 2,
+        "session_id": "IyHnkR4CrJv6zC7s0v6Q",
+        "speed": 1.0,
+        "spoken": {
+          "forms": [
+            {
+              "book": "কোন",
+              "spoken": "কোনো"
+            }
+          ],
+          "forms_sha256": "c152aaf705b7731931d9a240e1d293a0d7a18d6cca1052ebc2d663435e99f934",
+          "sent_chars": 343,
+          "sent_script_sha256": "235fc15162cf8153a89a34d63ebee99e226a372fe5fea14a990e527623628d9d"
+        },
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+      },
+      "post": null,
+      "rate": 44100,
+      "role": "narrator",
+      "samples": 1287720,
+      "scene": "f01s025",
+      "script": "jobs/narration-elevenlabs-4c5a4e84-u7/scripts/f01s025-t01.txt",
+      "script_sha256": "5bc320de6ba9615f765533e44e28b432f781bf25c7350d8e8bed89cd060760f9",
+      "spans": [
+        {
+          "segment": 0,
+          "unit_key": "f01s025-001"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-002"
+        },
+        {
+          "segment": 0,
+          "unit_key": "f01s025-003"
+        }
+      ],
+      "speaker": null,
+      "take_id": "f01s025-t01",
+      "voice": "narrator",
+      "voicecheck": {
+        "failures": [],
+        "flags": [
+          {
+            "code": "pitch_median",
+            "t_s": 4.5,
+            "value": 1.56
+          }
+        ],
+        "not_run": [
+          "words"
+        ],
+        "pass": null,
+        "passed": true,
+        "path": "jobs/narration-elevenlabs-4c5a4e84-u7/voicecheck/f01s025-t01.voicecheck.json",
+        "ran": [
+          "duration",
+          "pitch_median",
+          "pitch_spread",
+          "monotone",
+          "no_breath",
+          "tail",
+          "brightness",
+          "jumps",
+          "clicks",
+          "digital_zero",
+          "clipping",
+          "silent"
+        ],
+        "warnings": []
+      }
+    }
+  ],
+  "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+  "target": "film-01",
+  "unit_grid": "eav.voice default sentence units, clause-split over MAX_UNIT_CHARS (the grid of cast.json and split-takes)",
+  "units": [
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s001-005#0.wav",
+          "piece_sha256": "2e0fb24cd0ad7692ac00493c044bc0e78028e07f7d8528b24e8053db37e55655",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s001-t02",
+          "text": "আমাদের নয়নজোড়ের বাবুরা পাড় ছিঁড়িয়া ফেলিয়া ঢাকাই কাপড় পরিতেন, কারণ পাড়ের কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "আমাদের নয়নজোড়ের বাবুরা পাড় ছিঁড়িয়া ফেলিয়া ঢাকাই কাপড় পরিতেন, কারণ পাড়ের কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত।",
+      "unit_key": "f01s001-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s001-005.wav",
+      "wav_sha256": "2e0fb24cd0ad7692ac00493c044bc0e78028e07f7d8528b24e8053db37e55655"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s001-006#0.wav",
+          "piece_sha256": "3c4001206455cdfe1aabf7e8b8964bc9ee72c847b8492c2a0d7c662bf509845a",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s001-t02",
+          "text": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন এবং কথিত আছে,",
+          "voice": "narrator"
+        }
+      ],
+      "text": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন এবং কথিত আছে,",
+      "unit_key": "f01s001-006",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s001-006.wav",
+      "wav_sha256": "3c4001206455cdfe1aabf7e8b8964bc9ee72c847b8492c2a0d7c662bf509845a"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s001-007#0.wav",
+          "piece_sha256": "bb7174d34114886379b2f5f27a651388e68f50313d102c97a099675fd2083fc9",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s001-t02",
+          "text": "একবার কোন উৎসব উপলক্ষে রাত্রিকে দিন করিবার প্রতিজ্ঞা করিয়া অসংখ্য দীপ জ্বালাইয়া সূর্য্যকিরণের অনুকরণে তাঁহারা সাঁচ্চা রূপার জরি উপর হইতে বর্ষণ করাইয়াছিলেন।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "একবার কোন উৎসব উপলক্ষে রাত্রিকে দিন করিবার প্রতিজ্ঞা করিয়া অসংখ্য দীপ জ্বালাইয়া সূর্য্যকিরণের অনুকরণে তাঁহারা সাঁচ্চা রূপার জরি উপর হইতে বর্ষণ করাইয়াছিলেন।",
+      "unit_key": "f01s001-007",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s001-007.wav",
+      "wav_sha256": "bb7174d34114886379b2f5f27a651388e68f50313d102c97a099675fd2083fc9"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s007-002#0.wav",
+          "piece_sha256": "add2ac45b57ca0b410860f4cd8ffdf071f589f242a10079eb150577ac6c9a8e1",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s007-t02",
+          "text": "তাঁহার বড় বড় জমিদারী ও বহুমূল্যের বিষয়সম্পত্তি লোপ পাইয়াছে, কিন্তু একটি বহুমূল্য গোলাপপাশ, আতরদান, একটি সোনার রেকাবী,",
+          "voice": "narrator"
+        }
+      ],
+      "text": "তাঁহার বড় বড় জমিদারী ও বহুমূল্যের বিষয়সম্পত্তি লোপ পাইয়াছে, কিন্তু একটি বহুমূল্য গোলাপপাশ, আতরদান, একটি সোনার রেকাবী,",
+      "unit_key": "f01s007-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s007-002.wav",
+      "wav_sha256": "add2ac45b57ca0b410860f4cd8ffdf071f589f242a10079eb150577ac6c9a8e1"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s007-003#0.wav",
+          "piece_sha256": "f8cb039e3db08ab16b9db956e54d2c342382692d60d734b5299ffa2b20c493e9",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s007-t02",
+          "text": "একটি রূপার আল্‌বোলা, একটি বহুমূল্য শাল ও সেকেলে জামাযোড়া ও পাগড়ী দারিদ্র্যের গ্রাস হইতে বহুচেষ্টায় তিনি রক্ষা করিয়াছিলেন।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "একটি রূপার আল্‌বোলা, একটি বহুমূল্য শাল ও সেকেলে জামাযোড়া ও পাগড়ী দারিদ্র্যের গ্রাস হইতে বহুচেষ্টায় তিনি রক্ষা করিয়াছিলেন।",
+      "unit_key": "f01s007-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s007-003.wav",
+      "wav_sha256": "f8cb039e3db08ab16b9db956e54d2c342382692d60d734b5299ffa2b20c493e9"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s007-004#0.wav",
+          "piece_sha256": "49610374d96d5b1bfb3f80f5805b0878912619b3be1dfc5ac6a2dde24dcfddcc",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s007-t02",
+          "text": "কোন একটা উপলক্ষ উপস্থিত হইলে এই গুলি বাহির হইত এবং নয়নজোড়ের জগদ্বিখ্যাত বাবুদের গৌরব রক্ষা হইত।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কোন একটা উপলক্ষ উপস্থিত হইলে এই গুলি বাহির হইত এবং নয়নজোড়ের জগদ্বিখ্যাত বাবুদের গৌরব রক্ষা হইত।",
+      "unit_key": "f01s007-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s007-004.wav",
+      "wav_sha256": "49610374d96d5b1bfb3f80f5805b0878912619b3be1dfc5ac6a2dde24dcfddcc"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s011-003#0.wav",
+          "piece_sha256": "701009542d884497ddeb782df1920f494566bea9807539f84e1c0bee370a1855",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t02",
+          "text": "কিন্তু আমার বিষম বিরক্তি বোধ হইত।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কিন্তু আমার বিষম বিরক্তি বোধ হইত।",
+      "unit_key": "f01s011-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s011-003.wav",
+      "wav_sha256": "701009542d884497ddeb782df1920f494566bea9807539f84e1c0bee370a1855"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s011-004#0.wav",
+          "piece_sha256": "dcc2a420613136c2ab328f52a975a9c12061b5e79cfa4a306e2fac7982e09b27",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t02",
+          "text": "অল্প বয়সে পরের নিরীহ গর্ব্বও দমন করিতে ইচ্ছা করে এবং সহস্র গুরুতর অপরাধের তুলনায় নির্ব্বুদ্ধিতাই সর্বাপেক্ষা অসহ্য বোধ হয়।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "অল্প বয়সে পরের নিরীহ গর্ব্বও দমন করিতে ইচ্ছা করে এবং সহস্র গুরুতর অপরাধের তুলনায় নির্ব্বুদ্ধিতাই সর্বাপেক্ষা অসহ্য বোধ হয়।",
+      "unit_key": "f01s011-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s011-004.wav",
+      "wav_sha256": "dcc2a420613136c2ab328f52a975a9c12061b5e79cfa4a306e2fac7982e09b27"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s011-005#0.wav",
+          "piece_sha256": "9111658f5cce7385c59c3fa66646b94052963049940acf27c3551ef7f0b40623",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t02",
+          "text": "কৈলাস বাবু ঠিক নির্ব্বোধ ছিলেন না, কাজে কর্ম্মে তাঁহার সহায়তা এবং পরামর্শ সকলেই প্রার্থনীয় জ্ঞান করিত।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কৈলাস বাবু ঠিক নির্ব্বোধ ছিলেন না, কাজে কর্ম্মে তাঁহার সহায়তা এবং পরামর্শ সকলেই প্রার্থনীয় জ্ঞান করিত।",
+      "unit_key": "f01s011-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s011-005.wav",
+      "wav_sha256": "9111658f5cce7385c59c3fa66646b94052963049940acf27c3551ef7f0b40623"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s011-006#0.wav",
+          "piece_sha256": "b6ef31b0ac89cffdd95cf4b7190bbc018f3ecb1d50104da0814e60450824d72a",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t02",
+          "text": "কিন্তু নয়নজোড়ের গৌরব প্রকাশ সম্বন্ধে তাঁহার কিছুমাত্র কাণ্ডজ্ঞান ছিল না!",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কিন্তু নয়নজোড়ের গৌরব প্রকাশ সম্বন্ধে তাঁহার কিছুমাত্র কাণ্ডজ্ঞান ছিল না!",
+      "unit_key": "f01s011-006",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s011-006.wav",
+      "wav_sha256": "b6ef31b0ac89cffdd95cf4b7190bbc018f3ecb1d50104da0814e60450824d72a"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "seam",
+        "ms": 787
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s011-007#0.wav",
+          "piece_sha256": "1baf985fb691246dbeabcedc37451ebf3d3c1510850368f66b028cfcc008e67b",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s011-t02",
+          "text": "সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি আপনার কথার পরিমাণ রক্ষা করিতে পারিতেন না।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি আপনার কথার পরিমাণ রক্ষা করিতে পারিতেন না।",
+      "unit_key": "f01s011-007",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s011-007.wav",
+      "wav_sha256": "1baf985fb691246dbeabcedc37451ebf3d3c1510850368f66b028cfcc008e67b"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s012-002#0.wav",
+          "piece_sha256": "0ff67387e1bd7cf8d8e8899187d35337224d41c1d98871f50650c699a3749b29",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s012-t02",
+          "text": "একটা পাখীকে সুবিধামত ডালের উপর বসিয়া থাকিতে দেখিলেই শিকারীর ইচ্ছা করে তাহাকে গুলি বসাইয়া দিতে,",
+          "voice": "narrator"
+        }
+      ],
+      "text": "একটা পাখীকে সুবিধামত ডালের উপর বসিয়া থাকিতে দেখিলেই শিকারীর ইচ্ছা করে তাহাকে গুলি বসাইয়া দিতে,",
+      "unit_key": "f01s012-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s012-002.wav",
+      "wav_sha256": "0ff67387e1bd7cf8d8e8899187d35337224d41c1d98871f50650c699a3749b29"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s012-003#0.wav",
+          "piece_sha256": "d83550b93ba29e7b17a2c132ff1aac860e2b14e12429c198ce68aa9dd2a2a7d7",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s012-t02",
+          "text": "পাহাড়ের গায়ে একটা প্রস্তর পতনোম্মুখ থাকিতে দেখিলেই বালকের ইচ্ছা করে এক লাথি মারিয়া তাহাকে গড়াইয়া ফেলিতে—",
+          "voice": "narrator"
+        }
+      ],
+      "text": "পাহাড়ের গায়ে একটা প্রস্তর পতনোম্মুখ থাকিতে দেখিলেই বালকের ইচ্ছা করে এক লাথি মারিয়া তাহাকে গড়াইয়া ফেলিতে—",
+      "unit_key": "f01s012-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s012-003.wav",
+      "wav_sha256": "d83550b93ba29e7b17a2c132ff1aac860e2b14e12429c198ce68aa9dd2a2a7d7"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "seam",
+        "ms": 1046
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s012-004#0.wav",
+          "piece_sha256": "7d4337ba5fba689e248ba245d1aaca226ab353e284753b4838d07e7ace73315e",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s012-t02",
+          "text": "যে জিনিষটা প্রতি মুহূর্ত্তে পড়ি পড়ি করিতেছে অথচ কোন একটা কিছুতে সংলগ্ন হইয়া আছে, তাহাকে ফেলিয়া দিলেই তবে যেন তাহার সম্পূর্ণতা সাধন এবং দর্শকের মনের তৃপ্তিলাভ হয়।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "যে জিনিষটা প্রতি মুহূর্ত্তে পড়ি পড়ি করিতেছে অথচ কোন একটা কিছুতে সংলগ্ন হইয়া আছে, তাহাকে ফেলিয়া দিলেই তবে যেন তাহার সম্পূর্ণতা সাধন এবং দর্শকের মনের তৃপ্তিলাভ হয়।",
+      "unit_key": "f01s012-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s012-004.wav",
+      "wav_sha256": "7d4337ba5fba689e248ba245d1aaca226ab353e284753b4838d07e7ace73315e"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s013-004#0.wav",
+          "piece_sha256": "c6622d1c7f165dd9da398e3b6509c8fa968527bec37f0ac0faa9b4d4e17fcab9",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s013-t02",
+          "text": "আমি বড়মানুষের ছেলে হইয়াও যথাকালে এম্‌, এ, পাস্‌ করিয়াছি, যৌবন সত্ত্বেও কোন প্রকার কুসংসর্গ কুৎসিত আমোদে যোগ দিই নাই,",
+          "voice": "narrator"
+        }
+      ],
+      "text": "আমি বড়মানুষের ছেলে হইয়াও যথাকালে এম্‌, এ, পাস্‌ করিয়াছি, যৌবন সত্ত্বেও কোন প্রকার কুসংসর্গ কুৎসিত আমোদে যোগ দিই নাই,",
+      "unit_key": "f01s013-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s013-004.wav",
+      "wav_sha256": "c6622d1c7f165dd9da398e3b6509c8fa968527bec37f0ac0faa9b4d4e17fcab9"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s013-005#0.wav",
+          "piece_sha256": "c2832babaa9660bf0ed730c80209b164ec150454c6320c57478f8a296e33a51e",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s013-t02",
+          "text": "এবং অভিভাবকের মৃত্যুর পরে স্বয়ং কর্ত্তা হইয়াও আমার স্বভাবের কোন প্রকার বিকৃতি উপস্থিত হয় নাই।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "এবং অভিভাবকের মৃত্যুর পরে স্বয়ং কর্ত্তা হইয়াও আমার স্বভাবের কোন প্রকার বিকৃতি উপস্থিত হয় নাই।",
+      "unit_key": "f01s013-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s013-005.wav",
+      "wav_sha256": "c2832babaa9660bf0ed730c80209b164ec150454c6320c57478f8a296e33a51e"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s013-006#0.wav",
+          "piece_sha256": "8ef70d66c950387a6d6272f6c53395dffac84604a6b945ad9e923f00acbd8919",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s013-t02",
+          "text": "তাহা ছাড়া চেহারাটা এমন যে, তাহাকে আমি নিজ মুখে সুশ্রী বলিলে অহঙ্কার হইতে পারে কিন্তু মিথ্যাবাদ হয় না।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "তাহা ছাড়া চেহারাটা এমন যে, তাহাকে আমি নিজ মুখে সুশ্রী বলিলে অহঙ্কার হইতে পারে কিন্তু মিথ্যাবাদ হয় না।",
+      "unit_key": "f01s013-006",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s013-006.wav",
+      "wav_sha256": "8ef70d66c950387a6d6272f6c53395dffac84604a6b945ad9e923f00acbd8919"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s016-005#0.wav",
+          "piece_sha256": "6823e78801ff0f03867ea00c1d1b98d7358be644ac65e6ec10e7909b77a59924",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s016-t02",
+          "text": "কিন্তু তিনি তাহা করিলেন না।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কিন্তু তিনি তাহা করিলেন না।",
+      "unit_key": "f01s016-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s016-005.wav",
+      "wav_sha256": "6823e78801ff0f03867ea00c1d1b98d7358be644ac65e6ec10e7909b77a59924"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s016-006#0.wav",
+          "piece_sha256": "c99a32bf0fc71bc2eaad5a841be0f9cc7be9fed9426b34c68f25cd8a240ae6bf",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s016-t02",
+          "text": "শুনিতে পাইলাম, আমার কোন বন্ধুকে তিনি বলিয়াছিলেন, নয়নজোড়ের বাবুরা কখনও কোন বিষয়ে অগ্রসর হইয়া কাহারও নিকটে প্রার্থনা করে নাই—",
+          "voice": "narrator"
+        }
+      ],
+      "text": "শুনিতে পাইলাম, আমার কোন বন্ধুকে তিনি বলিয়াছিলেন, নয়নজোড়ের বাবুরা কখনও কোন বিষয়ে অগ্রসর হইয়া কাহারও নিকটে প্রার্থনা করে নাই—",
+      "unit_key": "f01s016-006",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s016-006.wav",
+      "wav_sha256": "c99a32bf0fc71bc2eaad5a841be0f9cc7be9fed9426b34c68f25cd8a240ae6bf"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s016-007#0.wav",
+          "piece_sha256": "91e7889c5823da4a60d9b9c5c7fc78544661b9fa4792af7bca1efafbe2160168",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s016-t02",
+          "text": "কন্যা যদি চিরকুমারী হইয়া থাকে তথাপি সে কুলপ্রথা তিনি ভঙ্গ করিতে পারিবেন না।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কন্যা যদি চিরকুমারী হইয়া থাকে তথাপি সে কুলপ্রথা তিনি ভঙ্গ করিতে পারিবেন না।",
+      "unit_key": "f01s016-007",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s016-007.wav",
+      "wav_sha256": "91e7889c5823da4a60d9b9c5c7fc78544661b9fa4792af7bca1efafbe2160168"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "join": {
+        "crossfade_ms": 40,
+        "duration": 15.364,
+        "lead_in_s": null,
+        "offsets": [
+          0.0,
+          7.684
+        ],
+        "passages": 2,
+        "seams": [
+          {
+            "at": 7.482,
+            "length_s": 0.404
+          }
+        ],
+        "speech_end": 15.364,
+        "speech_start": 0.101,
+        "tail_s": null
+      },
+      "segment_gaps_ms": [
+        404
+      ],
+      "segments": [
+        {
+          "emotion": "anger",
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u6/pieces/f01s023-004#0.wav",
+          "piece_sha256": "e65b5d320640f0f74dc2094682a563a51aef463c9b8f0ff40b327ebaea2d4ca0",
+          "role": "character",
+          "speaker": "কুসুম",
+          "take_id": "f01s023-t02",
+          "text": "“আমার দাদামশায় তোমাদের কি করেছেন—কেন তোমরা তাঁকে ঠকাতে এসেচ—কেন এসেচ তোমরা”",
+          "voice": "female-1"
+        },
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s023-004#1.wav",
+          "piece_sha256": "c473fa254aff81aa6ae437a548759fe77aa177d47901749c10859ddf4383d70d",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s023-t03",
+          "text": "—অবশেষে আর কোন কথা জুটিল না—বাক্‌রুদ্ধ হইয়া মুখে কাপড় দিয়া কঁদিয়া উঠিল।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "“আমার দাদামশায় তোমাদের কি করেছেন—কেন তোমরা তাঁকে ঠকাতে এসেচ—কেন এসেচ তোমরা”—অবশেষে আর কোন কথা জুটিল না—বাক্‌রুদ্ধ হইয়া মুখে কাপড় দিয়া কঁদিয়া উঠিল।",
+      "unit_key": "f01s023-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s023-004.wav",
+      "wav_sha256": "6a9868cbedb670f0ff5dd62c07f0a0e36cdfefcc20e08a33ed085f3639888c25"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-001#0.wav",
+          "piece_sha256": "3258b7283bd3cce8eddf4e4545795e0791a2782a541150061a1fdfaa9ac0ab2b",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s024-t01",
+          "text": "কোথায় গেল আমার হাস্যাবেগ!",
+          "voice": "narrator"
+        }
+      ],
+      "text": "কোথায় গেল আমার হাস্যাবেগ!",
+      "unit_key": "f01s024-001",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-001.wav",
+      "wav_sha256": "3258b7283bd3cce8eddf4e4545795e0791a2782a541150061a1fdfaa9ac0ab2b"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-002#0.wav",
+          "piece_sha256": "d4d75666f497f98ccac0732946c1e668a7ab665df40b0c6fb41469db3bef74cf",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s024-t01",
+          "text": "আমি যে কাজটি করিয়াছি তাহার মধ্যে কৌতুক ছাড়া আর যে কিছু ছিল এতক্ষণ তাহা আমার মাথায় আসে নাই—হঠাৎ দেখিলাম অত্যন্ত কোমল স্থানে অত্যন্ত কঠিন আঘাত করিয়াছি;",
+          "voice": "narrator"
+        }
+      ],
+      "text": "আমি যে কাজটি করিয়াছি তাহার মধ্যে কৌতুক ছাড়া আর যে কিছু ছিল এতক্ষণ তাহা আমার মাথায় আসে নাই—হঠাৎ দেখিলাম অত্যন্ত কোমল স্থানে অত্যন্ত কঠিন আঘাত করিয়াছি;",
+      "unit_key": "f01s024-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-002.wav",
+      "wav_sha256": "d4d75666f497f98ccac0732946c1e668a7ab665df40b0c6fb41469db3bef74cf"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-003#0.wav",
+          "piece_sha256": "456f3f00fb235507298cf93f51d3994fbeb42f7588042a7181c0819d91fdf00e",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s024-t01",
+          "text": "হঠাৎ আমার কৃত কার্য্যের বীভৎস নিষ্ঠুরতা আমার সম্মুখে দেদীপ্যমান হইয়া উঠিল—লজ্জায় এবং অনুতাপে পদাহত কুক্কুরের ন্যায় ঘর হইতে নিঃশব্দে বাহির হইয়া গেলাম।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "হঠাৎ আমার কৃত কার্য্যের বীভৎস নিষ্ঠুরতা আমার সম্মুখে দেদীপ্যমান হইয়া উঠিল—লজ্জায় এবং অনুতাপে পদাহত কুক্কুরের ন্যায় ঘর হইতে নিঃশব্দে বাহির হইয়া গেলাম।",
+      "unit_key": "f01s024-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-003.wav",
+      "wav_sha256": "456f3f00fb235507298cf93f51d3994fbeb42f7588042a7181c0819d91fdf00e"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-004#0.wav",
+          "piece_sha256": "d33ef6ac82cb9c980f6703fa31919350f1e303466413b23d003acfce2a37db1b",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s024-t01",
+          "text": "বৃদ্ধ আমার কাছে কি দোষ করিয়াছিল?",
+          "voice": "narrator"
+        }
+      ],
+      "text": "বৃদ্ধ আমার কাছে কি দোষ করিয়াছিল?",
+      "unit_key": "f01s024-004",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-004.wav",
+      "wav_sha256": "d33ef6ac82cb9c980f6703fa31919350f1e303466413b23d003acfce2a37db1b"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-005#0.wav",
+          "piece_sha256": "bac6f2560d6a2cb3230240349d01040bcc6f1524a7d8522a69b42e0b2c8a38ef",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s024-t01",
+          "text": "তাহার নিরীহ অহঙ্কার ত কখন কোন প্রাণীকে আঘাত করে নাই।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "তাহার নিরীহ অহঙ্কার ত কখন কোন প্রাণীকে আঘাত করে নাই।",
+      "unit_key": "f01s024-005",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-005.wav",
+      "wav_sha256": "bac6f2560d6a2cb3230240349d01040bcc6f1524a7d8522a69b42e0b2c8a38ef"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "scene",
+        "ms": 1200
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s024-006#0.wav",
+          "piece_sha256": "a358d8fefe1ea4e8f9c5cce73ca3b5944014b235db8528268c9dc908e7aa98ae",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s024-t01",
+          "text": "আমার অহঙ্কার কেন এমন হিংস্রমুর্ত্তি ধারণ করিল?",
+          "voice": "narrator"
+        }
+      ],
+      "text": "আমার অহঙ্কার কেন এমন হিংস্রমুর্ত্তি ধারণ করিল?",
+      "unit_key": "f01s024-006",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s024-006.wav",
+      "wav_sha256": "a358d8fefe1ea4e8f9c5cce73ca3b5944014b235db8528268c9dc908e7aa98ae"
+    },
+    {
+      "edges": {
+        "head": true,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s025-001#0.wav",
+          "piece_sha256": "e15b93ead1eb9339e3324efd627b6e7964cd36e18364465e3bf6369a65beb0ee",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s025-t01",
+          "text": "তাহা ছাড়া আর একটি বিষয়ে আজ হঠাৎ দৃষ্টি খুলিয়া গেল।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "তাহা ছাড়া আর একটি বিষয়ে আজ হঠাৎ দৃষ্টি খুলিয়া গেল।",
+      "unit_key": "f01s025-001",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s025-001.wav",
+      "wav_sha256": "e15b93ead1eb9339e3324efd627b6e7964cd36e18364465e3bf6369a65beb0ee"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": false
+      },
+      "gap_after": {
+        "kind": "take",
+        "ms": 0
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s025-002#0.wav",
+          "piece_sha256": "affc09b6095a3ddcddfda88cf2fcd3a0d295185e1941ae3edfdebcc6738ea392",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s025-t01",
+          "text": "এতদিন আমি কুসুমমণিকে, কোন অবিবাহিত পাত্রের প্রসন্ন দৃষ্টিপাতের প্রতীক্ষায় সংরক্ষিত পণ্য-পদার্থের মত দেখিতাম—ভাবিতাম, আমি পছন্দ করি নাই বলিয়া ও পড়িয়া আছে, দৈবাৎ যাহার পছন্দ হইবে ও তাহারই হইবে।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "এতদিন আমি কুসুমমণিকে, কোন অবিবাহিত পাত্রের প্রসন্ন দৃষ্টিপাতের প্রতীক্ষায় সংরক্ষিত পণ্য-পদার্থের মত দেখিতাম—ভাবিতাম, আমি পছন্দ করি নাই বলিয়া ও পড়িয়া আছে, দৈবাৎ যাহার পছন্দ হইবে ও তাহারই হইবে।",
+      "unit_key": "f01s025-002",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s025-002.wav",
+      "wav_sha256": "affc09b6095a3ddcddfda88cf2fcd3a0d295185e1941ae3edfdebcc6738ea392"
+    },
+    {
+      "edges": {
+        "head": false,
+        "tail": true
+      },
+      "gap_after": {
+        "kind": "seam",
+        "ms": 950
+      },
+      "segment_gaps_ms": [],
+      "segments": [
+        {
+          "piece": "jobs/narration-elevenlabs-4c5a4e84-u7/pieces/f01s025-003#0.wav",
+          "piece_sha256": "361e112429fc9a28c7520c1435c3372a79235974254d935037fc8fd1d11fedb0",
+          "role": "narrator",
+          "speaker": null,
+          "take_id": "f01s025-t01",
+          "text": "আজ দেখিলাম এই গৃহকোণে, ঐ বালিকামূর্ত্তির অন্তরালে একটি মানব হৃদয় আছে।",
+          "voice": "narrator"
+        }
+      ],
+      "text": "আজ দেখিলাম এই গৃহকোণে, ঐ বালিকামূর্ত্তির অন্তরালে একটি মানব হৃদয় আছে।",
+      "unit_key": "f01s025-003",
+      "voice": "narrator",
+      "wav": "narration/narration-elevenlabs-4c5a4e84-u7/f01s025-003.wav",
+      "wav_sha256": "361e112429fc9a28c7520c1435c3372a79235974254d935037fc8fd1d11fedb0"
+    }
+  ],
+  "voice_style": null,
+  "voices": {
+    "female-1": {
+      "settings": {},
+      "voice_id": "bAflOx3qWJ0dSskWpOUH",
+      "voice_name": "Israt - Female Bangla Storyteller"
+    },
+    "male-1": {
+      "settings": {},
+      "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+      "voice_name": "Rahat"
+    },
+    "male-2": {
+      "settings": {},
+      "voice_id": "713Bv3p3NNV0DJn7YgBo",
+      "voice_name": "VALF - Natural Bengali Story Narrator"
+    },
+    "narrator": {
+      "settings": {},
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "voice_name": "Subhajit – Grounded Bengali Storyteller"
+    }
+  }
+}

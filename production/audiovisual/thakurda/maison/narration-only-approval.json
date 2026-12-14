@@ -1,114 +1,138 @@
 {
- "schema": "earnalism.narration-only-approval.v2",
- "edition_slug": "thakurda",
- "jobs": [
-  {
-   "job_id": "narration-elevenlabs-4c5a4e84",
-   "takes_set_sha256": "16e458e53ce33417a1518e8d389c003f494e2230cac16aec39755f3e70d3e986",
-   "score": 81.8
-  }
- ],
- "engine": "elevenlabs",
- "voices": {
-  "female-1": "bAflOx3qWJ0dSskWpOUH",
-  "male-1": "2jEx4hVYePE2ZcBrZfqj",
-  "male-2": "713Bv3p3NNV0DJn7YgBo",
-  "narrator": "j5PhP1QJv2DvlhRv3mEv"
- },
- "score_bed": {
-  "route": "ace-step:music-8e657e0c",
-  "score_sha256": {
-   "56704ee3-26a0-4fce-8770-29e0b0d76069": "289420e210d9123e18ab2f311398d5b9d9454cab3c0883b5d70c2965d1698e35"
-  }
- },
- "frames": {
-  "title": "8a7e9a50b27bd692b6fa5ed3c859d542716a2447a0ea6f0b3d5e947262f32c02",
-  "author": "0f97258ace714d5d1da3e90edfb4888489809de6205a726efa8cce7a7d97c533",
-  "closing": "3baeae467612eae746560700d4bc2de5f517c13f9d7da8bdafab75a2d089436c"
- },
- "owner_listen": {
-  "listened_in_full": true,
-  "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points. (3) owner chat, 13 Dec 2026: the changed scene 8 take f01s008-t01 (গুরুতর spoken গুরুতরো, ElevenLabs batch 15, redo u5) as before-and-after clips; every other take is unchanged from the 12 Dec set. (4) owner chat, 14 Dec 2026: the fourteen changed takes of redo u6 as listen files in review/owner-listen-20261214k: ten ভাল spoken ভালো (f01s005-t03, f01s008-t02, f01s009-t04, f01s010-t06, f01s010-t09, f01s011-t02 also গুরুতরো, f01s015-t02, f01s016-t01, f01s017-t01, f01s018-t04; one file in index order), f01s023-t02 এসেচ spoken এসেছো, f01s023-t03 জুটিল spoken জুটিলো, f01s024-t01 পদাহত/কখন spoken পদাহতো/কখনো, f01s027-t02 কোন spoken কোনো; captions and edition text unchanged; every other take is unchanged from the 13 Dec set.",
-  "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
-  "changed_takes_listen": "production/audiovisual/thakurda/review/owner-listen-20261212c",
-  "changed_takes_listen_20261213": "production/audiovisual/thakurda/review/owner-listen-20261213 (f01s008-before-gurutor.mp3 sha256 1a032acb9a33, f01s008-after-gurutoro.mp3 sha256 91c3d220d4bd)",
-  "changed_takes_listen_20261214": "review/owner-listen-20261214k (thakurda-k-bhalo-listen.mp3 sha256 2105ec1e54fd, thakurda-k-esecho-f01s023.mp3 sha256 29a00d55745d, thakurda-k-jutilo-f01s023.mp3 sha256 402da541f948, thakurda-k-kono-f01s027-t02.mp3 sha256 b96c61697e33, thakurda-k-padahato-kokhono-f01s024.mp3 sha256 3330bcf793fd)"
- },
- "narration_approval": {
-  "quote": "I approve the 14 narration takes.",
-  "recorded_in": "docs/OWNER_TASKS.md",
-  "scope": "film-01 version k: the fourteen pronunciation takes of redo u6 (owner items of 13-14 Dec 2026)"
- },
- "by": "owner (Earnalism)",
- "at": "2026-12-14",
- "release_decision": {
-  "quote": "Quiet bed throughout",
-  "option": "ElevenLabs narration plan answers, 30 Nov 2026: the before-film audiobook with a continuous ducked score under the narration. This record releases nothing: bundling, clearance, staging and publishing each stay on the owner's word.",
-  "recorded_in": "docs/OWNER_TASKS.md"
- },
- "history": [
-  {
-   "jobs": [
+  "schema": "earnalism.narration-only-approval.v2",
+  "edition_slug": "thakurda",
+  "jobs": [
     {
-     "job_id": "narration-elevenlabs-4c5a4e84",
-     "takes_set_sha256": "15c31643cf452c29d231b281f4948724892819606794a2c64255381b39c8f95d",
-     "score": 86.0
+      "job_id": "narration-elevenlabs-4c5a4e84",
+      "takes_set_sha256": "b9e623887046244849613d4ded44f766151af1bd55c42fd6de9773f06167c2db",
+      "score": 81.1
     }
-   ],
-   "owner_listen": {
+  ],
+  "engine": "elevenlabs",
+  "voices": {
+    "female-1": "bAflOx3qWJ0dSskWpOUH",
+    "male-1": "2jEx4hVYePE2ZcBrZfqj",
+    "male-2": "713Bv3p3NNV0DJn7YgBo",
+    "narrator": "j5PhP1QJv2DvlhRv3mEv"
+  },
+  "score_bed": {
+    "route": "ace-step:music-8e657e0c",
+    "score_sha256": {
+      "56704ee3-26a0-4fce-8770-29e0b0d76069": "289420e210d9123e18ab2f311398d5b9d9454cab3c0883b5d70c2965d1698e35"
+    }
+  },
+  "frames": {
+    "title": "8a7e9a50b27bd692b6fa5ed3c859d542716a2447a0ea6f0b3d5e947262f32c02",
+    "author": "0f97258ace714d5d1da3e90edfb4888489809de6205a726efa8cce7a7d97c533",
+    "closing": "3baeae467612eae746560700d4bc2de5f517c13f9d7da8bdafab75a2d089436c"
+  },
+  "owner_listen": {
     "listened_in_full": true,
-    "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points. (3) owner chat, 13 Dec 2026: the changed scene 8 take f01s008-t01 (গুরুতর spoken গুরুতরো, ElevenLabs batch 15, redo u5) as before-and-after clips; every other take is unchanged from the 12 Dec set.",
+    "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points. (3) owner chat, 13 Dec 2026: the changed scene 8 take f01s008-t01 (গুরুতর spoken গুরুতরো, ElevenLabs batch 15, redo u5) as before-and-after clips; every other take is unchanged from the 12 Dec set. (4) owner chat, 14 Dec 2026: the fourteen changed takes of redo u6 as listen files in review/owner-listen-20261214k: ten ভাল spoken ভালো (f01s005-t03, f01s008-t02, f01s009-t04, f01s010-t06, f01s010-t09, f01s011-t02 also গুরুতরো, f01s015-t02, f01s016-t01, f01s017-t01, f01s018-t04; one file in index order), f01s023-t02 এসেচ spoken এসেছো, f01s023-t03 জুটিল spoken জুটিলো, f01s024-t01 পদাহত/কখন spoken পদাহতো/কখনো, f01s027-t02 কোন spoken কোনো; captions and edition text unchanged; every other take is unchanged from the 13 Dec set. (5) owner chat, 14 Dec 2026: the nine changed takes of redo u7 as listen files in review/owner-listen-20261214kono (all-nine-kono.mp3, one file in index order): every bare কোন, read in its full sentence as the indefinite some/any, spoken কোনো in f01s001-t02, f01s007-t02, f01s011-t02, f01s012-t02, f01s013-t02 (twice), f01s016-t02 (twice), f01s023-t03, f01s024-t01, f01s025-t01; the earlier fixes গুরুতরো, ভালোবাসিয়া, জুটিলো, পদাহতো, কখনো kept; captions and edition text unchanged; every other take is unchanged from the u6 set.",
     "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
     "changed_takes_listen": "production/audiovisual/thakurda/review/owner-listen-20261212c",
-    "changed_takes_listen_20261213": "production/audiovisual/thakurda/review/owner-listen-20261213 (f01s008-before-gurutor.mp3 sha256 1a032acb9a33, f01s008-after-gurutoro.mp3 sha256 91c3d220d4bd)"
-   },
-   "narration_approval": {
-    "quote": "All approved. Do the needful.",
-    "recorded_in": "docs/OWNER_TASKS.md",
-    "scope": "film-01 version j: the scene 8 গুরুতরো take (redo u5), owner pronunciation item of 13 Dec 2026"
-   },
-   "at": "2026-12-13"
+    "changed_takes_listen_20261213": "production/audiovisual/thakurda/review/owner-listen-20261213 (f01s008-before-gurutor.mp3 sha256 1a032acb9a33, f01s008-after-gurutoro.mp3 sha256 91c3d220d4bd)",
+    "changed_takes_listen_20261214": "review/owner-listen-20261214k (thakurda-k-bhalo-listen.mp3 sha256 2105ec1e54fd, thakurda-k-esecho-f01s023.mp3 sha256 29a00d55745d, thakurda-k-jutilo-f01s023.mp3 sha256 402da541f948, thakurda-k-kono-f01s027-t02.mp3 sha256 b96c61697e33, thakurda-k-padahato-kokhono-f01s024.mp3 sha256 3330bcf793fd)",
+    "changed_takes_listen_20261214kono": "review/owner-listen-20261214kono (all-nine-kono.mp3 sha256 d0fe32f24f3a)"
   },
-  {
-   "jobs": [
-    {
-     "job_id": "narration-elevenlabs-4c5a4e84",
-     "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
-     "score": 74.1
-    }
-   ],
-   "owner_listen": {
-    "listened_in_full": true,
-    "review_item": "owner chat, 2 Dec 2026: the themed scored review mix was sent to the owner as a file and approved",
-    "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85"
-   },
-   "narration_approval": {
-    "quote": "Themed mix approved, build the bundle.",
+  "narration_approval": {
+    "quote": "I approve the nine কোনো retakes..",
+    "recorded_in": "docs/OWNER_TASKS.md",
+    "scope": "film-01 version k: the nine কোনো takes of redo u7 (owner items of 14 Dec 2026: 'Fix the other 11 কোন to কোনো too.' / 'After understanding the meaning of the full line and context.')"
+  },
+  "by": "owner (Earnalism)",
+  "at": "2026-12-14",
+  "release_decision": {
+    "quote": "Quiet bed throughout",
+    "option": "ElevenLabs narration plan answers, 30 Nov 2026: the before-film audiobook with a continuous ducked score under the narration. This record releases nothing: bundling, clearance, staging and publishing each stay on the owner's word.",
     "recorded_in": "docs/OWNER_TASKS.md"
-   },
-   "at": "2026-12-02"
   },
-  {
-   "jobs": [
+  "history": [
     {
-     "job_id": "narration-elevenlabs-4c5a4e84",
-     "takes_set_sha256": "293c6fb0d4593272af34a839dbe0fb2f44700d94555d05adab6adee29a6c5c22",
-     "score": 86.0
+      "jobs": [
+        {
+          "job_id": "narration-elevenlabs-4c5a4e84",
+          "takes_set_sha256": "16e458e53ce33417a1518e8d389c003f494e2230cac16aec39755f3e70d3e986",
+          "score": 81.8
+        }
+      ],
+      "owner_listen": {
+        "listened_in_full": true,
+        "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points. (3) owner chat, 13 Dec 2026: the changed scene 8 take f01s008-t01 (গুরুতর spoken গুরুতরো, ElevenLabs batch 15, redo u5) as before-and-after clips; every other take is unchanged from the 12 Dec set. (4) owner chat, 14 Dec 2026: the fourteen changed takes of redo u6 as listen files in review/owner-listen-20261214k: ten ভাল spoken ভালো (f01s005-t03, f01s008-t02, f01s009-t04, f01s010-t06, f01s010-t09, f01s011-t02 also গুরুতরো, f01s015-t02, f01s016-t01, f01s017-t01, f01s018-t04; one file in index order), f01s023-t02 এসেচ spoken এসেছো, f01s023-t03 জুটিল spoken জুটিলো, f01s024-t01 পদাহত/কখন spoken পদাহতো/কখনো, f01s027-t02 কোন spoken কোনো; captions and edition text unchanged; every other take is unchanged from the 13 Dec set.",
+        "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
+        "changed_takes_listen": "production/audiovisual/thakurda/review/owner-listen-20261212c",
+        "changed_takes_listen_20261213": "production/audiovisual/thakurda/review/owner-listen-20261213 (f01s008-before-gurutor.mp3 sha256 1a032acb9a33, f01s008-after-gurutoro.mp3 sha256 91c3d220d4bd)",
+        "changed_takes_listen_20261214": "review/owner-listen-20261214k (thakurda-k-bhalo-listen.mp3 sha256 2105ec1e54fd, thakurda-k-esecho-f01s023.mp3 sha256 29a00d55745d, thakurda-k-jutilo-f01s023.mp3 sha256 402da541f948, thakurda-k-kono-f01s027-t02.mp3 sha256 b96c61697e33, thakurda-k-padahato-kokhono-f01s024.mp3 sha256 3330bcf793fd)"
+      },
+      "narration_approval": {
+        "quote": "I approve the 14 narration takes.",
+        "recorded_in": "docs/OWNER_TASKS.md",
+        "scope": "film-01 version k: the fourteen pronunciation takes of redo u6 (owner items of 13-14 Dec 2026)"
+      },
+      "at": "2026-12-14"
+    },
+    {
+      "jobs": [
+        {
+          "job_id": "narration-elevenlabs-4c5a4e84",
+          "takes_set_sha256": "15c31643cf452c29d231b281f4948724892819606794a2c64255381b39c8f95d",
+          "score": 86.0
+        }
+      ],
+      "owner_listen": {
+        "listened_in_full": true,
+        "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points. (3) owner chat, 13 Dec 2026: the changed scene 8 take f01s008-t01 (গুরুতর spoken গুরুতরো, ElevenLabs batch 15, redo u5) as before-and-after clips; every other take is unchanged from the 12 Dec set.",
+        "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
+        "changed_takes_listen": "production/audiovisual/thakurda/review/owner-listen-20261212c",
+        "changed_takes_listen_20261213": "production/audiovisual/thakurda/review/owner-listen-20261213 (f01s008-before-gurutor.mp3 sha256 1a032acb9a33, f01s008-after-gurutoro.mp3 sha256 91c3d220d4bd)"
+      },
+      "narration_approval": {
+        "quote": "All approved. Do the needful.",
+        "recorded_in": "docs/OWNER_TASKS.md",
+        "scope": "film-01 version j: the scene 8 গুরুতরো take (redo u5), owner pronunciation item of 13 Dec 2026"
+      },
+      "at": "2026-12-13"
+    },
+    {
+      "jobs": [
+        {
+          "job_id": "narration-elevenlabs-4c5a4e84",
+          "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+          "score": 74.1
+        }
+      ],
+      "owner_listen": {
+        "listened_in_full": true,
+        "review_item": "owner chat, 2 Dec 2026: the themed scored review mix was sent to the owner as a file and approved",
+        "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85"
+      },
+      "narration_approval": {
+        "quote": "Themed mix approved, build the bundle.",
+        "recorded_in": "docs/OWNER_TASKS.md"
+      },
+      "at": "2026-12-02"
+    },
+    {
+      "jobs": [
+        {
+          "job_id": "narration-elevenlabs-4c5a4e84",
+          "takes_set_sha256": "293c6fb0d4593272af34a839dbe0fb2f44700d94555d05adab6adee29a6c5c22",
+          "score": 86.0
+        }
+      ],
+      "owner_listen": {
+        "listened_in_full": true,
+        "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points.",
+        "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
+        "changed_takes_listen": "production/audiovisual/thakurda/review/owner-listen-20261212c"
+      },
+      "narration_approval": {
+        "quote": "Yes, approve the five narration takes for this rebuild.",
+        "recorded_in": "docs/OWNER_TASKS.md",
+        "scope": "film-01 rebuild (owner feedback items 6 and 8a-8e, 12 Dec 2026)"
+      },
+      "at": "2026-12-12"
     }
-   ],
-   "owner_listen": {
-    "listened_in_full": true,
-    "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points.",
-    "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
-    "changed_takes_listen": "production/audiovisual/thakurda/review/owner-listen-20261212c"
-   },
-   "narration_approval": {
-    "quote": "Yes, approve the five narration takes for this rebuild.",
-    "recorded_in": "docs/OWNER_TASKS.md",
-    "scope": "film-01 rebuild (owner feedback items 6 and 8a-8e, 12 Dec 2026)"
-   },
-   "at": "2026-12-12"
-  }
- ],
- "note": "Recorded by root from the owner's chat words of 14 Dec 2026 (precedent af9d31c). The audiobook bundle evidence of 2 Dec (themed review mix) names an earlier take set; a new audiobook bundle needs the owner's word."
+  ],
+  "note": "Recorded by root from the owner's chat words of 14 Dec 2026 (precedent af9d31c). The audiobook bundle evidence of 2 Dec (themed review mix) names an earlier take set; a new audiobook bundle needs the owner's word."
 }
