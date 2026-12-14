@@ -2232,8 +2232,8 @@ def _score_film_art(rec, art) -> dict:
     # the still review (owner, 14 Dec 2026): the measured signals cannot see a wrong hand, an extra horse or a beard
     # on a clean-shaven man; every still and clip of the cut needs a visual review of its file, and an open high
     # defect holds the score below the gate (eav.stillreview)
-    stillreview.apply(result, stillreview.evaluate(stillreview.load(rec.root), stillreview.media_of(art)),
-                      film_quality.FILM_QUALITY_MIN)
+    stillreview.apply(result, stillreview.evaluate(stillreview.load(rec.root), stillreview.media_of(art),
+                                                   stillreview.cameras_of(art)), film_quality.FILM_QUALITY_MIN)
     path = _write_json(rec.root / "quality" / f"{t}.json", result)
     fixes = {}
     for f in result["findings"]:
@@ -2333,7 +2333,8 @@ def _film_score_gate(rec, args, cmd) -> dict:
                                              f"a film quality score ({st['score']:.1f}) of another cut "
                                              f"than {art['path']} now (sha256 differs)")
                        + f" (gate ≥ {film_quality.FILM_QUALITY_MIN:g})", f"{PROG} film-score {t} {r}")
-        ev = stillreview.evaluate(stillreview.load(rec.root), stillreview.media_of(art))
+        ev = stillreview.evaluate(stillreview.load(rec.root), stillreview.media_of(art),
+                                  stillreview.cameras_of(art))
         if (st["event"].get("still_review") or {}).get("digest") != stillreview.digest(ev):
             raise Stop(f"{cmd}: the still review of {t} changed since its film score (or the score predates the "
                        "still review): the score no longer describes the cut",
@@ -2443,7 +2444,7 @@ def cmd_still_review(args):
         by_key.setdefault(m["key"], m)
     r = f"--root {rec.root}"
     if args.action == "status":
-        ev = stillreview.evaluate(review, media)
+        ev = stillreview.evaluate(review, media, stillreview.cameras_of(art))
         print(f"{t}: {ev['reviewed']}/{ev['media']} stills and clips of the cut reviewed; open defects high "
               f"{ev['open']['high']}, medium {ev['open']['medium']}, low {ev['open']['low']}")
         for d in ev["defects"]:
@@ -2487,7 +2488,7 @@ def cmd_still_review(args):
         path = stillreview.save(rec.root, review)
         rec.event("quality", "still_review_recorded", {"target": t, "reviewer": args.reviewer, "items": len(done),
                                                        "path": _rel(rec, path), "json_sha256": sha256_file(path)})
-        ev = stillreview.evaluate(review, media)
+        ev = stillreview.evaluate(review, media, stillreview.cameras_of(art))
         print(f"still-review: recorded {len(done)} review(s) by {args.reviewer}; {ev['reviewed']}/{ev['media']} "
               f"reviewed, open high {ev['open']['high']}, medium {ev['open']['medium']}, low {ev['open']['low']}")
         return
@@ -2497,9 +2498,12 @@ def cmd_still_review(args):
         raise Stop(f"--key {args.key!r} is not a still or clip of the current {t} cut", f"{PROG} still-review status {r}")
     if not args.kind or not args.detail:
         raise Stop("still-review flag needs --kind and --detail", "Say what is wrong and where in the frame")
-    stillreview.flag(review, m["sha256"], m["key"], m["kind"],
-                     {"severity": args.severity, "kind": args.kind, "detail": args.detail, "source": args.source},
-                     reviewer=args.reviewer)
+    defect = {"severity": args.severity, "kind": args.kind, "detail": args.detail, "source": args.source}
+    if args.kind in stillreview.RENDER_KINDS and m["kind"] == "still":
+        cam = stillreview.cameras_of(art).get(m["key"])
+        if cam:   # a fault of the glide's render, not of the still: it clears when the camera changes
+            defect["camera_sha256"] = cam
+    stillreview.flag(review, m["sha256"], m["key"], m["kind"], defect, reviewer=args.reviewer)
     path = stillreview.save(rec.root, review)
     rec.event("quality", "still_flagged", {"target": t, "key": m["key"], "sha256": m["sha256"],
                                            "severity": args.severity, "kind": args.kind, "source": args.source,
@@ -7415,7 +7419,11 @@ def _film_shots(args, rec, plan, t, scs):
             shot_spans.append({"scene_id": sid, "n": shot["n"], "motion": shot["motion"],
                                "start": round(film.TITLE_S + at + shot["start"], 3),
                                "end": round(film.TITLE_S + at + shot["end"], 3),
-                               **({"key": f"{sid}-{shot['n']}"} if shot["motion"] not in shotplan.CLIP_MOTIONS else {})})
+                               **({"key": f"{sid}-{shot['n']}"} if shot["motion"] not in shotplan.CLIP_MOTIONS else {}),
+                               # the camera a glide was rendered with: a render-bound still-review defect (a parallax
+                               # tear) stays open until the cut renders that still with another camera
+                               **({"camera_sha256": stillreview.camera_sha(shot.get("camera"))}
+                                  if shot["motion"] == "glide" else {})})
             assets.append(_shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps, review))
             if shot["motion"] == "glide" and assets[-1].get("image"):
                 band = film.still_band(assets[-1]["image"])   # a baked letterbox band fails qc black_bars after the encode

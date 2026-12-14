@@ -8,7 +8,7 @@ from unittest import mock
 
 import numpy as np
 
-from eav import cli, film, film_quality
+from eav import cli, film, film_quality, stillreview
 from eav.record import Record, sha256_file
 from tests import _media as m
 from tests.test_cli import RoundTwo, SOURCE, RATES, run
@@ -276,6 +276,34 @@ class ShotsCutScoreTests(unittest.TestCase):
         code, out = run("still-review", "status", "--root", self.root)
         self.assertIn("Extra horse in middle", out)
 
+    def test_a_motion_flag_on_a_glide_clears_only_when_its_camera_changes(self):
+        """Owner, 14 Dec 2026 (f01s027-4): a face edge torn by a parallax glide over a clean still. The fault is the
+        render's, so the flag is bound to the camera: the same still re-rendered flat clears it, a stale cut does not."""
+        items, _ = self.review()
+        key = items[0]["key"]
+        data = json.loads((self.root / "record.json").read_text(encoding="utf-8"))   # this test cut holds statics:
+        span = next(s for s in [a for a in data["artifacts"] if a["kind"] == "film"][-1]["meta"]["shot_spans"]
+                    if s.get("key") == key)                                          # render its first still as a glide
+        span.update(motion="glide", camera_sha256=stillreview.camera_sha({"move": "drift", "zoom": 0.03}))
+        (self.root / "record.json").write_text(json.dumps(data), encoding="utf-8")
+        art = self.art()
+        cams = stillreview.cameras_of(art)
+        code, out = run("still-review", "flag", "--root", self.root, "--key", key, "--kind", "motion",
+                        "--detail", "face edge breaks during the glide", "--reviewer", "owner")
+        self.assertEqual(code, 0, out)
+        review = stillreview.load(self.root)
+        d = [r for r in review["records"].values() if r["key"] == key][0]["defects"][0]
+        self.assertEqual(d["camera_sha256"], cams[key])
+        media = stillreview.media_of(art)
+        self.assertEqual(stillreview.evaluate(review, media, cams)["open"]["high"], 1)
+        self.assertEqual(stillreview.evaluate(review, media, {})["open"]["high"], 1)      # a cut without cameras
+        moved = {**cams, key: stillreview.camera_sha({"move": "drift", "flat": True})}
+        ev = stillreview.evaluate(review, media, moved)
+        self.assertEqual(ev["open"]["high"], 0)
+        self.assertEqual(ev["cleared"][0]["key"], key)
+        with self.assertRaises(ValueError):
+            stillreview.check_defect({"severity": "high", "kind": "motion", "detail": "x", "camera_sha256": "abc"})
+
     def test_record_refuses_a_stale_sheet_and_a_defect_without_severity(self):
         items, out = self.review()
         bad = [{"key": items[0]["key"], "sha256": "0" * 64, "verdict": "clean", "defects": []}]
@@ -298,6 +326,7 @@ class ShotsCutScoreTests(unittest.TestCase):
         self.assertEqual(meta["timing_sha256"], sha256_file(self.fdir / "timing.json"))
         spans = meta["shot_spans"]
         self.assertEqual(spans[0]["start"], film.TITLE_S)
+        self.assertTrue(all(len(s.get("camera_sha256", "")) == 64 for s in spans if s["motion"] == "glide"), spans)
         self.assertEqual({s["motion"] for s in spans}, {"static"})
         self.assertTrue(all(s["key"] == f"{s['scene_id']}-{s['n']}" for s in spans))
         self.assertFalse((self.fdir / "narration.wav").exists())     # the fixture imports no scene voice: reported, not written

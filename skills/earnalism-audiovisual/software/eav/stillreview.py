@@ -82,7 +82,19 @@ def check_defect(d) -> dict:
     out = {"severity": sev, "kind": kind, "detail": detail, "source": src}
     if d.get("at"):
         out["at"] = d["at"]
+    cam = d.get("camera_sha256")
+    if cam is not None:
+        if not isinstance(cam, str) or len(cam) != 64 or any(c not in "0123456789abcdef" for c in cam):
+            raise ValueError(f"defect camera_sha256 {cam!r} is not a sha256")
+        out["camera_sha256"] = cam
     return out
+
+
+def camera_sha(camera) -> str:
+    """sha256 of a glide shot's camera (the plan's "camera" object): a defect of the render, not of the still's
+    pixels (a depth-parallax tear, a smear), is bound to the camera it was seen with."""
+    import hashlib
+    return hashlib.sha256(json.dumps(camera or {}, sort_keys=True).encode("utf-8")).hexdigest()
 
 
 def put(review, sha, key, kind, verdict, defects, reviewer, canon_sha256=None, at=None) -> dict:
@@ -140,9 +152,21 @@ def media_of(art) -> list:
     return out
 
 
-def evaluate(review, media) -> dict:
-    """{media, reviewed, unreviewed: [keys], open: {severity: n}, defects: [{key, sha256, ...}]} of a cut."""
-    unreviewed, defects = [], []
+RENDER_KINDS = ("motion",)   # defect kinds of a glide's render (bound to its camera), not of the still's pixels
+
+
+def cameras_of(art) -> dict:
+    """{key: camera_sha256} of the glides a film artifact rendered (its shot_spans); {} for an older cut."""
+    return {s["key"]: s["camera_sha256"] for s in art["meta"].get("shot_spans") or []
+            if s.get("key") and s.get("camera_sha256")}
+
+
+def evaluate(review, media, cameras=None) -> dict:
+    """{media, reviewed, unreviewed: [keys], open: {severity: n}, defects: [{key, sha256, ...}], cleared} of a cut.
+    A defect bound to a camera (camera_sha256) stays open only while the still is still rendered with that camera
+    (`cameras`: key -> camera_sha256 the cut rendered it with, cameras_of); a cut that did not record its camera
+    keeps the defect open."""
+    unreviewed, defects, cleared = [], [], []
     opened = {s: 0 for s in SEVERITIES}
     for m in media:
         rec = review["records"].get(m["sha256"])
@@ -150,10 +174,13 @@ def evaluate(review, media) -> dict:
             unreviewed.append(m["key"])
             continue
         for d in rec.get("defects", []):
+            if d.get("camera_sha256") and (cameras or {}).get(m["key"]) not in (None, d["camera_sha256"]):
+                cleared.append({"key": m["key"], "sha256": m["sha256"], **d})
+                continue
             opened[d["severity"]] += 1
             defects.append({"key": m["key"], "kind_of_media": m["kind"], "sha256": m["sha256"], **d})
     return {"media": len(media), "reviewed": len(media) - len(unreviewed), "unreviewed": unreviewed,
-            "open": opened, "defects": defects}
+            "open": opened, "defects": defects, "cleared": cleared}
 
 
 def digest(ev) -> str:
