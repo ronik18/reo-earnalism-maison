@@ -1,0 +1,830 @@
+{
+ "schema": "eav.batch-canon-review/1",
+ "reviewer": "independent still reviewer (Claude, read-only)",
+ "date": "2026-12-14",
+ "legs": [
+  "edit-thakurda-batch-20261214-r3-02"
+ ],
+ "protocol": "skills/earnalism-audiovisual/references/anomaly-review.md, layers 2 and 6: full-size and zoomed crops (scratchpad rev-r3c) of faces, crowns, brows, eyes, chins, ears, hands and edges, each against its source; doubt is a defect. Root's round-3 pick rule applied exactly: requested fix done cleanly, no regression against the source, no fault in Kailas babu's head canon and no anatomy or eye fault in anyone; inherited costume, prop, background and other-character faults are listed with inherited:true and blocking:false",
+ "coordinates": "pixels in the 1344x768 candidate image, box = [x0,y0,x1,y1]; [0,0,0,0] means no defect",
+ "status": "complete",
+ "partial": false,
+ "items": [
+  {
+   "key": "f01s019-1",
+   "instruction_summary": "hide both hands in the white chadar; make the black eyebrows white",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "hands not hidden: the white chadar was added over the right forearm, but his left hand with four fingers still lies on top of the arm",
+       "box": [
+        760,
+        590,
+        895,
+        700
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "non-blocking: forehead wrinkle lines above the left brow lost; eyebrows are white with a dark outline (that part of the fix done)",
+       "box": [
+        850,
+        60,
+        1000,
+        130
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited head-canon fault (blocks a pick): a band of white hair sweeps over the top of Kailas babu's head from the forehead hairline to the back, so the top of the head is not smooth bare skin; canon is a bald top with the white fringe only at the sides and back, stopping at ear level",
+       "box": [
+        886,
+        20,
+        1070,
+        90
+       ],
+       "inherited": true,
+       "blocking": true
+      },
+      {
+       "what": "inherited costume (non-blocking): Kailas wears a dark brown wrap coat, not the everyday spotless white mirzai jacket and white chadar; the right sleeve ends in an odd looped cuff",
+       "box": [
+        740,
+        300,
+        1320,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited other character (non-blocking): the narrator wears an olive-khaki shirt, not a cream silk panjabi, and has no thin black moustache",
+       "box": [
+        0,
+        0,
+        620,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "hands not hidden: his left hand with fingers still visible on the arm above the new chadar",
+       "box": [
+        770,
+        580,
+        905,
+        665
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "new white eyebrows are blurry pasted shapes with no outline; the near (left) brow pokes out past the outline of his forehead onto the wall",
+       "box": [
+        845,
+        115,
+        990,
+        190
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "inherited head-canon fault (blocks a pick): a band of white hair sweeps over the top of Kailas babu's head from the forehead hairline to the back, so the top of the head is not smooth bare skin; canon is a bald top with the white fringe only at the sides and back, stopping at ear level",
+       "box": [
+        886,
+        20,
+        1070,
+        90
+       ],
+       "inherited": true,
+       "blocking": true
+      },
+      {
+       "what": "inherited costume (non-blocking): Kailas wears a dark brown wrap coat, not the everyday spotless white mirzai jacket and white chadar; the right sleeve ends in an odd looped cuff",
+       "box": [
+        740,
+        300,
+        1320,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited other character (non-blocking): the narrator wears an olive-khaki shirt, not a cream silk panjabi, and has no thin black moustache",
+       "box": [
+        0,
+        0,
+        620,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested fix done: both hands fully covered by the white chadar, no fingers, stumps or extra hands anywhere; eyebrows now white; face, eyes (one pupil and catch-light each), moustache, clean chin, expression, narrator and room unchanged",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "non-blocking: the white eyebrows have soft edges and no dark outline, unlike the rest of the line art; the near brow's tip sits on the face outline",
+       "box": [
+        840,
+        115,
+        990,
+        190
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited head-canon fault (blocks a pick): a band of white hair sweeps over the top of Kailas babu's head from the forehead hairline to the back, so the top of the head is not smooth bare skin; canon is a bald top with the white fringe only at the sides and back, stopping at ear level",
+       "box": [
+        886,
+        20,
+        1070,
+        90
+       ],
+       "inherited": true,
+       "blocking": true
+      },
+      {
+       "what": "inherited costume (non-blocking): Kailas wears a dark brown wrap coat, not the everyday spotless white mirzai jacket and white chadar; the right sleeve ends in an odd looped cuff",
+       "box": [
+        740,
+        300,
+        1320,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      },
+      {
+       "what": "inherited other character (non-blocking): the narrator wears an olive-khaki shirt, not a cream silk panjabi, and has no thin black moustache",
+       "box": [
+        0,
+        0,
+        620,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "from_candidate": 3,
+    "what": "Edit c3. Change only the top of Kailas babu's head and his eyebrows: remove the band of white hair that sweeps over the top of his head from his forehead to the back, so the whole top of his head is smooth bare brown skin with the same light and shading as his forehead; the short white fringe stays only at the side and back of his head, stopping at ear level; draw both white eyebrows with a thin dark outline like the rest of the drawing, kept inside the outline of his face. Keep the white chadar covering both his hands with no fingers visible, his white moustache, clean-shaven chin, eyes, expression and skin tone, the narrator, the room and the light, and change nothing else. (Optional costume clause, only if root wants it in the same pass: make his dark brown coat a white cotton mirzai jacket and the narrator's olive shirt a cream silk panjabi with a thin black moustache on the narrator; otherwise leave these to a later pass.)"
+   }
+  },
+  {
+   "key": "f01s021-6",
+   "instruction_summary": "remove the white beard rim along the jaw and under the chin; keep the moustache and everything else",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "beard rim removed and moustache kept (fix done), but the face is flattened: laugh lines round the mouth and cheeks largely gone and the right cheek drifts paler (about 167,118,83 against the source's 155,101,68)",
+       "box": [
+        740,
+        270,
+        850,
+        370
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "moustache redrawn thicker and flatter than the source (still canon, non-blocking)",
+       "box": [
+        595,
+        305,
+        790,
+        360
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited shot-spec (non-blocking): shot 6 is a close-up of two hands holding a gold plate with a coiled necklace of mohur coins; the frame shows his face and a dark grey bowl of loose coins",
+       "box": [
+        330,
+        470,
+        910,
+        690
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "moustache removed: bare upper lip; canon needs a full white moustache",
+       "box": [
+        590,
+        305,
+        795,
+        365
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "skin a shade paler and more even on both cheeks (about 175,121,78 against 166,109,72 and 155,101,68)",
+       "box": [
+        540,
+        260,
+        860,
+        380
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "inherited shot-spec (non-blocking): shot 6 is a close-up of two hands holding a gold plate with a coiled necklace of mohur coins; the frame shows his face and a dark grey bowl of loose coins",
+       "box": [
+        330,
+        470,
+        910,
+        690
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "defects": [
+      {
+       "what": "none blocking: white beard rim along both jaw lines and under the chin gone, jaw and chin smooth bare skin matching the cheeks (chin 176,121,77 vs cheeks 165,111,70 and 155,104,69, as the source); full white moustache, white pagri, white brows, white side hair stopping above the ears, smile and laugh lines, eyes, both hands and coins, room and light unchanged (frame diff confined to the lower face)",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited shot-spec (non-blocking): shot 6 is a close-up of two hands holding a gold plate with a coiled necklace of mohur coins; the frame shows his face and a dark grey bowl of loose coins",
+       "box": [
+        330,
+        470,
+        910,
+        690
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    }
+   ],
+   "pick": 3,
+   "rerequest": null
+  },
+  {
+   "key": "f01s021-8",
+   "instruction_summary": "remove the white tuft below and behind the ear lobe; make the grey head cloth a clean white folded pagri",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "the white tuft below the ear is gone and the head cloth is clean white (about 217,217,211), but where the white side hair was, a flat lighter-brown patch with its own outline now sits on the temple between the ear and the cloth: a hair-shaped colour seam on the face",
+       "box": [
+        308,
+        160,
+        440,
+        315
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "non-blocking: the shawl and garment were recoloured from grey to white as well (unrequested, toward the white jamajora canon)",
+       "box": [
+        0,
+        350,
+        760,
+        768
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited costume (non-blocking): the head cloth hangs down behind his neck and over his shoulder like a hood instead of a neatly folded pagri",
+       "box": [
+        0,
+        120,
+        360,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "head cloth not changed: still grey (about 155,143,132), so the requested white pagri is missing; the tuft below the ear is gone",
+       "box": [
+        110,
+        0,
+        810,
+        210
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "non-blocking: a darker brown band along the cloth edge at the temple where the side hair was",
+       "box": [
+        300,
+        170,
+        420,
+        300
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited costume (non-blocking): the head cloth hangs down behind his neck and over his shoulder like a hood instead of a neatly folded pagri",
+       "box": [
+        0,
+        120,
+        360,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "head cloth only lightened to a cool light grey (about 179,177,177 against the moustache white of about 230), not a clean white pagri; the shawl turned the same cool grey",
+       "box": [
+        110,
+        0,
+        810,
+        210
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "otherwise clean: tuft below the ear gone, temple plain skin, face, eyes, white brows, moustache, clean chin, window and candle unchanged",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited costume (non-blocking): the head cloth hangs down behind his neck and over his shoulder like a hood instead of a neatly folded pagri",
+       "box": [
+        0,
+        120,
+        360,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "from_candidate": 1,
+    "what": "Edit c1. Change only the small patch of lighter brown skin on his temple between his ear and the white head cloth: make it the same deep brown as the rest of his temple and cheek, with no outline or seam around it; and fold the white head cloth neatly round his head as a pagri, with no loose end hanging down behind his neck over the shoulder. Keep his face, eyes, white eyebrows, full white moustache, clean-shaven chin, the bare skin below his ear, his white shawl, the window, the candle and the light, keep his skin tone and expression exactly as they are, and change nothing else. (If root prefers the minimal step, the patch alone is a flat area bounded by the cloth edge and could be recoloured to the adjacent temple skin, about 102,52,32, but it runs along the cloth outline, so the GPU pass is the safer route per today's lesson.)"
+   }
+  },
+  {
+   "key": "f01s021-10",
+   "instruction_summary": "deep 70-year-old face lines, warm darker brown skin, faint sheepish smile with head lowered; grey-lilac coat to white",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "skin not darkened: cheeks still about 183,119,67, the same as the pale source, so the 'warm darker brown' part of the fix did not happen",
+       "box": [
+        610,
+        130,
+        800,
+        380
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "eyes half-lidded with blocky green-grey irises and a vertical glint but no distinct round pupil",
+       "box": [
+        600,
+        205,
+        780,
+        250
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "non-blocking: deep face lines, small smile, white coat done",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited identity fault (blocks a pick): Kailas's irises are green, as in the source; the anchor and every other shot have dark brown eyes",
+       "box": [
+        600,
+        205,
+        780,
+        250
+       ],
+       "inherited": true,
+       "blocking": true
+      },
+      {
+       "what": "inherited costume (non-blocking): a plain white kurta with a chadar rather than a knee-length white silk jamajora coat",
+       "box": [
+        460,
+        370,
+        1010,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "mismatched eyes: the near (left) eye shows only a sliver of white and a grey smudge with no iris, while the right eye shows a green iris",
+       "box": [
+        600,
+        215,
+        690,
+        250
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "smile lost: a closed straight mouth, not a faint sheepish smile",
+       "box": [
+        630,
+        315,
+        760,
+        360
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "non-blocking: lines, darker skin (cheek about 170,107,57), lowered head and white coat done",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited identity fault (blocks a pick): Kailas's irises are green, as in the source; the anchor and every other shot have dark brown eyes",
+       "box": [
+        600,
+        205,
+        780,
+        250
+       ],
+       "inherited": true,
+       "blocking": true
+      },
+      {
+       "what": "inherited costume (non-blocking): a plain white kurta with a chadar rather than a knee-length white silk jamajora coat",
+       "box": [
+        460,
+        370,
+        1010,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "requested fix done: deep forehead lines, crow's feet and nose-to-mouth folds, cheeks warm darker brown (about 171,109,57), faint sheepish smile, eyes lowered, coat now white; white pagri with white side hair above the ears, white brows, full white moustache, clean-shaven chin; room and light unchanged (frame diff confined to the figure)",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "eyes narrowed to slits: green irises with a catch-light but no round pupil can be made out; with the inherited green colour this reads as an identity drift",
+       "box": [
+        600,
+        210,
+        780,
+        245
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "inherited identity fault (blocks a pick): Kailas's irises are green, as in the source; the anchor and every other shot have dark brown eyes",
+       "box": [
+        600,
+        205,
+        780,
+        250
+       ],
+       "inherited": true,
+       "blocking": true
+      },
+      {
+       "what": "inherited costume (non-blocking): a plain white kurta with a chadar rather than a knee-length white silk jamajora coat",
+       "box": [
+        460,
+        370,
+        1010,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "from_candidate": 3,
+    "what": "Edit c3. Change only his eyes: make both irises dark brown, almost black, each with one round dark pupil and one small matching catch-light, the lids still lowered in his sheepish look and both eyes looking the same way. Keep his lined face, warm brown skin, faint smile, white pagri, white eyebrows, full white moustache, clean-shaven chin, white coat, pose, the room and the light, and change nothing else."
+   }
+  },
+  {
+   "key": "f01s022-6",
+   "instruction_summary": "remove the red tilak; lift Kailas's eyes to look sideways at the man on the left with his gentle smile; keep the man on the left",
+   "candidates": [
+    {
+     "n": 1,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "Kailas's irises turned teal (the source eyes are dark brown, as in the anchor): new identity drift, not inherited",
+       "box": [
+        830,
+        190,
+        990,
+        262
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "expression changed: wide-eyed, startled, brows raised, not the gentle smile; his head redrawn larger and shifted",
+       "box": [
+        800,
+        40,
+        1080,
+        420
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "another person changed: Ganesh's gaze and smile redrawn (eyes now turned right, broader grin)",
+       "box": [
+        380,
+        100,
+        700,
+        420
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "non-blocking: red tilak gone, forehead plain skin; pagri, white brows, white moustache, clean chin and joined palms (four fingers and a thumb each) kept",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited other character (non-blocking): Ganesh (left) is off canon: a swept-up grey pompadour instead of close-cropped grey hair, no grey stubble, black eyebrows, blue irises; he holds a red rose instead of the cut-glass rose-water sprinkler and silver perfume box, and stands beside rather than behind Kailas",
+       "box": [
+        360,
+        40,
+        700,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "Kailas's irises turned bright blue (the source eyes are dark brown, as in the anchor): new identity drift, not inherited",
+       "box": [
+        830,
+        190,
+        990,
+        262
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "non-blocking: tilak gone, eyes open looking sideways at Ganesh, calm pleasant look with a faint smile under the moustache; pagri, white brows, moustache, clean chin and joined palms kept; Ganesh only slightly redrawn",
+       "box": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inherited": false,
+       "blocking": false
+      },
+      {
+       "what": "inherited other character (non-blocking): Ganesh (left) is off canon: a swept-up grey pompadour instead of close-cropped grey hair, no grey stubble, black eyebrows, blue irises; he holds a red rose instead of the cut-glass rose-water sprinkler and silver perfume box, and stands beside rather than behind Kailas",
+       "box": [
+        360,
+        40,
+        700,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "fail",
+     "defects": [
+      {
+       "what": "Kailas's irises turned bright blue (the source eyes are dark brown, as in the anchor): new identity drift, not inherited",
+       "box": [
+        830,
+        190,
+        990,
+        262
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "expression changed: brows knitted in worry, mouth turned down, no gentle smile",
+       "box": [
+        840,
+        180,
+        1000,
+        340
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "another person changed: Ganesh's gaze and grin redrawn wider",
+       "box": [
+        380,
+        100,
+        700,
+        420
+       ],
+       "inherited": false,
+       "blocking": true
+      },
+      {
+       "what": "inherited other character (non-blocking): Ganesh (left) is off canon: a swept-up grey pompadour instead of close-cropped grey hair, no grey stubble, black eyebrows, blue irises; he holds a red rose instead of the cut-glass rose-water sprinkler and silver perfume box, and stands beside rather than behind Kailas",
+       "box": [
+        360,
+        40,
+        700,
+        768
+       ],
+       "inherited": true,
+       "blocking": false
+      }
+     ]
+    }
+   ],
+   "pick": null,
+   "rerequest": {
+    "tag": "gpu_edit",
+    "from_candidate": 2,
+    "what": "Edit c2. Change only the eyes of the old man on the right: make both irises dark brown, almost black, each with one round dark pupil and one small catch-light, still looking sideways at the man on the left, with a gentle small smile under his white moustache. Keep his white pagri, plain forehead with no mark, white eyebrows, full white moustache, clean-shaven chin and joined palms, keep his skin tone and face, keep the man on the left exactly as he is, the room and the light, and change nothing else. Ganesh's inherited faults (close-cropped grey hair, grey stubble, dark brown eyes, a cut-glass rose-water sprinkler and silver perfume box in place of the rose) need their own follow-up pass after this one; editing both men at once has changed the other person in every round so far. Spec note: the r3-02 negative for this item lists 'missing tilak', which contradicts the instruction to remove it; drop it next time."
+   }
+  }
+ ],
+ "pass_rate": 0.2,
+ "summary": {
+  "pass_rate": 0.2,
+  "items": 5,
+  "items_with_pick": 1,
+  "crown_count": 0,
+  "hat_count": 0,
+  "forehead_mark_count": 0,
+  "beard_count": 0,
+  "inherited_fault_items": [
+   "f01s019-1",
+   "f01s021-6",
+   "f01s021-8",
+   "f01s021-10",
+   "f01s022-6"
+  ],
+  "inherited_blocking_items": [
+   "f01s019-1",
+   "f01s021-10"
+  ],
+  "per_leg": {
+   "edit-thakurda-batch-20261214-r3-02": {
+    "items": 5,
+    "picks": 1,
+    "crown": 0,
+    "hat": 0,
+    "forehead_mark": 0,
+    "beard": 0
+   }
+  },
+  "note": "One of five items has a passing candidate: f01s021-6 c3 (beard rim gone, moustache, smile lines and light kept). No crown, tiara, cap, forehead mark or beard appeared in any of the 15 candidates (the f01s022-6 tilak was removed in all three and the f01s021-8 ear tuft in all three), but f01s021-6 c2 lost the moustache. Two items are blocked by inherited faults that earlier rounds did not list: in f01s019-1 a band of white hair sweeps over the top of Kailas's head in the source and all candidates (c3 otherwise succeeded: hands finally hidden under the chadar, brows white), and in f01s021-10 Kailas has green irises carried from the source (c3 otherwise did everything asked). New regressions this round: blue or teal irises on Kailas in all three f01s022-6 candidates, a hair-shaped lighter skin patch at the temple in f01s021-8 c1, and the head cloth whitened only in c1 (c2 unchanged, c3 light grey). Every rerequest is a narrow gpu_edit on the best candidate (f01s019-1 c3 crown and brow outline, f01s021-8 c1 temple patch and pagri fold, f01s021-10 c3 and f01s022-6 c2 dark brown irises). Ganesh's inherited off-canon look in f01s022-6 should be a separate pass, because every round that edited one man has also changed the other. Note for root: the f01s022-6 spec lists 'missing tilak' in its negative while asking for the tilak to be removed."
+ }
+}
