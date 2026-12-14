@@ -4,8 +4,8 @@
  "jobs": [
   {
    "job_id": "narration-elevenlabs-4c5a4e84",
-   "takes_set_sha256": "15c31643cf452c29d231b281f4948724892819606794a2c64255381b39c8f95d",
-   "score": 86.0
+   "takes_set_sha256": "16e458e53ce33417a1518e8d389c003f494e2230cac16aec39755f3e70d3e986",
+   "score": 81.8
   }
  ],
  "engine": "elevenlabs",
@@ -28,24 +28,47 @@
  },
  "owner_listen": {
   "listened_in_full": true,
-  "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points. (3) owner chat, 13 Dec 2026: the changed scene 8 take f01s008-t01 (গুরুতর spoken গুরুতরো, ElevenLabs batch 15, redo u5) as before-and-after clips; every other take is unchanged from the 12 Dec set.",
+  "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points. (3) owner chat, 13 Dec 2026: the changed scene 8 take f01s008-t01 (গুরুতর spoken গুরুতরো, ElevenLabs batch 15, redo u5) as before-and-after clips; every other take is unchanged from the 12 Dec set. (4) owner chat, 14 Dec 2026: the fourteen changed takes of redo u6 as listen files in review/owner-listen-20261214k: ten ভাল spoken ভালো (f01s005-t03, f01s008-t02, f01s009-t04, f01s010-t06, f01s010-t09, f01s011-t02 also গুরুতরো, f01s015-t02, f01s016-t01, f01s017-t01, f01s018-t04; one file in index order), f01s023-t02 এসেচ spoken এসেছো, f01s023-t03 জুটিল spoken জুটিলো, f01s024-t01 পদাহত/কখন spoken পদাহতো/কখনো, f01s027-t02 কোন spoken কোনো; captions and edition text unchanged; every other take is unchanged from the 13 Dec set.",
   "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
   "changed_takes_listen": "production/audiovisual/thakurda/review/owner-listen-20261212c",
-  "changed_takes_listen_20261213": "production/audiovisual/thakurda/review/owner-listen-20261213 (f01s008-before-gurutor.mp3 sha256 1a032acb9a33, f01s008-after-gurutoro.mp3 sha256 91c3d220d4bd)"
+  "changed_takes_listen_20261213": "production/audiovisual/thakurda/review/owner-listen-20261213 (f01s008-before-gurutor.mp3 sha256 1a032acb9a33, f01s008-after-gurutoro.mp3 sha256 91c3d220d4bd)",
+  "changed_takes_listen_20261214": "review/owner-listen-20261214k (thakurda-k-bhalo-listen.mp3 sha256 2105ec1e54fd, thakurda-k-esecho-f01s023.mp3 sha256 29a00d55745d, thakurda-k-jutilo-f01s023.mp3 sha256 402da541f948, thakurda-k-kono-f01s027-t02.mp3 sha256 b96c61697e33, thakurda-k-padahato-kokhono-f01s024.mp3 sha256 3330bcf793fd)"
  },
  "narration_approval": {
-  "quote": "All approved. Do the needful.",
+  "quote": "I approve the 14 narration takes.",
   "recorded_in": "docs/OWNER_TASKS.md",
-  "scope": "film-01 version j: the scene 8 গুরুতরো take (redo u5), owner pronunciation item of 13 Dec 2026"
+  "scope": "film-01 version k: the fourteen pronunciation takes of redo u6 (owner items of 13-14 Dec 2026)"
  },
  "by": "owner (Earnalism)",
- "at": "2026-12-13",
+ "at": "2026-12-14",
  "release_decision": {
   "quote": "Quiet bed throughout",
   "option": "ElevenLabs narration plan answers, 30 Nov 2026: the before-film audiobook with a continuous ducked score under the narration. This record releases nothing: bundling, clearance, staging and publishing each stay on the owner's word.",
   "recorded_in": "docs/OWNER_TASKS.md"
  },
  "history": [
+  {
+   "jobs": [
+    {
+     "job_id": "narration-elevenlabs-4c5a4e84",
+     "takes_set_sha256": "15c31643cf452c29d231b281f4948724892819606794a2c64255381b39c8f95d",
+     "score": 86.0
+    }
+   ],
+   "owner_listen": {
+    "listened_in_full": true,
+    "review_item": "Two listens together cover every take of this set: (1) owner chat, 2 Dec 2026, the full themed scored review mix (file_sha256 below) of take set 148e3eb40c96, which every take not changed on 12 Dec still is, byte for byte; (2) owner chat, 12 Dec 2026, the five changed takes (8a f01s001-t01, 8b f01s002-t01/t02, 8c f01s004-t02 splice, 6/8d and 8e f01s005-t03) as before-and-after clips in review/owner-listen-20261212c. The f01s004-t02 re-slice (redo u4) changes no audio, only the unit cut points. (3) owner chat, 13 Dec 2026: the changed scene 8 take f01s008-t01 (গুরুতর spoken গুরুতরো, ElevenLabs batch 15, redo u5) as before-and-after clips; every other take is unchanged from the 12 Dec set.",
+    "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
+    "changed_takes_listen": "production/audiovisual/thakurda/review/owner-listen-20261212c",
+    "changed_takes_listen_20261213": "production/audiovisual/thakurda/review/owner-listen-20261213 (f01s008-before-gurutor.mp3 sha256 1a032acb9a33, f01s008-after-gurutoro.mp3 sha256 91c3d220d4bd)"
+   },
+   "narration_approval": {
+    "quote": "All approved. Do the needful.",
+    "recorded_in": "docs/OWNER_TASKS.md",
+    "scope": "film-01 version j: the scene 8 গুরুতরো take (redo u5), owner pronunciation item of 13 Dec 2026"
+   },
+   "at": "2026-12-13"
+  },
   {
    "jobs": [
     {
@@ -87,5 +110,5 @@
    "at": "2026-12-12"
   }
  ],
- "note": "Recorded by root from the owner's chat words of 13 Dec 2026, as in the 12 Dec record. The audiobook bundle evidence of 2 Dec (themed review mix) names the earlier take set; a new audiobook bundle needs the owner's word."
+ "note": "Recorded by root from the owner's chat words of 14 Dec 2026 (precedent af9d31c). The audiobook bundle evidence of 2 Dec (themed review mix) names an earlier take set; a new audiobook bundle needs the owner's word."
 }
