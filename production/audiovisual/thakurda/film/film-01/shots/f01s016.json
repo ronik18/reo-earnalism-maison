@@ -253,7 +253,7 @@
     {
       "n": 10,
       "start": 41.627,
-      "end": 46.014,
+      "end": 44.462,
       "framing": "close-up",
       "camera": {
         "move": "drift",
@@ -268,7 +268,7 @@
         "kusum"
       ],
       "sound": {
-        "vo": "কন্যা যদি চিরকুমারী হইয়া থাকে তথাপি সে কুলপ্রথা তিনি ভঙ্গ",
+        "vo": "কন্যা যদি চিরকুমারী হইয়া থাকে তথাপি সে",
         "sfx": [
           "lane ambience"
         ],
@@ -279,7 +279,7 @@
     },
     {
       "n": 11,
-      "start": 46.014,
+      "start": 44.462,
       "end": 47.872,
       "framing": "medium shot",
       "camera": {
@@ -295,7 +295,7 @@
         "kailas"
       ],
       "sound": {
-        "vo": "করিতে পারিবেন না।",
+        "vo": "কুলপ্রথা তিনি ভঙ্গ করিতে পারিবেন না।",
         "sfx": [
           "lane ambience"
         ],
@@ -339,10 +339,10 @@
     "the lamps of Nayanjor in glory (f01s001, f01s002), here the lit courtyard of the babus who never begged",
     "the narrator's iron-bound door and the offerings he expected (f01s015's worship, now unanswered)"
   ],
-  "fidelity": "Checked against the scene text and f01s015/f01s017 after review: Kusum (bible entry, anchor not yet drawn) is a plain young granddaughter the narrator never noticed, in dignified medium shots and close-ups only (shot 2 changed from wide to medium shot, the bible allows no small wide figure); the narrator in his bible dress; Kailas babu in everyday white; the narrator's expectation (beat 9) is an imagined insert and the babus of Nayanjor (beats 15-16) a memory insert in the gold lamplit courtyard, both bracketed by present shots; the narrator's friend who heard the remark is not drawn (his bible entry is the disguised friend of later scenes), so shot 8 is Kailas seated in profile, hands on knees, not addressing a listener; the lodging is 'beside' the narrator's house as in f01s012/f01s017; light moves from afternoon (shot 7 now plain afternoon) to gold from shot 10 to the end, opening f01s017's dusk; lane ambience runs on every exterior/lane shot 2-4, 6-8, 10-12 and drops only in the room (1) and the inserts (5, 9), lamp flame only under the visible lamps of shot 9; no lettering anywhere (door of shot 12 stated plain unlettered); the father is not drawn. Peak moved to 39.45 s (79.6%), on the measured breath before 'প্রার্থনা করে নাই'; it stays the pride image because the human-cost beat, Kusum at 'চিরকুমারী' (42.4 s, 85.5%), is a 2.7 s shot, under the 4 s minimum. R1: every glide is under 6 s on measured pauses; word positions in the position rows are estimated, so pictures may sit up to about 1 s off their words. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
+  "fidelity": "Checked against the scene text and f01s015/f01s017 after review: Kusum (bible entry, anchor not yet drawn) is a plain young granddaughter the narrator never noticed, in dignified medium shots and close-ups only (shot 2 changed from wide to medium shot, the bible allows no small wide figure); the narrator in his bible dress; Kailas babu in everyday white; the narrator's expectation (beat 9) is an imagined insert and the babus of Nayanjor (beats 15-16) a memory insert in the gold lamplit courtyard, both bracketed by present shots; the narrator's friend who heard the remark is not drawn (his bible entry is the disguised friend of later scenes), so shot 8 is Kailas seated in profile, hands on knees, not addressing a listener; the lodging is 'beside' the narrator's house as in f01s012/f01s017; light moves from afternoon (shot 7 now plain afternoon) to gold from shot 10 to the end, opening f01s017's dusk; lane ambience runs on every exterior/lane shot 2-4, 6-8, 10-12 and drops only in the room (1) and the inserts (5, 9), lamp flame only under the visible lamps of shot 9; no lettering anywhere (door of shot 12 stated plain unlettered); the father is not drawn. Peak moved to 39.45 s (79.6%), on the measured breath before 'প্রার্থনা করে নাই'; it stays the pride image because the human-cost beat, Kusum at 'চিরকুমারী' (42.4 s, 85.5%), is a 2.8 s shot, under the 4 s minimum. R1: every glide is under 6 s on measured pauses; word positions in the position rows are estimated, so pictures may sit up to about 1 s off their words. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
   "breath_min": {
     "seconds": 0.11,
-    "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): for the cut 'কৈলাস বাবু, লোকমারফৎ অথবা | স্বয়ং পৌত্রীটিকে অর্ঘ্য দিবার মানসে' between shot 4 (the narrator at his door) and shot 5 (Kusum at the door with the tray), inside the 14 Dec take's pause 19.95-20.25 s (measured gaps 19.953-20.059 and 20.070-20.252 s at -30 dB; 20.090-20.204 s = 0.114 s at -38 dB); R1 forbids one 6.45 s glide: cut on the measured pauses 20.0695-20.2517 s inside unpunctuated clauses, measured on voice/f01s016.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+    "reason": "Root, 14 Dec 2026 (autonomy amendment 5 Dec 2026: a scene's breath_min is root's call): for the cut 'কৈলাস বাবু, লোকমারফৎ অথবা | স্বয়ং পৌত্রীটিকে অর্ঘ্য দিবার মানসে' between shot 4 (the narrator at his door) and shot 5 (Kusum at the door with the tray), inside the 14 Dec take's pause 19.95-20.25 s (measured gaps 19.953-20.059 and 20.070-20.252 s at -30 dB; 20.090-20.204 s = 0.114 s at -38 dB); R1 forbids one 6.45 s glide: cut on the measured pauses 20.0695-20.2517 s inside unpunctuated clauses, measured on voice/f01s016.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words. Root, 14 Dec 2026 (standing delegation; independent review, review/remap-20261214/plan-review.md): a second cut at the same 0.11 s, 'চিরকুমারী হইয়া থাকে তথাপি সে | কুলপ্রথা তিনি ভঙ্গ' between shot 10 (Kusum) and shot 11 (Kailas babu at his door), on the measured pause 44.373-44.551 s (0.178 s at -30 dB) inside that unpunctuated clause, so Kailas babu's refusal is no longer under Kusum's face."
   },
   "speech_end": 47.572,
   "compute": {

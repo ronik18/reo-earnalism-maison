@@ -1,0 +1,36 @@
+# Round-2 draft: Qwen-Image-Edit items for film-01 (legs 01-08)
+
+DRAFT only. Nothing built, requested or run; no spend. Text-only instructions (no refs); 3 candidates; seeds 62010-62300 in steps of 10 (each candidate uses seed+c-1); steps 40, true_cfg_scale 4.0 as round 1.
+
+Format: key | source job/file | change | why this source
+
+- f01s016-5 | stills-thakurda-identity-redo/f01s016-5--c1.png | Kailas canon head, text only (goatee off, moustache, bald crown) | reviewer re-request names this original source (stills-thakurda-identity-redo/f01s016-5--c1); both r1 candidates copied the reference
+- f01s016-11 | edit-thakurda-batch-20261214-01/f01s016-11--c3.png | Kailas canon head on the hand-and-stick-free c3 | reviewer: 'Use c3 as the new source' (hand and stick already removed cleanly, skin and shawl kept)
+- f01s017-6 | edit-thakurda-batch-20261214-01/f01s017-6--c2.png | repaint the chin/jaw skin to match the cheeks (no seam, no blush) | reviewer: 'On c2' (c2 already has the canon head; only the jaw colour seam remains)
+- f01s018-8 | edit-thakurda-batch-20261214-02/f01s018-8--c1.png | Kailas canon bald crown | picked candidate c1 (goatee removed, moustache kept)
+- f01s018-9 | edit-thakurda-batch-20261214-02/f01s018-9--c2.png | deputy redrawn to the bible, on his cane | picked candidate c2 (floating cane removed, Kailas moustache and clean chin done)
+- f01s018-10 | edit-thakurda-batch-20261214-02/f01s018-10--c1.png | remove the two-fingered hand at the bottom; restore smile; canon head | picked candidate c1 (goatee removed, moustache added)
+- f01s018-11 | edit-thakurda-batch-20261214-02/f01s018-11--c2.png | remove the modern walker in the lane | picked candidate c2 (moustache added, chin clean)
+- f01s018-13 | edit-thakurda-batch-20261214-02/f01s018-13--c2.png | remove the two modern passers-by | picked candidate c2 (bare arm removed, moustache and clean chin done)
+- f01s019-1 | edit-thakurda-batch-20261214-03/f01s019-1--c2.png | hide Kailas's mitten hands inside his sleeves | picked candidate c2 (canon head reached, framing matches source)
+- f01s019-2 | stills-ed96d9b7-c3of4/f01s019-2--c1.png | Kailas canon head, text only (moustache, bald crown, white brows) | reviewer re-request names the original source; both r1 candidates copied the reference
+- f01s019-7 | stills-ed96d9b7-c3of4/f01s019-7--c1.png | front view: pair of horses in front of the carriage, facing the camera | reviewer: 'On the source' or re-plan to the front view; shot text (f01s019 shot 7) says 'pair-horse carriage seen from the front', so the original source with a front-view instruction
+- f01s019-10 | stills-ed96d9b7-c3of4/f01s019-10--c1.png | Kailas canon head, text only | reviewer re-request names the original source; both r1 candidates copied the reference
+- f01s019-14 | edit-thakurda-batch-20261214-04/f01s019-14--c1.png | joined palms seen edge-on (replace fused hand) | picked candidate c1 (white mirzai and dhoti, canon head done)
+- f01s019-16 | stills-ed96d9b7-c3of4/f01s019-16--c1.png | Kailas canon head, text only | reviewer re-request names the original source; both r1 candidates copied the reference
+- f01s019-18 | edit-thakurda-batch-20261214-04/f01s019-18--c2.png | Kailas chin beard off (canon head) + erase wall scratches | reviewer: 'On c2' (bucket and cane already removed, moustache added)
+- f01s020-2 | stills-ed96d9b7-c3of4/f01s020-2--c1.png | Kailas canon head, text only | reviewer: masked inpaint of the original source without the reference; the edit has no mask, so the original source, text only
+- f01s020-9 | stills-ed96d9b7-c3of4/f01s020-9--c1.png | Kailas canon face under the pagri, text only | reviewer: masked inpaint of the original source without the reference; the edit has no mask, so the original source, text only
+- f01s020-11 | stills-42efe319-c2of2/f01s020-11--c3.png | Kailas canon face under the pagri, text only | reviewer: masked inpaint of the original source without the reference; the edit has no mask, so the original source, text only
+- f01s020-13 | stills-ed96d9b7-c3of4/f01s020-13--c1.png | Kailas canon face under the pagri, text only | reviewer: masked inpaint of the original source without the reference; the edit has no mask, so the original source, text only
+- f01s021-6 | adopt-f01s021-stills-283cc492c7/f01s021-6--c1.png | Kailas canon head, text only | reviewer: masked inpaint of the original source (or a crop to the hands and plate); the edit has no mask, so the original source, text only
+- f01s021-8 | adopt-f01s021-stills-283cc492c7/f01s021-8--c1.png | Kailas canon face under the pagri, text only | reviewer: masked inpaint of the original source without the reference; the edit has no mask, so the original source, text only
+- f01s021-10 | adopt-f01s021-stills-283cc492c7/f01s021-10--c1.png | Kailas canon face under the pagri, text only | reviewer: masked inpaint of the original source without the reference; the edit has no mask, so the original source, text only
+- f01s022-5 | edit-thakurda-batch-20261214-07/f01s022-5--c1.png | remove the pink blush disc on his cheek | reviewer: 'touchup on c1' (goatee off and moustache kept correctly; only the blush disc remains)
+- f01s022-6 | stills-thakurda-defects2/f01s022-6--c2.png | Kailas beard off under the pagri, text only | reviewer: masked inpaint of the original source without the reference; the edit has no mask, so the original source, text only
+- f01s022-8 | edit-thakurda-batch-20261214-07/f01s022-8--c2.png | remove the white fleck under the lip; natural clean chin | reviewer: 'touchup on c2' (beard already removed, moustache kept)
+- f01s022-12 | stills-thakurda-defects5/f01s022-12--c1-1.png | hide the hand on the chest + Kailas canon head | reviewer: two masked inpaints on the original source; the original is the live local retouch stills/retouch/f01s022-12--c1-1.png, named in the builder's retouch form {job: stills-thakurda-defects5, file}
+- f01s022-13 | stills-thakurda-defects5/f01s022-13--c3.png | Kailas canon head on the small far figure, text only | reviewer: masked inpaint of the original source without the reference; the edit has no mask, so the original source, text only
+- f01s023-5 | edit-thakurda-batch-20261214-08/f01s023-5--c2.png | Kusum: small black bindi + soften the orange light bar | reviewer: 'touchup on c2' (face revealed, sari kept)
+- f01s023-9 | edit-thakurda-batch-20261214-08/f01s023-9--c2.png | Kusum hair natural deep black (no navy) | reviewer: 'touchup on c2' (background man already removed cleanly)
+- f01s023-10 | edit-thakurda-batch-20261214-08/f01s023-10--c1.png | Kusum: single long plait over the shoulder + tears | reviewer: 'touchup on c1' (narrator correct, sari kept); r1 anchor refs dropped (rule 1)

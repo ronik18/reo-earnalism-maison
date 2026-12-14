@@ -476,7 +476,178 @@
   "at": 54.8
  },
  "breath_min": {
-  "seconds": 0.14,
-  "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 6.09-6.27 s, 36.3-36.54 s, 47.27-47.41 s inside unpunctuated clauses, measured on voice/f01s018.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
- }
+  "seconds": 0.07,
+  "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 6.898-7.013 s, 36.292-36.546 s, 46.644-46.786 s inside unpunctuated clauses, measured on voice/f01s018.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 2.094,
+   "text": "পূর্ব্বেই বলিয়াছি,",
+   "split": "pause",
+   "unit_key": "f01s018-001"
+  },
+  {
+   "start": 2.347,
+   "end": 6.898,
+   "text": "বৃদ্ধকে সন্তুষ্ট করিবার জন্য নানা লোকে নানা মিথ্যা",
+   "split": "position",
+   "unit_key": "f01s018-001"
+  },
+  {
+   "start": 7.013,
+   "end": 8.795,
+   "text": "কথার সৃজন করিত।",
+   "split": "position",
+   "unit_key": "f01s018-001"
+  },
+  {
+   "start": 8.795,
+   "end": 12.685,
+   "text": "পাড়ার একজন পেন্সনভোগী ডেপুটি ম্যাজিষ্ট্রেট্‌ প্রায় বলিতেন,",
+   "split": "pause",
+   "unit_key": "f01s018-002"
+  },
+  {
+   "start": 13.287,
+   "end": 13.909,
+   "text": "ঠাকুর্দ্দা,",
+   "split": "pause",
+   "unit_key": "f01s018-002"
+  },
+  {
+   "start": 14.222,
+   "end": 16.223,
+   "text": "ছোটলাটের সঙ্গে যখনি দেখা",
+   "split": "pause",
+   "unit_key": "f01s018-002"
+  },
+  {
+   "start": 16.439,
+   "end": 18.936,
+   "text": "হয় তিনি নয়নজোড়ের বাবুদের খবর না",
+   "split": "position",
+   "unit_key": "f01s018-002"
+  },
+  {
+   "start": 19.73,
+   "end": 20.691,
+   "text": "নিয়ে ছাড়েন না—",
+   "split": "position",
+   "unit_key": "f01s018-002"
+  },
+  {
+   "start": 20.691,
+   "end": 23.115,
+   "text": "সাহেব বলেন, বাঙ্গলাদেশে, বর্দ্ধমানের",
+   "split": "pause",
+   "unit_key": "f01s018-003"
+  },
+  {
+   "start": 23.336,
+   "end": 24.593,
+   "text": "রাজা এবং নয়নজোড়ের",
+   "split": "position",
+   "unit_key": "f01s018-003"
+  },
+  {
+   "start": 24.774,
+   "end": 27.821,
+   "text": "বাবু, এই দুটি মাত্র যথার্থ বনেদী বংশ আছে।",
+   "split": "position",
+   "unit_key": "f01s018-003"
+  },
+  {
+   "start": 28.657,
+   "end": 30.875,
+   "text": "ঠাকুর্দ্দা ভারি খুসি হইতেন—",
+   "split": "pause",
+   "unit_key": "f01s018-004"
+  },
+  {
+   "start": 31.169,
+   "end": 31.362,
+   "text": "এবং",
+   "split": "pause",
+   "unit_key": "f01s018-004"
+  },
+  {
+   "start": 31.529,
+   "end": 36.292,
+   "text": "ভূতপূর্ব্ব ডেপুটি বাবুর সহিত সাক্ষাৎ হইলে অন্যান্য কুশলসংবাদের সহিত",
+   "split": "position",
+   "unit_key": "f01s018-004"
+  },
+  {
+   "start": 36.546,
+   "end": 37.61,
+   "text": "জিজ্ঞাসা করিতেন—",
+   "split": "position",
+   "unit_key": "f01s018-004"
+  },
+  {
+   "start": 38.14,
+   "end": 39.418,
+   "text": "ছোটলাট সাহেব ভাল আছেন?",
+   "split": "pause",
+   "unit_key": "f01s018-004"
+  },
+  {
+   "start": 39.418,
+   "end": 41.268,
+   "text": "তাঁর মেমসাহেব ভাল আছেন?",
+   "split": "pause",
+   "unit_key": "f01s018-005"
+  },
+  {
+   "start": 41.268,
+   "end": 44.388,
+   "text": "তাঁর পুত্রকন্যারা সকলেই ভাল আছেন?",
+   "split": "pause",
+   "unit_key": "f01s018-006"
+  },
+  {
+   "start": 45.201,
+   "end": 46.644,
+   "text": "সাহেবের সহিত শীঘ্র",
+   "split": "pause",
+   "unit_key": "f01s018-007"
+  },
+  {
+   "start": 46.786,
+   "end": 50.856,
+   "text": "একদিন সাক্ষাৎ করিতে যাইবেন এমন ইচ্ছাও প্রকাশ করিতেন।",
+   "split": "position",
+   "unit_key": "f01s018-007"
+  },
+  {
+   "start": 50.856,
+   "end": 56.91,
+   "text": "কিন্তু ভূতপূর্ব্ব ডেপুটি নিশ্চয় জানিতেন, নয়নজোড়ের বিখ্যাত চৌঘুড়ি",
+   "split": "pause",
+   "unit_key": "f01s018-008"
+  },
+  {
+   "start": 57.061,
+   "end": 60.796,
+   "text": "প্রস্তুত হইয়া দ্বারে আসিতে আসিতে বিস্তর ছোট লাট",
+   "split": "position",
+   "unit_key": "f01s018-008"
+  },
+  {
+   "start": 61.12,
+   "end": 62.113,
+   "text": "এবং বড় লাট বদল",
+   "split": "position",
+   "unit_key": "f01s018-008"
+  },
+  {
+   "start": 62.396,
+   "end": 63.561,
+   "text": "হইয়া যাইবে!",
+   "split": "position",
+   "unit_key": "f01s018-008"
+  }
+ ],
+ "length_s": 65.561
 }

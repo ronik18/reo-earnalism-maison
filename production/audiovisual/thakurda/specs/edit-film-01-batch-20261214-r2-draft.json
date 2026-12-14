@@ -1,0 +1,395 @@
+{
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s016-5",
+   "source": {
+    "job": "stills-thakurda-identity-redo",
+    "file": "f01s016-5--c1.png"
+   },
+   "instruction": "Change only the head of the white-haired old man on the left holding the brass tray (Kailas babu): give him a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; his white goatee goes and the tufts on top of his head become the smooth bald crown. Keep his eyes, smile and pose. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers",
+   "seed": 62010,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s016-11",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-01",
+    "file": "f01s016-11--c3.png"
+   },
+   "instruction": "Change only the head of the old man in the arched doorway (Kailas babu): give him a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; his white beard goes and the full white hair on top of his head becomes the smooth bald crown. Keep his warm smile, his eyes, his grey kurta and dark brown shawl. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "hand, fingers, walking stick, cane, pole, staff, floating hand, detached hand, extra fingers, deformed hand, text, letters, watermark, signature, beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, fused fingers, missing fingers, thin grey moustache over a beard, scarf round the neck, toothy grin, paler skin",
+   "seed": 62020,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s017-6",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-01",
+    "file": "f01s017-6--c2.png"
+   },
+   "instruction": "Change only the skin of the lower face of the old man at the arched doorway (Kailas babu): repaint his chin, jaw and the skin around his mouth in the same warm skin tone and shading as his cheeks and forehead, so no colour seam shows under his cheekbones, and his cheeks carry no red blush. His head stays as it is: a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, flat yellow patch, two-tone skin, mask-like lower face, cream blob moustache",
+   "seed": 62030,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-8",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-02",
+    "file": "f01s018-8--c1.png"
+   },
+   "instruction": "Change only the head of the beaming old man in the doorway (Kailas babu): give him a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; the full white hair on top of his head becomes the smooth bald crown. Keep his moustache, clean chin, smile, bright eyes and clasped hands. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, choker, pendant, necklace",
+   "seed": 62040,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-9",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-02",
+    "file": "f01s018-9--c2.png"
+   },
+   "instruction": "Change only the portly man on the right (the deputy babu): give him a round jowly face, a bald crown, grey bushy side-whiskers, small round steel-rimmed spectacles and a smooth clean-shaven chin, with no black beard and no cap, and a black alpaca chapkan coat buttoned over a white dhoti; he nods complacently, one hand resting on the crook of a walking cane planted on the bricks beside him. Keep the old man on the left (Kailas babu) and his gesture as they are. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "floating cane, cane in the air, beard, goatee, chin beard, stubble, missing moustache, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature, black beard, black cap, waistcoat, cream shirt, two canes, cane without a hand, missing fingers, copy of another picture, different room, different person",
+   "seed": 62050,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-10",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-02",
+    "file": "f01s018-10--c1.png"
+   },
+   "instruction": "Make two changes only. Remove the hand with two long fingers that reaches across the black coat at the bottom edge, so the deputy's black coat and the old man's sleeve show there and no hand is visible. Give the old man on the left (Kailas babu) a gentle eager smile under his moustache, with lifted eyebrows and bright eyes, and the canon head: a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Keep the portly man on the right as he is. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, flat mouth, frown, two-fingered hand, hand at the bottom edge",
+   "seed": 62060,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-11",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-02",
+    "file": "f01s018-11--c2.png"
+   },
+   "instruction": "Remove only the small man walking in a blue shirt and trousers in the sunlit lane just left of the middle of the picture, so that part of the lane is empty brick and plastered wall. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, modern shirt, blue shirt, trousers, walking man, passer-by, crowd",
+   "seed": 62070,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s018-13",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-02",
+    "file": "f01s018-13--c2.png"
+   },
+   "instruction": "Remove only the two small passers-by in shirts and trousers walking in the sunlit lane on the right, below the middle of the picture, so the lane there is empty brick and plaster. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "bare arm, detached arm, hand on door frame, arm from frame edge, beard, goatee, chin beard, stubble, missing moustache, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, modern shirt, yellow shirt, trousers, passer-by, crowd",
+   "seed": 62080,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-1",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-03",
+    "file": "f01s019-1--c2.png"
+   },
+   "instruction": "Change only the hands of the old man on the right (Kailas babu): his arms stay folded across his chest, with both hands tucked fully inside the opposite sleeves and the folds of his dark shawl, so no hand or finger shapes show at the bottom right of the picture. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, extra hand, extra fingers, fused fingers, missing fingers, mitten hand, two thumbs, floating hand, fingerless hands, hand shapes",
+   "seed": 62090,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-2",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-2--c1.png"
+   },
+   "instruction": "Change only the head of the old man in this close-up (Kailas babu): give him a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; the grey hair on top of his head becomes the smooth bald crown and his eyebrows turn white. Keep his attentive eyes, the tilt of his head and his gentle smile. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers",
+   "seed": 62100,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-7",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-7--c1.png"
+   },
+   "instruction": "Redraw the carriage so it is seen from the front, as the shot needs: a pair of brown horses side by side in front of the dark carriage, harnessed to it, trotting toward us down the middle of the lane, their heads, chests and front legs facing the camera, the carriage close behind them; remove the horse head that looks back over the side of the carriage and the dark hood in the foreground. Keep the empty sunlit lane, the shuttered houses on both sides, the bright arched gateway and the sharp short noon shadows. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "horse behind carriage, horse beside carriage, horse looking back, horse inside carriage, floating head, text, letters, watermark, signature, horse rump toward the camera, horse tail in the foreground, horse facing the carriage, horse head over the side of the carriage, single horse, three horses, extra horse legs, carriage seen from behind, carriage back window, passenger seen from behind, copy of another picture, different lane, extra person",
+   "seed": 62110,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-10",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-10--c1.png"
+   },
+   "instruction": "Change only the head of the old man in this close-up (Kailas babu): give him a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; the grey hair on top of his head becomes the smooth bald crown and his eyebrows turn white. Keep his wide shining eyes and his expression. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers",
+   "seed": 62120,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-14",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-04",
+    "file": "f01s019-14--c1.png"
+   },
+   "instruction": "Change only the hands of the bowing old man in white (Kailas babu): remove the hand with fused fingers on his chest and show his two palms pressed flat together before his chest, seen edge-on from the side so only the outer edge of the nearer hand shows, its fingers together and pointing up. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "western shirt, trousers, belt, grey shirt, pants, beard, goatee, chin beard, stubble, missing moustache, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, missing fingers, mitten hand, two thumbs, single block of fingers, second old man, extra seated man, grey moustache",
+   "seed": 62130,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-16",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s019-16--c1.png"
+   },
+   "instruction": "Change only the head of the old man in this close-up (Kailas babu): give him a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; the grey hair on top of his head becomes the smooth bald crown and his eyebrows turn white. Keep his rueful small smile, his lifted brows and the tilt of his head. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers",
+   "seed": 62140,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s019-18",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-04",
+    "file": "f01s019-18--c2.png"
+   },
+   "instruction": "Make two small changes only. Remove the white chin beard of the small old man standing beyond the young man (Kailas babu), so his head is a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Erase the small letter-like scratches on the plain wall at the far left edge and on the wall to the left of the young man's head, so the wall is plain there. Keep the young man seen from behind exactly as he is. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "bucket, cane into bucket, stick, beard, goatee, chin beard, stubble, missing moustache, extra fingers, fused fingers, extra hand, floating hand, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, missing fingers, beard on the young man, black beard patch on the jaw, scratches, graffiti, larger figures, re-composed frame",
+   "seed": 62150,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-2",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s020-2--c1.png"
+   },
+   "instruction": "Change only the head of the old man in this close-up (Kailas babu): give him a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; the grey hair on top of his head becomes the smooth bald crown and his eyebrows turn white. Keep his eyes and his expression of relief. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers",
+   "seed": 62160,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-9",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s020-9--c1.png"
+   },
+   "instruction": "Change only the face of the old man in the white pagri and white coat (Kailas babu): add the moustache and whiten the eyebrows; his white folded pagri stays on, with only short white hair showing at the sides and back under it; white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Keep his eyes, expression and upright pose. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, missing pagri, bare head",
+   "seed": 62170,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-11",
+   "source": {
+    "job": "stills-42efe319-c2of2",
+    "file": "f01s020-11--c3.png"
+   },
+   "instruction": "Change only the face of the old man in the white pagri standing in the doorway (Kailas babu): remove his grey beard and whiten his moustache; his white folded pagri stays on, with only short white hair showing at the sides and back under it; white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Keep his eyes, expression and pose. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, missing pagri, bare head",
+   "seed": 62180,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s020-13",
+   "source": {
+    "job": "stills-ed96d9b7-c3of4",
+    "file": "f01s020-13--c1.png"
+   },
+   "instruction": "Change only the face of the bowing old man in the white pagri with joined palms (Kailas babu): remove his white goatee; his white folded pagri stays on, with only short white hair showing at the sides and back under it; white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Keep his smile, eyes and joined palms. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, missing pagri, bare head",
+   "seed": 62190,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s021-6",
+   "source": {
+    "job": "adopt-f01s021-stills-283cc492c7",
+    "file": "f01s021-6--c1.png"
+   },
+   "instruction": "Change only the head of the old man holding out the gold plate (Kailas babu): give him a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; his white goatee goes and the white hair on top of his head becomes the smooth bald crown. Keep his eyes, his smile, both hands and the gold plate. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers",
+   "seed": 62200,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s021-8",
+   "source": {
+    "job": "adopt-f01s021-stills-283cc492c7",
+    "file": "f01s021-8--c1.png"
+   },
+   "instruction": "Change only the face of the old man in the white pagri in this close-up (Kailas babu): remove the white stubble beard on his chin and jaw; his white folded pagri stays on, with only short white hair showing at the sides and back under it; white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Keep his eyes and his earnest, regretful expression. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, missing pagri, bare head",
+   "seed": 62210,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s021-10",
+   "source": {
+    "job": "adopt-f01s021-stills-283cc492c7",
+    "file": "f01s021-10--c1.png"
+   },
+   "instruction": "Change only the face of the old man in the white pagri standing in the room (Kailas babu): remove his white goatee; his white folded pagri stays on, with only short white hair showing at the sides and back under it; white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Keep his eyes, expression and pose. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, missing pagri, bare head",
+   "seed": 62220,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s022-5",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-07",
+    "file": "f01s022-5--c1.png"
+   },
+   "instruction": "Change only one cheek of the old man in the white pagri (Kailas babu): remove the round pink blush disc on the cheek on the right side of the picture, so that cheek has the same skin tone and shading as his other cheek. His face stays canon: his white folded pagri stays on, with only short white hair showing at the sides and back under it; white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Keep his eyes and his look of reverent delight. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, pink cheek patch, rosy cheeks, missing pagri, bare head, brown irises",
+   "seed": 62230,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s022-6",
+   "source": {
+    "job": "stills-thakurda-defects2",
+    "file": "f01s022-6--c2.png"
+   },
+   "instruction": "Change only the face of the old man on the right in the white pagri who bows with joined palms (Kailas babu): remove his white beard; his white folded pagri stays on, with only short white hair showing at the sides and back under it; white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Keep his eyes, his tilak, his joined palms and the man on the left holding the flower. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, missing pagri, bare head, missing tilak, full white beard",
+   "seed": 62240,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s022-8",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-07",
+    "file": "f01s022-8--c2.png"
+   },
+   "instruction": "Change only the mouth and chin of the old man in the white pagri on the right (Kailas babu): remove the white fleck under his lower lip and give him a natural, rounded, not elongated chin; his face stays canon: his white folded pagri stays on, with only short white hair showing at the sides and back under it; white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble. Keep the man in the tall black top hat exactly as he is. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, white fleck, long jowl, elongated chin, missing pagri, bare head",
+   "seed": 62250,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s022-12",
+   "source": {
+    "job": "stills-thakurda-defects5",
+    "file": "f01s022-12--c1-1.png"
+   },
+   "instruction": "Make two changes to the old man in the arched doorway (Kailas babu) only. Remove the hand held against his chest, so his white kurta and white chadar show there and his arm hangs at his side out of the frame. Give him the canon head: a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; the wild white hair on top becomes the smooth bald crown and the white goatee goes. Keep his calm, relieved face, gentle smile and eyes, the doorway and the sunlit lane. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "hand on chest, two thumbs, extra thumb, extra fingers, extra hand, twisted hand, floating hand, beard, goatee, chin beard, stubble, distorted face, crossed eyes, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, fused fingers, missing fingers, rosy cheek patches, round face, collared placket shirt, modern shirt, small full-length figure",
+   "seed": 62260,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s022-13",
+   "source": {
+    "job": "stills-thakurda-defects5",
+    "file": "f01s022-13--c3.png"
+   },
+   "instruction": "Change only the head of the small old man in white at the far doorway (Kailas babu): give him a bald crown with a fringe of short white hair at the sides and back, white eyebrows, a full white moustache and a smooth clean-shaven chin with no beard, goatee or stubble; his white beard goes. Keep his size, pose, clothes and the half-open door. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "beard, goatee, chin beard, chin tuft, stubble, missing moustache, bare upper lip, distorted face, extra person, text, letters, watermark, signature, copy of another picture, different room, different person, different pose, seated man on a sofa, tan shirt, maroon sash, full head of hair, black eyebrows, spectacles on the old man, blush disc, red cheek blush, colour seam on the face, extra hand, extra fingers, fused fingers, missing fingers, washed-out figure, translucent figure, faded outline, low contrast",
+   "seed": 62270,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-5",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-08",
+    "file": "f01s023-5--c2.png"
+   },
+   "instruction": "Make two small changes to the young woman's face (Kusum) only: add a small round black bindi at the centre of her forehead, and soften the hard orange light bar down the left side of her face so it matches the soft window light on the rest of her face. Keep her eyes, her long black plait, her sari and the sheet. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "plait across the face, hair covering face, hand over face, extra hand, distorted face, extra fingers, fused fingers, floating hand, extra person, text, letters, watermark, signature, red bindi, large bindi, hard light bar, orange stripe on the face, mismatched catch-lights, grey crew-neck top, modern T-shirt, widow's white sari, copy of another picture, different room, different person",
+   "seed": 62280,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-9",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-08",
+    "file": "f01s023-9--c2.png"
+   },
+   "instruction": "Change only the colour of the young woman's hair (Kusum): make all of her hair, on both sides of her face and in her plait, a natural deep black with no blue tint. Keep her face, her eyes and her earring. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "extra person, man in the background, lanyard, brown hair, two-tone hair, extra fingers, fused fingers, extra hand, floating hand, distorted face, text, letters, watermark, signature, navy blue hair, blue hair, blue-black hair, blue tint, teal hair, copy of another picture, different room, different person",
+   "seed": 62290,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  },
+  {
+   "key": "f01s023-10",
+   "source": {
+    "job": "edit-thakurda-batch-20261214-08",
+    "file": "f01s023-10--c1.png"
+   },
+   "instruction": "Make two changes to the young woman in the blue sari in front of the bed (Kusum) only: change the bun at the nape of her neck into a single long black plait brought forward over one shoulder, and give her tearful eyes with tears on her lower lids. Keep her face, her bindi, her sari, her pose and the man in the doorway exactly as they are. Change nothing else: keep every other person, face, hand, the clothes, the room and the light exactly as they are.",
+   "negative": "third person, extra person, extra figure, crowd, broken arm, twisted arm, arm detached from shoulder, extra arm, extra hand, extra fingers, missing fingers, distorted face, crossed eyes, beard, widow's white sari, text, letters, watermark, signature, hair bun, two plaits, blue frock, frock, shorts, bare shins, modern shirt, copy of another picture, different room, different person",
+   "seed": 62300,
+   "candidates": 3,
+   "steps": 40,
+   "true_cfg_scale": 4.0
+  }
+ ]
+}
