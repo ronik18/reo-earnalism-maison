@@ -1329,6 +1329,48 @@
       },
       "path": "sheets/sheets-selfish-giant-20261214-l3/plate-castle-day--c3.png",
       "sha256": "83ba4b0093e95624d5964b4feb1febb7b0b420036c0d6810ee37e90e6be77404"
+    },
+    {
+      "bytes": 31827,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 8.7975,
+        "inputs_zip": "jobs/sheets-selfish-giant-redo-20261215-l1of3/inputs.zip",
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-selfish-giant-redo-20261215-l1of3/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-selfish-giant-redo-20261215-l1of3/sheets.ipynb",
+      "sha256": "34faf8616b12fbc39f21496e9909370a75c190641b70748fa67fc8bac1ec6f2d"
+    },
+    {
+      "bytes": 31827,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 8.7975,
+        "inputs_zip": "jobs/sheets-selfish-giant-redo-20261215-l2of3/inputs.zip",
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-selfish-giant-redo-20261215-l2of3/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-selfish-giant-redo-20261215-l2of3/sheets.ipynb",
+      "sha256": "9284e803490d0f2d6de8d84a79cf31d4f6e321543cf2b51159b5de48fa9b0ec5"
+    },
+    {
+      "bytes": 31827,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 8.7975,
+        "inputs_zip": "jobs/sheets-selfish-giant-redo-20261215-l3of3/inputs.zip",
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-selfish-giant-redo-20261215-l3of3/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-selfish-giant-redo-20261215-l3of3/sheets.ipynb",
+      "sha256": "a5abc00c1241d0f94e550a3391c9bd87f842691fa519bf77119ecfedee11cb51"
     }
   ],
   "created_at": "2026-12-14T15:13:00.723585+00:00",
@@ -1766,6 +1808,114 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T05:30:28.256849+00:00",
+      "detail": {
+        "forecast_units": 8.7975,
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:30:28.259527+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-15T05:30:28.589067+00:00",
+      "detail": {
+        "forecast_units": 8.7975,
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:30:28.591355+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-15T05:30:28.872648+00:00",
+      "detail": {
+        "forecast_units": 8.7975,
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:30:28.875256+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-15T05:31:06.478204+00:00",
+      "detail": {
+        "bytes": 14339,
+        "job_id": "sheets-selfish-giant-redo-20261215-l1of3",
+        "key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo-20261215-l1of3/inputs.zip",
+        "sha256": "d059a31c3b16b3b39bede08dada361b97122cc40b6f316583e57135cc7ffb33a"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:31:07.677720+00:00",
+      "detail": {
+        "bytes": 15632,
+        "job_id": "sheets-selfish-giant-redo-20261215-l2of3",
+        "key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo-20261215-l2of3/inputs.zip",
+        "sha256": "f3b3e4b6148e9f5381ebfded3268f78a1c58c4b495895d0a4b58294ef601eb4c"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:31:08.669100+00:00",
+      "detail": {
+        "bytes": 16967,
+        "job_id": "sheets-selfish-giant-redo-20261215-l3of3",
+        "key": "exports/colab-exchange/the-selfish-giant/sheets-selfish-giant-redo-20261215-l3of3/inputs.zip",
+        "sha256": "d787f21f6fa83f8703e673ba363d3bd5e910e15787f3ecfea5c0a0d5dc9fd5ab"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",

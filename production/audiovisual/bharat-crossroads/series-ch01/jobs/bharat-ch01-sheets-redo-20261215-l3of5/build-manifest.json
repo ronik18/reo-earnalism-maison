@@ -1,0 +1,35 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 8763,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bharat-crossroads-ch01/bharat-ch01-sheets-redo-20261215-l3of5",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+  "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+  "kind": "sheets",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "a34e69c88472876f8f137a96e7b4f743da757e237d7e468213ade7688291c733",
+  "rate_basis": {
+    "basis": "forecast",
+    "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+    "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "bharat-crossroads-ch01"
+}

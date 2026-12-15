@@ -1,0 +1,632 @@
+{
+ "schema": "eav.still-review/1",
+ "records": {
+  "43b8643ebf6bd5bb5ed834994443b8369781aa8b5d6042014bfb1c6447a25625": {
+   "key": "anchor-boy-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Smock ends at the knee, not ankle-length as canon requires ('an ankle-length plain white smock'); shins and calves fully bare (hem at knee, centre of frame).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Right hand (viewer's left) is a simplified mitten with merged fingers; finger count not readable.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "6322ba38db9d677d69459080023800652e7e27d844501b7ab0ab34657a59a962": {
+   "key": "anchor-boy-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Smock ends at the knee, not ankle-length as canon requires ('an ankle-length plain white smock'); shins and calves fully bare (hem just below the knee).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Smock drawn as a wrap-over robe with a V crossover collar rather than a plain smock; dark unidentified hanging object at top-left corner.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "d5915fd96d18e52a6a42a6c27964203cfdb956d71f820b6b9a8b0e4a80757e50": {
+   "key": "anchor-boy-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Smock ends at the knee, not ankle-length as canon requires ('an ankle-length plain white smock'); shins and calves fully bare (hem at knee).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Small unidentified dark object cropped at the top-left corner (against 'plain uncluttered corners').",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "e952bea2b26959a152fc8334f3cd6d593152a8ef5bccd0d8284c77867df86f6d": {
+   "key": "anchor-children-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Two of the three girls (far left and centre) wear boys' grey flat caps; canon gives caps to the boys only ('girls in pinafores ... boys in caps'), so the girl/boy costume split is broken.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Boys' visible hands at their sides are simplified; finger counts plausible but loosely drawn.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "5eeb1ecee817d8229ba714f90609571be4175f66aa905ad872f7fe394006e06c": {
+   "key": "anchor-children-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Third girl (centre) wears a boys' grey flat cap and the second girl a grey cloth cap/bonnet; canon gives caps to the boys only.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Stray grass-tuft strokes at the left edge on an otherwise plain ground.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "117c3859252c3acc4ee249302ec79ec0542147dd7aa60d50d5909bc76b03f146": {
+   "key": "anchor-children-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "First girl (far left, plaits) wears a boys' grey flat cap; canon gives caps to the boys only.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "First girl's right hand pokes out low behind her skirt at the left edge as a small stub of fingers, loosely joined to the arm behind her back.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "1fadc7d1626439192d0d95141abbf5d554dba77c9d305174c09310e74249e9c0": {
+   "key": "anchor-frost-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The 'silver tunic' is drawn as a glossy metal breastplate with metal vambraces and a dark cape, reading as armour, not a cloth tunic.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "A hand-drawn frosty frame border runs round all four edges of the picture, against 'clean image edges and plain uncluttered corners'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The brush is a thick round artist's brush with a crimped metal ferrule, not a 'fine brush'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "e50d64dc38175cd4859a0ef4a943381fcb760c48467f3d6ded8aab3b5c842a15": {
+   "key": "anchor-frost-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The 'silver tunic' is drawn as a glossy metal breastplate with metal vambraces, reading as armour, not a cloth tunic.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The brush is a thick round artist's brush with a crimped metal ferrule, not a 'fine brush'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Icicles hang into both top corners.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "2f010f71ddfc922255099964030c7d5e9ae0fa71ddb9f5952233403b939312f0": {
+   "key": "anchor-frost-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The 'silver tunic' is drawn as a glossy metal breastplate with a metal vambrace and a dark cape, reading as armour, not a cloth tunic.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The brush is a thick round artist's brush with a crimped metal ferrule, not a 'fine brush'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Upper hand (viewer's right) grips the handle loosely; the handle crosses the fingers awkwardly.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Icicle at the top-left corner and a frosted mound at the right edge.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "6b71d3c77fe92c3b6a46d0062a06f394bc38d86322367aba3adfe406dc438e7e": {
+   "key": "anchor-giant-old--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Waist-up crop only: no hands, boots or scale cue, so 'enormous' is not shown on the sheet.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "a846ddb34c6b5c580d79594c82c83c779f55e31e13b5e76a451d4d29aa00a459": {
+   "key": "anchor-giant-old--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "Background top-left is muddy and smeared: a wooden window frame with a branch growing out of it, a floating plank at left and blurred brush smears, unlike the clean line-art house style.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Waist-up crop only: no hands or scale cue.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "d6475c345e13389743eca994d5b0d33d428429fb8fb401b6a516196ea74e5c6e": {
+   "key": "anchor-giant-old--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Both forearms are cut by the bottom-left and bottom-right frame edges with no hands visible; waist-up crop with no scale cue.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "f3fdc2ee155fd78cd0d3bf919e056b94cd047bf101b5afe29853b6ee7d182c9d": {
+   "key": "anchor-giant-prime--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Beard and hair read auburn/ginger-red rather than the canon 'bushy brown beard'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Fists are mitten-like blocks; the right fist (viewer's right) has a muddled A-shaped thumb crease and no countable knuckles.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "bdbb25670dda4cbf18183813cc2750501ff068ec8fdb0c7ef6e18923a8a1fc11": {
+   "key": "anchor-giant-prime--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Beard reads auburn/ginger-red rather than the canon 'bushy brown beard'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A square metal buckle-like clasp sits at the tunic neckline, duplicating the belt buckle motif.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Fists are simplified blocks without countable fingers.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "2b8c84823a7795e022c93bb95eb97886fc1a874681452b9c14584e931c5d049f": {
+   "key": "anchor-giant-prime--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Beard reads auburn/ginger-red rather than the canon 'bushy brown beard'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Faint rectangular frame/crop-mark lines in the background near the top-left and right edges.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Fists are simplified blocks without countable fingers.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:20Z"
+  },
+  "e569b4c202a8f90f17861ff9d4428ebdf13d511bcc405d8959412e32eb89fa8d": {
+   "key": "plate-castle-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra-figure",
+     "detail": "A cartoon eye with an eyebrow is drawn on the grey gable of the house block at the top right (about x=980, y=300), giving the building a face; plate must have no people or creatures.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Flower beds and box hedges sit outside the wall along the road instead of inside the walled garden; the 'castle' is a tower joined to a dormered manor house.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:23Z"
+  },
+  "367ae5576407b0bf7c6b393e1c045d8852e5845a0b6f98154541efeb57ce69e1": {
+   "key": "plate-castle-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra-figure",
+     "detail": "Three people: a man's head in the gable window at the top centre, an old woman among the flowers at the left, and a bald man by the gate at the centre; plate must have no people.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Flower beds sit outside the wall along the road.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:23Z"
+  },
+  "83ba4b0093e95624d5964b4feb1febb7b0b420036c0d6810ee37e90e6be77404": {
+   "key": "plate-castle-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra-figure",
+     "detail": "Three people (a child and two old men) stand behind the garden wall at the right; plate must have no people.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The 'castle' is a round tower joined to a dormered manor house.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:23Z"
+  },
+  "a987ea63dd56758f5f2b9e5c852c1b822934647ac2dad1c429ef4e971985afe9": {
+   "key": "plate-garden-autumn-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra-figure",
+     "detail": "Plate meant to be empty contains two small grey-haired cartoon people (lower left and centre) and a fox/squirrel-like animal in a dress (lower right).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A large timbered house stands behind the wall instead of the Giant's grey stone castle.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Peaches are drawn oversized relative to the trees.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "3aed526a0330c42f82c7bc40e1fdf5c296ba3858ab59657139893ac3b4b3b745": {
+   "key": "plate-garden-autumn-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra-figure",
+     "detail": "Two peaches on the left tree have cartoon faces (eyes and mouths), and a cartoon man's face sits in the roof at the top right; plate must have no people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A cream house stands behind the wall instead of the Giant's grey stone castle.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "a4322e3d4ef870adc5e76a1220f3d7e2c70e1970c0d82068b85e2c42637f5b66": {
+   "key": "plate-garden-autumn-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "No grey stone wall at all: the trees stand in front of a dark green hedge, so this is not the walled garden; only five trees visible instead of twelve.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Peaches oversized and line art weaker than the house style; flat muddy lower third of the frame.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "4083eab8cadf9838abb0ccda7a74066adb7c8462bd1e4b1df9fa4534eb4674ff": {
+   "key": "plate-garden-spring-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Only eight peach trees (plus one overhanging branch) are shown instead of twelve, which would lock the wrong garden layout.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A Georgian manor house with chimneys stands behind the wall where the Giant's grey stone castle would be, inconsistent with the castle plate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Large flat grass area in the lower half is slightly muddy, with few lines.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "e933a06bda59e0c294a671c7a18898d7cf811b0d9e1b6e8233e10fc0067841f5": {
+   "key": "plate-garden-spring-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra-figure",
+     "detail": "A bald old man's cartoon face/head sits in the blossom of a tree at lower centre-right; plate must have no people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "text",
+     "detail": "Faint ghost letter-like squiggles on the grass at about x=1000, y=690 (centre right, below the back trees).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A Georgian manor house stands behind the wall instead of the Giant's grey stone castle.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "f5440ff23dabc84d5826d38db4854ba229ba6bc93d1974a635b694d29838bc02": {
+   "key": "plate-garden-spring-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra-figure",
+     "detail": "Three cartoon human heads sit in the blossom trees on the right half (two grey-haired men and one pink-haired face at the right edge); plate must have no people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A Georgian manor house stands behind the wall instead of the Giant's grey stone castle.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "b15e312f0bde43154f0729a09e407ac0ed722ac3fd705a1139213f5570d8efc6": {
+   "key": "plate-garden-winter-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra-figure",
+     "detail": "Three people at the top right: a man at the house window and an old man and old woman looking over the wall; plate must have no people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The 'bare' peach trees carry pink peaches and green leaves in deep winter.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A house stands beyond the wall instead of the Giant's grey stone castle.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "49936d777ea53f274d2b0ae82cc8f99ac4e43ff0b1f52a43478586130d9c2bec": {
+   "key": "plate-garden-winter-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra-figure",
+     "detail": "A bald old man's face peers over the wall at the top right; plate must have no people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The 'bare' peach trees carry pink peaches in deep winter.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A house stands beyond the wall instead of the Giant's grey stone castle.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  },
+  "f10015d9660874355868cde368c8a2aa0fc3ec0bfd987502237c3065f0962e4c": {
+   "key": "plate-garden-winter-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra-figure",
+     "detail": "A large man's face is painted into the gable of the house at the top centre; plate must have no people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The 'bare' peach trees carry pink peaches and leaves in deep winter.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A house stands beyond the wall instead of the Giant's grey stone castle.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-review-subagent",
+   "at": "2026-12-15T05:21:22Z"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-yak-pack",
+   "prompt": "Three full-length views of the same single yak side by side with wide space between them on a plain pale cream ground: a front three-quarter view, a side view and a second side view facing the other way; each view shows the whole animal with its head, four legs and tail; a black Himalayan yak with long shaggy black hair hanging to its knees, curved pale horns, a bushy black tail, a wooden pack saddle roped on its back carrying two firmly tied rectangular bales of raw white wool wrapped in brown cloth, one hanging on each side, and two small tied cloth sacks of salt on top; the same black yak and the same load in all three views",
+   "seed": 96117,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, headless, missing head, rear view, rump view, extra legs, missing legs, three legs, merged bodies, two animals joined, standing on two legs, human eyes, eyebrows, cartoon face, person, rider, extra animals, grey yak, brown yak, loose fluffy wool, wool cloud, wool on the head, ice, crystals, blue blocks, missing load, house, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-mule-pack",
+   "prompt": "Three full-length views of the same single pack mule side by side with wide space between them on a plain pale cream ground: a front three-quarter view, a side view and a second side view facing the other way; each view shows the whole animal with its head, four legs and tail; a dark brown pack mule with long upright ears, a short thick neck, a short upright mane, a horse-like body and slim legs with small hooves, a wooden pack saddle on its back with two lashed canvas supply bundles strapped firmly on each side, the load on its back in every view; the same dark brown mule and the same load in all three views",
+   "seed": 96118,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, headless, missing head, rear view, rump view, extra legs, missing legs, three legs, merged bodies, two animals joined, standing on two legs, human eyes, eyebrows, cartoon face, person, rider, extra animals, llama, alpaca, camel, long neck, missing pack, pack around the chest, coat colour change, dog, wolf, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-pigeon-default",
+   "prompt": "Three full-length views of the same single pigeon side by side with wide space between them on a plain pale cream ground: a front three-quarter view, a side view and a second side view facing the other way; a grey rock pigeon standing on the ground with a pale blue-grey body, a glossy green and purple neck, two dark bars across each folded wing, a dark tail band, a small dark beak, orange eyes and two red-pink feet, both feet visible in every view; the same pigeon in all three views",
+   "seed": 96119,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, headless, extra legs, one foot, hidden feet, extra wings, merged birds, cat, rabbit, flying bird, house, cottage, extra animals, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-giant-prime",
+   "prompt": "the Giant in his prime, an enormous strong man three times a grown man's height, broad shoulders, a ruddy weathered face, heavy dark brown brows, thick dark brown hair and a bushy dark brown beard, a coarse brown woollen tunic to the knee with a wide plain leather belt, brown woollen breeches, great brown leather boots, both hands open and relaxed at his sides with five fingers on each hand, standing alone on a plain pale ground, full figure from head to boots",
+   "seed": 95101,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "red beard, ginger beard, auburn beard, red hair, ginger hair, auburn hair, grey beard, white beard, clenched fists, fists, neck clasp, brooch, buckle at the neckline, armour, crown, cape, frame, border, vignette border, icicles in the corners, background scenery, window, branches, furniture, crop marks, guide lines, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, extra fingers, fused fingers, missing fingers, mitten hands, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-giant-old",
+   "prompt": "the Giant grown very old and feeble, the same enormous man three times a grown man's height, now stooped, a long snow-white beard, thin white hair, gentle tired eyes, a grey woollen shawl around his shoulders over a coarse brown woollen tunic to the knee with a wide plain leather belt, great brown leather boots, both hands open and visible in front of him with five fingers on each hand, standing alone on a plain pale ground, full figure from head to boots",
+   "seed": 95102,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "waist-up crop, half figure, cropped arms, cropped hands, hands out of frame, brown beard, dark beard, walking stick, armchair, frame, border, vignette border, icicles in the corners, background scenery, window, branches, furniture, wooden window frame, smeared background, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, extra fingers, fused fingers, missing fingers, mitten hands, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-boy-default",
+   "prompt": "a tiny four-year-old boy with fair curly hair, bare head, pale round cheeks, wearing a plain loose white smock with a round neck that falls straight down all the way to his ankles and covers his legs completely, only his small bare feet showing below the long hem, standing alone on a plain pale ground, full figure",
+   "seed": 95103,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "knee-length smock, short smock, short dress, tunic above the knee, bare knees, bare shins, bare calves, bare legs, shorts, wrap robe, crossover collar, V-neck, kimono, belt, sash, shoes, hat, cap, wings, halo, wounds, frame, border, vignette border, icicles in the corners, background scenery, window, branches, furniture, hanging object in the corner, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, extra fingers, fused fingers, missing fingers, mitten hands, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

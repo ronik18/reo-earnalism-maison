@@ -1,0 +1,33 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-garden-winter-day",
+   "prompt": "the same walled garden in deep winter, empty and still: deep white snow covering all the grass, twelve bare leafless peach trees standing in two rows of six, with no leaves, no blossom and no fruit at all, their bare branches and twigs painted silver with frost, the high grey stone wall capped with snow; beyond the far wall stands the Giant's castle, a massive old castle of rough grey stone blocks with two round towers topped by square-notched battlements, narrow arched slit windows and a high grey stone keep, the only building in view, its battlements capped with snow; pale grey winter sky, slate-blue light",
+   "seed": 95202,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, human head, face in a tree, face in the blossom, face on a fruit, face on a building, face in a roof, face in a gable, face at a window, eyes, mouth, figure looking over the wall, figure at a gate, silhouette, statue, animal, bird, fox, squirrel, dog, cat, snowman, house, manor house, Georgian house, cottage, timbered house, farmhouse, dormer windows, chimneys, village, church, second building, peaches, fruit, leaves, green leaves, blossom, flowers, green grass, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-garden-autumn-day",
+   "prompt": "the same walled garden in autumn, empty and quiet: soft green grass with a few fallen golden leaves, twelve peach trees standing in two rows of six, their leaves turning gold, every tree heavy with ripe golden peaches of natural small size among the leaves, the high grey stone wall enclosing the whole garden; beyond the far wall stands the Giant's castle, a massive old castle of rough grey stone blocks with two round towers topped by square-notched battlements, narrow arched slit windows and a high grey stone keep, the only building in view; honey-gold afternoon light",
+   "seed": 95203,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, human head, face in a tree, face in the blossom, face on a fruit, face on a building, face in a roof, face in a gable, face at a window, eyes, mouth, figure looking over the wall, figure at a gate, silhouette, statue, animal, bird, fox, squirrel, dog, cat, house, manor house, Georgian house, cottage, timbered house, farmhouse, dormer windows, chimneys, village, church, second building, oversized fruit, giant peaches, hedge instead of a wall, fewer trees, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-castle-day",
+   "prompt": "the Giant's castle seen from the country road: a massive old castle of rough grey stone blocks with two round towers topped by square-notched battlements, narrow arched slit windows, a high grey stone keep and a heavy arched wooden door, the only building in view; beside it the long high grey stone wall of the Giant's garden, the tops of peach trees showing above the wall; outside the wall a dusty country road full of hard stones runs along the foot of the wall with a plain grassy verge; soft diffused daylight",
+   "seed": 95204,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, human head, face in a tree, face in the blossom, face on a fruit, face on a building, face in a roof, face in a gable, face at a window, eyes, mouth, figure looking over the wall, figure at a gate, silhouette, statue, animal, bird, fox, squirrel, dog, cat, house, manor house, Georgian house, cottage, timbered house, farmhouse, dormer windows, chimneys, village, church, second building, flower beds outside the wall, box hedges, garden gate, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

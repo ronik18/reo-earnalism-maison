@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-soldier-y1962",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground: a front view, a three-quarter view and a side profile view, standing upright; an Indian army soldier of 1962 on a Himalayan ridge, a lean young Indian man, clean-shaven with a short black moustache in every view, a dark olive knitted woollen cap pulled low, a long khaki woollen greatcoat buttoned to below the knee, canvas webbing belt, heavy black boots, a bolt-action rifle slung on a shoulder strap across his back in every view, both hands empty at his sides with five fingers each; the same man, coat and rifle in all three views",
+   "seed": 96101,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, floating rifle, rifle held in the hands, rifle across the chest, second rifle, bayonet, rank chevrons, badges, medals, beard, stubble, helmet, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-soldier-y1948",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground: a front view, a three-quarter view and a side profile view, standing upright; an Indian army soldier of 1948 in Kashmir, a lean Indian man of about thirty, clean-shaven with a neat black moustache of the same shape in every view, a khaki woollen beret, a long khaki woollen greatcoat over khaki battledress, canvas webbing belt with ammunition pouches, black boots, a bolt-action rifle slung on a shoulder strap across his back in every view, both hands empty at his sides with five fingers each; the same man, coat and rifle in all three views",
+   "seed": 96102,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, floating rifle, rifle held in the hands, rifle across the chest, second rifle, bayonet, peaked cap, officer cap, stubble, five o'clock shadow, beard, badges, medals, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-soldier-unhelmet",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground: a front view, a three-quarter view and a side profile view, standing upright; an Indian army soldier of about 1960 on peacekeeping duty in a hot country, a lean Indian man, clean-shaven with a short black moustache, a round pale sky-blue painted steel helmet of the mid-century rounded shape with a chin strap, an olive-drab cotton field shirt with sleeves rolled to the elbow, olive-drab trousers, olive webbing belt, black boots, a bolt-action rifle slung on a shoulder strap across his back in every view, both hands empty at his sides with five fingers each; the same man, light blue helmet, olive-drab uniform and rifle in all three views",
+   "seed": 96103,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, floating rifle, rifle held in the hands, rifle across the chest, second rifle, bayonet, pistol, WWI uniform, First World War soldier, Adrian helmet, Brodie helmet, pith helmet, crested helmet, helmet badge, helmet spike, red collar tabs, blue tunic, blue uniform, breeches, puttees, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-fighter-y1947",
+   "prompt": "Three full-length views of the same man side by side with wide space between them on a plain pale cream ground, all three seen from behind with the face never shown: a straight back view, a back three-quarter view from behind his left shoulder, and a back view from behind his right shoulder with his head turned away so only the back of the head and one ear show; an armed tribal fighter of 1947 from the hills of the north-west frontier on the road into Kashmir, a lean man seen only from behind, a long loose knee-length shirt and baggy trousers of undyed grey-brown cotton, a dark woollen waistcoat, a long cloth turban wound round the head with one loose end hanging down the back, a brown wool blanket shawl over one shoulder, a leather cartridge bandolier across the back, worn leather sandals, an old bolt-action rifle slung on a shoulder strap across his back in every view; the same man, turban, clothes and rifle in all three views",
+   "seed": 96104,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, heading, caption, label, letters, script, writing, words, numbers, watermark, logo, map, document, paper, ledger, book, flag, timeline, collage, border, frame, props, building, skyline, silhouettes, musical instrument, background scenery, face, eyes, nose, mouth, profile face, face in profile, head turned toward the viewer, looking over the shoulder, front view, beard, moustache, feathers, feathered headdress, war bonnet, headband, buckskin, fringed leather, beads, war paint, bare back, bare chest, bow, spear, submachine gun, floating rifle, rifle held in the hands, rifle across the chest, second rifle, bayonet, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

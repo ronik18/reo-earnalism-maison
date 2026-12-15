@@ -1561,8 +1561,8 @@ def _sheets_items(record, spec: dict) -> list:
     {"target": "refs", "min_vram_gib": 70, "items": [{"key": "anchor-<name>-<state>" | "plate-<location>-<tod>",
     "prompt", "negative", "seed", "candidates": 3, "width": 1328, "height": 1328}]}. Qwen-Image has a real negative
     prompt (true CFG), so the positive-only wording rule of FLUX stills does not apply; another look is refused. The
-    confirmed style pack's prefix and the house style are added as for stills, and a plate's prompt ends with
-    SHEETS_PLATE_CLAUSE."""
+    house style is added as for stills; the confirmed style pack's prefix goes on plates only (a character sheet is
+    a figure on a plain ground), and a plate's prompt ends with SHEETS_PLATE_CLAUSE."""
     if spec.get("target") != SHEETS_TARGET:
         raise ValueError(f"a sheets job's target is {SHEETS_TARGET!r} (the title's reference sheets and plates), "
                          f"not {spec.get('target')!r}")
@@ -1603,7 +1603,10 @@ def _sheets_items(record, spec: dict) -> list:
             raise ValueError(f"sheets item {key!r} size {size[0]}x{size[1]} is not a Qwen-Image size: "
                              + ", ".join(f"{w}x{h}" for w, h in SHEETS_SIZES))
         text = prompt.strip() + " " + HOUSE_STYLE
-        if pack:
+        # A character sheet is a figure on a plain ground: the pack prefix names scene content ("archival maps ...
+        # ledgers, flags") that Qwen-Image paints around the figure as a lettered collage (Bharat, 15 Dec 2026), so
+        # only a plate, which is a scene, carries it.
+        if pack and key.startswith("plate-"):
             text = pack["prefix"] + " " + text
         if key.startswith("plate-"):
             text += " " + SHEETS_PLATE_CLAUSE

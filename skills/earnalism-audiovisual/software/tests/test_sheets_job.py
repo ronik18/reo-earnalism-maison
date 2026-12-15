@@ -5,6 +5,7 @@ import io
 import json
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 from pathlib import Path
 
@@ -107,6 +108,18 @@ class SheetsBuildTests(unittest.TestCase):
         self.assertEqual(colab_jobs.job_items("sheets", {"items": [anchor(), plate()]}), 6)
         self.assertEqual(colab_jobs.pinned_steps("sheets"), 50)
         self.assertEqual(self.ledger._load()[-1]["state"], "reserved")
+
+    def test_style_pack_prefix_goes_on_plates_not_character_sheets(self):
+        # 15 Dec 2026: a documentary pack's prefix ("archival maps ... ledgers, flags") turned every Bharat
+        # character sheet into a lettered collage; a sheet is a figure on a plain ground, a plate is a scene.
+        pack = {"id": "doc", "version": "1", "sha256": "0" * 64, "prefix": "Archival maps, ledgers, flags."}
+        with mock.patch.object(colab_jobs, "_confirmed_pack", return_value=pack):
+            r = self.build()
+        with zipfile.ZipFile(r["inputs_zip"]) as z:
+            by = {i["key"]: i for i in json.loads(z.read("job.json"))["items"]}
+        self.assertNotIn("Archival maps", by["anchor-giant-winter--c1"]["prompt"])
+        self.assertIn(colab_jobs.HOUSE_STYLE, by["anchor-giant-winter--c1"]["prompt"])
+        self.assertTrue(by["plate-garden-spring--c1"]["prompt"].startswith("Archival maps, ledgers, flags. "))
 
     def test_sheets_key_must_be_anchor_or_plate(self):
         self.refused(anchor(key="f01s001-1"), words=("f01s001-1", "anchor-", "plate-"))

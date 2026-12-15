@@ -1,0 +1,87 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-giant-prime",
+      "prompt": "the Giant in his prime, an enormous strong man three times a grown man's height, broad shoulders, a ruddy weathered face, heavy dark brown brows, thick dark brown hair and a bushy dark brown beard, a coarse brown woollen tunic to the knee with a wide plain leather belt, brown woollen breeches, great brown leather boots, both hands open and relaxed at his sides with five fingers on each hand, standing alone on a plain pale ground, full figure from head to boots",
+      "seed": 95101,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "red beard, ginger beard, auburn beard, red hair, ginger hair, auburn hair, grey beard, white beard, clenched fists, fists, neck clasp, brooch, buckle at the neckline, armour, crown, cape, frame, border, vignette border, icicles in the corners, background scenery, window, branches, furniture, crop marks, guide lines, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, extra fingers, fused fingers, missing fingers, mitten hands, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-giant-old",
+      "prompt": "the Giant grown very old and feeble, the same enormous man three times a grown man's height, now stooped, a long snow-white beard, thin white hair, gentle tired eyes, a grey woollen shawl around his shoulders over a coarse brown woollen tunic to the knee with a wide plain leather belt, great brown leather boots, both hands open and visible in front of him with five fingers on each hand, standing alone on a plain pale ground, full figure from head to boots",
+      "seed": 95102,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "waist-up crop, half figure, cropped arms, cropped hands, hands out of frame, brown beard, dark beard, walking stick, armchair, frame, border, vignette border, icicles in the corners, background scenery, window, branches, furniture, wooden window frame, smeared background, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, extra fingers, fused fingers, missing fingers, mitten hands, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-boy-default",
+      "prompt": "a tiny four-year-old boy with fair curly hair, bare head, pale round cheeks, wearing a plain loose white smock with a round neck that falls straight down all the way to his ankles and covers his legs completely, only his small bare feet showing below the long hem, standing alone on a plain pale ground, full figure",
+      "seed": 95103,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "knee-length smock, short smock, short dress, tunic above the knee, bare knees, bare shins, bare calves, bare legs, shorts, wrap robe, crossover collar, V-neck, kimono, belt, sash, shoes, hat, cap, wings, halo, wounds, frame, border, vignette border, icicles in the corners, background scenery, window, branches, furniture, hanging object in the corner, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, extra fingers, fused fingers, missing fingers, mitten hands, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-children-default",
+      "prompt": "a small group of five Victorian village schoolchildren aged six to ten standing side by side on a plain pale ground: three girls with bare heads and plaited or loosely tied hair, each in a white pinafore over a plain long-sleeved dress and boots, and two boys, each in a grey flat cap, a short buttoned jacket, knee breeches, long socks and boots; only the two boys wear caps and the three girls wear nothing on their heads; all hands visible with five fingers each, full figures",
+      "seed": 95104,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "girl wearing a cap, girl wearing a hat, bonnet, flat cap on a girl, hats on every child, headscarf, sixth child, adult, grass tufts, ground clutter, frame, border, vignette border, icicles in the corners, background scenery, window, branches, furniture, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, extra fingers, fused fingers, missing fingers, mitten hands, deformed hands, extra limbs, hand hidden behind the back, merged children, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-frost-default",
+      "prompt": "the Frost, a thin small child-sized sprite with pale silver skin and spiky frosty white hair, wearing a simple soft loose tunic of plain silver-grey woven cloth that falls in folds to the knee, tied at the waist with a thin cord, thin bare arms and legs, bare feet, holding in one hand a long slender fine-tipped paintbrush with a thin wooden handle and a tiny pointed tip, standing alone on a plain pale ground, full figure",
+      "seed": 95105,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "armour, breastplate, metal plate, chest plate, metal vambraces, bracers, gauntlets, pauldrons, helmet, shiny metal tunic, glossy metal, cape, cloak, thick brush, round fat brush, metal ferrule, broom, wand, sword, spear, wings, icicles, snow mound, frosty border, frame, border, vignette border, icicles in the corners, background scenery, window, branches, furniture, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, extra fingers, fused fingers, missing fingers, mitten hands, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-garden-spring-day",
+      "prompt": "the Giant's large lovely walled garden in spring, empty and quiet, seen from inside: soft green grass dotted with small pale star-shaped flowers, twelve separate peach trees standing in two rows of six, every tree in delicate pink and pearl-white blossom, a high grey stone wall enclosing the whole garden; beyond the far wall stands the Giant's castle, a massive old castle of rough grey stone blocks with two round towers topped by square-notched battlements, narrow arched slit windows and a high grey stone keep, the only building in view; clear sky, honey-gold morning sunlight",
+      "seed": 95201,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, human head, face in a tree, face in the blossom, face on a fruit, face on a building, face in a roof, face in a gable, face at a window, eyes, mouth, figure looking over the wall, figure at a gate, silhouette, statue, animal, bird, fox, squirrel, dog, cat, house, manor house, Georgian house, cottage, timbered house, farmhouse, dormer windows, chimneys, village, church, second building, hedge instead of a wall, fewer trees, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, ghost lettering on the grass, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-garden-winter-day",
+      "prompt": "the same walled garden in deep winter, empty and still: deep white snow covering all the grass, twelve bare leafless peach trees standing in two rows of six, with no leaves, no blossom and no fruit at all, their bare branches and twigs painted silver with frost, the high grey stone wall capped with snow; beyond the far wall stands the Giant's castle, a massive old castle of rough grey stone blocks with two round towers topped by square-notched battlements, narrow arched slit windows and a high grey stone keep, the only building in view, its battlements capped with snow; pale grey winter sky, slate-blue light",
+      "seed": 95202,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, human head, face in a tree, face in the blossom, face on a fruit, face on a building, face in a roof, face in a gable, face at a window, eyes, mouth, figure looking over the wall, figure at a gate, silhouette, statue, animal, bird, fox, squirrel, dog, cat, snowman, house, manor house, Georgian house, cottage, timbered house, farmhouse, dormer windows, chimneys, village, church, second building, peaches, fruit, leaves, green leaves, blossom, flowers, green grass, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-garden-autumn-day",
+      "prompt": "the same walled garden in autumn, empty and quiet: soft green grass with a few fallen golden leaves, twelve peach trees standing in two rows of six, their leaves turning gold, every tree heavy with ripe golden peaches of natural small size among the leaves, the high grey stone wall enclosing the whole garden; beyond the far wall stands the Giant's castle, a massive old castle of rough grey stone blocks with two round towers topped by square-notched battlements, narrow arched slit windows and a high grey stone keep, the only building in view; honey-gold afternoon light",
+      "seed": 95203,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, human head, face in a tree, face in the blossom, face on a fruit, face on a building, face in a roof, face in a gable, face at a window, eyes, mouth, figure looking over the wall, figure at a gate, silhouette, statue, animal, bird, fox, squirrel, dog, cat, house, manor house, Georgian house, cottage, timbered house, farmhouse, dormer windows, chimneys, village, church, second building, oversized fruit, giant peaches, hedge instead of a wall, fewer trees, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-castle-day",
+      "prompt": "the Giant's castle seen from the country road: a massive old castle of rough grey stone blocks with two round towers topped by square-notched battlements, narrow arched slit windows, a high grey stone keep and a heavy arched wooden door, the only building in view; beside it the long high grey stone wall of the Giant's garden, the tops of peach trees showing above the wall; outside the wall a dusty country road full of hard stones runs along the foot of the wall with a plain grassy verge; soft diffused daylight",
+      "seed": 95204,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "person, people, man, woman, child, human figure, face, human head, face in a tree, face in the blossom, face on a fruit, face on a building, face in a roof, face in a gable, face at a window, eyes, mouth, figure looking over the wall, figure at a gate, silhouette, statue, animal, bird, fox, squirrel, dog, cat, house, manor house, Georgian house, cottage, timbered house, farmhouse, dormer windows, chimneys, village, church, second building, flower beds outside the wall, box hedges, garden gate, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, photograph, photorealistic, 3d render, blurry, low quality"
+    }
+  ]
+}
