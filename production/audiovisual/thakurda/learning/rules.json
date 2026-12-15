@@ -17,6 +17,10 @@
    "positive": "each character matches the anchor's face, age, hair and marks",
    "negative": "different face, changed age, changed features"
   },
+  "face_in_object": {
+   "positive": "no faces or figures on coins, windows or fabric",
+   "negative": "faces on coins, faces in windows, figures in fabric"
+  },
   "lettering": {
    "positive": "every surface is plain and unlettered",
    "negative": "text, letters, writing, signage, watermark"
@@ -101,10 +105,11 @@
   "limbs (seen 3x): check every arm and leg joins its own body and no limb is extra or missing",
   "extra_figure (seen 10x): count the people and animals against the shot's cast and stated animals",
   "identity (seen 13x): compare each face with its anchor: face, age, hair and marks",
+  "face_in_object (seen 1x): look for faces or figures hidden in coins, windows, fabric and wood grain",
   "lettering (seen 7x): look for any letter, number or sign; every surface must be plain",
   "blood_violence (seen 1x): look for blood, wounds, red stains on a body or floor and pointed weapons",
   "edge_tear (seen 3x): look at every outline and the background behind moving parts for tears or smears",
-  "off_canon (seen 10x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
+  "off_canon (seen 11x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
   "prop_object (seen 16x): check each object the subject names: present, the stated count and form, nothing extra or malformed",
   "composition (seen 8x): check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
   "style (seen 1x): compare line, finish, light, corners and image edges with the title's frozen references and style pack"
@@ -170,6 +175,20 @@
   {
    "id": null,
    "date": null,
+   "title": "face_in_object: learned from 1 recorded defect(s)",
+   "what": "look for faces or figures hidden in coins, windows, fabric and wood grain",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "face_in_object",
+   "named_gate": null,
+   "incidents": 1,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
    "title": "lettering: learned from 7 recorded defect(s)",
    "what": "look for any letter, number or sign; every surface must be plain",
    "evidence": "learning/defects.jsonl (eav learn)",
@@ -212,7 +231,7 @@
   {
    "id": null,
    "date": null,
-   "title": "off_canon: learned from 10 recorded defect(s)",
+   "title": "off_canon: learned from 11 recorded defect(s)",
    "what": "compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -220,7 +239,7 @@
    "status": "open",
    "defect_kind": "off_canon",
    "named_gate": null,
-   "incidents": 10,
+   "incidents": 11,
    "basis": "symptom"
   },
   {
@@ -309,6 +328,16 @@
    },
    "recurring": true
   },
+  "face_in_object": {
+   "incidents": 1,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "plate": 1
+   },
+   "recurring": false
+  },
   "lettering": {
    "incidents": 7,
    "basis": "symptom",
@@ -339,12 +368,12 @@
    "recurring": true
   },
   "off_canon": {
-   "incidents": 10,
+   "incidents": 11,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
-    "anchor": 7,
+    "anchor": 8,
     "plate": 3
    },
    "recurring": true
