@@ -134,8 +134,8 @@
                          (ONLY inside the modal-jobs workflow: needs --request and GITHUB_ACTIONS=true, else exit 3; write a
                           request with modal-request. Below: what the workflow's run does)
                          (runs the built notebook headlessly on a Modal GPU (L4, or L40S for stills); --dry-run only checks and prints the plan;
-                          leaves the job folder `import` expects; refuses (exit 3) past the US$42.50 UTC-month (shared) or the
-                          US$6 lifetime title Modal cap of rates.json; keeps --colab-units (the CU Colab already showed for the job)
+                          leaves the job folder `import` expects; refuses (exit 3) past the UTC-month (shared) or the
+                          lifetime title Modal cap of rates.json; keeps --colab-units (the CU Colab already showed for the job)
                           on the Colab caps and releases the rest of its CU reservation (Modal is capped in USD only);
                           appends the actual spend to the ledger; then import/close take --units only for Colab work
                           after the move)
@@ -348,7 +348,7 @@ else $EAV_LEDGER, else <root>/../allowance-ledger.json); later commands refuse a
 The 60 CU title cap is lifetime (title-caps.json pinned at init, or beside/above the ledger, sets a title's own cap);
 the 100 CU cap is per calendar month; both are Colab-only.
 Modal (the one route: modal-request, the modal-jobs workflow, modal-run): modal_month_cap_usd of rates.json
-(US$42.50) per UTC month shared by every title, and modal_title_cap_usd (US$6) per title over its whole life (a
+per UTC month shared by every title, and modal_title_cap_usd per title over its whole life (a
 title's entry replaces it, for the titles named in rates.json modal_title_cap_usd_overrides), in
 dollars only; both are read from --rates or the rates.json beside the ledger and never defaulted. Modal runs
 narration, stills, music, film_clips, retouch and edit (the last three on the GPU their build manifest prefers).

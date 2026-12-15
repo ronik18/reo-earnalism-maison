@@ -115,6 +115,32 @@ class ColabJobTests(unittest.TestCase):
         self.assertIn("**GENERATION", src)
         self.assertIn('"generation": GENERATION', src)
 
+    def test_build_manifest_names_the_toolkit_commit_it_was_built_with(self):
+        """built_from: the git commit of the toolkit checkout and whether its code differs from that commit; left out
+        (never a failed build) where there is no git checkout."""
+        colab_jobs.built_from.cache_clear()
+        self.addCleanup(colab_jobs.built_from.cache_clear)
+        calls = []
+
+        def fake_git(cmd, **kw):
+            calls.append(cmd)
+            out = "a" * 40 + "\n" if "rev-parse" in cmd else " M eav/colab_jobs.py\n"
+            return MagicMock(returncode=0, stdout=out)
+
+        with patch.object(colab_jobs.subprocess, "run", side_effect=fake_git):
+            r = self.narration()
+        manifest = json.loads(Path(r["manifest"]).read_text())
+        self.assertEqual(manifest["built_from"], {"commit": "a" * 40, "dirty": True})
+        self.assertEqual(calls[1][-2:], ["--", "."], "dirty is asked of the toolkit's own folder only")
+        self.assertEqual(Path(calls[0][2]), Path(colab_jobs.__file__).resolve().parents[1])
+        # the notebook does not carry it: its hash is the same whatever the commit
+        colab_jobs.built_from.cache_clear()
+        with patch.object(colab_jobs.subprocess, "run", side_effect=OSError("no git")):
+            self.assertIsNone(colab_jobs.built_from())
+        colab_jobs.built_from.cache_clear()
+        with patch.object(colab_jobs.subprocess, "run", return_value=MagicMock(returncode=128, stdout="")):
+            self.assertIsNone(colab_jobs.built_from())
+
     def job_json(self, r):
         with zipfile.ZipFile(r["inputs_zip"]) as z:
             return json.loads(z.read("job.json"))

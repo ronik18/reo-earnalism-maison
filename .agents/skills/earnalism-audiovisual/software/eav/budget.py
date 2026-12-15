@@ -11,8 +11,8 @@ file, next to the reservation entries). Entries an older HTTPS-route submit left
 {month, usd_forecast, usd_estimate, ...} on the entry) are still read and counted.
 These CU caps apply to Colab work only.
 Modal runs are capped in dollars only, from rates.json (never a default; a missing or invalid value refuses):
-modal_month_cap_usd per UTC month (US$42.50), shared by every Modal job of every title, and
-modal_title_cap_usd per title (US$6) over the title's whole life, or the title's entry in
+modal_month_cap_usd per UTC month, shared by every Modal job of every title, and
+modal_title_cap_usd per title over the title's whole life (both figures are rates.json's; neither is stated here), or the title's entry in
 modal_title_cap_usd_overrides (the titles named there carry an owner-set cap). A month's Modal spend is fail closed
 (Ledger.modal_spent): the owner's latest bill for it (`eav modal-reconcile`), plus every estimate or billed
 amount settled after that bill, plus every open forecast (a pending row at its worst case). A job is reserved in CU at build time; when it is run on Modal its
@@ -44,8 +44,8 @@ TITLE_CAP = 60.0
 # account runs out of units; the per-title caps (TITLE_CAP, title-caps.json) stand.
 MONTH_CAP = 100000.0
 # Modal (owner approval 29 Nov 2026, docs/PENDING_VALIDATIONS.md): up to US$100 per calendar month; the cap in force
-# is `modal_month_cap_usd` of rates.json (US$42.50, Modal's Starter plan limit), also set as Modal's own workspace
-# spending limit, and never above the approved US$100. A ledger entry of a job submitted to Modal carries "modal": {month, usd_forecast, ...};
+# is `modal_month_cap_usd` of rates.json, never above MODAL_APPROVED_CEILING_USD below. Modal's own workspace spending
+# limit (US$42.50 on the Starter plan) is a provider setting outside the repository. A ledger entry of a job submitted to Modal carries "modal": {month, usd_forecast, ...};
 # settling it adds "usd_estimate" (container clock + start overhead + margin, never Modal's bill) beside the CU
 # "units". The owner's real monthly bill, recorded with `modal-reconcile`, lives in <ledger>.modal-bills.json; the cap
 # uses whichever is higher, the bill or the sum of the estimates.

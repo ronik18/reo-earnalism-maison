@@ -137,6 +137,17 @@ class EditBuildTests(unittest.TestCase):
         self.assertEqual(first["negative"], "bindi, jewellery, earrings, coloured sari border, adult face")
         self.assertEqual(sorted(files), sorted(["job.json", first["source"], ref["member"]]))
 
+    def test_the_notebook_says_an_edit_job_has_no_per_item_resume(self):
+        """The edit cell keeps no progress journal, so the introduction must not promise that finished items are kept."""
+        r = self.build()
+        nb = json.loads(Path(r["notebook"]).read_text())
+        intro = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "markdown")
+        self.assertIn("an edit job has no per-item resume", intro)
+        self.assertIn("starts again at its first item", intro)
+        self.assertNotIn("finished items are kept", intro)
+        # when the cell gains a journal, the introduction must change with it
+        self.assertNotIn("resume_done(EXPECTED)", "\n".join(self.src(r)))
+
     def test_sources_may_come_from_retouch_and_touchup_jobs_and_refs_from_any_film(self):
         r = self.build(item(source={"job": TOUCHUP_JOB, "file": "f01s007-4--c1.png"},
                             refs=[{"job": RETOUCH_JOB, "file": "f01s008-1--c1.png"},

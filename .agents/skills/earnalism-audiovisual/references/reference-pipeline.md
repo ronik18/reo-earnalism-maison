@@ -25,7 +25,7 @@ decide, an open entry (LR-027, LR-029) and a checklist line below.
 | 3 | `check-candidates --job <sheets job>` and `still-review sheet --job <sheets job>` (independent reviewer) | root |
 | 4 | The owner's one sitting: sheet picks, voice, pronunciation list, quote; root records it with `owner-sitting --quote "..." --by <owner>` | **owner** |
 | 5 | `refpipe-freeze --picks PICKS.json --by <owner> --quote "<the owner's words>"` (needs a clean check line); it binds each anchor into the world bible; rewrite each character's appearance text to describe the frozen image | owner's words, root runs it |
-| 6 | `plan-shots --approve` per scene (V-rules hard, unheard splits listed), then `heard` for each split | root and a listener |
+| 6 | `plan-shots --approve` per scene (V2, V3, V4 hard; V1?, V3?, V4?, V5? advice; unheard splits listed), then `heard` for each split | root and a listener |
 | 7 | `refpipe-compose --shots` (learned guards applied), `refpipe-batches`; for any item edited from an existing still, the source canon pass first (`still-review sheet`/`record` over each source, section 6, S10); then the **pilot** edit job (section 4) | root and an independent reviewer |
 | 8 | `preflight-spend --runpod-requests`, then `modal-request --backend runpod` (spend facts printed) | spend: **owner's** authority |
 | 9 | `import`, the import check (ref_paste, black_bands), `check-candidates`, the canon review per leg, `pick` (root picks the clean candidate with the best `shot-score`), `adopt` per scene | root |
@@ -145,9 +145,10 @@ The builder lints every edit spec against the world bible before it reserves (`S
 
 - `plan-shots` stops when the embedded `timing` of `<scene>.input.json` differs from `<scene>.timing.json` (rows, words,
   or start/end by more than 1 ms): refresh the input first.
-- On reference-v1 the V-rules (hands in action without a close framing, more than 3 faces, animal groups over 2,
-  lettering, pointed weapons, wounds or blood-coloured stains, a horse and carriage without side view and horse count)
-  and the hosted cap refuse approval.
+- On reference-v1 the hard V-rules (V2 more than 3 faces, V3 animal groups over 2, V4 lettering, pointed weapons,
+  wounds or blood-coloured stains) and the hosted cap (M1) refuse approval. The codes that end in `?` are advice only:
+  V1? (hands in action without a close framing), V3?, V4? and V5? (a horse and carriage without side view and horse
+  count).
 - Approval lists each cut that falls between words with less than `breath_min` of silence as an unheard split. `qc`
   fails `heard_splits` until each is marked: `heard --film N --scene S --shot K --by <listener>` after listening, or the
   cut is moved.

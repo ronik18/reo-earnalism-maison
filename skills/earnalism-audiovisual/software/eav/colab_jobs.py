@@ -4,6 +4,7 @@ Building a bundle spends nothing: it reserves the forecast on the ledger,
 writes a notebook (nbformat 4, plain JSON) and an input zip, and records both.
 The owner runs the notebook by hand; every notebook starts with RUN = False.
 """
+import functools
 import hashlib
 import importlib.util
 import io
@@ -12,6 +13,7 @@ import math
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import uuid
 import zipfile
@@ -933,6 +935,12 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
              f"cannot be imported.\n\n**Disconnected?** Run all again: finished items are kept "
              f"(`progress.jsonl`, checked by sha256) and the run continues where it stopped, "
              f"within the same reserved time (`sessions.jsonl` counts what earlier runs used).\n")
+    if kind in ("edit", "retouch"):   # these cells keep no per-item journal: the sentence above would be false
+        intro = intro.replace(
+            "**Disconnected?** Run all again: finished items are kept (`progress.jsonl`, checked by sha256) and the "
+            "run continues where it stopped, within the same reserved time",
+            f"**Disconnected?** Run all again: {'an' if kind == 'edit' else 'a'} {kind} job has no per-item resume, "
+            "so it starts again at its first item and writes every item again, within the same reserved time")
     if cpu:
         intro = (f"# Earnalism {kind} job `{job_id}`\n\n**Prepared, not run. CPU runtime only (no GPU).** Input zip "
                  f"SHA256 `{zip_sha}`. Before running: Runtime -> Change runtime type -> CPU (the standard runtime), "
@@ -2614,6 +2622,8 @@ def _build_local_music(record, spec: dict, out: Path) -> dict:
     manifest = {"schema": "earnalism.audiovisual-build.v1", "job_id": job_id, "kind": "music", "title": title,
                 "inputs_sha256": zip_sha, "model": {"repo": compose.COMPOSER, "revision": f"kit:{kit_sha}"},
                 "route": "local", "runner": "local", "compute": compute, "authority_created": False}
+    if built_from():
+        manifest["built_from"] = dict(built_from())
     job_dir.mkdir(parents=True)
     paths = {"inputs_zip": job_dir / "inputs.zip", "manifest": job_dir / "build-manifest.json"}
     paths["inputs_zip"].write_bytes(archive)
@@ -2632,6 +2642,24 @@ def _build_local_music(record, spec: dict, out: Path) -> dict:
     record.event("job", "built", {"job_id": job_id, "kind": "music", "forecast_units": 0.0, "route": "local"})
     return {"job_id": job_id, "notebook": str(paths["manifest"]), "inputs_zip": str(paths["inputs_zip"]),
             "manifest": str(paths["manifest"]), "forecast_units": 0.0}
+
+
+@functools.lru_cache(maxsize=1)
+def built_from():
+    """The toolkit code a job was built with: {"commit": the git commit of this checkout, "dirty": whether any file
+    under the toolkit's software folder differs from that commit}. None outside a git checkout or without git, so a
+    build never fails for it. It names the builder's code only: a title's own files change with every build."""
+    here = Path(__file__).resolve().parents[1]
+    try:
+        commit = subprocess.run(["git", "-C", str(here), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10)
+        status = subprocess.run(["git", "-C", str(here), "status", "--porcelain", "--", "."], capture_output=True,
+                                text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    sha = commit.stdout.strip()
+    if commit.returncode != 0 or status.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40,64}", sha):
+        return None
+    return {"commit": sha, "dirty": bool(status.stdout.strip())}
 
 
 def resume_notebook(notebook: Path, out: Path, deadline_s: float, resume_id: str, keys: list,
@@ -2703,6 +2731,8 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
     for k in ("chunk", "redo"):
         if k in plan:
             manifest[k] = plan[k]
+    if built_from():   # the commit of the toolkit code that built this notebook, and whether that code was changed
+        manifest["built_from"] = dict(built_from())
     job_dir.mkdir(parents=True)
     paths = {"notebook": job_dir / f"{kind}.ipynb", "inputs_zip": job_dir / "inputs.zip",
              "manifest": job_dir / "build-manifest.json"}

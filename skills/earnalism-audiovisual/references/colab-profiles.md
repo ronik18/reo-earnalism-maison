@@ -124,8 +124,8 @@ Flagship, `--candidates 3` on the named keys and `1280x704`. reference-v1 refuse
   present with its logged sha256 is skipped) and film clips (`done.json`).
 - **Per-item resume does not exist for edit and retouch jobs.** Their cells call only `may_start`. A second "Run all"
   on a cut-off edit job starts again at the first item, inside the seconds the job has left; items already written are
-  generated and written again. The notebook's introduction and the batch prompt say "finished items are kept"; for an
-  edit job that sentence is not true in the code. Plan an edit leg to finish in one session.
+  generated and written again. The notebook's introduction and the batch prompt now say so for these two kinds (they
+  used to promise that finished items are kept). Plan an edit leg to finish in one session.
 - **Weights.** A Colab notebook sets no cache directory: weights download to the VM's own disk and are gone when the
   runtime ends. A batch notebook keeps one runtime, so a model downloaded for its first job is on disk for the next,
   but each job loads it again in a fresh namespace. Nothing is cached in Drive. (Modal and RunPod keep a volume cache;
@@ -280,13 +280,21 @@ from the current skill under new ids with `"min_vram_gib": 70` (now required), t
 record as above. The current template also records peak VRAM, torch and CUDA versions and the in-notebook
 out-of-mask count, which this run could not.
 
-## 6. PROPOSED (not implemented)
+## 6. The toolkit commit in the build manifest
+
+Each `build-manifest.json` written from 15 Dec 2026 carries `built_from`: `{"commit": <git commit of the toolkit
+checkout>, "dirty": <true when a file under `software/` differs from that commit>}` (`colab_jobs.built_from`). It names
+the builder's code only; a title's own files change with every build. It is left out, and the build goes on, where there
+is no git checkout. A build from changed code is recorded as `dirty`, not refused: production builds often run from a
+tree with uncommitted work, and a refusal would stop them. The notebook does not carry the field, so its hash is the same
+whatever the commit. Jobs built before that date have no `built_from`.
+
+## 7. PROPOSED (not implemented)
 
 | Proposal | Why it is not there | What it needs |
 |---|---|---|
 | Per-item resume for edit and retouch jobs. PROPOSED (not implemented) | The edit cell never calls `resume_done` or `record_item` | The same journal the stills cell uses, and a test that a second run skips a finished item |
 | A profile flag or profile file. PROPOSED (not implemented) | Profiles are names in this page only | An owner decision that the three names are worth fixing in code |
-| A git commit in the build manifest. PROPOSED (not implemented) | The manifest records file hashes only | A field, and a refusal to build from a dirty tree |
 | Recording model load time. PROPOSED (not implemented) | No notebook times the load | One timestamp pair in the manifest's `model` block |
 | A Drive weight cache for Colab. PROPOSED (not implemented) | Weights are downloaded every runtime | A measured saving against Drive read speed; BENCHMARK-FIRST (not measured) |
 | A reduced-step preview. PROPOSED (not implemented) | `steps` can be lowered to 8, but its effect on gate pass rate is not measured | The benchmark in speed and cost benchmarks; BENCHMARK-FIRST (not measured) |

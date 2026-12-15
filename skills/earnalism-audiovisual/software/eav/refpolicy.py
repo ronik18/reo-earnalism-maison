@@ -2,8 +2,8 @@
 
 A title opts in with `"pipeline": "reference-v1"` in its record.json. A record without the key is the legacy pipeline
 and every builder behaves exactly as before. `references/model-policy.json` lists the models each role may use:
-plates and sheets Qwen/Qwen-Image, shot stills and fixes Qwen/Qwen-Image-Edit-2511, motion kling-4, veo-3.1-lite and
-seedance-2.5 (hosted, image-to-video only) plus the camera glide. For such a title the job builders refuse a job by
+plates and sheets Qwen/Qwen-Image, shot stills and fixes Qwen/Qwen-Image-Edit-2511, motion kling-4, veo-3.1-lite,
+seedance-2.5 and minimax-h3 (hosted, image-to-video only) plus the camera glide. For such a title the job builders refuse a job by
 what it would load (`loads`), not by its kind's name: the policy's refused_loads are FLUX.1-schnell (the stills job),
 Wan 2.2 (a film_clips job with clips, every reel_clips job) and SDXL inpainting (the GPU retouch job), each refused
 with a PolicyStop that names the policy. A depth-only film_clips job (Depth Anything V2 Small, for the camera glide)
