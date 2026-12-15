@@ -1,5 +1,9 @@
 # Earnalism revenue strategy: market research and three strategies
 
+> **Superseded in part, 15 Dec 2026.** The YouTube Partner Programme gate, the YouTube long-form and Shorts yields (section 2.3)
+> and the "9 active regions" wording are out of date. Current figures, with their evidence quality, are in
+> `docs/superpowers/specs/2026-12-15-revenue-model-9-lakh.md` (its section 8 lists each change). The body below is unchanged.
+
 Status: **proposal for owner decision**. Nothing in this document reactivates paid billing, publishes a title, posts to social media or authorizes spending. Each of those still needs the owner approval that AGENTS.md and APPROVED_BASELINE.md require.
 
 Date: 24 November 2026. Research method: public web sources (cited inline). The Hyper MCP competitor-intel tools (HyperSEO, Firecrawl, social scrapers) could not connect from this session, so there is no scraped baseline yet. All figures below are third-party or company-reported and are labelled as such.
