@@ -2510,30 +2510,29 @@ def _job_review_media(rec, job_id) -> list:
 
 
 def _learn_review(rec, key, found, sha, at, job=None) -> list:
-    """Each recorded defect becomes a row of learning/defects.jsonl (defects.make_row, strict=False): the kind
-    names of the taxonomy (or its aliases), features from the plan's shot. Returns the kind texts that name no kind of
-    references/defect-kinds.json (kept in the review, reported as not learned)."""
-    from . import checkline, defects as defects_mod
+    """Each recorded defect goes through the reviewer-vocabulary map (eav/defectmap.py, references/defect-map.json): a
+    kind it names becomes a row of learning/defects.jsonl (a symptom row carrying reviewer_kind, scope, map_rule and
+    map_version; features from the plan's shot), any other is kept in learning/unclassified.jsonl, never dropped.
+    Returns the reviewer kind texts kept unclassified (15 Dec 2026: 450 of 554 recorded defects had only been
+    printed as not learned)."""
+    from . import checkline, defectmap
     try:
         shot = checkline.plan_resolver(rec.root)(key) or {}
     except (OSError, ValueError, KeyError, TypeError):
         shot = {}
-    unlearned = []
-    for d in found or []:
-        row = defects_mod.make_row(d["kind"], checkline.still_key(key), d.get("source", "review"), shot,
-                                   d.get("at") or at, strict=False, detail=d["detail"], severity=d["severity"],
-                                   sha256=sha, **({"job": job} if job else {}))
-        if row is None:
-            unlearned.append(d["kind"])
-            continue
-        defects_mod.append(rec.root, row)
-    return unlearned
+    try:   # the review is saved before this runs: its record says whether the file is a still or a clip
+        media = (stillreview.load(rec.root)["records"].get(sha) or {}).get("kind")
+    except (OSError, ValueError):
+        media = None
+    got = defectmap.learn(rec.root, key, found, sha, at, media=media, shot=shot, job=job)
+    return [o["reviewer_kind"] for o in got if o["kind"] is None]
 
 
 def _print_unlearned(unlearned):
     if unlearned:
-        print("Not learned (no kind of references/defect-kinds.json names them; the review keeps them): "
-              + ", ".join(sorted(set(unlearned))) + ". Add an alias there, or record the lesson by hand.")
+        print("Unclassified (no rule of references/defect-map.json and no kind of references/defect-kinds.json names "
+              "them; kept in learning/unclassified.jsonl): " + ", ".join(sorted(set(unlearned)))
+              + f". See {PROG} learn-report; add a map rule, then {PROG} learn-backfill --apply.")
 
 
 def cmd_still_review(args):
