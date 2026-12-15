@@ -1,6 +1,6 @@
 {
  "target": "refs",
- "note": "Masked Qwen-Image-Edit inpaint (job edit --refs) of six near-miss anchor candidates of the 15 Dec redo. Only the grown, feathered mask boxes are repainted; the source is pasted back elsewhere. source_faults are folded into each instruction; source_faults_later are carried to the sitting, except the babus' gold borders, which a sequenced local touchup (recolor to white) fixes on the pick. Plates go through the local heal spec (plate-heal-20261215.json). Chaprasi c3 is already clean.",
+ "note": "Masked Qwen-Image-Edit inpaint (job edit --refs) of six near-miss anchor candidates of the 15 Dec redo (leg 1 of 2; plates in sheet-fixes-20261215-plates-in.json). Only the grown, feathered mask boxes are repainted; the source is pasted back elsewhere. source_faults are folded into each instruction; source_faults_later are carried to the sitting, except the babus' gold borders, which a sequenced local touchup (recolor to white) fixes on the pick. Three plates were first healed locally (touchup-plate-heal-20261215, $0); all three heals left visible smeared or grainy rectangles and were rejected at full-size review, so they are repainted here with masks. Chaprasi c3 is already clean.",
  "items": [
   {
    "key": "anchor-narrator-default",

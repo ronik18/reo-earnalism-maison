@@ -1,0 +1,107 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-plate-heal-20261215/plate-narrator-house-day--c1.png",
+      "candidate_sha256": "1277de240b71831f98871f3ad50276c134447e6bf9403a462dfebc58538e9daa",
+      "key": "plate-narrator-house-day",
+      "licence": null,
+      "mask": "touchup/touchup-plate-heal-20261215/plate-narrator-house-day--mask.png",
+      "mask_sha256": "0f56fadde8dde5526142aa8833dbad46562fbd1bf49de7c8dbe82b888aabe83d",
+      "ops": [
+        {
+          "box": [
+            698,
+            488,
+            854,
+            740
+          ],
+          "note": "empty gilt picture frame and its nail on the right wall",
+          "op": "heal"
+        }
+      ],
+      "source": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-narrator-house-day--c1.png",
+      "source_file": "plate-narrator-house-day--c1.png",
+      "source_job": "sheets-thakurda-redo-20261215-l4of4",
+      "source_kind": "sheets",
+      "source_sha256": "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a"
+    },
+    {
+      "candidate": "touchup/touchup-plate-heal-20261215/plate-nayanjor-glory-night--c1.png",
+      "candidate_sha256": "5b8efcc5d3fbb2c4080014b1363d65981df548af56203ab97b6190925be3639e",
+      "key": "plate-nayanjor-glory-night",
+      "licence": null,
+      "mask": "touchup/touchup-plate-heal-20261215/plate-nayanjor-glory-night--mask.png",
+      "mask_sha256": "60a5b887c793bd0c04b6e1d3d9e09b9a93aa10fb0829e3cffd4288e55337988b",
+      "ops": [
+        {
+          "box": [
+            268,
+            824,
+            342,
+            982
+          ],
+          "note": "old bearded man between the columns",
+          "op": "heal"
+        },
+        {
+          "box": [
+            428,
+            838,
+            487,
+            980
+          ],
+          "note": "small bald figure beside the column",
+          "op": "heal"
+        }
+      ],
+      "source": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-glory-night--c2.png",
+      "source_file": "plate-nayanjor-glory-night--c2.png",
+      "source_job": "sheets-thakurda-redo-20261215-l4of4",
+      "source_kind": "sheets",
+      "source_sha256": "07dc27671ada31b47475f2c18d1dc8975c92dab8ef7e1fb94cc79f105abb05a0"
+    },
+    {
+      "candidate": "touchup/touchup-plate-heal-20261215/plate-nayanjor-ruin-day--c1.png",
+      "candidate_sha256": "597ae57e3ac1ce5ae2a1ad8f07147e04a3e852fff8ff6edbeac6d3454eebc025",
+      "key": "plate-nayanjor-ruin-day",
+      "licence": null,
+      "mask": "touchup/touchup-plate-heal-20261215/plate-nayanjor-ruin-day--mask.png",
+      "mask_sha256": "1e305238d3a9b06981c84b7b12fcc2116341e1d943099c584bc8a58bcd4b8af3",
+      "ops": [
+        {
+          "box": [
+            728,
+            852,
+            772,
+            1016
+          ],
+          "note": "lit candle on its stand",
+          "op": "heal"
+        },
+        {
+          "box": [
+            920,
+            832,
+            982,
+            1102
+          ],
+          "note": "lit lantern on its post",
+          "op": "heal"
+        }
+      ],
+      "source": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day--c2.png",
+      "source_file": "plate-nayanjor-ruin-day--c2.png",
+      "source_job": "sheets-thakurda-redo-20261215-l4of4",
+      "source_kind": "sheets",
+      "source_sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6"
+    }
+  ],
+  "job_id": "touchup-plate-heal-20261215",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "d81b746be3ef0b3ca20f68c4c362c3f43a9bc8d96f936f84bfed3de3aa5d3472",
+  "target": "refs"
+}

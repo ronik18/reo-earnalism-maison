@@ -466624,6 +466624,206 @@
       },
       "path": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day--c3.png",
       "sha256": "9ff938028cf1c1a8c733d53d88939ab0f36bdeb62e3280651f0bd4c06762ea35"
+    },
+    {
+      "bytes": 3698,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-plate-heal-20261215",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-plate-heal-20261215/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-plate-heal-20261215/touchup-manifest.json",
+      "sha256": "4ebea7a0078bba98146221cf7661377362d10943cb7961ca3c8942ce5c8174fa"
+    },
+    {
+      "bytes": 2096,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-plate-heal-20261215",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-plate-heal-20261215/touchup.json",
+      "sha256": "d81b746be3ef0b3ca20f68c4c362c3f43a9bc8d96f936f84bfed3de3aa5d3472"
+    },
+    {
+      "bytes": 1623165,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-plate-heal-20261215",
+        "job_kind": "touchup",
+        "key": "plate-narrator-house-day",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              698,
+              488,
+              854,
+              740
+            ],
+            "note": "empty gilt picture frame and its nail on the right wall",
+            "op": "heal"
+          }
+        ],
+        "source": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-narrator-house-day--c1.png",
+        "source_sha256": "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a"
+      },
+      "path": "touchup/touchup-plate-heal-20261215/plate-narrator-house-day--c1.png",
+      "sha256": "1277de240b71831f98871f3ad50276c134447e6bf9403a462dfebc58538e9daa"
+    },
+    {
+      "bytes": 2330,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-plate-heal-20261215",
+        "job_kind": "touchup",
+        "key": "plate-narrator-house-day",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-narrator-house-day--c1.png",
+        "source_sha256": "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a"
+      },
+      "path": "touchup/touchup-plate-heal-20261215/plate-narrator-house-day--mask.png",
+      "sha256": "0f56fadde8dde5526142aa8833dbad46562fbd1bf49de7c8dbe82b888aabe83d"
+    },
+    {
+      "bytes": 1959714,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-plate-heal-20261215",
+        "job_kind": "touchup",
+        "key": "plate-nayanjor-glory-night",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              268,
+              824,
+              342,
+              982
+            ],
+            "note": "old bearded man between the columns",
+            "op": "heal"
+          },
+          {
+            "box": [
+              428,
+              838,
+              487,
+              980
+            ],
+            "note": "small bald figure beside the column",
+            "op": "heal"
+          }
+        ],
+        "source": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-glory-night--c2.png",
+        "source_sha256": "07dc27671ada31b47475f2c18d1dc8975c92dab8ef7e1fb94cc79f105abb05a0"
+      },
+      "path": "touchup/touchup-plate-heal-20261215/plate-nayanjor-glory-night--c1.png",
+      "sha256": "5b8efcc5d3fbb2c4080014b1363d65981df548af56203ab97b6190925be3639e"
+    },
+    {
+      "bytes": 2179,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-plate-heal-20261215",
+        "job_kind": "touchup",
+        "key": "plate-nayanjor-glory-night",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-glory-night--c2.png",
+        "source_sha256": "07dc27671ada31b47475f2c18d1dc8975c92dab8ef7e1fb94cc79f105abb05a0"
+      },
+      "path": "touchup/touchup-plate-heal-20261215/plate-nayanjor-glory-night--mask.png",
+      "sha256": "60a5b887c793bd0c04b6e1d3d9e09b9a93aa10fb0829e3cffd4288e55337988b"
+    },
+    {
+      "bytes": 1883960,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-plate-heal-20261215",
+        "job_kind": "touchup",
+        "key": "plate-nayanjor-ruin-day",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              728,
+              852,
+              772,
+              1016
+            ],
+            "note": "lit candle on its stand",
+            "op": "heal"
+          },
+          {
+            "box": [
+              920,
+              832,
+              982,
+              1102
+            ],
+            "note": "lit lantern on its post",
+            "op": "heal"
+          }
+        ],
+        "source": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day--c2.png",
+        "source_sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6"
+      },
+      "path": "touchup/touchup-plate-heal-20261215/plate-nayanjor-ruin-day--c1.png",
+      "sha256": "597ae57e3ac1ce5ae2a1ad8f07147e04a3e852fff8ff6edbeac6d3454eebc025"
+    },
+    {
+      "bytes": 2400,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-plate-heal-20261215",
+        "job_kind": "touchup",
+        "key": "plate-nayanjor-ruin-day",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day--c2.png",
+        "source_sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6"
+      },
+      "path": "touchup/touchup-plate-heal-20261215/plate-nayanjor-ruin-day--mask.png",
+      "sha256": "1e305238d3a9b06981c84b7b12fcc2116341e1d943099c584bc8a58bcd4b8af3"
+    },
+    {
+      "bytes": 55811,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 6.562666666666667,
+        "inputs_zip": "jobs/edit-thakurda-reffix-20261215-l1of2/inputs.zip",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-reffix-20261215-l1of2/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-reffix-20261215-l1of2/edit.ipynb",
+      "sha256": "0b6cee14b5cd370507f5359b61b54d0756230e1442b6def4bb50d0ce7ced1008"
+    },
+    {
+      "bytes": 55811,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 4.109333333333334,
+        "inputs_zip": "jobs/edit-thakurda-reffix-20261215-l2of2/inputs.zip",
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-thakurda-reffix-20261215-l2of2/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-thakurda-reffix-20261215-l2of2/edit.ipynb",
+      "sha256": "f3899c07f30b022767d79c8d372ea10db0e7413eafd8bcad12e6f6d1ed1985d5"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -512732,6 +512932,124 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T08:27:51.069178+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-plate-heal-20261215",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-15T08:27:54.753731+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-plate-heal-20261215/plate-narrator-house-day--c1.png",
+          "touchup/touchup-plate-heal-20261215/plate-narrator-house-day--mask.png",
+          "touchup/touchup-plate-heal-20261215/plate-nayanjor-glory-night--c1.png",
+          "touchup/touchup-plate-heal-20261215/plate-nayanjor-glory-night--mask.png",
+          "touchup/touchup-plate-heal-20261215/plate-nayanjor-ruin-day--c1.png",
+          "touchup/touchup-plate-heal-20261215/plate-nayanjor-ruin-day--mask.png"
+        ],
+        "job_id": "touchup-plate-heal-20261215",
+        "kind": "touchup",
+        "manifest_sha256": "4ebea7a0078bba98146221cf7661377362d10943cb7961ca3c8942ce5c8174fa",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T08:29:39.736023+00:00",
+      "detail": {
+        "forecast_units": 6.562666666666667,
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T08:29:40.301216+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "kind": "edit",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-15T08:29:42.598689+00:00",
+      "detail": {
+        "forecast_units": 4.109333333333334,
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T08:29:43.228085+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "kind": "edit",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-15T08:31:17.215241+00:00",
+      "detail": {
+        "bytes": 9589495,
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-20261215-l1of2/inputs.zip",
+        "sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T08:31:19.677305+00:00",
+      "detail": {
+        "bytes": 5478339,
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-20261215-l2of2/inputs.zip",
+        "sha256": "559570d60d46d4a10d18892b6cabc39a7d8ea666b1ba81418ac515c0f492642c"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T08:34:28.449642+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T08:31:29+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-20261215-l1of2/inputs.zip",
+        "inputs_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-20261215-l1of2/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T08:34:29.316506+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T08:31:29.429290+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-20261215-l2of2/inputs.zip",
+        "inputs_sha256": "559570d60d46d4a10d18892b6cabc39a7d8ea666b1ba81418ac515c0f492642c",
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-20261215-l2of2/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
