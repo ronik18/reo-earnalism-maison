@@ -1,0 +1,24 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-homeland-vision-day",
+   "prompt": "an imagined Afghan hill village in a dry mountain valley: flat-roofed mud-brick houses stepped up a red-brown slope, a single apricot tree, a pale blue sky, empty of people",
+   "seed": 94209,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, candle, lit candle, burning lamp, lit lamp, flame, fire, car, modern building, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "plate-novel-vision-night",
+   "prompt": "a dark stone prison tower above a moonlit river at night, a high barred window in the tower, the water below catching the moonlight, imagined and storybook-like, empty of people",
+   "seed": 94210,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, silhouette, crowd, figure at a window, figure in a doorway, portrait painting, statue, animal, dog, cat, bird, cow, goat, camel, horse, modern building, electric light, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, utility pole, light switch, electric light bulb, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, extra person, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}
