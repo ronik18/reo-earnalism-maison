@@ -1,6 +1,150 @@
 {
  "schema": "eav.still-review/1",
  "records": {
+  "29f55d0c523b78d6bd69b08625958495f86815790a92eae6a00053ad8b62bb71": {
+   "key": "anchor-constables-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The right constable has a grey stubble/beard shadow over his jaw, cheeks and chin; subject requires a smooth clean-shaven chin with the moustache on the upper lip only.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Both staffs are long walking-cane bamboo poles reaching from the ground to chest height, not the short bamboo staffs canon specifies.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Background is a European neoclassical street with a stone balcony and a free-standing cast-iron lamp post at left, not the 1890s North Calcutta brick lane with wall-bracket kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the window ledge at right are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Uniform reads as Western military: cross-belts, brass epaulettes and sergeant chevrons on the right constable's sleeve, beyond the plain belted serge tunic in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "A second pink hand appears below the right constable's staff hand at centre (around the left constable's hip), ambiguous in ownership and reading as an extra hand.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Both figures are cropped at the shins with feet out of frame, so the reference does not show the full uniform.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "e308517ec2cf8e47b58566ef7a8e2303b61515bb566315d27afa22e1efb6d74e": {
+   "key": "anchor-constables-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Both constables have grey stubble/beard shadow across jaw and chin (strongest on the right man); subject requires smooth clean-shaven chins with moustache only.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Both bamboo staffs are topped with dripping melted wax like candles, an impossible object; canon asks for plain short bamboo staffs.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Staffs are long canes reaching chest height, not short staffs.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles at far left and far right edges are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Each constable has his free hand pushed into a trouser pocket, a modern Western pose/garment detail, and the right constable wears a Western cross-belt with epaulettes.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Figures cropped at the thigh; no full-uniform view, and a candle is cut by the right edge, cluttering the corner.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "d627b965f85a7a7a6cb8f6a6e4ae770561593eaa65add62143ce731aeafcd827": {
+   "key": "anchor-constables-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Both constables, most clearly the right one, have grey stubble/beard shadow across the jaw and chin; subject requires smooth clean-shaven chins.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "anatomy",
+     "detail": "The centre bamboo staff stands upright between the two men with no hand holding it; the left constable holds no staff, so the prop floats unsupported.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "text",
+     "detail": "The carved lintel over the doorway at top right carries a row of letter-like pseudo-text.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Background is a European stone street front with a fanlight door and classical lintel, not the North Calcutta lime-plastered lane.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the window ledge at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Figures cropped at the thighs; feet and white trousers not fully shown.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "786191a37d3ec11e20439bce820ae827b1ef43bc5bad2fd60e84eafc4a1e2daf": {
    "key": "anchor-mini-bride--c1",
    "kind": "still",
@@ -335,6 +479,408 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "7bc87dcd08556cd374aa5f9ef76b775748ff9a3e46c4363168f44a3e77517662": {
+   "key": "anchor-mother-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A large white spiral conch shell is worn in her hair bun as an ornament; canon means white conch-shell (shankha) bangles, not a shell in the hair.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "No white conch-shell bangles: both wrists have only red bangles, so the canon white-and-red pairing is missing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Sari end is not over her head; her hair and bun are fully uncovered, contrary to canon 'its end over her head'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the table at lower left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A red bindi dot and gold necklace/earrings are added that canon does not give; minor but drifts the design.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Figure cropped at the shins, not a full figure with feet as the subject asks.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "ce0b540fe2310e0d6eb1af458af0700a249afe131e63d63006cc5826e12dec6f": {
+   "key": "anchor-mother-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A white conch shell is stuck in her hair bun as an ornament instead of white conch-shell bangles on her wrists.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Bangles are all red; the white shankha bangles canon requires are missing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Sari end is not drawn over her head; hair is bare.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles in a wall sconce at right are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Figure is cropped at the thighs, with both hands cut by the bottom edge, so this is not the full-figure anchor the subject asks for (feet and lower dhoti/sari not shown).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Heavy-set face and body with sagging cheeks read older than the 28-year-old in canon.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "2612df96f6d36c1b45f73b7af7f1235ed9970b6b7b68f0eb397b83aa0bec2c24": {
+   "key": "anchor-mother-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A white conch shell is worn in her hair bun instead of white conch-shell bangles.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Bangles are red only (with a thin gold line); the white shankha bangles are missing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Sari end is not over her head; hair is uncovered.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on a wooden post at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A sagging overhead wire/cable crosses the building wall at top left; canon review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Background has sloping clay-tile roofs at top left rather than the flat roofs with parapets canon gives for the lane.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Figure cropped at the knees, not a full figure.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "7eb31df39a4b61e1c5f4574864b4b25bd4a25c2ea514540f7dcac008965f5716": {
+   "key": "anchor-narrator-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A grey stubble/beard shadow covers his jaw, cheeks and chin; canon and subject require a completely smooth clean-shaven chin and cheeks (review list: no beard on the narrator).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Moustache is a large curled handlebar, not the neat black moustache in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Tangled overhead wires run across the wall and balcony at top right; canon review list forbids wires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the table at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A red tilak/bindi dot on his forehead and hair combed straight back (not side-parted) drift from canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Figure is cropped at the knees, so this is not the full-figure anchor the subject asks for (feet and lower dhoti/sari not shown).",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "7bdb5a7b9301498c0ef6e87bd4bd6003541b010752deca348d40644c781fcba1": {
+   "key": "anchor-narrator-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Grey stubble/beard shadow across jaw and chin; canon requires a clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large curled handlebar moustache instead of a neat moustache; hair swept back, not side-parted.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "An overhead wire/cable is strung across the sky between the rooftops at top centre.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "text",
+     "detail": "A small wall plaque at right (around the window) carries ruled lines reading as pseudo-text.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the ledge at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Framed from mid-thigh up as a half figure; subject asks for a full figure, and the dhoti is not visible at all.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Lined, heavy face reads mid-40s rather than 35.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "b1bc22adb18a0d104afb83e9839606123319b4460a3792d1b1df3b552d152d3d": {
+   "key": "anchor-narrator-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Grey stubble/beard shadow on jaw and chin; canon requires clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large curled handlebar moustache, not neat; hair swept back rather than side-parted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A blue dot is painted on his forehead, not in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the ledge at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Cropped at the hips; no dhoti or legs visible, so not the full figure the subject requires.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "4795c931471d1f9fc191b0ff77ce097fff6cdf526bcb178284609693919c2772": {
+   "key": "anchor-narrator-later--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Grey stubble/beard shadow across jaw and chin; canon requires a clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large curled handlebar moustache rather than neat; shirt has a turned-down Western collar instead of the panjabi band collar.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the table at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Framed from the waist up; subject asks for a full figure and the dhoti is not shown.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "text",
+     "detail": "A small sign shape on the right-hand wall reads as faint pseudo-lettering.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "4fd2f052181bbe2dd07fea4627fddc706cdec8e68993f67248ed59591895f3f3": {
+   "key": "anchor-narrator-later--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Grey stubble/beard shadow across jaw and chin; canon requires a clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large curled handlebar moustache, not neat; a blue dot on the forehead not in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Lit wax candles on the ledge at left are the scene's light source; canon review list forbids light sources other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Cropped at the upper thigh; not a full figure.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "41ff729934b71906bd4438a3b487b861b2d34fb91ee240179c1f9e7e47eefd21": {
+   "key": "anchor-narrator-later--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Grey stubble/beard shadow on jaw and chin; canon requires a clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Large curled handlebar moustache, not neat; a yellow dot on the forehead not in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Overhead wires cross the building wall at left.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "text",
+     "detail": "A small wall plaque at left carries pseudo-lettering.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Two lit wax candles on the ledge at right are the light source; canon allows only oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Cropped at the shins; feet not shown.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "c4e016f92b34781c69be7b24c77221e8b3cff1dda363589c15da672933fa233c": {
