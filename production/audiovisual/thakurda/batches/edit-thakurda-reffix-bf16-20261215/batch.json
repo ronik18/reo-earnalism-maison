@@ -1,0 +1,33 @@
+{
+ "batch_id": "edit-thakurda-reffix-bf16-20261215",
+ "title": "thakurda",
+ "budget_seconds": 21600,
+ "jobs": [
+  {
+   "job_id": "edit-thakurda-reffix-bf16-20261215-l1of2",
+   "kind": "edit",
+   "notebook": "edit.ipynb",
+   "notebook_sha256": "407db248ea2532a05c006530f0c67ca17d06cbe147764814711bd0d2d987e270",
+   "inputs_sha256": "f99bb832566df7ecdd281c5fe869a656a74d4cf42ce6e775a37a9328f9218662",
+   "deadline_seconds": 7382,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/edit-thakurda-reffix-bf16-20261215-l1of2",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  },
+  {
+   "job_id": "edit-thakurda-reffix-bf16-20261215-l2of2",
+   "kind": "edit",
+   "notebook": "edit.ipynb",
+   "notebook_sha256": "ea9d12962359c1d0f3456caec663bd7c24d6010b5b5bbd91c858a6ebf8a7d831",
+   "inputs_sha256": "b2b1ef59837afa00f1c448892191637b641e56b02ebade882bde06e5c000beef",
+   "deadline_seconds": 4623,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/edit-thakurda-reffix-bf16-20261215-l2of2",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  }
+ ]
+}

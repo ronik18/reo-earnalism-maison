@@ -42,7 +42,9 @@
    "gate": null,
    "status": "open",
    "defect_kind": "hands",
-   "named_gate": "stills-gate"
+   "named_gate": "stills-gate",
+   "incidents": 2,
+   "basis": "symptom"
   },
   {
    "id": null,
@@ -54,7 +56,9 @@
    "gate": null,
    "status": "open",
    "defect_kind": "limbs",
-   "named_gate": null
+   "named_gate": null,
+   "incidents": 1,
+   "basis": "symptom"
   },
   {
    "id": null,
@@ -66,7 +70,9 @@
    "gate": null,
    "status": "open",
    "defect_kind": "extra_figure",
-   "named_gate": "checkline"
+   "named_gate": "checkline",
+   "incidents": 9,
+   "basis": "symptom"
   },
   {
    "id": null,
@@ -78,7 +84,9 @@
    "gate": null,
    "status": "open",
    "defect_kind": "identity",
-   "named_gate": "identitygate"
+   "named_gate": "identitygate",
+   "incidents": 10,
+   "basis": "symptom"
   },
   {
    "id": null,
@@ -90,7 +98,51 @@
    "gate": null,
    "status": "open",
    "defect_kind": "lettering",
-   "named_gate": "checkline"
+   "named_gate": "checkline",
+   "incidents": 7,
+   "basis": "symptom"
   }
- ]
+ ],
+ "basis": {
+  "hands": {
+   "incidents": 2,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {},
+   "recurring": true
+  },
+  "limbs": {
+   "incidents": 1,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {},
+   "recurring": false
+  },
+  "extra_figure": {
+   "incidents": 9,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {},
+   "recurring": true
+  },
+  "identity": {
+   "incidents": 10,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {},
+   "recurring": true
+  },
+  "lettering": {
+   "incidents": 7,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {},
+   "recurring": true
+  }
+ }
 }
