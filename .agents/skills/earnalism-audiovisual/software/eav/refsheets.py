@@ -184,7 +184,7 @@ BIBLE = Path("specs") / "world-bible.json"
 
 def bible_id(who: str, chars) -> str:
     """The world-bible character id an anchor's <who> names: the id itself, or the id without its underscores (an anchor
-    name has none: anchor-oldgiant-winter is old_giant); None when the bible has no such character."""
+    name has none: anchor-oldhero-winter is old_hero); None when the bible has no such character."""
     if not isinstance(chars, dict):
         return None
     if who in chars:
@@ -253,7 +253,7 @@ def resolve(root, name: str, record=None) -> dict:
 
 
 def anchor_name(cast: str) -> str:
-    """A cast entry as its anchor name: "giant-winter" or "anchor-giant-winter" -> "anchor-giant-winter"."""
+    """A cast entry as its anchor name: "hero-winter" or "anchor-hero-winter" -> "anchor-hero-winter"."""
     if not isinstance(cast, str) or not cast:
         raise RefStop(f"a cast entry must be an anchor name, not {cast!r}")
     name = cast if cast.startswith("anchor-") else "anchor-" + cast

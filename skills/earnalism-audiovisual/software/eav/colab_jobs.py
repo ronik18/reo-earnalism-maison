@@ -128,7 +128,7 @@ EDIT_CANVAS_BLUR_PX = 48              # blur of the start picture's bands (the m
 EDIT_CANVAS_STRENGTH = 1.0
 # Letterbox trim: near-black, near-uniform rows/columns counted from each edge (mean luminance below 10 and
 # standard deviation below 6), at most 15% of the side per edge. A baked near-white frame (mean above 245, the same
-# std limit; Thakurda f01s023-10 and -14, 11-32 px with rounded corners and a dark rim) is trimmed too, plus 16 px
+# std limit; a Bengali pilot's f01s023-10 and -14, 11-32 px with rounded corners and a dark rim) is trimmed too, plus 16 px
 # past it so the corners and rim are not pasted back as a seam (measured on both stills, 12 Dec 2026).
 EDIT_CANVAS_TRIM = {"mean_below": 10, "std_below": 6, "max_share": 0.15, "light_above": 245, "light_margin": 16}
 EDIT_INPAINT_PIPELINE = "QwenImageEditInpaintPipeline"
@@ -1326,7 +1326,7 @@ def _edit_steps(item: dict) -> int:
 
 
 IMAGE_KINDS = ("stills", "retouch", "touchup", "edit", "sheets")  # imported jobs whose images an edit may read;
-# an edit output may start another edit (Thakurda Short B: the identity-fixed f01s023-3 and -11 then outpainted)
+# an edit output may start another edit (a Bengali pilot's Short B: the identity-fixed f01s023-3 and -11 then outpainted)
 
 
 def _imported_images(record) -> tuple:

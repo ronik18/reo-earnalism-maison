@@ -420,7 +420,7 @@ def scene_motif(arc, sid) -> dict:
     so the film keeps one theme) in the scene's own palette (tonic, mode, tempo_bpm from arc["scenes"][sid]["palette"],
     which scorearc.propose set from the scene's narration mood). An arc whose scene names no palette keeps the home
     palette. The old render read only arc["motif"], so every scene of a film sounded in the home key and mode
-    (Thakurda: 28 scenes in E phrygian although 19 were calm D dorian, 4 happy C ionian, 2 sad A aeolian)."""
+    (a Bengali pilot: 28 scenes in E phrygian although 19 were calm D dorian, 4 happy C ionian, 2 sad A aeolian)."""
     motif = dict(arc["motif"])
     pal = ((arc.get("scenes") or {}).get(sid) or {}).get("palette") or {}
     for key in PALETTE_KEYS:

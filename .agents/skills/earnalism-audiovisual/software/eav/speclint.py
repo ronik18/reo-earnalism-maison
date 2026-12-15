@@ -1,4 +1,4 @@
-"""Builder lint of an edit spec against the world bible (lessons 1, 7 and 8 of the Thakurda 14 Dec 2026 batch).
+"""Builder lint of an edit spec against the world bible (lessons 1, 7 and 8 of the Bengali pilot's 14 Dec 2026 batch).
 
 `edit_items(items, bible, pipeline, cast_of)` returns [(code, message)]; every code here is hard (`job edit` refuses):
 

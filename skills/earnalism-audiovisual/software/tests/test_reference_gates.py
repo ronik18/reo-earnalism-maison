@@ -257,7 +257,10 @@ class MotionAliasTests(unittest.TestCase):
             req = {"model": "veo-3.1-lite-el", "role": "acting_face", "start_still": "x" * 64, "shot": 1,
                    "scene": "f01s001", "shots": 10}
             motionplan.check_request(root, req)   # no ValueError: the tool and role are allowed
-            with self.assertRaisesRegex(ValueError, "not one of"):
+            with self.assertRaisesRegex(ValueError, "not one of"):   # a tool the policy does not list
+                motionplan.check_request(root, {**req, "model": "runway-gen-4.5"})
+            # minimax-h3 joined the motion tools (owner, 14 Dec 2026; 8948bf9) for object inserts and wide shots only
+            with self.assertRaisesRegex(ValueError, "minimax-h3 takes the roles insert_object, environment_wide"):
                 motionplan.check_request(root, {**req, "model": "minimax-h3"})
 
 

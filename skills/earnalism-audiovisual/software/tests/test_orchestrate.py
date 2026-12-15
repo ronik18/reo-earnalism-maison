@@ -603,11 +603,16 @@ def test_two_titles_share_ledger_under_cap(tmp_path):
 
     def go(t):
         results[t.slug] = orchestrate.run(t.root, t.config(modal=True), 2, now=lambda: NOW)
-    threads = [threading.Thread(target=go, args=(t,)) for t in (a, b)]
-    for th in threads:
-        th.start()
-    for th in threads:
-        th.join()
+    # modal-request stores each job's inputs.zip in the private R2 media store first (12 Dec 2026, a627115): the
+    # in-memory R2 fake, never the real bucket
+    from tests.test_modal_requests import FakeR2
+    r2 = FakeR2()
+    with mock.patch.object(cli.modal_requests, "default_opener", lambda: r2):
+        threads = [threading.Thread(target=go, args=(t,)) for t in (a, b)]
+        for th in threads:
+            th.start()
+        for th in threads:
+            th.join()
     led = json.loads(a.ledger.read_text())             # valid JSON
     rows = [r for rec in led if "modal_spend" in rec for r in rec["rows"]]
     assert len(rows) == 1 and rows[0]["status"] == "pending"

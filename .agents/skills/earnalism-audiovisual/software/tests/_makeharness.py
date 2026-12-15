@@ -93,12 +93,26 @@ def no_network():
 _CLI_LOCK = threading.RLock()
 
 
+_R2 = []
+
+
+def fake_r2():
+    """The R2 object API, in memory (tests.test_modal_requests.FakeR2), shared by every walk in this process.
+    modal-request stores a job's inputs.zip in the private R2 media store before it reserves anything (12 Dec 2026,
+    a627115); a walk never reaches the real bucket (or the network: make tests run under network_blocked)."""
+    if not _R2:
+        from tests.test_modal_requests import FakeR2
+        _R2.append(FakeR2())
+    return _R2[0]
+
+
 def _in_process(argv):
     """The real cli.main in this process: (exit code, its output). One at a time: stdout and stderr are redirected
     process-wide, and orchestrate may run two steps on threads."""
     with _CLI_LOCK:
         out = StringIO()
-        with redirect_stdout(out), redirect_stderr(out):
+        with redirect_stdout(out), redirect_stderr(out), \
+                mock.patch.object(modal_requests, "default_opener", fake_r2):
             code = cli.main([str(a) for a in argv])
         return code, out.getvalue()
 
@@ -1176,8 +1190,13 @@ class Harness:
         """One `make.run(mode="dry_run", runner=StubRunner)`; the transcript row {run, stage, gate, waiting_on, next}."""
         self.runs += 1
         try:   # the fake checkout's policy copy (the real one is never read or written); split-takes' job draft ids
-            # numbered per harness, so a transcript is the same on every walk
-            with mock.patch.object(eleven, "ROSTER", self.roster), \
+            # numbered per harness, so a transcript is the same on every walk. The scripted titles take the legacy
+            # route (`init --pipeline legacy`, references/reference-pipeline.md section 1): their film stages are the
+            # FLUX stills / Wan clip jobs orchestrate builds, which a reference-v1 record (init's default since
+            # 14 Dec 2026) refuses by policy; make's own init names no pipeline, so the default is pinned here
+            with mock.patch.object(cli, "PIPELINE_DEFAULT", "legacy"), \
+                    mock.patch.object(modal_requests, "default_opener", fake_r2), \
+                    mock.patch.object(eleven, "ROSTER", self.roster), \
                     mock.patch.object(sourcerights, "POLICY", self.policy) if self.kind != "maison_export" \
                     else nullcontext(), \
                     mock.patch.object(make, "_mark_p4_aware", lambda *a, **k: None) if not self.p4 \

@@ -17,9 +17,9 @@ changes a hard rule. Each line is a measurable proxy; the reviewer still looks a
   L13 a spoken clause of a shot that has a `depicts` list has no entry naming the visible element that shows it (eav/depicts.py;
       opt-in: nothing is reported for a film in which no shot has `depicts`)
   L14 a flock, swarm, school or crowd of small things (pigeons, birds, fish, bees, coins, lamps) in a still: FLUX draws torn white
-      shapes, not birds (Thakurda f01s001, 56 s); draw two or three large ones, or the empty sky they left
+      shapes, not birds (a Bengali pilot's f01s001, 56 s); draw two or three large ones, or the empty sky they left
   L15 a word that asks for two exposures in one still (translucent, ghostly, superimposed, overlaid, double exposure, fading into,
-      dissolving into, see-through): FLUX draws both pictures fused (Thakurda f01s021, 1242 s); a dissolve between two shots is the cut's job
+      dissolving into, see-through): FLUX draws both pictures fused (a Bengali pilot's f01s021, 1242 s); a dissolve between two shots is the cut's job
 L8-L11 (5 Dec 2026) come from the faults the 24 independent reviews of f01s006-f01s028 raised again and again; see
 references/lessons.md.
 

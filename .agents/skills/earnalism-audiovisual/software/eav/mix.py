@@ -182,7 +182,7 @@ def _loudnorm_gated(pre: Path, out: Path, target_lufs: float, tp: float = TRUE_P
 
 def _limit_peaks_for_linear_gain(pre: Path, target_lufs: float, tp_ceiling: float, margin_db: float = 0.5) -> float:
     """A narration whose peaks sit high for its loudness cannot reach target_lufs by one linear gain under tp_ceiling;
-    ffmpeg's two-pass loudnorm then leaves linear mode and its dynamic mode can undershoot (kabuliwala-en, 12 Dec
+    ffmpeg's two-pass loudnorm then leaves linear mode and its dynamic mode can undershoot (an English edition, 12 Dec
     2026: a chapter at -19.4 LUFS against -18 +-1). A brief peak limiter takes only the overshoot off `pre`, in place,
     so the loudnorm that follows is one linear gain. Returns the dB the loudest peak was reduced by (0.0 when nothing
     was needed); speech loudness moves by well under 0.1 dB because only the few samples over the ceiling are touched.
@@ -333,7 +333,7 @@ MASTER_CHUNK = 10 * RATE  # samples per step of the audiobook master (a multiple
 def _mono_chunks(path):
     """MASTER_CHUNK float32 mono chunks of path, decoded as mono. Reading channel 0 of ffmpeg's -ac 2 upmix put a mono
     file 3 dB low (the upmix spreads a centre channel at -3 dB): the master's first encode pass measured -21.4 LUFS
-    for a -18.0 LUFS voice (kabuliwala-en, 12 Dec 2026), and the title, author and closing frames, read at their
+    for a -18.0 LUFS voice (an English edition, 12 Dec 2026), and the title, author and closing frames, read at their
     true level by retime.read, sat 3 dB louder against the body than their files are."""
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(RATE), "-"],
                          stdout=subprocess.PIPE)
@@ -640,7 +640,7 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
         n_frames = max(1, total // FRAME)
         for _ in range(MASTER_PASSES):
             # A lossy encode lifts the true peak over the PCM's (64 kbps mp3: from nothing to 2 dB, chaotically, on a
-            # few syllables; kabuliwala-en 12 Dec 2026: 2.1 dB). Where the decoded encode is over the ceiling, dip the
+            # few syllables; an English edition, 12 Dec 2026: 2.1 dB). Where the decoded encode is over the ceiling, dip the
             # voice by the measured overshoot at those 10 ms frames only, and re-encode from the PCM; a loudness off
             # target is trimmed inside -18 +-1 LUFS. No limiter runs here, so the loudness range stays.
             mix_pass(gain_db, mixed, stem)

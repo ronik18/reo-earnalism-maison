@@ -1,5 +1,5 @@
 """Spend preflight (spec 2026-12-14 section 3.7): before any job, read what each provider can still pay for and stop
-with what is missing, instead of queuing jobs that fail (14 Dec 2026: 17 Thakurda RunPod jobs failed with "balance
+with what is missing, instead of queuing jobs that fail (14 Dec 2026: 17 RunPod jobs of a Bengali pilot failed with "balance
 too low").
 
 `check(need, fetchers, require)` compares each provider's balance with what the planned jobs need:

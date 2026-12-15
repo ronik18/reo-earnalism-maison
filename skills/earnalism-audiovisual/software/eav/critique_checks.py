@@ -225,7 +225,7 @@ SCORE_MIN_SCENES = 8       # a film shorter than this may keep one key
 def score_variety(facts) -> Check:
     """The film's score changes with its scenes: each scene's cue tonic is its arc palette's tonic (so a calm D dorian
     scene and an angry E phrygian one do not sound alike), and, with no arc, a film of SCORE_MIN_SCENES or more scenes
-    does not sit in one key throughout. Catches the Thakurda cut (28 scenes, one E phrygian motif, arc palettes
+    does not sit in one key throughout. Catches a Bengali pilot's cut (28 scenes, one E phrygian motif, arc palettes
     D/E/C/A never rendered). Reads specs/<scene>.cue.json and make/inputs/score-arc.json."""
     thr = {"min_scenes_for_one_key": SCORE_MIN_SCENES}
     cues = facts.get("cue_tonics")

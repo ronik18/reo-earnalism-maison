@@ -93,7 +93,7 @@ def join_steps(power, join_times_s) -> list:
 def level_steps(power, voiced=None) -> list:
     """[(k, dB step or None)] for each pair of adjacent JUMP_WINDOW_S windows k and k+1 of the 10 ms frame `power`.
     With a `voiced` mask (narration speech frames on the same timeline) only the SPEECH frames are compared, and only
-    when both windows hold at least JUMP_MIN_FRAMES of them. Two readings of the whole window failed on Thakurda
+    when both windows hold at least JUMP_MIN_FRAMES of them. Two readings of the whole window failed on a Bengali pilot
     film-01 (8 Dec 2026): speech next to a pause moved a window 8-12 dB (7 false jumps), and the pause frames alone
     swing 10-18 dB by design (the score swells when the duck releases; foley and ambience come and go) while the speech
     frames stay within 1-2 dB of -14 dB. A step in the bed under a pause is the pumping advice's business, not this
@@ -126,7 +126,7 @@ def mix_lag(narr, mix) -> tuple:
     """(lag in samples, normalised correlation) of `mix` against `narr`: how many samples later the narration
     sits in the mix, the median over three chunks (FFT cross-correlation, +-ALIGN_MAX_S). The residual method fits
     the narration inside the mix with ONE gain, so a constant delay of a few ms (the mix chain's latency) leaves the
-    voice itself in the residual and reads as music (Thakurda film-01, 8 Dec 2026: 5.0 ms read as speech -16.6 dB over
+    voice itself in the residual and reads as music (a Bengali pilot's film-01, 8 Dec 2026: 5.0 ms read as speech -16.6 dB over
     music, 0.0 of 5 points; aligned it is +15.9 dB). Returns (0, 0.0) when no chunk correlates."""
     import numpy as np
     n = min(len(narr), len(mix))
@@ -559,7 +559,7 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
         else:  # mix = gain x (narration + score): the residual after the fitted narration is music
             n = min(len(narr), len(mix))
             # one lag and one gain per scene: a scene the peak limiter never touched has no look-ahead delay, the
-            # others are 5 ms late, and every scene is mastered to its own loudness (Thakurda film-01, 8 Dec 2026)
+            # others are 5 ms late, and every scene is mastered to its own loudness (a Bengali pilot's film-01, 8 Dec 2026)
             bounds = [0] + [int(round(c * SR)) for _, c in cuts if 0 < int(round(c * SR)) < n] + [n]
             music_parts, speech_parts, lags = [], [], []
             for lo, hi in zip(bounds, bounds[1:]):

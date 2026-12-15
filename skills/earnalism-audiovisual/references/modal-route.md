@@ -7,9 +7,9 @@
 Owner decision, 29 November 2026 (`docs/COORDINATION.md`; `docs/OWNER_TASKS.md` on the integration line): Modal is
 reached through **one route only**, the integration line's GitHub Actions workflow
 `.github/workflows/modal-jobs.yml`, which runs `eav modal-run --request` (`software/eav/modal_run.py`,
-`software/eav/modal_requests.py`). Spending authority (`docs/PENDING_VALIDATIONS.md`): approved up to US$100 a month;
-capped at **US$100 a month** (`modal_month_cap_usd` in rates.json), **shared by every
-Modal job of every title and session**, and **US$10 per title** (`modal_title_cap_usd`; owner, 5 Dec 2026). atithi, samapti and megh-o-roudra carry the same US$10 in `modal_title_cap_usd_overrides`, because an override below the title cap refuses every request. US$42.50 is Modal's own workspace limit and maximum (owner, 5 Dec 2026: it cannot be raised), so the month cap is US$42.50. Nothing else is newly
+`software/eav/modal_requests.py`). Spending authority (`docs/PENDING_VALIDATIONS.md`): the caps in rates.json, which since the owner's 9 Dec 2026 "Consider no cap on modal." (rates.json `modal_month_cap_usd_source`) are the
+code ceiling, no cap in practice: **US$100000.00 a month** (`modal_month_cap_usd`), **shared by every
+Modal job of every title and session**, and **US$100000 per title** (`modal_title_cap_usd`); atithi, samapti, megh-o-roudra and thakurda carry the same US$100000 in `modal_title_cap_usd_overrides`, because an override below the title cap refuses every request. Modal's own workspace spend limit (Starter plan, US$42.50) is a provider setting only the owner can raise. Every job still goes through the modal-jobs workflow and is logged. Nothing else is newly
 authorized.
 
 Kinds (`modal_run.RUNNABLE_KINDS`): `narration` and `music` on an L4 and `stills` on an L40S (`GPU_FOR_KIND`, time
@@ -58,8 +58,8 @@ The session cannot reach Modal (its proxy carries no gRPC), so a run is a reques
 
 | Guard | Where |
 |---|---|
-| **Month cap**, US$100 (owner, 8 Dec 2026), `modal_month_cap_usd` of rates.json, shared by all titles; missing or invalid (not a number, ≤ 0, over the approved US$100) refuses | `budget.modal_month_cap` / `modal_caps`, `Ledger.check_modal_month`; `cli._modal_caps` reads `--rates` or the rates.json beside the pinned ledger |
-| **Title cap**, US$10 over the title's whole life (keyed by edition), `modal_title_cap_usd` of rates.json, or the title slug's entry in `modal_title_cap_usd_overrides` (atithi, samapti and megh-o-roudra: US$7 by the owner on 29 Nov 2026, set to US$10 on 5 Dec 2026 to equal the title cap); missing, invalid or above the month cap refuses; an overrides value that is not a mapping, names an unknown slug (no `production/audiovisual/<slug>` folder with a record.json) or holds a bool, non-number, ≤ 0 or below `modal_title_cap_usd` refuses every request | `budget.modal_title_cap`, `Ledger.check_modal_title` / `modal_title_usd` |
+| **Month cap**, US$100000.00 (owner, 9 Dec 2026; US$100 from 8 Dec), `modal_month_cap_usd` of rates.json, shared by all titles; missing or invalid (not a number, ≤ 0, over the code ceiling US$100000, `budget.MODAL_APPROVED_CEILING_USD`) refuses | `budget.modal_month_cap` / `modal_caps`, `Ledger.check_modal_month`; `cli._modal_caps` reads `--rates` or the rates.json beside the pinned ledger |
+| **Title cap**, US$100000 over the title's whole life (keyed by edition; US$10 from 5 Dec 2026 until the owner's 9 Dec 2026 "Consider no cap on modal."), `modal_title_cap_usd` of rates.json, or the title slug's entry in `modal_title_cap_usd_overrides` (atithi, samapti, megh-o-roudra and thakurda: US$100000, equal to the title cap); missing, invalid or above the month cap refuses; an overrides value that is not a mapping, names an unknown slug (no `production/audiovisual/<slug>` folder with a record.json) or holds a bool, non-number, ≤ 0 or below `modal_title_cap_usd` refuses every request | `budget.modal_title_cap`, `Ledger.check_modal_title` / `modal_title_usd` |
 | **Fail-closed spend**: a month = the owner's latest bill (`modal-reconcile`) + every estimate or billed amount settled after its `recorded_at` (rows carry `settled_at`) + every open forecast (a `pending` row at its worst case, whatever the bill covers); a row without `settled_at` always counts; an unreadable bills file refuses every request and run | `Ledger.modal_spent` / `_modal_month`, `_bills`, `record_modal_bill` |
 | **Run-time re-check**: the request's own row excluded, the current month, the next month too when the run may spill into it; a cap passed, missing caps or an unreadable bills file refuse the request before Modal is contacted | `cli._requested_run`, `_check_spill` |
 | **Ledger lock** around every reserve, settle and mark: reserve, settle, move to Modal and its undo, every row write (record, finish, move, release, bill, replay), the bills file, and the request's whole check-and-reserve | `budget._locked`, `Ledger.locked`; `cli._reserve_modal`, `_requested_run` |
@@ -95,9 +95,9 @@ closed at its recorded forecast. `modal-reconcile` stays: it records the owner's
 
 ## Interface changes for the integration line
 
-- **rates.json needs `modal_title_cap_usd`** (10) beside `modal_month_cap_usd` (100) in
-  `production/audiovisual/rates.json` (and carries `modal_title_cap_usd_overrides`, `{"atithi": 10, "samapti": 10,
-  "megh-o-roudra": 10}`: US$7 by the owner on 29 Nov 2026, set to the title cap on 5 Dec 2026), and the `modal_usd_per_hour` table for film_clips, retouch and edit. Without a
+- **rates.json needs `modal_title_cap_usd`** (100000) beside `modal_month_cap_usd` (100000) in
+  `production/audiovisual/rates.json` (and carries `modal_title_cap_usd_overrides`, `{"atithi": 100000, "samapti": 100000,
+  "megh-o-roudra": 100000, "thakurda": 100000}`, each equal to the title cap since 9 Dec 2026), and the `modal_usd_per_hour` table for film_clips, retouch and edit. Without a
   valid cap every `modal-request` and every workflow run refuses (fail closed); the old code constants are gone.
 - **`modal-request --abandon` is stricter**: refused until 330 minutes (`ABANDON_AFTER_S`: the 300-minute job timeout
   + 30) after the request was marked running, and the abandoned request's pending row is **kept** at its worst case

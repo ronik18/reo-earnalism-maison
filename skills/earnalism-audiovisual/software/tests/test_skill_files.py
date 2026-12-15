@@ -328,7 +328,7 @@ class SkillFileTests(unittest.TestCase):
         """Owner request 28 Nov 2026: the operator goes through a minute anomaly checklist before sending any cut,
         on the face close-up sheet the face gate draws."""
         sec = " ".join(self.text[self.text.index("## Minute anomaly review"):self.text.index("## Stop conditions")].split())
-        for item in ("**Eyes**", "**Hands**", "**Faces**", "**Jewellery and costume**", "**Background**",
+        for item in ("**Eyes**", "**Hands and fingers**", "**Faces**", "**Jewellery and costume**", "**Background**",
                      "**Objects**"):
             self.assertIn(f"- [ ] {item}", sec, item)
         for phrase in ("pupil", "fingers", "moles", "age", "glows", "LEDs", "text", "numbers", "wires",

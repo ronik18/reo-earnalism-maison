@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from eav import budget, cli, colab_jobs, importer, modal_run
+from eav import budget, cli, colab_jobs, importer, modal_requests, modal_run
 from eav.budget import Ledger
 from eav.record import Record
 from tests import _narration_fakes
@@ -602,6 +602,13 @@ class ModalRunCliTests(unittest.TestCase):
         env = mock.patch.dict(os.environ, {"HF_TOKEN": TOKEN})  # the narration model is gated
         env.start()
         self.addCleanup(env.stop)
+        # modal-request stores the job's inputs.zip in the private R2 media store before it reserves anything
+        # (12 Dec 2026, a627115): the R2 object API is the in-memory fake, never the network
+        from tests.test_modal_requests import FakeR2
+        self.r2 = FakeR2()
+        r2 = mock.patch.object(modal_requests, "default_opener", lambda: self.r2)
+        r2.start()
+        self.addCleanup(r2.stop)
         from tests.test_cli import SOURCE, RATES as CLI_RATES
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -895,8 +902,12 @@ class ModalCapTests(unittest.TestCase):
         self.assertTrue(all(r["at"] for r in rows))
 
     def test_spend_recorded_before_printing(self):
-        def boom(*a, **k):
-            raise RuntimeError("print crashed")
+        real = cli.json.dumps
+
+        def boom(obj, *a, **k):   # only the result line breaks: the media store's manifest and the R2 fake (12 Dec
+            if isinstance(obj, dict) and "hard_stopped" in obj:   # 2026, a627115) serialise with json.dumps before it
+                raise RuntimeError("print crashed")
+            return real(obj, *a, **k)
         with mock.patch.object(cli.json, "dumps", boom):
             with self.assertRaises(RuntimeError):
                 self.go(fake_runner(0.4))

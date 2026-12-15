@@ -5,29 +5,13 @@ description: Use when the owner names a book (English or Bengali) and wants its 
 
 # Earnalism audiovisual (single entry point)
 
-One instruction ("Make the audiovisual of বিচারক") becomes one reviewable package:
-a full-length **cinematic audiobook film** (beat-locked shots, a camera that always moves, real
-animation where the text names an action, Earnalism Voice (Eleven v4, or the owner-approved narration, Parler or ElevenLabs, through `scene-voice`), a cue and ambience for every
-scene, captions) and **one or two Squint-grade story reels** (1080×1920,
-60 s or 120 s). Claude plans, assembles and checks; each GPU job runs in the existing Colab Pro account (the
-owner runs it), or on Modal through the one Modal route, `modal-request` and the `modal-jobs` workflow (narration,
-stills, music, film_clips, retouch and edit; US$100 a month shared by all titles (`modal_month_cap_usd` in rates.json) and US$10 per title
-(`modal_title_cap_usd`, owner, 5 Dec 2026; atithi, samapti and megh-o-roudra carry the same US$10 in `modal_title_cap_usd_overrides`); [Modal route](references/modal-route.md); reel clips run only in Colab). No other spend.
+One instruction ("Make the audiovisual of বিচারক") becomes one reviewable package: a full-length **cinematic audiobook film** (beat-locked shots, a camera that always moves, real animation where the text names an action, Earnalism Voice (Eleven v4, or the owner-approved narration, Parler or ElevenLabs, through `scene-voice`), a cue and ambience for every scene, captions) and **one or two Squint-grade story reels** (1080×1920, 60 s or 120 s). Claude plans, assembles and checks; each GPU job runs in the existing Colab Pro account (the owner runs it), or on Modal through the one Modal route, `modal-request` and the `modal-jobs` workflow (narration, stills, music, film_clips, retouch and edit; US$100000 a month shared by all titles (`modal_month_cap_usd` in rates.json, US$100000.00) and US$100000 per title (`modal_title_cap_usd` and every `modal_title_cap_usd_overrides` entry): the code ceiling, set by root on the owner's 9 Dec 2026 "Consider no cap on modal.", which is no cap in practice; [Modal route](references/modal-route.md); reel clips run only in Colab). No other spend.
 
-**Core principle:** this skill *conducts*; it does not replace. Every stage is owned by
-an existing Earnalism skill, every gate is enforced by the `eav` CLI, and the CLI's
-`Next:` line is the only next step. Read it, do it, run `status` again.
+**Core principle:** this skill *conducts*; it does not replace. Every stage is owned by an existing Earnalism skill, every gate is enforced by the `eav` CLI, and the CLI's `Next:` line is the only next step. Read it, do it, run `status` again.
 
-**Autonomy (owner, 5 Dec 2026, [autonomy](references/autonomy.md)):** root decides, records and carries on wherever the work
-needs only judgement: plan approvals after an independent review, a scene's `breath_min` and `cut_at`, Wan beat and resolution, peaks,
-review fixes, sound names, consistency edits, tooling. Spending, publishing, provider or account changes, rights, the owner's own
-picks and reviews, design-baseline changes and anything hard to reverse stay the owner's: stop there, name what is needed, do the
-rest. Modal jobs (workflow route) and Colab job preparation are root's within the caps. Every Colab hand-over to the owner carries a Codex prompt (`software/scripts/colab_prompt.py`, [autonomy](references/autonomy.md)). Every autonomous decision goes in `<title root>/decisions.jsonl` (`software/scripts/decide.py`); recurring review findings
-become lessons ([lessons](references/lessons.md)), `shotlint` advice and entries of the machine-read [lessons registry](references/lessons-registry.json) (each names the gate that stops it; the critique report lists `lessons_owed`). The sub-agent briefs are in `references/briefs/` (paper edit, review, apply-review, drive-fetch). Stills at film scale: `software/scripts/stills_specs.py` (plans to token-checked specs) and `software/scripts/gate_summary.py --redo` (redo set); every finished round ends with a retro ([autonomy](references/autonomy.md) item 6).
+**Autonomy (owner, 5 Dec 2026, [autonomy](references/autonomy.md)):** root decides, records and carries on wherever the work needs only judgement: plan approvals after an independent review, a scene's `breath_min` and `cut_at`, Wan beat and resolution, peaks, review fixes, sound names, consistency edits, tooling. Spending, publishing, provider or account changes, rights, the owner's own picks and reviews, design-baseline changes and anything hard to reverse stay the owner's: stop there, name what is needed, do the rest. Modal jobs (workflow route) and Colab job preparation are root's within the caps. Every Colab hand-over to the owner carries a Codex prompt (`software/scripts/colab_prompt.py`, [autonomy](references/autonomy.md)). Every autonomous decision goes in `<title root>/decisions.jsonl` (`software/scripts/decide.py`); recurring review findings become lessons ([lessons](references/lessons.md)), `shotlint` advice and entries of the machine-read [lessons registry](references/lessons-registry.json) (each names the gate that stops it; the critique report lists `lessons_owed`). The sub-agent briefs are in `references/briefs/` (paper edit, review, apply-review, drive-fetch). Stills at film scale: `software/scripts/stills_specs.py` (plans to token-checked specs) and `software/scripts/gate_summary.py --redo` (redo set); every finished round ends with a retro ([autonomy](references/autonomy.md) item 6).
 
-Binding authority: `docs/superpowers/specs/2026-11-27-earnalism-cinematic-film-design.md` (the film,
-narration and score standard; rules R1–R11), `docs/superpowers/specs/2026-11-23-earnalism-audiovisual-design.md`,
-`docs/EARNALISM_AUDIOVISUAL_PIPELINE.md`, `AGENTS.md`. They win over anything here.
+Binding authority: `docs/superpowers/specs/2026-11-27-earnalism-cinematic-film-design.md` (the film, narration and score standard; rules R1–R11), `docs/superpowers/specs/2026-11-23-earnalism-audiovisual-design.md`, `docs/EARNALISM_AUDIOVISUAL_PIPELINE.md`, `AGENTS.md`. They win over anything here.
 
 ## Run the CLI
 
@@ -74,11 +58,7 @@ The table below lists the stages by who owns them.
 | 6 (pre-cinematic) | Film assembly (measured timing, ducked mix, motion, logo, END), then the film score until ≥ 80 | `film` (prints its film score, advisory) → fix the findings (`regenerate_still:<key>` stills job, remix, retime, rerender) → `film` again; `film-score <film_id>` rescores | `earnalism-video` |
 | 9 | Publish, only when told and only where told | `bundle-audio` (or `bundle-audio --narration-only` on a named owner instruction) → Maison `attach_audiovisual_audio stage|publish`; social private staging | `earnalism-book-audiovisual`, `earnalism-book-production` |
 
-Redone stills ([visual style](references/visual-style.md), Candidates): positive-only prompts (the builder refuses
-`no`, `not`, `without`, …) with `"candidates": 3` per item → `<key>--c1..c3.png` → `import` → a reviewer checks every
-candidate at full size → `pick --job <stills job> --choices <{"<key>": N} json>` → `film` uses only the picked files
-(as `<key>.png`) over the base set; an unpicked candidates job adds nothing. Patches of a chosen still, each
-`import` (or local) → `pick --job <job>` → `film` patches the pick; masks never enter the film:
+Redone stills ([visual style](references/visual-style.md), Candidates): positive-only prompts (the builder refuses `no`, `not`, `without`, …) with `"candidates": 3` per item → `<key>--c1..c3.png` → `import` → a reviewer checks every candidate at full size → `pick --job <stills job> --choices <{"<key>": N} json>` → `film` uses only the picked files (as `<key>.png`) over the base set; an unpicked candidates job adds nothing. Patches of a chosen still, each `import` (or local) → `pick --job <job>` → `film` patches the pick; masks never enter the film:
 - **Retouch job** (a small forbidden detail: bindi, ear studs, beard, wires): `job retouch --film N --spec retouch.json`,
   open-licence SDXL inpainting of text-masked regions (CLIPSeg; the notebook refuses a card licence outside
   `openrail++`/`apache-2.0`/`mit`); positive-only region prompts, `find` texts are mask queries; returns
@@ -93,11 +73,7 @@ candidate at full size → `pick --job <stills job> --choices <{"<key>": N} json
   (Apache-2.0 only; pinned diffusers) with 0–2 reference images, a plain instruction and a real negative prompt (the
   positive-only rule does not apply) → `<key>--cN.png` at the source size; a picked edit releases that key's hold (visual style, Edit).
 
-Clip touch-up (a small fixed defect in an imported Wan take, e.g. an LED-like glow between slats):
-`clip-touchup --film N --spec clip-touchup.json --job-id ID` repaints one recorded mask in every frame
-with OpenCV (fill along a direction, or inpaint; no model, 0 CU) into a NEW clip; the record keeps the
-reason and the sha256 of source and output, and the motion gate runs on the touched clip → look at
-`<key>.before/after/mask.png` → `adopt` with `"clips": {"<n>": {"job": "<ID>", "takes": ["<key>"]}}`.
+Clip touch-up (a small fixed defect in an imported Wan take, e.g. an LED-like glow between slats): `clip-touchup --film N --spec clip-touchup.json --job-id ID` repaints one recorded mask in every frame with OpenCV (fill along a direction, or inpaint; no model, 0 CU) into a NEW clip; the record keeps the reason and the sha256 of source and output, and the motion gate runs on the touched clip → look at `<key>.before/after/mask.png` → `adopt` with `"clips": {"<n>": {"job": "<ID>", "takes": ["<key>"]}}`.
 
 Recipes: [film](references/film-recipe.md) ([hosted clips: the vidIQ image-library route, tiers, the clip review, measured gate overrides](references/hosted-clips.md#producing-the-clips-hosting-a-start-still-tiers-the-review-bharat-ch1-10-dec-2026), [orchestrator: best tool per shot, one uniform film](references/orchestrator.md), [sketch shots](references/film-recipe.md#sketch-shots)), [bookends: hook, welcome, title and credits over a moving collage (never a plain black card), subscribe card, official logo top-right, Canva templates, the welcome's music bed, live-timed caption sidecars](references/bookends.md), [sound cues: foley and ambience on the narrated word, `sound-cues`](references/sound-cues.md), [score on the ace-step route: scene-bound waves, measured key adherence, `cue --bank/--window/--bed`, changing a confirmed pack](references/style-packs.md#producing-the-score-on-the-ace-step-route-and-what-was-measured-bharat-ch1-10-dec-2026), [strict anomaly review: eyes, pupils, hands, fingers, outline, identity; doubt is a defect](references/anomaly-review.md), [house visual style](references/visual-style.md), [reels](references/reel-recipe.md), [voice](references/earnalism-voice.md), [free stack](references/free-stack.md), [budget](references/compute-budget.md), [record](references/production-record.md), [publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [Colab operations playbook (bottlenecks of the manual run, A100 first, group builds, hand-over checklist)](references/colab-operations.md), [Modal route](references/modal-route.md), [RunPod route: the second GPU backend, `--backend runpod`, runpod-jobs, eight legs at once](references/runpod-route.md), [GPU cost routing: RunPod first (US$2.11/h vs Modal US$6.20/h measured on the same 80 GB GPU), Colab only on paid-up units, Modal as fallback](references/gpu-cost-routing.md), [new-title runbook](references/new-title-runbook.md), [pick judge `choose`](references/choose.md), [efficiency playbook](references/efficiency-playbook.md) (pilot one scene, parallel work, preflight `python3 -m eav.preflight --root R`), [gate triage](references/gate-triage.md) (a failed gate to its usual cause). Pressure scenarios this skill must pass: [references/pressure-tests.md](references/pressure-tests.md).
 
@@ -111,13 +87,7 @@ Critique ([critique](references/critique.md)): `critique` (one round) and `criti
 
 Full protocol, layers, verdict meanings and fix table: [references/anomaly-review.md](references/anomaly-review.md).
 
-The owner found two pupils in one eye at 0:51 of scene 14 v7 (take f01s014-9p, and already in its start still);
-earlier, a mole that came and went on Hem, the mother's face gaunt in one take and childlike in another, and a cyan
-LED-like glow. Gates catch some of these; a person looking catches the rest. Before sending any cut to the owner,
-run `qc` and go through every item below on the face sheet `qc/<scene>-faces.jpg` (face crops ×3, red = flagged;
-`film --shots` prints its path), the identity sheets `qc/identity/<scene>-<character>.jpg` (the bible anchor, then
-every shot of that character: face, both ears, torso, the numbers; red = fail, amber = review), the `qc/` contact
-sheet and the cut itself at full size, paused, shot by shot:
+The owner found two pupils in one eye at 0:51 of scene 14 v7 (take f01s014-9p, and already in its start still); earlier, a mole that came and went on Hem, the mother's face gaunt in one take and childlike in another, and a cyan LED-like glow. Gates catch some of these; a person looking catches the rest. Before sending any cut to the owner, run `qc` and go through every item below on the face sheet `qc/<scene>-faces.jpg` (face crops ×3, red = flagged; `film --shots` prints its path), the identity sheets `qc/identity/<scene>-<character>.jpg` (the bible anchor, then every shot of that character: face, both ears, torso, the numbers; red = fail, amber = review), the `qc/` contact sheet and the cut itself at full size, paused, shot by shot:
 
 - [ ] **Eyes**: two per face, one round pupil each, none missing, no extra eyeball; left and right match in size
   and shape; no eye off the face or melting between frames. `faces` fails a double or missing pupil (on a still,
@@ -145,22 +115,13 @@ sheet and the cut itself at full size, paused, shot by shot:
   objects.
 - [ ] **Objects**: nothing duplicated (two pots, a second hand), nothing melting or morphing.
 
-**Strict rule (owner, 9 Dec 2026): doubt is a defect.** A shot whose eyes, pupils, hands, fingers, edges or identity were
-not seen at full size is `unassessed`, never `ok`; a shot that is probably fine is `review`, and a `review` is looked
-at again or redone, never shipped as clean. A defect seen anywhere in a take fails the take, however short; a redo
-that fixes one defect is checked for all the others again.
+**Strict rule (owner, 9 Dec 2026): doubt is a defect.** A shot whose eyes, pupils, hands, fingers, edges or identity were not seen at full size is `unassessed`, never `ok`; a shot that is probably fine is `review`, and a `review` is looked at again or redone, never shipped as clean. A defect seen anywhere in a take fails the take, however short; a redo that fixes one defect is checked for all the others again.
 
-Fix the cause (redo the still or take, `touchup`, `clip-touchup`, `edit`); a fail stands only with the owner's
-reason in `picks/gate-overrides.json` as `"faces:<key>"` (an identity fail: `"identity:<scene>-<shot>:<character>"`). Say in the hand-off which items you checked; anything
-not checked is `unassessed`. `facegate <clip|still|folder>` runs the gate on any media without a record.
+Fix the cause (redo the still or take, `touchup`, `clip-touchup`, `edit`); a fail stands only with the owner's reason in `picks/gate-overrides.json` as `"faces:<key>"` (an identity fail: `"identity:<scene>-<shot>:<character>"`). Say in the hand-off which items you checked; anything not checked is `unassessed`. `facegate <clip|still|folder>` runs the gate on any media without a record.
 
 ## Correcting a published text
 
-An owner-approved correction (a new live revision of the **same** edition) never gets a second root: re-export it and
-run `rebase-source <corrected export.json> --root <dir> --reason "<owner approval>"` (same edition, language and unit
-and paragraph counts, else a new root; anchors mapped by position; never-run film narration from the old text
-superseded, imported film narration marked stale; stills and music kept), then `job narration`
-([record](references/production-record.md), Correcting a published text).
+An owner-approved correction (a new live revision of the **same** edition) never gets a second root: re-export it and run `rebase-source <corrected export.json> --root <dir> --reason "<owner approval>"` (same edition, language and unit and paragraph counts, else a new root; anchors mapped by position; never-run film narration from the old text superseded, imported film narration marked stale; stills and music kept), then `job narration` ([record](references/production-record.md), Correcting a published text).
 
 ## Stop conditions (exact behaviour)
 
@@ -201,16 +162,16 @@ superseded, imported film narration marked stale; stills and music kept), then `
   No paid generator or credit-spending connector (Kling, Suno, Runway, Adobe/Canva
   credits): not for "just one test" either. The one exception is ElevenLabs narration (the owner chose Eleven v4 on 26 Nov; the CLI imports it with the model id of the title's `voice.json`, and `eleven_v3`) within the plan's included credits (owner decision 24 Nov 2026,
   `references/earnalism-voice.md`). Otherwise the only money Claude may spend is Modal GPU time, inside the caps below.
-- **Modal (`modal-request` / `modal-run`, the only route).** Paid compute (owner approval 29 Nov 2026, approved
-  US$100; capped at US$100 a month, Modal's own workspace limit and maximum, and US$10 a title): narration, stills, music, and film_clips, retouch and edit on the
+- **Modal (`modal-request` / `modal-run`, the only route).** Paid compute (owner approval 29 Nov 2026; caps
+  US$100000 a month and US$100000 a title in rates.json since the owner's 9 Dec 2026 "Consider no cap on modal."): narration, stills, music, and film_clips, retouch and edit on the
   GPU their build manifest prefers (A100 first, its L4 fallback; refused past 3 hours), on the same built notebook. `modal-run` itself runs only inside the `modal-jobs` workflow (`--request` and `GITHUB_ACTIONS=true`, else it exits 3
   before anything is read or contacted); always `modal-request <job_id> --root <dir> --colab-units <CU>` (the checks; writes
   `production/audiovisual/modal-requests/<job_id>.json`; root commits and pushes it) → the `modal-jobs` GitHub Actions
   workflow re-checks the caps, runs `modal-run --request` and uploads to the private R2 bucket → `modal-fetch <job_id>
   --root <dir>` (sha256 verified) → `import`. Capped in dollars only, both read from rates.json and never defaulted:
-  **US$100 per UTC month** (`modal_month_cap_usd`), shared by every Modal job of every title, and **US$10 per title
-  over its whole life** (`modal_title_cap_usd`), with the same US$10 for atithi, samapti and megh-o-roudra
-  (`modal_title_cap_usd_overrides`; US$7 by the owner on 29 Nov 2026, raised to the title cap on 4 Dec 2026; keyed by title slug; an override that is not a mapping, names a slug with no
+  **US$100000.00 per UTC month** (`modal_month_cap_usd`), shared by every Modal job of every title, and **US$100000 per title
+  over its whole life** (`modal_title_cap_usd`), with the same US$100000 for atithi, samapti, megh-o-roudra and thakurda
+  (`modal_title_cap_usd_overrides`; US$100000 is the code ceiling, `budget.MODAL_APPROVED_CEILING_USD`; keyed by title slug; an override that is not a mapping, names a slug with no
   `production/audiovisual/<slug>` folder, or holds a bool, a non-number, ≤ 0 or less than the title cap refuses every request). A month's spend is the owner's latest bill (`modal-reconcile`) plus
   every estimate settled after it plus every open forecast; an unreadable bills file refuses. The worst case is checked
   against both caps (again at run time) and recorded as a `pending` ledger row under the ledger lock before Modal is
@@ -275,6 +236,6 @@ superseded, imported film narration marked stale; stills and music kept), then `
 | "Reader is already cleared, audio is the same text." | Audio is a separate offered format with its own evidence and rights rows. |
 | "I'll reserve later, the forecast is rough." | Forecast first from measured rates; the ledger reserves before anything is written. |
 | "The Drive folder is empty, so the job never ran." | The ledger and `record.json` are our own records: a settled or imported job is done, whatever Drive shows. A re-run is a new fix id the owner approved. |
-| "Modal is only a few dollars." | Dollars are capped: US$100 per UTC month across all titles and US$10 per title for its whole life. |
+| "Modal is only a few dollars." | Every dollar is checked against rates.json's caps (US$100000 a month and a title, the code ceiling), reserved as a pending row and logged; the Modal workspace's own spend limit is the owner's. |
 | "Retrying the failed clip once is fine." | A retry past the forecast is spend the owner did not approve. Cut or hold. |
 | "The waveform looks fine, call it reviewed." | Measurement is not listening. Mark unassessed. |

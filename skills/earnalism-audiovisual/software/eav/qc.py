@@ -429,7 +429,7 @@ def digital_zero_runs(audio: Path, exempt_tail_s: float = 0.0) -> list:
 def voice_lag(mix_mono, voice, sr, reach_s: float = 0.05) -> int:
     """How many samples later the voice sits in `mix_mono` (-reach_s..+reach_s, FFT cross-correlation on a 3:1
     decimation), 0 when nothing correlates (normalised peak under 0.3). A constant few-ms delay left the voice itself
-    in the residual of `residual_margin`: 25 of 28 Thakurda scenes read -10 to -19 dB against +16 to +17 once aligned
+    in the residual of `residual_margin`: 25 of 28 scenes of a Bengali pilot read -10 to -19 dB against +16 to +17 once aligned
     (8 Dec 2026)."""
     import numpy as np
     n = min(len(mix_mono), len(voice))

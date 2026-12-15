@@ -1,5 +1,5 @@
 """What the planned GPU work needs, for preflight-spend (spec 3.7) and the spend facts of a request (lesson 14 of the
-Thakurda 14 Dec 2026 batch). Reads files only; contacts no provider.
+Bengali pilot's 14 Dec 2026 batch). Reads files only; contacts no provider.
 
   runpod_need(requests_dir, include=None)  the US$ the open RunPod requests are expected to draw, with headroom: each
                                            open request (status requested or running, backend runpod) counts its

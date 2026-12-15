@@ -1,4 +1,4 @@
-"""Pilot first (lesson 2 of the Thakurda 14 Dec 2026 batch): a GPU edit batch of more than PILOT_OVER candidates is
+"""Pilot first (lesson 2 of the Bengali pilot's 14 Dec 2026 batch): a GPU edit batch of more than PILOT_OVER candidates is
 built only after a pilot job of at most PILOT_MAX shots passed its independent canon review.
 
 An edit spec past PILOT_OVER candidates names its pilot: "pilot": {"job": <an imported, un-ended edit job of this title

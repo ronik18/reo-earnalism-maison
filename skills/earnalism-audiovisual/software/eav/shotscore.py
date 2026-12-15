@@ -638,7 +638,7 @@ def motion_state(rec, clip, overrides):
     return "review" if gate.get("needs_review") else "pass"
 
 
-EDGES_CAN_FAIL = False   # the outline gate is uncalibrated (survey of 60 Thakurda takes: 20% fail, mostly figures leaving
+EDGES_CAN_FAIL = False   # the outline gate is uncalibrated (survey of 60 takes of a Bengali pilot: 20% fail, mostly figures leaving
 #                          a grid cell): a gate fail is a review for a person until labelled clips calibrate it
 
 

@@ -1630,7 +1630,7 @@ def _carry_tails(out: Path, frames: list, fps: int, tails: list, voices: list) -
     carry_s, already at the scene master's gain); it is laid over the start of scene i+1, shaped by that scene's own
     speech duck (cue.duck_env of voices[i+1]), so the outgoing score crosses into the incoming one instead of
     dipping to silence between them. Then the bed level is glided across the voice-free pause around each cut
-    (level_gap), so the score does not step up or down at the join (Thakurda critique round 4: 8 of 27 joins stepped
+    (level_gap), so the score does not step up or down at the join (a Bengali pilot's critique round 4: 8 of 27 joins stepped
     by 6 LU or more). A missing tail or voice leaves that join as it was. Length is unchanged."""
     import numpy as np
     from . import cue

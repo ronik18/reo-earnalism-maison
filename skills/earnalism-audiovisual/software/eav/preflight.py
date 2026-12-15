@@ -1,6 +1,6 @@
 """Preflight: cheap, read-only checks to run before a long film render, a qc run or a pick.
 
-It changes nothing and spends nothing. Three lessons of the Thakurda run (references/lessons.md, "8 Dec 2026
+It changes nothing and spends nothing. Three lessons of the Bengali pilot's run (references/lessons.md, "8 Dec 2026
 efficiency pass") are guarded here:
 
 * disk: a film re-render needs about 5 GB of scratch (the staged join); the 40-minute encode died or stopped on

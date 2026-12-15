@@ -1,4 +1,4 @@
-"""Lexical hazards (lesson 15 of the Thakurda 14 Dec 2026 batch): a prompt word that names an object as well as a body
+"""Lexical hazards (lesson 15 of the Bengali pilot's 14 Dec 2026 batch): a prompt word that names an object as well as a body
 part or quality is drawn as the object ("a bald crown" drew a gold king's crown in 3 of 7 Qwen-Image-Edit candidates).
 
 The list is references/lexical-hazards.json (`words`: {word, forms, draws, instead, evidence}; `head_words`;

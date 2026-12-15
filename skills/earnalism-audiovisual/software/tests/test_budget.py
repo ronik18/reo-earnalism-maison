@@ -588,10 +588,12 @@ class ModalCapTests(unittest.TestCase):
             budget.modal_month_cap({})
 
     def test_modal_month_cap_bad_values_refuse(self):
-        for bad in ("42.5", True, 0, -1, float("nan"), float("inf"), 100.01):
+        # just past the code ceiling: US$100000 since the owner's 9 Dec 2026 "Consider no cap on modal." (bfd3dc2)
+        for bad in ("42.5", True, 0, -1, float("nan"), float("inf"), 100000.01):
             with self.assertRaisesRegex(ValueError, "modal_month_cap_usd", msg=repr(bad)):
                 budget.modal_month_cap({"modal_month_cap_usd": bad})
         self.assertEqual(budget.modal_month_cap({"modal_month_cap_usd": 100.0}), 100.0)
+        self.assertEqual(budget.modal_month_cap({"modal_month_cap_usd": 100000}), 100000.0)
 
     def test_no_module_level_cap_constant(self):
         # 29 Nov 2026: one route, one cap source: the workflow route's $30 constant is gone; every Modal cap is read

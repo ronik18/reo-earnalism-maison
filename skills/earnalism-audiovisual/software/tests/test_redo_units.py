@@ -7,10 +7,11 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
-from eav import cli
+from eav import cli, modal_requests
 from eav.record import Record
 from tests import test_cli
 from tests.test_cli import RATES, SOURCE, run
@@ -33,6 +34,12 @@ class RedoUnitsTests(unittest.TestCase):
         self.d = Path(tmp.name)
         # a checkout layout, so modal-request accepts the title root
         (self.d / ".git").mkdir()
+        # modal-request stores inputs.zip in the private R2 media store (12 Dec 2026, a627115): the in-memory fake
+        from tests.test_modal_requests import FakeR2
+        r2 = FakeR2()
+        p = mock.patch.object(modal_requests, "default_opener", lambda: r2)
+        p.start()
+        self.addCleanup(p.stop)
         self.root = self.d / "production" / "audiovisual" / "selfish-giant"
         self.ledger = self.root.parent / "allowance-ledger.json"
         self.src = self.d / "selfish-giant.json"

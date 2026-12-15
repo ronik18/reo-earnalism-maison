@@ -1020,8 +1020,16 @@ class ModalRequestTests(unittest.TestCase):
                                                                      job_id=self.job_id)], ["ok"])
         self.assertEqual(self.ledger.modal_rows(month="2026-11", job_id=self.job_id), [])
 
+    def fillable_month_cap(self):
+        """The Colab month cap as it stood before the owner lifted it to the code ceiling (14 Dec 2026, 22f7a50: 100 CU):
+        other titles (60 CU each at most) can then fill the month, which is the state these hold messages are for."""
+        p = mock.patch.object(budget, "MONTH_CAP", 100.0)
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_a_refusal_that_restores_a_reservation_over_a_cu_cap_says_hold(self):
         """F1 concern 3: the restored CU were taken meanwhile; the request's error says so."""
+        self.fillable_month_cap()
         self.assertEqual(self.request()[0], 0)
         month_total = self.ledger.spent(None, self.MONTH)
         need = budget.MONTH_CAP - month_total  # other titles take the released CU (60 each at most)
@@ -1174,6 +1182,8 @@ class ModalRequestTests(unittest.TestCase):
 
     def test_a_local_run_failing_before_modal_says_hold_when_the_restore_is_over_a_cap(self):
         """Minor 1: _not_started restores the reservation; the hold guidance is printed."""
+        self.fillable_month_cap()
+
         def broken(*a, on_contact=None, **k):
             self.take_released_cu()
             raise ValueError("no Modal client")
@@ -1188,6 +1198,8 @@ class ModalRequestTests(unittest.TestCase):
 
     def test_a_failed_request_write_says_hold_when_the_restore_is_over_a_cap(self):
         """Minor 1: the failed request-file write restores the reservation; hold is printed."""
+        self.fillable_month_cap()
+
         def full(*a, **k):
             self.take_released_cu()
             raise OSError("disk full")

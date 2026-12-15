@@ -1,4 +1,4 @@
-"""The import check of an edit job's candidates (lessons 1 and 9 of the Thakurda 14 Dec 2026 batch).
+"""The import check of an edit job's candidates (lessons 1 and 9 of the Bengali pilot's 14 Dec 2026 batch).
 
 Run on every edit job at import (and by `pick` when the report is missing), local, CPU and deterministic:
 

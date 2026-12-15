@@ -590,8 +590,12 @@ def test_facegate_over_the_assembled_stills_folder_writes_the_verdicts_the_pack_
     assert [p.name for p in (tmp_path / "trap").glob("*.face.json")] == [f"{keys[0]}--c2.face.json"]
 
 
-def test_uncalibrated_face_gate_is_a_visible_note_not_a_certificate(title):
+def test_uncalibrated_face_gate_is_a_visible_note_not_a_certificate(title, tmp_path, monkeypatch):
     root, _, _ = title
+    # the face calibration was carried over to the current facegate on 7 Dec 2026 (9ecb328), so the real record now
+    # reads calibrated: this case points the gate at a missing record, the state the note exists for
+    monkeypatch.setattr(calibrate, "CALIBRATION_DIR", tmp_path / "no-calibration")
+    assert calibrate.status("face", dict(facegate.THRESHOLDS))["thresholds_calibrated"] is False
     pack = seriespack.build(root, 1)
     assert pack["status"] == "ready_for_owner_review"
     assert pack["face_gate"]["thresholds_calibrated"] is False

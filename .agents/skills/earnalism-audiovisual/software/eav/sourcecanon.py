@@ -1,4 +1,4 @@
-"""The source canon pass of an edit spec (batch lesson 19, Thakurda legs r2-01/02, 14 Dec 2026).
+"""The source canon pass of an edit spec (batch lesson 19, the Bengali pilot's legs r2-01/02, 14 Dec 2026).
 
 Most failed edit candidates kept a canon fault their SOURCE still already had (Kailas with a full head of hair, a cap
 or black eyebrows) while the instruction fixed something else (a passer-by, the hands): the asked fix worked and the

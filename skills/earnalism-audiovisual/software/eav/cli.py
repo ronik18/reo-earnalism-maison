@@ -7652,7 +7652,11 @@ def _voiced_forms(rec, t) -> set:
     job = _latest_job(rec, "narration", t)
     if job is None:
         return set()
-    chain = [job] + sorted((j for j in _jobs(rec) if j["redo"] and j["redo"].get("source_job_id") == job["job_id"]
+    # a chunk group (_logical) carries no manifest of its own: its chunks in index order do; a redo names the group
+    # or one of its chunks as its source
+    parts = job.get("chunks") or [job]
+    sources = {job["job_id"], *(c["job_id"] for c in parts)}
+    chain = parts + sorted((j for j in _jobs(rec) if j["redo"] and j["redo"].get("source_job_id") in sources
                             and j["imported"] and not j["retired"]), key=lambda j: j["order"])
     takes = {}
     for j in chain:

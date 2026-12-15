@@ -34,13 +34,17 @@ class SharedCapTests(unittest.TestCase):
     def test_the_caps_come_from_rates_json_and_fail_closed(self):
         rates = json.loads((REPO / "production" / "audiovisual" / "rates.json").read_text(encoding="utf-8"))
         known = budget.known_title_slugs(REPO / "production" / "audiovisual")
-        self.assertEqual(budget.modal_caps(rates, "apad", known), {"month": 42.5, "title": 10.0})
-        self.assertEqual(budget.modal_title_cap(rates, "apad", known), 10.0)
+        # the configured caps, whatever rates.json holds (US$100000 each since the owner's 9 Dec 2026 "Consider no
+        # cap on modal.", bfd3dc2); apad carries no override
+        self.assertNotIn("apad", rates.get("modal_title_cap_usd_overrides", {}))
+        month, title = float(rates["modal_month_cap_usd"]), float(rates["modal_title_cap_usd"])
+        self.assertEqual(budget.modal_caps(rates, "apad", known), {"month": month, "title": title})
+        self.assertEqual(budget.modal_title_cap(rates, "apad", known), title)
         good = {"modal_month_cap_usd": 42.5, "modal_title_cap_usd": 6}
         for bad in ({}, {"modal_month_cap_usd": 42.5}, {"modal_title_cap_usd": 6},
                     {**good, "modal_month_cap_usd": 0}, {**good, "modal_month_cap_usd": -1},
                     {**good, "modal_month_cap_usd": "42.5"}, {**good, "modal_month_cap_usd": True},
-                    {**good, "modal_month_cap_usd": 150}, {**good, "modal_month_cap_usd": math.nan},
+                    {**good, "modal_month_cap_usd": budget.MODAL_APPROVED_CEILING_USD + 0.01}, {**good, "modal_month_cap_usd": math.nan},
                     {**good, "modal_title_cap_usd": 0}, {**good, "modal_title_cap_usd": None},
                     {**good, "modal_title_cap_usd": 50.0}, None):   # a title cap above the month cap
             with self.assertRaises(ValueError, msg=bad):
