@@ -200,8 +200,12 @@ run, and its measured figures are in `skills/earnalism-audiovisual/references/co
   namespace, leg 1's `_heartbeat` thread raised `NameError: name 'HEARTBEAT_STOP' is not defined`.
 - Impact: a traceback in the log beside a healthy run; it can be mistaken for a job failure. No output was affected
   (leg 2's manifest is COMPLETE and its hashes verify).
-- Remediation: not changed here (the batch runner and the heartbeat cell are outside this change). PROPOSED (not
-  implemented): stop and join a job's heartbeat before the batch starts the next job.
+- Remediation: fixed later the same day in `scripts/batch_notebook.py`: when a job ends, the driver sets that job's
+  `HEARTBEAT_STOP` and waits (at most 10 s) for its `_heartbeat` thread before it clears the job's namespace.
+  `tests/test_batch_notebook.py` runs a job with a heartbeat; on the old driver it fails with the same
+  `NameError: name 'HEARTBEAT_STOP' is not defined` the GPU run showed. Limit: only batch notebooks built from now on
+  carry the fix. The batches already built and queued on 15 Dec are pinned by their code hash and keep the old
+  driver, so the same harmless traceback can still appear in their logs. Not yet seen on a GPU run.
 
 ### Observations that are not defects of this change
 

@@ -236,6 +236,14 @@ def _run_job(job, nb):
                 guard = g.get("STOP_GUARD")
                 if guard is not None:
                     guard.cancel()
+                # End this job's heartbeat and wait for its thread before the namespace is cleared below; a thread
+                # left running wakes into an empty namespace and prints a NameError beside a healthy run.
+                beat, hb = g.get("HEARTBEAT_STOP"), g.get("_heartbeat")
+                if beat is not None:
+                    beat.set()
+                    for t in threading.enumerate():
+                        if hb is not None and getattr(t, "_target", None) is hb:
+                            t.join(10)
                 with rt.lock:
                     rt.closed = True
                     stopping = rt.stopped
