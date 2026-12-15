@@ -171,9 +171,23 @@ as [improvement loop](improvement-loop.md) describes.
 | Seconds per candidate | about 185 s on RunPod (repo-recorded, a different batch); on the fixed set: not measured | not measured |
 | Model load time | about 200 s per job on RunPod (repo-recorded); on Colab: not measured | not measured |
 | Peak VRAM | not measured | not measured |
-| Out-of-mask equality | not measured (validation pending) | not measured |
+| Out-of-mask equality | on an A100: not measured. On an L4 at NF4 (table below): 18 of 18 exact | not measured |
 | Gate pass rate | not measured | not measured |
 | Reviewer acceptance | not measured | not measured |
 | Cost per accepted candidate | not measured | not measured |
 
-The "before" column is filled by the GPU validation run; the "after" column only by a benchmark run under section 3.
+The "before" column is filled by a bf16 GPU validation run; the "after" column only by a benchmark run under section 3.
+
+Measured, the fixed set on an NVIDIA L4 at NF4 (15 Dec 2026, one batch, the present method; source: the title's
+`decisions.jsonl` compute rows and [Colab profiles](colab-profiles.md) section 5). This is not the A100 baseline and is
+not a precision a reference fix may use:
+
+| Measure (fixed set, L4 22 GiB, NF4) | Measured |
+|---|---|
+| Seconds per candidate | mean 362.6 (12 anchors' candidates), mean 370.6 (6 plates' candidates); max 410.0 |
+| Model load time, peak VRAM | not recorded |
+| Out-of-mask equality | 18 of 18 exact (0 pixels, tolerance 0) |
+| Gate pass rate (clean on the check line) | 0 of 18 (review not run; several detectors unreviewed) |
+| Usable at full size (root's look) | 0 of 18 |
+| Compute units | about 5.7 for the batch (3.91 measured for the first leg, 1.78 computed for the second) |
+| Cost per accepted candidate | undefined: none accepted |

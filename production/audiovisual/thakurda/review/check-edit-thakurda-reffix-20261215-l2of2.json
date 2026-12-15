@@ -1,0 +1,492 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "edit-thakurda-reffix-20261215-l2of2",
+ "candidates": [
+  {
+   "key": "plate-narrator-house-day",
+   "file": "plate-narrator-house-day--c1.png",
+   "sha256": "6d9597705fe30715b2e80766e5115c0abd668eca03daf743cebfb7eccb69cad8",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-narrator-house-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-narrator-house-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        698,
+        488,
+        854,
+        740
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       1328,
+       1328
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 65296,
+      "sha256": "92e6ab36ef68f138d1b7055e46701e41cf34c80c04ffa9976d6f7bd37210b62e"
+     }
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-narrator-house-day",
+   "file": "plate-narrator-house-day--c2.png",
+   "sha256": "9428970576dd68e4d62ee7e4a0f4b9ed27646dee1bbef1e71258e7b58c37c642",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-narrator-house-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-narrator-house-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        698,
+        488,
+        854,
+        740
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       1328,
+       1328
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 65296,
+      "sha256": "92e6ab36ef68f138d1b7055e46701e41cf34c80c04ffa9976d6f7bd37210b62e"
+     }
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-glory-night",
+   "file": "plate-nayanjor-glory-night--c1.png",
+   "sha256": "d75fe73d7c32e79caff3fe76adc821109e7eab1efe3410d61f222da14137c9b3",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-glory-night--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-glory-night--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        262,
+        816,
+        350,
+        990
+       ],
+       [
+        420,
+        830,
+        495,
+        988
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       1328,
+       1328
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 61154,
+      "sha256": "79622926946ffd89763b37de1094ec02c59da79d9f1ce92c9ea88924709ec8d5"
+     }
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-glory-night",
+   "file": "plate-nayanjor-glory-night--c2.png",
+   "sha256": "205a02974e622ae54180f3e9a7fd866de7374ee07c67c05f9c172d03adfb0739",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-glory-night--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-glory-night--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        262,
+        816,
+        350,
+        990
+       ],
+       [
+        420,
+        830,
+        495,
+        988
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       1328,
+       1328
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 61154,
+      "sha256": "79622926946ffd89763b37de1094ec02c59da79d9f1ce92c9ea88924709ec8d5"
+     }
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-ruin-day",
+   "file": "plate-nayanjor-ruin-day--c1.png",
+   "sha256": "9715f7227e16def40065de89431c4be9b143c418ca32cbd8ac2dc730a1fdff2a",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-ruin-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-ruin-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        712,
+        830,
+        790,
+        1030
+       ],
+       [
+        900,
+        815,
+        1005,
+        1110
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       1328,
+       1328
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 90815,
+      "sha256": "3006290bc122432e64632557fe0f5fe31a9eff47cfa95ae61c34dd30fe4ad7fc"
+     }
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-nayanjor-ruin-day",
+   "file": "plate-nayanjor-ruin-day--c2.png",
+   "sha256": "542bf4116a0698314469d24442818202cf3d78067840f245d4f6e3c041f28f49",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-ruin-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-nayanjor-ruin-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0,
+     "mask": {
+      "boxes": [
+       [
+        712,
+        830,
+        790,
+        1030
+       ],
+       [
+        900,
+        815,
+        1005,
+        1110
+       ]
+      ],
+      "grow": 16,
+      "feather": 12,
+      "size": [
+       1328,
+       1328
+      ],
+      "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+      "allowed_px": 90815,
+      "sha256": "3006290bc122432e64632557fe0f5fe31a9eff47cfa95ae61c34dd30fe4ad7fc"
+     }
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}

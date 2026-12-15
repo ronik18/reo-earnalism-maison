@@ -466824,6 +466824,4776 @@
       },
       "path": "jobs/edit-thakurda-reffix-20261215-l2of2/edit.ipynb",
       "sha256": "f3899c07f30b022767d79c8d372ea10db0e7413eafd8bcad12e6f6d1ed1985d5"
+    },
+    {
+      "bytes": 1543632,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-deputy-default--c1.png",
+      "sha256": "fb2f1101b9293ca79792618f8f45b5229912b98a343370d4647184a240404ace"
+    },
+    {
+      "bytes": 1542675,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-deputy-default--c2.png",
+      "sha256": "ebd38e6cbdc8c0298b0647f769df65fd6824b2f6575bdd857517aa8b88f6ee71"
+    },
+    {
+      "bytes": 1513080,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-father-default--c1.png",
+      "sha256": "dd8eecac8870c61b09e95ce1ae14cb588999ae5b050729d0e002e22ef3a60abf"
+    },
+    {
+      "bytes": 1514162,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-father-default--c2.png",
+      "sha256": "58b30857aa883bd68871729f20c1c451b95bbcbba33e53de7629a5bf348f78c4"
+    },
+    {
+      "bytes": 1549838,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-narrator-default--c1.png",
+      "sha256": "4b39f79c5a6d20666d007b292689c54128abfcc1cd8d6707e0b85517330bb20a"
+    },
+    {
+      "bytes": 1555504,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-narrator-default--c2.png",
+      "sha256": "7772ac0601f483d7ceb56a954e747dfa4d7b827e61f74dd70e46c919f8c6b857"
+    },
+    {
+      "bytes": 1802969,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-nayanjorbabus-default--c1.png",
+      "sha256": "1c9e2c716e0923f409d250f353b12fe3f4bbe1c46eb538ebd0c91e615d8569ec"
+    },
+    {
+      "bytes": 1798760,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-nayanjorbabus-default--c2.png",
+      "sha256": "4c50fbb54e4a6aa56f164c398a22844db8657d92d47706fe72760102f4f2cd2d"
+    },
+    {
+      "bytes": 1746942,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-neighbours-default--c1.png",
+      "sha256": "f1e00d3be9558860bb2d32454b6c738bf2bfeda48e14ca0f61647e4f2dbfec42"
+    },
+    {
+      "bytes": 1741126,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-neighbours-default--c2.png",
+      "sha256": "322c19893322d7b0693650a71bad33d0ecff1f7c145eb1ffa3f7b0a61008c258"
+    },
+    {
+      "bytes": 1590729,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-suppliants-default--c1.png",
+      "sha256": "57240771569870235e0807eba1b9cc6af33c6bd8b86921989aedbfa28e76c7a7"
+    },
+    {
+      "bytes": 1590515,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l1of2/anchor-suppliants-default--c2.png",
+      "sha256": "c38dcd91759db5f08712757a13239ab0e0f05e597ef324306ed9d8c9c86138d0"
+    },
+    {
+      "bytes": 1625126,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "559570d60d46d4a10d18892b6cabc39a7d8ea666b1ba81418ac515c0f492642c",
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 410.0,
+            "plate-narrator-house-day--c2": 362.7,
+            "plate-nayanjor-glory-night--c1": 362.6,
+            "plate-nayanjor-glory-night--c2": 362.6,
+            "plate-nayanjor-ruin-day--c1": 362.8,
+            "plate-nayanjor-ruin-day--c2": 362.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l2of2/plate-narrator-house-day--c1.png",
+      "sha256": "6d9597705fe30715b2e80766e5115c0abd668eca03daf743cebfb7eccb69cad8"
+    },
+    {
+      "bytes": 1623956,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "559570d60d46d4a10d18892b6cabc39a7d8ea666b1ba81418ac515c0f492642c",
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 410.0,
+            "plate-narrator-house-day--c2": 362.7,
+            "plate-nayanjor-glory-night--c1": 362.6,
+            "plate-nayanjor-glory-night--c2": 362.6,
+            "plate-nayanjor-ruin-day--c1": 362.8,
+            "plate-nayanjor-ruin-day--c2": 362.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l2of2/plate-narrator-house-day--c2.png",
+      "sha256": "9428970576dd68e4d62ee7e4a0f4b9ed27646dee1bbef1e71258e7b58c37c642"
+    },
+    {
+      "bytes": 1941880,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "559570d60d46d4a10d18892b6cabc39a7d8ea666b1ba81418ac515c0f492642c",
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 410.0,
+            "plate-narrator-house-day--c2": 362.7,
+            "plate-nayanjor-glory-night--c1": 362.6,
+            "plate-nayanjor-glory-night--c2": 362.6,
+            "plate-nayanjor-ruin-day--c1": 362.8,
+            "plate-nayanjor-ruin-day--c2": 362.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l2of2/plate-nayanjor-glory-night--c1.png",
+      "sha256": "d75fe73d7c32e79caff3fe76adc821109e7eab1efe3410d61f222da14137c9b3"
+    },
+    {
+      "bytes": 1942303,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "559570d60d46d4a10d18892b6cabc39a7d8ea666b1ba81418ac515c0f492642c",
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 410.0,
+            "plate-narrator-house-day--c2": 362.7,
+            "plate-nayanjor-glory-night--c1": 362.6,
+            "plate-nayanjor-glory-night--c2": 362.6,
+            "plate-nayanjor-ruin-day--c1": 362.8,
+            "plate-nayanjor-ruin-day--c2": 362.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l2of2/plate-nayanjor-glory-night--c2.png",
+      "sha256": "205a02974e622ae54180f3e9a7fd866de7374ee07c67c05f9c172d03adfb0739"
+    },
+    {
+      "bytes": 1877603,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "559570d60d46d4a10d18892b6cabc39a7d8ea666b1ba81418ac515c0f492642c",
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 410.0,
+            "plate-narrator-house-day--c2": 362.7,
+            "plate-nayanjor-glory-night--c1": 362.6,
+            "plate-nayanjor-glory-night--c2": 362.6,
+            "plate-nayanjor-ruin-day--c1": 362.8,
+            "plate-nayanjor-ruin-day--c2": 362.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l2of2/plate-nayanjor-ruin-day--c1.png",
+      "sha256": "9715f7227e16def40065de89431c4be9b143c418ca32cbd8ac2dc730a1fdff2a"
+    },
+    {
+      "bytes": 1878885,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "559570d60d46d4a10d18892b6cabc39a7d8ea666b1ba81418ac515c0f492642c",
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 410.0,
+            "plate-narrator-house-day--c2": 362.7,
+            "plate-nayanjor-glory-night--c1": 362.6,
+            "plate-nayanjor-glory-night--c2": 362.6,
+            "plate-nayanjor-ruin-day--c1": 362.8,
+            "plate-nayanjor-ruin-day--c2": 362.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-thakurda-reffix-20261215-l2of2/plate-nayanjor-ruin-day--c2.png",
+      "sha256": "542bf4116a0698314469d24442818202cf3d78067840f245d4f6e3c041f28f49"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -513049,6 +517819,550 @@
         "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-20261215-l2of2/outputs.tar"
       },
       "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T13:49:03.049332+00:00",
+      "detail": {
+        "actual_units": 3.91,
+        "files": [
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-deputy-default--c1.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-deputy-default--c2.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-father-default--c1.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-father-default--c2.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-narrator-default--c1.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-narrator-default--c2.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-nayanjorbabus-default--c1.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-nayanjorbabus-default--c2.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-neighbours-default--c1.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-neighbours-default--c2.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-suppliants-default--c1.png",
+          "edit/edit-thakurda-reffix-20261215-l1of2/anchor-suppliants-default--c2.png"
+        ],
+        "input_zip_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-deputy-default--c1": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0276,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-deputy-default--c2": {
+              "boxes": [
+                [
+                  745,
+                  262,
+                  872,
+                  324
+                ],
+                [
+                  668,
+                  212,
+                  762,
+                  342
+                ],
+                [
+                  843,
+                  212,
+                  902,
+                  342
+                ]
+              ],
+              "changed_share": 0.0278,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c1": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0952,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-father-default--c2": {
+              "boxes": [
+                [
+                  672,
+                  365,
+                  775,
+                  420
+                ],
+                [
+                  598,
+                  628,
+                  738,
+                  718
+                ],
+                [
+                  598,
+                  440,
+                  862,
+                  890
+                ]
+              ],
+              "changed_share": 0.0953,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c1": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1045,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-narrator-default--c2": {
+              "boxes": [
+                [
+                  612,
+                  288,
+                  712,
+                  352
+                ],
+                [
+                  592,
+                  180,
+                  770,
+                  265
+                ],
+                [
+                  540,
+                  540,
+                  632,
+                  985
+                ],
+                [
+                  778,
+                  555,
+                  882,
+                  992
+                ]
+              ],
+              "changed_share": 0.1049,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c1": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0939,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-nayanjorbabus-default--c2": {
+              "boxes": [
+                [
+                  878,
+                  268,
+                  1022,
+                  402
+                ],
+                [
+                  58,
+                  298,
+                  282,
+                  722
+                ]
+              ],
+              "changed_share": 0.0938,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c1": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.1063,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-neighbours-default--c2": {
+              "boxes": [
+                [
+                  78,
+                  615,
+                  448,
+                  1012
+                ]
+              ],
+              "changed_share": 0.106,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c1": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0202,
+              "feather": 12,
+              "grow": 16
+            },
+            "anchor-suppliants-default--c2": {
+              "boxes": [
+                [
+                  188,
+                  282,
+                  402,
+                  372
+                ]
+              ],
+              "changed_share": 0.0204,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 361.1,
+            "anchor-deputy-default--c2": 360.9,
+            "anchor-father-default--c1": 361.5,
+            "anchor-father-default--c2": 361.8,
+            "anchor-narrator-default--c1": 371.2,
+            "anchor-narrator-default--c2": 362.9,
+            "anchor-nayanjorbabus-default--c1": 362.8,
+            "anchor-nayanjorbabus-default--c2": 362.6,
+            "anchor-neighbours-default--c1": 361.9,
+            "anchor-neighbours-default--c2": 360.8,
+            "anchor-suppliants-default--c1": 362.0,
+            "anchor-suppliants-default--c2": 361.8
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T13:49:03.557266+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-20261215-l1of2",
+        "members": [
+          "anchor-deputy-default--c1.png",
+          "anchor-deputy-default--c2.png",
+          "anchor-father-default--c1.png",
+          "anchor-father-default--c2.png",
+          "anchor-narrator-default--c1.png",
+          "anchor-narrator-default--c2.png",
+          "anchor-nayanjorbabus-default--c1.png",
+          "anchor-nayanjorbabus-default--c2.png",
+          "anchor-neighbours-default--c1.png",
+          "anchor-neighbours-default--c2.png",
+          "anchor-suppliants-default--c1.png",
+          "anchor-suppliants-default--c2.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-20261215-l1of2/outputs.tar",
+        "outputs_tar_sha256": "7307d486be7146d76e5cb46569ff59b6156767d96d1e5ad696db055a21c35d28"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T14:26:54.545693+00:00",
+      "detail": {
+        "actual_units": 1.78,
+        "files": [
+          "edit/edit-thakurda-reffix-20261215-l2of2/plate-narrator-house-day--c1.png",
+          "edit/edit-thakurda-reffix-20261215-l2of2/plate-narrator-house-day--c2.png",
+          "edit/edit-thakurda-reffix-20261215-l2of2/plate-nayanjor-glory-night--c1.png",
+          "edit/edit-thakurda-reffix-20261215-l2of2/plate-nayanjor-glory-night--c2.png",
+          "edit/edit-thakurda-reffix-20261215-l2of2/plate-nayanjor-ruin-day--c1.png",
+          "edit/edit-thakurda-reffix-20261215-l2of2/plate-nayanjor-ruin-day--c2.png"
+        ],
+        "input_zip_sha256": "559570d60d46d4a10d18892b6cabc39a7d8ea666b1ba81418ac515c0f492642c",
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA L4",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "plate-narrator-house-day--c1": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-narrator-house-day--c2": {
+              "boxes": [
+                [
+                  698,
+                  488,
+                  854,
+                  740
+                ]
+              ],
+              "changed_share": 0.034,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c1": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-glory-night--c2": {
+              "boxes": [
+                [
+                  262,
+                  816,
+                  350,
+                  990
+                ],
+                [
+                  420,
+                  830,
+                  495,
+                  988
+                ]
+              ],
+              "changed_share": 0.0323,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c1": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            },
+            "plate-nayanjor-ruin-day--c2": {
+              "boxes": [
+                [
+                  712,
+                  830,
+                  790,
+                  1030
+                ],
+                [
+                  900,
+                  815,
+                  1005,
+                  1110
+                ]
+              ],
+              "changed_share": 0.0489,
+              "feather": 12,
+              "grow": 16
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "offload": "enable_model_cpu_offload",
+          "output_size": "source size (LANCZOS)",
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 410.0,
+            "plate-narrator-house-day--c2": 362.7,
+            "plate-nayanjor-glory-night--c1": 362.6,
+            "plate-nayanjor-glory-night--c2": 362.6,
+            "plate-nayanjor-ruin-day--c1": 362.8,
+            "plate-nayanjor-ruin-day--c2": 362.7
+          },
+          "text_encoder_precision": "bf16",
+          "transformer_kept_bf16": [
+            "img_in",
+            "txt_in",
+            "time_text_embed",
+            "norm_out",
+            "proj_out"
+          ],
+          "transformer_precision": "nf4",
+          "vae_decode": "float32",
+          "vram_gib": 22.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T14:26:55.035778+00:00",
+      "detail": {
+        "job_id": "edit-thakurda-reffix-20261215-l2of2",
+        "members": [
+          "manifest.json",
+          "plate-narrator-house-day--c1.png",
+          "plate-narrator-house-day--c2.png",
+          "plate-nayanjor-glory-night--c1.png",
+          "plate-nayanjor-glory-night--c2.png",
+          "plate-nayanjor-ruin-day--c1.png",
+          "plate-nayanjor-ruin-day--c2.png"
+        ],
+        "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-20261215-l2of2/outputs.tar",
+        "outputs_tar_sha256": "206db6001252b892b7e6a77fc2ceace5a55cb7228339b1880b41332d8db1c2ac"
+      },
+      "result": "exchange_collected",
       "stage": "job"
     }
   ],

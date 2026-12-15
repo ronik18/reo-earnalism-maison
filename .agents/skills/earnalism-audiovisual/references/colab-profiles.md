@@ -153,12 +153,16 @@ Flagship, `--candidates 3` on the named keys and `1280x704`. reference-v1 refuse
 
 ## 5. GPU validation procedure for masked edits
 
-**Status: IMPLEMENTED: VALIDATION PENDING.** The masked-edit route is in the code and its tests. It has not run on a
-GPU: no GPU validation was run in the session that added it (15 Dec 2026), because no GPU spend was authorised. Until
-the steps below are done and recorded, no document may call the route validated, and no rate, pass rate or quality
-claim about it exists. Added on 15 Dec 2026 and exercised by this procedure: exact out-of-mask pixel equality checks
-for masked edits at import, pick and reference freeze; heal eligibility, which routed three plates to this batch;
-candidate discovery that no longer treats `--mask.png`, overlays or temp files as candidates.
+**Status: PARTIALLY VALIDATED (15 Dec 2026).** The batch below ran once on a real GPU, an NVIDIA L4 with the
+transformer 4-bit NF4. What that run proved: the route executes end to end, and all 18 candidates are exactly the source
+outside their masks (0 differing pixels, tolerance 0, at import and on the check line). What it disproved: usable
+pictures at NF4. All 18 came out mottled inside the mask and none can be reviewed or frozen. **Not validated: a bf16
+run on a GPU with at least 70 GiB**, which is the only precision a reference fix may now be built for or frozen from.
+Until that run is done and recorded, no document may call the route's picture quality validated, and no pass rate
+exists. The measured result is under "Result of the run of 15 Dec 2026" below. Added on 15 Dec 2026 and exercised by
+this procedure: exact out-of-mask pixel equality checks for masked edits at import, pick and reference freeze; heal
+eligibility, which routed three plates to this batch; candidate discovery that no longer treats `--mask.png`, overlays
+or temp files as candidates.
 
 The queued batch is `edit-thakurda-reffix-20261215` (title root `T` = `production/audiovisual/thakurda`): leg
 `edit-thakurda-reffix-20261215-l1of2` (6 anchors, 12 candidates) and `edit-thakurda-reffix-20261215-l2of2` (3 plates,
@@ -173,7 +177,12 @@ The queued batch is `edit-thakurda-reffix-20261215` (title root `T` = `productio
 2. Check the exchange has not expired (the queueing row gives the expiry). If it has, sign again and run
    `python3 -m eav.cli exchange-stage <job> --root T --signed <file>` for each leg, as
    [Colab exchange](colab-exchange.md) describes. Never print or open `exchange.json`.
-3. Know what the queued notebooks do and do not do. Both legs were built with `min_vram_gib` 0 and prefer an L4, so
+3. Look at every mask before any GPU time: `python3 -m eav.cli mask-preview <job> --root T` writes each masked source
+   with the region the model may repaint left bright and outlined (`T/review/mask-preview-<job>/`). The bright region
+   must cover the whole thing the instruction changes. In the run of 15 Dec one box lay on a wall beside the chin it
+   was written for. Build again if a box is wrong.
+4. Know what the queued notebooks do and do not do. (From 15 Dec 2026 `job edit` refuses a reference fix whose spec
+   has `min_vram_gib` below 70, so a new build cannot repeat what follows.) Both legs were built with `min_vram_gib` 0 and prefer an L4, so
    they will **not** refuse a small GPU: on an A100 80 GB they run bf16, on an A100 40 GB 8-bit, on an L4 NF4. They
    were also built before the edit cell recorded peak VRAM, the torch and CUDA versions and the in-notebook
    out-of-mask count (`grep -c peak_vram_gib T/jobs/<job>/edit.ipynb` prints 0). Either run them as queued and read
@@ -238,6 +247,38 @@ python3 scripts/decide.py --root T --kind compute --what "<the result, below>" -
 Then, and only then: update this section's status, put the measured figures in
 [speed and cost benchmarks](speed-cost-benchmarks.md) section 7 with their source, and add a `source` line to
 `rates.json` if a rate is to be used. A result on 18 candidates is one batch; record it as that.
+
+### Result of the run of 15 Dec 2026 (one batch, 18 candidates, NVIDIA L4, NF4)
+
+Run as queued (old template, `min_vram_gib` 0) through the Colab CLI on the owner's Mac, session `rfx-l4`; A100 80 GB,
+H100 and A100 40 GB all returned no capacity. Source of every figure: the two `compute` rows of 15 Dec in
+`T/decisions.jsonl`, the outputs manifests copied into `T/record.json`, and `T/review/import-check-<job>.json`.
+
+| Measure | Leg l1of2 (6 anchors, 12 candidates) | Leg l2of2 (3 plates, 6 candidates) |
+|---|---|---|
+| GPU, VRAM | NVIDIA L4, 22.0 GiB | the same session |
+| Precision | transformer NF4 (five modules kept bf16), text encoder bf16, VAE decode float32, CPU offload | the same |
+| Libraries | diffusers 0.37.0, torch 2.14.1+cu130, transformers 5.24.1, bitsandbytes 0.51.0 | the same |
+| Seconds per image | mean 362.6, max 371.2 | mean 370.6, max 410.0 |
+| Job seconds | 4662.8 | about 2360 |
+| Compute units | 3.91 (balance before and after, allocation and Drive mount included) | 1.78 (L4 rate times minutes; the balance was shared with another session by then) |
+| Model load time, peak VRAM | not recorded | not recorded |
+| `mask_outside` (import check v2) | pass 12 of 12, 0 pixels, tolerance 0 | pass 6 of 6, 0 pixels, tolerance 0 |
+| `fix_outside` (check line) | pass 12 of 12 | pass 6 of 6 |
+| Clean candidates | 0 of 12 (canon review not run) | 0 of 6 (review not run) |
+| Usable at full size (root's look, not an independent review) | 0 of 12 | 0 of 6 |
+| Picked | none | none |
+
+What was seen: every repainted region is mottled and grainy, with broken line art and smeared faces on the anchors.
+On the plates the frame, the two people, the candle and the lantern were removed, but the patch shows; the lamps' glow
+outside the boxes stayed with no lamp. One anchor's box was on the wall, not the chin. This matches the repository's
+earlier notes that an NF4 edit is grainy. It is one batch at one precision: it says nothing about bf16.
+
+**To finish the validation.** Both job ids are COMPLETE and their notebooks refuse a second run. Build the batch again
+from the current skill under new ids with `"min_vram_gib": 70` (now required), the corrected box for
+`anchor-suppliants-default`, and `mask-preview` looked at; stage it; run it on an A100 80 GB; import, check, review and
+record as above. The current template also records peak VRAM, torch and CUDA versions and the in-notebook
+out-of-mask count, which this run could not.
 
 ## 6. PROPOSED (not implemented)
 

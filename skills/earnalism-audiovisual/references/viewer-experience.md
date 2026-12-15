@@ -212,8 +212,9 @@ Two rows rest on code added on 15 Dec 2026 (`eav/patchgate.py`):
 - **Exact out-of-mask pixel equality** for masked edits, checked at import, pick and reference freeze (the
   `mask_outside` part of `visual.import_check`).
 
-GPU validation of masked editing was not run in that session (no authorised GPU spend): the masked-edit route is
-**IMPLEMENTED: VALIDATION PENDING** until the procedure in [Colab profiles](colab-profiles.md) is done.
+GPU validation of masked editing ran once that day, on an L4 at NF4: the out-of-mask guarantee held on 18 of 18
+candidates and the picture inside the mask was unusable on all 18. The route is **PARTIALLY VALIDATED**; a bf16 run is
+owed ([Colab profiles](colab-profiles.md), section 5).
 
 ## PROPOSED (not implemented)
 

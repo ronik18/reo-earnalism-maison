@@ -6,14 +6,15 @@ Scope: commit `1afea299` ("eav: reference fixes - local heal for plates, masked 
 
 How this record was made: the findings F1 to F9 were established read-only (reading the diff, tracing call paths,
 reproducing the production heals, measuring the review records) before any file was changed. They were written out
-here while the fixes were made. F10 was found later, by a test of the fix for F3, and F11 later still, when the GPU
-validation procedure was written. Each finding says whether it is an
+here while the fixes were made. F10 was found later, by a test of the fix for F3, F11 later still, when the GPU
+validation procedure was written, and F12 to F14 by the GPU run itself. Each finding says whether it is an
 **observed defect** (reproduced or seen in a production file), an **inferred risk** (follows from the code, not seen
 happening) or an **unverified hypothesis** (needs a measurement that was not available).
 
-What was not available: a GPU. No masked edit has ever been run on real hardware in this repository: the queued batch
-`edit-thakurda-reffix-20261215` (two legs) has its `inputs.zip` in the exchange and no `outputs.tar`. Everything
-below about the masked-edit route is therefore from code, CPU tests and the notebook's helper block, never from a run.
+What was not available when F1 to F11 were written: a GPU. Everything in those findings about the masked-edit route is
+from code, CPU tests and the notebook's helper block. Later the same day the owner authorised Colab ("Use colab for the
+GPU run.") and the queued batch `edit-thakurda-reffix-20261215` ran on an NVIDIA L4; F12 to F14 come from that
+run, and its measured figures are in `skills/earnalism-audiovisual/references/colab-profiles.md`, section 5.
 
 ## Evidence gathered
 
@@ -156,6 +157,51 @@ below about the masked-edit route is therefore from code, CPU tests and the note
   finds it first. Tests: `FreezeTests.test_the_check_line_runs_the_import_check_a_collect_did_not_leave`,
   `test_exchange_collect_runs_the_import_check_as_import_does`.
 - Regression risk: low; the check only reads files.
+
+### F12. A reference fix could be built for, and frozen from, a quantized run (High, observed defect; found by the GPU run)
+
+- Where: `eav/colab_jobs.py` `_edit_items` (a refs edit built with `"min_vram_gib": 0` and `"gpu": "l4"`);
+  `eav/refsheets.py` `freeze` (no check of the precision the job ran at).
+- Root cause: `job sheets` refuses a GPU below 70 GiB (bf16 only), but `job edit --refs` had no such floor, and
+  nothing downstream read `transformer_precision`. The batch `edit-thakurda-reffix-20261215` was built that way.
+- Evidence: the GPU run of 15 Dec 2026 (below). On an NVIDIA L4 the notebook loaded the transformer 4-bit NF4. All 18
+  candidates kept every pixel outside their masks (`mask_outside` pass, 0 pixels, tolerance 0), and all 18 came out
+  mottled and grainy inside them, with broken line art and smeared faces, seen at full size against the source. This
+  agrees with two earlier notes in the repository (compute-budget.md: the NF4 edit "came out grainy", owner, 26 Nov;
+  gpu-cost-routing.md: editing runs bf16, "never 8-bit or NF4", owner, 14 Dec). Whether the grain is the 4-bit
+  transformer alone, or the inpaint pipeline with 2511 weights adds to it, is an **unverified hypothesis**: no bf16
+  masked run exists yet to compare.
+- Impact: about 5.7 compute units spent on candidates none of which can be used; without the fix, a grainy candidate that
+  passed the mask check and a lenient review could have been frozen as canon.
+- Remediation: `job edit` with target `refs` refuses a spec whose `min_vram_gib` is below 70 (the notebook then stops
+  on a smaller GPU before any download), and `refpipe-freeze` refuses a candidate of an edit job whose manifest records
+  a `transformer_precision` other than bf16. A manifest that records no precision is not judged (older jobs).
+  Tests: `FreezeTests.test_a_reference_fix_is_built_for_bf16_only`,
+  `FreezeTests.test_a_quantized_run_is_never_frozen_though_its_mask_held`.
+- Regression risk: a reference fix can no longer be run on an L4 or an A100 40 GB at all. That is the intent.
+
+### F13. A hand-written mask can sit beside the thing it is meant to change (Medium, observed defect; found by the GPU run)
+
+- Where: the spec of `edit-thakurda-reffix-20261215-l1of2`, item `anchor-suppliants-default`: its one box
+  `[188, 282, 402, 372]` lies on the wall to the left of the man's head; the stubble it was written for is at about
+  x 400 to 560, y 430 to 500.
+- Root cause: mask boxes are typed as pixel coordinates and nothing showed them on the picture before the run.
+- Evidence: both candidates repainted a patch of wall and left the stubble; the box drawn on the source shows it.
+- Impact: two candidates (about 12 GPU minutes) that could not have fixed the fault at any precision.
+- Remediation: `mask-preview <job> --root <title>` writes each masked source with the region the model may repaint
+  left bright and outlined and the rest dimmed (`review/mask-preview-<job>/`), from the built `inputs.zip`, using the
+  same mask geometry as the import check. The procedure now opens these before `exchange-stage`.
+  Tests: `MaskPreviewTests`. PROPOSED (not implemented): refusing `exchange-stage` of a masked job until a recorded
+  look at the preview exists.
+
+### F14. The batch runner leaves a job's heartbeat thread behind (Low, observed defect; found by the GPU run)
+
+- Where: the batch notebook run through `eav_cli_batch.py`: after leg 1 finished and leg 2's cells redefined the
+  namespace, leg 1's `_heartbeat` thread raised `NameError: name 'HEARTBEAT_STOP' is not defined`.
+- Impact: a traceback in the log beside a healthy run; it can be mistaken for a job failure. No output was affected
+  (leg 2's manifest is COMPLETE and its hashes verify).
+- Remediation: not changed here (the batch runner and the heartbeat cell are outside this change). PROPOSED (not
+  implemented): stop and join a job's heartbeat before the batch starts the next job.
 
 ### Observations that are not defects of this change
 
