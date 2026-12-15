@@ -13,8 +13,8 @@ def row(kind, key, subject="Kailas holding a brass lamp", source="review", **kw)
 def test_shape():
     r = learnrules.derive([row("hands", "a")])
     assert r["schema"] == "eav.learned-rules/1"
-    assert set(r) == {"schema", "guards", "lint", "review_lines", "calibrate", "registry"}
-    assert set(r["guards"]["hands"]) == {"positive", "negative"}
+    assert set(r) == {"schema", "guards", "lint", "review_lines", "calibrate", "registry", "basis"}   # basis: 15 Dec 2026
+    assert set(r["guards"]["hands"]) == {"positive", "negative"}   # refsheets refuses any other key in a guard
     e = r["registry"][0]
     assert e["id"] is None and e["status"] == "open" and e["gate"] is None and e["covers"] == []   # review M9
     assert e["defect_kind"] == "hands" and e["named_gate"] == defects.gate_of("hands") and e["what"] and e["evidence"]

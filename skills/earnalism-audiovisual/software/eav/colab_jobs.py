@@ -1240,7 +1240,7 @@ STYLE_OVERRIDE_SCHEMA = "eav.style-override/1"
 def _apply_style_override(pack: dict, root: Path) -> dict:
     """The confirmed pack with the title's owner-approved light override applied, or the pack as it is when the title
     has no <root>/style-override.json. A shared pack's light (e.g. classic-literature's "candle-warm amber light")
-    can be wrong for one title's world (Kabuliwala's daylight Calcutta lane, 15 Dec 2026), and changing the pack
+    can be wrong for one title's world (a daylight city lane, 15 Dec 2026), and changing the pack
     would change every other title that uses it. The file names the pack id and the pack sha256 it was approved for,
     and exact phrases of the prefix to replace: a changed pack, a phrase the prefix no longer holds, or an override
     without the owner's approval is refused, never silently skipped. The override's own sha256 goes with the pack."""

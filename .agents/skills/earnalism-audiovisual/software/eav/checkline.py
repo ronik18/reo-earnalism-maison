@@ -27,6 +27,18 @@ flag for the still reviewer: it is never a pass, and only a review record of the
                 stain; otherwise "review" (red clothing in shade looks the same; root's ruling, 14 Dec 2026)
   black_bands   a uniform dark band (mean luma <= BAND_LUMA, spread <= BAND_SPREAD) of >= BAND_MIN of the frame at any edge
 
+A local fix is judged by two more detectors (FIX_DETECTORS; `fix_detectors`, 15 Dec 2026), added for the candidates of a
+touch-up or an edit job only:
+
+  heal_ground   a touch-up candidate's recorded ops, replayed on its recorded source: a heal op whose ground the harmonic
+                fill cannot reproduce (patchgate.heal_eligibility: an edge, a second surface, a glow or a texture around
+                the selection) is a fail, whenever the heal was made; a source that is not on disk, or no longer the
+                recorded one, is unreviewed. An edit candidate, and a touch-up without a heal op, pass
+  fix_outside   the candidate against its source outside the fix's own mask, exactly (patchgate.outside): for a
+                touch-up the recorded <key>--mask.png (weight 0 = untouched), for a masked edit the import check's
+                mask_outside row of this very file. Any pixel that differs, a size or mode that differs, or a check
+                that could not run is a fail or unreviewed, never a pass; an edit without a mask passes
+
 `clean(detections, review_defects)` is (bool, reasons): False on any detector fail or unreviewed (`fail:<name>`,
 `unreviewed:<name>`), on a detector review flag while the still has no review record (`review:<name>`), on any review
 defect of severity high or medium or of an unknown severity (`review:<severity>:<kind>`) and when the still has no review
@@ -64,6 +76,10 @@ SHEET_DETECTORS = ("hands", "faces", "identity", "extra_figure", "lettering", "b
 SHEET = re.compile(r"(?P<kind>anchor|plate)-[a-z0-9]+(?:-[a-z0-9]+)+")
 DETECTOR_KINDS = {"hands": "hands", "faces": "extra_figure", "identity": "identity", "extra_figure": "extra_figure",
                   "lettering": "lettering", "edges": "edge_tear", "blood_red": "blood_violence", "black_bands": "black_bands"}
+FIX_DETECTORS = ("heal_ground", "fix_outside")   # a touch-up's or an edit's candidates only (fix_detectors)
+# a check-line detector that only reads another stage's finding of the same file: that stage's ledger row is the one row
+SAME_FINDING = {"fix_outside": "mask_outside"}
+DETECTOR_KINDS.update({"heal_ground": "heal_patch", "fix_outside": "mask_leak"})
 RECIPES_PATH = Path(__file__).resolve().parents[2] / "references" / "fix-recipes.json"
 MAX_FIX_ROUNDS = 2
 SEVERE = ("high", "medium")
@@ -576,10 +592,98 @@ def reference_density(root):
     return [round(float(x), 5) for x in np.median(np.array(cells), axis=0)] if cells else None
 
 
-def check_files(root, files: dict, resolve, job_id: str) -> dict:
+def _outside_words(res: dict) -> str:
+    if res.get("verdict") == "pass":
+        return "no pixel outside the mask differs from the source"
+    if res.get("pixels"):
+        return (f"{res['pixels']} pixel(s) outside the mask differ from the source (largest difference "
+                f"{res.get('max_diff')}, bounding box {res.get('bbox')})")
+    return str(res.get("detail") or "the comparison outside the mask could not be made")
+
+
+def _touchup_fix(root, job_id: str):
+    """fix_detectors of a touch-up job: {stem: verdicts} from its manifest (jobs/<job>/touchup-manifest.json)."""
+    from PIL import Image
+
+    from . import patchgate, touchup
+    root = Path(root)
+    try:
+        man = json.loads((root / "jobs" / job_id / "touchup-manifest.json").read_text(encoding="utf-8"))
+        items = {Path(i["candidate"]).stem: i for i in man["items"]}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        why = _v("unreviewed", f"the touch-up manifest of {job_id} cannot be read ({type(e).__name__})")
+        return lambda stem, path, sha: {d: why for d in FIX_DETECTORS}
+
+    def judge(stem, path, sha):
+        item = items.get(stem)
+        if item is None or item.get("candidate_sha256") != sha:
+            why = _v("unreviewed", "the file is not the candidate its touch-up manifest records")
+            return {d: why for d in FIX_DETECTORS}
+        src_path = root / str(item.get("source_frame_file") or item.get("source") or "")
+        want = item.get("source_frame_sha256") or item.get("source_sha256")
+        if not src_path.is_file() or _sha(src_path) != want:
+            why = _v("unreviewed", f"the recorded source ({item.get('source')}) is not on disk as recorded: fetch it "
+                                   "and run the check again")
+            return {d: why for d in FIX_DETECTORS}
+        with Image.open(src_path) as im:
+            raw, src = im.copy(), np.asarray(im.convert("RGB"))
+        ops, out = item.get("ops") or [], {}
+        if not any(isinstance(o, dict) and o.get("op") == "heal" for o in ops):
+            out["heal_ground"] = _v("pass", "no heal op")
+        else:
+            reports = []
+            try:
+                touchup.apply(src, ops, root, crop=item.get("crop"), heal_reports=reports)
+                out["heal_ground"] = {**_v("pass", f"{len(reports)} heal op(s) on eligible ground"), "heals": reports}
+            except touchup.HealRefused as e:
+                out["heal_ground"] = {**_v("fail", f"heal op {e.op_no}: " + "; ".join(e.report["reasons"])),
+                                      "op": e.op_no, "box": ops[e.op_no - 1].get("box"),
+                                      "measures": e.report["measures"], "thresholds": e.report["thresholds"],
+                                      "recovery": patchgate.ROUTE}
+            except ValueError as e:
+                out["heal_ground"] = _v("unreviewed", f"the recorded ops cannot be replayed ({e})")
+        if item.get("crop") is not None:
+            out["fix_outside"] = _v("pass", "a crop: the whole frame is redrawn by design, there is no outside")
+            return out
+        mask_path = root / str(item.get("mask") or "")
+        if not mask_path.is_file() or _sha(mask_path) != item.get("mask_sha256"):
+            out["fix_outside"] = _v("unreviewed", "the recorded review mask is not on disk as recorded")
+            return out
+        with Image.open(mask_path) as m, Image.open(path) as cand:
+            allowed = np.asarray(m.convert("L")) > 0
+            res = patchgate.outside(raw if raw.mode == cand.mode else raw.convert("RGB"), cand, allowed)
+        out["fix_outside"] = {**_v(res["verdict"], _outside_words(res)),
+                              **{k: res[k] for k in ("pixels", "share", "max_diff", "bbox", "by_side") if res.get(k) is not None}}
+        return out
+    return judge
+
+
+def _edit_fix(root, job_id: str, masked: dict):
+    """fix_detectors of an edit job: fix_outside is the import check's mask_outside row of the very file (`masked` is
+    {stem: mask} from the job's inputs.zip, so a masked item without a row is unreviewed, never passed over)."""
+    from . import importcheck
+    rows = importcheck.by_sha(importcheck.load(root, job_id))
+
+    def judge(stem, path, sha):
+        leak = (rows.get(sha) or {}).get("mask_outside")
+        if leak is None and stem not in masked and not (rows.get(sha) or {}).get("masked"):
+            verdict = _v("pass", "not a masked edit")
+        elif leak is None:
+            verdict = _v("unreviewed", "a masked edit with no mask_outside row in the import check of this file")
+        else:
+            verdict = {**_v(leak.get("verdict") if leak.get("verdict") in ("pass", "fail") else "unreviewed",
+                            _outside_words(leak)),
+                       **{k: leak[k] for k in ("pixels", "share", "max_diff", "bbox", "by_side", "mask")
+                          if leak.get(k) is not None}}
+        return {"heal_ground": _v("pass", "an edit: no heal op"), "fix_outside": verdict}
+    return judge
+
+
+def check_files(root, files: dict, resolve, job_id: str, fix=None) -> dict:
     """Every candidate file ({stem: path}) through `run` and the still review. `resolve(stem)` gives its shot (None when
     the plan has none). Detector fails go into the defect ledger once per (sha256, detector), and only when the shot was
-    found (a check that did not truly run writes nothing). Returns the eav.check-candidates/1 document."""
+    found (a check that did not truly run writes nothing). `fix(stem, path, sha)`, for a touch-up or an edit job, gives
+    the FIX_DETECTORS verdicts, which are then judged with the rest. Returns the eav.check-candidates/1 document."""
     from . import stillreview
     root = Path(root)
     review = stillreview.load(root)["records"]
@@ -590,13 +694,16 @@ def check_files(root, files: dict, resolve, job_id: str) -> dict:
         shot = resolve(stem)
         sha = _sha(path)
         det = run(path, shot, (shot or {}).get("anchors") or [])
+        if fix is not None:
+            det.update(fix(stem, path, sha))
         rec = review.get(sha)
         ok, why = clean(det, None if rec is None else rec.get("defects") or [],
-                        SHEET_DETECTORS if (shot or {}).get("sheet") else DETECTORS)
+                        (SHEET_DETECTORS if (shot or {}).get("sheet") else DETECTORS) + (FIX_DETECTORS if fix else ()))
         if shot is not None:
             for name, v in det.items():
                 kind = DETECTOR_KINDS.get(name)
-                if v["verdict"] == "fail" and kind and (sha, name) not in seen:
+                if v["verdict"] == "fail" and kind and (sha, name) not in seen \
+                        and (sha, SAME_FINDING.get(name)) not in seen:
                     defects.append(root, {"kind": kind, "key": key, "source": "gate", "at": _now(),
                                           "features": defects.features(shot), "detector": name, "detail": v["detail"],
                                           "sha256": sha, "job": job_id})
@@ -618,4 +725,13 @@ def check_job(root, job_id: str) -> dict:
         raise cli.Stop(f"{job_id} is not imported: nothing to check", f"{cli.PROG} status --root {root}")
     kind = job["kind"] if (rec.root / job["kind"] / job_id).is_dir() else "stills"
     files = cli._stills_files(rec, job_id, kind)
-    return check_files(root, files, plan_resolver(rec.root), job_id)
+    fix = None
+    if job["kind"] == "touchup":
+        fix = _touchup_fix(rec.root, job_id)
+    elif job["kind"] == "edit":
+        try:   # the report is written at import; a job that came in without it (or with an older check) gets it here
+            cli._import_check(rec, job)
+        except cli.Stop:
+            pass   # it cannot run: every masked candidate then reads unreviewed below, which is never clean
+        fix = _edit_fix(rec.root, job_id, cli._masked_stems(rec, job))
+    return check_files(root, files, plan_resolver(rec.root), job_id, fix)

@@ -82,6 +82,8 @@ class HealOpTests(unittest.TestCase):
             touchup.apply(img, [{"op": "heal", "box": big}])
         self.assertIn("3%", str(caught.exception))
         self.assertIn("3.39%", str(caught.exception))
+        img[40:60, 70:90] = img[100:120, 70:90]   # the bare wall: these boxes test the size limits, and a heal beside
+        # (or across) the object is refused for its ground before the limits are reached (tests/test_fix_safety.py)
         four = [[0, 0, 100, 10], [0, 20, 100, 30], [0, 40, 100, 50]]   # 2.6% each, 7.8% together
         with self.assertRaises(ValueError) as caught:
             touchup.apply(img, [{"op": "heal", "box": b} for b in four])
@@ -108,12 +110,19 @@ class RefsBase(unittest.TestCase):
         self.job(SHEETS, "sheets", "refs", self.files)
 
     def job(self, job_id, kind, target, files):
-        """An imported job exactly as `_jobs` and `_imported_images` see one (a colab_job row, target, artifacts)."""
+        """An imported job exactly as `_jobs` and `_imported_images` see one (a colab_job row, target, artifacts). An
+        edit job's inputs.zip is a real one, of whole-image items (no mask): the freeze reads it (refsheets._mask_holds)."""
         rec = Record.load(self.root)
         job_dir = self.root / "jobs" / job_id
         job_dir.mkdir(parents=True)
         for name in ("inputs.zip", "build-manifest.json", "nb.ipynb"):
             (job_dir / name).write_text("{}")
+        if kind == "edit":
+            with zipfile.ZipFile(job_dir / "inputs.zip", "w") as z:
+                z.writestr("job.json", json.dumps({"items": [{"key": Path(n).stem, "source": f"sources/{n}", "refs": []}
+                                                             for n in files]}))
+                for n, data in files.items():
+                    z.writestr(f"sources/{n}", data)
         rec.add_artifact("colab_job", job_dir / "nb.ipynb", {
             "job_id": job_id, "job_kind": kind, "forecast_units": 0.0, "month": "2026-12",
             "inputs_zip": f"jobs/{job_id}/inputs.zip", "manifest": f"jobs/{job_id}/build-manifest.json"})
@@ -311,7 +320,8 @@ class MaskedPasteTests(unittest.TestCase):
     def test_import_check_flags_a_change_outside_the_mask(self):
         mask = {"boxes": [[30, 20, 40, 30]], "grow": 2, "feather": 4}
         good = self.ns["masked_paste"](self.gen, self.src, mask["boxes"], 2, 4)
-        self.assertEqual(importcheck.mask_outside(good, self.src, mask),
+        held = importcheck.mask_outside(good, self.src, mask)   # the row also names the mask (tests/test_fix_safety.py)
+        self.assertEqual({k: held[k] for k in ("verdict", "max_diff", "pixels")},
                          {"verdict": "pass", "max_diff": 0, "pixels": 0})
         bad = np.asarray(good).copy()
         bad[0, 0] = (bad[0, 0].astype(int) + 9) % 256

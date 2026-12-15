@@ -1065,7 +1065,7 @@ def test_pilot_doc_is_linked_and_skill_md_unchanged_in_length():
     make_md = (SKILL / "references" / "make.md").read_text(encoding="utf-8")
     assert "references/pilot.md" in make_md or "pilot.md" in make_md
     assert (SKILL / "references" / "pilot.md").is_file()
-    assert len((SKILL / "SKILL.md").read_text(encoding="utf-8").splitlines()) == 250
+    assert len((SKILL / "SKILL.md").read_text(encoding="utf-8").splitlines()) == 254
     pilot = (SKILL / "references" / "pilot.md").read_text(encoding="utf-8")
     assert "pilot/pilot-report.md" in pilot and "EAV_UPDATE_GOLDENS=1" in pilot and PILOT not in pilot
     assert json.loads((FX / "frames.json").read_text(encoding="utf-8"))["title"] not in pilot

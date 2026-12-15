@@ -851,6 +851,13 @@ def edit_cell_helpers() -> dict:
     return _EDIT_HELPERS
 
 
+def edit_cell_helper_sha256() -> str:
+    """The sha256 of the edit cell's helper block as it stands in this checkout: what rebuilt a mask for the import
+    check (a mask_outside row keeps it, so a later change of the helpers is visible beside an old verdict)."""
+    text = (_TEMPLATES / "edit_cell.py.txt").read_text(encoding="utf-8")
+    return hashlib.sha256(text[text.index("# --- helpers"):text.index("# --- end helpers")].encode("utf-8")).hexdigest()
+
+
 def _template_cells(kind, template: Path) -> list:
     """The job's own cells: a stills template carries its gate cell after the stills, split at the marker
     (the gate's licence allowlist and anchor threshold are baked in from this module)."""
@@ -1233,7 +1240,7 @@ STYLE_OVERRIDE_SCHEMA = "eav.style-override/1"
 def _apply_style_override(pack: dict, root: Path) -> dict:
     """The confirmed pack with the title's owner-approved light override applied, or the pack as it is when the title
     has no <root>/style-override.json. A shared pack's light (e.g. classic-literature's "candle-warm amber light")
-    can be wrong for one title's world (Kabuliwala's daylight Calcutta lane, 15 Dec 2026), and changing the pack
+    can be wrong for one title's world (a daylight city lane, 15 Dec 2026), and changing the pack
     would change every other title that uses it. The file names the pack id and the pack sha256 it was approved for,
     and exact phrases of the prefix to replace: a changed pack, a phrase the prefix no longer holds, or an override
     without the owner's approval is refused, never silently skipped. The override's own sha256 goes with the pack."""
@@ -1645,6 +1652,10 @@ def _edit_items(record, spec: dict) -> tuple:
                                  "the bands; a masked edit repaints boxes of the source)")
             from PIL import Image
             with Image.open(io.BytesIO(data)) as im:
+                if im.format != "PNG" or im.mode != "RGB":   # refuse before the GPU runs what the import check would
+                    raise ValueError(f"edit {key!r}: a masked edit needs an 8-bit RGB PNG source (this one is "
+                                     f"{im.format} {im.mode}); the cell writes RGB PNG and the import check compares "
+                                     "the two files as decoded, so any other source could never pass")
                 mask = _edit_mask(key, s["mask"], im.size)
         source = f"sources/{job}--{name}"
         members[source] = data

@@ -3,13 +3,20 @@ gate that stops it next time (references/lessons-registry.json). Prose lessons (
 this file is read by the code, so a lesson with no enforcement shows up as owed instead of being forgotten.
 
   entry  {id, date, title, what, evidence, covers: [critique expectation ids it answers], gate: {kind, ref} | null,
-          status: "gated" | "open"}
+          status: "gated" | "open", defect_kind?: a kind of references/defect-kinds.json | null,
+          basis?: "symptom" | "verified_cause", cause?: {cause, verified_by, evidence, note?}}
   gate kinds  check        a machine check id in critique_expect.MACHINE_CHECKS
               lint         a shotlint code (L14 ...) named in shotlint's docstring
               expectation  an expectation id of references/critique-expectations.json
               test         a "path::test_name" under software/tests that exists
               policy       a "module.attr" that imports and exists (a function or constant in eav)
   rules       a gated lesson names a gate that resolves; an open lesson names none and says what is owed; ids are unique.
+              A lesson that names a `defect_kind` names a real one (a gated one pays that kind's owed hold, so a
+              misspelt kind would pay nothing and say nothing). `basis` says what the lesson rests on: "symptom" (what
+              was seen; the default reading of a lesson without one) or "verified_cause", which must then carry the
+              `cause` a person verified, with who verified it and where the evidence is (defects.cause_problem). A
+              lesson is written by root from recurring incidents: eav learn only ever proposes one, open, with its
+              incident count, and defects.owed asks for none below two incidents.
 
 `problems()` is [] for a healthy registry (the test suite asserts it). `owed(failing)` is the failing critique expectation
 ids no gated lesson covers: the critique report lists them as `lessons_owed`, and root adds the entry (with its gate) before
@@ -20,6 +27,7 @@ from pathlib import Path
 
 SCHEMA = "eav.lessons-registry/1"
 KINDS = ("check", "lint", "expectation", "test", "policy")
+BASES = ("symptom", "verified_cause")   # what a lesson rests on: what was seen, or a cause a person verified
 SKILL = Path(__file__).resolve().parents[2]
 PATH = SKILL / "references" / "lessons-registry.json"
 
@@ -78,6 +86,26 @@ def problems(doc=None) -> list:
             out.append(f"{lid}: status is {e.get('status')!r}, not gated or open")
         if not isinstance(e.get("covers"), list):
             out.append(f"{lid}: covers is a list of critique expectation ids")
+        if e.get("defect_kind") is not None or "basis" in e or "cause" in e:
+            out += [f"{lid}: {m}" for m in _learning_problems(e)]
+    return out
+
+
+def _learning_problems(e) -> list:
+    """What is wrong with a lesson's link to the defect ledger: its defect_kind, basis and verified cause."""
+    from . import defects
+    out = []
+    if e.get("defect_kind") is not None and e["defect_kind"] not in defects.kinds():
+        out.append(f"defect_kind {e['defect_kind']!r} is not a kind of references/defect-kinds.json")
+    basis = e.get("basis", "symptom")
+    if basis not in BASES:
+        out.append(f"basis is {basis!r}, not one of {', '.join(BASES)}")
+    elif basis == "verified_cause":
+        why = defects.cause_problem(e.get("cause"), defects.causes())
+        if why:
+            out.append(f"basis verified_cause needs its cause: {why}")
+    elif "cause" in e:
+        out.append("a cause is given but the basis is symptom: say basis verified_cause, or leave the cause out")
     return out
 
 

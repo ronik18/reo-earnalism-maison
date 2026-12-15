@@ -196,7 +196,7 @@ what the fault is; both make `<name>--cN.png` candidates in a job whose target i
 
 | Fault | Route | Cost | Limit |
 |---|---|---|---|
-| An object to remove on a plain ground (a frame, a lamp, a figure in a plate) | `touchup --refs`, op `"heal"` (retouch's harmonic + ring-texture fill, seeded from the image's sha256) | $0, CPU, deterministic | 3% of the image an op, 6% an item (`retouch.MAX_REGION_FRAC`, `MAX_TOTAL_FRAC`) |
+| An object to remove on **flat, evenly lit, low-texture** ground (a frame on a bare wall, a figure against plain sky) | `touchup --refs`, op `"heal"` (retouch's harmonic + ring-texture fill, seeded from the image's sha256) | $0, CPU, deterministic | eligible ground only (`patchgate.heal_eligibility`, measured before drawing); 3% of the image an op, 6% an item (`retouch.MAX_REGION_FRAC`, `MAX_TOTAL_FRAC`) |
 | A face, facial hair, a prop or clothing on an anchor | `job edit --refs`, items with `"mask"` (QwenImageEditInpaintPipeline repaints the grown boxes; the source is pasted back outside them) | an edit candidate (about 185 s on an A100) | the grown boxes at most 25% of the picture (`colab_jobs.EDIT_MASK_MAX_SHARE`), 1-12 boxes |
 
 Plates, local heal (boxes are source pixels `[x0, y0, x1, y1]`, x1 and y1 exclusive):
@@ -227,6 +227,26 @@ python3 -m eav.cli job edit --root R --rates RATES --refs --spec specs/sheet-fix
             "mask": {"boxes": [[672, 365, 775, 420]], "grow": 16, "feather": 12}}]}
 ```
 
+What a heal can and cannot do (review of 15 Dec 2026; `eav/patchgate.py`,
+`docs/superpowers/specs/2026-12-15-eav-reference-fixes-review.md`). A harmonic fill is decided by its boundary alone:
+it reproduces a flat or evenly graded ground and nothing else. The three Thakurda plate heals of 15 Dec were all
+rejected for that reason (a ramp across a sunlight edge, grainy rectangles over a doorway, soft pillars where a lamp's
+glow was wider than its box). So the ground is measured before anything is drawn, on the band just outside the
+selection:
+
+| Measure | Refuses | Limit |
+|---|---|---|
+| `plane_p95`: the band's distance from its own best-fit plane | an edge, a second surface, a shadow, a glow | 8 levels |
+| `jump_p99`: local contrast along the band | any structure that crosses the boundary, however short | 14 levels |
+| `texture_p75`: mid-scale detail that plain grain does not explain | wood grain, planks, hatching, weave | 0.75 levels |
+
+An ineligible heal stops `touchup` before a pixel is drawn (nothing is written, the source stays as it was), leaves one
+`heal_patch` row in `learning/defects.jsonl` with what was measured, and names the route: a masked edit of the same
+box. The limits and every sample behind them are in `references/calibration/heal-eligibility.json` (89 recorded
+fills, the 5 rejected boxes, 13 controls); the gate is strict on purpose and "eligible" only permits the review, it
+never replaces it. Statistics of the finished patch (sharpness, grain, lost contrast) were tried and do not separate
+accepted from rejected fills, so they are reported for the reviewer and decide nothing.
+
 What the code holds:
 - A key is a sheet or plate name (`anchor-<name>-<state>`, `plate-<location>-<tod>`), never a film still key; its source
   is a recorded `<key>--cN.png` of an imported, un-ended `refs` job (sheets, or an earlier refs touchup or edit, for a
@@ -236,13 +256,28 @@ What the code holds:
   instruction) or `source_faults_later` (a sequenced fix on the pick).
 - The notebook repaints only the boxes grown by `grow`; the output is the source outside them, the model inside, and a
   linear ramp of `feather` px between. The manifest records each item's boxes, grow, feather and changed-pixel share.
-  The import check (`mask_outside`) verifies that every pixel beyond the ramp equals the source; `pick` refuses a
-  candidate that fails it.
+  The import check (`mask_outside`) verifies that every pixel beyond the ramp equals the source: exactly, in every
+  channel, both files as decoded (a candidate of another size, mode or bit depth, or one that is not a PNG, fails; the
+  builder refuses a masked item whose source is not an 8-bit RGB PNG). A masked item always has a verdict, and only
+  "pass" passes: `pick` refuses a fail, an unchecked or a missing row with no override; the check line's `fix_outside`
+  detector carries the same verdict into `check-<job>.json`; and `refpipe-freeze` compares the very file being frozen
+  with its source once more (from the job's `inputs.zip`, or the current import-check row of the same sha256 when the
+  zip is not in the checkout). A leak is one `mask_leak` row of `learning/defects.jsonl` per candidate: both sha256,
+  the mask's identity, how many pixels and where, the stage, the model, the recovery. The notebook counts the same
+  leak before it writes a file and never writes one that leaked.
+- The check line judges a fix by two more detectors: `heal_ground` (a touch-up's recorded ops replayed on its recorded
+  source, so a heal made before the gate is caught too) and `fix_outside` (the candidate equals its source outside the
+  touch-up's review mask or the edit's mask). A `<key>--mask.png`, an overlay or a temporary file is never listed as
+  a candidate, by the check line, the still review, the import check or `pick`.
+- **GPU status: IMPLEMENTED, VALIDATION PENDING.** No masked edit has run on a GPU in this repository yet (the batch
+  `edit-thakurda-reffix-20261215` is queued, no outputs). The procedure and what to record are in
+  [colab profiles](colab-profiles.md); until it is done, treat the first masked batch as the validation run.
 - `refpipe-freeze` accepts a clean candidate of a sheets job, or of a touchup or edit job whose target is `refs`.
 
 Review steps, as for a sheets candidate: open every `<key>--c1.png` (and a touchup's `<key>--mask.png`) at full size,
 `check-candidates --job <fix job>`, the independent canon review (`still-review sheet --job <fix job>`, then `record`),
 the owner's sitting (the fix is shown as a fix of its named source candidate), then `refpipe-freeze` of the pick. A heal
-that keeps its fault (a box across a light edge, a warm lamp pool) moves to the masked edit. Never retouch the identity,
+on ground it cannot reproduce (a box across a light edge, a warm lamp pool, a doorway, a wooden wall) is refused before
+it is drawn and moves to the masked edit; one that was drawn and still shows moves there too. Never retouch the identity,
 pose or composition of a frozen anchor: a new pick replaces it (`refpipe-freeze --replace`). An unfrozen candidate's
 face fix is allowed only as a masked edit, reviewed at the sitting. GPU SDXL retouch stays refused on reference-v1.

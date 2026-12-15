@@ -9,6 +9,9 @@ KINDS = ("hands", "fingers", "limbs", "legs", "gesture", "extra_figure", "floati
          "face_in_object", "lettering", "blood_violence", "edge_tear", "ghosting", "pronunciation", "pacing", "audio",
          "ref_paste", "black_bands",   # Task R: lessons 1 and 9 of the 14 Dec batch
          "lexical_object")             # Task R: lesson 15 (a bald crown drew a king's crown)
+KINDS_V1 = KINDS                       # the 21 kinds of eav.defect-kinds/1: /2 changes none of them and adds after them
+KINDS = KINDS_V1 + ("off_canon", "prop_object", "composition", "style",   # /2: the still reviewers' own words
+                    "mask_leak", "heal_patch")                            # /2: gate rows of the reference fixes
 
 
 def row(kind="hands", key="s1-1", source="review", at="2026-12-14T10:00:00+00:00", **kw):
@@ -18,8 +21,8 @@ def row(kind="hands", key="s1-1", source="review", at="2026-12-14T10:00:00+00:00
 
 def test_all_20_kinds_present():
     doc = json.loads(defects.PATH.read_text(encoding="utf-8"))
-    assert doc["schema"] == "eav.defect-kinds/1"
-    assert tuple(doc["kinds"]) == KINDS
+    assert doc["schema"] == "eav.defect-kinds/2"            # /2 only adds: tests/test_defect_taxonomy_v2.py
+    assert tuple(doc["kinds"]) == KINDS and tuple(doc["kinds"])[:21] == KINDS_V1
     assert defects.KINDS == KINDS
     for k, v in doc["kinds"].items():
         assert isinstance(v["aliases"], list)

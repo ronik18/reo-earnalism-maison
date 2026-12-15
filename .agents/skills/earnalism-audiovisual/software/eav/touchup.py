@@ -329,6 +329,26 @@ def _heal_limits(hard, used, op_no) -> int:
     return used + n
 
 
+class HealRefused(ValueError):
+    """A heal op whose ground is not one a harmonic fill can reproduce (patchgate.heal_eligibility): nothing was drawn.
+    `report` is the eligibility report, `op_no` the op's number from 1."""
+
+    def __init__(self, op_no: int, report: dict):
+        from . import patchgate
+        super().__init__(patchgate.refusal(op_no, report))
+        self.op_no, self.report = op_no, report
+
+
+def _heal_eligible(img, hard, op_no) -> dict:
+    """The eligibility report of a heal of `hard` in `img` (the picture as the ops before it left it); HealRefused when
+    it is not eligible. Runs before the fill, so a refused heal costs nothing and changes nothing."""
+    from . import patchgate, retouch
+    report = patchgate.heal_eligibility(img, hard, retouch.FEATHER_PX)
+    if report["verdict"] != "eligible":
+        raise HealRefused(op_no, report)
+    return report
+
+
 def _edited(img, op, hard, root=None):
     kind = op["op"]
     if kind == "heal":
@@ -381,12 +401,16 @@ def _bridge(img, op) -> np.ndarray:
     return out
 
 
-def apply(img: np.ndarray, ops: list, root=None, crop=None):
+def apply(img: np.ndarray, ops: list, root=None, crop=None, heal_reports: list = None):
     """Apply ops in order to an RGB uint8 image; returns (edited image, mask uint8 0-255).
 
     Each op reads the result of the ops before it. The mask is the maximum feathered weight
     of every op (review only; it never enters the film). With a crop, the ops may be empty
-    (or None) and both results are then cut to the crop box and scaled to its size."""
+    (or None) and both results are then cut to the crop box and scaled to its size.
+
+    A heal op is drawn only on ground it can reproduce (flat, evenly lit, low texture around the selection:
+    patchgate.heal_eligibility); otherwise HealRefused (a ValueError) before any pixel of that op is drawn, and the
+    caller keeps the source. `heal_reports`, when a list, receives {"op": n, "measures", "thresholds"} per heal drawn."""
     _need_cv2()
     if img.dtype != np.uint8 or img.ndim != 3 or img.shape[2] != 3:
         raise ValueError("touchup works on RGB uint8 images")
@@ -404,6 +428,9 @@ def apply(img: np.ndarray, ops: list, root=None, crop=None):
             healed = _heal_limits(hard, healed, i + 1)
             if not hard.any():
                 continue
+            report = _heal_eligible(out, hard, i + 1)
+            if heal_reports is not None:
+                heal_reports.append({"op": i + 1, "measures": report["measures"], "thresholds": report["thresholds"]})
         edited, sel = _edited(out, op, hard, root)
         a = _alpha(sel, op.get("feather", DEFAULT_FEATHER))
         if not a.any():
