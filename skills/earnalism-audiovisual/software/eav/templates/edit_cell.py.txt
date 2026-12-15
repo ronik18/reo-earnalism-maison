@@ -3,7 +3,7 @@
 # now and recorded. The licence and pipeline preflights already ran (pinned diffusers installed).
 if RUN is not True:
     raise RuntimeError("RUN is False; set RUN = True in the first cell to run this job")
-import os, gc, hashlib, io, logging, math, warnings, zipfile
+import os, gc, hashlib, io, logging, math, time, warnings, zipfile
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 
@@ -262,27 +262,60 @@ with zipfile.ZipFile(INPUT_ZIP) as z:
                 raise RuntimeError("input image sha256 mismatch: " + member)
             IMAGES[member] = Image.open(io.BytesIO(data)).convert("RGB")
 
-kw = {"revision": revision, "torch_dtype": torch.bfloat16}
-if PRECISION == "int8":
-    kw["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True, llm_int8_skip_modules=SKIPPED)
-elif PRECISION == "nf4":
-    kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                                   bnb_4bit_compute_dtype=torch.bfloat16,
-                                                   llm_int8_skip_modules=SKIPPED)
-transformer = QwenImageTransformer2DModel.from_pretrained(MODEL_REPO, subfolder="transformer", **kw)
-pipe = QwenImageEditPlusPipeline.from_pretrained(MODEL_REPO, revision=revision, transformer=transformer,
-                                                 torch_dtype=torch.bfloat16)
-pipe.enable_model_cpu_offload()
-pipe.set_progress_bar_config(disable=True)
-inpaint = None
-if any(i.get("canvas") or i.get("mask") for i in JOB["items"]):
-    # Canvas items (a true masked outpaint) and mask items (a repaint of boxes of the source) share it. QwenImageEditInpaintPipeline takes exactly the components loaded above
-    # (scheduler, vae, text_encoder, tokenizer, processor, transformer; same repo and revision), so nothing loads
-    # twice; the transformer reads zero_cond_t from img_shapes in either pipeline. Its own offload hooks go on the
-    # same modules (each pipeline re-installs them after every call).
-    inpaint = QwenImageEditInpaintPipeline(**pipe.components)
-    inpaint.enable_model_cpu_offload()
-    inpaint.set_progress_bar_config(disable=True)
+# Resume (R25): what an earlier session of this job finished stays. A candidate is finished when its file is there with
+# the sha256 its progress line logged for these inputs, AND it was made with this session's model revision and
+# transformer precision: one manifest names one of each (import reads the precision), so any other is made again.
+MADE_WITH = {"revision": revision, "transformer_precision": PRECISION}
+SECONDS = {}
+PEAK_VRAM = {}   # per item: the largest GPU memory torch held while it ran (GiB, torch.cuda.max_memory_allocated)
+CANVAS_ITEMS = {}   # per canvas item: the letterbox trim, the band box and the seam score (manifest model)
+MASK_ITEMS = {}   # per mask item: its boxes, grow, feather and the share of pixels that changed (manifest model)
+RESUMED = {}   # per candidate finished in an earlier session: the GPU that made it (its seconds and peak are that session's)
+EXPECTED = [i["key"] + ".png" for i in JOB["items"]]
+DONE = resume_done(EXPECTED)  # finished in an earlier session: file present and sha256 logged
+for _name, _facts in sorted(journal_facts(DONE).items()):
+    _key = _name[:-len(".png")]
+    if _facts.get("made_with") != MADE_WITH:
+        (OUT_DIR / _name).unlink()
+        DONE.discard(_name)
+        print("redo", _name, "(made with", _facts.get("made_with"), "; this session runs", MADE_WITH, ")")
+        continue
+    RESUMED[_key] = _facts.get("gpu")
+    for _fact, _into in (("seconds", SECONDS), ("peak_vram_gib", PEAK_VRAM), ("canvas", CANVAS_ITEMS),
+                         ("mask", MASK_ITEMS)):
+        if _fact in _facts:
+            _into[_key] = _facts[_fact]
+todo = [i for i in JOB["items"] if i["key"] + ".png" not in DONE]
+print(len(DONE), "candidates already done;", len(todo), "to make")
+
+# The model loads only when something is left to make. MODEL_LOAD_S: the seconds from the first from_pretrained to the
+# pipelines being ready in THIS session, with any download of the weights (None: nothing was loaded).
+MODEL_LOAD_S = None
+transformer = pipe = inpaint = None
+if todo:
+    _load_started = time.time()
+    kw = {"revision": revision, "torch_dtype": torch.bfloat16}
+    if PRECISION == "int8":
+        kw["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True, llm_int8_skip_modules=SKIPPED)
+    elif PRECISION == "nf4":
+        kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                                       bnb_4bit_compute_dtype=torch.bfloat16,
+                                                       llm_int8_skip_modules=SKIPPED)
+    transformer = QwenImageTransformer2DModel.from_pretrained(MODEL_REPO, subfolder="transformer", **kw)
+    pipe = QwenImageEditPlusPipeline.from_pretrained(MODEL_REPO, revision=revision, transformer=transformer,
+                                                     torch_dtype=torch.bfloat16)
+    pipe.enable_model_cpu_offload()
+    pipe.set_progress_bar_config(disable=True)
+    if any(i.get("canvas") or i.get("mask") for i in JOB["items"]):
+        # Canvas items (a true masked outpaint) and mask items (a repaint of boxes of the source) share it. QwenImageEditInpaintPipeline takes exactly the components loaded above
+        # (scheduler, vae, text_encoder, tokenizer, processor, transformer; same repo and revision), so nothing loads
+        # twice; the transformer reads zero_cond_t from img_shapes in either pipeline. Its own offload hooks go on the
+        # same modules (each pipeline re-installs them after every call).
+        inpaint = QwenImageEditInpaintPipeline(**pipe.components)
+        inpaint.enable_model_cpu_offload()
+        inpaint.set_progress_bar_config(disable=True)
+    MODEL_LOAD_S = round(time.time() - _load_started, 1)
+    print("model loaded in %.1f s (with any download of the weights in this session)" % MODEL_LOAD_S)
 
 
 def edit_plus_embeds(text, images):
@@ -332,8 +365,6 @@ def decode_f32(latents, width, height):
 
 
 import diffusers
-SECONDS = {}
-PEAK_VRAM = {}   # per item: the largest GPU memory torch held while it ran (GiB, torch.cuda.max_memory_allocated)
 MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELINE,
               "diffusers": diffusers.__version__, "diffusers_pin": DIFFUSERS_PIN,
               "licences": LICENCES, "gpu": gpu.name, "vram_gib": round(VRAM_GIB, 1),
@@ -341,16 +372,16 @@ MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELIN
               "text_encoder_precision": "bf16", "vae_decode": "float32",
               "offload": "enable_model_cpu_offload", "output_size": "source size (LANCZOS)",
               "torch": torch.__version__, "cuda": torch.version.cuda,
-              "seconds_per_image": SECONDS, "peak_vram_gib": PEAK_VRAM}
-CANVAS_ITEMS = {}   # per canvas item: the letterbox trim, the band box and the seam score (manifest model)
-if inpaint is not None:
+              "seconds_per_image": SECONDS, "peak_vram_gib": PEAK_VRAM, "model_load_s": MODEL_LOAD_S}
+if RESUMED:
+    MODEL_INFO["resumed_items"] = RESUMED
+if any(i.get("canvas") or i.get("mask") for i in JOB["items"]):   # what the masked inpaint pipeline made
     MODEL_INFO["canvas_pipeline"] = INPAINT_PIPELINE
     MODEL_INFO["canvas_output"] = ("canvas items: letterbox-trimmed source scaled to the canvas width and centred; "
                                    "masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at "
                                    "about one megapixel, resized to the canvas; source pixels pasted back over the "
                                    "band (feather_px); prompt embedded in the 2511 Edit Plus format")
     MODEL_INFO["canvas_items"] = CANVAS_ITEMS
-MASK_ITEMS = {}   # per mask item: its boxes, grow, feather and the share of pixels that changed (manifest model)
 if any(i.get("mask") for i in JOB["items"]):
     MODEL_INFO["mask_pipeline"] = INPAINT_PIPELINE
     MODEL_INFO["mask_output"] = ("mask items: source and repaint mask (the boxes grown by grow px) resized to about one "
@@ -358,9 +389,8 @@ if any(i.get("mask") for i in JOB["items"]):
                                  "the source and refs, true CFG); decoded, resized back to the source size; the model "
                                  "pasted inside the grown boxes over the source with a feather px ramp outside them")
     MODEL_INFO["mask_items"] = MASK_ITEMS
-EXPECTED = [i["key"] + ".png" for i in JOB["items"]]
-last = 0.0  # seconds the previous candidate took; the next starts only if it fits (R25)
-for item in JOB["items"]:
+last = last_item_seconds()  # seconds the latest candidate took (an earlier session's on a resume); the next starts only if it fits (R25)
+for item in todo:
     if not may_start(last):
         break
     started = time.time()
@@ -418,6 +448,13 @@ for item in JOB["items"]:
     last = time.time() - started
     SECONDS[item["key"]] = round(last, 1)
     PEAK_VRAM[item["key"]] = round(torch.cuda.max_memory_allocated() / 2 ** 30, 2)
+    _facts = {"made_with": MADE_WITH, "gpu": gpu.name, "seconds": SECONDS[item["key"]],
+              "peak_vram_gib": PEAK_VRAM[item["key"]]}
+    if item["key"] in CANVAS_ITEMS:
+        _facts["canvas"] = CANVAS_ITEMS[item["key"]]
+    if item["key"] in MASK_ITEMS:
+        _facts["mask"] = MASK_ITEMS[item["key"]]
+    record_item(item["key"], item["key"] + ".png", item_s=last, facts=_facts)   # the journal line a resume trusts
     print("wrote", item["key"], "%dx%d" % final.size, "(model %dx%d, %d steps)" % (width, height, item["steps"]),
           "in %.1f s per image" % last)
 if SECONDS:

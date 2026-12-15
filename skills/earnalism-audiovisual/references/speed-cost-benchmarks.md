@@ -77,7 +77,7 @@ the **same** items, seeds, GPU model and library versions, with one thing change
 | Metric | How it is read | Recorded by code today |
 |---|---|---|
 | Seconds per candidate | `manifest.json` `model.seconds_per_image`, per key | yes |
-| Model load time | wall time from the model cell's start to the first item, read from the notebook's cell output | no (read by hand) |
+| Model load time | edit and retouch notebooks built from 15 Dec 2026: `manifest.json` `model.model_load_s` (this session's load, with any download of the weights; no GPU run has recorded one yet). Other kinds and older notebooks: wall time from the model cell's start to the first item, read by hand from the cell output | edit and retouch only |
 | Peak VRAM | `manifest.json` `model.peak_vram_gib`, per key (`torch.cuda.max_memory_allocated`, so torch's own allocations only) | only by an edit notebook built from the current template; the queued batch's notebooks were built before that and do not (section 3, note) |
 | GPU, precision, library versions | `manifest.json` `gpu`, `model.transformer_precision`, `model.diffusers`, `packages` | yes |
 | Out-of-mask equality | `review/import-check-<job>.json`, `mask_outside` must pass for every candidate (added 15 Dec 2026) | yes |

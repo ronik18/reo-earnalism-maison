@@ -120,12 +120,14 @@ Flagship, `--candidates 3` on the named keys and `1280x704`. reference-v1 refuse
 - **The clock.** A session writes `sessions.jsonl`; a later session's hard stop is shortened by the seconds earlier
   sessions used, and an item starts only if the time left covers the last item's duration (`may_start`). A job never
   runs past its reserved seconds, across any number of sessions.
-- **Per-item resume exists for:** narration, stills, music and sheets (`progress.jsonl`: a finished item whose file is
-  present with its logged sha256 is skipped) and film clips (`done.json`).
-- **Per-item resume does not exist for edit and retouch jobs.** Their cells call only `may_start`. A second "Run all"
-  on a cut-off edit job starts again at the first item, inside the seconds the job has left; items already written are
-  generated and written again. The notebook's introduction and the batch prompt now say so for these two kinds (they
-  used to promise that finished items are kept). Plan an edit leg to finish in one session.
+- **Per-item resume exists for:** narration, stills, music, sheets, edit and retouch (`progress.jsonl`: a finished item
+  whose file is present with its logged sha256 is skipped) and film clips (`done.json`).
+- **Edit and retouch resume (15 Dec 2026). IMPLEMENTED — VALIDATION PENDING on a GPU.** A notebook built from that
+  date journals every finished candidate; a second "Run all" makes only the rest (section 7). It is proven by running
+  the built cells against stand-ins for the model (`tests/test_edit_resume.py`), not yet by a cut-off session on a GPU.
+  **Notebooks built earlier have no resume**: they start again at the first item, and their introduction says so only
+  if they were built on 15 Dec (older ones wrongly say "finished items are kept"). A Drive-less run keeps its journal
+  on the VM's own disk, so its resume helps only while that VM lives.
 - **Weights.** A Colab notebook sets no cache directory: weights download to the VM's own disk and are gone when the
   runtime ends. A batch notebook keeps one runtime, so a model downloaded for its first job is on disk for the next,
   but each job loads it again in a fresh namespace. Nothing is cached in Drive. (Modal and RunPod keep a volume cache;
@@ -335,12 +337,38 @@ is no git checkout. A build from changed code is recorded as `dirty`, not refuse
 tree with uncommitted work, and a refusal would stop them. The notebook does not carry the field, so its hash is the same
 whatever the commit. Jobs built before that date have no `built_from`.
 
-## 7. PROPOSED (not implemented)
+## 7. Edit and retouch: per-item resume and the model load seconds (15 Dec 2026)
+
+**Status: IMPLEMENTED — VALIDATION PENDING on a GPU.** The built cells run end to end against stand-ins for torch,
+diffusers and transformers (`tests/test_edit_resume.py`: 13 tests). No cut-off session on a real GPU has exercised them,
+and no real `model_load_s` has been recorded yet.
+
+- **The journal.** Each finished candidate gets one `progress.jsonl` line: its file's sha256, the inputs' sha256, its
+  seconds, and `facts` (how it was made and what the manifest says of it). `record_item(..., facts=...)` writes the line
+  and `journal_facts` reads it back; both are in the clock cell every notebook shares.
+- **What a resumed session keeps.** A candidate whose file still has its logged sha256 AND was made with this session's
+  model revision and, for an edit, transformer precision. Anything else is deleted and made again. One manifest names
+  one revision and one precision, and import reads the precision to refuse a quantized reference fix, so a session on
+  a smaller card never slips a quantized candidate into a bf16 manifest (or the reverse).
+- **Retouch masks.** A mask is journaled like a candidate and kept when its file and mask revision match; the mask model
+  is not loaded when every mask is kept. A mask that has to be made again takes its candidates with it, because a
+  candidate is its source outside its own mask.
+- **The manifest stays whole.** A kept candidate's seconds, peak memory and mask or canvas facts come back from its
+  journal line. `model.resumed_items` names each kept candidate with the GPU that made it: its seconds and peak memory
+  are that session's, which may be another card than `model.gpu`.
+- **No needless load.** With nothing left to make, the model is not loaded and the manifest is written from the journal.
+- **`model.model_load_s`.** The seconds from the first `from_pretrained` to the pipelines being ready, in the session
+  that wrote the manifest. It includes any download of the weights in that session, so a first session on a fresh VM
+  reads much higher than a later one on the same VM. `null` when that session loaded nothing. Edit and retouch only:
+  sheets, stills, narration, music and film clips do not record it.
+- **A masked edit that leaked** (pixels changed outside its mask) is still never written, so it is never journaled and
+  a resumed session tries it again.
+
+## 8. PROPOSED (not implemented)
 
 | Proposal | Why it is not there | What it needs |
 |---|---|---|
-| Per-item resume for edit and retouch jobs. PROPOSED (not implemented) | The edit cell never calls `resume_done` or `record_item` | The same journal the stills cell uses, and a test that a second run skips a finished item |
+| Model load seconds for sheets, stills, narration, music and film clips. PROPOSED (not implemented) | Only the edit and retouch cells time the load | The same two lines in each cell, and a stand-in run of that cell |
 | A profile flag or profile file. PROPOSED (not implemented) | Profiles are names in this page only | An owner decision that the three names are worth fixing in code |
-| Recording model load time. PROPOSED (not implemented) | No notebook times the load | One timestamp pair in the manifest's `model` block |
 | A Drive weight cache for Colab. PROPOSED (not implemented) | Weights are downloaded every runtime | A measured saving against Drive read speed; BENCHMARK-FIRST (not measured) |
 | A reduced-step preview. PROPOSED (not implemented) | `steps` can be lowered to 8, but its effect on gate pass rate is not measured | The benchmark in speed and cost benchmarks; BENCHMARK-FIRST (not measured) |

@@ -2,7 +2,7 @@
 # Both exact revisions are resolved now and recorded; the licence preflight already ran.
 if RUN is not True:
     raise RuntimeError("RUN is False; set RUN = True in the first cell to run this job")
-import os, gc, hashlib, io, math, subprocess, sys, zipfile
+import os, gc, hashlib, io, math, subprocess, sys, time, zipfile
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers", "transformers",
                 "accelerate", "safetensors"], check=True)
@@ -64,47 +64,101 @@ with zipfile.ZipFile(INPUT_ZIP) as z:
                 raise RuntimeError("source still sha256 mismatch: " + item["source"])
             SOURCES[item["source"]] = Image.open(io.BytesIO(data)).convert("RGB")
 
-# Phase 1: masks (CLIPSeg alone on the GPU), one per still, written as <key>--mask.png for review.
-processor = CLIPSegProcessor.from_pretrained(MASK_REPO, revision=mask_revision)
-segmenter = CLIPSegForImageSegmentation.from_pretrained(MASK_REPO, revision=mask_revision).to("cuda")
-MASKS, empty = {}, []
-with torch.no_grad():
-    for item in JOB["items"]:
-        if item["base"] in MASKS:
-            continue
-        img = SOURCES[item["source"]]
-        finds = [r["find"] for r in item["regions"]]
-        inputs = processor(text=finds, images=[img] * len(finds), padding="max_length",
-                           return_tensors="pt").to("cuda")
-        logits = segmenter(**inputs).logits
-        if logits.dim() == 2:
-            logits = logits.unsqueeze(0)
-        soft = []
-        for find, prob in zip(finds, torch.sigmoid(logits).float().cpu()):
-            m = Image.fromarray((prob.numpy() * 255).astype("uint8"), "L").resize(img.size, Image.BILINEAR)
-            if max(m.getdata()) < int(round(MASK["threshold"] * 255)):
-                empty.append(item["base"] + ": " + find)
-            soft.append(m)
-        mask = union_mask(soft, MASK["threshold"], MASK["dilate_px"], MASK["feather_px"])
-        mask.save(OUT_DIR / (item["base"] + "--mask.png"))
-        MASKS[item["base"]] = mask
-print("masks:", len(MASKS), "; regions found nothing:", empty or "none")
-del segmenter, processor
-gc.collect()
-torch.cuda.empty_cache()
+# Resume (R25): what an earlier session of this job finished stays. A mask is kept when its file is there with the sha256
+# its progress line logged for these inputs and it came from this session's mask revision; a candidate is kept when its
+# file is logged the same way, it was made with this session's two revisions, and its mask was kept (a candidate is
+# its source outside ITS mask, so a mask made again takes its candidates with it).
+MASK_FILES = {i["base"]: i["base"] + "--mask.png" for i in JOB["items"]}
+MASK_DONE = resume_done(sorted(set(MASK_FILES.values())))
+MASK_FACTS = journal_facts(MASK_DONE)
+for _name in sorted(MASK_DONE):
+    if MASK_FACTS[_name].get("mask_revision") != mask_revision:
+        (OUT_DIR / _name).unlink()
+        MASK_DONE.discard(_name)
+        print("redo", _name, "(another mask revision)")
 
-# Phase 2: SDXL inpainting at the source resolution (padded to multiples of 8, cropped back).
-from diffusers import StableDiffusionXLInpaintPipeline
-pipe = StableDiffusionXLInpaintPipeline.from_pretrained(
-    MODEL_REPO, revision=revision, torch_dtype=torch.float16, variant="fp16").to("cuda")
-pipe.set_progress_bar_config(disable=True)
+# Phase 1: masks (CLIPSeg alone on the GPU), one per still, written as <key>--mask.png for review.
+MASKS, empty = {}, []
+for _base, _name in sorted(MASK_FILES.items()):
+    if _name in MASK_DONE:
+        MASKS[_base] = Image.open(OUT_DIR / _name).convert("L")
+        empty += MASK_FACTS[_name].get("empty", [])
+if len(MASKS) < len(MASK_FILES):
+    processor = CLIPSegProcessor.from_pretrained(MASK_REPO, revision=mask_revision)
+    segmenter = CLIPSegForImageSegmentation.from_pretrained(MASK_REPO, revision=mask_revision).to("cuda")
+    with torch.no_grad():
+        for item in JOB["items"]:
+            if item["base"] in MASKS:
+                continue
+            img = SOURCES[item["source"]]
+            finds = [r["find"] for r in item["regions"]]
+            inputs = processor(text=finds, images=[img] * len(finds), padding="max_length",
+                               return_tensors="pt").to("cuda")
+            logits = segmenter(**inputs).logits
+            if logits.dim() == 2:
+                logits = logits.unsqueeze(0)
+            soft, found_nothing = [], []
+            for find, prob in zip(finds, torch.sigmoid(logits).float().cpu()):
+                m = Image.fromarray((prob.numpy() * 255).astype("uint8"), "L").resize(img.size, Image.BILINEAR)
+                if max(m.getdata()) < int(round(MASK["threshold"] * 255)):
+                    found_nothing.append(item["base"] + ": " + find)
+                soft.append(m)
+            mask = union_mask(soft, MASK["threshold"], MASK["dilate_px"], MASK["feather_px"])
+            mask.save(OUT_DIR / MASK_FILES[item["base"]])
+            record_item(item["base"] + "--mask", MASK_FILES[item["base"]],
+                        facts={"mask_revision": mask_revision, "empty": found_nothing})
+            MASKS[item["base"]] = Image.open(OUT_DIR / MASK_FILES[item["base"]]).convert("L")   # as a resume reads it
+            empty += found_nothing
+    del segmenter, processor
+    gc.collect()
+    torch.cuda.empty_cache()
+print("masks:", len(MASKS), "(%d kept from an earlier session)" % len(MASK_DONE), "; regions found nothing:",
+      empty or "none")
+
+MADE_WITH = {"revision": revision, "mask_revision": mask_revision}
+SECONDS = {}
+RESUMED = {}   # per candidate finished in an earlier session: the GPU that made it (its seconds are that session's)
+DONE = resume_done([i["key"] + ".png" for i in JOB["items"]])
+_facts_of = journal_facts(DONE)
+for item in JOB["items"]:
+    _name = item["key"] + ".png"
+    if _name not in DONE:
+        continue
+    _facts = _facts_of[_name]
+    if _facts.get("made_with") != MADE_WITH or MASK_FILES[item["base"]] not in MASK_DONE:
+        (OUT_DIR / _name).unlink()
+        DONE.discard(_name)
+        print("redo", _name, "(made with other revisions, or its mask was made again)")
+        continue
+    RESUMED[item["key"]] = _facts.get("gpu")
+    if "seconds" in _facts:
+        SECONDS[item["key"]] = _facts["seconds"]
+todo = [i for i in JOB["items"] if i["key"] + ".png" not in DONE]
+print(len(DONE), "candidates already done;", len(todo), "to make")
+
+# Phase 2: SDXL inpainting at the source resolution (padded to multiples of 8, cropped back). The model loads only when
+# something is left to make. MODEL_LOAD_S: the seconds its from_pretrained and move to the GPU took in THIS session, with
+# any download of the weights (None: nothing was loaded).
+MODEL_LOAD_S = None
+pipe = None
+if todo:
+    from diffusers import StableDiffusionXLInpaintPipeline
+    _load_started = time.time()
+    pipe = StableDiffusionXLInpaintPipeline.from_pretrained(
+        MODEL_REPO, revision=revision, torch_dtype=torch.float16, variant="fp16").to("cuda")
+    pipe.set_progress_bar_config(disable=True)
+    MODEL_LOAD_S = round(time.time() - _load_started, 1)
+    print("model loaded in %.1f s (with any download of the weights in this session)" % MODEL_LOAD_S)
 MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "mask_repo": MASK_REPO,
               "mask_revision": mask_revision, "licences": LICENCES, "steps": STEPS,
               "guidance": GUIDANCE, "mask": MASK, "gpu": gpu.name, "precision": "fp16",
-              "empty_regions": empty, "outside_mask": "source pixels, unchanged"}
+              "empty_regions": empty, "outside_mask": "source pixels, unchanged",
+              "seconds_per_image": SECONDS, "model_load_s": MODEL_LOAD_S}
+if RESUMED:
+    MODEL_INFO["resumed_items"] = RESUMED
 EXPECTED = [i["key"] + ".png" for i in JOB["items"]] + [m + ".png" for m in JOB["masks"]]
-last = 0.0  # seconds the previous candidate took; the next starts only if it fits (R25)
-for item in JOB["items"]:
+last = last_item_seconds()  # seconds the latest candidate took (an earlier session's on a resume); the next starts only if it fits (R25)
+for item in todo:
     if not may_start(last):
         break
     started = time.time()
@@ -121,4 +175,7 @@ for item in JOB["items"]:
                    generator=gen).images[0]
     composite(src, out, mask).save(OUT_DIR / (item["key"] + ".png"))
     last = time.time() - started
+    SECONDS[item["key"]] = round(last, 1)
+    record_item(item["key"], item["key"] + ".png", item_s=last,
+                facts={"made_with": MADE_WITH, "gpu": gpu.name, "seconds": SECONDS[item["key"]]})
     print("wrote", item["key"], "in %.1f s" % last)

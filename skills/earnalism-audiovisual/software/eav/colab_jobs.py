@@ -581,17 +581,30 @@ def resume_done(names):
     return done
 
 
-def record_item(key, name, item_s=None, segments_s=None):
+def record_item(key, name, item_s=None, segments_s=None, facts=None):
     # item_s: the seconds this item (or its batch) took; a resumed session starts from it.
     # segments_s: a joined multi-voice unit's seconds per segment (the manifest reports them)
+    # facts: what the manifest says of this item (how it was made, its measurements); a resumed session reads
+    # them back with journal_facts, in the same line as the file's sha256
     digest = hashlib.sha256((OUT_DIR / name).read_bytes()).hexdigest()
     row = {"key": key, "file": name, "sha256": digest, "zip": INPUT_ZIP_SHA256}
     if isinstance(item_s, (int, float)) and not isinstance(item_s, bool) and item_s >= 0:
         row["item_s"] = round(item_s, 1)
     if segments_s is not None:
         row["segments_s"] = [round(float(x), 3) for x in segments_s]
+    if isinstance(facts, dict) and facts:
+        row["facts"] = facts
     _append("progress.jsonl", row)
     note_session()
+
+
+def journal_facts(names):
+    # file -> the facts of its latest progress line written for THIS inputs.zip ({} for a line without any)
+    found = {}
+    for row in _rows("progress.jsonl"):
+        if row.get("zip") == INPUT_ZIP_SHA256 and row.get("file") in names:
+            found[row["file"]] = row["facts"] if isinstance(row.get("facts"), dict) else {}
+    return found
 
 
 def last_item_seconds():
@@ -935,12 +948,6 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
              f"cannot be imported.\n\n**Disconnected?** Run all again: finished items are kept "
              f"(`progress.jsonl`, checked by sha256) and the run continues where it stopped, "
              f"within the same reserved time (`sessions.jsonl` counts what earlier runs used).\n")
-    if kind in ("edit", "retouch"):   # these cells keep no per-item journal: the sentence above would be false
-        intro = intro.replace(
-            "**Disconnected?** Run all again: finished items are kept (`progress.jsonl`, checked by sha256) and the "
-            "run continues where it stopped, within the same reserved time",
-            f"**Disconnected?** Run all again: {'an' if kind == 'edit' else 'a'} {kind} job has no per-item resume, "
-            "so it starts again at its first item and writes every item again, within the same reserved time")
     if cpu:
         intro = (f"# Earnalism {kind} job `{job_id}`\n\n**Prepared, not run. CPU runtime only (no GPU).** Input zip "
                  f"SHA256 `{zip_sha}`. Before running: Runtime -> Change runtime type -> CPU (the standard runtime), "
