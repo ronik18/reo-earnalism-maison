@@ -465238,6 +465238,1392 @@
       },
       "path": "jobs/sheets-thakurda-redo-20261215-l4of4/sheets.ipynb",
       "sha256": "50197415bf9a5abe2aab9d469585a63d119fd9076ca0510e118fbc40abb9fbb3"
+    },
+    {
+      "bytes": 1532848,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-deputy-default--c1.png",
+      "sha256": "526ae036147fd02c619a36b6edce06f1d683d086fd94878e6025a9acd2b12f98"
+    },
+    {
+      "bytes": 1566416,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-deputy-default--c2.png",
+      "sha256": "0dc5ebb7830f1767cacd4550e2ee90cc28f9372c0f23010fff8f4663f112c455"
+    },
+    {
+      "bytes": 1540966,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-deputy-default--c3.png",
+      "sha256": "67346f7c077d72662cd780502524b999422c0be7a4fac7264928eef208d77c9d"
+    },
+    {
+      "bytes": 1487683,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-father-default--c1.png",
+      "sha256": "37c61c3f3abd4923339c97b5d61bf68ebe7501998525f54cd0fe47405a2dccce"
+    },
+    {
+      "bytes": 1519977,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-father-default--c2.png",
+      "sha256": "bc18bfc52ae0542102d82464859ff7743ee8605d443ec5d3359dcd8d1b28ad1e"
+    },
+    {
+      "bytes": 1463984,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-father-default--c3.png",
+      "sha256": "847b38a7cde1150c01261993f60700f2a2abb76eeadb8ca9381309c5f220e98a"
+    },
+    {
+      "bytes": 1543077,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-narrator-default--c1.png",
+      "sha256": "7bbc2baf972d4e9926cf6b8694c8fe339c5774a115644bc71f29fe14bf6f9d58"
+    },
+    {
+      "bytes": 1531038,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-narrator-default--c2.png",
+      "sha256": "21523bfdc024d525c040553496566a412d4f0c4ac5fc74543fe8207c42acae29"
+    },
+    {
+      "bytes": 1522654,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-narrator-default--c3.png",
+      "sha256": "97eafd032a9d0f20f7dc25823158abcbb94c491c2fca677e6ea968b8bc286225"
+    },
+    {
+      "bytes": 1667062,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-neighbours-default--c1.png",
+      "sha256": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2"
+    },
+    {
+      "bytes": 1621232,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-neighbours-default--c2.png",
+      "sha256": "ba4a46d2e6eba7f94b907bf4d9df11b26a317d0a5adcf56c668a3cb4ad47c081"
+    },
+    {
+      "bytes": 1661854,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-neighbours-default--c3.png",
+      "sha256": "0f31bf7b4afb26fc4b95b95574b449b0b8a116471cd9d353e9fc0c2fa337487b"
+    },
+    {
+      "bytes": 1554392,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-chaprasi-default--c1": 79.5,
+            "anchor-chaprasi-default--c2": 79.6,
+            "anchor-chaprasi-default--c3": 79.6,
+            "anchor-nayanjorbabus-default--c1": 79.6,
+            "anchor-nayanjorbabus-default--c2": 79.6,
+            "anchor-nayanjorbabus-default--c3": 79.6,
+            "anchor-suppliants-default--c1": 79.4,
+            "anchor-suppliants-default--c2": 79.5,
+            "anchor-suppliants-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-chaprasi-default--c1.png",
+      "sha256": "ae36e39501f18e84d1df9e805cc56484c69f7e1e77ccd6695ad1b726b99827f5"
+    },
+    {
+      "bytes": 1566335,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-chaprasi-default--c1": 79.5,
+            "anchor-chaprasi-default--c2": 79.6,
+            "anchor-chaprasi-default--c3": 79.6,
+            "anchor-nayanjorbabus-default--c1": 79.6,
+            "anchor-nayanjorbabus-default--c2": 79.6,
+            "anchor-nayanjorbabus-default--c3": 79.6,
+            "anchor-suppliants-default--c1": 79.4,
+            "anchor-suppliants-default--c2": 79.5,
+            "anchor-suppliants-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-chaprasi-default--c2.png",
+      "sha256": "cccdfd236493da2dde9cdbaba013f353d3b8a8ef28ac9ab3e4e0a5e6c49e75d6"
+    },
+    {
+      "bytes": 1587656,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-chaprasi-default--c1": 79.5,
+            "anchor-chaprasi-default--c2": 79.6,
+            "anchor-chaprasi-default--c3": 79.6,
+            "anchor-nayanjorbabus-default--c1": 79.6,
+            "anchor-nayanjorbabus-default--c2": 79.6,
+            "anchor-nayanjorbabus-default--c3": 79.6,
+            "anchor-suppliants-default--c1": 79.4,
+            "anchor-suppliants-default--c2": 79.5,
+            "anchor-suppliants-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-chaprasi-default--c3.png",
+      "sha256": "a99cfbdb25e455ba560ce4094968e5fb50122de5d8cceffb59e755ff28b9c7c0"
+    },
+    {
+      "bytes": 1747507,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-chaprasi-default--c1": 79.5,
+            "anchor-chaprasi-default--c2": 79.6,
+            "anchor-chaprasi-default--c3": 79.6,
+            "anchor-nayanjorbabus-default--c1": 79.6,
+            "anchor-nayanjorbabus-default--c2": 79.6,
+            "anchor-nayanjorbabus-default--c3": 79.6,
+            "anchor-suppliants-default--c1": 79.4,
+            "anchor-suppliants-default--c2": 79.5,
+            "anchor-suppliants-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-nayanjorbabus-default--c1.png",
+      "sha256": "8a1db4d2bbf51ad28ad67433e0ff427cdcbc79e625a2480ea9d79904f129123c"
+    },
+    {
+      "bytes": 1743407,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-chaprasi-default--c1": 79.5,
+            "anchor-chaprasi-default--c2": 79.6,
+            "anchor-chaprasi-default--c3": 79.6,
+            "anchor-nayanjorbabus-default--c1": 79.6,
+            "anchor-nayanjorbabus-default--c2": 79.6,
+            "anchor-nayanjorbabus-default--c3": 79.6,
+            "anchor-suppliants-default--c1": 79.4,
+            "anchor-suppliants-default--c2": 79.5,
+            "anchor-suppliants-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-nayanjorbabus-default--c2.png",
+      "sha256": "8812eb13dae0ff67e83e4fbea646e1143dd17728812d8c8384eca7a920086514"
+    },
+    {
+      "bytes": 1788123,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-chaprasi-default--c1": 79.5,
+            "anchor-chaprasi-default--c2": 79.6,
+            "anchor-chaprasi-default--c3": 79.6,
+            "anchor-nayanjorbabus-default--c1": 79.6,
+            "anchor-nayanjorbabus-default--c2": 79.6,
+            "anchor-nayanjorbabus-default--c3": 79.6,
+            "anchor-suppliants-default--c1": 79.4,
+            "anchor-suppliants-default--c2": 79.5,
+            "anchor-suppliants-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-nayanjorbabus-default--c3.png",
+      "sha256": "595507200799d4f66eba7865b00c13da1258153238e3bc447bf0693a760c2ef0"
+    },
+    {
+      "bytes": 1589409,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-chaprasi-default--c1": 79.5,
+            "anchor-chaprasi-default--c2": 79.6,
+            "anchor-chaprasi-default--c3": 79.6,
+            "anchor-nayanjorbabus-default--c1": 79.6,
+            "anchor-nayanjorbabus-default--c2": 79.6,
+            "anchor-nayanjorbabus-default--c3": 79.6,
+            "anchor-suppliants-default--c1": 79.4,
+            "anchor-suppliants-default--c2": 79.5,
+            "anchor-suppliants-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-suppliants-default--c1.png",
+      "sha256": "317e85267fae3d455c437bbbe5c2fc61cb2e390cf46eb529bad312ce7a2a0194"
+    },
+    {
+      "bytes": 1547414,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-chaprasi-default--c1": 79.5,
+            "anchor-chaprasi-default--c2": 79.6,
+            "anchor-chaprasi-default--c3": 79.6,
+            "anchor-nayanjorbabus-default--c1": 79.6,
+            "anchor-nayanjorbabus-default--c2": 79.6,
+            "anchor-nayanjorbabus-default--c3": 79.6,
+            "anchor-suppliants-default--c1": 79.4,
+            "anchor-suppliants-default--c2": 79.5,
+            "anchor-suppliants-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-suppliants-default--c2.png",
+      "sha256": "7ffee2051325097c806763b02e194cad515f767be3114f29eef9461f521955eb"
+    },
+    {
+      "bytes": 1550213,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-chaprasi-default--c1": 79.5,
+            "anchor-chaprasi-default--c2": 79.6,
+            "anchor-chaprasi-default--c3": 79.6,
+            "anchor-nayanjorbabus-default--c1": 79.6,
+            "anchor-nayanjorbabus-default--c2": 79.6,
+            "anchor-nayanjorbabus-default--c3": 79.6,
+            "anchor-suppliants-default--c1": 79.4,
+            "anchor-suppliants-default--c2": 79.5,
+            "anchor-suppliants-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-suppliants-default--c3.png",
+      "sha256": "80332a91c3908f49e94510aaee7957afb4077532a7127311bfd9c451f32d81b7"
+    },
+    {
+      "bytes": 1626784,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 79.7,
+            "plate-narrator-house-day--c2": 79.8,
+            "plate-narrator-house-day--c3": 79.8,
+            "plate-nayanjor-glory-night--c1": 79.7,
+            "plate-nayanjor-glory-night--c2": 79.8,
+            "plate-nayanjor-glory-night--c3": 79.7,
+            "plate-nayanjor-ruin-day--c1": 79.8,
+            "plate-nayanjor-ruin-day--c2": 79.8,
+            "plate-nayanjor-ruin-day--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-narrator-house-day--c1.png",
+      "sha256": "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a"
+    },
+    {
+      "bytes": 1622473,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 79.7,
+            "plate-narrator-house-day--c2": 79.8,
+            "plate-narrator-house-day--c3": 79.8,
+            "plate-nayanjor-glory-night--c1": 79.7,
+            "plate-nayanjor-glory-night--c2": 79.8,
+            "plate-nayanjor-glory-night--c3": 79.7,
+            "plate-nayanjor-ruin-day--c1": 79.8,
+            "plate-nayanjor-ruin-day--c2": 79.8,
+            "plate-nayanjor-ruin-day--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-narrator-house-day--c2.png",
+      "sha256": "f40407704577e6d9b89ea7f7c30e2a84cd3c6ad5270127bb59839e14d383e9d7"
+    },
+    {
+      "bytes": 1638809,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 79.7,
+            "plate-narrator-house-day--c2": 79.8,
+            "plate-narrator-house-day--c3": 79.8,
+            "plate-nayanjor-glory-night--c1": 79.7,
+            "plate-nayanjor-glory-night--c2": 79.8,
+            "plate-nayanjor-glory-night--c3": 79.7,
+            "plate-nayanjor-ruin-day--c1": 79.8,
+            "plate-nayanjor-ruin-day--c2": 79.8,
+            "plate-nayanjor-ruin-day--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-narrator-house-day--c3.png",
+      "sha256": "5e59e9530939f5721e2301f5c2503995500148df7c66565a16315187903e4ca7"
+    },
+    {
+      "bytes": 1908324,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 79.7,
+            "plate-narrator-house-day--c2": 79.8,
+            "plate-narrator-house-day--c3": 79.8,
+            "plate-nayanjor-glory-night--c1": 79.7,
+            "plate-nayanjor-glory-night--c2": 79.8,
+            "plate-nayanjor-glory-night--c3": 79.7,
+            "plate-nayanjor-ruin-day--c1": 79.8,
+            "plate-nayanjor-ruin-day--c2": 79.8,
+            "plate-nayanjor-ruin-day--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-glory-night--c1.png",
+      "sha256": "b164af647f0cf5678b55e59499ad3117e8a73577dccdd3f7a9711d09b5fa0a4b"
+    },
+    {
+      "bytes": 1957027,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 79.7,
+            "plate-narrator-house-day--c2": 79.8,
+            "plate-narrator-house-day--c3": 79.8,
+            "plate-nayanjor-glory-night--c1": 79.7,
+            "plate-nayanjor-glory-night--c2": 79.8,
+            "plate-nayanjor-glory-night--c3": 79.7,
+            "plate-nayanjor-ruin-day--c1": 79.8,
+            "plate-nayanjor-ruin-day--c2": 79.8,
+            "plate-nayanjor-ruin-day--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-glory-night--c2.png",
+      "sha256": "07dc27671ada31b47475f2c18d1dc8975c92dab8ef7e1fb94cc79f105abb05a0"
+    },
+    {
+      "bytes": 1935299,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 79.7,
+            "plate-narrator-house-day--c2": 79.8,
+            "plate-narrator-house-day--c3": 79.8,
+            "plate-nayanjor-glory-night--c1": 79.7,
+            "plate-nayanjor-glory-night--c2": 79.8,
+            "plate-nayanjor-glory-night--c3": 79.7,
+            "plate-nayanjor-ruin-day--c1": 79.8,
+            "plate-nayanjor-ruin-day--c2": 79.8,
+            "plate-nayanjor-ruin-day--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-glory-night--c3.png",
+      "sha256": "f734c8edd98882ba56ca2161ee706a81ffd59cc5e25125ac7badad770c43e0f2"
+    },
+    {
+      "bytes": 1873658,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 79.7,
+            "plate-narrator-house-day--c2": 79.8,
+            "plate-narrator-house-day--c3": 79.8,
+            "plate-nayanjor-glory-night--c1": 79.7,
+            "plate-nayanjor-glory-night--c2": 79.8,
+            "plate-nayanjor-glory-night--c3": 79.7,
+            "plate-nayanjor-ruin-day--c1": 79.8,
+            "plate-nayanjor-ruin-day--c2": 79.8,
+            "plate-nayanjor-ruin-day--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day--c1.png",
+      "sha256": "bd61c0af2310a2a97d7e7857ecc87d30a6cf57baf06cf4a2199a45f5f801e2c0"
+    },
+    {
+      "bytes": 1886041,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 79.7,
+            "plate-narrator-house-day--c2": 79.8,
+            "plate-narrator-house-day--c3": 79.8,
+            "plate-nayanjor-glory-night--c1": 79.7,
+            "plate-nayanjor-glory-night--c2": 79.8,
+            "plate-nayanjor-glory-night--c3": 79.7,
+            "plate-nayanjor-ruin-day--c1": 79.8,
+            "plate-nayanjor-ruin-day--c2": 79.8,
+            "plate-nayanjor-ruin-day--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day--c2.png",
+      "sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6"
+    },
+    {
+      "bytes": 1856898,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 79.7,
+            "plate-narrator-house-day--c2": 79.8,
+            "plate-narrator-house-day--c3": 79.8,
+            "plate-nayanjor-glory-night--c1": 79.7,
+            "plate-nayanjor-glory-night--c2": 79.8,
+            "plate-nayanjor-glory-night--c3": 79.7,
+            "plate-nayanjor-ruin-day--c1": 79.8,
+            "plate-nayanjor-ruin-day--c2": 79.8,
+            "plate-nayanjor-ruin-day--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day--c3.png",
+      "sha256": "9ff938028cf1c1a8c733d53d88939ab0f36bdeb62e3280651f0bd4c06762ea35"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -511066,6 +512452,249 @@
         "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l4of4/outputs.tar"
       },
       "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T06:54:14.966589+00:00",
+      "detail": {
+        "actual_units": 3.9,
+        "files": [
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-deputy-default--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-deputy-default--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-deputy-default--c3.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-father-default--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-father-default--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-father-default--c3.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-narrator-default--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-narrator-default--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-narrator-default--c3.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-neighbours-default--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-neighbours-default--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-neighbours-default--c3.png"
+        ],
+        "input_zip_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-deputy-default--c1": 79.7,
+            "anchor-deputy-default--c2": 79.8,
+            "anchor-deputy-default--c3": 79.2,
+            "anchor-father-default--c1": 79.3,
+            "anchor-father-default--c2": 79.6,
+            "anchor-father-default--c3": 79.6,
+            "anchor-narrator-default--c1": 83.4,
+            "anchor-narrator-default--c2": 79.5,
+            "anchor-narrator-default--c3": 79.6,
+            "anchor-neighbours-default--c1": 79.6,
+            "anchor-neighbours-default--c2": 79.5,
+            "anchor-neighbours-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T06:54:15.525159+00:00",
+      "detail": {
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "members": [
+          "anchor-deputy-default--c1.png",
+          "anchor-deputy-default--c2.png",
+          "anchor-deputy-default--c3.png",
+          "anchor-father-default--c1.png",
+          "anchor-father-default--c2.png",
+          "anchor-father-default--c3.png",
+          "anchor-narrator-default--c1.png",
+          "anchor-narrator-default--c2.png",
+          "anchor-narrator-default--c3.png",
+          "anchor-neighbours-default--c1.png",
+          "anchor-neighbours-default--c2.png",
+          "anchor-neighbours-default--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l1of4/outputs.tar",
+        "outputs_tar_sha256": "b54f637c29156891038620dc5bdee8fdfbf63db528ec25b9596a185e2676d0b1"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T06:54:22.694252+00:00",
+      "detail": {
+        "actual_units": 2.46,
+        "files": [
+          "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-chaprasi-default--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-chaprasi-default--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-chaprasi-default--c3.png",
+          "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-nayanjorbabus-default--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-nayanjorbabus-default--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-nayanjorbabus-default--c3.png",
+          "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-suppliants-default--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-suppliants-default--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l2of4/anchor-suppliants-default--c3.png"
+        ],
+        "input_zip_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-chaprasi-default--c1": 79.5,
+            "anchor-chaprasi-default--c2": 79.6,
+            "anchor-chaprasi-default--c3": 79.6,
+            "anchor-nayanjorbabus-default--c1": 79.6,
+            "anchor-nayanjorbabus-default--c2": 79.6,
+            "anchor-nayanjorbabus-default--c3": 79.6,
+            "anchor-suppliants-default--c1": 79.4,
+            "anchor-suppliants-default--c2": 79.5,
+            "anchor-suppliants-default--c3": 79.5
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T06:54:23.385056+00:00",
+      "detail": {
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "members": [
+          "anchor-chaprasi-default--c1.png",
+          "anchor-chaprasi-default--c2.png",
+          "anchor-chaprasi-default--c3.png",
+          "anchor-nayanjorbabus-default--c1.png",
+          "anchor-nayanjorbabus-default--c2.png",
+          "anchor-nayanjorbabus-default--c3.png",
+          "anchor-suppliants-default--c1.png",
+          "anchor-suppliants-default--c2.png",
+          "anchor-suppliants-default--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l2of4/outputs.tar",
+        "outputs_tar_sha256": "48d0e899ce2779e21fa8890e1e388f820d34f8130297e5c09faa0b42485eec24"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T06:54:31.013286+00:00",
+      "detail": {
+        "actual_units": 2.7,
+        "files": [
+          "sheets/sheets-thakurda-redo-20261215-l4of4/plate-narrator-house-day--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l4of4/plate-narrator-house-day--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l4of4/plate-narrator-house-day--c3.png",
+          "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-glory-night--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-glory-night--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-glory-night--c3.png",
+          "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l4of4/plate-nayanjor-ruin-day--c3.png"
+        ],
+        "input_zip_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-narrator-house-day--c1": 79.7,
+            "plate-narrator-house-day--c2": 79.8,
+            "plate-narrator-house-day--c3": 79.8,
+            "plate-nayanjor-glory-night--c1": 79.7,
+            "plate-nayanjor-glory-night--c2": 79.8,
+            "plate-nayanjor-glory-night--c3": 79.7,
+            "plate-nayanjor-ruin-day--c1": 79.8,
+            "plate-nayanjor-ruin-day--c2": 79.8,
+            "plate-nayanjor-ruin-day--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T06:54:31.561838+00:00",
+      "detail": {
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "members": [
+          "manifest.json",
+          "plate-narrator-house-day--c1.png",
+          "plate-narrator-house-day--c2.png",
+          "plate-narrator-house-day--c3.png",
+          "plate-nayanjor-glory-night--c1.png",
+          "plate-nayanjor-glory-night--c2.png",
+          "plate-nayanjor-glory-night--c3.png",
+          "plate-nayanjor-ruin-day--c1.png",
+          "plate-nayanjor-ruin-day--c2.png",
+          "plate-nayanjor-ruin-day--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l4of4/outputs.tar",
+        "outputs_tar_sha256": "d79d618dd511dab27512581fcb94f1db1706aed75b0ce4d9342719e941d4db7c"
+      },
+      "result": "exchange_collected",
       "stage": "job"
     }
   ],
