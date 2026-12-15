@@ -4,7 +4,7 @@ standing delegation (references/autonomy.md), on what evidence, who reviewed it,
 
 usage: python3 decide.py --root TITLE_ROOT --kind KIND --what "..." --evidence "..." [--scene S] [--reviewer R]
                          [--owner-quote "..."] [--outcome "..."]
-KIND: job | pick | tooling | compute | plan | review | approve | breath_min | cut_at | hosted | outcome | other
+KIND: job | pick | tooling | compute | plan | review | approve | breath_min | cut_at | hosted | sketch | outcome | other
 KIND is free text and is not checked: these are the usual values. Prefer one of them to a new word (the log is read by kind).
 `--owner-quote` records an explicit owner instruction; without it the authority is the standing delegation. Add the
 `--outcome` of an earlier decision with a new line (kind "outcome", `--what` naming it): the log is append-only, and

@@ -23,10 +23,12 @@ SHEETS = "sheets-giant-1"
 SCENE = "f01s001"
 # the legacy edit build of tests/test_edit.py's fixture, hashed on HEAD before reference-v1 touched _edit_items;
 # notebook re-hashed 15 Dec 2026 for the masked-edit branch of edit_cell (reference fixes), and again the same day for
-# the cell's per-item peak VRAM and its own outside-the-mask count (review of the fixes); job.json and inputs unchanged
+# the cell's per-item peak VRAM and its own outside-the-mask count (review of the fixes), and once more that day for
+# the intro's "Disconnected?" sentence (an edit job has no per-item resume: the only cell that differs); job.json
+# and inputs unchanged
 LEGACY_GOLDEN = {"job_json": "165b0f1d4c72e9bd7ec025d152d01543b0191312686a81c7f3f8c8a040edc629",
                  "inputs_zip": "c70ffb4ea8a67555626484a62c1f4e62bb733cd400e47de3cd044c05b84a01a1",
-                 "notebook": "33189796d7d312a00b599506349429193bd06da4035b82611100fa8065f962c5"}
+                 "notebook": "ef68a1094e415f0da9facff43ca24b8190603f7203dd7b1980feab2a5e6d99b4"}
 
 
 # Lane L2's learned guards, copied verbatim from its eav/learnrules.py GUARDS (14 Dec 2026; this lane does not import
