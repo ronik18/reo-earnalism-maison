@@ -13,6 +13,9 @@
                     review: review/check-<job>.json, gate fails into learning/defects.jsonl
   fix-next          the next fix recipe action for a still's defect kind, round by round (at most 2, then the fallback),
                     each round logged in decisions.jsonl
+  mask-preview      before a masked edit job is staged: each masked source with the region the model may repaint left
+                    bright and outlined and everything else dimmed (review/mask-preview-<job>/), to be opened before
+                    any GPU time is spent (15 Dec 2026: a mask that sat on a wall beside the chin it was written for)
 
 `register(add, commands)` is called by eav/cli.py's LANE_MODULES hook: `add(name, **kw)` makes a subparser that already has
 --root and --ledger; each command function goes into `commands[name]`. A name another command holds already is refused:
@@ -149,6 +152,60 @@ def cmd_fix_next(args) -> int:
     return 0
 
 
+def cmd_mask_preview(args) -> int:
+    """Write one picture per masked source of a built edit job: the pixels the model may change (the boxes grown and
+    feathered, exactly the region the import check allows) at full brightness inside a magenta outline, the rest
+    dimmed. Reads the job's inputs.zip; changes nothing else. A mask is written by hand as pixel boxes, so it is looked
+    at before the run, not after."""
+    import io
+
+    import numpy as np
+    from PIL import Image
+
+    from . import importcheck
+    from .colab_jobs import edit_cell_helpers
+    root = Path(args.root)
+    zpath = root / "jobs" / args.job / "inputs.zip"
+    if not zpath.is_file():
+        print(f"STOP: {zpath} is not there: mask-preview reads a built edit job's inputs.zip")
+        print(f"Next: build the job (job edit), or put its inputs.zip back from the exchange, then mask-preview again")
+        return 2
+    z, items = importcheck._items(zpath)
+    out = root / "review" / f"mask-preview-{args.job}"
+    alpha_of, seen = edit_cell_helpers()["mask_alpha"], {}
+    with z:
+        for key, item in sorted(items.items()):
+            mask = item.get("mask")
+            if mask is None:
+                continue
+            ident = (item["source"], json.dumps(mask, sort_keys=True))
+            if ident in seen:
+                continue
+            src = Image.open(io.BytesIO(z.read(item["source"]))).convert("RGB")
+            allowed = np.asarray(alpha_of(src.size, mask["boxes"], int(mask["grow"]), int(mask["feather"]))) > 0
+            px = np.asarray(src).astype(np.float32)
+            px[~allowed] *= 0.35
+            edge = allowed & ~(np.roll(allowed, 1, 0) & np.roll(allowed, -1, 0) & np.roll(allowed, 1, 1)
+                               & np.roll(allowed, -1, 1))
+            for dy, dx in ((0, 0), (1, 0), (0, 1)):   # a 2 px line
+                px[np.roll(np.roll(edge, dy, 0), dx, 1)] = (255, 0, 255)
+            out.mkdir(parents=True, exist_ok=True)
+            name = f"{item.get('base') or key}--mask-preview.png"
+            Image.fromarray(px.clip(0, 255).astype(np.uint8)).save(out / name)
+            seen[ident] = (name, float(allowed.mean()), item.get("instruction", ""))
+    if not seen:
+        print(f"STOP: {args.job} has no masked item: nothing to preview")
+        print("Next: a whole-picture edit has no mask; check the job id")
+        return 2
+    print(f"mask-preview {args.job}: {len(seen)} masked source(s) -> {out}")
+    for name, share, words in seen.values():
+        print(f"  {name}: the model may repaint {share:.1%} of the picture; instruction: {words[:110]}")
+    print("Next: open every picture at full size. The bright region must cover the whole thing the instruction changes "
+          "and nothing that must stay; a box in the wrong place wastes the run. Fix the spec's boxes and build again "
+          "before exchange-stage.")
+    return 0
+
+
 def register(add, commands) -> None:
     class _Skipped:   # absorbs add_argument calls for a refused name
         def add_argument(self, *a, **kw):
@@ -198,6 +255,10 @@ def register(add, commands) -> None:
             help="run the reference-v1 detectors and the still review over every candidate of an imported job; a detector "
                  "that cannot run is unreviewed, never a pass; writes review/check-<job>.json")
     s.add_argument("--job", required=True)
+    s = put("mask-preview", cmd_mask_preview,
+            help="each masked source of a built edit job with the region the model may repaint left bright and the rest "
+                 "dimmed (review/mask-preview-<job>/): open them before the job is staged or run")
+    s.add_argument("job", help="the built edit job's id")
     s = put("fix-next", cmd_fix_next, help="the next fix recipe action for a still's defect kind (2 rounds, then the "
                                            "fallback); logged in decisions.jsonl")
     s.add_argument("--key", required=True, help="the still or shot key")

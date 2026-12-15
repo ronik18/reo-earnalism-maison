@@ -194,6 +194,20 @@ def _mask_holds(root, record, job: str, fname: str, file: Path, digest: str):
             "check_version": importcheck.CHECK_VERSION, "how": how}
 
 
+def _full_precision(record, job: str, fname: str) -> None:
+    """Refuse a reference fix whose edit job ran the transformer quantized (its manifest's transformer_precision is
+    recorded and is not bf16). Measured 15 Dec 2026: a masked reference-fix batch run 4-bit on an L4 kept every pixel
+    outside its masks and came out grainy inside them on 12 of 12 candidates; a frozen reference is canon for every shot
+    made from it. A job whose manifest records no precision (made before the cell recorded it) is not judged here."""
+    model = next((a["meta"].get("model") for a in record.data["artifacts"]
+                  if a["meta"].get("job_id") == job and isinstance(a["meta"].get("model"), dict)), None)
+    precision = (model or {}).get("transformer_precision")
+    if precision is not None and precision != "bf16":
+        raise RefStop(f"{job}/{fname}: the edit job ran the model at {precision} on {(model or {}).get('gpu')}, not "
+                      "bf16; a reference is frozen only from a bf16 run (a quantized run came out grainy inside the "
+                      "mask): build the fix again with \"min_vram_gib\": 70 and run it on a GPU with at least 70 GiB")
+
+
 def _attestation(by, quote) -> tuple:
     if not isinstance(by, str) or not by.strip():
         raise RefStop("freeze needs --by: who picked (the owner's picks stay the owner's)")
@@ -235,6 +249,7 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
         if colab_jobs.CANDIDATE_SUFFIX.sub("", Path(fname).stem) != name:
             raise RefStop(f"{name}: {fname} is another sheet's or plate's file")
         report = _clean_check(root, job, fname, digest)
+        _full_precision(record, job, fname) if kind == "edit" else None
         held = _mask_holds(root, record, job, fname, file, digest) if kind == "edit" else None
         entry = {"job": job, "file": fname, "sha256": digest}
         old = doc[sec].get(name)

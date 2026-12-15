@@ -20,7 +20,7 @@ from PIL import Image
 from eav import checkline, cli, colab_jobs, defects, importcheck, patchgate, refsheets, touchup
 from eav.budget import Ledger
 from eav.record import Record
-from tests.test_reference_fixes import SHEETS, RefsBase, png_of, run, textured
+from tests.test_reference_fixes import BF16, SHEETS, RefsBase, png_of, run, textured
 from tests.test_refsheets import BY, QUOTE, RATES, check_report, sha
 
 BOX = [66, 36, 94, 64]
@@ -348,7 +348,7 @@ class MaskedEditBase(RefsBase):
 
     def built(self, job_id="edit-refs-1", target="refs", **over):
         r = colab_jobs.build_job("edit", Record.load(self.root), {"target": target, "job_id": job_id,
-                                                                  "items": [self.item(**over)]},
+                                                                  **BF16(target), "items": [self.item(**over)]},
                                  self.ledger_file, RATES, self.root / "jobs", month="2026-12")
         return Path(r["inputs_zip"])
 
@@ -365,7 +365,7 @@ class MaskedEditBase(RefsBase):
     def worst(self) -> int:
         return int(np.abs(self.leaked().astype(int) - self.good().astype(int)).max())
 
-    def imported(self, job_id, files, target="refs"):
+    def imported(self, job_id, files, target="refs", **model):
         rec = Record.load(self.root)
         rec.event("cli", "job_target", {"job_id": job_id, "target": target, "kind": "edit"})
         folder = self.root / "edit" / job_id
@@ -373,7 +373,8 @@ class MaskedEditBase(RefsBase):
         for name, data in files.items():
             (folder / name).write_bytes(data)
             rec.add_artifact("edit", folder / name, {"job_id": job_id, "job_kind": "edit",
-                                                     "model": {"repo": "Qwen/Qwen-Image-Edit-2511", "steps": 40}})
+                                                     "model": {"repo": "Qwen/Qwen-Image-Edit-2511", "steps": 40,
+                                                               **model}})
         rec.event("import", "accepted", {"job_id": job_id, "kind": "edit"})
         return {n: folder / n for n in files}
 
@@ -430,9 +431,36 @@ class MaskOutsideTests(MaskedEditBase):
         Image.fromarray(textured(seed=5)).convert("RGBA").save(rgba, format="PNG")
         self.job("sheets-giant-3", "sheets", "refs", {"anchor-giant-winter--c4.png": rgba.getvalue()})
         with self.assertRaises(ValueError) as caught:
-            colab_jobs._edit_items(Record.load(self.root), {"target": "refs", "items": [
+            colab_jobs._edit_items(Record.load(self.root), {"target": "refs", **BF16("refs"), "items": [
                 self.item(source={"job": "sheets-giant-3", "file": "anchor-giant-winter--c4.png"})]})
         self.assertIn("8-bit RGB PNG", str(caught.exception))
+
+
+class MaskPreviewTests(MaskedEditBase):
+    def test_the_preview_shows_exactly_the_region_the_import_check_allows(self):
+        self.built()
+        code, out = run("mask-preview", "edit-refs-1", "--root", self.root)
+        self.assertEqual(code, 0, out)
+        shown = self.root / "review" / "mask-preview-edit-refs-1" / "anchor-giant-winter--mask-preview.png"
+        self.assertIn("1 masked source(s)", out)   # two candidates of one source and mask: one picture
+        got, src = np.asarray(Image.open(shown)).astype(int), np.asarray(self.src.convert("RGB")).astype(int)
+        allowed = np.asarray(self.helpers["mask_alpha"](self.src.size, self.MASK["boxes"], 4, 3)) > 0
+        magenta = (got == (255, 0, 255)).all(axis=2)
+        inside = allowed & ~magenta
+        self.assertTrue(inside.any() and (got[inside] == src[inside]).all())    # the repaint region as it is
+        outside = ~allowed & ~magenta
+        self.assertTrue((got[outside] <= src[outside]).all() and (got[outside] < src[outside]).any())   # dimmed
+        self.assertTrue(magenta[allowed].any())
+        self.assertFalse(any("mask-preview" in str(a["path"]) for a in Record.load(self.root).data["artifacts"]))
+
+    def test_it_stops_without_a_built_job_or_a_mask(self):
+        code, out = run("mask-preview", "edit-refs-9", "--root", self.root)
+        self.assertEqual(code, 2)
+        self.assertIn("inputs.zip", out)
+        self.built(job_id="edit-refs-2", mask=None)
+        code, out = run("mask-preview", "edit-refs-2", "--root", self.root)
+        self.assertEqual(code, 2)
+        self.assertIn("no masked item", out)
 
 
 class ImportCheckLeakTests(MaskedEditBase):
@@ -560,6 +588,35 @@ class FreezeTests(MaskedEditBase):
                          ("inputs.zip", importcheck.CHECK_VERSION))
         self.assertEqual(len(entry["mask_check"]["mask_sha256"]), 64)
         self.assertEqual(self.leaks(), [])
+
+    def test_a_reference_fix_is_built_for_bf16_only(self):
+        for spec_gib in (None, 0, 24, colab_jobs.EDIT_BF16_FROM_GIB - 1):
+            with self.subTest(min_vram_gib=spec_gib), self.assertRaises(ValueError) as caught:
+                colab_jobs._edit_items(Record.load(self.root), {
+                    "target": "refs", **({} if spec_gib is None else {"min_vram_gib": spec_gib}),
+                    "items": [self.item()]})
+            self.assertIn("bf16 only", str(caught.exception))
+        items, _ = colab_jobs._edit_items(Record.load(self.root), {"target": "refs", **BF16("refs"),
+                                                                    "items": [self.item()]})
+        self.assertTrue(items)
+
+    def test_a_quantized_run_is_never_frozen_though_its_mask_held(self):
+        self.built()
+        files = {"anchor-giant-winter--c1.png": png_of(self.good())}
+        for precision in ("nf4", "int8"):
+            with self.subTest(precision=precision):
+                job = "edit-refs-" + precision
+                self.built(job_id=job)
+                self.imported(job, files, transformer_precision=precision, gpu="NVIDIA L4")
+                check_report(self.root, job, files)   # clean, and the mask held: still not a reference
+                with self.assertRaises(refsheets.RefStop) as caught:
+                    self.freeze(job)
+                self.assertIn(f"at {precision} on NVIDIA L4, not bf16", str(caught.exception))
+                self.assertFalse(refsheets.path(self.root).exists())
+        self.imported("edit-refs-1", files, transformer_precision="bf16", gpu="NVIDIA A100-SXM4-80GB")
+        check_report(self.root, "edit-refs-1", files)
+        self.freeze("edit-refs-1")
+        self.assertEqual(refsheets.load(self.root)["anchors"]["anchor-giant-winter"]["job"], "edit-refs-1")
 
     def test_a_leak_is_never_frozen_even_with_a_clean_check_report(self):
         self.built()

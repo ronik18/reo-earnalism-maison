@@ -1568,6 +1568,14 @@ def _edit_items(record, spec: dict) -> tuple:
     jobs, files = _imported_images(record)
     reference = refpolicy.pipeline_of(getattr(record, "root", None)) == refpolicy.PIPELINE
     refs_fix = reference and target == SHEETS_TARGET
+    if refs_fix and min_vram_gib(spec) < EDIT_BF16_FROM_GIB:
+        # measured 15 Dec 2026: a reference-fix batch run with the transformer 4-bit (an L4) kept every pixel outside
+        # its masks and came out grainy inside them on 12 of 12 candidates; a reference is frozen canon, so it is never
+        # built for a GPU that would quantize the model (owner, 14 Dec 2026: editing runs bf16, never 8-bit or NF4)
+        raise ValueError(f"a reference fix (target {SHEETS_TARGET!r}) runs the edit model in bf16 only: set "
+                         f"\"min_vram_gib\": {EDIT_BF16_FROM_GIB} in the spec (a smaller GPU loads it 8-bit or 4-bit, "
+                         "which came out grainy inside the mask; the notebook then stops on such a GPU before any "
+                         "download)")
     if refs_fix:
         film_keys = _RefNames()
     elif reference:

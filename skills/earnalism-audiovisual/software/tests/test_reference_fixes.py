@@ -18,6 +18,11 @@ from eav.budget import Ledger
 from eav.record import Record
 from tests.test_refsheets import BY, QUOTE, RATES, check_report, sha
 
+
+def BF16(target) -> dict:
+    """The spec key a reference fix needs (bf16 only, 15 Dec 2026); nothing for any other target."""
+    return {"min_vram_gib": colab_jobs.EDIT_BF16_FROM_GIB} if target == "refs" else {}
+
 SHEETS = "sheets-giant-1"
 
 
@@ -219,12 +224,12 @@ class EditRefsTests(RefsBase):
 
     def build(self, *items, target="refs", job_id="edit-refs-1"):
         return colab_jobs.build_job("edit", Record.load(self.root), {"target": target, "job_id": job_id,
-                                                                    "items": list(items)},
+                                                                    **BF16(target), "items": list(items)},
                                     self.ledger, RATES, self.root / "jobs", month="2026-12")
 
     def refused(self, *items, words=(), target="refs"):
         with self.assertRaises(ValueError) as caught:
-            colab_jobs._edit_items(Record.load(self.root), {"target": target, "items": list(items)})
+            colab_jobs._edit_items(Record.load(self.root), {"target": target, **BF16(target), "items": list(items)})
         for w in words:
             self.assertIn(w, str(caught.exception))
 
@@ -275,7 +280,7 @@ class EditRefsTests(RefsBase):
         bad({"boxes": [[0, 0, 4, 4]], "feather": 49}, "feather must be 0-48")
         bad({"boxes": [[0, 0, 4, 4]], "radius": 3}, "mask must be")
         bad({"boxes": [[0, 0, 4, 4]]}, "do not go together", canvas={"width": 720, "height": 1280, "mode": "outpaint"})
-        items, _ = colab_jobs._edit_items(Record.load(self.root), {"target": "refs", "items": [
+        items, _ = colab_jobs._edit_items(Record.load(self.root), {"target": "refs", **BF16("refs"), "items": [
             self.item(mask={"boxes": [[0, 0, 120, 80], [100, 0, 120, 80]], "grow": 0})]})   # exactly 25%
         self.assertEqual(items[0]["mask"]["feather"], colab_jobs.EDIT_MASK_FEATHER[2])
 
