@@ -229,8 +229,25 @@ quoted as a result.
 | `educational.learning_outcome` | A way to ask viewers what they understood (outside the toolkit), and the owner's decision that it is in scope. |
 | `audience_fit.satisfaction_forecast` | Published-performance history across at least the 10 videos `analytics` needs before it reads a difference as more than noise, and even then a comparison, not a forecast. |
 
-Also PROPOSED (not implemented): a command that reads this file and prints, for one title, which rows have evidence and
-which are unassessed. It would report coverage only, never a viewer score.
+## Coverage for one title
+
+`python3 -m eav.cli viewer-coverage --root <title root> [--category literary_film|fable|history_episode|short_reel]
+[--json]` reads `viewer-rubric.json` and the title's `record.json` and prints, for each row, one of:
+
+| Status | Meaning |
+|---|---|
+| evidence | The command or sitting that enforces the row left a record for this title (which, how many, the last day) |
+| no evidence | Every command of the row is one the report can see, and none left a record: the row is unassessed |
+| not tracked | The report has no probe for the row's command or sitting, so it cannot say. Never read it as missing |
+| proposed | The rubric says nothing enforces the row yet |
+| not applicable | The row is not for the category asked for |
+
+It reports coverage only. Evidence means a record exists, not that the check passed (seventeen failed `qc` runs are
+evidence), and no row is a viewer score. It writes nothing. The probes are in `eav/viewer_coverage.py`. Seven sittings have
+none yet (`owner_clearance`, `owner_upload`, `owner_watch`, `owner_script_approval`, `plan_review`, `anomaly_review`,
+`reel_review`) and twelve commands (`analytics`, `benchmark`, `claims`, `edgegate`, `facegate`, `heard`,
+`lookbook-check`, `packaging`, `retention`, `score`, `season`, `series-pack`): a row enforced only by those is
+`not tracked`.
 
 ## Changing this file
 

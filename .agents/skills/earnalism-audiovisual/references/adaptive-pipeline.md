@@ -64,7 +64,6 @@ BENCHMARK-FIRST (not measured): see [speed and cost benchmarks](speed-cost-bench
 | Automatic host choice per job. PROPOSED (not implemented) | Colab, RunPod or Modal from price, queue and VRAM | Measured cost per accepted candidate on each host for the same items; Colab compute-unit rates are not measured | owner (it moves spend between providers) |
 | Candidate count from a shot's difficulty. PROPOSED (not implemented) | More candidates for shots with hands, groups or two references | Pass rate by shot feature from the defect ledger across more than one title | root |
 | Route from published performance. PROPOSED (not implemented) | Format or pacing defaults from the owner's analytics exports | At least the 10 videos `analytics` needs before a difference is more than noise, and a comparison the owner accepts | owner |
-| A viewer-coverage report. PROPOSED (not implemented) | Which rows of the [viewer rubric](viewer-experience.md) have evidence for a title | Nothing to measure; it reads existing reports | root |
 
 A proposal becomes a row of the first table only when the code exists, a test names it and, for a learned rule, the
 [improvement loop](improvement-loop.md) promoted it.

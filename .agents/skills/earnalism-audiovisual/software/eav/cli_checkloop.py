@@ -13,6 +13,9 @@
                     review: review/check-<job>.json, gate fails into learning/defects.jsonl
   fix-next          the next fix recipe action for a still's defect kind, round by round (at most 2, then the fallback),
                     each round logged in decisions.jsonl
+  viewer-coverage   which rows of the viewer rubric (references/viewer-rubric.json) have left a record for this title,
+                    which have none and which this report cannot see; coverage only, never a viewer score; reads only
+                    (eav/viewer_coverage.py)
   mask-preview      before a masked edit job is staged: each masked source with the region the model may repaint left
                     bright and outlined and everything else dimmed (review/mask-preview-<job>/), to be opened before
                     any GPU time is spent (15 Dec 2026: a mask that sat on a wall beside the chin it was written for)
@@ -25,7 +28,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import checkline, defectmap, defects, learnrules
+from . import checkline, defectmap, defects, learnrules, viewer_coverage
 
 
 def cmd_learn(args) -> int:
@@ -104,6 +107,19 @@ def cmd_learn_backfill(args) -> int:
     if not got["applied"] and any(st[s] for s in ("learned", "resolved", "reclassified", "unclassified")):
         print(f"Next: read the counts, then learn-backfill --root {args.root} --apply (it appends to learning/defects.jsonl "
               "and learning/unclassified.jsonl; nothing is rewritten), then learn")
+    return 0
+
+
+def cmd_viewer_coverage(args) -> int:
+    try:
+        report = viewer_coverage.coverage(args.root, args.category)
+    except ValueError as e:
+        print(f"Refused: {e}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(report, indent=1, ensure_ascii=False))
+    else:
+        print("\n".join(viewer_coverage.lines(report)))
     return 0
 
 
@@ -251,6 +267,12 @@ def register(add, commands) -> None:
     s.add_argument("--source", choices=list(defects.CAUSE_SOURCES), default="review",
                    help="who records it: review (default) or owner; never a gate")
     s.add_argument("--at", help="the time it was verified (ISO; default now)")
+    s = put("viewer-coverage", cmd_viewer_coverage,
+            help="which rows of the viewer rubric have left a record for this title (evidence), which have none, and "
+                 "which this report has no probe for; coverage only, never a viewer score and never a pass; reads only")
+    s.add_argument("--category", help="a category of references/viewer-rubric.json (literary_film, fable, "
+                                      "history_episode, short_reel): the other categories' rows are left out")
+    s.add_argument("--json", action="store_true", help="print the whole report as JSON")
     s = put("check-candidates", cmd_check_candidates,
             help="run the reference-v1 detectors and the still review over every candidate of an imported job; a detector "
                  "that cannot run is unreviewed, never a pass; writes review/check-<job>.json")
