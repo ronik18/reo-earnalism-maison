@@ -471622,6 +471622,582 @@
       },
       "path": "jobs/edit-thakurda-reffix-bf16-20261215-l2of2/edit.ipynb",
       "sha256": "ea9d12962359c1d0f3456caec663bd7c24d6010b5b5bbd91c858a6ebf8a7d831"
+    },
+    {
+      "bytes": 1569286,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-inner-room-night--c1.png",
+      "sha256": "1cd318ba2b1e7dc19a0aa40247d405f0669ed1bf7686ab2390b643c28ba5fece"
+    },
+    {
+      "bytes": 1563526,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-inner-room-night--c2.png",
+      "sha256": "27d16de31d247fa1cf096838a38e88f3722fda3294efe6ae99cb9643df52c50e"
+    },
+    {
+      "bytes": 1555490,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-inner-room-night--c3.png",
+      "sha256": "86f1c7adce6a476e6246a220a9be19cdd93cb05d7400790f56eb67fb8ab0e92d"
+    },
+    {
+      "bytes": 1846262,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-roof-day--c1.png",
+      "sha256": "0dfa6e5d57d48fed6e7acedfcaabf1391f1fc68927640e90a23981f5981a5142"
+    },
+    {
+      "bytes": 1831878,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-roof-day--c2.png",
+      "sha256": "ae992eb5b9229e8bf3b9ec1130d730eadc1ea284b899a28a34c0e7b615601b5e"
+    },
+    {
+      "bytes": 1923746,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-roof-day--c3.png",
+      "sha256": "5362a7c04bda04e3f9a8313b512083a732dfec1b7fbbdd63526f8406403c82a6"
+    },
+    {
+      "bytes": 1595072,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-room-day--c1.png",
+      "sha256": "ef7fb3186bdadc8277de516447c94dbfd6fb392727c751d87c09cfda59bbf66d"
+    },
+    {
+      "bytes": 1587292,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-room-day--c2.png",
+      "sha256": "1f7525fa28ca32c30038efc44385388f6e0d6c3567cc57893443eb8bd9b31fd1"
+    },
+    {
+      "bytes": 1595313,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-room-day--c3.png",
+      "sha256": "67e7c22f9f5e2e2052668717a70971e4a56dfacfe57b2ded5b109b3e45c88740"
+    },
+    {
+      "bytes": 1950636,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-lane-day--c1.png",
+      "sha256": "016bbb85f9eb982367319ac7a09f9e80c1a6e866389c886e3a4f1780f9da5370"
+    },
+    {
+      "bytes": 1898962,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-lane-day--c2.png",
+      "sha256": "f459a6aa340a74e3e4d617e6d40e50a8846edf16c78f1d05bf89aef77335be10"
+    },
+    {
+      "bytes": 1914476,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-thakurda-redo-20261215-l3of4/plate-lane-day--c3.png",
+      "sha256": "112995123c1b2d61858d54a0f94abd182893be131696dfac9c9c3aa651d345f8"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -518477,6 +519053,93 @@
         "outputs_key": "exports/colab-exchange/thakurda/edit-thakurda-reffix-bf16-20261215-l2of2/outputs.tar"
       },
       "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T19:52:01.774115+00:00",
+      "detail": {
+        "actual_units": 3.28,
+        "files": [
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-inner-room-night--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-inner-room-night--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-inner-room-night--c3.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-roof-day--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-roof-day--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-roof-day--c3.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-room-day--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-room-day--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-kailas-room-day--c3.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-lane-day--c1.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-lane-day--c2.png",
+          "sheets/sheets-thakurda-redo-20261215-l3of4/plate-lane-day--c3.png"
+        ],
+        "input_zip_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-room-night--c1": 49.4,
+            "plate-inner-room-night--c2": 49.4,
+            "plate-inner-room-night--c3": 49.4,
+            "plate-kailas-roof-day--c1": 49.6,
+            "plate-kailas-roof-day--c2": 49.6,
+            "plate-kailas-roof-day--c3": 49.6,
+            "plate-kailas-room-day--c1": 50.8,
+            "plate-kailas-room-day--c2": 49.2,
+            "plate-kailas-room-day--c3": 49.4,
+            "plate-lane-day--c1": 49.4,
+            "plate-lane-day--c2": 49.4,
+            "plate-lane-day--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T19:52:02.270774+00:00",
+      "detail": {
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "members": [
+          "manifest.json",
+          "plate-inner-room-night--c1.png",
+          "plate-inner-room-night--c2.png",
+          "plate-inner-room-night--c3.png",
+          "plate-kailas-roof-day--c1.png",
+          "plate-kailas-roof-day--c2.png",
+          "plate-kailas-roof-day--c3.png",
+          "plate-kailas-room-day--c1.png",
+          "plate-kailas-room-day--c2.png",
+          "plate-kailas-room-day--c3.png",
+          "plate-lane-day--c1.png",
+          "plate-lane-day--c2.png",
+          "plate-lane-day--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l3of4/outputs.tar",
+        "outputs_tar_sha256": "184fe8108838d1f79edb1bb1ca63146d94e593c7b0cc05c74d1ff4cddae0bd96"
+      },
+      "result": "exchange_collected",
       "stage": "job"
     }
   ],
