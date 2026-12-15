@@ -1,0 +1,585 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-kabuliwala-20261215-l4of5",
+ "candidates": [
+  {
+   "key": "plate-gate-platform-dawn",
+   "file": "plate-gate-platform-dawn--c1.png",
+   "sha256": "484d3ca9a22b87117049a816270e1598f5ecc17b8ee2fd2846f55b1d9db4b256",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-gate-platform-dawn--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-gate-platform-dawn--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.05% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-gate-platform-dawn",
+   "file": "plate-gate-platform-dawn--c2.png",
+   "sha256": "932eeb5981b7b10d3e6d9e820c7257b78d1e983546f0aeb857bdec91312c8d90",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-gate-platform-dawn--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-gate-platform-dawn--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.08% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-gate-platform-dawn",
+   "file": "plate-gate-platform-dawn--c3.png",
+   "sha256": "64e3f47ba4fdd6618d51225fbe6fc39b70513f3a5baca63002ddb6e116b8e0ad",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-gate-platform-dawn--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-gate-platform-dawn--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.11% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-lane-winter",
+   "file": "plate-lane-winter--c1.png",
+   "sha256": "aae80843ace808b7976523b7d091997f16095f54867d30e2c9b3e46fb9cbfc58",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-winter--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-winter--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.03% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-lane-winter",
+   "file": "plate-lane-winter--c2.png",
+   "sha256": "cac73e32c1a3e39319c5aad0605a205df61037525d0b0bc9563dea18f752b5e6",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-winter--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-winter--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.03% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-lane-winter",
+   "file": "plate-lane-winter--c3.png",
+   "sha256": "0af0c9b7ac12b11e3bfaf2ba6b6578fbb522966e93852daed67d4bfd61d46604",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-winter--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-winter--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.01% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-pass-vision-day",
+   "file": "plate-pass-vision-day--c1.png",
+   "sha256": "8fa9b2b1d7434abe5a4287d4181da39e0831c90d80007bc725c17a5ecd87971d",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-pass-vision-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-pass-vision-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 5.82% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-pass-vision-day",
+   "file": "plate-pass-vision-day--c2.png",
+   "sha256": "3ac9619ce1fb15f33b3595fc312943b4a51da46c51af3915afad29791780f39b",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-pass-vision-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-pass-vision-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 7.54% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-pass-vision-day",
+   "file": "plate-pass-vision-day--c3.png",
+   "sha256": "651d90bff427f1642129f7073eb8423468c0f655fda5cc66c6d17f2d33282984",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-pass-vision-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-pass-vision-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 7.11% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-wedding-courtyard-day",
+   "file": "plate-wedding-courtyard-day--c1.png",
+   "sha256": "9a4d664af421f3e964f47eb90aa0793b4574c6d507c4670d866544a2d2302986",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-wedding-courtyard-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-wedding-courtyard-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.18% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-wedding-courtyard-day",
+   "file": "plate-wedding-courtyard-day--c2.png",
+   "sha256": "691bf9e6cf5c17085ff5b503ecf6f0377c6e703cfb8030f34fb364fc3781dfdb",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-wedding-courtyard-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-wedding-courtyard-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.02% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "plate-wedding-courtyard-day",
+   "file": "plate-wedding-courtyard-day--c3.png",
+   "sha256": "0891dd72e01f64ce85792c0519da1efc10cc1f9d2447d8e8993635b191de4aae",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-wedding-courtyard-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-wedding-courtyard-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.11% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}

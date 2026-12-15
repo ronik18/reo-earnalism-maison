@@ -1,0 +1,618 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-kabuliwala-20261215-l2of5",
+ "candidates": [
+  {
+   "key": "anchor-constables-default",
+   "file": "anchor-constables-default--c1.png",
+   "sha256": "29f55d0c523b78d6bd69b08625958495f86815790a92eae6a00053ad8b62bb71",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-constables-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-constables-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare constables with the world bible's words (two Calcutta police constables of the 1890s, lean men of about 35 with black moustaches, flat-wound red turbans, dark blue serge tunics belted at the waist, white trousers, short bamboo staffs); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 2.68% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-constables-default",
+   "file": "anchor-constables-default--c2.png",
+   "sha256": "e308517ec2cf8e47b58566ef7a8e2303b61515bb566315d27afa22e1efb6d74e",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-constables-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-constables-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare constables with the world bible's words (two Calcutta police constables of the 1890s, lean men of about 35 with black moustaches, flat-wound red turbans, dark blue serge tunics belted at the waist, white trousers, short bamboo staffs); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 2.83% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-constables-default",
+   "file": "anchor-constables-default--c3.png",
+   "sha256": "d627b965f85a7a7a6cb8f6a6e4ae770561593eaa65add62143ce731aeafcd827",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-constables-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-constables-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare constables with the world bible's words (two Calcutta police constables of the 1890s, lean men of about 35 with black moustaches, flat-wound red turbans, dark blue serge tunics belted at the waist, white trousers, short bamboo staffs); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.97% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mother-default",
+   "file": "anchor-mother-default--c1.png",
+   "sha256": "7bc87dcd08556cd374aa5f9ef76b775748ff9a3e46c4363168f44a3e77517662",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mother-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mother-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare mother with the world bible's words (Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, whi); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 3.24% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mother-default",
+   "file": "anchor-mother-default--c2.png",
+   "sha256": "ce0b540fe2310e0d6eb1af458af0700a249afe131e63d63006cc5826e12dec6f",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mother-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mother-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare mother with the world bible's words (Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, whi); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 3.32% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-mother-default",
+   "file": "anchor-mother-default--c3.png",
+   "sha256": "2612df96f6d36c1b45f73b7af7f1235ed9970b6b7b68f0eb397b83aa0bec2c24",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mother-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-mother-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare mother with the world bible's words (Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, whi); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 3.22% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-narrator-default",
+   "file": "anchor-narrator-default--c1.png",
+   "sha256": "7eb31df39a4b61e1c5f4574864b4b25bd4a25c2ea514540f7dcac008965f5716",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a 35-year-old Bengali writer, a calm oval face, a neat black moustache, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over ); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.06% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-narrator-default",
+   "file": "anchor-narrator-default--c2.png",
+   "sha256": "7bdb5a7b9301498c0ef6e87bd4bd6003541b010752deca348d40644c781fcba1",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a 35-year-old Bengali writer, a calm oval face, a neat black moustache, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over ); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.19% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-narrator-default",
+   "file": "anchor-narrator-default--c3.png",
+   "sha256": "b1bc22adb18a0d104afb83e9839606123319b4460a3792d1b1df3b552d152d3d",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a 35-year-old Bengali writer, a calm oval face, a neat black moustache, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over ); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.03% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-narrator-later",
+   "file": "anchor-narrator-later--c1.png",
+   "sha256": "4795c931471d1f9fc191b0ff77ce097fff6cdf526bcb178284609693919c2772",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-later--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-later--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a 35-year-old Bengali writer, a calm oval face, a neat black moustache, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over ); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.17% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-narrator-later",
+   "file": "anchor-narrator-later--c2.png",
+   "sha256": "4fd2f052181bbe2dd07fea4627fddc706cdec8e68993f67248ed59591895f3f3",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-later--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-later--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a 35-year-old Bengali writer, a calm oval face, a neat black moustache, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over ); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.03% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-narrator-later",
+   "file": "anchor-narrator-later--c3.png",
+   "sha256": "41ff729934b71906bd4438a3b487b861b2d34fb91ee240179c1f9e7e47eefd21",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-later--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-later--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a 35-year-old Bengali writer, a calm oval face, a neat black moustache, a clean-shaven chin, black hair side-parted, a white dhoti, a long white cotton panjabi shirt, a cream shawl over ); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.31% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}

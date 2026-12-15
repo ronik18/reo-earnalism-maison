@@ -11166,6 +11166,2562 @@
       },
       "path": "jobs/sheets-kabuliwala-20261215-l5of5/sheets.ipynb",
       "sha256": "81897af6075abddfa1a3159409513110ef0f8a890c8f63d695c83572b0ec7fc2"
+    },
+    {
+      "bytes": 1547496,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-bride--c1.png",
+      "sha256": "786191a37d3ec11e20439bce820ae827b1ef43bc5bad2fd60e84eafc4a1e2daf"
+    },
+    {
+      "bytes": 1530525,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-bride--c2.png",
+      "sha256": "475829f7edca32cbd7c1a1619c0ac02b45c6f45083c98a0fb961f17dcb9aca9d"
+    },
+    {
+      "bytes": 1560238,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-bride--c3.png",
+      "sha256": "28a5362e1684f5684a774230821d3a9b21dbea98efaba0fc676fec0e4dadb2a5"
+    },
+    {
+      "bytes": 1545859,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-default--c1.png",
+      "sha256": "4e8c07b33a51718285f595f506196d6947910da673d1322b38b13d0bfe6e0cf2"
+    },
+    {
+      "bytes": 1519466,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-default--c2.png",
+      "sha256": "3f624dd50c6ae30d439023b4a940df6ce7e5c2d525460217843e8773fd3c4196"
+    },
+    {
+      "bytes": 1556597,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-default--c3.png",
+      "sha256": "e3b1868463a8b46c150f78853ace4c828cef1427963a87054735d478e7dc7645"
+    },
+    {
+      "bytes": 1527505,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-after--c1.png",
+      "sha256": "c4e016f92b34781c69be7b24c77221e8b3cff1dda363589c15da672933fa233c"
+    },
+    {
+      "bytes": 1522993,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-after--c2.png",
+      "sha256": "5cedaafa4c72b83f7fe058088c2c5726bf4282681cd9e28103a703088fef2320"
+    },
+    {
+      "bytes": 1554782,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-after--c3.png",
+      "sha256": "aa39566d15f1911f13331f9ba36a8a276c2f11ce6b09c0630a68d68823833145"
+    },
+    {
+      "bytes": 1590574,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-default--c1.png",
+      "sha256": "0efe31d4c4abb0d28f1ea4afb613002abbedc4374284eb58d762f7ecc47de15a"
+    },
+    {
+      "bytes": 1602437,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-default--c2.png",
+      "sha256": "92127aab38c309187a20008c6ce886058857ac125340e208b05348975ed604e5"
+    },
+    {
+      "bytes": 1574807,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-default--c3.png",
+      "sha256": "1e0bce34aa5874e8742308e2c1cad7b20c74ef2aeb14c385178be4fa3493d231"
+    },
+    {
+      "bytes": 1628074,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-constables-default--c1.png",
+      "sha256": "29f55d0c523b78d6bd69b08625958495f86815790a92eae6a00053ad8b62bb71"
+    },
+    {
+      "bytes": 1609849,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-constables-default--c2.png",
+      "sha256": "e308517ec2cf8e47b58566ef7a8e2303b61515bb566315d27afa22e1efb6d74e"
+    },
+    {
+      "bytes": 1576519,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-constables-default--c3.png",
+      "sha256": "d627b965f85a7a7a6cb8f6a6e4ae770561593eaa65add62143ce731aeafcd827"
+    },
+    {
+      "bytes": 1528810,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-mother-default--c1.png",
+      "sha256": "7bc87dcd08556cd374aa5f9ef76b775748ff9a3e46c4363168f44a3e77517662"
+    },
+    {
+      "bytes": 1522728,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-mother-default--c2.png",
+      "sha256": "ce0b540fe2310e0d6eb1af458af0700a249afe131e63d63006cc5826e12dec6f"
+    },
+    {
+      "bytes": 1549329,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-mother-default--c3.png",
+      "sha256": "2612df96f6d36c1b45f73b7af7f1235ed9970b6b7b68f0eb397b83aa0bec2c24"
+    },
+    {
+      "bytes": 1491316,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-default--c1.png",
+      "sha256": "7eb31df39a4b61e1c5f4574864b4b25bd4a25c2ea514540f7dcac008965f5716"
+    },
+    {
+      "bytes": 1488676,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-default--c2.png",
+      "sha256": "7bdb5a7b9301498c0ef6e87bd4bd6003541b010752deca348d40644c781fcba1"
+    },
+    {
+      "bytes": 1433844,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-default--c3.png",
+      "sha256": "b1bc22adb18a0d104afb83e9839606123319b4460a3792d1b1df3b552d152d3d"
+    },
+    {
+      "bytes": 1447357,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-later--c1.png",
+      "sha256": "4795c931471d1f9fc191b0ff77ce097fff6cdf526bcb178284609693919c2772"
+    },
+    {
+      "bytes": 1467169,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-later--c2.png",
+      "sha256": "4fd2f052181bbe2dd07fea4627fddc706cdec8e68993f67248ed59591895f3f3"
+    },
+    {
+      "bytes": 1467557,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-later--c3.png",
+      "sha256": "41ff729934b71906bd4438a3b487b861b2d34fb91ee240179c1f9e7e47eefd21"
+    },
+    {
+      "bytes": 1800027,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-inner-courtyard-day--c1.png",
+      "sha256": "dd840b4cbe12394a5f7f0ee73d1ae7090c40726192e5651c324b8364d4349fc6"
+    },
+    {
+      "bytes": 1715021,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-inner-courtyard-day--c2.png",
+      "sha256": "d0b4e4a74fc3c2c8b79ccad294989ae9d8dab56a22d5d9377ee6dbcbdee2bf9d"
+    },
+    {
+      "bytes": 1756966,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-inner-courtyard-day--c3.png",
+      "sha256": "d755cb5105d13396330b0fa0390e17792b8cb67d23e6b7f0d8900fe1826130b9"
+    },
+    {
+      "bytes": 1872628,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-lane-day--c1.png",
+      "sha256": "8b1827ef3bc64ee328213e801564c5bde8c956ec5e1167729eed074ed6487ff9"
+    },
+    {
+      "bytes": 1937789,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-lane-day--c2.png",
+      "sha256": "53da3d6db69714c6f6526e3995ff4a9f54110a5a6c084d3b46d5b2a938c6830c"
+    },
+    {
+      "bytes": 1856102,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-lane-day--c3.png",
+      "sha256": "a2761c188da5ab128b14608cce3ff4b9beefac74062cddede2600d5732050828"
+    },
+    {
+      "bytes": 1763386,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-street-door-day--c1.png",
+      "sha256": "e459c39ada7bcda95103f2a2faaad15e9f88be4796899e8fb987dddc17631050"
+    },
+    {
+      "bytes": 1745018,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-street-door-day--c2.png",
+      "sha256": "221a6c4999ad28ba3556502ffb6db3e8dac1ced748b63d05c55f86ddf9a404a7"
+    },
+    {
+      "bytes": 1657956,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-street-door-day--c3.png",
+      "sha256": "f08836f03481e3d7347a79e1f99d0c93c1066f4328f14723e3c971c168722b6e"
+    },
+    {
+      "bytes": 1666268,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-study-day--c1.png",
+      "sha256": "3a0feb09eb85efc6cfb973a98b00d3f9ca30268fe17cf3c015bcd4b45c52cc38"
+    },
+    {
+      "bytes": 1666926,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-study-day--c2.png",
+      "sha256": "77b56616776744da90b64b2d1d920f226bde40f59f9cc102597c1595f2e94af5"
+    },
+    {
+      "bytes": 1654184,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l3of5/plate-study-day--c3.png",
+      "sha256": "fc5bc20103ba56d337fcf2177ecb1781d6002d30df071201e1e153d0ee9010ee"
+    },
+    {
+      "bytes": 1711823,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-gate-platform-dawn--c1.png",
+      "sha256": "484d3ca9a22b87117049a816270e1598f5ecc17b8ee2fd2846f55b1d9db4b256"
+    },
+    {
+      "bytes": 1658528,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-gate-platform-dawn--c2.png",
+      "sha256": "932eeb5981b7b10d3e6d9e820c7257b78d1e983546f0aeb857bdec91312c8d90"
+    },
+    {
+      "bytes": 1684412,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-gate-platform-dawn--c3.png",
+      "sha256": "64e3f47ba4fdd6618d51225fbe6fc39b70513f3a5baca63002ddb6e116b8e0ad"
+    },
+    {
+      "bytes": 1765141,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-lane-winter--c1.png",
+      "sha256": "aae80843ace808b7976523b7d091997f16095f54867d30e2c9b3e46fb9cbfc58"
+    },
+    {
+      "bytes": 1853018,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-lane-winter--c2.png",
+      "sha256": "cac73e32c1a3e39319c5aad0605a205df61037525d0b0bc9563dea18f752b5e6"
+    },
+    {
+      "bytes": 1790385,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-lane-winter--c3.png",
+      "sha256": "0af0c9b7ac12b11e3bfaf2ba6b6578fbb522966e93852daed67d4bfd61d46604"
+    },
+    {
+      "bytes": 1785542,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-pass-vision-day--c1.png",
+      "sha256": "8fa9b2b1d7434abe5a4287d4181da39e0831c90d80007bc725c17a5ecd87971d"
+    },
+    {
+      "bytes": 1834699,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-pass-vision-day--c2.png",
+      "sha256": "3ac9619ce1fb15f33b3595fc312943b4a51da46c51af3915afad29791780f39b"
+    },
+    {
+      "bytes": 1836077,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-pass-vision-day--c3.png",
+      "sha256": "651d90bff427f1642129f7073eb8423468c0f655fda5cc66c6d17f2d33282984"
+    },
+    {
+      "bytes": 1747811,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-wedding-courtyard-day--c1.png",
+      "sha256": "9a4d664af421f3e964f47eb90aa0793b4574c6d507c4670d866544a2d2302986"
+    },
+    {
+      "bytes": 1941873,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-wedding-courtyard-day--c2.png",
+      "sha256": "691bf9e6cf5c17085ff5b503ecf6f0377c6e703cfb8030f34fb364fc3781dfdb"
+    },
+    {
+      "bytes": 1842991,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l4of5/plate-wedding-courtyard-day--c3.png",
+      "sha256": "0891dd72e01f64ce85792c0519da1efc10cc1f9d2447d8e8993635b191de4aae"
+    },
+    {
+      "bytes": 1750340,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d01679e5b0e181736640ea42bb6bab4d39e1e93a46bad7827daf05c44ebd209",
+        "job_id": "sheets-kabuliwala-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 79.4,
+            "plate-homeland-vision-day--c2": 79.4,
+            "plate-homeland-vision-day--c3": 79.2,
+            "plate-novel-vision-night--c1": 79.8,
+            "plate-novel-vision-night--c2": 79.9,
+            "plate-novel-vision-night--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l5of5/plate-homeland-vision-day--c1.png",
+      "sha256": "653d26ef4b16a39cc87d8b5a2c4705e4c0adcb98b4757dad84e659544e6335aa"
+    },
+    {
+      "bytes": 1751175,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d01679e5b0e181736640ea42bb6bab4d39e1e93a46bad7827daf05c44ebd209",
+        "job_id": "sheets-kabuliwala-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 79.4,
+            "plate-homeland-vision-day--c2": 79.4,
+            "plate-homeland-vision-day--c3": 79.2,
+            "plate-novel-vision-night--c1": 79.8,
+            "plate-novel-vision-night--c2": 79.9,
+            "plate-novel-vision-night--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l5of5/plate-homeland-vision-day--c2.png",
+      "sha256": "7dcb18a562c91046bf40a1a1a5ae2cb927648ef587d639fd40b861ae4d923b44"
+    },
+    {
+      "bytes": 1728941,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d01679e5b0e181736640ea42bb6bab4d39e1e93a46bad7827daf05c44ebd209",
+        "job_id": "sheets-kabuliwala-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 79.4,
+            "plate-homeland-vision-day--c2": 79.4,
+            "plate-homeland-vision-day--c3": 79.2,
+            "plate-novel-vision-night--c1": 79.8,
+            "plate-novel-vision-night--c2": 79.9,
+            "plate-novel-vision-night--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l5of5/plate-homeland-vision-day--c3.png",
+      "sha256": "18abf052dddf97911e8469fa0978f0f3cb7dcc26a77e24b22a77fb734de5ddb8"
+    },
+    {
+      "bytes": 1727265,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d01679e5b0e181736640ea42bb6bab4d39e1e93a46bad7827daf05c44ebd209",
+        "job_id": "sheets-kabuliwala-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 79.4,
+            "plate-homeland-vision-day--c2": 79.4,
+            "plate-homeland-vision-day--c3": 79.2,
+            "plate-novel-vision-night--c1": 79.8,
+            "plate-novel-vision-night--c2": 79.9,
+            "plate-novel-vision-night--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l5of5/plate-novel-vision-night--c1.png",
+      "sha256": "0b88a20a073f565c0f891b4343713fbdc5bf57b1a169ec6c2ec95e3c3de850ff"
+    },
+    {
+      "bytes": 1654277,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d01679e5b0e181736640ea42bb6bab4d39e1e93a46bad7827daf05c44ebd209",
+        "job_id": "sheets-kabuliwala-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 79.4,
+            "plate-homeland-vision-day--c2": 79.4,
+            "plate-homeland-vision-day--c3": 79.2,
+            "plate-novel-vision-night--c1": 79.8,
+            "plate-novel-vision-night--c2": 79.9,
+            "plate-novel-vision-night--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l5of5/plate-novel-vision-night--c2.png",
+      "sha256": "e925212f973b898b4a87f7d7bc028038e458bad4023966fed3fad2092557fc8a"
+    },
+    {
+      "bytes": 1657480,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2d01679e5b0e181736640ea42bb6bab4d39e1e93a46bad7827daf05c44ebd209",
+        "job_id": "sheets-kabuliwala-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 79.4,
+            "plate-homeland-vision-day--c2": 79.4,
+            "plate-homeland-vision-day--c3": 79.2,
+            "plate-novel-vision-night--c1": 79.8,
+            "plate-novel-vision-night--c2": 79.9,
+            "plate-novel-vision-night--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-20261215-l5of5/plate-novel-vision-night--c3.png",
+      "sha256": "301ebb010255a9a1aafbe702835b569df90f33b9afb608029b8c8eed151f2ad3"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -15589,6 +18145,423 @@
         "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-20261215-l5of5/outputs.tar"
       },
       "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T09:10:43.706650+00:00",
+      "detail": {
+        "actual_units": 4.79,
+        "files": [
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-bride--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-bride--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-bride--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-default--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-default--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-mini-default--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-after--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-after--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-after--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-default--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-default--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l1of5/anchor-rahamat-default--c3.png"
+        ],
+        "input_zip_sha256": "5febba5aa65f398576758ac28f54d5ab703bad9d5fa462ab2d094fd545ef2640",
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 79.5,
+            "anchor-mini-bride--c2": 79.5,
+            "anchor-mini-bride--c3": 79.6,
+            "anchor-mini-default--c1": 83.4,
+            "anchor-mini-default--c2": 79.3,
+            "anchor-mini-default--c3": 79.4,
+            "anchor-rahamat-after--c1": 79.3,
+            "anchor-rahamat-after--c2": 79.3,
+            "anchor-rahamat-after--c3": 79.4,
+            "anchor-rahamat-default--c1": 79.5,
+            "anchor-rahamat-default--c2": 79.5,
+            "anchor-rahamat-default--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T09:10:43.745817+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-20261215-l1of5",
+        "members": [
+          "anchor-mini-bride--c1.png",
+          "anchor-mini-bride--c2.png",
+          "anchor-mini-bride--c3.png",
+          "anchor-mini-default--c1.png",
+          "anchor-mini-default--c2.png",
+          "anchor-mini-default--c3.png",
+          "anchor-rahamat-after--c1.png",
+          "anchor-rahamat-after--c2.png",
+          "anchor-rahamat-after--c3.png",
+          "anchor-rahamat-default--c1.png",
+          "anchor-rahamat-default--c2.png",
+          "anchor-rahamat-default--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-20261215-l1of5/outputs.tar",
+        "outputs_tar_sha256": "5f16a657bad48f63aacbd90db4d1bbf937d0567c2fb9b691ef02bd1a90e2374e"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T09:10:45.586546+00:00",
+      "detail": {
+        "actual_units": 3.65,
+        "files": [
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-constables-default--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-constables-default--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-constables-default--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-mother-default--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-mother-default--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-mother-default--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-default--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-default--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-default--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-later--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-later--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l2of5/anchor-narrator-later--c3.png"
+        ],
+        "input_zip_sha256": "04b7bfb95a1a8c4797d38954ca3287a2ad4afd6a7841b9e985eb5955b3df2fdd",
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 79.9,
+            "anchor-constables-default--c2": 80.1,
+            "anchor-constables-default--c3": 80.0,
+            "anchor-mother-default--c1": 79.7,
+            "anchor-mother-default--c2": 79.8,
+            "anchor-mother-default--c3": 79.8,
+            "anchor-narrator-default--c1": 79.3,
+            "anchor-narrator-default--c2": 79.7,
+            "anchor-narrator-default--c3": 79.5,
+            "anchor-narrator-later--c1": 79.4,
+            "anchor-narrator-later--c2": 79.7,
+            "anchor-narrator-later--c3": 79.8
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T09:10:45.615141+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-20261215-l2of5",
+        "members": [
+          "anchor-constables-default--c1.png",
+          "anchor-constables-default--c2.png",
+          "anchor-constables-default--c3.png",
+          "anchor-mother-default--c1.png",
+          "anchor-mother-default--c2.png",
+          "anchor-mother-default--c3.png",
+          "anchor-narrator-default--c1.png",
+          "anchor-narrator-default--c2.png",
+          "anchor-narrator-default--c3.png",
+          "anchor-narrator-later--c1.png",
+          "anchor-narrator-later--c2.png",
+          "anchor-narrator-later--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-20261215-l2of5/outputs.tar",
+        "outputs_tar_sha256": "2d07879ac02f14067e6e67af99359b0c6a9d14906ef3705b9127471aea9faaf2"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T09:10:47.277748+00:00",
+      "detail": {
+        "actual_units": 3.59,
+        "files": [
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-inner-courtyard-day--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-inner-courtyard-day--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-inner-courtyard-day--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-lane-day--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-lane-day--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-lane-day--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-street-door-day--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-street-door-day--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-street-door-day--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-study-day--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-study-day--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l3of5/plate-study-day--c3.png"
+        ],
+        "input_zip_sha256": "43ca1a81c3448edabb6dab744266a1a0f2ac44d9c73d3d073e62b71dbc386596",
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 79.9,
+            "plate-inner-courtyard-day--c2": 79.5,
+            "plate-inner-courtyard-day--c3": 79.5,
+            "plate-lane-day--c1": 79.3,
+            "plate-lane-day--c2": 79.4,
+            "plate-lane-day--c3": 79.7,
+            "plate-street-door-day--c1": 80.1,
+            "plate-street-door-day--c2": 80.0,
+            "plate-street-door-day--c3": 79.9,
+            "plate-study-day--c1": 80.2,
+            "plate-study-day--c2": 80.4,
+            "plate-study-day--c3": 80.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T09:10:47.310554+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-20261215-l3of5",
+        "members": [
+          "manifest.json",
+          "plate-inner-courtyard-day--c1.png",
+          "plate-inner-courtyard-day--c2.png",
+          "plate-inner-courtyard-day--c3.png",
+          "plate-lane-day--c1.png",
+          "plate-lane-day--c2.png",
+          "plate-lane-day--c3.png",
+          "plate-street-door-day--c1.png",
+          "plate-street-door-day--c2.png",
+          "plate-street-door-day--c3.png",
+          "plate-study-day--c1.png",
+          "plate-study-day--c2.png",
+          "plate-study-day--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-20261215-l3of5/outputs.tar",
+        "outputs_tar_sha256": "d95cd19cb0f2aaf4ef3ac9f4342559fffd025bdb3fb8bc35d972d213cf6eed8a"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T09:10:49.028006+00:00",
+      "detail": {
+        "actual_units": 3.59,
+        "files": [
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-gate-platform-dawn--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-gate-platform-dawn--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-gate-platform-dawn--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-lane-winter--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-lane-winter--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-lane-winter--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-pass-vision-day--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-pass-vision-day--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-pass-vision-day--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-wedding-courtyard-day--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-wedding-courtyard-day--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l4of5/plate-wedding-courtyard-day--c3.png"
+        ],
+        "input_zip_sha256": "00e1171c4a619f5138fe1e4dc8fd01c1131c9e61a574695ea47813e40a3fe09b",
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-gate-platform-dawn--c1": 79.6,
+            "plate-gate-platform-dawn--c2": 79.6,
+            "plate-gate-platform-dawn--c3": 79.5,
+            "plate-lane-winter--c1": 80.0,
+            "plate-lane-winter--c2": 80.3,
+            "plate-lane-winter--c3": 80.2,
+            "plate-pass-vision-day--c1": 79.6,
+            "plate-pass-vision-day--c2": 79.8,
+            "plate-pass-vision-day--c3": 80.0,
+            "plate-wedding-courtyard-day--c1": 80.1,
+            "plate-wedding-courtyard-day--c2": 80.3,
+            "plate-wedding-courtyard-day--c3": 80.0
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T09:10:49.061008+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-20261215-l4of5",
+        "members": [
+          "manifest.json",
+          "plate-gate-platform-dawn--c1.png",
+          "plate-gate-platform-dawn--c2.png",
+          "plate-gate-platform-dawn--c3.png",
+          "plate-lane-winter--c1.png",
+          "plate-lane-winter--c2.png",
+          "plate-lane-winter--c3.png",
+          "plate-pass-vision-day--c1.png",
+          "plate-pass-vision-day--c2.png",
+          "plate-pass-vision-day--c3.png",
+          "plate-wedding-courtyard-day--c1.png",
+          "plate-wedding-courtyard-day--c2.png",
+          "plate-wedding-courtyard-day--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-20261215-l4of5/outputs.tar",
+        "outputs_tar_sha256": "d1c6c59c72055d584a4150a446bb6be8648c4bc6649b9464930af20518a9d9cd"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T09:10:50.297816+00:00",
+      "detail": {
+        "actual_units": 1.83,
+        "files": [
+          "sheets/sheets-kabuliwala-20261215-l5of5/plate-homeland-vision-day--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l5of5/plate-homeland-vision-day--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l5of5/plate-homeland-vision-day--c3.png",
+          "sheets/sheets-kabuliwala-20261215-l5of5/plate-novel-vision-night--c1.png",
+          "sheets/sheets-kabuliwala-20261215-l5of5/plate-novel-vision-night--c2.png",
+          "sheets/sheets-kabuliwala-20261215-l5of5/plate-novel-vision-night--c3.png"
+        ],
+        "input_zip_sha256": "2d01679e5b0e181736640ea42bb6bab4d39e1e93a46bad7827daf05c44ebd209",
+        "job_id": "sheets-kabuliwala-20261215-l5of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 79.4,
+            "plate-homeland-vision-day--c2": 79.4,
+            "plate-homeland-vision-day--c3": 79.2,
+            "plate-novel-vision-night--c1": 79.8,
+            "plate-novel-vision-night--c2": 79.9,
+            "plate-novel-vision-night--c3": 79.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-15T09:10:50.334961+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-20261215-l5of5",
+        "members": [
+          "manifest.json",
+          "plate-homeland-vision-day--c1.png",
+          "plate-homeland-vision-day--c2.png",
+          "plate-homeland-vision-day--c3.png",
+          "plate-novel-vision-night--c1.png",
+          "plate-novel-vision-night--c2.png",
+          "plate-novel-vision-night--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-20261215-l5of5/outputs.tar",
+        "outputs_tar_sha256": "5695b40e0ddbd6cb5fa63f05207cc3543c5fd9b2fb992c5ad7d635a99f4772dd"
+      },
+      "result": "exchange_collected",
       "stage": "job"
     }
   ],
