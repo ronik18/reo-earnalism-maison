@@ -516,21 +516,27 @@ class AudiobookEncodeTests(unittest.TestCase):
         self.assertEqual(len(seen), 1)   # a narration with headroom needs one encode
 
     def test_an_mp3_that_overshoots_the_pcm_true_peak_still_meets_the_gate(self):
-        # a 20 ms 4 kHz square burst every 2 s (a hard consonant): the limiter holds it at the -3 dBTP pre-encode
-        # ceiling, the mp3 encode lifts it ~2.4 dB, more than a gain inside -18 +-1 LUFS can take back. The old loop
-        # ended at true peak +0.5 dBTP; the measured overshoot dips the voice at those bursts only
+        # a 20 ms 3 kHz square burst every 2 s (a hard consonant): the limiter holds it at the -3 dBTP pre-encode
+        # ceiling, the mp3 encode lifts it past the -2 dBTP gate, more than a gain inside -18 +-1 LUFS can take back.
+        # The old loop ended at true peak +0.5 dBTP; the measured overshoot dips the voice at those bursts only.
+        # The lift is the encoder's, and it is chaotic per burst shape: the earlier 4 kHz x 0.7 burst was lifted
+        # 2.4 dB by libmp3lame 3.100 (Ubuntu 24.04) but only 0.6 dB by 3.101~svn6525 (Ubuntu 26.04, the CI
+        # runner's ffmpeg 8.0.1-3ubuntu2), so that encode met the gate undipped and nothing was measured. This
+        # 3 kHz x 0.9 burst was measured on both builds: lifted 2.4 dB (3.100) and 1.5 dB (3.101).
         narr, out = self.d / "bursts.wav", self.d / "bursts.mp3"
         narration_fixture(narr)
         x = retime.read(narr)
         for t in np.arange(1.2, 33.0, 2.0):
             k = int(t * 48000)
-            x[k:k + 960] += _square(0.02, 4000, 0.7)[:len(x[k:k + 960])]
+            x[k:k + 960] += _square(0.02, 3000, 0.9)[:len(x[k:k + 960])]
         retime.write(narr, x)
         info = mix.master_audiobook(narr, {}, out)
         got = mix.measure(out)
         self.assertLessEqual(abs(got["lufs"] - (-18.0)), 1.0)
         self.assertLessEqual(got["true_peak"], -2.0)
         self.assertTrue(4.0 <= got["lra"] <= 8.0)
+        self.assertIsNotNone(info["encode_overshoot_db"], "this encoder build lifted the bursts by less than the "
+                             f"gate needs ({info}): the fixture no longer provokes the overshoot this test is about")
         self.assertGreater(info["encode_overshoot_db"], 1.0)   # measured on the encode, not assumed
         self.assertGreater(info["encode_dip_passes"], 0)   # dipped where the encode overshot, no extra limiting
         self.assertAlmostEqual(info["voice_lufs"], -18.0, delta=0.6)   # the gain stayed: only the bursts moved

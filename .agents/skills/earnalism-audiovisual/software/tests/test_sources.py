@@ -230,6 +230,55 @@ def test_with_pd_rights_doc_validates_as_export(work, tmp_path, monkeypatch):
     assert cli._validate_export(out) == json.loads(out.read_text(encoding="utf-8"))
 
 
+def test_export_records_repo_relative_paths_that_read_in_another_checkout(tmp_path, monkeypatch):
+    """CI, 15 Dec 2026: an export recorded `/home/user/<repo>/production/...` paths, which no other checkout of the
+    repository has, so its clearance failed there (evidence unreadable). Inside a checkout the adapter's input and
+    evidence paths and the clearance's evidence path are recorded relative to it; the same export, copied to another
+    checkout, still validates; outside any checkout the path stays absolute."""
+    a, b = tmp_path / "a", tmp_path / "b"
+    for repo in (a, b):
+        shutil.copytree(FIX, repo / "production" / "src")
+        (repo / ".git").mkdir()
+    monkeypatch.setattr(sourcerights, "POLICY", a / "production" / "src" / "policy.json")
+    giant = a / "production" / "src" / "giant.md"
+    r = _build(giant, rights_path=_with_rights(a / "production" / "src", giant), policy_path=sourcerights.POLICY)
+    assert r["gate"]["status"] == "passed", r["gate"]
+    doc = r["doc"]
+    assert doc["adapter"]["input_path"] == "production/src/giant.md"
+    assert doc["adapter"]["evidence_path"] == doc["clearance"]["evidence_path"] == "production/src/rights-pd.json"
+    shutil.copy(a / "production" / "src" / "rights-pd.json", b / "production" / "src" / "rights-pd.json")
+    monkeypatch.setattr(sourcerights, "POLICY", b / "production" / "src" / "policy.json")
+    out = sources.write_src(b / "production" / "title", doc)       # the export as another checkout has it
+    assert cli._validate_export(out)["content_sha256"] == doc["content_sha256"]
+    assert sourcerights.verify_clearance(doc["clearance"], policy_path=sourcerights.POLICY, base=out) == []
+    assert sourcerights.stored_path(tmp_path / "outside.md") == str((tmp_path / "outside.md").resolve())
+
+
+def test_legacy_absolute_paths_from_another_checkout_still_read(tmp_path, monkeypatch):
+    """Exports written before 15 Dec 2026 carry absolute paths of the checkout that made them (/home/user/<repo>/...).
+    In another checkout (CI's runner) the same file is found by its path tail there, and the sha256 binding still
+    decides: a different file at that tail fails the clearance."""
+    a, b = tmp_path / "a", tmp_path / "b"
+    for repo in (a, b):
+        shutil.copytree(FIX, repo / "production" / "src")
+        (repo / ".git").mkdir()
+    monkeypatch.setattr(sourcerights, "POLICY", a / "production" / "src" / "policy.json")
+    giant = a / "production" / "src" / "giant.md"
+    r = _build(giant, rights_path=_with_rights(a / "production" / "src", giant), policy_path=sourcerights.POLICY)
+    doc = json.loads(json.dumps(r["doc"]))
+    gone = "/nonexistent-checkout/repo/"   # the absolute paths an old export recorded on another machine
+    for block, key in ((doc["adapter"], "input_path"), (doc["adapter"], "evidence_path"), (doc["clearance"], "evidence_path")):
+        block[key] = gone + block[key]
+    shutil.copy(a / "production" / "src" / "rights-pd.json", b / "production" / "src" / "rights-pd.json")
+    monkeypatch.setattr(sourcerights, "POLICY", b / "production" / "src" / "policy.json")
+    out = sources.write_src(b / "production" / "title", doc)
+    assert sourcerights.resolve_stored(doc["clearance"]["evidence_path"], out) == b / "production" / "src" / "rights-pd.json"
+    assert sourcerights.verify_clearance(doc["clearance"], policy_path=sourcerights.POLICY, base=out) == []
+    assert cli._validate_export(out)["content_sha256"] == doc["content_sha256"]
+    (b / "production" / "src" / "rights-pd.json").write_text("{}", encoding="utf-8")   # a different file at that tail
+    assert sourcerights.verify_clearance(doc["clearance"], policy_path=sourcerights.POLICY, base=out) != []
+
+
 def _cleared_export(work, tmp_path, monkeypatch):
     monkeypatch.setattr(sourcerights, "POLICY", work / "policy.json")
     r = _build(rights_path=_with_rights(work, GIANT), policy_path=work / "policy.json")

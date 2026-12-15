@@ -297,7 +297,7 @@ def _clearance(root: Path, clearance_path, film_no: int, manifest_path=None) -> 
     if not isinstance(block, dict):
         return [f"clearance: {path} is not a clearance object"] + extra, binding
     try:
-        reasons = list(sourcerights.verify_clearance(block, policy_path=sourcerights.POLICY))
+        reasons = list(sourcerights.verify_clearance(block, policy_path=sourcerights.POLICY, base=path))
         want = sourcerights.active_regions(sourcerights.POLICY)[0]
     except (ValueError, OSError, KeyError, TypeError) as e:
         return [f"clearance: could not be verified ({type(e).__name__}: {e})"] + extra, binding

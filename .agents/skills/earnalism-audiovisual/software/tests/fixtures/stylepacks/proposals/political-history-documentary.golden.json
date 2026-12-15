@@ -5,7 +5,7 @@
    "cast": "79c69446042216e5eeecb042a55955c804341dcc68395defbc8f45ca84f42d17",
    "plan": "432fd76c3d73b337a7738469516121871f2eb795eeebd2bf5a79e4ca9668f432",
    "roster": "8528ca724eece24c013e08fcd6545ced8856733f887d462842954acefc06dc42",
-   "style_pack": "5d4d6a2d9d18241dc476b0c7c1a30bfe12b47862bc35bab11317be77c9bbf78a"
+   "style_pack": "e1ca93e30456a795a987eb128b0982b93b939ce3c07965be5236a0ac33520750"
   },
   "complete": true,
   "decision": null,
@@ -42,7 +42,7 @@
   "bound": {
    "cast": "e12a9d639c30265660c415ce0bcc086f4311e9c79979b1cec3e6fa089c5b789d",
    "plan": "a52f5dd81fe00e63146a5d562617c1824a3d34110b745b12250942ddacb557ba",
-   "style_pack": "5d4d6a2d9d18241dc476b0c7c1a30bfe12b47862bc35bab11317be77c9bbf78a"
+   "style_pack": "e1ca93e30456a795a987eb128b0982b93b939ce3c07965be5236a0ac33520750"
   },
   "decision": null,
   "edges": {
@@ -94,7 +94,7 @@
  "style_pack": {
   "alternatives": [],
   "bound": {
-   "treatment": "e629ba114dc0edaa0b7b23935c97f647a0297ac7e0cfc868c11a23998e652b21"
+   "treatment": "21917994100972a2a26e1112ab844704ee86fe1adde8b978e4bfb9b7305799f7"
   },
   "decision": null,
   "proposed": {
@@ -202,7 +202,7 @@
       "palette": "muted ochre, ink-blue, ash grey",
       "texture": "aged paper grain, ink lines and folded map creases"
      },
-     "prompt_prefix": "Archival maps with animated routes, period papers and documents, architecture, landscapes, silhouettes, instruments, timelines, muted ochre, ink-blue and ash grey, full-bleed wide frames, blank unlettered maps and paper."
+     "prompt_prefix": "Archival maps with animated routes, period papers and documents, architecture, landscapes, silhouettes, instruments, timelines, muted ochre, ink-blue and ash grey, full-bleed wide frames, blank unlettered maps and paper, cloth-bound ledgers, flags and landmarks as named."
     },
     "voices": {
      "narrator": {

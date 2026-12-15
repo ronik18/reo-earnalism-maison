@@ -874,7 +874,8 @@ def _r_period(c, d):
 def _r_factcheck(c, d):
     want = "the reviewer's factcheck.json bound to the current scripts, every claim supported"
     ad = (c.rec.data.get("source") or {}).get("adapter") or {}
-    p = Path(str(ad.get("input_path") or "")).parent / "factcheck.json"
+    from . import sourcerights
+    p = sourcerights.resolve_stored(str(ad.get("input_path") or ""), c.rec.root).parent / "factcheck.json"
     doc = _json_file(p) if ad.get("input_path") else None
     if not isinstance(doc, dict):
         return c.item(d, "fail", f"no factcheck.json beside the series outline ({p})", want)

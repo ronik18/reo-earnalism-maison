@@ -48,6 +48,7 @@ ROLE_SAMPLES = [
     ("root/langs/bn/stills/adopt-s01-stills-ab12/s01-2--c1.png", "make"),
     ("root/langs/bn/music/adopt-s01-music-cd34/licences.json", "make"),
     ("root/film_clips/j2/clips/s01-1a.contact.png", "make"), ("root/film_clips/j2/clips/s01-1a.motion.json", "make"),
+    ("root/film_clips/j2/clips/s01-1a.edges.json", "make"), ("root/film_clips/j2/clips/s01-1a.edges.png", "make"),
     ("root/music/j3/cue-pick.json", "make"), ("root/film_clips/j2/clips/s01-1a.mp4", "compute"),
     ("root/music/j3/licences.json", "compute"),
 ]
