@@ -851,6 +851,13 @@ def edit_cell_helpers() -> dict:
     return _EDIT_HELPERS
 
 
+def edit_cell_helper_sha256() -> str:
+    """The sha256 of the edit cell's helper block as it stands in this checkout: what rebuilt a mask for the import
+    check (a mask_outside row keeps it, so a later change of the helpers is visible beside an old verdict)."""
+    text = (_TEMPLATES / "edit_cell.py.txt").read_text(encoding="utf-8")
+    return hashlib.sha256(text[text.index("# --- helpers"):text.index("# --- end helpers")].encode("utf-8")).hexdigest()
+
+
 def _template_cells(kind, template: Path) -> list:
     """The job's own cells: a stills template carries its gate cell after the stills, split at the marker
     (the gate's licence allowlist and anchor threshold are baked in from this module)."""
@@ -1603,6 +1610,10 @@ def _edit_items(record, spec: dict) -> tuple:
                                  "the bands; a masked edit repaints boxes of the source)")
             from PIL import Image
             with Image.open(io.BytesIO(data)) as im:
+                if im.format != "PNG" or im.mode != "RGB":   # refuse before the GPU runs what the import check would
+                    raise ValueError(f"edit {key!r}: a masked edit needs an 8-bit RGB PNG source (this one is "
+                                     f"{im.format} {im.mode}); the cell writes RGB PNG and the import check compares "
+                                     "the two files as decoded, so any other source could never pass")
                 mask = _edit_mask(key, s["mask"], im.size)
         source = f"sources/{job}--{name}"
         members[source] = data

@@ -156,7 +156,10 @@ Colab, no randomness. Install with `pip install -r software/requirements-touchup
 - **Heal** (15 Dec 2026): `{"op": "heal", "box": [x0, y0, x1, y1]}` (any `mask`, no op-specific keys) redraws the
   selection with retouch's fill: harmonic from its edge plus texture sampled from a ring of untouched pixels, seeded
   from the image's own sha256, so the same picture and boxes always heal the same way. For removing an object from a
-  plain ground (a frame on a wall, a figure or a lamp in a plate). Retouch's small-defect rule holds: one heal
+  flat, evenly lit, low-texture ground only (a frame on a bare wall). The ground just outside the selection is
+  measured before anything is drawn (`patchgate.heal_eligibility`: flatness, boundary contrast, texture); a heal across
+  a light edge, a doorway, a glow or wood grain is refused with what was measured, the source stays as it was, and the
+  fix goes to a masked edit. Retouch's small-defect rule holds too: one heal
   selection at most 3% of the image, an item's heal selections at most 6% together. Reference sheets and plates of a
   reference-v1 title use it through `touchup --refs` (keys `anchor-*`/`plate-*`, sources of imported `refs` jobs, no
   `scene` or `crop`; [reference pipeline](reference-pipeline.md), Fixing a near-miss sheet or plate).
@@ -230,8 +233,9 @@ images (for example a correct still of the same character or setting).
   source size and pastes it inside the grown boxes over the source, with a linear ramp of `feather` px outside them:
   every pixel farther out is the source's own. The grown boxes may cover at most 25% of the source (wider is a
   whole-image edit). The manifest records each masked item's boxes, grow, feather and changed-pixel share; the import
-  check's `mask_outside` verifies the source is untouched beyond the ramp, and `pick` refuses a candidate that fails
-  it. A masked edit narrows any edit (a film still on any pipeline); on reference-v1 it is the route for an anchor
+  check's `mask_outside` verifies the source is untouched beyond the ramp (exactly, every channel, as decoded; a
+  size, mode or format change fails), and `pick`, the check line and the reference freeze refuse a candidate that
+  does not pass it, with no override and one `mask_leak` ledger row. A masked edit narrows any edit (a film still on any pipeline); on reference-v1 it is the route for an anchor
   sheet's face, facial hair, prop or clothing (`job edit --refs`, [reference pipeline](reference-pipeline.md), Fixing a
   near-miss sheet or plate).
 - Review each candidate at full size (faithfulness, identity against the refs, nothing else

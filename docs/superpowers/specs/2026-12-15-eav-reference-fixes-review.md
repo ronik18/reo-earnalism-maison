@@ -6,7 +6,8 @@ Scope: commit `1afea299` ("eav: reference fixes - local heal for plates, masked 
 
 How this record was made: the findings F1 to F9 were established read-only (reading the diff, tracing call paths,
 reproducing the production heals, measuring the review records) before any file was changed. They were written out
-here while the fixes were made. F10 was found later, by a test of the fix for F3. Each finding says whether it is an
+here while the fixes were made. F10 was found later, by a test of the fix for F3, and F11 later still, when the GPU
+validation procedure was written. Each finding says whether it is an
 **observed defect** (reproduced or seen in a production file), an **inferred risk** (follows from the code, not seen
 happening) or an **unverified hypothesis** (needs a measurement that was not available).
 
@@ -139,6 +140,22 @@ below about the masked-edit route is therefore from code, CPU tests and the note
 - Impact: a healed plate can only be clean after a person's review record, and the command that takes that review
   stopped with a traceback for exactly this kind of job.
 - Remediation: a touch-up's review words come from its manifest (source and op notes). Test: `DiscoveryTests`.
+
+### F11. `exchange-collect` imports an edit job without the import check (High, inferred risk; found during implementation)
+
+- Where: `eav/cli.py` `cmd_exchange_collect` (5736 at `dc29142c`): it calls `importer.import_job` and returns; only
+  `cmd_import` and `pick` ran the import check, and no command runs it alone.
+- Root cause: the check was added to `import` and never to the second import route.
+- Evidence: read from the code; not seen happening, because the queued masked batch has not run.
+- Impact: the queued reference-fix batch is an exchange batch with target `refs`, which skips `pick`. Its candidates
+  would have reached the check line with no `mask_outside` row. Before this review that meant an unchecked mask could
+  be frozen (F1); after the fixes for F1 and F5 it would have meant every candidate reads unreviewed and none can be
+  frozen.
+- Remediation: `exchange-collect` runs and prints the import check as `import` does, and `check-candidates` runs it
+  itself for an edit job with no report or one from before the exact check. One ledger row per leak whichever stage
+  finds it first. Tests: `FreezeTests.test_the_check_line_runs_the_import_check_a_collect_did_not_leave`,
+  `test_exchange_collect_runs_the_import_check_as_import_does`.
+- Regression risk: low; the check only reads files.
 
 ### Observations that are not defects of this change
 

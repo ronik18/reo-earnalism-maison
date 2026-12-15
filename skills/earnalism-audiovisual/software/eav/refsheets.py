@@ -133,6 +133,67 @@ def _clean_check(root, job: str, fname: str, digest: str) -> Path:
     return p
 
 
+def _mask_holds(root, record, job: str, fname: str, file: Path, digest: str):
+    """The mask rule at the last stage before a reference is fixed. A candidate of an edit job whose item carries a
+    mask is compared again, on the very bytes being frozen, with its source from the job's inputs.zip (importcheck.
+    mask_outside: exact, every channel, as decoded). When the zip is not in this checkout (it is built for the run and
+    kept in the exchange), the import check's own row for this very sha256 stands in, and only a report of the current
+    check_version counts. Returns {"verdict": "pass", "mask_sha256", "check_version", "how"} for a masked item, None
+    for an item without a mask; RefStop (and one mask_leak row of the defect ledger, stage "freeze") when a pixel
+    outside the mask differs or neither comparison can be made. Nothing overrides it."""
+    import io
+    import zipfile
+
+    from PIL import Image
+
+    from . import importcheck
+    art = next((a for a in record.data["artifacts"]
+                if a["kind"] == "colab_job" and a["meta"].get("job_id") == job and a["meta"].get("inputs_zip")), None)
+    stem = Path(fname).stem
+    leak, source_sha, how = None, None, "inputs.zip"
+    try:
+        if art is None:
+            raise OSError("the record holds no inputs.zip for the job")
+        z, items = importcheck._items(Path(root) / art["meta"]["inputs_zip"])
+    except (OSError, ValueError, KeyError, zipfile.BadZipFile) as e:
+        doc = importcheck.load(root, job)
+        row = importcheck.by_sha(doc).get(digest) if (doc or {}).get("check_version") == importcheck.CHECK_VERSION else None
+        if row is None:
+            raise RefStop(f"{job}/{fname}: the job's inputs.zip cannot be read ({type(e).__name__}: {e}) and "
+                          f"review/import-check-{job}.json holds no current row for this file; a reference fix is "
+                          "frozen only when its mask was checked: put the job's inputs.zip back (it is in the exchange) "
+                          "and run the import check again") from None
+        if row.get("mask_outside") is None:
+            return None
+        leak, source_sha, how = row["mask_outside"], row.get("source_sha256"), f"review/import-check-{job}.json"
+    else:
+        with z:
+            item = items.get(stem)
+            if item is None:
+                raise RefStop(f"{job}/{fname} is not an item of the job's inputs.zip; a reference fix is frozen only "
+                              "when its mask can be checked")
+            if item.get("mask") is None:
+                return None
+            try:
+                data = z.read(item["source"])
+                source_sha = hashlib.sha256(data).hexdigest()
+                with Image.open(file) as cand, Image.open(io.BytesIO(data)) as src:
+                    leak = importcheck.mask_outside(cand, src, item["mask"])
+            except (OSError, KeyError, TypeError, ValueError) as e:
+                leak = {"verdict": "unreviewed",
+                        "detail": f"the candidate or its source cannot be read ({type(e).__name__}: {e})"}
+    if leak.get("verdict") != "pass":
+        model = next((a["meta"].get("model") for a in record.data["artifacts"]
+                      if a["meta"].get("job_id") == job and isinstance(a["meta"].get("model"), dict)), None)
+        importcheck.record_leak(root, importcheck.leak_row(job, stem, digest, leak, "freeze", None, source_sha, model))
+        what = (f"{leak.get('pixels')} pixel(s) outside its mask differ from the source (largest difference "
+                f"{leak.get('max_diff')})" if leak.get("pixels") else leak.get("detail") or "the mask check did not pass")
+        raise RefStop(f"{job}/{fname}: {what}; a masked fix is frozen only when every pixel outside its mask is the "
+                      "source's (rerun the item; recorded in learning/defects.jsonl)")
+    return {"verdict": "pass", "mask_sha256": (leak.get("mask") or {}).get("sha256"),
+            "check_version": importcheck.CHECK_VERSION, "how": how}
+
+
 def _attestation(by, quote) -> tuple:
     if not isinstance(by, str) or not by.strip():
         raise RefStop("freeze needs --by: who picked (the owner's picks stay the owner's)")
@@ -150,7 +211,8 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
     refs/frozen event. Each pick must be a candidate of that very sheet or plate (<name>--c<N>.png) in an imported
     sheets job, or in a reference fix of one (a touchup or edit job whose target is "refs": a healed plate, a masked
     edit of an anchor; owner 15 Dec 2026), unchanged since import, that the check line (Lane L2's
-    review/check-<job>.json) found clean with the same sha256. A frozen name keeps its pick unless `replace` is True (or names it); freezing the same pick again
+    review/check-<job>.json) found clean with the same sha256; a masked edit is also compared with its source once more
+    (`_mask_holds`: exact outside the mask, or no freeze). A frozen name keeps its pick unless `replace` is True (or names it); freezing the same pick again
     keeps the pick and records the new attestation. All or nothing: on any refusal refs.json is left as it was."""
     root = Path(root)
     by, quote = _attestation(by, quote)
@@ -165,7 +227,7 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
         if not isinstance(pick, dict) or set(pick) - {"job", "file"}:
             raise RefStop(f"the pick of {name} must be {{job, file}}, not {pick!r}")
         job, fname = pick.get("job"), pick.get("file")
-        _, digest, _ = _recorded(record, job, fname)
+        file, digest, _ = _recorded(record, job, fname)
         kind, target = jobs[job]
         if not (kind == "sheets" or (kind in FIX_KINDS and target == colab_jobs.SHEETS_TARGET)):
             raise RefStop(f"{name}: {job} is a {kind} job of {target}; references are frozen from sheets jobs and from "
@@ -173,12 +235,14 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
         if colab_jobs.CANDIDATE_SUFFIX.sub("", Path(fname).stem) != name:
             raise RefStop(f"{name}: {fname} is another sheet's or plate's file")
         report = _clean_check(root, job, fname, digest)
+        held = _mask_holds(root, record, job, fname, file, digest) if kind == "edit" else None
         entry = {"job": job, "file": fname, "sha256": digest}
         old = doc[sec].get(name)
         if old is not None and {k: old.get(k) for k in entry} != entry and name not in allowed:
             raise RefStop(f"{name} is frozen to {old['job']}/{old['file']} ({old['sha256'][:12]}); a new pick "
                           "replaces it only with replace (refpipe-freeze --replace NAME)")
-        doc[sec][name] = {**entry, "by": by, "quote": quote, "check": report.relative_to(root).as_posix()}
+        doc[sec][name] = {**entry, "by": by, "quote": quote, "check": report.relative_to(root).as_posix(),
+                          **({} if held is None else {"mask_check": held})}
     out = _write(root, doc)
     record.event("refs", "frozen", {"names": sorted(picks), "by": by, "quote": quote,
                                     "sha256": hashlib.sha256(out.read_bytes()).hexdigest()})

@@ -209,6 +209,16 @@ def masked_paste(generated, src, boxes, grow, feather):
     return Image.fromarray(np.where(a > 0, mixed, s).astype(np.uint8), "RGB")
 
 
+def outside_changed(image, src, boxes, grow, feather):
+    """The number of pixels of a masked edit's output that differ from the source where mask_alpha is 0 (every channel,
+    both as they stand, no conversion): 0 for a paste that held. The import check asks the same of the written file."""
+    a, b = np.asarray(image), np.asarray(src)
+    if a.shape != b.shape or a.dtype != b.dtype:
+        return int(a.shape[0] * a.shape[1])
+    diff = (a != b) if a.ndim == 2 else (a != b).any(axis=2)
+    return int((diff & (mask_alpha(src.size, boxes, grow, feather) == 0)).sum())
+
+
 def changed_share(image, src):
     """The share of pixels whose RGB differs from the source (a masked edit's footprint, for the manifest)."""
     a, b = np.asarray(image.convert("RGB")), np.asarray(src.convert("RGB"))
@@ -323,13 +333,15 @@ def decode_f32(latents, width, height):
 
 import diffusers
 SECONDS = {}
+PEAK_VRAM = {}   # per item: the largest GPU memory torch held while it ran (GiB, torch.cuda.max_memory_allocated)
 MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELINE,
               "diffusers": diffusers.__version__, "diffusers_pin": DIFFUSERS_PIN,
               "licences": LICENCES, "gpu": gpu.name, "vram_gib": round(VRAM_GIB, 1),
               "transformer_precision": PRECISION, "transformer_kept_bf16": SKIPPED,
               "text_encoder_precision": "bf16", "vae_decode": "float32",
               "offload": "enable_model_cpu_offload", "output_size": "source size (LANCZOS)",
-              "seconds_per_image": SECONDS}
+              "torch": torch.__version__, "cuda": torch.version.cuda,
+              "seconds_per_image": SECONDS, "peak_vram_gib": PEAK_VRAM}
 CANVAS_ITEMS = {}   # per canvas item: the letterbox trim, the band box and the seam score (manifest model)
 if inpaint is not None:
     MODEL_INFO["canvas_pipeline"] = INPAINT_PIPELINE
@@ -352,6 +364,7 @@ for item in JOB["items"]:
     if not may_start(last):
         break
     started = time.time()
+    torch.cuda.reset_peak_memory_stats()
     src = IMAGES[item["source"]]
     canvas, mask_spec = item.get("canvas"), item.get("mask")
     if canvas:   # portrait outpaint: trim baked letterbox bars, pad onto the canvas, repaint the bands only
@@ -389,14 +402,22 @@ for item in JOB["items"]:
     elif mask_spec:
         final = masked_paste(fit_back(out, src.size), src, mask_spec["boxes"], mask_spec["grow"],
                              mask_spec["feather"])
+        leaked = outside_changed(final, src, mask_spec["boxes"], mask_spec["grow"], mask_spec["feather"])
         MASK_ITEMS[item["key"]] = {"boxes": mask_spec["boxes"], "grow": mask_spec["grow"],
-                                   "feather": mask_spec["feather"], "changed_share": round(changed_share(final, src), 4)}
-        print(item["key"], "masked edit: changed", MASK_ITEMS[item["key"]]["changed_share"], "of the pixels")
+                                   "feather": mask_spec["feather"], "changed_share": round(changed_share(final, src), 4),
+                                   "outside_px": leaked}
+        if leaked:   # never written: a masked edit that touched the source outside its mask is not a candidate
+            print("NOT WRITTEN:", item["key"], "changed", leaked, "pixel(s) outside its mask")
+            last = time.time() - started
+            continue
+        print(item["key"], "masked edit: changed", MASK_ITEMS[item["key"]]["changed_share"], "of the pixels,",
+              leaked, "outside the mask")
     else:
         final = fit_back(out, src.size)
     final.save(OUT_DIR / (item["key"] + ".png"))
     last = time.time() - started
     SECONDS[item["key"]] = round(last, 1)
+    PEAK_VRAM[item["key"]] = round(torch.cuda.max_memory_allocated() / 2 ** 30, 2)
     print("wrote", item["key"], "%dx%d" % final.size, "(model %dx%d, %d steps)" % (width, height, item["steps"]),
           "in %.1f s per image" % last)
 if SECONDS:

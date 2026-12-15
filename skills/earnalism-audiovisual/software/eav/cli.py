@@ -2494,12 +2494,21 @@ def _job_review_media(rec, job_id) -> list:
         raise Stop(f"{job_id} is not an imported stills, edit or sheets job", f"{PROG} status --root {rec.root}")
     words = {}
     try:
+        if job.get("inputs_zip") is None:   # a touch-up has no notebook and no zip: its words are its ops' notes
+            raise KeyError("inputs_zip")
         with zipfile.ZipFile(rec.root / job["inputs_zip"]) as z:
             for it in json.loads(z.read("job.json")).get("items") or []:
                 if isinstance(it, dict) and it.get("key"):
                     words[it["key"]] = it.get("subject") or it.get("instruction") or it.get("prompt")
     except (OSError, KeyError, ValueError, zipfile.BadZipFile):
         pass
+    if job["kind"] == "touchup":
+        try:
+            for it in json.loads(job["manifest"].read_text(encoding="utf-8")).get("items") or []:
+                notes = [str(o["note"]) for o in it.get("ops") or [] if isinstance(o, dict) and o.get("note")]
+                words[it["key"]] = "touch-up of " + str(it.get("source")) + (": " + "; ".join(notes) if notes else "")
+        except (OSError, KeyError, ValueError, TypeError, AttributeError):
+            pass
     out = []
     for stem, path in sorted(_stills_files(rec, job_id, job["kind"]).items()):
         base = re.sub(r"--c\d+$", "", stem)
@@ -5762,6 +5771,8 @@ def cmd_exchange_collect(args):
                                             "outputs_tar_sha256": tar_sha, "members": sorted(names)})
     print(f"Collected {k} (sha256 {tar_sha}) and imported {len(arts)} verified file(s) from "
           f"{job['kind']} job {job['job_id']}; settled {args.units:g} CU.")
+    if job["kind"] == "edit":   # the same check `import` runs: a collected edit candidate is never left unchecked
+        _print_import_check(rec, job)
 
 
 # ---------------------------------------------------------------- Modal bills (references/modal-route.md)
@@ -8366,10 +8377,29 @@ PICK_KINDS = ("stills", "retouch", "touchup", "edit", "sheets")  # jobs whose <k
 PATCH_KINDS = ("retouch", "touchup", "edit")  # always patches of picked candidates; never a base
 
 
+REVIEW_ONLY_STEM = re.compile(r"--(?:mask|overlay|diff|compare)$")   # pictures filed beside candidates for a person to open
+REVIEW_ONLY_KINDS = ("retouch_mask", "touchup_mask")                 # the record's kinds of those pictures
+
+
+def _review_only(rec, path: Path) -> bool:
+    """True for a file of a job folder that is not a picture of the job: a review-only mask or overlay (by its name, or
+    by the kind the record filed it under), a hidden or temporary file, or anything that is not a regular file."""
+    if path.name.startswith((".", "~")) or ".tmp" in path.suffixes or ".part" in path.suffixes or not path.is_file():
+        return True
+    if REVIEW_ONLY_STEM.search(path.stem):
+        return True
+    rel = path.relative_to(rec.root).as_posix()
+    return any(a["path"] == rel and a["kind"] in REVIEW_ONLY_KINDS for a in rec.data["artifacts"])
+
+
 def _stills_files(rec, job_id, kind="stills") -> dict:
-    """{file stem: path} of one imported stills (or retouch) job's images."""
+    """{file stem: path} of one imported stills, sheets, retouch, touchup or edit job's pictures: its candidates and
+    stills, never the review-only files beside them (`_review_only`: a <key>--mask.png, an overlay, a temporary
+    file). The one place a job folder is listed: the check line, the still review, the import check and pick all
+    read it, so a mask can no more be judged, reviewed or picked than it can enter the film."""
     folder = rec.root / kind / job_id
-    return {p.stem: p for p in sorted(folder.iterdir()) if p.suffix.lower() in film.STILL_EXTS}
+    return {p.stem: p for p in sorted(folder.iterdir())
+            if p.suffix.lower() in film.STILL_EXTS and not _review_only(rec, p)}
 
 
 def _candidate_files(files: dict) -> dict:
@@ -8480,6 +8510,7 @@ def cmd_pick(args):
     if paste_over and job["kind"] != "edit":
         raise Stop("--override-ref-paste goes with an edit job only", "Drop it")
     checked = _import_check(rec, job) if job["kind"] == "edit" else {}
+    masked = _masked_stems(rec, job)
     banded = []
     for key in list(review_over) + list(fail_over) + list(paste_over):
         if key not in choices:
@@ -8542,10 +8573,19 @@ def cmd_pick(args):
                                f"{paste.get('ref_corr')} than to its source at {paste.get('source_corr')}; "
                                f"--override-ref-paste {key}=\"<what you saw>\")")
         leak = found.get("mask_outside") or {}
-        if leak.get("verdict") == "fail":   # a masked edit changed pixels outside its grown, feathered boxes
-            blocked.append(f"{key} c{n}: the masked edit changed {leak.get('pixels')} pixel(s) outside its mask (max "
-                           f"difference {leak.get('max_diff')}{'; ' + leak['detail'] if leak.get('detail') else ''}); "
-                           "the paste-back did not hold: rerun the item")
+        if (path.stem in masked or found.get("masked") or leak) and leak.get("verdict") != "pass":
+            # a masked edit passes only with a passing mask_outside row: a fail, an unreviewed or a missing row (a
+            # report from before the row existed, a renamed file) all refuse, there is no override, and the refusal
+            # is one mask_leak row of the defect ledger (once per candidate, whichever stage saw it first)
+            from . import checkline, importcheck
+            what = (f"changed {leak.get('pixels')} pixel(s) outside its mask (max difference {leak.get('max_diff')})"
+                    if leak.get("verdict") == "fail" and leak.get("pixels") is not None else
+                    leak.get("detail") or "has no passing mask_outside row in the import check")
+            blocked.append(f"{key} c{n}: the masked edit {what}; the source stays untouched outside the mask or the "
+                           "candidate is not used: rerun the item (no override)")
+            importcheck.record_leak(rec.root, importcheck.leak_row(
+                args.job, path.stem, digest, leak or {"verdict": "unreviewed"}, "pick",
+                checkline.plan_resolver(rec.root)(path.stem), found.get("source_sha256"), _job_model(rec, args.job)))
         if (found.get("black_bands") or {}).get("verdict") == "fail":
             banded.append(f"{key} c{n} ({', '.join(f'{k} {v} px' for k, v in found['black_bands']['sides'].items())})")
         picked[key] = {"candidate": n, "file": path.relative_to(rec.root).as_posix(), "sha256": digest}
@@ -8603,23 +8643,49 @@ def _print_import_check(rec, job):
         return
     paste = sorted(r["key"] for r in rows if (r.get("ref_paste") or {}).get("verdict") != "pass")
     banded = sorted(r["key"] for r in rows if (r.get("black_bands") or {}).get("verdict") == "fail")
-    leaked = sorted(r["key"] for r in rows if (r.get("mask_outside") or {}).get("verdict") == "fail")
+    leaked = sorted(r["key"] for r in rows if r.get("mask_outside") and r["mask_outside"].get("verdict") != "pass")
     print(f"Import check ({importcheck.report_path(rec.root, job['job_id']).relative_to(rec.root)}): "
           f"{len(paste)} reference paste(s) or unchecked{': ' + ', '.join(paste) if paste else ''}; "
           f"{len(banded)} with black bands{': ' + ', '.join(banded) if banded else ''}"
           + (" (fix recipe centre_crop_rescale, local CPU)" if banded else "")
-          + (f"; {len(leaked)} masked edit(s) changed pixels outside the mask (pick refuses them): "
+          + (f"; {len(leaked)} masked edit(s) changed pixels outside the mask or could not be checked (pick and the "
+             f"reference freeze refuse them; one mask_leak row each in learning/defects.jsonl): "
              + ", ".join(leaked) if leaked else "") + ".")
 
 
+def _job_model(rec, job_id):
+    """The model configuration an imported job's candidates were made with (the `model` block the importer copied from
+    the job's manifest onto each artifact), or None."""
+    for a in rec.data["artifacts"]:
+        if a["meta"].get("job_id") == job_id and isinstance(a["meta"].get("model"), dict):
+            return a["meta"]["model"]
+    return None
+
+
+def _masked_stems(rec, job) -> dict:
+    """{candidate stem: mask} of an edit job's masked items, read from its inputs.zip ({} for any other job, or when
+    the zip cannot be read: pick then still refuses an edit candidate that is not in the import check)."""
+    from . import importcheck
+    if job["kind"] != "edit":
+        return {}
+    try:
+        return importcheck.masked_stems(rec.root / job["inputs_zip"])
+    except (OSError, ValueError, KeyError, zipfile.BadZipFile):
+        return {}
+
+
 def _import_check(rec, job) -> dict:
-    """{sha256: candidate row} of an edit job's import check (lessons 1 and 9), run now when the report is missing."""
+    """{sha256: candidate row} of an edit job's import check (lessons 1 and 9), run now when the report is missing, or
+    when it predates the exact mask check (check_version) and the job has masked items."""
     from . import checkline, importcheck
     doc = importcheck.load(rec.root, job["job_id"])
+    if doc is not None and doc.get("check_version") != importcheck.CHECK_VERSION and _masked_stems(rec, job):
+        doc = None
     if doc is None:
         try:
             doc = importcheck.check_files(rec.root, job["job_id"], rec.root / job["inputs_zip"],
-                                          _stills_files(rec, job["job_id"], "edit"), checkline.plan_resolver(rec.root))
+                                          _stills_files(rec, job["job_id"], "edit"), checkline.plan_resolver(rec.root),
+                                          _job_model(rec, job["job_id"]))
         except (OSError, ValueError, KeyError, zipfile.BadZipFile) as e:
             raise Stop(f"the import check of {job['job_id']} cannot run: {e}",
                        "Fix the job's inputs.zip or candidate files; a pick of an unchecked edit candidate is refused")
@@ -8784,6 +8850,24 @@ def _clip_frame(clip: Path, n: int, dest: Path):
         raise Stop(f"{clip.name} has no frame {n}", "Name a frame inside the take (frames count from 0)")
 
 
+def _record_heal_refusal(rec, job_id, key, source_sha, op, refused) -> bool:
+    """One heal_patch gate row for a heal op refused before drawing (once per source picture and box): what was
+    measured, why it was refused and the route to take, so the lesson (this ground needs a masked edit) is learned."""
+    from . import checkline, defects, patchgate
+    box = op.get("box")
+    if any(r.get("source") == "gate" and r.get("detector") == "heal_eligibility" and r.get("sha256") == source_sha
+           and (r.get("detail") or {}).get("box") == box for r in defects.read(rec.root)):
+        return False
+    return defects.append(rec.root, {
+        "kind": "heal_patch", "key": key, "source": "gate", "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "features": defects.features(checkline.plan_resolver(rec.root)(key) or {}),
+        "detector": "heal_eligibility", "sha256": source_sha, "job": job_id,
+        "detail": {"source_sha256": source_sha, "op": refused.op_no, "box": box, "stage": "touchup",
+                   "measures": refused.report["measures"], "thresholds": refused.report["thresholds"],
+                   "reasons": refused.report["reasons"], "severity": "blocking",
+                   "recovery": patchgate.ROUTE, "disposition": "refused before drawing; the source is unchanged"}})
+
+
 def cmd_touchup(args):
     """Repaint small defects in hand-placed boxes of imported stills (OpenCV, local, no model):
     one <key>--c1.png candidate and one <key>--mask.png (review only) per item, filed as an
@@ -8846,8 +8930,14 @@ def cmd_touchup(args):
             with Image.open(path) as im:
                 img = np.asarray(im.convert("RGB"))
             crop = crops.get(key)
+            healed = []
             try:
-                edited, mask = touchup.apply(img, ops, rec.root, crop=crop)
+                edited, mask = touchup.apply(img, ops, rec.root, crop=crop, heal_reports=healed)
+            except touchup.HealRefused as e:   # nothing was drawn; the refusal is kept so the route is learned
+                _record_heal_refusal(rec, job_id, key, digest, ops[e.op_no - 1], e)
+                raise Stop(f"touchup {key!r}: {e}",
+                           "Leave the source as it is and fix it with a masked edit; the refusal is one heal_patch "
+                           "row of learning/defects.jsonl") from None
             except ValueError as e:
                 raise Stop(f"touchup {key!r}: {e}", "Fix the item's ops or crop") from None
             if crop is not None and ops is None:
@@ -8861,6 +8951,7 @@ def cmd_touchup(args):
                              "source_frame_sha256": sha256_file(fsrc),
                              "frame_decoder": "ffmpeg select=eq(n,N), lossless PNG"}),
                          "ops": ops, **({} if crop is None else {"crop": crop}),
+                         **({"heal_eligibility": healed} if healed else {}),
                          "licence": lic, "candidate": f"touchup/{job_id}/{key}--c1.png",
                          "candidate_sha256": sha256_file(stage / "out" / f"{key}--c1.png"),
                          "mask": f"touchup/{job_id}/{key}--mask.png",
