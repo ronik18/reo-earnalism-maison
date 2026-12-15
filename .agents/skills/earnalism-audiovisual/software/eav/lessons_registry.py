@@ -3,8 +3,11 @@ gate that stops it next time (references/lessons-registry.json). Prose lessons (
 this file is read by the code, so a lesson with no enforcement shows up as owed instead of being forgotten.
 
   entry  {id, date, title, what, evidence, covers: [critique expectation ids it answers], gate: {kind, ref} | null,
-          status: "gated" | "open", defect_kind?: a kind of references/defect-kinds.json | null,
-          basis?: "symptom" | "verified_cause", cause?: {cause, verified_by, evidence, note?}}
+          status: "gated" | "open" | "retired", defect_kind?: a kind of references/defect-kinds.json | null,
+          basis?: "symptom" | "verified_cause", cause?: {cause, verified_by, evidence, note?},
+          scope?: "title" | "series" | "global", scope_ref?: the title or series it holds for,
+          reviewed_by?: who reviewed the evidence, promoted_by?: who made it a lesson,
+          retired?: {date, reason, by}}
   gate kinds  check        a machine check id in critique_expect.MACHINE_CHECKS
               lint         a shotlint code (L14 ...) named in shotlint's docstring
               expectation  an expectation id of references/critique-expectations.json
@@ -17,17 +20,27 @@ this file is read by the code, so a lesson with no enforcement shows up as owed 
               `cause` a person verified, with who verified it and where the evidence is (defects.cause_problem). A
               lesson is written by root from recurring incidents: eav learn only ever proposes one, open, with its
               incident count, and defects.owed asks for none below two incidents.
+              Attribution and reach (15 Dec 2026), all optional and checked when given: `scope` says where the lesson
+              holds (a lesson without one is read as "global": the registry ships with the skill and is read for every
+              title); "title" and "series" name which one in `scope_ref`, "global" names none. `reviewed_by` and
+              `promoted_by` are names, never empty. A lesson is withdrawn by status "retired" with `retired`: the day
+              (YYYY-MM-DD), the reason and who decided; the entry stays in the file as the record. A retired lesson
+              keeps its gate text but covers nothing and pays no hold (`owed`, defects.owed read "gated" only), and
+              `retired` on a lesson that is not retired is a fault. Entries written before these fields carry none.
 
 `problems()` is [] for a healthy registry (the test suite asserts it). `owed(failing)` is the failing critique expectation
 ids no gated lesson covers: the critique report lists them as `lessons_owed`, and root adds the entry (with its gate) before
 the next round, which is how the same fault is not met twice. No clock, no network, never writes."""
 import importlib
 import json
+from datetime import datetime
 from pathlib import Path
 
 SCHEMA = "eav.lessons-registry/1"
 KINDS = ("check", "lint", "expectation", "test", "policy")
 BASES = ("symptom", "verified_cause")   # what a lesson rests on: what was seen, or a cause a person verified
+SCOPES = ("title", "series", "global")  # where a lesson holds; one without a scope is read as global
+STATUSES = ("gated", "open", "retired")
 SKILL = Path(__file__).resolve().parents[2]
 PATH = SKILL / "references" / "lessons-registry.json"
 
@@ -82,13 +95,55 @@ def problems(doc=None) -> list:
         elif e.get("status") == "open":
             if e.get("gate") is not None:
                 out.append(f"{lid}: an open lesson names no gate")
-        else:
-            out.append(f"{lid}: status is {e.get('status')!r}, not gated or open")
+        elif e.get("status") != "retired":
+            out.append(f"{lid}: status is {e.get('status')!r}, not one of {', '.join(STATUSES)}")
+        out += [f"{lid}: {m}" for m in _attribution_problems(e)]
         if not isinstance(e.get("covers"), list):
             out.append(f"{lid}: covers is a list of critique expectation ids")
         if e.get("defect_kind") is not None or "basis" in e or "cause" in e:
             out += [f"{lid}: {m}" for m in _learning_problems(e)]
     return out
+
+
+def _text(v) -> bool:
+    return isinstance(v, str) and bool(v.strip())
+
+
+def _attribution_problems(e) -> list:
+    """What is wrong with a lesson's reach, attribution and retirement (all optional; checked when given)."""
+    out = []
+    if "scope" in e or "scope_ref" in e:
+        scope = e.get("scope")
+        if scope not in SCOPES:
+            out.append(f"scope is {scope!r}, not one of {', '.join(SCOPES)}")
+        elif scope == "global" and "scope_ref" in e:
+            out.append("a global lesson names no scope_ref")
+        elif scope != "global" and not _text(e.get("scope_ref")):
+            out.append(f"scope {scope} needs scope_ref: which {scope} it holds for")
+    for k in ("reviewed_by", "promoted_by"):
+        if k in e and not _text(e[k]):
+            out.append(f"{k} is empty: name who, or leave the field out")
+    retired = e.get("retired")
+    if e.get("status") == "retired":
+        if not isinstance(retired, dict) or not all(_text(retired.get(k)) for k in ("date", "reason", "by")):
+            out.append("a retired lesson needs retired: {date, reason, by}")
+        else:
+            try:
+                good = datetime.strptime(retired["date"], "%Y-%m-%d").strftime("%Y-%m-%d") == retired["date"]
+            except ValueError:
+                good = False
+            if not good:
+                out.append(f"retired.date {retired['date']!r} is not a YYYY-MM-DD day")
+            elif _text(e.get("date")) and retired["date"] < e["date"]:
+                out.append("retired.date is before the lesson's own date")
+    elif "retired" in e:
+        out.append(f"retired is given but the status is {e.get('status')!r}: say status retired, or leave it out")
+    return out
+
+
+def scope_of(e) -> str:
+    """Where a lesson holds: its `scope`, or "global" for an entry written without one."""
+    return e.get("scope", "global")
 
 
 def _learning_problems(e) -> list:
