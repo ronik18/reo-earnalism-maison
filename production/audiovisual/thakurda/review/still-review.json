@@ -23,6 +23,28 @@
    "at": "2026-12-15T02:52:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "ae36e39501f18e84d1df9e805cc56484c69f7e1e77ccd6695ad1b726b99827f5": {
+   "key": "anchor-chaprasi-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Left peon has no brass badge plate on his shoulder belt; prompt and canon require a badge on each man.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "other",
+     "detail": "Right man's badge is a teardrop locket shape with a hanging loop rather than a plain plate; left man's left hand peeks out oddly between the two figures.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:20Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "8e28251e0afae34abdb67027b67ab610ef21cf227d592e3634a020a817e9318d": {
    "key": "anchor-chaprasi-default--c2",
    "kind": "still",
@@ -43,6 +65,31 @@
    ],
    "reviewer": "root + review sub-agent l4",
    "at": "2026-12-15T02:52:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "cccdfd236493da2dde9cdbaba013f353d3b8a8ef28ac9ab3e4e0a5e6c49e75d6": {
+   "key": "anchor-chaprasi-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Left peon has no brass badge plate on his shoulder belt; only the right man wears one, canon requires a badge on each man.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:20Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "a99cfbdb25e455ba560ce4094968e5fb50122de5d8cceffb59e755ff28b9c7c0": {
+   "key": "anchor-chaprasi-default--c3",
+   "kind": "still",
+   "verdict": "clean",
+   "defects": [],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:20Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "f82c296243fdfe841d7ad837d0b666fe0469eacfeeb3405d33c9e63c05366463": {
@@ -89,6 +136,68 @@
    "at": "2026-12-15T02:52:47Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "526ae036147fd02c619a36b6edce06f1d683d086fd94878e6025a9acd2b12f98": {
+   "key": "anchor-deputy-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Deputy has a full grey beard and a moustache; canon and prompt require a bare clean-shaven chin and upper lip with side-whiskers only",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A white tab shows at the chapkan's collar under the beard, so the coat reads as a priest's cassock with a clerical collar",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "'Full figure' was asked for, but the frame cuts him at mid-shin and his feet are missing",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "0dc5ebb7830f1767cacd4550e2ee90cc28f9372c0f23010fff8f4663f112c455": {
+   "key": "anchor-deputy-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Deputy has a full grey beard and a moustache instead of a clean-shaven chin and upper lip with side-whiskers only",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "'Full figure' was asked for, but the frame cuts off his feet at the bottom edge",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "5c17931ae7d5d1702daab05e7a50f7993dc4f93eec4a48ec88312b571239bcd4": {
    "key": "anchor-deputy-default--c2",
    "kind": "still",
@@ -109,6 +218,40 @@
    ],
    "reviewer": "root + review sub-agent l2",
    "at": "2026-12-15T02:52:47Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "67346f7c077d72662cd780502524b999422c0be7a4fac7264928eef208d77c9d": {
+   "key": "anchor-deputy-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Deputy has a thick grey moustache, which the prompt forbids ('no moustache'); his chin is clean-shaven",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "No thick bushy side-whiskers; there are only small tufts of grey hair above the ears",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "'Full figure' was asked for, but the frame cuts off his feet at the bottom edge",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "c70d11029b800cbdcdad2c59630ac9bba8cfe23968144a428bad7df1e977bff5": {
@@ -133,6 +276,40 @@
    "at": "2026-12-15T02:52:47Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "37c61c3f3abd4923339c97b5d61bf68ebe7501998525f54cd0fe47405a2dccce": {
+   "key": "anchor-father-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Father has a grey moustache; canon and prompt require him completely clean-shaven with a bare upper lip",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "He holds a modern clip-capped pen instead of a reed pen, which is anachronistic for the 1890s",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The ledger is open and he is writing in it; the prompt asks for it closed",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "He wears a collared, buttoned waistcoat rather than a plain white vest",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "74d10b4b23ab47bec4c01cd98b19fcb902cf907101611aea2b4227654704f444": {
    "key": "anchor-father-default--c1",
    "kind": "still",
@@ -155,6 +332,40 @@
    "at": "2026-12-15T02:52:48Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "bc18bfc52ae0542102d82464859ff7743ee8605d443ec5d3359dcd8d1b28ad1e": {
+   "key": "anchor-father-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Father has a thick grey moustache; canon requires a completely clean-shaven face",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "He holds a modern metal-nib fountain pen instead of a reed pen; the ledger is open where the prompt asks for it closed",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Framed at mid-thigh, so the above-the-knee dhoti length cannot be seen",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "He wears a collared, buttoned waistcoat rather than a plain white vest",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "db4dbef649cb61dad9d100ee6c5a8f2fe9c428eb79d3a7280bf21fa9624f2e63": {
    "key": "anchor-father-default--c2",
    "kind": "still",
@@ -175,6 +386,34 @@
    ],
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "847b38a7cde1150c01261993f60700f2a2abb76eeadb8ca9381309c5f220e98a": {
+   "key": "anchor-father-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Father has a grey moustache; canon requires a completely clean-shaven face",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "He holds a modern ballpoint-style pen with a pocket clip instead of a reed pen",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "He wears a collared, buttoned waistcoat rather than a plain white vest",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "d146bb9f1f0713b02b2ceb712e1f2d3402beb852c9d8848e0fb39c0ffe765907": {
@@ -545,6 +784,74 @@
    "at": "2026-12-15T02:52:46Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "7bbc2baf972d4e9926cf6b8694c8fe339c5774a115644bc71f29fe14bf6f9d58": {
+   "key": "anchor-narrator-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A thick, curled handlebar moustache replaces the canon's thin, neat black moustache",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "An unprompted dark dot sits on the forehead, and grey jaw shading reads as stubble where the prompt says completely smooth and clean-shaven",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "His hair is swept back with no clear side parting; the panjabi sleeves are rolled to the elbow",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "21523bfdc024d525c040553496566a412d4f0c4ac5fc74543fe8207c42acae29": {
+   "key": "anchor-narrator-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A thick, curled handlebar moustache replaces the canon's thin, neat moustache",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "An unprompted forehead dot, and grey jaw and chin shading that reads as stubble",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "His hair is swept back with no clear side parting",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "9f51ce4e5a9eec80050af20d602253af5133632219075b22401901e106bd3877": {
    "key": "anchor-narrator-default--c2",
    "kind": "still",
@@ -589,6 +896,68 @@
    "at": "2026-12-15T02:52:46Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "97eafd032a9d0f20f7dc25823158abcbb94c491c2fca677e6ea968b8bc286225": {
+   "key": "anchor-narrator-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A thick, curled handlebar moustache replaces the canon's thin, neat moustache, so he is off-model for the narrator",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "His hair is swept back with no clear side parting; the panjabi sleeves are rolled to the elbow",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "8a1db4d2bbf51ad28ad67433e0ff427cdcbc79e625a2480ea9d79904f129123c": {
+   "key": "anchor-nayanjorbabus-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "All three babus are bald on top with hair only at the sides; prompt asks oiled black hair, and the bald look echoes Kailas babu's canon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Dhotis carry gold-patterned borders; canon specifies borderless Dhaka muslin.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Only the right babu wears a chadar; the left and middle men are bare-chested with no chadar.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Muslin reads as opaque cotton, not sheer.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:20Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "b2b7a255179bf8ae46d1683826dcf53761d2ff4259bb0d1677e58385c2cf1480": {
    "key": "anchor-nayanjorbabus-default--c1",
    "kind": "still",
@@ -609,6 +978,40 @@
    ],
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "8812eb13dae0ff67e83e4fbea646e1143dd17728812d8c8384eca7a920086514": {
+   "key": "anchor-nayanjorbabus-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "All three babus are bald on top with side hair only; prompt asks oiled black hair, and the look echoes Kailas babu.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Dhoti and chadars have gold stripe borders; canon specifies borderless muslin.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Left babu wears no chadar.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Muslin reads opaque, not sheer.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:20Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "a22cc93b2811ed6b306a6784a9ef1f5e1dc21296d3e379ca94dd46149fa30239": {
@@ -639,6 +1042,34 @@
    "at": "2026-12-15T02:52:48Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "595507200799d4f66eba7865b00c13da1258153238e3bc447bf0693a760c2ef0": {
+   "key": "anchor-nayanjorbabus-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Right babu has a grey beard on chin and cheeks; prompt requires a smooth clean-shaven chin and cheeks (his beard is also grey while the others are black-haired).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Middle and right dhotis/chadars carry broad gold borders; canon specifies borderless muslin.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Left babu wears no chadar.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:20Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "c09520588de6136bcc523111f7e645ffa11c0ed9a9b6fbe4e004086b063cda80": {
    "key": "anchor-nayanjorbabus-default--c3",
    "kind": "still",
@@ -659,6 +1090,34 @@
    ],
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2": {
+   "key": "anchor-neighbours-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The left man wears no chadar, only a brown waist sash; the prompt asks for chadars on all three",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The collared shirts with breast patch pockets and rolled sleeves read as later 20th-century wear",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "cfc320eb8ca3482707eae1cedd0b5a953dd76333e6db23f43767ea0c6de6914a": {
@@ -717,6 +1176,62 @@
    "at": "2026-12-15T02:52:48Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "ba4a46d2e6eba7f94b907bf4d9df11b26a317d0a5adcf56c668a3cb4ad47c081": {
+   "key": "anchor-neighbours-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The left man has no moustache; canon and prompt require all three neighbours to be moustached",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The left man wears no chadar",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The collared shirts with breast patch pockets read as later 20th-century wear; candles stand in for oil lamps",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "0f31bf7b4afb26fc4b95b95574b449b0b8a116471cd9d353e9fc0c2fa337487b": {
+   "key": "anchor-neighbours-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "text",
+     "detail": "A small rounded watermark-like badge with illegible pseudo-lettering sits in the bottom-right corner",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The left man wears no chadar; the short-sleeved, collared shirts with breast pockets read as modern",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "bbac5edbae1fa16534a03bac130c0f174408c9b748d6e51505841e41114a9440": {
    "key": "anchor-neighbours-default--c3",
    "kind": "still",
@@ -767,6 +1282,50 @@
    "at": "2026-12-15T02:52:48Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "317e85267fae3d455c437bbbe5c2fc61cb2e390cf46eb529bad312ce7a2a0194": {
+   "key": "anchor-suppliants-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Left gentleman has a grey beard/stubble on chin and jaw; prompt requires a smooth clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "other",
+     "detail": "Right man's ring is a large open loop sitting on the back of the hand; both men read nearer 65-70 than 50 and 58; street setting despite 'plain background'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:20Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "7ffee2051325097c806763b02e194cad515f767be3114f29eef9461f521955eb": {
+   "key": "anchor-suppliants-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Left gentleman has a full grey beard; prompt requires a smooth clean-shaven chin and cheeks.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Right gentleman reads about 70 with heavy wrinkles and white hair, well past the canon ages of 50 and 58.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:20Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "e12d62d442ad77baa5e1e93144dd389579feedb42ab150eff4f2c701083e0497": {
    "key": "anchor-suppliants-default--c2",
    "kind": "still",
@@ -787,6 +1346,34 @@
    ],
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "80332a91c3908f49e94510aaee7957afb4077532a7127311bfd9c451f32d81b7": {
+   "key": "anchor-suppliants-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Left gentleman wears a beige/khaki shirt, not a white cotton coat, and a gold bangle on the wrist instead of a thin ring on a finger.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Right gentleman is bald on top with a white side fringe and white moustache in white, reading about 70 and closely resembling Kailas babu's canon look; canon ages 50/58, grey-flecked.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "other",
+     "detail": "Street/doorway setting despite 'plain background' in the prompt.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:20Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "9083bb7efb7791fa79cc12f0b2bfa855d3896f3cbddd427c036d28ff0593ab47": {
@@ -1371,6 +1958,34 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a": {
+   "key": "plate-narrator-house-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Prompt asks for bare plain walls with no pictures; an empty gilt-edged picture frame hangs on the right wall above the safe.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The chair is pulled out and angled away from the desk, not pushed in as asked.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Light reads as low sunset/dusk raking across the room rather than daylight; Western double-hung sash window.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:07Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "5cb2cd8a655c935bafb530b77c1e302bafc8ad1d920db078a4bf02ed566e7fa3": {
    "key": "plate-narrator-house-day--c2",
    "kind": "still",
@@ -1391,6 +2006,56 @@
    ],
    "reviewer": "root + review sub-agent l5",
    "at": "2026-12-15T02:52:50Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "f40407704577e6d9b89ea7f7c30e2a84cd3c6ad5270127bb59839e14d383e9d7": {
+   "key": "plate-narrator-house-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Two empty picture frames hang on the walls (left wall and right wall), contradicting 'bare plain walls with no pictures'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Chair is pulled out from the desk rather than pushed in; ledgers also stacked on the safe (fine) with plain gold spine labels, no lettering.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:07Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "5e59e9530939f5721e2301f5c2503995500148df7c66565a16315187903e4ca7": {
+   "key": "plate-narrator-house-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Two empty picture frames on the walls contradict 'bare plain walls with no pictures'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A small square plate on the left wall beside the door frame (about x95,y790) reads as a modern electrical switch plate, impossible in 1890s Bengal.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Chair pulled out from the desk rather than pushed in.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:07Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "884e0c3eeb6ae7cda94db61aef99b36f045f56a2acae3e65257d2e743becda96": {
@@ -1421,6 +2086,34 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "b164af647f0cf5678b55e59499ad3117e8a73577dccdd3f7a9711d09b5fa0a4b": {
+   "key": "plate-nayanjor-glory-night--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "Two faces peer out of the arched doorways under the left colonnade (about x175,y660 and x315,y680); plate must be empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Literal rain streaks fall across the night sky and courtyard; the subject asks for silver zari threads raining down from the balconies, not weather.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Many lights are wax pillar candles set in pots rather than small clay oil lamps (diyas).",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:07Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "ffd7124fcd8fac21b004effb0980836e8f01367de7ff534765d6a2090ffa7f20": {
    "key": "plate-nayanjor-glory-night--c1",
    "kind": "still",
@@ -1435,6 +2128,28 @@
    ],
    "reviewer": "root + review sub-agent l5",
    "at": "2026-12-15T02:52:50Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "07dc27671ada31b47475f2c18d1dc8975c92dab8ef7e1fb94cc79f105abb05a0": {
+   "key": "plate-nayanjor-glory-night--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "Two figures (an old bearded man in a long tunic and a smaller bald figure) stand between the columns at lower left (about x290,y870 and x440,y880); the courtyard must be deserted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Many lights are wax candles in or beside clay pots rather than clay oil lamps.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:07Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "442fb74e3e1ae803c036d7e7466faff31b863460ddcd9033d003970295b7ff88": {
@@ -1475,6 +2190,50 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "f734c8edd98882ba56ca2161ee706a81ffd59cc5e25125ac7badad770c43e0f2": {
+   "key": "plate-nayanjor-glory-night--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "Three heads/busts look out of the ground-floor windows of the far wall (about x750,y780; x905,y780; x1215,y780); plate must be empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Lights are mostly wax candles rather than clay oil lamps; zari reads as lace swags rather than threads raining down.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:07Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "bd61c0af2310a2a97d7e7857ecc87d30a6cf57baf06cf4a2199a45f5f801e2c0": {
+   "key": "plate-nayanjor-ruin-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "Three old moustached men peek out from behind columns (left pillar about x200,y800; centre x810,y745; right x1195,y740); one is merged into the pillar, a malformed half-figure.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Three lit candles stand at the column bases, contradicting 'nothing lit, no lamps or candles' and breaking the flat grey-green daylight.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:07Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "de01e062612ed168cf87076da2ff33d37f3d4499238a77063446b3d4b8571e55": {
    "key": "plate-nayanjor-ruin-day--c1",
    "kind": "still",
@@ -1491,6 +2250,28 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6": {
+   "key": "plate-nayanjor-ruin-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit candle on a stand and a lit lantern on a post stand by the columns, directly contradicting 'nothing lit, no lamps or candles'; their warm pools break the flat grey-green daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Banyan reads as a freestanding twisted tree with hanging aerial roots; few roots actually creep over the walls.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:07Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "fac3bc3580c68d8e40169f01e647c0b96f03b84d6750a28a7c90acafea17d135": {
    "key": "plate-nayanjor-ruin-day--c2",
    "kind": "still",
@@ -1505,6 +2286,28 @@
    ],
    "reviewer": "root + review sub-agent l5",
    "at": "2026-12-15T02:52:50Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "9ff938028cf1c1a8c733d53d88939ab0f36bdeb62e3280651f0bd4c06762ea35": {
+   "key": "plate-nayanjor-ruin-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "An old bearded man in a brown shirt looks out of the open doorway at left (about x330,y760); the plate must be empty and the beard reads as an off-canon Kailas look-alike.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Three lit candles and a lit lantern on a post along the colonnade contradict 'nothing lit, no lamps or candles'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T06:57:07Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "d1b75712b0a2bcc050b97949e1717415fa1cdc787ee557e17adaee942b162c86": {

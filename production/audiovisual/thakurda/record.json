@@ -512696,6 +512696,42 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-15T06:57:05.798081+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "19f972eb7a8cf49c09970a55b62a5b61d9eb215e296acd1019f1d4d755ce41a1",
+        "path": "review/still-review.json",
+        "reviewer": "independent-reviewer-subagent",
+        "target": "sheets-thakurda-redo-20261215-l1of4"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T06:57:07.422398+00:00",
+      "detail": {
+        "items": 9,
+        "json_sha256": "63290239763afa25d36ff88d80d5e7d288e10ed2c90ca39e6d7e76ede97cb921",
+        "path": "review/still-review.json",
+        "reviewer": "independent-reviewer-subagent",
+        "target": "sheets-thakurda-redo-20261215-l4of4"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T06:57:20.187114+00:00",
+      "detail": {
+        "items": 9,
+        "json_sha256": "3a0052ed854d68c080fc3ba1a0ca06e5a0f7f8078cc15fd20d6b6bb517ac6c0f",
+        "path": "review/still-review.json",
+        "reviewer": "independent-reviewer-subagent",
+        "target": "sheets-thakurda-redo-20261215-l2of4"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",
