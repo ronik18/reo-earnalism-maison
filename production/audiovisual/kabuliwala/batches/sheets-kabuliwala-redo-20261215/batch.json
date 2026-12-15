@@ -1,0 +1,59 @@
+{
+ "batch_id": "sheets-kabuliwala-redo-20261215",
+ "title": "kabuliwala",
+ "budget_seconds": 36000,
+ "jobs": [
+  {
+   "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "7a13e2c3e0d41456c832b88b2e59b02d3f4f99179c429eecdc8c0c7002fa0080",
+   "inputs_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-redo-20261215-l1of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  },
+  {
+   "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "6ec9a99f4d82c0b1b679b3b0b86c94304399904870a6a178058ae9b1e88b07cf",
+   "inputs_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-redo-20261215-l2of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  },
+  {
+   "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "72bcd09b75bd56b12df725afd82cc0171710f20e34b3df70f7d1733bfb97a7c8",
+   "inputs_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-redo-20261215-l3of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  },
+  {
+   "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "db7145ee7c83f56ef4aed13719744de28ca6ee42c829313600fcb55a7f42a3f6",
+   "inputs_sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052",
+   "deadline_seconds": 5313,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-redo-20261215-l5of5",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  }
+ ]
+}
