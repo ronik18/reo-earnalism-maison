@@ -18563,6 +18563,18 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-15T09:14:05.202209+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "efcfc35818fafd7add1445ad49f4e6d56ed520a2d106124c15efa04334da8eb8",
+        "path": "review/still-review.json",
+        "reviewer": "independent-reviewer-subagent",
+        "target": "sheets-kabuliwala-20261215-l3of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

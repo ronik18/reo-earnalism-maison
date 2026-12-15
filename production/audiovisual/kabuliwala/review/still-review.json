@@ -1,0 +1,425 @@
+{
+ "schema": "eav.still-review/1",
+ "records": {
+  "dd840b4cbe12394a5f7f0ee73d1ae7090c40726192e5651c324b8364d4349fc6": {
+   "key": "plate-inner-courtyard-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle burns on the left bench although the subject asks for soft daylight and canon allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "There is no tulsi platform anywhere in the courtyard; only a loose sprig of leaves sits on the left bench, while canon and subject require a tulsi platform.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The overhanging carved timber galleries, brackets and knob-handled panel doors read as a European half-timbered inn, not a lime-plastered 1890s North Calcutta andarmahal.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The courtyard is lit like dusk with dark grey walls, and a cropped table edge clutters the bottom-left corner, against soft daylight and plain uncluttered corners.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "d0b4e4a74fc3c2c8b79ccad294989ae9d8dab56a22d5d9377ee6dbcbdee2bf9d": {
+   "key": "plate-inner-courtyard-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "faces",
+     "detail": "The open wooden door at centre right has a pair of cartoon eyes and brows drawn on it, a face on an object in a plate that must hold no figures.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle stands on the low wooden platform at left although the subject asks for soft daylight and canon allows no light source other than oil or kerosene lamps.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "No tulsi platform appears; the low wooden table with the pot is not a tulsi platform as canon and subject require.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The brass water pot has a tall curved hook-shaped spout or handle rising from its rim, an odd kettle-like form rather than a plain lota or kalshi.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The galleried timber upper storey and crumbling exposed-brick patches read as a European ruin rather than a lime-plastered Calcutta courtyard, and the light is dusk-dim, not daylight.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "d755cb5105d13396330b0fa0390e17792b8cb67d23e6b7f0d8900fe1826130b9": {
+   "key": "plate-inner-courtyard-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "At least ten lit wax candles burn on the balcony ledges, window sills and the right-hand step, making it an evening candlelit scene where the subject asks for soft daylight and canon forbids non-oil light sources.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "A sagging overhead cable or wire is strung across the courtyard between the two upper storeys at upper left, and the review list forbids wires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "No tulsi platform appears; a small potted plant by the far door stands in for it, while canon and subject require a tulsi platform.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A European wall lantern on a bracket, a tiled window awning and green shutters with timber balconies give a European town-square look, not an 1890s Calcutta andarmahal.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "A cropped chair cuts into the left edge, cluttering the left corner against the house style's plain uncluttered corners.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "8b1827ef3bc64ee328213e801564c5bde8c956ec5e1167729eed074ed6487ff9": {
+   "key": "plate-lane-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Both wall-bracket lanterns on the right-hand house are lit with flames although the subject says the lamps are unlit in clear midday light.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Several thin cables are strung along the right-hand facade above the lower windows and a downpipe runs down the wall, and the review list forbids wires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The houses carry pitched clay-tile roofs with eaves instead of the flat roofs and parapets against the sky that canon and subject require.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The lane surface is plain smooth earth or concrete, not the brick paving canon gives the lane.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "53da3d6db69714c6f6526e3995ff4a9f54110a5a6c084d3b46d5b2a938c6830c": {
+   "key": "plate-lane-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Both wall lanterns beside the right-hand door are lit with candle flames although the subject says the lamps are unlit in clear midday light; the flame is a candle, not an oil or kerosene wick.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Overhead cables run across the upper facade at right and string across the lane into the distance at left, and the review list forbids wires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "Most houses have pitched tiled roofs and eaves rather than flat roofs with parapets against the sky as canon and subject require.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A modern iron drain grating sits in the lane surface at bottom left and the paving is plain concrete-like ground rather than brick.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "a2761c188da5ab128b14608cce3ff4b9beefac74062cddede2600d5732050828": {
+   "key": "plate-lane-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "All five wall lanterns are lit with candle flames, including the large foreground lantern at right, although the subject says the lamps are unlit in clear midday light.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "Cables are strung along the left facade and over the lane toward the far buildings, and the review list forbids wires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The left houses have pitched clay-tile roofs with eaves and bracketed tiled door hoods instead of the flat roofs and parapets canon and subject require.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The lane is smooth plain ground, not brick paving as canon gives.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "e459c39ada7bcda95103f2a2faaad15e9f88be4796899e8fb987dddc17631050": {
+   "key": "plate-street-door-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "A grey-haired cartoon man in a waistcoat leans out of the upper half of the street door, although the subject requires the scene empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle in a wall sconce burns beside the door in a scene the subject sets in daylight, a light source canon does not allow.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The door is a European stable door with a brass letterbox slot, beside a glazed curtained casement and a shop awning at right, a European street rather than an 1890s North Calcutta lane house.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A raised stone pavement with a kerb separates the house from the brick road, which is a Western street layout; canon puts iron-barred windows straight onto a narrow brick lane.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "221a6c4999ad28ba3556502ffb6db3e8dac1ced748b63d05c55f86ddf9a404a7": {
+   "key": "plate-street-door-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "Two grey-haired cartoon men in jackets look out through the glass panels of the street door, although the subject requires the scene empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "Three lit wax candles stand on the window sill although the subject sets the scene in daylight and canon allows no candles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The glazed panel door with a brass letterbox, the large glazed casement window and the iron downpipe make a European townhouse rather than an 1890s Calcutta lane house with iron-barred windows.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "A kerbed pavement and a separate road strip run across the bottom of the frame, a Western street layout rather than a narrow brick lane.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "f08836f03481e3d7347a79e1f99d0c93c1066f4328f14723e3c971c168722b6e": {
+   "key": "plate-street-door-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "people",
+     "detail": "An elderly grey-haired cartoon man in a brown coat stands in the half-open stable door, although the subject requires the scene empty of people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "The wall lantern beside the door is lit, in a scene the subject sets in daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "A stable door with a brass letterbox, a glazed curtained casement and a dark slate-grey facade read as a European street, not a lime-plastered 1890s North Calcutta lane house with iron-barred windows.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "The kerbed raised pavement before the house is a Western street layout rather than a narrow brick lane.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "3a0feb09eb85efc6cfb973a98b00d3f9ca30268fe17cf3c015bcd4b45c52cc38": {
+   "key": "plate-study-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle in a holder burns on the writing table although the subject asks for daylight through the window and canon allows no candles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The pen in the inkpot is a black-barrelled pen with a gold nib that reads as a modern fountain pen rather than a dip pen.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The books sit on a bracketed wall shelf high on the wall rather than a low shelf, and the floor is red-painted plank boards rather than a red-oxide floor.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The view through the window shows a European cobbled street with pitched roofs and a wall lamp, and the window is a glazed sash, not the narrow brick Calcutta lane with flat roofs and parapets.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "77b56616776744da90b64b2d1d920f226bde40f59f9cc102597c1595f2e94af5": {
+   "key": "plate-study-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "The room's right wall is missing: the red floor runs straight into an outdoor cobbled street with a downpipe and houses, an impossible space for a closed front study.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle in a tall holder burns on the writing table although the subject asks for daylight through the window and canon allows no candles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The pen in the inkpot is a black-barrelled pen with a gold nib that reads as a modern fountain pen rather than a dip pen.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The outside street is a European town with a chimney, a wrought-iron balcony, green shutters and a wall lamp, and the books sit on a high wall shelf on red plank boards rather than a low shelf on a red-oxide floor.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "fc5bc20103ba56d337fcf2177ecb1781d6002d30df071201e1e153d0ee9010ee": {
+   "key": "plate-study-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off-canon",
+     "detail": "A lit wax candle burns on the writing table although the subject asks for daylight through the window and canon allows no candles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "A street lamp on a tall pole is visible through the window in the lane outside, and the review list forbids poles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The pen in the inkpot is a black-barrelled pen with a gold nib that reads as a modern fountain pen rather than a dip pen.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off-canon",
+     "detail": "The books sit on a bracketed wall shelf rather than a low shelf, the floor is red plank boards rather than a red-oxide floor, and the window view is a European cobbled street rather than a brick Calcutta lane.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent-reviewer-subagent",
+   "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  }
+ }
+}
