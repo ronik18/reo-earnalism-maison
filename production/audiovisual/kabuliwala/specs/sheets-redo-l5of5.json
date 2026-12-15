@@ -1,0 +1,24 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-homeland-vision-day",
+   "prompt": "an imagined Afghan hill village in a dry mountain valley at bright midday: small flat-roofed mud-brick houses stepped up a red-brown slope, each roof a plain flat mud roof with no overhang, small closed plain wooden doors, blank smooth mud walls, a single apricot tree, a pale blue sky, dry bright sunlight, empty of people",
+   "seed": 97290,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, eaves, overhanging roof, pitched roof, roof tiles, eyes on walls, face on a wall, open doorway, car, modern building, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "key": "plate-novel-vision-night",
+   "prompt": "one single full-bleed storybook painting at night: a dark stone prison tower standing on a tall rocky cliff high above a wide river, one small barred window high in the tower, a plain round full moon as a smooth pale disc in the dark blue sky, the river far below catching the moonlight, lit only by moonlight, empty of people",
+   "seed": 97300,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, man in the moon, face on the moon, comic panels, panel borders, gutters, split image, frame border, paper border, torn paper edge, cross, church, quay, table, timber frame, modern building, electric light, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  }
+ ]
+}

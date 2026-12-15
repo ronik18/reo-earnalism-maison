@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-narrator-default",
+   "prompt": "the narrator, a 35-year-old Bengali writer with a youthful calm oval face, a short neat trimmed black moustache on the upper lip that ends at the corners of his mouth, his chin, jaw and cheeks bare smooth skin the same colour as his forehead, a bare forehead, black hair parted on the side, a long white cotton panjabi shirt with a short band collar, a white dhoti to the ankles, a cream shawl over one shoulder, plain black slippers, standing alone facing us, his whole body from head to feet in frame with floor below his feet, behind him only a plain flat whitewashed wall and a red-oxide floor, bright even daylight",
+   "seed": 97150,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "beard, stubble, five o'clock shadow, beard shadow, grey jaw shadow, chin hair, goatee, unshaven jaw, handlebar moustache, curled moustache, waxed moustache, thick moustache, spectacles, bindi, tilak, forehead dot, hair swept back, turned-down shirt collar, plaque, sign, window, door, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "key": "anchor-narrator-later",
+   "prompt": "the narrator eight years on, a 43-year-old Bengali writer with a calm oval face, a short neat trimmed black moustache on the upper lip that ends at the corners of his mouth, grey at the temples, his chin, jaw and cheeks bare smooth skin the same colour as his forehead, a bare forehead, black hair parted on the side, a long white cotton panjabi shirt with a short band collar, a white dhoti to the ankles, a cream shawl over one shoulder, plain black slippers, standing alone facing us, his whole body from head to feet in frame with floor below his feet, behind him only a plain flat whitewashed wall and a red-oxide floor, bright even daylight",
+   "seed": 97160,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "beard, stubble, five o'clock shadow, beard shadow, grey jaw shadow, chin hair, goatee, unshaven jaw, handlebar moustache, curled moustache, waxed moustache, thick moustache, spectacles, bindi, tilak, forehead dot, hair swept back, turned-down shirt collar, plaque, sign, window, door, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "key": "anchor-mother-default",
+   "prompt": "Mini's mother, a slim 28-year-old Bengali woman, a gentle anxious young oval face, a white cotton sari with a red border, the end of the sari drawn up over the back of her head so it covers her hair, a red line of sindoor in the parting at the front of her hair, on each wrist one wide plain white conch-shell bangle (shankha) worn beside one red bangle, no other jewellery, standing alone facing us, her whole body from head to bare feet in frame with floor below her feet, behind her only a plain flat whitewashed wall and a plain red-oxide floor, bright even daylight",
+   "seed": 97170,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "shell in the hair, seashell ornament, conch shell in the bun, hair ornament, flower in the hair, bare head, uncovered hair, visible bun, only red bangles, bindi, necklace, earrings, heavy-set, middle-aged, window, door, furniture, roof, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "key": "anchor-constables-default",
+   "prompt": "two Calcutta police constables of the 1890s standing side by side facing us, lean men of about 35, each with a short neat black moustache on the upper lip and his chin, jaw and cheeks bare smooth skin the same colour as his forehead, flat-wound red turbans, plain dark blue serge tunics belted at the waist with a plain brown belt, white trousers, plain black shoes, each holding in his right hand one short plain bamboo staff about as long as his forearm, both their whole bodies from turban to shoes in frame with floor below their feet, behind them only a plain flat whitewashed wall and brick paving, bright even daylight",
+   "seed": 97180,
+   "candidates": 3,
+   "width": 1136,
+   "height": 1472,
+   "negative": "beard, stubble, five o'clock shadow, beard shadow, grey jaw shadow, chin hair, goatee, unshaven jaw, handlebar moustache, curled moustache, waxed moustache, thick moustache, gun, rifle, sword, cap, peaked hat, badge with writing, cross-belt, epaulettes, chevrons, medals, hand in pocket, long cane, walking stick, dripping wax, lamp post, street, balcony, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, third person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-mini-default",
+   "prompt": "Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, laughing, facing us, black hair in two short neat braided plaits, each plait tied at the end with red thread, a small clean marigold-yellow cotton sari of one even colour with a narrow red border, its end over one shoulder, on each wrist exactly two thin red glass bangles, a bare forehead, bare feet, standing alone in the middle of the picture, her whole body from the top of her head to her feet in frame with floor visible below her feet, behind her only a plain flat whitewashed wall and a plain red-oxide floor, bright even daylight",
+   "seed": 97110,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "adult, teenager, makeup, lipstick, bare shoulders, western clothes, frock, loose hair, pigtails, bunches, ponytail, thick bangle, bindi, necklace, red stains, red blotches, red spots, splatter, blood, pattern on the sari, flower print, window, door, steps, furniture, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "key": "anchor-mini-bride",
+   "prompt": "Mini as a bride, a slender Bengali girl of thirteen, a gentle slim oval face with lowered eyes, turned a little away in shyness, a curved row of small white sandal-paste dots painted on the skin of her forehead just above the eyebrows, a red silk wedding sari with a gold border wrapped to cover her from neck to ankles, its end drawn over her head, a long-sleeved red blouse, her waist fully covered by the sari, thin gold bangles on her wrists as her only jewellery, both hands resting together in front of her, standing alone, medium shot from the side of the room, behind her only a plain flat cream wall, soft morning daylight",
+   "seed": 97120,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "groom, wedding ceremony, other people, glamour makeup, bare midriff, bare waist, exposed stomach, bare shoulders, body-focused framing, chubby face, round child face, maang tikka, forehead chain, hair jewellery, bindi, choker, necklace, earrings, nose ring, furniture, door, window, shelf, picture frame, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, light bulb, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "key": "anchor-rahamat-default",
+   "prompt": "Rahamat, a tall broad-shouldered 40-year-old Afghan man with a kind sun-browned face, deep laugh lines and a warm smile, a full black beard, thick black hair falling to his shoulders, a large off-white turban with a hanging end, a long loose off-white shirt to the knees, wide off-white trousers, a brown wool waistcoat, plain brown leather sandals, a large striped brown-and-ochre woven cloth bag on a strap over his LEFT shoulder, the bag hanging at his left hip on the right-hand side of the picture, his right shoulder bare of any strap, natural proportions, standing alone facing us, his whole body from turban to sandals in frame, behind him a narrow North Calcutta lane paved with red bricks, a plain lime-plastered cream house wall with one iron-barred window and folded-back brown louvred wooden shutters, a flat roof with a plain parapet against clear blue sky, bright even morning daylight",
+   "seed": 97130,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "bag on his right shoulder, menacing expression, caricature, exaggerated features, weapon, knife, belt, sash, barrel, basket, pointed arches, lattice screens, carved balconies, onlooker at a window, pitched roof, roof tiles, eaves, glass windows, kerb, pavement, cobblestones, European street, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "prompt": "Rahamat eight years later, a gaunt Afghan man of forty-eight, still strong-boned, hollow sun-browned cheeks, a few fine lines at the eyes, black eyebrows, a short trimmed beard that is still mostly black with a few grey streaks, short cropped black hair under a small plain off-white turban wound low and close to the head, a faded loose off-white shirt and loose trousers, a thin light grey cotton shawl over his shoulders, plain leather sandals, empty-handed, a gentle tired smile, natural proportions, standing alone facing us, his whole body from turban to sandals in frame, behind him a narrow North Calcutta lane paved with red bricks, a plain lime-plastered cream house wall with one iron-barred window and folded-back brown louvred wooden shutters, a flat roof with a plain parapet against clear blue sky, bright even morning daylight",
+   "seed": 97140,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "old man, elderly, white beard, grey-white beard, long beard, white eyebrows, deep wrinkles, sagging skin, bag, tall turban, belt, sash, thick wool blanket, menacing expression, caricature, weapon, pointed arches, lattice screens, onlooker at a window, pitched roof, roof tiles, eaves, glass windows, kerb, pavement, cobblestones, European street, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  }
+ ]
+}

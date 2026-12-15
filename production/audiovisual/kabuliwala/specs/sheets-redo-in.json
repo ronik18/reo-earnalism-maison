@@ -1,0 +1,146 @@
+{
+ "anchors": [
+  {
+   "name": "mini",
+   "state": "default",
+   "seed": 97110,
+   "width": 928,
+   "height": 1664,
+   "prompt": "Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, laughing, facing us, black hair in two short neat braided plaits, each plait tied at the end with red thread, a small clean marigold-yellow cotton sari of one even colour with a narrow red border, its end over one shoulder, on each wrist exactly two thin red glass bangles, a bare forehead, bare feet, standing alone in the middle of the picture, her whole body from the top of her head to her feet in frame with floor visible below her feet, behind her only a plain flat whitewashed wall and a plain red-oxide floor, bright even daylight",
+   "negative": "adult, teenager, makeup, lipstick, bare shoulders, western clothes, frock, loose hair, pigtails, bunches, ponytail, thick bangle, bindi, necklace, red stains, red blotches, red spots, splatter, blood, pattern on the sari, flower print, window, door, steps, furniture, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "name": "mini",
+   "state": "bride",
+   "seed": 97120,
+   "prompt": "Mini as a bride, a slender Bengali girl of thirteen, a gentle slim oval face with lowered eyes, turned a little away in shyness, a curved row of small white sandal-paste dots painted on the skin of her forehead just above the eyebrows, a red silk wedding sari with a gold border wrapped to cover her from neck to ankles, its end drawn over her head, a long-sleeved red blouse, her waist fully covered by the sari, thin gold bangles on her wrists as her only jewellery, both hands resting together in front of her, standing alone, medium shot from the side of the room, behind her only a plain flat cream wall, soft morning daylight",
+   "negative": "groom, wedding ceremony, other people, glamour makeup, bare midriff, bare waist, exposed stomach, bare shoulders, body-focused framing, chubby face, round child face, maang tikka, forehead chain, hair jewellery, bindi, choker, necklace, earrings, nose ring, furniture, door, window, shelf, picture frame, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, light bulb, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "name": "rahamat",
+   "state": "default",
+   "seed": 97130,
+   "width": 928,
+   "height": 1664,
+   "prompt": "Rahamat, a tall broad-shouldered 40-year-old Afghan man with a kind sun-browned face, deep laugh lines and a warm smile, a full black beard, thick black hair falling to his shoulders, a large off-white turban with a hanging end, a long loose off-white shirt to the knees, wide off-white trousers, a brown wool waistcoat, plain brown leather sandals, a large striped brown-and-ochre woven cloth bag on a strap over his LEFT shoulder, the bag hanging at his left hip on the right-hand side of the picture, his right shoulder bare of any strap, natural proportions, standing alone facing us, his whole body from turban to sandals in frame, behind him a narrow North Calcutta lane paved with red bricks, a plain lime-plastered cream house wall with one iron-barred window and folded-back brown louvred wooden shutters, a flat roof with a plain parapet against clear blue sky, bright even morning daylight",
+   "negative": "bag on his right shoulder, menacing expression, caricature, exaggerated features, weapon, knife, belt, sash, barrel, basket, pointed arches, lattice screens, carved balconies, onlooker at a window, pitched roof, roof tiles, eaves, glass windows, kerb, pavement, cobblestones, European street, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "name": "rahamat",
+   "state": "after",
+   "seed": 97140,
+   "width": 928,
+   "height": 1664,
+   "prompt": "Rahamat eight years later, a gaunt Afghan man of forty-eight, still strong-boned, hollow sun-browned cheeks, a few fine lines at the eyes, black eyebrows, a short trimmed beard that is still mostly black with a few grey streaks, short cropped black hair under a small plain off-white turban wound low and close to the head, a faded loose off-white shirt and loose trousers, a thin light grey cotton shawl over his shoulders, plain leather sandals, empty-handed, a gentle tired smile, natural proportions, standing alone facing us, his whole body from turban to sandals in frame, behind him a narrow North Calcutta lane paved with red bricks, a plain lime-plastered cream house wall with one iron-barred window and folded-back brown louvred wooden shutters, a flat roof with a plain parapet against clear blue sky, bright even morning daylight",
+   "negative": "old man, elderly, white beard, grey-white beard, long beard, white eyebrows, deep wrinkles, sagging skin, bag, tall turban, belt, sash, thick wool blanket, menacing expression, caricature, weapon, pointed arches, lattice screens, onlooker at a window, pitched roof, roof tiles, eaves, glass windows, kerb, pavement, cobblestones, European street, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "name": "narrator",
+   "state": "default",
+   "seed": 97150,
+   "width": 928,
+   "height": 1664,
+   "prompt": "the narrator, a 35-year-old Bengali writer with a youthful calm oval face, a short neat trimmed black moustache on the upper lip that ends at the corners of his mouth, his chin, jaw and cheeks bare smooth skin the same colour as his forehead, a bare forehead, black hair parted on the side, a long white cotton panjabi shirt with a short band collar, a white dhoti to the ankles, a cream shawl over one shoulder, plain black slippers, standing alone facing us, his whole body from head to feet in frame with floor below his feet, behind him only a plain flat whitewashed wall and a red-oxide floor, bright even daylight",
+   "negative": "beard, stubble, five o'clock shadow, beard shadow, grey jaw shadow, chin hair, goatee, unshaven jaw, handlebar moustache, curled moustache, waxed moustache, thick moustache, spectacles, bindi, tilak, forehead dot, hair swept back, turned-down shirt collar, plaque, sign, window, door, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "name": "narrator",
+   "state": "later",
+   "seed": 97160,
+   "width": 928,
+   "height": 1664,
+   "prompt": "the narrator eight years on, a 43-year-old Bengali writer with a calm oval face, a short neat trimmed black moustache on the upper lip that ends at the corners of his mouth, grey at the temples, his chin, jaw and cheeks bare smooth skin the same colour as his forehead, a bare forehead, black hair parted on the side, a long white cotton panjabi shirt with a short band collar, a white dhoti to the ankles, a cream shawl over one shoulder, plain black slippers, standing alone facing us, his whole body from head to feet in frame with floor below his feet, behind him only a plain flat whitewashed wall and a red-oxide floor, bright even daylight",
+   "negative": "beard, stubble, five o'clock shadow, beard shadow, grey jaw shadow, chin hair, goatee, unshaven jaw, handlebar moustache, curled moustache, waxed moustache, thick moustache, spectacles, bindi, tilak, forehead dot, hair swept back, turned-down shirt collar, plaque, sign, window, door, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "name": "mother",
+   "state": "default",
+   "seed": 97170,
+   "width": 928,
+   "height": 1664,
+   "prompt": "Mini's mother, a slim 28-year-old Bengali woman, a gentle anxious young oval face, a white cotton sari with a red border, the end of the sari drawn up over the back of her head so it covers her hair, a red line of sindoor in the parting at the front of her hair, on each wrist one wide plain white conch-shell bangle (shankha) worn beside one red bangle, no other jewellery, standing alone facing us, her whole body from head to bare feet in frame with floor below her feet, behind her only a plain flat whitewashed wall and a plain red-oxide floor, bright even daylight",
+   "negative": "shell in the hair, seashell ornament, conch shell in the bun, hair ornament, flower in the hair, bare head, uncovered hair, visible bun, only red bangles, bindi, necklace, earrings, heavy-set, middle-aged, window, door, furniture, roof, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, extra person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "name": "constables",
+   "state": "default",
+   "seed": 97180,
+   "width": 1136,
+   "height": 1472,
+   "prompt": "two Calcutta police constables of the 1890s standing side by side facing us, lean men of about 35, each with a short neat black moustache on the upper lip and his chin, jaw and cheeks bare smooth skin the same colour as his forehead, flat-wound red turbans, plain dark blue serge tunics belted at the waist with a plain brown belt, white trousers, plain black shoes, each holding in his right hand one short plain bamboo staff about as long as his forearm, both their whole bodies from turban to shoes in frame with floor below their feet, behind them only a plain flat whitewashed wall and brick paving, bright even daylight",
+   "negative": "beard, stubble, five o'clock shadow, beard shadow, grey jaw shadow, chin hair, goatee, unshaven jaw, handlebar moustache, curled moustache, waxed moustache, thick moustache, gun, rifle, sword, cap, peaked hat, badge with writing, cross-belt, epaulettes, chevrons, medals, hand in pocket, long cane, walking stick, dripping wax, lamp post, street, balcony, cropped legs, cropped feet, feet out of frame, legs cut off, half figure, close-up, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, extra fingers, fused fingers, missing fingers, deformed hands, extra hands, extra limbs, third person, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  }
+ ],
+ "plates": [
+  {
+   "location": "study",
+   "tod": "day",
+   "seed": 97210,
+   "prompt": "the narrator's small front study in bright clear daylight, a closed room with four plain whitewashed walls and nothing hung on them, a smooth polished red-oxide cement floor, a plain teak writing table with a small round glass inkpot, a slim wooden dip pen lying flat beside it and a neat stack of blank cream pages, an empty cane-backed chair, a knee-high two-tier wooden shelf standing on the floor holding plain dark cloth-bound books, one iron-barred window with vertical iron bars and a wooden shutter folded open, through the bars only the plain sunlit lime-plastered wall of the house across the narrow lane, sunlight from the window laying bar-shaped light on the red floor, lit only by bright clear daylight from the open sky, every surface in sunlight or soft shade, empty of people",
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, fountain pen, ballpoint pen, wooden floorboards, plank floor, wall shelf, bracket shelf, glass window, sash window, street view, cobbled street, pitched roofs, open wall, portrait painting, calendar, poster, framed picture, open book with writing, lamp, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "location": "street-door",
+   "tod": "day",
+   "seed": 97220,
+   "prompt": "the front of the narrator's two-storey lime-plastered house in a North Calcutta lane in bright clear daylight: an arched street door of plain dark teak planks with both leaves shut, a plain empty wooden bench against the wall beside the door, an iron-barred window with no glass and ochre louvred wooden shutters folded open, lime-plastered walls in cream and pale ochre, louvred wooden shutters in muted ochre and brown, iron-barred windows with no glass, the wall rising straight out of the red brick paving of the narrow lane, one low stone doorstep, a flat roof with a plain parapet against clear blue sky, lit only by bright clear daylight from the open sky, every surface in sunlight or soft shade, empty of people",
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, pitched roof, sloped tiled roof, roof tiles, eaves, chimney, glass window panes, casement window, sash window, green shutters, kerb, raised pavement, sidewalk, cobblestones, letterbox, stable door, shop awning, half-timbered gallery, European street, Middle-Eastern arches, downpipe, drain grating, open door, half-open door, glass door panel, curtain, house number, nameplate, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "location": "lane",
+   "tod": "day",
+   "seed": 97230,
+   "prompt": "a narrow North Calcutta lane at clear midday, paved with red bricks laid in a herringbone pattern, two-storey houses on both sides, lime-plastered walls in cream and pale ochre, louvred wooden shutters in muted ochre and brown, iron-barred windows with no glass, arched wooden doors shut, flat roofs edged with plain parapet walls, the roofline of parapets against a strip of open clear blue sky, lit only by bright clear daylight from the open sky, every surface in sunlight or soft shade, deserted, empty of people",
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, pitched roof, sloped tiled roof, roof tiles, eaves, chimney, glass window panes, casement window, sash window, green shutters, kerb, raised pavement, sidewalk, cobblestones, letterbox, stable door, shop awning, half-timbered gallery, European street, Middle-Eastern arches, downpipe, drain grating, shop sign, cart, wall lantern, wall lamp, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "location": "inner-courtyard",
+   "tod": "day",
+   "seed": 97240,
+   "prompt": "the inner courtyard of a Calcutta house in soft bright daylight: a small square paved courtyard open to the sky, in its centre a tulsi platform, a waist-high square whitewashed brick pedestal with a small green holy basil bush growing from its top, a round brass water pot with a narrow neck standing on the paving beside it, two-storey lime-plastered walls in cream and pale ochre around the courtyard, an upper veranda behind a plain masonry railing on slim round white pillars, brown louvred wooden shutters, one doorway hung with a plain white cotton curtain, plain closed wooden doors, a square of clear sky overhead, lit only by bright clear daylight from the open sky, every surface in sunlight or soft shade, empty of people",
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, timber gallery, half-timbered, carved brackets, overhanging wooden balcony, potted plant instead of the tulsi platform, kettle, spout, wall lantern, green shutters, pitched roof, roof tiles, chair, table, dusk, night, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "location": "lane",
+   "tod": "winter",
+   "seed": 97250,
+   "prompt": "a narrow North Calcutta lane on a mild winter morning about eight o'clock, paved with red bricks, two-storey houses on both sides, lime-plastered walls in cream and pale ochre, louvred wooden shutters in muted ochre and brown, iron-barred windows with no glass, arched wooden doors shut, flat roofs edged with plain dry parapet walls against a pale sky, pale low sunlight slanting across the walls, a cool blue-grey haze down the lane, lit only by the pale sun, deserted, empty of people",
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, pitched roof, sloped tiled roof, roof tiles, eaves, chimney, glass window panes, casement window, sash window, green shutters, kerb, raised pavement, sidewalk, cobblestones, letterbox, stable door, shop awning, half-timbered gallery, European street, Middle-Eastern arches, downpipe, drain grating, snow, frost, ice, wall lantern, wall lamp, shop sign, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "location": "wedding-courtyard",
+   "tod": "day",
+   "seed": 97260,
+   "prompt": "the paved inner courtyard of a Calcutta house on a wedding morning, a large flat cream canvas awning stretched on a frame of bamboo poles across the whole courtyard, two-storey lime-plastered walls in cream and pale ochre with upper verandas on slim round pillars, cut-glass chandeliers of clear glass prism drops hanging under the veranda ceilings with nothing burning in them, strings of fresh green mango leaves tied across the top of every doorframe, plain closed wooden doors, molten-gold morning sunlight glowing through the canvas, empty of people for a moment",
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, mango fruit, mangoes, hanging fruit, marigold, electric fairy lights, banner, lean-to roof, wall lantern, pitched roof, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "location": "gate-platform",
+   "tod": "dawn",
+   "seed": 97270,
+   "prompt": "the arched street gate of a Calcutta house at dawn seen from the lane, a small wooden nahabat platform with a plain wooden railing built on top of the gateway high above the ground, its floor level with the top of the arch, two plain cotton mats laid on the platform, garlands of fresh green mango leaves strung across the gate arch, the two wooden gate leaves shut and hinged into the masonry jambs, lime-plastered walls with flat roofs and parapets, soft pale first light of dawn in a clear sky, lit only by the dawn sky, empty of people",
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, platform on the ground, stage in front of the gate, mango fruit, mangoes, marigold, free-standing doors, detached door, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, pitched roof, sloped tiled roof, roof tiles, eaves, chimney, glass window panes, casement window, sash window, green shutters, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "location": "pass-vision",
+   "tod": "day",
+   "seed": 97280,
+   "prompt": "an imagined Afghan mountain pass in open wilderness, a wide landscape with no buildings at all: high burnt red-brown rocky ranges rising on either side, a narrow sandy track winding between them into the distance, bare rock, scree and sand only, dry bright midday sunlight, a pale blue sky, empty of people",
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, house, hut, village, building, wall, fence, doorway, window, roof, bench, road, vehicle, pole, post, signpost, dusk, sunset, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "location": "homeland-vision",
+   "tod": "day",
+   "seed": 97290,
+   "prompt": "an imagined Afghan hill village in a dry mountain valley at bright midday: small flat-roofed mud-brick houses stepped up a red-brown slope, each roof a plain flat mud roof with no overhang, small closed plain wooden doors, blank smooth mud walls, a single apricot tree, a pale blue sky, dry bright sunlight, empty of people",
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, eaves, overhanging roof, pitched roof, roof tiles, eyes on walls, face on a wall, open doorway, car, modern building, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  },
+  {
+   "location": "novel-vision",
+   "tod": "night",
+   "seed": 97300,
+   "prompt": "one single full-bleed storybook painting at night: a dark stone prison tower standing on a tall rocky cliff high above a wide river, one small barred window high in the tower, a plain round full moon as a smooth pale disc in the dark blue sky, the river far below catching the moonlight, lit only by moonlight, empty of people",
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, man in the moon, face on the moon, comic panels, panel borders, gutters, split image, frame border, paper border, torn paper edge, cross, church, quay, table, timber frame, modern building, electric light, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  }
+ ]
+}
