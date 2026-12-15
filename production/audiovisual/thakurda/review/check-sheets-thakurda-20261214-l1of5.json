@@ -1,0 +1,626 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-thakurda-20261214-l1of5",
+ "candidates": [
+  {
+   "key": "anchor-kailas-everyday",
+   "file": "anchor-kailas-everyday--c1.png",
+   "sha256": "e6cc14e38dbd366fd4cd0ae820fd95f4216f809ecd0966c20fe552acdf8482e2",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-everyday--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-everyday--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare kailas with the world bible's words (Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, a bald head, the top smooth bare skin, with a fringe of short white hair at th); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.61% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-kailas-everyday",
+   "file": "anchor-kailas-everyday--c2.png",
+   "sha256": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-everyday--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-everyday--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare kailas with the world bible's words (Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, a bald head, the top smooth bare skin, with a fringe of short white hair at th); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.23% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-kailas-everyday",
+   "file": "anchor-kailas-everyday--c3.png",
+   "sha256": "0c061d34937b0cbb952ea1d01c949210ff6d52281bbf0be76821d9e068ee8a56",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-everyday--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-everyday--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare kailas with the world bible's words (Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, a bald head, the top smooth bare skin, with a fringe of short white hair at th); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.62% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-kailas-formal",
+   "file": "anchor-kailas-formal--c1.png",
+   "sha256": "604b14124d4fd265475d6488736b9c215c94205deb6e7ea7f5910ba7e52255e9",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-formal--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-formal--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare kailas with the world bible's words (Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, a bald head, the top smooth bare skin, with a fringe of short white hair at th); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.15% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-kailas-formal",
+   "file": "anchor-kailas-formal--c2.png",
+   "sha256": "82a43603689ab5de075e553780cbb9489faa7897d38205954224766bbeae7970",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-formal--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-formal--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare kailas with the world bible's words (Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, a bald head, the top smooth bare skin, with a fringe of short white hair at th); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.71% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-kailas-formal",
+   "file": "anchor-kailas-formal--c3.png",
+   "sha256": "9dc3b8a4cd78a1a40edbb8a2ab24298418e2b0dee6cbeee0a6799c37e06cf68a",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-formal--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kailas-formal--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare kailas with the world bible's words (Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, a bald head, the top smooth bare skin, with a fringe of short white hair at th); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.84% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-kusum-default",
+   "file": "anchor-kusum-default--c1.png",
+   "sha256": "4561f106cfa204c5d32e4bdb55e1a3e4188b07c7b5c8e47843396666a8fa7279",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kusum-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kusum-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare kusum with the world bible's words (Kusum, a slender 18-year-old Bengali young woman, a plain gentle oval face, large dark expressive eyes, long black hair in a single plait, a small black bindi, thin glass bangles, a plain faded blue c); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.94% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-kusum-default",
+   "file": "anchor-kusum-default--c2.png",
+   "sha256": "5cdc075e28a30a209543d73fc2650e01fc64de9f60d8d0b3d6f7c94f4fee1097",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kusum-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kusum-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare kusum with the world bible's words (Kusum, a slender 18-year-old Bengali young woman, a plain gentle oval face, large dark expressive eyes, long black hair in a single plait, a small black bindi, thin glass bangles, a plain faded blue c); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 2.22% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-kusum-default",
+   "file": "anchor-kusum-default--c3.png",
+   "sha256": "cc18c7cbe316b84770967a666a21e0df171696074de6b9b0d7ac4fb97a0e3b66",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kusum-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-kusum-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare kusum with the world bible's words (Kusum, a slender 18-year-old Bengali young woman, a plain gentle oval face, large dark expressive eyes, long black hair in a single plait, a small black bindi, thin glass bangles, a plain faded blue c); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.17% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-narrator-default",
+   "file": "anchor-narrator-default--c1.png",
+   "sha256": "7a8690f0e87dce8e2eceabf0b2cac492f0de217db8665a6499feb71561083513",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a crea); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.29% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-narrator-default",
+   "file": "anchor-narrator-default--c2.png",
+   "sha256": "9f51ce4e5a9eec80050af20d602253af5133632219075b22401901e106bd3877",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a crea); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.32% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-narrator-default",
+   "file": "anchor-narrator-default--c3.png",
+   "sha256": "3c40769d79a4086b8411ab07d93e653e7e09fe025382b684387a030b8568be64",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-narrator-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare narrator with the world bible's words (the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a crea); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.06% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}

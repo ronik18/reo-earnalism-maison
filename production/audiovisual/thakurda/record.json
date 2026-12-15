@@ -510759,6 +510759,66 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-15T02:52:46.349531+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "fb0bb027a5a1c3b33a4f37406c4ec4faeac41b69228abd31e543d2ffde60c964",
+        "path": "review/still-review.json",
+        "reviewer": "root + review sub-agent l1",
+        "target": "sheets-thakurda-20261214-l1of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T02:52:47.364495+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "5fbfbd5117b02d074b24f9391e23181b09bcdb47b572e047f69f2cb8ba37edef",
+        "path": "review/still-review.json",
+        "reviewer": "root + review sub-agent l2",
+        "target": "sheets-thakurda-20261214-l2of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T02:52:48.402293+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "f683f05971091545ebff51e0b2e6b21609f224788ee77609f2786ea9adc171b0",
+        "path": "review/still-review.json",
+        "reviewer": "root + review sub-agent l3",
+        "target": "sheets-thakurda-20261214-l3of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T02:52:49.433899+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "9180aea79de874f40ca66bb0718ef0008fbb8c829d517956d392b1acc5d9277c",
+        "path": "review/still-review.json",
+        "reviewer": "root + review sub-agent l4",
+        "target": "sheets-thakurda-20261214-l4of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T02:52:50.518789+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "ef00ad4f5cb0dda66436f63c1005c8a63b6e753b8bfe193110a9fc45f8d8bec8",
+        "path": "review/still-review.json",
+        "reviewer": "root + review sub-agent l5",
+        "target": "sheets-thakurda-20261214-l5of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

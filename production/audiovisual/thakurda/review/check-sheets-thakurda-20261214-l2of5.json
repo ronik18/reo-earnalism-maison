@@ -1,0 +1,618 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-thakurda-20261214-l2of5",
+ "candidates": [
+  {
+   "key": "anchor-deputy-default",
+   "file": "anchor-deputy-default--c1.png",
+   "sha256": "38d7034378eef15215e20c2bfe3d7c78867a19c1befc9b7a58644c2144b63f51",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-deputy-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-deputy-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare deputy with the world bible's words (the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, a bald head, small round steel-rimmed spectacles, a black alpaca chapka); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.38% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-deputy-default",
+   "file": "anchor-deputy-default--c2.png",
+   "sha256": "5c17931ae7d5d1702daab05e7a50f7993dc4f93eec4a48ec88312b571239bcd4",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-deputy-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-deputy-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare deputy with the world bible's words (the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, a bald head, small round steel-rimmed spectacles, a black alpaca chapka); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.36% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-deputy-default",
+   "file": "anchor-deputy-default--c3.png",
+   "sha256": "c70d11029b800cbdcdad2c59630ac9bba8cfe23968144a428bad7df1e977bff5",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-deputy-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-deputy-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare deputy with the world bible's words (the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, a bald head, small round steel-rimmed spectacles, a black alpaca chapka); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.33% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-friend-default",
+   "file": "anchor-friend-default--c1.png",
+   "sha256": "462841a5227e696014895dbb5c3ff34c3809fd545fac56d806d614064599a9cd",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-friend-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-friend-default--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare friend with the world bible's words (the disguised friend, a tall 26-year-old Bengali man, a long solemn face, a full black beard and moustache, a black silk top hat kept on, a black Victorian frock coat with a high white collar and a gr); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.26% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-friend-default",
+   "file": "anchor-friend-default--c2.png",
+   "sha256": "3236772777688650e13014d727c115f976d5fcf9aa2c75184356d2424fb2088a",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-friend-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-friend-default--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare friend with the world bible's words (the disguised friend, a tall 26-year-old Bengali man, a long solemn face, a full black beard and moustache, a black silk top hat kept on, a black Victorian frock coat with a high white collar and a gr); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.02% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-friend-default",
+   "file": "anchor-friend-default--c3.png",
+   "sha256": "3df71078b9c5335a01727a0c8eb13480da36657fe307e18a58cfe26b50b297a9",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-friend-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-friend-default--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare friend with the world bible's words (the disguised friend, a tall 26-year-old Bengali man, a long solemn face, a full black beard and moustache, a black silk top hat kept on, a black Victorian frock coat with a high white collar and a gr); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.12% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-ganesh-everyday",
+   "file": "anchor-ganesh-everyday--c1.png",
+   "sha256": "11d01d1b1cc329e227e4d9816bd17336e528b3193341b19d1f5f08eed63a9240",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-everyday--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-everyday--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare ganesh with the world bible's words (Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a knee-length coarse white dhoti, a plain white cotton vest, a checked gamchha cloth over on); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.20% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-ganesh-everyday",
+   "file": "anchor-ganesh-everyday--c2.png",
+   "sha256": "0cf858f917d4d4af5991448187809e1d5df449475e248066ff27fa3d65241724",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-everyday--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-everyday--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare ganesh with the world bible's words (Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a knee-length coarse white dhoti, a plain white cotton vest, a checked gamchha cloth over on); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.93% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-ganesh-everyday",
+   "file": "anchor-ganesh-everyday--c3.png",
+   "sha256": "4381fa5bafbf713030e6a660a059e84863fba4041cbb4bc72e884efb9065be2d",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-everyday--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-everyday--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare ganesh with the world bible's words (Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a knee-length coarse white dhoti, a plain white cotton vest, a checked gamchha cloth over on); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 2.32% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-ganesh-formal",
+   "file": "anchor-ganesh-formal--c1.png",
+   "sha256": "03ed6a2c2e239bb7f28656123d24ea4de63c46aef81f797d74f8b8233da93226",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-formal--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-formal--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare ganesh with the world bible's words (Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a knee-length coarse white dhoti, a plain white cotton vest, a checked gamchha cloth over on); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.16% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-ganesh-formal",
+   "file": "anchor-ganesh-formal--c2.png",
+   "sha256": "86270f2b3f69e9bee6b6e7c3b606af490799cc89f2356ccb69a81ffc2bc81ca9",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-formal--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-formal--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare ganesh with the world bible's words (Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a knee-length coarse white dhoti, a plain white cotton vest, a checked gamchha cloth over on); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.16% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-ganesh-formal",
+   "file": "anchor-ganesh-formal--c3.png",
+   "sha256": "f57bbaf8e066c7ac537cecde42bc2900bc2c9eec12bce8a81e781202fb3e526b",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-formal--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-ganesh-formal--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "review",
+     "detail": "canon: compare ganesh with the world bible's words (Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a knee-length coarse white dhoti, a plain white cotton vest, a checked gamchha cloth over on); a person looks"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.83% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "identity",
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "review:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}
