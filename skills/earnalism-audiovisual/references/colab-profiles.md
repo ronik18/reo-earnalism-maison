@@ -1,0 +1,251 @@
+# Colab profiles
+
+Colab is an **execution layer**: it runs a notebook the skill built, in the owner's own account, and hands the outputs
+back. It decides nothing. The model, the steps, the candidates, the hard stop and the reservation are fixed when the
+job is built (`eav job`, `eav/colab_jobs.py`); the notebook is inert until the owner sets `RUN = True`. Running a
+session, and any spend past a cap, are the owner's.
+
+This page names three **profiles**. A profile is only a name for a combination of knobs that already exist; there is no
+`--profile` flag, no profile file and no code that knows these names. Mechanics are in
+[Colab operations](colab-operations.md), [Colab exchange](colab-exchange.md) and [compute budget](compute-budget.md);
+this page repeats none of them.
+
+Commands below run from `skills/earnalism-audiovisual/software` as `python3 -m eav.cli ...`; `R` is the title root and
+`RATES` is `production/audiovisual/rates.json`.
+
+## 1. The knobs that exist
+
+| Knob | Where it is set | Range and default | What it changes |
+|---|---|---|---|
+| Stills candidates (legacy FLUX) | `job stills --candidates {1,2,3}`, the title's `stills_candidates`, or an item's `candidates` | 1 to 3 on the command, at most 4 in a spec; the film route uses 1 | Stills per key |
+| Stills size | an item's `width`, `height` | default 1024; steps are pinned at 4 | Output size |
+| Edit steps | an edit item's `steps` | 8 to 50, default 40 | Sampling steps of that item |
+| Edit guidance | an edit item's `true_cfg_scale` | 1.0 to 10.0, default 4.0 | True CFG of that item |
+| Edit candidates | an edit item's `candidates`; `refpipe-compose --candidates N` | 1 to 4; compose default 3 | Candidates per item |
+| Edit seed, refs | an edit item's `seed`, `refs` | at most 2 refs | Reproducibility; the frozen anchors used |
+| Edit mask | an edit item's `mask` `{boxes, grow, feather}` | 1 to 12 boxes, at most 25% of the image; grow 0–64 (16), feather 0–48 (12) | The region repainted; everything else stays the source |
+| Minimum VRAM | a spec's top-level `min_vram_gib` | 0 to 80; sheets need 70 or more | The notebook refuses a smaller GPU before any download; above 24 the job prefers an A100 |
+| L4 fallback | a spec's top-level `gpu_fallback` | `"l4"` or `"none"`; none for edit and sheets by default | Whether an A100 job may run on an L4, and what the forecast reserves |
+| Pilot | an edit spec's `pilot` `{job, review}` | required above 20 candidates; the pilot is at most 6 shots | The batch is refused until the pilot is imported and reviewed |
+| Legs | `refpipe-batches --lo --hi` | 40 and 60 shots by default | How a shot list is cut into jobs |
+| Film-wide | `job stills --film N --film-wide` | – | One spec for the whole film, split into sessions |
+| Wan resolution (legacy) | a shot's `wan_res` | `1280x704` or `896x512` | Clip size; 24 steps and 121 frames are pinned |
+| Narration batch | a narration spec's `batch` | 1 to 32, default 8 | Units synthesised per call |
+| Redo and resume | `job --redo-units JOB:UNIT[,UNIT]`, `--replace-chunk`, `--resume JOB --from SOURCE` (film clips only), `--within-reserve SHA` | – | Rebuild part of a job inside the recorded reserve |
+| Batch notebook | `scripts/batch_notebook.py R SLUG JOB_ID [...] [--budget-hours 6] [--branch B] [--exchange]` | budget 6 h by default | Several built jobs in one runtime, one GPU allocation |
+
+**Not knobs** (fixed in code, so no profile may claim to set them):
+
+- The model of a job kind. An edit job is Qwen-Image-Edit-2511, a sheets job is Qwen-Image; a job cannot choose.
+- The edit working size: the still is worked at about 1 megapixel and returned at the source size.
+- The Qwen-Image-Edit precision. The notebook reads the attached GPU's VRAM: bf16 from 70 GiB, 8-bit from 30 GiB, NF4
+  below. The only way to force bf16 is `"min_vram_gib": 70`, which makes the notebook refuse a smaller card;
+  `refpipe-compose` writes it into every spec it composes.
+- Sheets settings: 50 steps, CFG 4.0, 3 candidates, 7 allowed sizes, bf16 on 70 GiB or more.
+- The hard stop: the job's forecast seconds, written into the notebook.
+
+There is no `eav batch` subcommand: batching is `scripts/batch_notebook.py`.
+
+## 2. The three profiles
+
+Each is a named combination of the knobs above, for a reference-v1 title. Model, working size and sheets settings are
+the same in all three, so a Preview is the same picture quality per candidate as Production: it is fewer candidates
+and fewer shots, never a weaker model. Whether fewer steps would be acceptable is not measured, and lowering a prepared
+job's quality to save time is a red flag in SKILL.md; no profile does it.
+
+| | Preview | Production | Flagship |
+|---|---|---|---|
+| What it is for | The pilot: a truthful look at a few shots before a batch is built | The default route of a film | A film, or its peak shots, where the owner wants the widest choice |
+| Shots | at most 6, one of each instruction kind in the batch | every shot, in legs | the shots root names (peaks, covers, hands, groups) |
+| Edit candidates | 1 | 3 (the compose default) | 4 (the maximum) |
+| Steps, CFG | 40, 4.0 (defaults) | 40, 4.0 (defaults) | 40, 4.0 (defaults) |
+| `min_vram_gib` | 70 | 70 | 70 |
+| `gpu_fallback` | none | none | none |
+| Sheets | not built | 3 candidates per anchor or plate (pinned) | the same (pinned) |
+| Hosted motion | none | at most 1 shot in 10 per film | the same cap; it is a rule, not a knob |
+| Run as | one job | legs in one batch notebook | its own job, after Production's picks |
+| Review | the pilot canon review, which the batch spec names | check line, canon review, pick | the same |
+
+**Preview.**
+
+```sh
+python3 -m eav.cli refpipe-compose --root R --shots specs/pilot-shots.json --candidates 1 --out specs/pilot-compose.json
+# specs/pilot-edit.json = the "pass1" object of pilot-compose.json (it already carries "min_vram_gib": 70)
+python3 -m eav.cli job edit --root R --rates RATES --spec specs/pilot-edit.json --job-id edit-<title>-pilot
+```
+
+**Production.**
+
+```sh
+python3 -m eav.cli refpipe-sheets-spec --root R --input specs/sheets-in.json --out specs/sheets.json
+python3 -m eav.cli job sheets --root R --rates RATES --spec specs/sheets.json
+python3 -m eav.cli refpipe-compose --root R --shots specs/shots.json --out specs/compose.json
+python3 -m eav.cli refpipe-batches --root R --items specs/compose.json --out specs/legs.json
+# one spec per batch of legs.json: {"target", "min_vram_gib": 70, "items", "pilot": {"job", "review"}}
+python3 -m eav.cli job edit --root R --rates RATES --spec specs/<leg>.json --job-id edit-<title>-<leg>
+python3 scripts/batch_notebook.py R <slug> edit-<title>-<leg1> edit-<title>-<leg2> --exchange
+```
+
+**Flagship.**
+
+```sh
+python3 -m eav.cli refpipe-compose --root R --shots specs/flagship-shots.json --candidates 4 --out specs/flagship-compose.json
+# specs/flagship-edit.json = its "pass1" object
+python3 -m eav.cli job edit --root R --rates RATES --spec specs/flagship-edit.json --job-id edit-<title>-flagship
+```
+
+`refpipe-compose` writes `{schema, pass1: {target, min_vram_gib, items}, pass2, guards}`; the spec `job edit` reads is
+the `pass1` object, saved as its own file, and it already carries `"min_vram_gib": 70`. Shots that wait for a second
+pass are composed later with `refpipe-compose --pending <compose output> --after-job <the picked pass-1 job>`. No
+command writes the per-leg spec files: root cuts them from the `refpipe-batches` output and keeps `min_vram_gib` in
+each.
+
+In every profile the spec that `job edit` reads carries `"min_vram_gib": 70` at its top level, and a batch of more than
+20 candidates carries its `pilot` block. A spec written by hand does not get the VRAM floor unless it says so: the
+queued reference-fix specs do not, and their jobs were built with `min_vram_gib` 0 (section 5).
+`job edit` refuses a job over the route limit and names the number of legs; it reserves the forecast before it writes
+anything. A fix of a frozen reference uses `job edit --refs --spec ...` with a `mask` on each item.
+
+What the profiles cost is whatever each job's forecast reserves; no per-profile figure exists. Seconds per candidate
+on a Colab A100 are not measured ([speed and cost benchmarks](speed-cost-benchmarks.md)).
+
+On the legacy route the same three names map to: Preview, `job stills --film N --film-wide --candidates 1` and
+`wan_res` `896x512`; Production, 1 stills candidate, `wan_res` by shot, 2 takes per Wan shot as the film recipe says;
+Flagship, `--candidates 3` on the named keys and `1280x704`. reference-v1 refuses FLUX stills and Wan clips.
+
+## 3. Resume and caching, as implemented
+
+- **Re-run guard.** Every notebook refuses a Drive folder that already holds a COMPLETE `manifest.json` of the same job
+  id.
+- **The clock.** A session writes `sessions.jsonl`; a later session's hard stop is shortened by the seconds earlier
+  sessions used, and an item starts only if the time left covers the last item's duration (`may_start`). A job never
+  runs past its reserved seconds, across any number of sessions.
+- **Per-item resume exists for:** narration, stills, music and sheets (`progress.jsonl`: a finished item whose file is
+  present with its logged sha256 is skipped) and film clips (`done.json`).
+- **Per-item resume does not exist for edit and retouch jobs.** Their cells call only `may_start`. A second "Run all"
+  on a cut-off edit job starts again at the first item, inside the seconds the job has left; items already written are
+  generated and written again. The notebook's introduction and the batch prompt say "finished items are kept"; for an
+  edit job that sentence is not true in the code. Plan an edit leg to finish in one session.
+- **Weights.** A Colab notebook sets no cache directory: weights download to the VM's own disk and are gone when the
+  runtime ends. A batch notebook keeps one runtime, so a model downloaded for its first job is on disk for the next,
+  but each job loads it again in a fresh namespace. Nothing is cached in Drive. (Modal and RunPod keep a volume cache;
+  see [Modal route](modal-route.md), [RunPod route](runpod-route.md).)
+- **Outputs.** Through the R2 exchange (`exchange-stage`, `exchange-collect`) or, by hand, `import <job> --root R --from
+  <folder>`.
+
+## 4. A notebook is built from the canonical skill at a recorded hash
+
+1. A notebook is only ever written by `eav job` from `skills/earnalism-audiovisual/software` (the canonical skill, not
+   the `.agents/` mirror and not a hand edit). Its code cells are the skill's templates.
+2. `jobs/<job>/build-manifest.json` (schema `earnalism.audiovisual-build.v1`) records `notebook_sha256` and
+   `inputs_sha256`, with the model repo, the diffusers pin, the licences, the hard stop and the GPU plan. Because the
+   notebook embeds the template code, `notebook_sha256` is the recorded code hash of what will run.
+3. It is checked again before anything runs or returns: `scripts/batch_notebook.py` refuses a job whose notebook or
+   inputs differ from the build; the batch driver reads each job's notebook from Drive and compares its sha256;
+   `scripts/colab_cli_job.py --check` does the same; the importer compares the outputs' record with the build.
+4. A batch notebook is identified by the hash of its code cells with `RUN` normalised
+   (`python3 scripts/colab_cli_batch/eav_cli_batch.py --hash colab_batch.ipynb`), because opening it in Colab rewrites
+   the file. The decisions row that queues a batch names that hash.
+5. **Commit first.** SKILL.md: a Colab job is not started with skill edits uncommitted; the record must name the code.
+   The build manifest does not record a git commit: the tie to a commit is the committed job folder and the branch the
+   prompt links to. A template changed after a job was built does not change that job; to run new template code, build
+   a new job under a new id.
+
+## 5. GPU validation procedure for masked edits
+
+**Status: IMPLEMENTED: VALIDATION PENDING.** The masked-edit route is in the code and its tests. It has not run on a
+GPU: no GPU validation was run in the session that added it (15 Dec 2026), because no GPU spend was authorised. Until
+the steps below are done and recorded, no document may call the route validated, and no rate, pass rate or quality
+claim about it exists. Added on 15 Dec 2026 and exercised by this procedure: exact out-of-mask pixel equality checks
+for masked edits at import, pick and reference freeze; heal eligibility, which routed three plates to this batch;
+candidate discovery that no longer treats `--mask.png`, overlays or temp files as candidates.
+
+The queued batch is `edit-thakurda-reffix-20261215` (title root `T` = `production/audiovisual/thakurda`): leg
+`edit-thakurda-reffix-20261215-l1of2` (6 anchors, 12 candidates) and `edit-thakurda-reffix-20261215-l2of2` (3 plates,
+6 candidates), 9 masked items at 40 steps, CFG 4.0, seeds 1501–1509.
+
+**Before the session (root).**
+
+1. Confirm the build: for each leg, `sha256sum T/jobs/<job>/edit.ipynb` equals `notebook_sha256` in its
+   `build-manifest.json`; `python3 scripts/colab_cli_batch/eav_cli_batch.py --hash
+   T/batches/edit-thakurda-reffix-20261215/colab_batch.ipynb` equals the hash in the queueing row of
+   `T/decisions.jsonl`.
+2. Check the exchange has not expired (the queueing row gives the expiry). If it has, sign again and run
+   `python3 -m eav.cli exchange-stage <job> --root T --signed <file>` for each leg, as
+   [Colab exchange](colab-exchange.md) describes. Never print or open `exchange.json`.
+3. Know what the queued notebooks do and do not do. Both legs were built with `min_vram_gib` 0 and prefer an L4, so
+   they will **not** refuse a small GPU: on an A100 80 GB they run bf16, on an A100 40 GB 8-bit, on an L4 NF4. They
+   were also built before the edit cell recorded peak VRAM, the torch and CUDA versions and the in-notebook
+   out-of-mask count (`grep -c peak_vram_gib T/jobs/<job>/edit.ipynb` prints 0). Either run them as queued and read
+   those by hand, or build the two jobs again from the current skill under new ids with `"min_vram_gib": 70` and stage
+   a new batch. Record which.
+
+**The session (the owner, in the owner's Colab).** Follow the batch prompt
+`production/audiovisual/codex-prompts/owner-colab-batch-2026-12-15-083437-edit-thakurda-reffix-20261215-1.md`: verify
+staging in Drive, choose the A100 before connecting, write down the compute-unit balance, set `RUN = True` in the
+first cell, Run all once, wait for `batch finished`, write down the balance after. For a bf16 validation the GPU must
+be an A100 with 80 GB; a run on a smaller card is still recorded, as a run at that precision.
+
+**While it runs, write down** the GPU model Colab shows, the time the model cell starts and the time the first item
+starts (load time), and the highest GPU memory in Runtime → View resources (peak VRAM, when the notebook does not
+record it).
+
+**After the session (root), per leg.**
+
+```sh
+python3 -m eav.cli import <job> --root T --from <the job's downloaded Drive folder> --units <CU Colab shows>
+python3 -m eav.cli check-candidates --root T --job <job>
+python3 -m eav.cli still-review sheet --root T --job <job>
+python3 -m eav.cli still-review record --root T --job <job> --results <the reviewer's file> --reviewer <name>
+```
+
+- **Import and import check.** `import` verifies the outputs against the build, imports them and, for an edit job, runs
+  and prints the import check. It writes `T/review/import-check-<job>.json`; the `mask_outside` verdict must be `pass`
+  for every candidate (zero differing pixels outside the mask). A `fail` or an `unreviewed` verdict is not a pass: it
+  fails the validation, and `pick` and `refpipe-freeze` refuse that candidate.
+- **If the outputs come back through the exchange instead**
+  (`python3 -m eav.cli exchange-collect <job> --root T --units <CU>`): from 15 Dec 2026 `exchange-collect` runs and
+  prints the same import check after it imports, and `check-candidates` runs it itself when an edit job has no report
+  or one from before the exact mask check. (Before that change a collected edit job was left without the report.)
+  Confirm that `T/review/import-check-<job>.json` exists before reading the check line.
+- **Check line.** `check-candidates` writes `T/review/check-<job>.json` and exits 5 when no candidate is clean.
+- **Review.** The independent reviewer opens every candidate at full size against its source and its mask, and records
+  each.
+- **Freeze.** These are reference fixes (target `refs`), so the pick is the owner's and is recorded by the freeze, only
+  from a clean candidate; the freeze compares the mask once more on the bytes being frozen:
+  `python3 -m eav.cli refpipe-freeze --root T --picks <picks file> --by <owner> --quote "<the owner's words>"`.
+
+**What to record.** One row per leg in `T/decisions.jsonl`:
+
+```sh
+python3 scripts/decide.py --root T --kind compute --what "<the result, below>" --evidence "<the files read>"
+```
+
+| Record | Read from |
+|---|---|
+| The commands run, in order | the shell history of the steps above |
+| Job id, `notebook_sha256`, `inputs_sha256`, the batch code hash | `build-manifest.json`, `--hash` |
+| Library versions | outputs `manifest.json` `packages` and `model.diffusers` (and `model.torch`, `model.cuda` from a notebook built after 15 Dec 2026) |
+| GPU model and VRAM | `manifest.json` `model.gpu`, `model.vram_gib`; the name Colab showed |
+| Precision actually used | `manifest.json` `model.transformer_precision` |
+| Seconds per image, per key | `manifest.json` `model.seconds_per_image` |
+| Model load time | noted by hand |
+| Peak VRAM | `manifest.json` `model.peak_vram_gib` when present; otherwise noted by hand, and say so |
+| Mask footprint | `manifest.json` `model.mask_items` (`changed_share` per key) |
+| Compute units before and after, elapsed seconds, sessions | the owner's report; `manifest.json` `elapsed_seconds`, `sessions` |
+| Results | `mask_outside` pass count, clean candidates over all (`check-<job>.json`), the reviewer's accepted count, the candidates picked or that none was |
+
+Then, and only then: update this section's status, put the measured figures in
+[speed and cost benchmarks](speed-cost-benchmarks.md) section 7 with their source, and add a `source` line to
+`rates.json` if a rate is to be used. A result on 18 candidates is one batch; record it as that.
+
+## 6. PROPOSED (not implemented)
+
+| Proposal | Why it is not there | What it needs |
+|---|---|---|
+| Per-item resume for edit and retouch jobs. PROPOSED (not implemented) | The edit cell never calls `resume_done` or `record_item` | The same journal the stills cell uses, and a test that a second run skips a finished item |
+| A profile flag or profile file. PROPOSED (not implemented) | Profiles are names in this page only | An owner decision that the three names are worth fixing in code |
+| A git commit in the build manifest. PROPOSED (not implemented) | The manifest records file hashes only | A field, and a refusal to build from a dirty tree |
+| Recording model load time. PROPOSED (not implemented) | No notebook times the load | One timestamp pair in the manifest's `model` block |
+| A Drive weight cache for Colab. PROPOSED (not implemented) | Weights are downloaded every runtime | A measured saving against Drive read speed; BENCHMARK-FIRST (not measured) |
+| A reduced-step preview. PROPOSED (not implemented) | `steps` can be lowered to 8, but its effect on gate pass rate is not measured | The benchmark in speed and cost benchmarks; BENCHMARK-FIRST (not measured) |
