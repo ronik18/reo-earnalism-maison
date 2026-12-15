@@ -25,6 +25,8 @@
   {"key": "anchor-narrator-default--c2", "media": "still", "reviewer": "text", "severity": "high", "detail": "Garbled letters on the signboard above the door.", "kind": "lettering", "rule": "taxonomy-exact"},
   {"key": "anchor-chaprasi-default--c1", "media": "still", "reviewer": "identity", "severity": "medium", "detail": "Both peons wear grey chin beards; canon is black moustaches only, men about 35.", "kind": "identity", "rule": "taxonomy-exact"},
   {"key": "f01s023-10-t3", "media": "clip", "reviewer": "motion", "severity": "high", "detail": "The face edge tears while the camera glides.", "kind": "edge_tear", "rule": "taxonomy-exact"},
-  {"key": "f01s024-4", "media": "still", "reviewer": "violence", "severity": "high", "detail": "The shot shows blood on the floor.", "kind": "blood_violence", "rule": "taxonomy-exact"}
+  {"key": "f01s024-4", "media": "still", "reviewer": "violence", "severity": "high", "detail": "The shot shows blood on the floor.", "kind": "blood_violence", "rule": "taxonomy-exact"},
+  {"key": "anchor-deputy-default--c1", "media": "still", "reviewer": "seam", "severity": "medium", "detail": "The new whiskers stop in a flat, blurred line at the lower edge of the edit box.", "kind": "edge_tear", "rule": "edit-seam"},
+  {"key": "anchor-father-default--c1", "media": "still", "reviewer": "instruction", "severity": "high", "detail": "A buttoned waistcoat rather than the plain vest the edit asked for.", "kind": "off_canon", "rule": "edit-instruction-missed"}
  ]
 }

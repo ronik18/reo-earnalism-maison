@@ -153,13 +153,15 @@ Flagship, `--candidates 3` on the named keys and `1280x704`. reference-v1 refuse
 
 ## 5. GPU validation procedure for masked edits
 
-**Status: PARTIALLY VALIDATED (15 Dec 2026).** The batch below ran once on a real GPU, an NVIDIA L4 with the
-transformer 4-bit NF4. What that run proved: the route executes end to end, and all 18 candidates are exactly the source
-outside their masks (0 differing pixels, tolerance 0, at import and on the check line). What it disproved: usable
-pictures at NF4. All 18 came out mottled inside the mask and none can be reviewed or frozen. **Not validated: a bf16
-run on a GPU with at least 70 GiB**, which is the only precision a reference fix may now be built for or frozen from.
-Until that run is done and recorded, no document may call the route's picture quality validated, and no pass rate
-exists. The measured result is under "Result of the run of 15 Dec 2026" below. Added on 15 Dec 2026 and exercised by
+**Status (15 Dec 2026): VALIDATED ON A GPU AT bf16 for execution and out-of-mask preservation; picture acceptance
+is LOW and the route is not yet a dependable fix.** Two batches of the same 18 candidates ran on real GPUs. On an
+NVIDIA L4 at 4-bit NF4 every candidate was exactly the source outside its mask and none was usable inside it. On an
+NVIDIA RTX PRO 6000 Blackwell (Colab's G4, 95.6 GiB) at bf16, the only precision a reference fix may be built for or
+frozen from, all 18 were again exactly the source outside their masks (0 differing pixels, tolerance 0, in the notebook,
+at import and on the check line), the pictures are coherent and in style, and an independent still review accepted 2 of
+18 as clean (0 of 12 character anchors, 2 of 6 location plates). No candidate was picked or frozen. One batch per
+precision on one title: these are counts, not rates. No document may call the route's picture quality validated.
+The measured results are under the two "Result of the run" headings below. Added on 15 Dec 2026 and exercised by
 this procedure: exact out-of-mask pixel equality checks for masked edits at import, pick and reference freeze; heal
 eligibility, which routed three plates to this batch; candidate discovery that no longer treats `--mask.png`, overlays
 or temp files as candidates.
@@ -193,7 +195,8 @@ The queued batch is `edit-thakurda-reffix-20261215` (title root `T` = `productio
 `production/audiovisual/codex-prompts/owner-colab-batch-2026-12-15-083437-edit-thakurda-reffix-20261215-1.md`: verify
 staging in Drive, choose the A100 before connecting, write down the compute-unit balance, set `RUN = True` in the
 first cell, Run all once, wait for `batch finished`, write down the balance after. For a bf16 validation the GPU must
-be an A100 with 80 GB; a run on a smaller card is still recorded, as a run at that precision.
+have at least 70 GiB (on Colab: an A100 with 80 GB, an H100 or a G4); a run on a smaller card is still recorded, as a
+run at that precision.
 
 **While it runs, write down** the GPU model Colab shows, the time the model cell starts and the time the first item
 starts (load time), and the highest GPU memory in Runtime → View resources (peak VRAM, when the notebook does not
@@ -274,11 +277,54 @@ On the plates the frame, the two people, the candle and the lantern were removed
 outside the boxes stayed with no lamp. One anchor's box was on the wall, not the chin. This matches the repository's
 earlier notes that an NF4 edit is grainy. It is one batch at one precision: it says nothing about bf16.
 
-**To finish the validation.** Both job ids are COMPLETE and their notebooks refuse a second run. Build the batch again
-from the current skill under new ids with `"min_vram_gib": 70` (now required), the corrected box for
-`anchor-suppliants-default`, and `mask-preview` looked at; stage it; run it on an A100 80 GB; import, check, review and
-record as above. The current template also records peak VRAM, torch and CUDA versions and the in-notebook
-out-of-mask count, which this run could not.
+### Result of the bf16 run of 15 Dec 2026 (one batch, 18 candidates, RTX PRO 6000 Blackwell, bf16)
+
+Jobs `edit-thakurda-reffix-bf16-20261215-l1of2` and `-l2of2` (`min_vram_gib` 70, the corrected box for
+`anchor-suppliants-default`, the first leg's masks looked at with `mask-preview`), run without Drive as two `colab exec` files
+(`scripts/colab_cli_job.py`) on one Colab session, `rfxd-g`, on the owner's Mac. The A100 80 GB and H100 returned no
+capacity on every request that day; the G4 was granted at 19:53 UTC after seven rounds. Source of every figure: the
+`compute` and `review` rows of 15 Dec in `T/decisions.jsonl`, the outputs manifests in `T/record.json`,
+`T/review/import-check-<job>.json`, `T/review/check-<job>.json` and `T/review/still-review.json`.
+
+| Measure | Leg l1of2 (6 anchors, 12 candidates) | Leg l2of2 (3 plates, 6 candidates) |
+|---|---|---|
+| GPU, VRAM | NVIDIA RTX PRO 6000 Blackwell Server Edition, 95.6 GiB (176 GB RAM) | the same session |
+| Precision | transformer bf16, text encoder bf16, VAE decode float32, CPU offload | the same |
+| Libraries | diffusers 0.37.0, torch 2.14.1+cu130, CUDA 13.0, transformers 5.24.1, accelerate 1.16.0 | the same |
+| Seconds per image (40 steps, true CFG 4.0, 1328 px out) | mean 68.8, max 75.2 | mean 70.1, max 78.6 |
+| Job seconds (install, download, load, images, upload) | 1024 | 427 (model files already on the VM) |
+| Peak VRAM | 39.16 GiB on every candidate | 39.16 to 39.17 GiB |
+| Model load time | not recorded as its own figure (the job took 1024 s for about 826 s of image time) | not recorded (427 s for about 421 s of image time) |
+| Compute units | 3.09 (balance 776.90 to 773.81, allocation included) | 1.03 (773.81 to 772.78) |
+| Out-of-mask count in the notebook | 0 on 12 of 12 | 0 on 6 of 6 |
+| `mask_outside` (import check) | pass 12 of 12, 0 pixels, tolerance 0 | pass 6 of 6 |
+| `fix_outside` (check line, against the source on disk) | pass 12 of 12, max difference 0 | pass 6 of 6, max difference 0 |
+| Independent still review: clean | 0 of 12 | 2 of 6 (`plate-nayanjor-glory-night`, both candidates) |
+| Clean on the check line | 0 of 12 | 0 of 6: the two reviewed-clean plates still carry `unreviewed` detector rows (OpenCV and OCR were not installed where the check ran) |
+| Picked or frozen | none | none |
+
+What the reviewer saw (one independent sub-agent per leg, every candidate opened beside its source; root's own look
+agrees on the kind of fault and was more lenient on four candidates, so the reviewer's count is the one recorded):
+
+- **Removing a small object from a plain or repeating ground works.** Two people between columns were removed with no
+  trace on both candidates. A picture frame was removed cleanly on one candidate and left a faint streak on the other;
+  that plate is still not clean because of a lit candle the edit was never asked to remove.
+- **A box cannot remove light that spills outside it.** With the lamp and lantern gone from the ruin plate, their warm
+  glow outside the boxes is frozen and has no source, and the redrawn boxes read as grey rectangles in it. The mask
+  would have to cover the whole light pool.
+- **Edits on a face redraw the face.** Where a box covered most of a face (narrator, father, deputy, one babu), the
+  person no longer reads as the same character, and removing one feature took others with it (a moustache that was
+  to be kept, a mouth, a nose).
+- **New cloth or hair stops at the box.** Whiskers and draped chadars end in a flat, blurred line at the box edge.
+- **Clothing instructions were mostly ignored** (sleeves still rolled, a buttoned waistcoat unchanged), and small
+  skin regions came back a different tone or as a smear.
+
+**What remains.** The route is safe (it cannot change a pixel outside its mask) and runs at full precision in about
+70 s a candidate, but on this evidence it is a tool for removing a small object from a simple ground, not for changing
+a character's features. A character fix is better regenerated from a corrected brief. Open, each PROPOSED (not
+implemented): a mask that follows the thing being changed and its light or shadow instead of boxes; a second batch on
+other titles before any pass rate is stated; the detectors (OpenCV, OCR) installed where `check-candidates` runs, so a
+reviewed-clean candidate can become clean on the check line; and a run on an A100 80 GB, which this is not.
 
 ## 6. The toolkit commit in the build manifest
 

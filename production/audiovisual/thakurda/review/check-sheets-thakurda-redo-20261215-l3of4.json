@@ -1,0 +1,606 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-thakurda-redo-20261215-l3of4",
+ "candidates": [
+  {
+   "key": "plate-inner-room-night",
+   "file": "plate-inner-room-night--c1.png",
+   "sha256": "1cd318ba2b1e7dc19a0aa40247d405f0669ed1bf7686ab2390b643c28ba5fece",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-inner-room-night--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-inner-room-night--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-inner-room-night",
+   "file": "plate-inner-room-night--c2.png",
+   "sha256": "27d16de31d247fa1cf096838a38e88f3722fda3294efe6ae99cb9643df52c50e",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-inner-room-night--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-inner-room-night--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:high:extra_figure",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-inner-room-night",
+   "file": "plate-inner-room-night--c3.png",
+   "sha256": "86f1c7adce6a476e6246a220a9be19cdd93cb05d7400790f56eb67fb8ab0e92d",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-inner-room-night--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-inner-room-night--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:high:extra_figure",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-roof-day",
+   "file": "plate-kailas-roof-day--c1.png",
+   "sha256": "0dfa6e5d57d48fed6e7acedfcaabf1391f1fc68927640e90a23981f5981a5142",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-roof-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-roof-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:high:extra_figure",
+    "review:high:object",
+    "review:high:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-roof-day",
+   "file": "plate-kailas-roof-day--c2.png",
+   "sha256": "ae992eb5b9229e8bf3b9ec1130d730eadc1ea284b899a28a34c0e7b615601b5e",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-roof-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-roof-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:high:object",
+    "review:high:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-roof-day",
+   "file": "plate-kailas-roof-day--c3.png",
+   "sha256": "5362a7c04bda04e3f9a8313b512083a732dfec1b7fbbdd63526f8406403c82a6",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-roof-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-roof-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:high:extra_figure",
+    "review:high:object",
+    "review:high:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-room-day",
+   "file": "plate-kailas-room-day--c1.png",
+   "sha256": "ef7fb3186bdadc8277de516447c94dbfd6fb392727c751d87c09cfda59bbf66d",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-room-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-room-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:high:object",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-room-day",
+   "file": "plate-kailas-room-day--c2.png",
+   "sha256": "1f7525fa28ca32c30038efc44385388f6e0d6c3567cc57893443eb8bd9b31fd1",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-room-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-room-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:high:text",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-room-day",
+   "file": "plate-kailas-room-day--c3.png",
+   "sha256": "67e7c22f9f5e2e2052668717a70971e4a56dfacfe57b2ded5b109b3e45c88740",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-room-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-kailas-room-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:high:text",
+    "review:high:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-lane-day",
+   "file": "plate-lane-day--c1.png",
+   "sha256": "016bbb85f9eb982367319ac7a09f9e80c1a6e866389c886e3a4f1780f9da5370",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:high:extra_figure",
+    "review:high:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-lane-day",
+   "file": "plate-lane-day--c2.png",
+   "sha256": "f459a6aa340a74e3e4d617e6d40e50a8846edf16c78f1d05bf89aef77335be10",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-day--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:high:object",
+    "review:medium:extra_figure",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-lane-day",
+   "file": "plate-lane-day--c3.png",
+   "sha256": "112995123c1b2d61858d54a0f94abd182893be131696dfac9c9c3aa651d345f8",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-day--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:blood_red",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  }
+ ]
+}

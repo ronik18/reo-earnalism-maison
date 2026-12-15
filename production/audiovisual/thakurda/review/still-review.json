@@ -170,6 +170,40 @@
    "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "a4752dce78708268e0474ff6c73d5b8228ec2c1e3eaca88422253bf4c8411832": {
+   "key": "anchor-deputy-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "side-whiskers drawn as long grey locks sweeping down from behind both ears to the collar; they read as shoulder-length hair on a bald man, not bushy side-whiskers on the cheeks, and they hide the round jowly cheeks the canon asks for",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "the bottom of both whisker masses is cut off in a flat, blurred horizontal line just above the collar (the lower edge of the edit boxes), most visible at his left ear side (picture left)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "mouth and nose were redrawn: the smile, cheek folds and broad nose of the source are gone and he now has a flat expressionless mouth; reads as a blander, different face",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: small dark dot on the forehead that the canon does not list",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "0dc5ebb7830f1767cacd4550e2ee90cc28f9372c0f23010fff8f4663f112c455": {
    "key": "anchor-deputy-default--c2",
    "kind": "still",
@@ -218,6 +252,46 @@
    ],
    "reviewer": "root + review sub-agent l2",
    "at": "2026-12-15T02:52:47Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "92511c7518592a74879c3116b6f16c2f1388c6d94c35b5525bb60a6bac764eef": {
+   "key": "anchor-deputy-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "side-whiskers drawn as long grey hair hanging from behind both ears, spilling outside the head outline past the ear on picture left; reads as long hair, not side-whiskers",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "both whisker masses end in a dead-straight horizontal cut above the collar, and the whisker on picture left is a blurred, smudged grey patch with broken line art",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "soft darker blurred patch on the chin below the mouth where the moustache was painted out",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "mouth and nose redrawn: smile and cheek folds lost, flat mouth, face no longer reads as the same jovial man",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: small dark dot on the forehead that the canon does not list",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "67346f7c077d72662cd780502524b999422c0be7a4fac7264928eef208d77c9d": {
@@ -330,6 +404,74 @@
    ],
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "e0474ac67549b2d983fee42cb9f2bc43da9eea522e97342a947e23fd6168a762": {
+   "key": "anchor-father-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "buttoned V-neck waistcoat with two buttons and a pointed front hem rather than a plain collarless vest with no buttons; the top is unchanged from the source",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "long plain tan stick rather than a reed pen: about twice the length of the old pen, running from his upper arm across the hand onto the ledger, no cut nib; reads as a dowel or chopstick",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "face redrawn younger: eye bags, cheek creases and the heavy nose of the source are gone, eyes and nose have a new shape; he reads as a younger man than the source",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: grey hair is a full swept-back head of hair rather than cropped short",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "aedb8eec22c8d710b6cd64c93c56e059a0dc0e8aeeb7037c8a027664084dfc5b": {
+   "key": "anchor-father-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "the lower face is blank: the mouth and the nose were erased together with the moustache, leaving bare skin below the eyes",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "reed pen drawn as a very long thin staff running from below the vest hem, behind the ledger, up past his shoulder; far too long for a pen and not held by either hand",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "the writing hand was redrawn as a fist gripping the ledger edge and no longer holds a pen",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: grey hair is a full swept-back head of hair rather than cropped short",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "bc18bfc52ae0542102d82464859ff7743ee8605d443ec5d3359dcd8d1b28ad1e": {
@@ -818,6 +960,46 @@
    "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "e4c1f7eb5f2f5bc008d842abd995404cea6ee209fb1815a46cbbcfe86f1b096c": {
+   "key": "anchor-narrator-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "sleeves still rolled above the elbow rather than rolled down to the wrists; both forearms are still bare",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "both forearms and hands were recoloured pale cream, so his arms no longer match the brown skin of his face and neck",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "whole face redrawn: narrower jaw, different eyes, brows, nose and ear; he no longer reads as the same man as the source",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "white hatch lines on the hair above his ear read as grey streaks or scratches, and the parting is a skin-coloured line that stops short",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: complexion is medium brown rather than the fair face the canon asks for",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "21523bfdc024d525c040553496566a412d4f0c4ac5fc74543fe8207c42acae29": {
    "key": "anchor-narrator-default--c2",
    "kind": "still",
@@ -850,6 +1032,46 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T06:57:05Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "98db1d3b8ca0790424fd12faf800f2ea5de2a90c02b42b6c8673ee821d1fc455": {
+   "key": "anchor-narrator-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "missing moustache: the moustache was removed completely rather than made thin and short; the canon requires a thin black moustache",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "sleeves still rolled above the elbow rather than rolled down to the wrists; the rolled cuffs were repainted bright white and no longer match the cream panjabi",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "whole face redrawn as a boyish, rounder face with a different hairline; not the same man as the source",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "broad brown band across the top of the hair (meant as the parting) reads as a brown streak or hairband, not a parting",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: complexion is medium brown rather than the fair face the canon asks for",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "9f51ce4e5a9eec80050af20d602253af5133632219075b22401901e106bd3877": {
@@ -924,6 +1146,52 @@
    "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "6200e9d04266f2bb72d0f88ce341cd407075172f042ee0723041aad8cb21683d": {
+   "key": "anchor-nayanjorbabus-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "missing moustache on the right man: his curled black moustache was removed together with the beard, and the canon requires curled moustaches",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "right man's mouth and lower face redrawn (thin smirk line, fuller cheek); he no longer reads as the same man",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "left man's chadar is cut off along a dead-straight, blurred vertical line down his chest and belly (the right edge of the edit box), with no outline on that side",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "instruction",
+     "detail": "chadar is a narrow towel-like strip folded over the shoulder that stops at the waist rather than a muslin chadar draped down his front",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "pre-existing: tan-gold borders on the middle and right men's dhotis and chadars, where the canon asks for borderless white muslin",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "pre-existing: two gold bangle pieces float in the gap between the left and middle men with no arm or hand attached",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "8a1db4d2bbf51ad28ad67433e0ff427cdcbc79e625a2480ea9d79904f129123c": {
    "key": "anchor-nayanjorbabus-default--c1",
    "kind": "still",
@@ -978,6 +1246,46 @@
    ],
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "6235c04d29369eeb8a8b5b3293732d8a5e3578d2d4fbd380eff84386c96f16ce": {
+   "key": "anchor-nayanjorbabus-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "left man's chadar ends in a dead-straight, blurred vertical edge down his chest and belly (the right edge of the edit box) and fades into the dhoti at the bottom; an obvious patch",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "right man's gold earring was painted over and is now a skin-coloured blob on the ear",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "right man's jaw redrawn lean and angular with a soft blurred chin and mouth; he was plump-faced in the source",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "identity",
+     "detail": "pre-existing: tan-gold borders on the middle and right men's dhotis and chadars, where the canon asks for borderless white muslin",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "pre-existing: two gold bangle pieces float in the gap between the left and middle men with no arm or hand attached",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "8812eb13dae0ff67e83e4fbea646e1143dd17728812d8c8384eca7a920086514": {
@@ -1120,6 +1428,40 @@
    "at": "2026-12-15T06:57:05Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "c31d001533efa0ffc04f15ee8b2adafabb15913bd8a32f4eefc06b12bf503247": {
+   "key": "anchor-neighbours-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "the chadar has no lower end: its outlines stop and the cloth fades out in a soft horizontal blur at the waist (the bottom edge of the edit box)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "the chadar is drawn with heavy black outlines, clearly thicker and darker than the thin brown-grey line art of the rest of the picture",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "instruction",
+     "detail": "chadar lies on the man's right shoulder (picture left) rather than his left shoulder as the right man wears his",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "pre-existing: thin cable-like lines strung across the post at top left read as wires",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "cfc320eb8ca3482707eae1cedd0b5a953dd76333e6db23f43767ea0c6de6914a": {
    "key": "anchor-neighbours-default--c1",
    "kind": "still",
@@ -1146,6 +1488,40 @@
    ],
    "reviewer": "root + review sub-agent l3",
    "at": "2026-12-15T02:52:48Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "29eaa192392bef4af681eae74806b3165ff291e3a983838223adbdeee2d80852": {
+   "key": "anchor-neighbours-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "the lower end of the chadar is a soft, blurred edge at the waist with only a faint hem line, and the fold lines are softer than the surrounding line art",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "a blurred cream patch sits between the chadar and his arm at elbow height (picture left of the chadar), a leftover of the redraw",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "instruction",
+     "detail": "chadar lies on the man's right shoulder (picture left) rather than his left shoulder as the right man wears his",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "pre-existing: thin cable-like lines strung across the post at top left read as wires",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "32d89a7591b5a9fb7d296845abedcd4d2a105bbe05ec61676f702c1cd6c9ea91": {
@@ -1302,6 +1678,50 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T06:57:20Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "92c93e2560a78d54984e227a05f6fab22c3622ec1f63b7cd80bb8bea769b165d": {
+   "key": "anchor-suppliants-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "the stubble area was repainted pale peach instead of his brown skin: the whole chin and jaw is a light patch against the darker cheeks, with blurred edges beside the ear and spilling onto the neck",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: no gold ring visible on the left man; the canon gives both men thin gold rings",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "46759271e27fe34e1d1da15651b1eeece595bc86736e3daaa928d787992a6f6d": {
+   "key": "anchor-suppliants-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "the chin and jaw are a blurred smear: the jaw outline is erased so the chin runs into the neck, the lower lip line is gone, and pale smudge streaks remain under both ends of the moustache",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "pre-existing: no gold ring visible on the left man; the canon gives both men thin gold rings",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:18:38Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "7ffee2051325097c806763b02e194cad515f767be3114f29eef9461f521955eb": {
@@ -1630,6 +2050,52 @@
    "reviewer": "owner",
    "at": "2026-12-14T05:10:14Z"
   },
+  "1cd318ba2b1e7dc19a0aa40247d405f0669ed1bf7686ab2390b643c28ba5fece": {
+   "key": "plate-inner-room-night--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "open shutters with a glazed four-pane window showing black night rather than a closed wooden shuttered window, centre of the back wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a wax candle in a brass candlestick on a wooden bracket shelf rather than a small brass lamp in a wall niche, right of the window",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a carved bed with turned posts, headboard, footboard, pillow and bordered blanket rather than a plain takhtaposh plank bed with a thin mat, lower centre; a patterned rug in the lower right corner is not in the brief",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "the room reads as half outdoors rather than a small inner room: stone-flag paving, exposed stone blocks and a second doorway on the left edge, a heavy door on the right edge, so the wall is not plain",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "dark cable-like lines hanging down the wall in the upper left corner read as wires",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "the almond-shaped carved motif with a red centre on the headboard reads faintly as an eye",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "550c50a3c0aa24d22f0828ee02f3d746fa72639819dcf2bce267ab36b3ad6007": {
    "key": "plate-inner-room-night--c1",
    "kind": "still",
@@ -1650,6 +2116,40 @@
    ],
    "reviewer": "root + review sub-agent l4",
    "at": "2026-12-15T02:52:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "27d16de31d247fa1cf096838a38e88f3722fda3294efe6ae99cb9643df52c50e": {
+   "key": "plate-inner-room-night--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "a man's face in a white cap looks in through the lower right of the window on the back wall, right of centre",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "half-open shutter rather than a closed wooden shuttered window (the right leaf is ajar and the opening shows the face)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a wax candle in a brass candlestick on a bracket shelf rather than a small brass lamp in a wall niche, left of centre",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a carved bed with headboard, posts, pillow and fringed bordered blanket rather than a plain takhtaposh plank bed with a thin mat",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "73d4d01fffc6f3d18f8bef86f130eaf110a064db655564290a39c093258e0e77": {
@@ -1694,6 +2194,86 @@
    ],
    "reviewer": "root + review sub-agent l4",
    "at": "2026-12-15T02:52:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "86f1c7adce6a476e6246a220a9be19cdd93cb05d7400790f56eb67fb8ab0e92d": {
+   "key": "plate-inner-room-night--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "a young man's face (dark hair, eyes, smile) sits on the bed's headboard just above the pillow, right of centre, like a head with no body",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "open shutters showing the night sky rather than a closed wooden shuttered window, centre of the back wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a wax candle in a brass holder on a bracket shelf rather than a small brass lamp in a wall niche, right of the window",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a carved bed with headboard, footboard, pillow and bordered blanket rather than a plain takhtaposh plank bed with a thin mat; a barred window on the left edge and stone paving make the room read as outdoors",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "0dfa6e5d57d48fed6e7acedfcaabf1391f1fc68927640e90a23981f5981a5142": {
+   "key": "plate-kailas-roof-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "a small dark standing human silhouette in the street beside the pole, right edge about a quarter of the way down",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic utility pole with overhead wires, upper right corner",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "neighbouring houses have pitched tiled roofs with chimneys rather than flat lime-plastered roofs with parapets, across the whole background (reads as a European village, not Calcutta)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "two lit candles on the parapet in a DAY plate (left parapet near the first bamboo post, and lower right parapet)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a stuffed pillow lying on the roof floor rather than a pillow cover on the line, and the striped rug spread on the floor rather than airing on the line, centre",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "a wooden railing in the lower right corner and the clothes line running off the right edge past the second post are not in the brief",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "cf0194eb5a977fc37160c3ef1f2efd6c577a9b27a26bcf8009c573d8167dfe8d": {
@@ -1752,6 +2332,40 @@
    "at": "2026-12-15T02:52:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "ae992eb5b9229e8bf3b9ec1130d730eadc1ea284b899a28a34c0e7b615601b5e": {
+   "key": "plate-kailas-roof-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic rooftop aerials (television-antenna shapes) on the roofs at the upper right and upper centre, and wires on the wall of the house at the left",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "neighbouring houses have pitched tiled roofs with chimneys rather than flat roofs with parapets, whole background; a pitched tiled roof also fills the lower right corner",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "two lit candles on the parapet in a DAY plate, left side of the frame",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a stuffed pillow lying on the roof floor at the left rather than a pillow cover on the line, and the striped rug spread on the floor rather than airing on the line, centre",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "1db6868741b157adecfde69353c38825759e46029bac880bb71bca69f6137a2a": {
    "key": "plate-kailas-roof-day--c3",
    "kind": "still",
@@ -1780,6 +2394,46 @@
    "at": "2026-12-15T02:52:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "5362a7c04bda04e3f9a8313b512083a732dfec1b7fbbdd63526f8406403c82a6": {
+   "key": "plate-kailas-roof-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "a cartoon face (eyes, eyebrows, mouth) on the chimney of the roof at the upper left",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic utility pole with overhead wires, top centre",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "neighbouring houses have pitched shingle roofs and a dormer rather than flat roofs with parapets, whole background",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "two lit candles in a DAY plate (lower left on the parapet, and on the right parapet)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a stuffed pillow lying on the rug on the roof floor rather than a pillow cover on the line, and the striped rug spread on the floor rather than airing on the line, lower right",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "a48d434b007cfae234d8704fed36f2a2a163f6b10c89de830ff7c079d763f59d": {
    "key": "plate-kailas-room-day--c1",
    "kind": "still",
@@ -1800,6 +2454,92 @@
    ],
    "reviewer": "root + review sub-agent l4",
    "at": "2026-12-15T02:52:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "ef7fb3186bdadc8277de516447c94dbfd6fb392727c751d87c09cfda59bbf66d": {
+   "key": "plate-kailas-room-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic modern coat hangers with shirts hanging from a wall rail rather than a wooden clothes rack with folded white clothes, right wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a lit candle burning on top of the hookah in a DAY plate rather than an unlit brass hookah, right of centre, with a warm glow on the wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "an empty wooden bracket shelf on the left wall rather than plain bare walls with nothing on them",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "the barred window shows black night rather than daylight, centre of the back wall",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "patches of broken plaster at the foot of the left and right walls rather than everything spotless; the sheet is thrown loosely over half the divan",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "text",
+     "detail": "the scroll carving on the divan headboard is a row of loops that reads faintly as script, left of centre",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "1f7525fa28ca32c30038efc44385388f6e0d6c3567cc57893443eb8bd9b31fd1": {
+   "key": "plate-kailas-room-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "text",
+     "detail": "the word 'chouhi' in gold letters twice on the divan (headboard and side panel), lower left",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a lit candle burning on top of the hookah in a DAY plate rather than an unlit brass hookah, right side, with a warm glow on the wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "white clothes draped over a wall-mounted rail rather than folded on a wooden clothes rack, left wall, so the wall is not bare",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "the barred window shows black night rather than daylight, centre of the back wall",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "a curl stamped on the hookah bowl reads as a mark or numeral, lower right",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "574709e22b0334a8cde30963adf6626dd912666c4a4e491ffa78ad1fb66ed9c9": {
@@ -1850,6 +2590,80 @@
    ],
    "reviewer": "root + review sub-agent l4",
    "at": "2026-12-15T02:52:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "67e7c22f9f5e2e2052668717a70971e4a56dfacfe57b2ded5b109b3e45c88740": {
+   "key": "plate-kailas-room-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "text",
+     "detail": "gold lettering 'chouili babjiii' along the front rail of the divan, lower centre",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic modern coat hangers with shirts on a wall rail rather than a wooden clothes rack with folded white clothes, left wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a lit candle burning on top of the hookah in a DAY plate rather than an unlit brass hookah, right side, with a warm glow on the wall",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "broken plaster at the foot of the left wall rather than everything spotless",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "016bbb85f9eb982367319ac7a09f9e80c1a6e866389c886e3a4f1780f9da5370": {
+   "key": "plate-lane-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "an elderly white-haired man sits inside the carriage, centre of frame, where the brief asks for an empty carriage with no driver and no passengers",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic modern street light on a pole with overhead wires, upper left",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a lit candle on a wall sconce beside the arched doorway in a midday plate, centre right",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "an open-fronted carriage rather than a closed one; pitched tiled eaves and awnings rather than flat roofs with parapets on the nearer houses",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "a metal drain grate in the paving, lower left, reads as modern",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "c7c93c8a65ae13f2ac484cd03c874efca530b3e1416a033e9e2833eb4753dda7": {
@@ -1908,6 +2722,80 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "f459a6aa340a74e3e4d617e6d40e50a8846edf16c78f1d05bf89aef77335be10": {
+   "key": "plate-lane-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "anachronistic utility pole with a bundle of overhead wires, upper left",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "extra_figure",
+     "detail": "a faint hazy figure-like silhouette stands behind the pole at the left edge, about two thirds of the way down; small, but it reads as a person",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "an open hooded carriage with an exposed seat rather than a closed carriage, centre",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "ribbed green roller-shutter-like fronts on the house at the centre left read as modern, and the houses have pitched tiled eaves rather than flat roofs with parapets",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "a tangle of rope or dead creeper hanging on the wall above the doorway, upper right, on a wall asked to be plain",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "112995123c1b2d61858d54a0f94abd182893be131696dfac9c9c3aa651d345f8": {
+   "key": "plate-lane-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a lit candle on a wall bracket in a midday plate, left edge about a quarter of the way down",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "thin overhead wires strung between the houses, upper left (anachronistic; no pole is visible)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "pitched tiled roofs and eaves rather than flat roofs with parapets on the houses at the left and centre",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "the carriage body is open at the front and shows the seat, so it is not fully closed, centre",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:12:49Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "15a3ebd4fb14faa8d3d3869c1dd0bab74f1ffac7d9b1f1b02be263530db9b4b3": {
    "key": "plate-lane-day--c3",
    "kind": "still",
@@ -1958,6 +2846,28 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "40fe0ec09b6803b11f4cc32606c574ad3fc4e9c7b84917c958dd32c6317e0bcf": {
+   "key": "plate-narrator-house-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "seam",
+     "detail": "short blurred orange-brown diagonal streak left inside the sunlight patch where the frame was (about x 779-807, y 592-609 of 1280), with a small notch in the vertical sunlight edge beside it; visible on a second look at normal size on the flat lit wall",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "pre-existing (outside the edit box, identical in the source): a lit candle with a flame and an orange halo on the desk under the window (about x 185, y 790-890 of 1280), lighting the left shutter, in a DAY plate",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a": {
    "key": "plate-narrator-house-day--c1",
    "kind": "still",
@@ -1984,6 +2894,22 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T06:57:07Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "07e483d3a55df38ce5e0fe67fa96850306b15c7efd1f28eb702f145d07e59f41": {
+   "key": "plate-narrator-house-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "pre-existing (outside the edit box, identical in the source): a lit candle with a flame and an orange halo on the desk under the window (about x 185, y 790-890 of 1280), lighting the left shutter, in a DAY plate",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "5cb2cd8a655c935bafb530b77c1e302bafc8ad1d920db078a4bf02ed566e7fa3": {
@@ -2086,6 +3012,15 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "50fb0ea999433ec068b898902c3249124822a9f201408fd5f4220acd9f5b36d4": {
+   "key": "plate-nayanjor-glory-night--c1",
+   "kind": "still",
+   "verdict": "clean",
+   "defects": [],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "b164af647f0cf5678b55e59499ad3117e8a73577dccdd3f7a9711d09b5fa0a4b": {
    "key": "plate-nayanjor-glory-night--c1",
    "kind": "still",
@@ -2168,6 +3103,15 @@
    "at": "2026-12-15T02:52:50Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "9815370501b4d8b457c75cb3068a7190dbc3decdaf46d011114e079b09876704": {
+   "key": "plate-nayanjor-glory-night--c2",
+   "kind": "still",
+   "verdict": "clean",
+   "defects": [],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "953e90d86e3468ee0ae49e64083385d11d6d245bf97e87efe3e195826f702296": {
    "key": "plate-nayanjor-glory-night--c3",
    "kind": "still",
@@ -2234,6 +3178,34 @@
    "at": "2026-12-15T06:57:07Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
+  "c831b73628cdcdeb297963b2d81db0b83c538096bb25477c98a378d73ffb529d": {
+   "key": "plate-nayanjor-ruin-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "warm glow rather than flat grey-green daylight: the candle and lantern are gone but their orange light pool is still on the paved floor, the step, both column shafts, the door and the wall all around the two redrawn boxes, now with no source (must_not_appear: warm glow, light pool)",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "cold grey-green rectangles with hard tone steps inside warm light: wall strip right of the left column (about x 718-770, straight horizontal step at y 787), wall between the door and the right column (about x 868-950, straight horizontal step at y 772), and the front of the right column's plinth turned grey while the floor around it stays orange",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "new grey-blue smudge with a broken plaster outline on the left column where the vine crosses it (about x 715-745, y 810-850), and the column's right edge line is ragged there; a new grass tuft and a reddish stain were also added on the right plinth",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
   "de01e062612ed168cf87076da2ff33d37f3d4499238a77063446b3d4b8571e55": {
    "key": "plate-nayanjor-ruin-day--c1",
    "kind": "still",
@@ -2248,6 +3220,28 @@
    ],
    "reviewer": "root + review sub-agent l5",
    "at": "2026-12-15T02:52:50Z",
+   "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
+  },
+  "1714874efdfbd4e7ea8defa7411051b2cf99a08f97f5fe15f8b324a5400c87e5": {
+   "key": "plate-nayanjor-ruin-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "instruction",
+     "detail": "warm glow rather than flat grey-green daylight: the candle and lantern are gone but their orange light pool is still on the paved floor, the step, both column shafts, the door and the wall all around the two redrawn boxes, now with no source (must_not_appear: warm glow, light pool)",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "seam",
+     "detail": "cold grey-green rectangles with hard tone steps inside warm light: wall strip right of the left column (about x 718-770, step at y 787), wall between the door and the right column (about x 868-950, straight horizontal step at y 772), a grey vertical band on the step beside the left plinth (about x 757-780, y 940-1000) and a straight vertical orange-to-grey edge on the paved step at the left side of the lantern box (about x 867, y 940-1000); the right plinth front is grey inside orange floor",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent sub-agent reviewer, 15 Dec 2026",
+   "at": "2026-12-15T20:24:43Z",
    "canon_sha256": "1c5fc09aa2965c8e484d705487a1ac2fe7d4b2f457e971d1888b9def4856b84d"
   },
   "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6": {

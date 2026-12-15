@@ -127,6 +127,11 @@ def test_rules_use_scope_and_detail_and_the_first_match_decides():
         assert c(kind, "anchor", detail) == {"kind": "off_canon", "rule": "departs-from-brief", "map_version": v}
     assert c("other", "anchor", "The keyhole reads like an eye")["kind"] is None      # no rule's words: still kept
     assert c("people", "still", "a boy instead of the old man")["rule"] == "people-other"   # other kinds keep their rules
+    # version 3: the two words a masked-edit review uses
+    assert c("seam", "anchor", "a flat blurred line at the box edge") == {"kind": "edge_tear", "rule": "edit-seam",
+                                                                         "map_version": v}
+    assert c("Instruction", "anchor", "sleeves still rolled")["rule"] == "edit-instruction-missed"
+    assert c("instruction", "plate", "the nail is still there")["kind"] == "off_canon"
     # no rule: the taxonomy's exact match (separators folded), then its whole words, else nothing; never a substring
     for text in ("off-canon", "off_canon", "Off Canon"):
         assert c(text, "anchor", "x") == {"kind": "off_canon", "rule": "taxonomy-exact", "map_version": v}

@@ -270,9 +270,12 @@ What the code holds:
   source, so a heal made before the gate is caught too) and `fix_outside` (the candidate equals its source outside the
   touch-up's review mask or the edit's mask). A `<key>--mask.png`, an overlay or a temporary file is never listed as
   a candidate, by the check line, the still review, the import check or `pick`.
-- **GPU status: PARTIALLY VALIDATED (15 Dec 2026).** The batch `edit-thakurda-reffix-20261215` ran once, on an L4 at
-  NF4: 18 of 18 candidates are exactly the source outside their masks, and 0 of 18 are usable inside them (mottled).
-  A bf16 run is still owed; the figures and what remains are in [colab profiles](colab-profiles.md), section 5.
+- **GPU status (15 Dec 2026): the pixel guarantee is validated at bf16; picture acceptance is low.** The 18-candidate
+  batch ran on an L4 at NF4 (18 of 18 exact outside the mask, 0 usable) and, rebuilt as
+  `edit-thakurda-reffix-bf16-20261215`, on an RTX PRO 6000 Blackwell at bf16 (18 of 18 exact outside the mask; an
+  independent review accepted 2 of 18, both the same plate with two small figures removed; 0 of 12 anchors). Use a
+  masked edit to remove a small object from a simple ground; regenerate a character from a corrected brief instead of
+  editing a face. Figures and what remains: [colab profiles](colab-profiles.md), section 5.
 - **A reference fix runs bf16 only.** `job edit` with target `refs` refuses a spec whose `min_vram_gib` is below 70,
   and `refpipe-freeze` refuses a candidate of an edit job that ran quantized (`transformer_precision` not bf16).
 - **Look at the masks before the run.** `mask-preview <job> --root <title>` writes each masked source with the region
