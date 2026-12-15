@@ -465182,6 +465182,62 @@
       },
       "path": "sheets/sheets-thakurda-20261214-l5of5/plate-nayanjor-ruin-day--c3.png",
       "sha256": "d1b75712b0a2bcc050b97949e1717415fa1cdc787ee557e17adaee942b162c86"
+    },
+    {
+      "bytes": 31775,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/sheets-thakurda-redo-20261215-l1of4/inputs.zip",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-thakurda-redo-20261215-l1of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-thakurda-redo-20261215-l1of4/sheets.ipynb",
+      "sha256": "132e43868cf1905bc585955d83c834d16b31b15dc655b9597008dcb96998fe62"
+    },
+    {
+      "bytes": 31775,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 8.7975,
+        "inputs_zip": "jobs/sheets-thakurda-redo-20261215-l2of4/inputs.zip",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-thakurda-redo-20261215-l2of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-thakurda-redo-20261215-l2of4/sheets.ipynb",
+      "sha256": "ad852c1b69046e32bd3abe6db9d3c612c0e5f77640298aa538b366ce1ee31958"
+    },
+    {
+      "bytes": 31775,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/sheets-thakurda-redo-20261215-l3of4/inputs.zip",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-thakurda-redo-20261215-l3of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-thakurda-redo-20261215-l3of4/sheets.ipynb",
+      "sha256": "f34303f536a219d64ee3dafb688dec889fe14221a76f30b56067e5d8b687f180"
+    },
+    {
+      "bytes": 31775,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 8.7975,
+        "inputs_zip": "jobs/sheets-thakurda-redo-20261215-l4of4/inputs.zip",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-thakurda-redo-20261215-l4of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-thakurda-redo-20261215-l4of4/sheets.ipynb",
+      "sha256": "50197415bf9a5abe2aab9d469585a63d119fd9076ca0510e118fbc40abb9fbb3"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -510819,6 +510875,198 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T02:58:54.975259+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T02:58:55.482402+00:00",
+      "detail": {
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-15T02:58:57.701645+00:00",
+      "detail": {
+        "forecast_units": 8.7975,
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T02:58:58.475277+00:00",
+      "detail": {
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-15T02:59:00.728032+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T02:59:01.258263+00:00",
+      "detail": {
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-15T02:59:03.268131+00:00",
+      "detail": {
+        "forecast_units": 8.7975,
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T02:59:03.842955+00:00",
+      "detail": {
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-15T02:59:13.013883+00:00",
+      "detail": {
+        "bytes": 19128,
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l1of4/inputs.zip",
+        "sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T02:59:15.197050+00:00",
+      "detail": {
+        "bytes": 14433,
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l2of4/inputs.zip",
+        "sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T02:59:16.814550+00:00",
+      "detail": {
+        "bytes": 21810,
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l3of4/inputs.zip",
+        "sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T02:59:18.494780+00:00",
+      "detail": {
+        "bytes": 15624,
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l4of4/inputs.zip",
+        "sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T03:03:34.078498+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T03:02:12.701039+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l1of4/inputs.zip",
+        "inputs_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+        "job_id": "sheets-thakurda-redo-20261215-l1of4",
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l1of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T03:03:34.986018+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T03:02:13.660486+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l2of4/inputs.zip",
+        "inputs_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+        "job_id": "sheets-thakurda-redo-20261215-l2of4",
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l2of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T03:03:35.898485+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T03:01:40.396600+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l3of4/inputs.zip",
+        "inputs_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+        "job_id": "sheets-thakurda-redo-20261215-l3of4",
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l3of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T03:03:36.820241+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T03:01:52.938627+00:00",
+        "inputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l4of4/inputs.zip",
+        "inputs_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+        "job_id": "sheets-thakurda-redo-20261215-l4of4",
+        "outputs_key": "exports/colab-exchange/thakurda/sheets-thakurda-redo-20261215-l4of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",

@@ -1,0 +1,59 @@
+{
+ "batch_id": "sheets-thakurda-redo-20261215",
+ "title": "thakurda",
+ "budget_seconds": 10800,
+ "jobs": [
+  {
+   "job_id": "sheets-thakurda-redo-20261215-l1of4",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "132e43868cf1905bc585955d83c834d16b31b15dc655b9597008dcb96998fe62",
+   "inputs_sha256": "d9f389d0316008173b3edcb87e40edc76cc6c7594b8823175726037e0f4346dd",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-redo-20261215-l1of4",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  },
+  {
+   "job_id": "sheets-thakurda-redo-20261215-l2of4",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "ad852c1b69046e32bd3abe6db9d3c612c0e5f77640298aa538b366ce1ee31958",
+   "inputs_sha256": "bfab00bc70c1bd1ee161bf5a8daa1c80a6506bf28f418d0c3a1e5ff7631cb3b5",
+   "deadline_seconds": 7037,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-redo-20261215-l2of4",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  },
+  {
+   "job_id": "sheets-thakurda-redo-20261215-l3of4",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "f34303f536a219d64ee3dafb688dec889fe14221a76f30b56067e5d8b687f180",
+   "inputs_sha256": "0072f29e46881096ceb8070f471883985e84813022f9ae4198c95f715d388baa",
+   "deadline_seconds": 8763,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-redo-20261215-l3of4",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  },
+  {
+   "job_id": "sheets-thakurda-redo-20261215-l4of4",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "50197415bf9a5abe2aab9d469585a63d119fd9076ca0510e118fbc40abb9fbb3",
+   "inputs_sha256": "9b84271b00543310231606afac3cddac1ca577dbebefb4388a5f34defd9c5bdd",
+   "deadline_seconds": 7037,
+   "min_vram_gib": 70,
+   "title": "thakurda",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/sheets-thakurda-redo-20261215-l4of4",
+   "exchange": true,
+   "rel_root": "production/audiovisual/thakurda"
+  }
+ ]
+}

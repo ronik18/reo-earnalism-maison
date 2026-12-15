@@ -1,0 +1,33 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-suppliants-default",
+   "prompt": "two Bengali gentlemen of about 50 and 58 standing side by side, eager and respectful, palms pressed together in a namaskar greeting, each with a grey-flecked moustache on the upper lip and a smooth clean-shaven chin and cheeks, clean white dhotis, white cotton coats, folded white chadars, a thin gold ring on one finger, plain background",
+   "seed": 93111,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "beard, full beard, chin beard, goatee, stubble, five o'clock shadow, chin hair, hair on the chin, unshaven jaw, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-nayanjorbabus-default",
+   "prompt": "the Nayanjor babus of old, three plump Bengali zamindars standing together, bare-headed with oiled black hair, each with a curled moustache on the upper lip and a smooth clean-shaven chin and cheeks, borderless sheer white Dhaka muslin dhotis and chadars, heavy gold rings, gold-embroidered velvet slippers",
+   "seed": 93112,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "beard, full beard, chin beard, goatee, stubble, five o'clock shadow, chin hair, hair on the chin, unshaven jaw, turban, pagri, headwear, cap, hat, crown, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-chaprasi-default",
+   "prompt": "two liveried Bengali peons standing side by side, lean men of about 35, each with a black moustache on the upper lip and a smooth clean-shaven chin and cheeks, red turbans, long white tunics with a red waist sash, and on each man a red cloth belt worn diagonally over one shoulder carrying a plain polished brass badge plate on the chest",
+   "seed": 93113,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "beard, full beard, chin beard, goatee, stubble, five o'clock shadow, chin hair, hair on the chin, unshaven jaw, grey hair, old man, missing shoulder belt, missing badge, text, letters, writing, words, numbers, signage, signboard, watermark, logo, caption, electric wire, power line, overhead cable, utility pole, light switch, electric socket, light bulb, ceiling fan, cigarette, extra fingers, fused fingers, missing fingers, deformed hands, tangled hands, extra limbs, photograph, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}
