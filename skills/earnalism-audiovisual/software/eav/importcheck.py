@@ -15,6 +15,10 @@ Run on every edit job at import (and by `pick` when the report is missing), loca
                the dark 7-9 px bottom strip and the letterbox bars of the batch (f01s026-4, f01s027-5); qc's black_bars
                and film.still_band need 2% of the height (15 px here). The fix recipe is "centre_crop_rescale"
                (references/fix-recipes.json; film.trim_still_bands does it on CPU).
+  mask_outside a masked edit (an item with "mask", reference fixes of 15 Dec 2026) changed only its grown, feathered
+               boxes: every pixel the notebook's mask_alpha gives weight 0 equals the source's (both decoded from PNG,
+               RGB; the composite copies those pixels, so the largest difference allowed is MASK_TOLERANCE). A fail
+               means the paste-back did not hold, and `pick` refuses the candidate. Only masked items carry this row.
 
 `check_files(root, job_id, inputs_zip, files, resolve)` writes review/import-check-<job>.json (eav.import-check/1: per candidate key, file, sha256 and both
 verdicts) and appends one gate row per flagged candidate and kind to learning/defects.jsonl (features from the plan's
@@ -40,6 +44,7 @@ BAND_SPREAD = 8.0
 BAND_DARK = 64.0
 BAND_STEP = 15.0
 SIDES = ("top", "bottom", "left", "right")
+MASK_TOLERANCE = 0
 
 
 def _vec(img) -> np.ndarray:
@@ -80,6 +85,22 @@ def bands(img) -> dict:
     return out
 
 
+def mask_outside(candidate, source, mask) -> dict:
+    """{"verdict": "pass" | "fail", "max_diff", "pixels"}: the candidate against its source outside a masked item's
+    grown and feathered boxes (mask_alpha == 0); "pixels" counts the outside pixels that differ."""
+    from .colab_jobs import edit_cell_helpers
+    cand, src = np.asarray(candidate.convert("RGB")), np.asarray(source.convert("RGB"))
+    if cand.shape != src.shape:
+        return {"verdict": "fail", "max_diff": None, "pixels": None,
+                "detail": f"the candidate is {cand.shape[1]}x{cand.shape[0]}, its source {src.shape[1]}x{src.shape[0]}"}
+    alpha = edit_cell_helpers()["mask_alpha"]((src.shape[1], src.shape[0]), mask["boxes"], int(mask["grow"]),
+                                              int(mask["feather"]))
+    diff = np.abs(cand.astype(np.int16) - src.astype(np.int16)).max(axis=2)[alpha == 0]
+    worst = int(diff.max()) if diff.size else 0
+    return {"verdict": "fail" if worst > MASK_TOLERANCE else "pass", "max_diff": worst,
+            "pixels": int((diff > MASK_TOLERANCE).sum())}
+
+
 def _sha(path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -118,6 +139,8 @@ def check_files(root, job_id, inputs_zip, files: dict, resolve=None) -> dict:
         else:
             refs = [(r.get("member"), _open(z, r["member"])) for r in item.get("refs") or [] if r.get("member")]
             row["ref_paste"] = ref_paste(cand, _open(z, item["source"]), refs)
+            if isinstance(item.get("mask"), dict):
+                row["mask_outside"] = mask_outside(cand, _open(z, item["source"]), item["mask"])
         b = bands(cand)
         row["black_bands"] = ({"verdict": "fail", "sides": b, "recipe": "centre_crop_rescale"} if b
                               else {"verdict": "pass", "sides": {}})

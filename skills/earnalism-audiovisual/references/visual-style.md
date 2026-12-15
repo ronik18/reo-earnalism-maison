@@ -153,6 +153,13 @@ Colab, no randomness. Install with `pip install -r software/requirements-touchup
   ffmpeg (`select=eq(n\,N)`) to a lossless PNG kept as `jobs/<ID>/<key>.frame-N.png`; the record holds the take,
   its sha256, N and the frame's sha256 (a derivation of the take; licence inherited only from the take's verified
   model). Then `pick` and `film --shots` as above (a reason in `picks/gate-overrides.json`, face-gated).
+- **Heal** (15 Dec 2026): `{"op": "heal", "box": [x0, y0, x1, y1]}` (any `mask`, no op-specific keys) redraws the
+  selection with retouch's fill: harmonic from its edge plus texture sampled from a ring of untouched pixels, seeded
+  from the image's own sha256, so the same picture and boxes always heal the same way. For removing an object from a
+  plain ground (a frame on a wall, a figure or a lamp in a plate). Retouch's small-defect rule holds: one heal
+  selection at most 3% of the image, an item's heal selections at most 6% together. Reference sheets and plates of a
+  reference-v1 title use it through `touchup --refs` (keys `anchor-*`/`plate-*`, sources of imported `refs` jobs, no
+  `scene` or `crop`; [reference pipeline](reference-pipeline.md), Fixing a near-miss sheet or plate).
 - Not for composition, scale, time of day, wrong characters or anatomy: regenerate those.
   Child characters: only restore the story's described dress and bare skin (model-licences.md).
 
@@ -216,6 +223,17 @@ images (for example a correct still of the same character or setting).
   edit pass over a darkened pad, 24 px feather, no trim) scored 1.2 to 289; the clean takes
   (f01s012-3, -7) 5.7 to 7.2. A flag is a full-size look, not a hold; the score misses a cut that
   runs vertically in a few blocks (f01s012-5--c1 scored 2.5).
+- **Mask** (15 Dec 2026). An item may add `"mask": {"boxes": [[x0, y0, x1, y1], ...], "grow": 16, "feather": 12}`
+  (source pixels, x1/y1 exclusive; 1-12 boxes inside the source; `grow` 0-64 px, `feather` 0-48 px; not with
+  `"canvas"`). The cell repaints only the boxes grown by `grow` with the same inpaint pipeline (strength 1.0, the
+  instruction and negative in the Edit Plus format with the source and refs, true CFG), resizes the result back to the
+  source size and pastes it inside the grown boxes over the source, with a linear ramp of `feather` px outside them:
+  every pixel farther out is the source's own. The grown boxes may cover at most 25% of the source (wider is a
+  whole-image edit). The manifest records each masked item's boxes, grow, feather and changed-pixel share; the import
+  check's `mask_outside` verifies the source is untouched beyond the ramp, and `pick` refuses a candidate that fails
+  it. A masked edit narrows any edit (a film still on any pipeline); on reference-v1 it is the route for an anchor
+  sheet's face, facial hair, prop or clothing (`job edit --refs`, [reference pipeline](reference-pipeline.md), Fixing a
+  near-miss sheet or plate).
 - Review each candidate at full size (faithfulness, identity against the refs, nothing else
   changed, the child-depiction rule of `model-licences.md`), then `pick --job <edit job>` exactly
   as for stills. `film` patches only the pick, as `<key>.png`.

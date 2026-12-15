@@ -29,7 +29,11 @@
                          references/visual-style.md, Retouch)
   python3 -m eav.cli job edit --root <dir> --rates <rates.json> --film N --spec <edit.json>
                          [--job-id <id>]  (Qwen-Image-Edit-2511 instruction edits of imported stills
-                         with up to 2 reference images; candidates; references/visual-style.md, Edit)
+                         with up to 2 reference images; candidates; references/visual-style.md, Edit;
+                         an item's "mask": {"boxes", "grow", "feather"} repaints only those boxes)
+  python3 -m eav.cli job edit --root <dir> --rates <rates.json> --refs --spec <edit.json> [--job-id <id>]
+                         (reference-v1: a masked fix of near-miss sheet or plate candidates, keys anchor-*/plate-*,
+                         target refs; references/reference-pipeline.md, Fixing a near-miss sheet or plate)
   python3 -m eav.cli job narration --root <dir> --rates <rates.json> [--film N | --reel N]
                          --expressive [--directions <directions.json>] [--voice <OWNER_SELECTED
                          storyteller preset>] [--list-units]   (storyteller style, references/earnalism-voice.md)
@@ -166,6 +170,9 @@
                          (local OpenCV repaint of hand-placed boxes of imported stills: inpaint,
                          recolor, fill, clone; one <key>--c1 candidate + <key>--mask per item; a scene-bound
                          item may name {"job", "file", "frame": N}: frame N of a recorded take of that scene)
+  python3 -m eav.cli touchup --root <dir> --refs --spec <touchup.json> --job-id <id>
+                         (reference-v1: the same repaint of near-miss sheet or plate candidates of imported
+                         refs jobs, keys anchor-*/plate-*; op "heal" removes an object with retouch's fill, $0)
   python3 -m eav.cli clip-touchup --root <dir> --film N --spec <clip-touchup.json> --job-id <id>
                          (local OpenCV repaint of one recorded mask in every frame of imported Wan clips into
                          NEW clips: fill along a direction or inpaint; sha256 of source and output, motion gate;
@@ -3770,6 +3777,9 @@ def _job_spec(rec, args, kind, target):
         if kind in ("retouch", "edit"):
             if args.reel:
                 raise Stop(f"{kind} jobs patch a film's stills", "Pass --film <n>, not --reel")
+            if target == REFS_TARGET and (spec.get("scene") or spec.get("scenes")):
+                raise Stop("an edit --refs fixes reference sheets and plates; it binds no scene",
+                           "Drop \"scene\" from the spec")
             spec["target"] = target
         if (kind in ("reel_clips", "film_clips") or (kind == "stills" and "art_dir" in spec)):
             # one folder, or a list (the chunk folders of chunked stills), or a map
@@ -4819,8 +4829,11 @@ def _cmd_job(args):
         return _local_music_job(rec, args)
     if kind == "reel_clips" and not args.reel:
         raise Stop("reel_clips jobs belong to one reel", "Pass --reel <n>")
+    if getattr(args, "refs", False) and (kind != "edit" or args.reel):
+        raise Stop(f"--refs builds an edit job of the title's reference sheets and plates, not a {kind} job"
+                   + (" of a reel" if args.reel else ""), "Drop --refs (or --reel)")
     target = (AUDITION_TARGET if kind == "narration" and args.audition
-              else REFS_TARGET if kind == "sheets"   # reference sheets and plates belong to the title, not a film
+              else REFS_TARGET if kind == "sheets" or getattr(args, "refs", False)   # the title's sheets and plates
               else f"reel-{args.reel}" if args.reel else _film_target(args.film))
     if kind == "music" and args.spec:
         _music_route_gate(rec, args.spec)   # before the plan: a vcsl spec carries no items to plan
@@ -8529,6 +8542,11 @@ def cmd_pick(args):
                 blocked.append(f"{key} c{n}: a reference paste (closer to {paste.get('ref')} at "
                                f"{paste.get('ref_corr')} than to its source at {paste.get('source_corr')}; "
                                f"--override-ref-paste {key}=\"<what you saw>\")")
+        leak = found.get("mask_outside") or {}
+        if leak.get("verdict") == "fail":   # a masked edit changed pixels outside its grown, feathered boxes
+            blocked.append(f"{key} c{n}: the masked edit changed {leak.get('pixels')} pixel(s) outside its mask (max "
+                           f"difference {leak.get('max_diff')}{'; ' + leak['detail'] if leak.get('detail') else ''}); "
+                           "the paste-back did not hold: rerun the item")
         if (found.get("black_bands") or {}).get("verdict") == "fail":
             banded.append(f"{key} c{n} ({', '.join(f'{k} {v} px' for k, v in found['black_bands']['sides'].items())})")
         picked[key] = {"candidate": n, "file": path.relative_to(rec.root).as_posix(), "sha256": digest}
@@ -8586,10 +8604,13 @@ def _print_import_check(rec, job):
         return
     paste = sorted(r["key"] for r in rows if (r.get("ref_paste") or {}).get("verdict") != "pass")
     banded = sorted(r["key"] for r in rows if (r.get("black_bands") or {}).get("verdict") == "fail")
+    leaked = sorted(r["key"] for r in rows if (r.get("mask_outside") or {}).get("verdict") == "fail")
     print(f"Import check ({importcheck.report_path(rec.root, job['job_id']).relative_to(rec.root)}): "
           f"{len(paste)} reference paste(s) or unchecked{': ' + ', '.join(paste) if paste else ''}; "
           f"{len(banded)} with black bands{': ' + ', '.join(banded) if banded else ''}"
-          + (" (fix recipe centre_crop_rescale, local CPU)" if banded else "") + ".")
+          + (" (fix recipe centre_crop_rescale, local CPU)" if banded else "")
+          + (f"; {len(leaked)} masked edit(s) changed pixels outside the mask (pick refuses them): "
+             + ", ".join(leaked) if leaked else "") + ".")
 
 
 def _import_check(rec, job) -> dict:
@@ -8685,6 +8706,55 @@ def _touchup_items(rec, t, spec) -> list:
     return out
 
 
+def _touchup_refs_items(rec, spec) -> list:
+    """touchup --refs: validate a reference fix spec (a near-miss sheet or plate) against the record, as
+    _touchup_items does for film stills: [(key, job, kind, name, path, sha256, ops, licence, None)]. A key is an
+    anchor-<name>-<state> or plate-<location>-<tod> name; its source is a recorded <key>--cN.png of an imported, un-ended
+    refs job of kind sheets, edit or touchup (a sequenced fix starts from an earlier fix's candidate). The licence is the
+    sheets artifact's model's when adopt knows it, else None, as for a film touch-up."""
+    from . import refsheets
+    sources = {j["job_id"]: j["kind"] for j in _jobs(rec) if j["kind"] in colab_jobs.REFS_FIX_KINDS
+               and j["target"] == REFS_TARGET and j["imported"] and not _ended(j)}
+    arts = {a["path"]: a for a in rec.data["artifacts"] if a["kind"] == sources.get(a["meta"].get("job_id"))}
+    items = spec.get("items") if isinstance(spec, dict) else None
+    if not isinstance(items, list) or not items:
+        raise Stop("the touchup spec needs items: [{key, source: {job, file}, ops}]",
+                   "Fix the spec per references/reference-pipeline.md (Fixing a near-miss sheet or plate)")
+    out, seen = [], set()
+    for s in items:
+        key = s.get("key") if isinstance(s, dict) else None
+        try:
+            refsheets.section(key)
+        except refsheets.RefStop as e:
+            raise Stop(f"touchup --refs key {key!r}: {e}", "Name the sheet or plate itself (no --cN)") from None
+        if key in seen:
+            raise Stop(f"touchup key {key!r} appears twice; one item per sheet or plate", "Fix the spec")
+        seen.add(key)
+        if "crop" in s:
+            raise Stop(f"touchup --refs {key!r}: a crop changes a reference's frame", "Drop \"crop\" from the item")
+        src = s.get("source") or {}
+        job, name = src.get("job"), src.get("file")
+        if "frame" in src or job not in sources:
+            raise Stop(f"touchup --refs {key!r}: source job {job!r} is not an imported sheets, edit or touchup job of "
+                       f"{REFS_TARGET}", f"{PROG} status --root {rec.root}")
+        kind = sources[job]
+        rel = f"{kind}/{job}/{name}"
+        if not isinstance(name, str) or Path(name).name != name or rel not in arts or name.endswith("--mask.png"):
+            raise Stop(f"touchup --refs {key!r}: {name!r} is not a recorded candidate of {kind} job {job}",
+                       "Name a recorded <key>--cN.png of that job")
+        if colab_jobs.CANDIDATE_SUFFIX.sub("", Path(name).stem) != key:
+            raise Stop(f"touchup --refs {key!r}: source {name!r} is another sheet's or plate's file", "Fix the spec")
+        path, want = rec.root / rel, arts[rel]["sha256"]
+        digest = sha256_file(path) if path.is_file() else None
+        if digest != want:
+            raise Stop(f"touchup --refs {key!r}: {rel} sha256 {str(digest)[:12]} differs from the record's "
+                       f"{want[:12]}; the picture changed since import", "Restore the imported file")
+        repo = (arts[rel]["meta"].get("model") or {}).get("repo")
+        lic = {"model": repo, "licence": adopt.MODEL_LICENCES[repo]} if repo in adopt.MODEL_LICENCES else None
+        out.append((key, job, kind, name, path, digest, s.get("ops"), lic, None))
+    return out
+
+
 def _touchup_frame_item(rec, t, key, job, name, frame, ops, takes) -> tuple:
     """One touchup item whose source is frame `frame` of a recorded take: verified now against its import sha256."""
     if not isinstance(frame, int) or isinstance(frame, bool) or frame < 0:
@@ -8723,13 +8793,16 @@ def cmd_touchup(args):
     from PIL import Image
 
     rec = _record(args.root)
-    t = _film_target(args.film)
+    refs = bool(getattr(args, "refs", False))   # a reference fix: a near-miss sheet or plate, never a film still
+    t = REFS_TARGET if refs else _film_target(args.film)
     spec = _json(args.spec)
     job_id = args.job_id
     if not SLUG.fullmatch(job_id or "") or any(j["job_id"] == job_id for j in _jobs(rec)):
         raise Stop(f"job id {job_id!r} is not new or not lowercase letters, digits and hyphens",
                    "Pass a new --job-id")
-    items = _touchup_items(rec, t, spec)
+    if refs and isinstance(spec, dict) and "scene" in spec:
+        raise Stop("a touchup --refs fixes a sheet or plate; it binds no scene", "Drop \"scene\" from the spec")
+    items = _touchup_refs_items(rec, spec) if refs else _touchup_items(rec, t, spec)
     crops = {s["key"]: s["crop"] for s in spec["items"] if isinstance(s, dict) and "crop" in s}
     sid = spec.get("scene")   # a scene-bound touch-up: its pick is the shot's still (as a clip-touchup is adopted)
     if sid is not None and crops:   # a crop changes the frame (a Short's portrait still); the film keeps its own
@@ -8849,6 +8922,13 @@ def cmd_touchup(args):
                         pass
         raise
     shutil.rmtree(stage, ignore_errors=True)
+    if refs:
+        print(f"Fixed {len(rows)} reference(s) as job {job_id} (OpenCV {version}, 0 CU): "
+              + ", ".join(r["key"] for r in rows) + ". Open every <key>--c1.png and <key>--mask.png at full size, then "
+              f"{PROG} check-candidates --root {rec.root} --job {job_id}, the canon review (still-review sheet and "
+              "record), the owner's sitting, and refpipe-freeze of a clean pick "
+              "(references/reference-pipeline.md, Fixing a near-miss sheet or plate).")
+        return
     print(f"Touched up {len(rows)} still(s) of {t} as job {job_id} (OpenCV {version}, 0 CU): "
           + ", ".join(r["key"] for r in rows) + ". Open every <key>--c1.png and <key>--mask.png at "
           f"full size, then {PROG} pick --root {rec.root} --job {job_id} --choices <json>"
@@ -13475,7 +13555,10 @@ def _parser():
     s.add_argument("kind", choices=colab_jobs.KINDS)
     s.add_argument("--rates", required=True)
     s.add_argument("--spec")
-    s.add_argument("--film", type=int, default=1)
+    g = s.add_mutually_exclusive_group()
+    g.add_argument("--film", type=int, default=1)
+    g.add_argument("--refs", action="store_true",
+                   help="edit only: fix near-miss reference sheet or plate candidates (target refs; keys anchor-*/plate-*)")
     s.add_argument("--reel", type=int)
     s.add_argument("--clause", help="optional appended voice clause, <= 12 words")
     s.add_argument("--expressive", action="store_true",
@@ -13732,7 +13815,10 @@ def _parser():
                                                  '"mask", "fill", "mode"}]} (eav/cliptouch.py)')
     s.add_argument("--job-id", required=True)
     s = add("touchup", help="repaint small defects in hand-placed boxes of imported stills or a take's frame (local)")
-    s.add_argument("--film", type=int, required=True)
+    g = s.add_mutually_exclusive_group(required=True)
+    g.add_argument("--film", type=int)
+    g.add_argument("--refs", action="store_true",
+                   help="fix a near-miss reference sheet or plate candidate (keys anchor-*/plate-*; ops may heal)")
     s.add_argument("--spec", required=True, help='{"scene", "items": [{"key", "source": {"job", "file"[, "frame"]}, '
                                                  '"ops"}]}')
     s.add_argument("--job-id", required=True)

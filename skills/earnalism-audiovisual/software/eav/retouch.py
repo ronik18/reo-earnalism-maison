@@ -311,6 +311,24 @@ def retouch(img: Image.Image, regions: list, seed: int):
     mask = np.zeros((H, W), dtype=bool)
     for r in regions:
         mask |= region_mask(r, (W, H), src)
+    out, method = fill_mask(src, mask, seed)
+    if out.shape[2] == 1:
+        out = out[:, :, 0]
+    order = list(method)   # the record keeps its keys in the order it always had ("mode" after "noise")
+    order.insert(order.index("noise") + 1, "mode")
+    method = {k: img.mode if k == "mode" else method[k] for k in order}
+    return Image.fromarray(out, mode=img.mode), method
+
+
+def fill_mask(arr: np.ndarray, mask: np.ndarray, seed: int):
+    """(filled HxWxC uint8 copy of arr, method record): the masked pixels redrawn by the harmonic fill with ring
+    texture, the mask's FEATHER_PX band blended, every other pixel copied byte for byte. Shared by `retouch` and the
+    touch-up `heal` op (a plate's object removal), so both fill a hole the same deterministic way; it checks no size
+    limit of its own (each caller holds its small-defect rule)."""
+    src = arr if arr.ndim == 3 else arr[:, :, None]
+    H, W = mask.shape
+    if not mask.any():
+        raise ValueError("the mask selects no pixel to fill")
     # work on a crop around the mask: feather + blur + ring + a border for the solver
     margin = FEATHER_PX + RING_PX + BLUR_R + 2
     ys, xs = np.nonzero(mask)
@@ -358,16 +376,13 @@ def retouch(img: Image.Image, regions: list, seed: int):
     keep = ~fill_m  # untouched pixels are copied, never round-tripped
     patch[keep] = src[y0:y1, x0:x1][keep]
     out[y0:y1, x0:x1] = patch
-    if out.shape[2] == 1:
-        out = out[:, :, 0]
-    result = Image.fromarray(out, mode=img.mode)
     method = {"name": METHOD, "version": METHOD_VERSION, "iterations": iters,
               "converged": converged, "max_iterations": MAX_ITER, "tolerance": TOLERANCE,
               "feather_px": FEATHER_PX, "ring_px": RING_PX, "highpass_box_radius": BLUR_R,
               "noise_seed": seed, "noise": "ring high-pass residuals, sampled with numpy "
-              "default_rng(noise_seed)", "mode": img.mode,
+              "default_rng(noise_seed)",
               "masked_pixels": int(m.sum()), "changed_pixels_max": int(fill_m.sum())}
-    return result, method
+    return out, method
 
 
 def changed_mask(regions: list, size, arr: np.ndarray = None):

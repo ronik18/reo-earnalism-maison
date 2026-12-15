@@ -15,6 +15,11 @@ imported still with OpenCV (Apache-2.0), on the CPU, with no model and no random
   {"op": "bridge", "box": [...], "slope": s}   (repaint the box by blending the column just left of
       it into the column just right of it along lines of the given slope (dy/dx, -1..1), so a sloped
       wall edge, skirting or floor line runs straight through where an object was)
+  {"op": "heal", "box": [...]}   (redraw the selection with retouch's fill: harmonic from its edge plus texture
+      sampled from a ring of untouched pixels, seeded from the image's own sha256, so it is deterministic; for
+      removing an object from a plain ground, such as a frame on a wall or a figure in an empty plate. Retouch's
+      small-defect rule holds: one heal selection at most 3% of the image, an item's heal selections at most 6%.
+      No op-specific keys.)
 
 Boxes are source pixel coordinates, x1/y1 exclusive. Every op may narrow its box with
 "mask": "box" (default) | "ellipse" (inscribed) | "color" ("target": "#RRGGBB", "tol": RGB
@@ -38,7 +43,7 @@ try:
 except ImportError:  # pragma: no cover - reported by apply()
     cv2 = None
 
-OPS = ("inpaint", "recolor", "fill", "clone", "bridge", "patch")
+OPS = ("inpaint", "recolor", "fill", "clone", "bridge", "patch", "heal")
 MASKS = ("box", "ellipse", "color", "line")
 RADIUS = (3, 15)
 FEATHER = (0, 20)
@@ -48,7 +53,8 @@ CROP_MAX_SCALE = 4.0
 CROP_ASPECT_TOL = 0.01
 CROP_MAX_SIDE = 4096
 _OP_KEYS = {"inpaint": {"radius", "method"}, "recolor": {"from", "to", "lightness"},
-            "fill": {"sample"}, "clone": {"from"}, "bridge": {"slope"}, "patch": {"file", "sha256"}}
+            "fill": {"sample"}, "clone": {"from"}, "bridge": {"slope"}, "patch": {"file", "sha256"},
+            "heal": set()}
 _COMMON = {"op", "box", "mask", "target", "tol", "grow", "feather", "line", "width", "note"}
 
 
@@ -299,8 +305,34 @@ def _patch(img, op, root):
     return out
 
 
+def _heal(img, hard) -> np.ndarray:
+    """The selection redrawn by retouch.fill_mask (the image is RGB uint8); the seed is the image's own sha256, so
+    the same picture and boxes always heal to the same pixels."""
+    import hashlib
+    from . import retouch
+    seed = retouch.seed_from_sha(hashlib.sha256(np.ascontiguousarray(img).tobytes()).hexdigest())
+    out, _ = retouch.fill_mask(img, hard, seed)
+    return out
+
+
+def _heal_limits(hard, used, op_no) -> int:
+    """Retouch's small-defect rule for heal: a selection of at most MAX_REGION_FRAC of the image and at most
+    MAX_TOTAL_FRAC for all of an item's heal selections together; returns the heal pixels counted so far."""
+    from . import retouch
+    area, n = hard.size, int(hard.sum())
+    if n > retouch.MAX_REGION_FRAC * area:
+        raise ValueError(f"op {op_no} (heal) selects {n} px, {100 * n / area:.2f}% of the image; heal is for small "
+                         f"defects only (at most {100 * retouch.MAX_REGION_FRAC:g}% per op)")
+    if used + n > retouch.MAX_TOTAL_FRAC * area:
+        raise ValueError(f"the heal ops select {used + n} px together, {100 * (used + n) / area:.2f}% of the image; "
+                         f"heal is for small defects only (at most {100 * retouch.MAX_TOTAL_FRAC:g}% in all)")
+    return used + n
+
+
 def _edited(img, op, hard, root=None):
     kind = op["op"]
+    if kind == "heal":
+        return _heal(img, hard), hard
     if kind == "patch":
         return _patch(img, op, root), hard
     if kind == "inpaint":
@@ -365,8 +397,13 @@ def apply(img: np.ndarray, ops: list, root=None, crop=None):
     validate_ops(ops, size, allow_empty=crop is not None)
     out = np.ascontiguousarray(img.copy())
     weight = np.zeros(img.shape[:2], np.float32)
-    for op in ops:
+    healed = 0
+    for i, op in enumerate(ops):
         hard = _hard(out, op)
+        if op["op"] == "heal":
+            healed = _heal_limits(hard, healed, i + 1)
+            if not hard.any():
+                continue
         edited, sel = _edited(out, op, hard, root)
         a = _alpha(sel, op.get("feather", DEFAULT_FEATHER))
         if not a.any():

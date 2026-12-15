@@ -175,6 +175,44 @@ def seam_score(image, box, feather_px=0, block=32):
         if gap < h and hi - 1 - lo == gap:
             score = max(score, float(np.median(across[lo])) / across_base)
     return score
+
+
+def mask_alpha(size, boxes, grow, feather):
+    """A masked edit's paste weight (float HxW, 0-1) at the source size: 1 inside every box grown by `grow` px, falling
+    linearly to 0 over `feather` px outside the grown boxes (box distance: 1 - d / (feather + 1)), 0 beyond, so a
+    pixel more than grow + feather px outside every box is the source's own."""
+    w, h = size
+    yy, xx = np.arange(h)[:, None], np.arange(w)[None, :]
+    alpha = np.zeros((h, w))
+    for x0, y0, x1, y1 in boxes:
+        dx = np.maximum(np.maximum((x0 - grow) - xx, xx - (x1 + grow - 1)), 0)
+        dy = np.maximum(np.maximum((y0 - grow) - yy, yy - (y1 + grow - 1)), 0)
+        alpha = np.maximum(alpha, np.clip(1.0 - np.maximum(dx, dy) / (feather + 1.0), 0.0, 1.0))
+    return alpha
+
+
+def box_repaint_mask(size, boxes, grow):
+    """The masked edit's inpaint mask (L; 255 = repaint, 0 = keep) at the source size: the boxes grown by `grow` px."""
+    return Image.fromarray(np.where(mask_alpha(size, boxes, grow, 0) > 0, 255, 0).astype(np.uint8), "L")
+
+
+def masked_paste(generated, src, boxes, grow, feather):
+    """A masked edit's output: the model's picture (already fit back to the source size) inside the grown boxes, the
+    source outside them, blended over the feather ramp (mask_alpha); every pixel the ramp does not reach is copied
+    from the source unchanged, never round-tripped."""
+    generated, src = generated.convert("RGB"), src.convert("RGB")
+    if generated.size != src.size:
+        raise RuntimeError("model output %dx%d is not the source %dx%d" % (generated.size + src.size))
+    a = mask_alpha(src.size, boxes, grow, feather)[:, :, None]
+    g, s = np.asarray(generated, dtype=np.float64), np.asarray(src)
+    mixed = np.clip(np.rint(a * g + (1.0 - a) * s), 0, 255).astype(np.uint8)
+    return Image.fromarray(np.where(a > 0, mixed, s).astype(np.uint8), "RGB")
+
+
+def changed_share(image, src):
+    """The share of pixels whose RGB differs from the source (a masked edit's footprint, for the manifest)."""
+    a, b = np.asarray(image.convert("RGB")), np.asarray(src.convert("RGB"))
+    return float((a != b).any(axis=2).mean())
 # --- end helpers
 
 
@@ -227,8 +265,8 @@ pipe = QwenImageEditPlusPipeline.from_pretrained(MODEL_REPO, revision=revision, 
 pipe.enable_model_cpu_offload()
 pipe.set_progress_bar_config(disable=True)
 inpaint = None
-if any(i.get("canvas") for i in JOB["items"]):
-    # Canvas items: a true masked outpaint. QwenImageEditInpaintPipeline takes exactly the components loaded above
+if any(i.get("canvas") or i.get("mask") for i in JOB["items"]):
+    # Canvas items (a true masked outpaint) and mask items (a repaint of boxes of the source) share it. QwenImageEditInpaintPipeline takes exactly the components loaded above
     # (scheduler, vae, text_encoder, tokenizer, processor, transformer; same repo and revision), so nothing loads
     # twice; the transformer reads zero_cond_t from img_shapes in either pipeline. Its own offload hooks go on the
     # same modules (each pipeline re-installs them after every call).
@@ -249,8 +287,9 @@ def edit_plus_embeds(text, images):
 
 
 def outpaint(first, mask, refs, item, strength, gen):
-    """Latents of the masked outpaint (white = repaint; strength 1.0 starts the masked bands from pure noise). The
-    pipeline works at about one megapixel at the canvas's aspect ratio (it ignores width/height): edit_size."""
+    """Latents of the masked inpaint (white = repaint; strength 1.0 starts the masked region from pure noise): the
+    canvas outpaint's bands, or a mask item's grown boxes. The pipeline works at about one megapixel at the picture's
+    aspect ratio (it ignores width/height): edit_size."""
     images = [first] + refs
     pe, pm = edit_plus_embeds(item["instruction"], images)
     ne, nm = edit_plus_embeds(item["negative"], images)
@@ -299,6 +338,14 @@ if inpaint is not None:
                                    "about one megapixel, resized to the canvas; source pixels pasted back over the "
                                    "band (feather_px); prompt embedded in the 2511 Edit Plus format")
     MODEL_INFO["canvas_items"] = CANVAS_ITEMS
+MASK_ITEMS = {}   # per mask item: its boxes, grow, feather and the share of pixels that changed (manifest model)
+if any(i.get("mask") for i in JOB["items"]):
+    MODEL_INFO["mask_pipeline"] = INPAINT_PIPELINE
+    MODEL_INFO["mask_output"] = ("mask items: source and repaint mask (the boxes grown by grow px) resized to about one "
+                                 "megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of "
+                                 "the source and refs, true CFG); decoded, resized back to the source size; the model "
+                                 "pasted inside the grown boxes over the source with a feather px ramp outside them")
+    MODEL_INFO["mask_items"] = MASK_ITEMS
 EXPECTED = [i["key"] + ".png" for i in JOB["items"]]
 last = 0.0  # seconds the previous candidate took; the next starts only if it fits (R25)
 for item in JOB["items"]:
@@ -306,7 +353,7 @@ for item in JOB["items"]:
         break
     started = time.time()
     src = IMAGES[item["source"]]
-    canvas = item.get("canvas")
+    canvas, mask_spec = item.get("canvas"), item.get("mask")
     if canvas:   # portrait outpaint: trim baked letterbox bars, pad onto the canvas, repaint the bands only
         size = (canvas["width"], canvas["height"])
         trim = letterbox_trim(src, **canvas["trim"])
@@ -315,14 +362,18 @@ for item in JOB["items"]:
         first = pad_to_canvas(src, size, canvas["blur_px"])
         mask = repaint_mask(size, box, canvas["overlap_px"])
         width, height = edit_size(*size)   # the inpaint pipeline's working size
+    elif mask_spec:   # a repaint of boxes of the source only; the rest is pasted back from the source
+        width, height = edit_size(*src.size)
+        first = src.resize((width, height), Image.LANCZOS)
+        mask = box_repaint_mask(src.size, mask_spec["boxes"], mask_spec["grow"]).resize((width, height), Image.NEAREST)
     else:
         first = src
         width, height = edit_size(*src.size)
     gen = torch.Generator("cpu").manual_seed(item["seed"])
     with torch.inference_mode():
-        if canvas:
+        if canvas or mask_spec:
             latents = outpaint(first, mask, [IMAGES[r["member"]] for r in item["refs"]], item,
-                               canvas["strength"], gen)
+                               (canvas or mask_spec)["strength"], gen)
         else:
             latents = pipe(image=[first] + [IMAGES[r["member"]] for r in item["refs"]],
                            prompt=item["instruction"], negative_prompt=item["negative"],
@@ -335,6 +386,12 @@ for item in JOB["items"]:
         CANVAS_ITEMS[item["key"]] = {"trim": trim, "box": list(box),
                                      "seam_score": round(seam_score(final, box, canvas["feather_px"]), 2)}
         print(item["key"], "letterbox trim", trim, "seam score", CANVAS_ITEMS[item["key"]]["seam_score"])
+    elif mask_spec:
+        final = masked_paste(fit_back(out, src.size), src, mask_spec["boxes"], mask_spec["grow"],
+                             mask_spec["feather"])
+        MASK_ITEMS[item["key"]] = {"boxes": mask_spec["boxes"], "grow": mask_spec["grow"],
+                                   "feather": mask_spec["feather"], "changed_share": round(changed_share(final, src), 4)}
+        print(item["key"], "masked edit: changed", MASK_ITEMS[item["key"]]["changed_share"], "of the pixels")
     else:
         final = fit_back(out, src.size)
     final.save(OUT_DIR / (item["key"] + ".png"))

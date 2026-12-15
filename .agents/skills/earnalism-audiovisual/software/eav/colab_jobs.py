@@ -132,6 +132,17 @@ EDIT_CANVAS_STRENGTH = 1.0
 # past it so the corners and rim are not pasted back as a seam (measured on both stills, 12 Dec 2026).
 EDIT_CANVAS_TRIM = {"mean_below": 10, "std_below": 6, "max_share": 0.15, "light_above": 245, "light_margin": 16}
 EDIT_INPAINT_PIPELINE = "QwenImageEditInpaintPipeline"
+# Masked edit (owner 15 Dec 2026, reference fixes; design note 2026-12-15): an item with "mask": {"boxes": [[x0, y0,
+# x1, y1], ...], "grow": 16, "feather": 12} (source pixels, x1/y1 exclusive) repaints only those boxes, grown by
+# `grow` px: the cell runs the same inpaint pipeline (strength 1.0, 2511 Edit Plus prompt embeds of the source and the
+# refs) and composites the model inside the grown boxes over the source, with a linear ramp of `feather` px outside
+# them (masked_paste); every pixel farther out is the source's own. Not with "canvas". The repaint (the grown boxes,
+# clipped to the image) may cover at most EDIT_MASK_MAX_SHARE of the picture: past that it is a whole-image edit.
+EDIT_MASK_MAX_BOXES = 12
+EDIT_MASK_MAX_SHARE = 0.25
+EDIT_MASK_GROW = (0, 64, 16)        # (lowest, highest, default) px
+EDIT_MASK_FEATHER = (0, 48, 12)     # (lowest, highest, default) px
+EDIT_MASK_STRENGTH = 1.0
 # seam_score above this flags a canvas output for review (calibrated on the first run's 22 outputs at their 24 px
 # feather: the clean f01s012-3 and -7 takes 5.7-7.2, letterbox lines and dark strips 8.8-289; 16 of 22 flag;
 # references/visual-style.md, Edit).
@@ -1348,6 +1359,21 @@ def _imported_images(record) -> tuple:
     return {j: kt for j, kt in jobs.items() if any(k[0] == j for k in files)}, files
 
 
+REFS_FIX_KINDS = ("sheets", "edit", "touchup")   # refs jobs whose candidates a reference fix may start from
+
+
+class _RefNames:
+    """`key in` for a reference fix (edit --refs): a sheet or plate name of refsheets.section, else ValueError."""
+
+    def __contains__(self, key) -> bool:
+        from . import refsheets
+        try:
+            refsheets.section(key)
+        except refsheets.RefStop as e:
+            raise ValueError(f"edit --refs key {key!r}: {e}") from None
+        return True
+
+
 def _edit_text(key, field, value, allow_empty=False) -> str:
     if not isinstance(value, str) or (not allow_empty and not value.strip()):
         raise ValueError(f"edit {key!r} needs a {'' if allow_empty else 'non-empty '}{field} text")
@@ -1396,6 +1422,54 @@ def _live_still_retouches(record, jobs) -> dict:
     return out
 
 
+def _int_px(v) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _edit_mask(key, raw, size) -> dict:
+    """An edit item's optional repaint mask, normalised: {"boxes": [[x0, y0, x1, y1], ...], "grow", "feather"} in the
+    source's own pixels (x1/y1 exclusive), 1 to EDIT_MASK_MAX_BOXES boxes inside the w x h source, the grown boxes'
+    union at most EDIT_MASK_MAX_SHARE of it. A wider fix is a whole-image edit, said as such."""
+    w, h = size
+    if not isinstance(raw, dict) or "boxes" not in raw or set(raw) - {"boxes", "grow", "feather", "note"}:
+        raise ValueError(f"edit {key!r} mask must be {{\"boxes\": [[x0, y0, x1, y1], ...], \"grow\", \"feather\"}}, "
+                         f"not {raw!r}")
+    boxes = raw["boxes"]
+    if not isinstance(boxes, list) or not 1 <= len(boxes) <= EDIT_MASK_MAX_BOXES:
+        raise ValueError(f"edit {key!r} mask boxes must be a list of 1 to {EDIT_MASK_MAX_BOXES} boxes")
+    for b in boxes:
+        if not (isinstance(b, list) and len(b) == 4 and all(_int_px(v) for v in b)):
+            raise ValueError(f"edit {key!r} mask box {b!r} must be [x0, y0, x1, y1] integers")
+        if not (0 <= b[0] < b[2] <= w and 0 <= b[1] < b[3] <= h):
+            raise ValueError(f"edit {key!r} mask box {b} is not inside the {w}x{h} source")
+    out = {"boxes": [list(b) for b in boxes]}
+    for name, (lo, hi, default) in (("grow", EDIT_MASK_GROW), ("feather", EDIT_MASK_FEATHER)):
+        v = raw.get(name, default)
+        if not _int_px(v) or not lo <= v <= hi:
+            raise ValueError(f"edit {key!r} mask {name} must be {lo}-{hi} px, not {v!r}")
+        out[name] = v
+    share = _boxes_share(out["boxes"], out["grow"], size)
+    if share > EDIT_MASK_MAX_SHARE:
+        raise ValueError(f"edit {key!r} mask repaints {100 * share:.1f}% of the source (its boxes grown by "
+                         f"{out['grow']} px); a masked edit is at most {100 * EDIT_MASK_MAX_SHARE:g}%: drop \"mask\" "
+                         "for a whole-image edit")
+    return out
+
+
+def _boxes_share(boxes, grow, size) -> float:
+    """The share of a w x h picture the union of the boxes covers, each grown by `grow` px and clipped to it (exact,
+    by the coordinate grid of the box edges)."""
+    w, h = size
+    rects = [(max(0, x0 - grow), max(0, y0 - grow), min(w, x1 + grow), min(h, y1 + grow)) for x0, y0, x1, y1 in boxes]
+    xs, ys = sorted({v for r in rects for v in (r[0], r[2])}), sorted({v for r in rects for v in (r[1], r[3])})
+    area = 0
+    for xa, xb in zip(xs, xs[1:]):
+        for ya, yb in zip(ys, ys[1:]):
+            if any(r[0] <= xa and xb <= r[2] and r[1] <= ya and yb <= r[3] for r in rects):
+                area += (xb - xa) * (yb - ya)
+    return area / float(w * h)
+
+
 class _PlannedShots:
     """The shot keys of a reference-v1 title's approved paper edits (`key in` reads film/<target>/shots/<scene>.json
     through shotplan.require_approved, once per scene): a composed edit's key is a planned still shot (not sketch)."""
@@ -1433,11 +1507,21 @@ def _edit_items(record, spec: dict) -> tuple:
     its picture's sha256 differs from the frozen one; its keys are checked against the title's approved shot plans
     (film/<target>/shots/<scene>.json), not against imported stills, since a composed shot has no earlier still.
     Every other ref of such a title must be the item's own source picture: a {job, file} anchor that is not frozen
-    (a sheet candidate the owner did not pick, a retouch output) is refused. Legacy titles build exactly as before."""
+    (a sheet candidate the owner did not pick, a retouch output) is refused. Legacy titles build exactly as before.
+
+    Reference fixes (job edit --refs, target "refs", reference-v1 only; owner 15 Dec 2026): an item's key is a sheet or
+    plate name (anchor-<name>-<state>, plate-<location>-<tod>) and its source a recorded <key>--cN.png of an imported refs
+    job (sheets, or an earlier refs edit or touchup), never a frozen reference: a frozen anchor is replaced by a new pick
+    (refpipe-freeze --replace), not edited. Its refs are frozen anchors or its own source, as above.
+
+    Any item may carry "mask" (_edit_mask): the cell repaints only those boxes and keeps the source elsewhere."""
     target = spec.get("target")
     jobs, files = _imported_images(record)
     reference = refpolicy.pipeline_of(getattr(record, "root", None)) == refpolicy.PIPELINE
-    if reference:
+    refs_fix = reference and target == SHEETS_TARGET
+    if refs_fix:
+        film_keys = _RefNames()
+    elif reference:
         film_keys = _PlannedShots(record, target)
     else:
         film_keys = {CANDIDATE_SUFFIX.sub("", Path(name).stem) for (jid, name) in files
@@ -1497,6 +1581,11 @@ def _edit_items(record, spec: dict) -> tuple:
         if key not in film_keys:
             raise ValueError(f"edit key {key!r} is not a still of {target}")
         source_ref = {}
+        if refs_fix and (not isinstance(s.get("source"), dict) or "ref" in s["source"]
+                         or jobs.get(s["source"].get("job"), ("",))[0] not in REFS_FIX_KINDS):
+            raise ValueError(f"edit {key!r}: a reference fix starts from a recorded candidate {{job, file}} of an "
+                             f"imported {', '.join(REFS_FIX_KINDS)} job of {target} (a frozen reference is replaced "
+                             "by a new pick, never edited)")
         if is_ref(s.get("source")):   # reference-v1: the frozen location plate is the picture to compose on
             plate, job, name, data, digest = frozen(key, "source", s["source"], "plates")
             source_ref = {"source_ref": plate}
@@ -1507,6 +1596,14 @@ def _edit_items(record, spec: dict) -> tuple:
             if own != key:
                 raise ValueError(f"edit {key!r}: source {name!r} is another still's file")
         canvas = _edit_canvas(key, s["canvas"]) if s.get("canvas") is not None else None
+        mask = None
+        if s.get("mask") is not None:
+            if canvas:
+                raise ValueError(f"edit {key!r}: \"mask\" and \"canvas\" do not go together (an outpaint repaints "
+                                 "the bands; a masked edit repaints boxes of the source)")
+            from PIL import Image
+            with Image.open(io.BytesIO(data)) as im:
+                mask = _edit_mask(key, s["mask"], im.size)
         source = f"sources/{job}--{name}"
         members[source] = data
         raw_refs = s.get("refs") if s.get("refs") is not None else []
@@ -1546,6 +1643,8 @@ def _edit_items(record, spec: dict) -> tuple:
         extra = {"canvas": {**canvas, "feather_px": EDIT_CANVAS_FEATHER_PX, "overlap_px": EDIT_CANVAS_OVERLAP_PX,
                             "blur_px": EDIT_CANVAS_BLUR_PX, "strength": EDIT_CANVAS_STRENGTH,
                             "trim": dict(EDIT_CANVAS_TRIM)}} if canvas else {}
+        if mask:
+            extra = {"mask": {**mask, "strength": EDIT_MASK_STRENGTH}}
         items += [{"key": f"{key}--c{c}", "base": key, "candidate": c, "seed": seed + c - 1,
                    "source": source, "source_job": job, "source_file": name, "source_sha256": digest, **source_ref,
                    "refs": refs, "instruction": instruction + " " + keep, "negative": negative,

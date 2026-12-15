@@ -35,6 +35,9 @@ HANDS = "Hands rest or stay out of frame; every visible hand has five fingers."
 SPEC_SCHEMA = "eav.sheets-input/1"
 
 
+FIX_KINDS = ("touchup", "edit")   # reference fixes of a sheet or plate (target refs) whose clean candidate may be frozen
+
+
 class RefStop(ValueError):
     """A reference that cannot be used: not frozen, not a recorded image, or changed since it was frozen."""
 
@@ -145,8 +148,9 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
 
     `by` (who picked) and `quote` (the owner's words) are required and recorded in each entry and in the
     refs/frozen event. Each pick must be a candidate of that very sheet or plate (<name>--c<N>.png) in an imported
-    sheets job, unchanged since import, that the check line (Lane L2's review/check-<job>.json) found clean with the
-    same sha256. A frozen name keeps its pick unless `replace` is True (or names it); freezing the same pick again
+    sheets job, or in a reference fix of one (a touchup or edit job whose target is "refs": a healed plate, a masked
+    edit of an anchor; owner 15 Dec 2026), unchanged since import, that the check line (Lane L2's
+    review/check-<job>.json) found clean with the same sha256. A frozen name keeps its pick unless `replace` is True (or names it); freezing the same pick again
     keeps the pick and records the new attestation. All or nothing: on any refusal refs.json is left as it was."""
     root = Path(root)
     by, quote = _attestation(by, quote)
@@ -162,8 +166,10 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
             raise RefStop(f"the pick of {name} must be {{job, file}}, not {pick!r}")
         job, fname = pick.get("job"), pick.get("file")
         _, digest, _ = _recorded(record, job, fname)
-        if jobs[job][0] != "sheets":
-            raise RefStop(f"{name}: {job} is a {jobs[job][0]} job; references are frozen from sheets jobs only")
+        kind, target = jobs[job]
+        if not (kind == "sheets" or (kind in FIX_KINDS and target == colab_jobs.SHEETS_TARGET)):
+            raise RefStop(f"{name}: {job} is a {kind} job of {target}; references are frozen from sheets jobs and from "
+                          f"{' or '.join(FIX_KINDS)} jobs of {colab_jobs.SHEETS_TARGET} (reference fixes) only")
         if colab_jobs.CANDIDATE_SUFFIX.sub("", Path(fname).stem) != name:
             raise RefStop(f"{name}: {fname} is another sheet's or plate's file")
         report = _clean_check(root, job, fname, digest)

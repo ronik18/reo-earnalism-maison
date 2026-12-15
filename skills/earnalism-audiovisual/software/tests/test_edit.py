@@ -662,7 +662,7 @@ class EditCanvasBuildTests(unittest.TestCase):
         self.assertFalse(any("canvas" in i for i in job["items"]))
         gen = next(c for c in self.src(self.build()) if "decode_f32" in c)
         guard = gen[gen.index("inpaint = None"):gen.index("inpaint = QwenImageEditInpaintPipeline")]
-        self.assertIn('if any(i.get("canvas") for i in JOB["items"]):', guard)
+        self.assertIn('if any(i.get("canvas") or i.get("mask") for i in JOB["items"]):', guard)
 
     def config_cell(self, cells):
         return next(c for c in cells if "DRIVE_JOB_DIR =" in c)

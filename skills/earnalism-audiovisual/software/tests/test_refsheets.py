@@ -21,10 +21,11 @@ RATES = {k: {"s_per_step": 1.0, "units_per_hour": 10.0, "decode_s": 30, "export_
 RATES["edit"]["units_per_hour_a100"] = 4.5
 SHEETS = "sheets-giant-1"
 SCENE = "f01s001"
-# the legacy edit build of tests/test_edit.py's fixture, hashed on HEAD before reference-v1 touched _edit_items
+# the legacy edit build of tests/test_edit.py's fixture, hashed on HEAD before reference-v1 touched _edit_items;
+# notebook re-hashed 15 Dec 2026 for the masked-edit branch of edit_cell (reference fixes); job.json and inputs unchanged
 LEGACY_GOLDEN = {"job_json": "165b0f1d4c72e9bd7ec025d152d01543b0191312686a81c7f3f8c8a040edc629",
                  "inputs_zip": "c70ffb4ea8a67555626484a62c1f4e62bb733cd400e47de3cd044c05b84a01a1",
-                 "notebook": "505ca42ca3678f1fda7e3b54b51d494abc44579c8f7191515c3fc602f49ff8b8"}
+                 "notebook": "262341d5c4fb04869a38ab8ef2e18b57405da2cc5a4c8d1f1a27727081acd990"}
 
 
 # Lane L2's learned guards, copied verbatim from its eav/learnrules.py GUARDS (14 Dec 2026; this lane does not import

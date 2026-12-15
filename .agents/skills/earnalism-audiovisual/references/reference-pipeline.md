@@ -178,3 +178,63 @@ region that touches an outline, an eye or two areas of different colour goes to 
 ## 11. Next: after a build (lesson 13)
 
 The `Next:` line after `job` names the job just built. If it names another job, read `status` before acting on it.
+
+## 12. Fixing a near-miss sheet or plate (reference fixes, 15 Dec 2026)
+
+The design is `docs/superpowers/specs/2026-12-15-eav-reference-fixes-design.md` (owner-approved route, 15 Dec 2026).
+The Thakurda sheets redo returned 1 clean candidate of 30, most of the rest with one localized fault. Re-rolling the
+whole sheet brings new faults, so fix the one region and keep every pixel the review passed. Two routes, chosen by
+what the fault is; both make `<name>--cN.png` candidates in a job whose target is `refs`.
+
+| Fault | Route | Cost | Limit |
+|---|---|---|---|
+| An object to remove on a plain ground (a frame, a lamp, a figure in a plate) | `touchup --refs`, op `"heal"` (retouch's harmonic + ring-texture fill, seeded from the image's sha256) | $0, CPU, deterministic | 3% of the image an op, 6% an item (`retouch.MAX_REGION_FRAC`, `MAX_TOTAL_FRAC`) |
+| A face, facial hair, a prop or clothing on an anchor | `job edit --refs`, items with `"mask"` (QwenImageEditInpaintPipeline repaints the grown boxes; the source is pasted back outside them) | an edit candidate (about 185 s on an A100) | the grown boxes at most 25% of the picture (`colab_jobs.EDIT_MASK_MAX_SHARE`), 1-12 boxes |
+
+Plates, local heal (boxes are source pixels `[x0, y0, x1, y1]`, x1 and y1 exclusive):
+
+```
+python3 -m eav.cli touchup --root R --refs --spec specs/plate-heal.json --job-id touchup-<slug>-plates-<date>
+```
+
+```json
+{"items": [{"key": "plate-narrator-house-day",
+            "source": {"job": "sheets-<slug>-redo-l4of4", "file": "plate-narrator-house-day--c1.png"},
+            "ops": [{"op": "heal", "box": [698, 488, 854, 740], "note": "empty picture frame on the right wall"}]}]}
+```
+
+Anchors, masked edit (`grow` 0-64 px, default 16; `feather` 0-48 px, default 12; not with `"canvas"`):
+
+```
+python3 -m eav.cli job edit --root R --rates RATES --refs --spec specs/sheet-fixes.json --job-id edit-<slug>-sheetfix-<date>
+```
+
+```json
+{"items": [{"key": "anchor-father-default",
+            "source": {"job": "sheets-<slug>-redo-l1of4", "file": "anchor-father-default--c3.png"},
+            "source_faults": ["off-canon: Father has a grey moustache; canon requires a clean-shaven face"],
+            "instruction": "Remove his moustache so his face is completely clean-shaven with a bare upper lip",
+            "negative": "moustache, beard, stubble", "seed": 1503, "candidates": 2, "steps": 40,
+            "true_cfg_scale": 4.0,
+            "mask": {"boxes": [[672, 365, 775, 420]], "grow": 16, "feather": 12}}]}
+```
+
+What the code holds:
+- A key is a sheet or plate name (`anchor-<name>-<state>`, `plate-<location>-<tod>`), never a film still key; its source
+  is a recorded `<key>--cN.png` of an imported, un-ended `refs` job (sheets, or an earlier refs touchup or edit, for a
+  sequenced fix), checked by sha256 against the record. A frozen reference is never a source.
+- A masked edit's refs are frozen anchors (`{"ref": "anchor-..."}`) or its own source, as for a composed shot; the
+  source canon pass (S10, lesson 19) applies: every recorded fault of the source is in `source_faults` (folded into the
+  instruction) or `source_faults_later` (a sequenced fix on the pick).
+- The notebook repaints only the boxes grown by `grow`; the output is the source outside them, the model inside, and a
+  linear ramp of `feather` px between. The manifest records each item's boxes, grow, feather and changed-pixel share.
+  The import check (`mask_outside`) verifies that every pixel beyond the ramp equals the source; `pick` refuses a
+  candidate that fails it.
+- `refpipe-freeze` accepts a clean candidate of a sheets job, or of a touchup or edit job whose target is `refs`.
+
+Review steps, as for a sheets candidate: open every `<key>--c1.png` (and a touchup's `<key>--mask.png`) at full size,
+`check-candidates --job <fix job>`, the independent canon review (`still-review sheet --job <fix job>`, then `record`),
+the owner's sitting (the fix is shown as a fix of its named source candidate), then `refpipe-freeze` of the pick. A heal
+that keeps its fault (a box across a light edge, a warm lamp pool) moves to the masked edit. Never retouch the identity,
+pose or composition of a frozen anchor: a new pick replaces it (`refpipe-freeze --replace`). An unfrozen candidate's
+face fix is allowed only as a masked edit, reviewed at the sitting. GPU SDXL retouch stays refused on reference-v1.
