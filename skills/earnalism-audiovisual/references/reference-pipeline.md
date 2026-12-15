@@ -129,6 +129,14 @@ The builder lints every edit spec against the world bible before it reserves (`S
   the owner approved. Until the owner decides, look at every face-free close-up candidate for its medium and, as a
   belief to measure, add no surface-texture words of your own ("thin lined hands") to such a prompt; the confirmed
   style pack's words stay. Never write "photograph", even negated: the builder refuses it.
+- **A shared pack's light that is wrong for one title: the owner's per-title override.** The confirmed style pack's
+  prefix goes on plates (and film stills) unchanged; classic-literature's "candle-warm amber light" put lit candles in
+  every Kabuliwala plate, daylight lane included (15 Dec 2026, 54 of 54 rejected). Changing the pack changes every
+  title that uses it, so the owner chose `<root>/style-override.json` (`eav.style-override/1`): the pack id and the
+  pack sha256 it was approved for, `replace` {exact phrase of the prefix: new phrase}, `approved_by: "owner"` and
+  `approved_on`. The builders apply it to every use of the prefix and record its sha256 as `style_pack.override_sha256`
+  in the job. A changed pack, a phrase the prefix does not hold exactly once, or a file without the owner's approval
+  is refused. Root proposes the wording; the owner approves each override (a design choice, not a paper edit).
 - **Clean chins (belief, measure on the next batch).** Beards crept back in 4 of 16 pilot candidates despite the
   negative. For a clean chin say "his chin and jaw bare skin, the same colour as his cheeks", not only "no beard" in
   the negative; record the beard rate of the next batch against this wording.

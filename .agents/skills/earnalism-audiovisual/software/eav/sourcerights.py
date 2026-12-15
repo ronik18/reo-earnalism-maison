@@ -52,6 +52,51 @@ def _file_sha_problem(base: Path, entry, what: str) -> str | None:
     return None
 
 
+def stored_path(p) -> str:
+    """How a source export and its clearance record a file (an input text, the owner's evidence): relative to the git
+    checkout that holds it, POSIX, so the record reads the same in every checkout of the repository (CI's runner,
+    another session's, the owner's Mac); absolute only for a file outside any checkout. An absolute path recorded
+    before 15 Dec 2026 still reads (resolve_stored)."""
+    p = Path(p).resolve()
+    for d in p.parents:
+        if (d / ".git").exists():
+            return p.relative_to(d).as_posix()
+    return str(p)
+
+
+def _checkout(start):
+    """The git checkout holding `start` (the nearest ancestor with a .git entry), or None."""
+    b = Path(start).resolve()
+    for d in (b, *b.parents):
+        if (d / ".git").exists():
+            return d
+    return None
+
+
+def resolve_stored(p, base=None) -> Path:
+    """A path as stored_path recorded it: an absolute one as it is (or, missing, its tail in this checkout); a relative
+    one in the first of these checkouts that has it: the one holding `base` (the export, the title root), the one holding this skill (where the titles
+    and fixtures live), the working directory. A file found in the wrong checkout still fails its sha256 binding."""
+    q = Path(p)
+    roots = [r for r in (_checkout(base) if base is not None else None, _checkout(__file__), Path.cwd()) if r]
+    if q.is_absolute():
+        if q.exists() or not roots:
+            return q
+        # An absolute path recorded in another checkout (before 15 Dec 2026, e.g. /home/user/<repo>/production/...):
+        # the same file in this checkout, found by its longest path tail that exists here. The caller's sha256
+        # binding still decides whether it is the recorded file.
+        for i in range(1, len(q.parts)):
+            tail = Path(*q.parts[i:])
+            for r in roots:
+                if (r / tail).is_file():
+                    return r / tail
+        return q
+    for r in roots:
+        if (r / q).exists():
+            return r / q
+    return roots[0] / q
+
+
 def check(evidence_path, input_sha256: str, *, policy_path=POLICY, basis_required: str | None = None) -> dict:
     """Verify the owner's evidence file. `clearance` is present only when ok."""
     reasons: list[str] = []
@@ -115,21 +160,23 @@ def check(evidence_path, input_sha256: str, *, policy_path=POLICY, basis_require
             reasons.append(p)
     if reasons:
         return {"ok": False, "reasons": reasons, "clearance": None}
-    clearance = {"schema": CLEARANCE_SCHEMA, "basis": basis, "evidence_path": str(ep),
+    clearance = {"schema": CLEARANCE_SCHEMA, "basis": basis, "evidence_path": stored_path(ep),
                  "evidence_sha256": sha256_file(ep), "input_sha256": input_sha256, "policy_sha256": policy_sha,
                  "regions": list(regions), "ignored_regions": sorted(c for c in regs if c not in regions),
                  "by": d["by"], "at": d["at"]}
     return {"ok": True, "reasons": [], "clearance": clearance}
 
 
-def verify_clearance(clearance: dict, *, policy_path=POLICY) -> list[str]:
-    """Re-check a clearance block against the files as they are now. [] means still cleared."""
+def verify_clearance(clearance: dict, *, policy_path=POLICY, base=None) -> list[str]:
+    """Re-check a clearance block against the files as they are now. [] means still cleared. `base` is a path inside
+    the checkout the block belongs to (its export or title root): a repo-relative evidence_path resolves there."""
     if not isinstance(clearance, dict) or clearance.get("schema") != CLEARANCE_SCHEMA:
         return [f"clearance schema must be {CLEARANCE_SCHEMA}"]
     reasons: list[str] = []
     ep = clearance.get("evidence_path")
     if not ep or not clearance.get("input_sha256"):
         return ["clearance lacks evidence_path or input_sha256"]
+    ep = resolve_stored(ep, base)
     try:
         _, policy_sha = active_regions(policy_path)
     except ValueError as e:

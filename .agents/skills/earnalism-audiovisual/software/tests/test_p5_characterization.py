@@ -27,7 +27,7 @@ from tests.test_reel import _script
 
 HERE = Path(__file__).resolve().parent
 FROZEN = HERE / "fixtures" / "p5" / "frozen.json"
-FROZEN_SHA256 = "684f70621d2801c53f6ca79255689fcb1a2b2a0a20359e096cba9fd999ebf4ab"   # the sha256 of fixtures/p5/frozen.json as committed (test_frozen_file_is_unchanged)
+FROZEN_SHA256 = "bc24180efd8e9fe91f7bad637a3c031008381963a3b802c96e7ffed4fb3f7aaa"   # the sha256 of fixtures/p5/frozen.json as committed (test_frozen_file_is_unchanged)
 SLUGS = sorted(GOLDENS)
 GIANT, BNEN = "the-selfish-giant", "thakurda-bnen"
 EXPORTS = ("the-selfish-giant", "thakurda", "thakurda-bnen")   # their quote sha256 does not depend on the temp dir

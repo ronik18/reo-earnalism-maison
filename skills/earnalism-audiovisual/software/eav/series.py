@@ -237,8 +237,8 @@ def build_series(outline_path, *, slug: str, language: str, rights_path, policy_
                 gate, clearance = {"status": "passed", "on": None, "reasons": []}, res["clearance"]
             else:
                 gate.update(on="owner", reasons=res["reasons"])
-    adapter = {"id": "series", "version": sources.ADAPTER_VERSION, "input_path": str(op.resolve()),
-               "input_sha256": sha, "evidence_path": str(Path(rights_path).resolve()) if rights_path else None}
+    adapter = {"id": "series", "version": sources.ADAPTER_VERSION, "input_path": sourcerights.stored_path(op),
+               "input_sha256": sha, "evidence_path": sourcerights.stored_path(rights_path) if rights_path else None}
     doc = sources.emit(units, kind="series", slug=slug, language=language, input_sha=sha, clearance=clearance,
                        adapter=adapter, citations=cites)
     return {"doc": doc, "gate": gate, "adapter": adapter, "input_sha256": sha, "ignored": [], "dropped_links": dropped}

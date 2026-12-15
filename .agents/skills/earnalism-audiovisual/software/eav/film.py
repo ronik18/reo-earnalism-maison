@@ -513,12 +513,17 @@ def _logo_glow_parts(W: int, H: int, lw: int, lh: int, mg: int, work: Path):
 
 def _logo_glow_graph(src: str, mask_idx: int, out: str, box) -> list:
     """Filtergraph lines that apply the lighten-only light of `_logo_glow_parts` to stream [src] (mask = input
-    `mask_idx`, a looped greyscale PNG) and label the result [out]; it ends with [src]."""
+    `mask_idx`, a looped greyscale PNG) and label the result [out]; it ends with [src].
+    The mask's samples are weights (0 = leave the pixel, 255 = full light), not a picture: they are kept 0..255
+    (full:full) and then tagged with the limited range of the yuv420p video they merge with (setparams, a tag
+    only, no value change). Left tagged full range, ffmpeg 8's colour-range negotiation converts the mask to the
+    video's limited range before maskedmerge (0 -> 16), lifting the whole crop box by 16/255 of the light: a
+    visible box edge on dark frames (ffmpeg 6 merged the raw samples; the result there is byte-identical)."""
     _, x0, y0, w, h = box
     return [f"[{src}]split=2[glm][glr]",
             f"[glr]crop={w}:{h}:{x0}:{y0},format=yuv420p,split=2[glb][glc]",
             f"[glc]lutyuv=y='max(val,{_glow_luma()})'[gll]",
-            f"[{mask_idx}:v]scale=in_range=full:out_range=full,format=yuv420p[glk]",
+            f"[{mask_idx}:v]scale=in_range=full:out_range=full,format=yuv420p,setparams=range=tv[glk]",
             "[glb][gll][glk]maskedmerge=planes=1[glo]",
             f"[glm][glo]overlay=x={x0}:y={y0}:format=auto:shortest=1[{out}]"]
 

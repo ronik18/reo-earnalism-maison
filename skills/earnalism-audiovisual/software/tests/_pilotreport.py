@@ -44,10 +44,12 @@ ROLE_OF = [
     (r"(^|/)maison/[^/]*\.draft\.json$", "operator"),
     # make's own files beside the compute media (reconciled with the real walk, P6 Task 4): the Modal request make
     # writes (the provider only marks it done), a derived language's adopted copies of the source's media, and what
-    # make derives from imported media (a clip's contact sheet and motion verdict, the cue's pick)
+    # make derives from imported media (a clip's contact sheet, motion verdict and edge verdict with its review
+    # sheet, the cue's pick). The edge verdict (edgegate, 9 Dec 2026, fccdfc7) is written by shot-score beside each
+    # clip as <key>.edges.json (and <key>.edges.png when the verdict is not a pass), like <key>.motion.json
     (r"(^|/)modal-requests/", "make"),
     (r"(^|/)(stills|film_clips|music)/adopt-[^/]+/", "make"),
-    (r"\.contact\.png$|\.motion\.json$|(^|/)cue-pick\.json$", "make"),
+    (r"\.contact\.png$|\.motion\.json$|\.edges\.(json|png)$|(^|/)cue-pick\.json$", "make"),
     (r"(^|/)(stills|film_clips|music)/", "compute"),
 ]
 _ROLE_RX = [(re.compile(rx), role) for rx, role in ROLE_OF]

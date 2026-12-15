@@ -3321,15 +3321,16 @@ def next_action(root, scene=None, prefer=None) -> str:
 
 
 # ---------------------------------------------------------------- commands
-def _clearance_problems(src: dict) -> list[str]:
+def _clearance_problems(src: dict, base=None) -> list[str]:
     """Why an export's owner-verified `clearance` block does not hold (empty: it does). The block is
-    re-verified against the evidence file, the policy and the exact input as they are now."""
+    re-verified against the evidence file, the policy and the exact input as they are now. `base`: the export or
+    title root its repo-relative paths resolve against (sourcerights.resolve_stored)."""
     from . import sourcerights   # lazily: sources.py imports cli
     c = src.get("clearance")
     if not isinstance(c, dict):
         return ["clearance is not an object"]
     try:
-        reasons = list(sourcerights.verify_clearance(c, policy_path=sourcerights.POLICY))
+        reasons = list(sourcerights.verify_clearance(c, policy_path=sourcerights.POLICY, base=base))
     except ValueError as e:
         return [str(e)]
     try:
@@ -3347,11 +3348,11 @@ def _clearance_problems(src: dict) -> list[str]:
     return reasons
 
 
-def _adapter_text_problem(src: dict) -> None:
+def _adapter_text_problem(src: dict, base=None) -> None:
     """A clearance binds the INPUT's sha, not the export's text: re-run the adapter on the cleared input (same language
     and slug) and require the export's units, content_sha256 and revision_id to be exactly what it emits. An export
     that carries a cleared block over other text is refused (Stop)."""
-    from . import series, sources   # lazily: sources.py imports cli
+    from . import series, sourcerights, sources   # lazily: sources.py imports cli
     ad, kind = src["adapter"], (src["adapter"].get("id"))
     prefix = {"text": "x-text-", "series": "x-series-"}.get(kind)
     eid = src.get("edition_id")
@@ -3360,8 +3361,8 @@ def _adapter_text_problem(src: dict) -> None:
                    "Rebuild the export with `make` from the cleared input")
     build = sources.build_text if kind == "text" else series.build_series
     try:
-        rebuilt = build(ad.get("input_path") or "", slug=eid[len(prefix):], language=src["language"],
-                        rights_path=None)["doc"]
+        rebuilt = build(str(sourcerights.resolve_stored(ad["input_path"], base)) if ad.get("input_path") else "",
+                        slug=eid[len(prefix):], language=src["language"], rights_path=None)["doc"]
     except (OSError, ValueError, TypeError) as e:
         raise Stop(f"no cleared source: the cleared input {ad.get('input_path')!r} cannot be re-read to check the "
                    f"text ({e})", "Restore the cleared input where the adapter block names it, then re-run make")
@@ -3394,12 +3395,12 @@ def _validate_export(src_path: Path) -> dict:
         if bad:
             raise Stop("no cleared source: " + "; ".join(bad), f"Rebuild it with {PROG} lang-root, never by hand")
     if "clearance" in src:
-        reasons = _clearance_problems(src)
+        reasons = _clearance_problems(src, src_path)
         if reasons:
             raise Stop("no cleared source: " + "; ".join(reasons),
                        "The owner writes the rights evidence (references/sources.md), then re-run make")
         if isinstance(src.get("adapter"), dict) and src.get("derived_from") is None:
-            _adapter_text_problem(src)
+            _adapter_text_problem(src, src_path)
     elif src.get("public_domain_evidence") is not True:
         raise Stop("the revision carries no passing public-domain publication clearance; "
                    "non-public-domain titles are out of scope for this skill",

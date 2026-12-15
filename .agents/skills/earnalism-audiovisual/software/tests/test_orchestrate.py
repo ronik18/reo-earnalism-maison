@@ -6,12 +6,14 @@ import fcntl
 import json
 import re
 import subprocess
+import sys
 import threading
 import time
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
+from urllib.parse import unquote
 
 import pytest
 
@@ -582,6 +584,63 @@ def test_job_exit_3_becomes_cap_state(title):
     assert code == 3, out
 
 
+# modal-request stores each job's inputs.zip in the private R2 media store first (12 Dec 2026, a627115). orchestrate's
+# default runner starts `python3 -m eav.cli` in a subprocess, which a mock.patch of this process never reaches: there
+# the real opener ran, so this test reached the real private bucket wherever a proxy adds the R2 credential, and
+# failed with no row where none does (CI, 15 Dec 2026: "could not be stored in R2"). This runner is the same CLI
+# subprocess with tests.test_modal_requests.FakeR2 bound inside it, its objects kept in a folder every CLI process of
+# the test shares (a file per key, written atomically), so the two titles still race through real processes and the
+# real ledger lock, and nothing leaves the machine.
+_FAKE_R2_CLI = """
+import os, sys
+from collections.abc import MutableMapping
+from pathlib import Path
+from urllib.parse import quote, unquote
+from eav import cli, modal_requests
+from tests.test_modal_requests import FakeR2
+
+class DirStore(MutableMapping):
+    def __init__(self, d):
+        self.d = Path(d)
+        self.d.mkdir(parents=True, exist_ok=True)
+    def _p(self, key):
+        return self.d / quote(key, safe="")
+    def __getitem__(self, key):
+        try:
+            return self._p(key).read_bytes()
+        except FileNotFoundError:
+            raise KeyError(key) from None
+    def __setitem__(self, key, data):
+        tmp = self.d / f".{os.getpid()}.tmp"
+        tmp.write_bytes(data)
+        os.replace(tmp, self._p(key))
+    def __delitem__(self, key):
+        try:
+            self._p(key).unlink()
+        except FileNotFoundError:
+            raise KeyError(key) from None
+    def __iter__(self):
+        return iter(sorted(unquote(p.name) for p in self.d.iterdir() if not p.name.startswith(".")))
+    def __len__(self):
+        return sum(1 for _ in self)
+
+r2 = FakeR2()
+r2.store = DirStore(sys.argv[1])
+modal_requests.default_opener = lambda: r2
+cli._detach_stdin()
+sys.exit(cli.main(sys.argv[2:]))
+"""
+
+
+def _cli_with_fake_r2(store):
+    """orchestrate.subprocess_runner's CLI subprocess, with the shared on-disk FakeR2 bound in it."""
+    def runner(argv):
+        p = subprocess.run([sys.executable, "-c", _FAKE_R2_CLI, str(store), *argv], cwd=orchestrate.SOFTWARE_DIR,
+                           capture_output=True, text=True)
+        return p.returncode, "\n".join((p.stdout + p.stderr).splitlines()[-40:])
+    return runner
+
+
 def test_two_titles_share_ledger_under_cap(tmp_path):
     """Two titles on one ledger, run in two threads through the real CLI (modal-request writes the request and the
     pending row under the ledger lock). The caps allow one job's worst case only: exactly one is requested."""
@@ -601,18 +660,16 @@ def test_two_titles_share_ledger_under_cap(tmp_path):
         _ready_scenes(t, spec=spec)
     results = {}
 
+    store = tmp_path / "fake-r2"
+    runner = _cli_with_fake_r2(store)
+
     def go(t):
-        results[t.slug] = orchestrate.run(t.root, t.config(modal=True), 2, now=lambda: NOW)
-    # modal-request stores each job's inputs.zip in the private R2 media store first (12 Dec 2026, a627115): the
-    # in-memory R2 fake, never the real bucket
-    from tests.test_modal_requests import FakeR2
-    r2 = FakeR2()
-    with mock.patch.object(cli.modal_requests, "default_opener", lambda: r2):
-        threads = [threading.Thread(target=go, args=(t,)) for t in (a, b)]
-        for th in threads:
-            th.start()
-        for th in threads:
-            th.join()
+        results[t.slug] = orchestrate.run(t.root, t.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    threads = [threading.Thread(target=go, args=(t,)) for t in (a, b)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
     led = json.loads(a.ledger.read_text())             # valid JSON
     rows = [r for rec in led if "modal_spend" in rec for r in rec["rows"]]
     assert len(rows) == 1 and rows[0]["status"] == "pending"
@@ -622,6 +679,9 @@ def test_two_titles_share_ledger_under_cap(tmp_path):
     # worst case modal-request reserves (modal_run.plan of the built job)
     requested = sorted(p.stem for p in modal_requests.requests_dir(a.root).glob("*.json"))
     assert len(requested) == 1
+    stored = [unquote(p.name) for p in store.iterdir() if not p.name.startswith(".")]
+    req = modal_requests.read_request(modal_requests.request_path(a.root, requested[0]))
+    assert req["inputs"]["key"] in stored, (req["inputs"], stored)   # its inputs.zip went to the fake, not to R2
     built = sorted(j["job_id"] for t in (a, b) for j in cli._jobs(t.rec()))
     assert built == ["garden-a-stills-f01", "garden-b-stills-f01"]   # no collision across titles
     loser = b if rows[0]["job_id"] == f"{a.slug}-stills-f01" else a

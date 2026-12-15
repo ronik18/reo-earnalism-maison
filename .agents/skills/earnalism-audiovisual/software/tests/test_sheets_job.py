@@ -121,6 +121,63 @@ class SheetsBuildTests(unittest.TestCase):
         self.assertIn(colab_jobs.HOUSE_STYLE, by["anchor-giant-winter--c1"]["prompt"])
         self.assertTrue(by["plate-garden-spring--c1"]["prompt"].startswith("Archival maps, ledgers, flags. "))
 
+    def _override_build(self, override, prefix="Period scenes, candle-warm amber light, umber palette."):
+        """A sheets build on a title whose confirmed pack has `prefix`, with `override` (a dict, or None for no
+        file) at <root>/style-override.json."""
+        from eav import makeinputs
+        doc = {"pack": "classic", "sha256": "a" * 64,
+               "definition": {"version": "1", "visual": {"prompt_prefix": prefix}}}
+        if override is not None:
+            (self.record.root / "style-override.json").write_text(json.dumps(override))
+        with mock.patch.object(makeinputs, "require", return_value=doc):
+            return self.build()
+
+    def override(self, **over):
+        base = {"schema": "eav.style-override/1", "pack": "classic", "pack_sha256": "a" * 64,
+                "replace": {"candle-warm amber light": "soft natural period light"},
+                "approved_by": "owner", "approved_on": "2026-12-15"}
+        base.update(over)
+        return base
+
+    def test_title_light_override_replaces_the_pack_phrase_on_plates(self):
+        # 15 Dec 2026: classic-literature's "candle-warm amber light" put lit candles in every Kabuliwala plate,
+        # daylight lane included; the owner chose a per-title override over changing the shared pack.
+        r = self._override_build(self.override())
+        with zipfile.ZipFile(r["inputs_zip"]) as z:
+            job = json.loads(z.read("job.json"))
+        by = {i["key"]: i for i in job["items"]}
+        plate_prompt = by["plate-garden-spring--c1"]["prompt"]
+        self.assertTrue(plate_prompt.startswith("Period scenes, soft natural period light, umber palette. "))
+        self.assertNotIn("candle", plate_prompt)
+        self.assertNotIn("Period scenes", by["anchor-giant-winter--c1"]["prompt"])
+        raw = (self.record.root / "style-override.json").read_bytes()
+        self.assertEqual(job["style_pack"], {"id": "classic", "version": "1", "sha256": "a" * 64,
+                                             "override_sha256": sha(raw)})
+
+    def test_no_override_file_leaves_the_pack_prefix_and_payload_as_before(self):
+        r = self._override_build(None)
+        with zipfile.ZipFile(r["inputs_zip"]) as z:
+            job = json.loads(z.read("job.json"))
+        self.assertNotIn("style_pack", job)
+        by = {i["key"]: i for i in job["items"]}
+        self.assertIn("candle-warm amber light", by["plate-garden-spring--c1"]["prompt"])
+
+    def test_style_override_is_refused_when_stale_unapproved_or_unmatched(self):
+        for bad, words in ((self.override(pack_sha256="b" * 64), ("b" * 64, "again")),
+                           (self.override(pack="other"), ("'other'",)),
+                           (self.override(approved_by="root"), ("owner",)),
+                           (self.override(approved_on=""), ("approved_on",)),
+                           (self.override(replace={"gaslight": "daylight"}), ("'gaslight'", "0 times")),
+                           (self.override(replace={}), ("replace",)),
+                           (self.override(replace={"candle-warm amber light": " "}), ("non-empty",)),
+                           (self.override(schema="x"), ("eav.style-override/1",))):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError) as caught:
+                    self._override_build(bad)
+                for w in words:
+                    self.assertIn(w, str(caught.exception))
+                self.assertEqual(self.ledger._load(), [])
+
     def test_sheets_key_must_be_anchor_or_plate(self):
         self.refused(anchor(key="f01s001-1"), words=("f01s001-1", "anchor-", "plate-"))
         self.refused(anchor(key="anchor-giant"), words=("anchor-giant",))        # a name needs its state
