@@ -20,12 +20,16 @@ while [ $# -ge 2 ]; do
   done_batch=""
   while [ -z "$done_batch" ]; do
     if [ "$(idle)" -gt 600 ]; then sleep 60; continue; fi
-    if ! colab new -s "$S" --gpu A100 --high-mem; then log "no A100"; sleep 90; continue; fi
-    log "ALLOCATED A100 for $S"
+    # 15 Dec 2026, owner: try an H100 (80 GB) when no A100 80 GB (high-mem shape) is free. A plain A100 is the 40 GB
+    # card, too small for Qwen-Image bf16; the batch notebook refuses any GPU under 70 GB before it downloads anything.
+    gpu=""
+    if colab new -s "$S" --gpu A100 --high-mem; then gpu="A100"; else log "no A100 80 GB"; if colab new -s "$S" --gpu H100; then gpu="H100"; else log "no H100"; fi; fi
+    if [ -z "$gpu" ]; then sleep 90; continue; fi
+    log "ALLOCATED $gpu for $S"
     mounted=""
     # Process substitution, not a pipe, so the delayed Enter does not hold an idle GPU once the mount is done.
     for ((k=1; k<=8; k++)); do
-      osascript -e "display notification \"Approve the newest Google Drive page in your browser\" with title \"Colab A100 ready: $S\" sound name \"Glass\"" >/dev/null 2>&1
+      osascript -e "display notification \"Approve the newest Google Drive page in your browser\" with title \"Colab GPU ready: $S\" sound name \"Glass\"" >/dev/null 2>&1
       colab drivemount -s "$S" < <(sleep 100; echo)
       chk="$(colab exec -s "$S" -f "$D/mount_check.py" --timeout 60 2>&1)"
       if echo "$chk" | grep -q "MOUNTED" && ! echo "$chk" | grep -q "NOT_MOUNTED"; then mounted=1; break; fi
