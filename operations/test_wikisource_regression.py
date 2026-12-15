@@ -36,6 +36,7 @@ PACKETS = {
     'apad': ('publication-clearance-apad-draft.json', (), None),
     'atithi': ('publication-clearance-atithi-draft.json', (), None),
     'didi': ('publication-clearance-didi-draft.json', (), None),
+    'kabuliwala': ('publication-clearance-kabuliwala-draft.json', (), None),
     'kshudhita-pashan': ('publication-clearance-kshudhita-pashan.json', ('১৭৫',), KSHUDHITA_PRE_CORRECTION),
     'madhyabartini': ('publication-clearance-madhyabartini-draft.json', (), None),
     'manbhanjan': ('publication-clearance-manbhanjan-draft.json', (), None),
@@ -60,7 +61,7 @@ class EarlierPacketRegressionTests(TestCase):
     def test_the_regression_set_is_every_earlier_fixture(self):
         fixtures = {p.name[:-len('-api-pages.json')] for p in FIXTURES.glob('*-api-pages.json')}
         self.assertEqual(fixtures - NEW_SETS, set(PACKETS))
-        self.assertEqual(len(PACKETS), 13)
+        self.assertEqual(len(PACKETS), 14)
         self.assertFalse(set(EXCEPTIONS) - set(PACKETS))
         # bicharak and the-selfish-giant: their clearance (publication-clearance-20261123.json) lists no scan pages.
         books = _load(ROOT / 'docs/evidence/publication-clearance-20261123.json')['books']
