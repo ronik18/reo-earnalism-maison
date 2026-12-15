@@ -104,7 +104,8 @@ The ladder. Each rung needs the one below it, and nothing skips a rung.
 | 7 | A rule of the skill for every title: a shotlint code with a test, a brief line, a SKILL.md gate | yes | recurrence across the evidence, a test, and, where it changes the approved design, spend or rights, the owner | `eav/shotlint.py`, `references/briefs/`, `lessons.md`, SKILL.md |
 
 Every promotion carries four things, or it is not made. This is root's procedure: the code records the fields named
-below, and it does not refuse a promotion that lacks one (section 8 lists the fields that do not exist yet).
+below, and it does not refuse a promotion that lacks one (section 8 lists the registry's optional fields, section 9 what
+does not exist yet).
 
 - **Scope.** Title, series or global, stated. `learn --root R` learns from one title's ledger;
   `learn --root R --global-root G` merges a shared ledger. A kind seen only on reference sheets has not been seen in a
