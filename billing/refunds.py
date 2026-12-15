@@ -1,12 +1,35 @@
 """Approved mode-bound refunds with durable, non-repeating uncertain mutations."""
+import re
+from datetime import timedelta
 from django.db import transaction
 from django.db.models import Sum
 from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 from core.api import DomainError
 from core.models import OutboxJob
 from .models import Order,Payment,Refund,Entitlement,PaymentAllocation
 from .checkout import qualified_mode
 from .razorpay import RazorpayClient,provider_id
+
+
+# Razorpay refuses a refund its merchant balance cannot cover with HTTP 400 `BAD_REQUEST_ERROR` and a description that
+# names the balance. That refusal is definitive (nothing was created), so the same refund may be posted again once
+# funds arrive. Any other refusal, including one with no readable reason, stays fail-closed as before.
+_BALANCE_REFUSAL=re.compile(r'(?:not have enough|insufficient|not enough)\b[^.]{0,40}\bbalance|\bbalance\b[^.]{0,40}(?:insufficient|not enough)',re.I)
+AWAIT_BALANCE_RETRY_SECONDS=3600
+AWAIT_BALANCE_LIMIT=timedelta(days=7)
+
+
+def _balance_refusal(exc):
+    detail=getattr(exc,'provider_error_detail',None)
+    return (exc.code=='provider_request_failed' and getattr(exc,'provider_http_status',None)==400 and getattr(exc,'provider_error_code',None)=='BAD_REQUEST_ERROR'
+        and isinstance(detail,dict) and bool(_BALANCE_REFUSAL.search(detail.get('description') or '')))
+
+
+def _waiting_since(job):
+    value=job.payload.get('awaiting_balance_since')
+    parsed=parse_datetime(value) if isinstance(value,str) and len(value)<=64 else None
+    return parsed if parsed is not None and timezone.is_aware(parsed) else None
 
 
 def _locked(refund_id):
@@ -25,6 +48,9 @@ def process_refund_job(job):
         from .xendit_refunds import xendit_refund
         return xendit_refund(job,refund_id)
     mode,_,_=qualified_mode()
+    since=_waiting_since(job)
+    if since and timezone.now()-since>AWAIT_BALANCE_LIMIT:
+        raise DomainError('refund_review_required','This refund waited over 7 days for merchant balance; staff review is required.',409)
     with transaction.atomic():
         order,payment,row=_locked(refund_id)
         if payment.provider!='razorpay' or payment.verification_source!='razorpay_api_'+mode or order.test_only!=(mode=='test'):
@@ -48,7 +74,16 @@ def process_refund_job(job):
         facts=client.find_refund(row)
         if facts is None:raise DomainError('awaiting_resolution','Refund submission outcome requires reconciliation.',409)
     else:
-        facts=client.create_refund(row)
+        try:facts=client.create_refund(row)
+        except DomainError as exc:
+            if not _balance_refusal(exc):raise
+            # A definitive refusal: nothing was created, so the marker is cleared and the same refund is posted again later.
+            with transaction.atomic():
+                current=OutboxJob.objects.select_for_update().get(pk=job.pk)
+                since=current.payload.get('awaiting_balance_since') or timezone.now().isoformat()
+                current.payload={**{key:value for key,value in current.payload.items() if key!='provider_refund_create_attempted'},'awaiting_balance_since':since}
+                current.save(update_fields=['payload'])
+            return {'refund_id':str(row.id),'status':row.status,'awaiting_balance':True,'awaiting_balance_since':since,'retry_seconds':AWAIT_BALANCE_RETRY_SECONDS}
     identity=provider_id(facts.get('id'),'rfnd')
     notes=facts.get('notes')
     if (facts.get('payment_id')!=payment.provider_payment_id or type(facts.get('amount')) is not int or facts['amount']!=row.amount_minor or facts.get('currency')!=row.currency or facts.get('receipt')!=str(row.id) or not isinstance(notes,dict) or notes.get('maison_refund_id')!=str(row.id) or (provider_refund_id and identity!=provider_refund_id)):

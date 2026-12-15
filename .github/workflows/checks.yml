@@ -5,7 +5,7 @@ permissions:
 jobs:
   postgres-acceptance:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50  # was 25; passing runs took about 20 minutes and slow runners then hit the limit (4 Dec 2026)
     services:
       postgres:
         image: postgres:18@sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc
@@ -49,7 +49,7 @@ jobs:
     # The earnalism-audiovisual suite (about 18 minutes; no database) runs beside postgres-acceptance, so
     # neither job comes near the other's time limit.
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60  # was 40; the 18-minute suite was cancelled at 40 on slow runners (4 Dec 2026)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

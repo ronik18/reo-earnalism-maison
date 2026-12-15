@@ -1,0 +1,16 @@
+{
+  "appId": "com.earnalism.app",
+  "appName": "Earnalism",
+  "webDir": "www",
+  "appendUserAgent": "EarnalismApp/1.0",
+  "backgroundColor": "#FBF6EC",
+  "server": {
+    "url": "https://theearnalism.com/en/",
+    "allowNavigation": ["theearnalism.com", "*.theearnalism.com"],
+    "errorPath": "index.html"
+  },
+  "ios": {
+    "contentInset": "always",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

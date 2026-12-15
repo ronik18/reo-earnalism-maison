@@ -128,6 +128,7 @@ class RateLimitBucket(models.Model):
     class Meta:
         db_table='maison_rate_limit_bucket'
         constraints=[models.UniqueConstraint(fields=['key_hash','purpose','window'],name='maison_rate_bucket_uq')]
+        indexes=[models.Index(fields=['expires_at'],name='maison_rate_bucket_expiry_idx')]
 
 
 class MFARecoveryCode(models.Model):

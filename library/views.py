@@ -63,14 +63,10 @@ def home(request):
     locale,territory=context(request);cards=svc.catalog_cards(locale,territory,limit=1)
     from .collections import list_collections,eligible_items
     from .collection_models import CatalogCollection
-    shelves=[]
-    for collection in CatalogCollection.objects.filter(published=True).order_by('slug','id')[:6]:
-        from .collections import collection_summary
-        from copy import copy
-        from .collections import collection_detail
-        shelf_request=copy(request);shelf_request.GET=request.GET.copy();shelf_request.GET.pop('cursor',None);shelf_request.GET['limit']='12'
-        shelf_cards=collection_detail(shelf_request,collection.id,locale,territory)['items']
-        shelves.append({'collection':collection_summary(collection,locale,territory,cards=shelf_cards),'items':shelf_cards})
+    from .collections import collection_summary,shelf_cards
+    collections=list(CatalogCollection.objects.filter(published=True).order_by('slug','id')[:6])
+    by_collection=shelf_cards(collections,locale,territory,limit=12)
+    shelves=[{'collection':collection_summary(c,locale,territory,cards=by_collection[c.id]),'items':by_collection[c.id]} for c in collections]
     data={'locale':locale,'territory':territory,'hero':cards[0] if cards else None,
           'shelves':shelves,
           'catalog_version':svc.digest(svc.canonical_bytes(cards))}

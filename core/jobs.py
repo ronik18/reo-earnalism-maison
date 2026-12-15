@@ -28,7 +28,7 @@ def run_due_jobs(limit=25,max_seconds=45):
             if not job:break
             if job.attempts>=7:job.status='dead';job.save(update_fields=['status']);continue
             job.status='claimed';job.lease_owner=owner;job.locked_until=now+timedelta(seconds=120);job.attempts+=1;job.save()
-        result=None;error=None
+        result=None;error=None;failure=None
         try:
             if job.kind in ['email_action','privacy_export','privacy_delete','contact_support']:
                 from accounts.services import process_outbox_job
@@ -56,17 +56,29 @@ def run_due_jobs(limit=25,max_seconds=45):
                 result=process_subscription_job(job)
             else:
                 raise DomainError('handler_not_enabled','This job requires its qualified adapter.',409)
-        except Exception as exc:error=exc.code if isinstance(exc,DomainError) else 'delivery_failed'
+        except Exception as exc:
+            error=exc.code if isinstance(exc,DomainError) else 'delivery_failed'
+            # A rejected provider request keeps its HTTP status, code and (Razorpay only) short public reason on the job.
+            if isinstance(exc,DomainError) and getattr(exc,'provider_http_status',None) is not None:
+                failure={'provider_http_status':exc.provider_http_status,'provider_error_code':getattr(exc,'provider_error_code',None),'provider_error_detail':getattr(exc,'provider_error_detail',None)}
         with transaction.atomic():
             current=OutboxJob.objects.select_for_update().get(pk=job.pk)
             if current.status!='claimed' or current.lease_owner!=owner:continue
             current.locked_until=None;current.lease_owner=''
             if error:
                 current.error_code=error
+                if failure:current.result=failure
                 if error in ['awaiting_resolution','privacy_hold','operator_deletion_unavailable','provider_not_enabled','handler_not_enabled','scheduled_publication_invalid','scheduled_publication_held','refund_review_required','provider_not_qualified','provider_token_identity_missing']:current.status='blocked'
                 elif current.attempts>=7:current.status='dead'
                 else:
                     current.status='pending';current.not_before=timezone.now()+retry_delay(current.attempts)
+            elif isinstance(result,dict) and result.get('awaiting_balance') is True and job.kind in ['refund_reconcile','refund_review'] and job.payload.get('refund_id'):
+                # The provider refused for lack of merchant balance: a named, bounded wait, not a delivery failure.
+                # process_refund_job stops it after 7 days for staff review.
+                delay=result.get('retry_seconds')
+                delay=max(900,min(21600,delay)) if type(delay) is int else 3600
+                current.status='pending';current.completed_at=None;current.error_code='refund_awaiting_balance'
+                current.not_before=timezone.now()+timedelta(seconds=delay);current.attempts=0;current.result=result
             elif isinstance(result,dict) and result.get('awaiting_provider_confirmation') is True and (job.kind=='subscription_reconcile' or (job.kind in ['refund_reconcile','refund_review'] and job.payload.get('refund_id'))):
                 # Authoritative provider pending state is not a delivery failure.
                 # Keep the same durable obligation and mutation marker for GET-only

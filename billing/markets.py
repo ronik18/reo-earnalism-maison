@@ -36,7 +36,10 @@ class Market(NamedTuple):
     currency: str
 
 
-def resolve_market(user, edge_territory: str) -> 'Market | None':
+_UNLOADED = object()
+
+
+def resolve_market(user, edge_territory: str, residence=_UNLOADED) -> 'Market | None':
     """The member's paid market, or None (spec 3.2, C1; preflight F11).
 
     Needs an active, verified member with a declared billing residence that equals the trusted edge country, inside
@@ -47,7 +50,8 @@ def resolve_market(user, edge_territory: str) -> 'Market | None':
     from accounts.models import BillingResidence
     if user is None or not getattr(user, 'is_authenticated', False) or not user.is_active or not user.is_verified:
         return None
-    residence = BillingResidence.objects.filter(user_id=user.pk).first()
+    if residence is _UNLOADED:
+        residence = BillingResidence.objects.filter(user_id=user.pk).first()
     if residence is None or residence.country != edge_territory:
         return None
     code = residence.country

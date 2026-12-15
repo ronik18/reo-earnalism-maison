@@ -15,7 +15,7 @@ from django.contrib.sessions.models import Session
 from django.core import signing
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
-from django.db import transaction,IntegrityError
+from django.db import transaction,IntegrityError,connection
 from django.db.models import F,Q
 from django.middleware.csrf import get_token,rotate_token
 from django.utils import timezone
@@ -60,12 +60,14 @@ def _password(password,user=None):
 
 def check_rate(purpose,identifier,limit=10,seconds=600):
     current=time.time();stamp=int(current)//seconds;now=timezone.now()
-    with transaction.atomic():
-        row,_=RateLimitBucket.objects.get_or_create(key_hash=_digest(identifier),purpose=purpose,window=stamp,
-            defaults={'expires_at':now+timedelta(seconds=seconds*2)})
-        RateLimitBucket.objects.filter(pk=row.pk).update(count=F('count')+1)
-        row.refresh_from_db()
-        count=row.count
+    # One atomic statement: insert the window row at count 1, or increment it on conflict.
+    # expires_at is set only when the window row is created (as before).
+    table=connection.ops.quote_name(RateLimitBucket._meta.db_table)
+    with connection.cursor() as cursor:
+        cursor.execute(f'INSERT INTO {table} (key_hash,purpose,"window",count,expires_at) VALUES (%s,%s,%s,1,%s) '
+            f'ON CONFLICT (key_hash,purpose,"window") DO UPDATE SET count={table}.count+1 RETURNING count',
+            [_digest(identifier),purpose,stamp,now+timedelta(seconds=seconds*2)])
+        count=cursor.fetchone()[0]
     metadata={'limit':limit,'remaining':max(0,limit-count),'reset':max(1,int((stamp+1)*seconds-current+0.999))}
     if count>limit:
         error=DomainError('rate_limited','Please wait before trying again.',429);error.rate_limit=metadata;raise error
@@ -346,13 +348,19 @@ def logout_member(request):
     logout(request);request._maison_clear_device_cookie=True
 
 
-@transaction.atomic
-def session_data(request):
+def session_data(request,lock=True):
+    # lock=False is the GET /session read path: no transaction and no row lock.
+    if lock:
+        with transaction.atomic():return _session_data(request,True)
+    return _session_data(request,False)
+
+
+def _session_data(request,lock):
     user=request.user;flags=getattr(settings,'FEATURES',{})
     member=None
     if user.is_authenticated:
-        from core.services import locked_actor
-        user=locked_actor(user)
+        from core.services import locked_actor,current_actor
+        user=locked_actor(user) if lock else current_actor(user)
         prefs,_=Preferences.objects.get_or_create(user=user)
         member={'member_id':str(user.public_id),'display_name':user.display_name,'locale':prefs.locale,'email_verified':user.is_verified,'email':user.email,'created_at':iso(user.date_joined),'version':user.version}
     return {'authenticated':user.is_authenticated,'member':member,'device_id':request.session.get('device_id') if user.is_authenticated else None,'csrf_token':get_token(request),'reauthenticated_at':request.session.get('reauthenticated_at','').replace('+00:00','Z') or None if user.is_authenticated else None,

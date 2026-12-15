@@ -76,21 +76,46 @@ def entitlement_data(e):
         'revoked_at':e.revoked_at.isoformat().replace('+00:00','Z') if e.revoked_at else None}
 
 
-def order_data(row):
-    refunded=row.payments.aggregate(n=Sum('refunds__amount_minor',filter=Q(refunds__status='processed')))['n'] or 0
-    payment=row.payments.order_by('-captured_at').first()
+def order_summary(queryset):
+    """Annotate orders with the three derived facts order_data otherwise reads with one query each (refunded sum,
+    latest payment status, entitlement ids), so a page of orders needs no per-row queries for them."""
+    from django.contrib.postgres.expressions import ArraySubquery
+    from django.db.models import OuterRef,Subquery,Value,BigIntegerField
+    from django.db.models.functions import Coalesce
+    refunded=Refund.objects.filter(payment__order=OuterRef('pk'),status='processed').order_by().values('payment__order').annotate(n=Sum('amount_minor')).values('n')
+    latest=Payment.objects.filter(order=OuterRef('pk')).order_by('-captured_at').values('status')[:1]
+    return queryset.annotate(summary_refunded=Coalesce(Subquery(refunded,output_field=BigIntegerField()),Value(0),output_field=BigIntegerField()),
+        summary_payment_status=Subquery(latest),summary_entitlement_ids=ArraySubquery(Entitlement.objects.filter(order=OuterRef('pk')).values('id')))
+
+
+class ResidenceMemo:
+    """One BillingResidence read per request/member, shared by every order row of a list."""
+    def __init__(self):self._rows={}
+    def get(self,user):
+        from accounts.models import BillingResidence
+        if user.pk not in self._rows:self._rows[user.pk]=BillingResidence.objects.filter(user_id=user.pk).first()
+        return self._rows[user.pk]
+
+
+def order_data(row,memo=None):
+    if 'summary_refunded' in row.__dict__:
+        refunded=row.summary_refunded;payment_status=row.summary_payment_status or 'not_started';entitlement_ids=[str(x) for x in row.summary_entitlement_ids]
+    else:
+        refunded=row.payments.aggregate(n=Sum('refunds__amount_minor',filter=Q(refunds__status='processed')))['n'] or 0
+        payment=row.payments.order_by('-captured_at').first();payment_status=payment.status if payment else 'not_started'
+        entitlement_ids=[str(x) for x in row.entitlements.values_list('id',flat=True)]
     return {'order_id':str(row.id),'offer_id':str(row.offer_id),'offer_version':row.offer_snapshot.get('offer_version',row.offer.version),'status':row.status,'fulfillment_status':row.fulfillment_status,
-        'amount':{'amount_minor':row.total_minor,'currency':row.currency},'refunded_amount_minor':refunded,'payment_status':payment.status if payment else 'not_started',
-        'created_at':row.created_at.isoformat().replace('+00:00','Z'),'expires_at':row.expires_at.isoformat().replace('+00:00','Z'),'version':row.version,'checkout':checkout_data(row),'entitlement_ids':[str(x) for x in row.entitlements.values_list('id',flat=True)],'return_path':row.return_path}
+        'amount':{'amount_minor':row.total_minor,'currency':row.currency},'refunded_amount_minor':refunded,'payment_status':payment_status,
+        'created_at':row.created_at.isoformat().replace('+00:00','Z'),'expires_at':row.expires_at.isoformat().replace('+00:00','Z'),'version':row.version,'checkout':checkout_data(row,memo),'entitlement_ids':entitlement_ids,'return_path':row.return_path}
 
 
-def checkout_data(row):
+def checkout_data(row,memo=None):
     # History remains readable; no order advertises a payment action unless the purchase gate (spec 6) allows its
     # member and offer now, and the member's current residence still resolves to the order's market.
     try:purchase_gate(row.user,row.offer)
     except DomainError:return None
     if not row.provider_order_id or row.status not in ['created','pending'] or row.expires_at<=timezone.now():return None
-    if row.provider not in ('razorpay','paddle','xendit') or row.kind!='checkout' or not order_market_holds(row):return None
+    if row.provider not in ('razorpay','paddle','xendit') or row.kind!='checkout' or not (order_market_holds(row) if memo is None else order_market_holds(row,memo.get(row.user))):return None
     if row.provider=='paddle':
         from .paddle_checkout import checkout_data as paddle_checkout
         return paddle_checkout(row)

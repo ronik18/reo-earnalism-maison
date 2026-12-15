@@ -140,3 +140,4 @@ production/audiovisual/bharat-crossroads/series-ch01/music/music-f01s0*/*.wav
 
 # eav media store: a folder's .media.json stays tracked even where an older rule ignores the folder's files
 !production/**/.media.json
+mobile/node_modules/

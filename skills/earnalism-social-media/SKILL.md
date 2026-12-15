@@ -65,6 +65,14 @@ Options:
 
 Exit codes: 0 means ok and 2 means refused (this includes an unsupported language and a Pillow without libraqm). A refusal is a decision, so never re-run with edited inputs to get past it. Run the tests with `python3 -m unittest discover -s tests -v`.
 
+## Profiles
+
+Every profile field on every platform (names, bios, About text, links, categories, banners) is in [the profile kit](references/profiles.md). Banners are rendered by `esm/banners.py` into `production/social/profile/`. Profiles change only through the owner's own accounts.
+
+## Hashtags and moments
+
+Hashtags rotate from a bank (`software/esm/hashtags.py`), with brand tags set per platform. That follows the owner's 8 Dec 2026 amendment in `HASHTAG_STRATEGY.md`. Dated cultural moments that fit the brand are in [moments](references/moments.md); plan them into the weekly batch.
+
 ## The weekly loop
 
 **Cancelled by the owner (12 Dec 2026), see `production/social/ON-HOLD.md`:** build, approve, schedule or post no weekly batch until the owner restarts the loop. The approved weeks W51–2027-W01 and the W50 draft are not to be posted.

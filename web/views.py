@@ -85,7 +85,7 @@ def context(request, locale, **extra):
         "india_first_launch": bool(getattr(django_settings, "INDIA_FIRST_LAUNCH_ENABLED", False)),
         "adult_only_signup": __import__("accounts.enrollment", fromlist=["account_mode"]).account_mode(getattr(request, "territory", None)) == "adult_only",
         "email_link_enabled": django_settings.FEATURES.get("email_link", False),
-        "google_oauth_enabled": django_settings.FEATURES.get("google_oauth", False),
+        "google_oauth_enabled": django_settings.FEATURES.get("google_oauth", False) and not getattr(request,"in_app",False),
         "app_theme": prefs.theme if prefs and prefs.theme in ("light", "dark", "true_black") else "light",
         "reduced_motion": bool(prefs and prefs.reduced_motion),
         "ui_locale": "en", "ui": catalogue("en"),
@@ -182,6 +182,33 @@ def carousel_links(cards, locale, authenticated):
     return links
 
 
+LEARN_CARD_LIMIT = 6
+
+
+def _learn_cards(request, locale):
+    """Up to six published free learning-kind tracks with lessons for the home shelf, each with its edition cover when the edition has a live catalog card."""
+    from learning.models import Track
+    from learning.services import list_tracks
+    from library.services import catalog_cards_for
+    territory = trusted_territory(request)
+    request.user.request_territory = territory
+    # Owner rulings: the shelf shows free learning series that have lessons; interview-practice, paid and empty tracks stay off it. Filter before the cap.
+    items = [item for item in list_tracks(request.user)
+             if item.get("kind") == "learning" and item.get("access") == "free" and item.get("lesson_count", 0) > 0][:LEARN_CARD_LIMIT]
+    if not items:
+        return []
+    editions = {str(track.pk): track.edition for track in Track.objects.filter(pk__in=[item["track_id"] for item in items]).select_related("edition")}
+    covers = catalog_cards_for([edition for edition in editions.values() if edition], territory=territory)
+    cards = []
+    for item in items:
+        edition = editions.get(item["track_id"])
+        card = covers.get(edition.pk) if edition else None
+        cards.append({"track_id": item["track_id"], "title": item["title"], "locale": item["locale"], "lesson_count": item["lesson_count"],
+                      "free": item["access"] == "free", "cover": (card or {}).get("cover") or None,
+                      "url": reverse("web:track", args=[locale, item["track_id"]])})
+    return cards
+
+
 @require_GET
 @domain_view
 def home(request, locale):
@@ -194,7 +221,7 @@ def home(request, locale):
     countries = active_countries()
     return page(request, "en", "web/home.html", cards=cards, featured=featured, reader_sample_available=bool(sample.get("units")),
                 audio_sample=sample.get("audio") if django_settings.FEATURES.get("audio") else None, allow_index=not django_settings.LOCAL,
-                shelf=cards[:4], carousel=carousel_links(cards, "en", request.user.is_authenticated),
+                shelf=cards[:4], carousel=carousel_links(cards, "en", request.user.is_authenticated), learn_cards=_learn_cards(request, "en"),
                 open_countries=", ".join(countries[:-1]) + (" and " + countries[-1] if len(countries) > 1 else "".join(countries)))
 
 
@@ -895,9 +922,15 @@ def _purchasable_offer_exists(request):
     return False
 
 
+def in_app_membership(request,locale):
+    """Store apps never sell: say where membership lives, with no price, offer or purchase link."""
+    return page(request,locale,"web/in_app_membership.html",active_nav="")
+
+
 @require_GET
 @domain_view
 def pass_page(request, locale):
+    if getattr(request,"in_app",False):return in_app_membership(request,locale)
     destination = safe_return(request.GET.get("return_to"),locale) if request.GET.get("return_to") else reverse("web:explore",args=[locale])
     context = pass_market(request)
     residence = context.pop("residence")
@@ -1363,6 +1396,7 @@ def _film_bootstrap(request, locale, edition, unit_id=None):
 @member_required
 @domain_view
 def checkout(request,locale,order_id):
+    if getattr(request,"in_app",False):return in_app_membership(request,locale)
     from billing.models import Order
     order=Order.objects.filter(pk=order_id,user=request.user).first()
     if not order:

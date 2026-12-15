@@ -49,6 +49,7 @@ urlpatterns = [
     path("<str:locale>/privacy/", legal.privacy, name="privacy"),
     path("<str:locale>/terms/", legal.terms, name="terms"),
     path("<str:locale>/contact/", legal.contact, name="contact"),
+    path("<str:locale>/refunds/", legal.refunds, name="refunds"),
     path("<str:locale>/checkout/<uuid:order_id>/", views.checkout, name="checkout"),
     path("<str:locale>/pass/", views.pass_page, name="pass"),
     path("<str:locale>/learn/", views.learn, name="learn"),

@@ -29,14 +29,16 @@ def orders(request):
         from .checkout import create_order
         status,body=create_order(request.user,validated_body(request,'OrderInput'),operation_key(request),getattr(request,'territory','IN' if settings.LOCAL else 'ZZ'))
         return api_response(body,status,version=body['version'])
-    result=paginate_queryset(request,Order.objects.filter(user=request.user).select_related('offer'),'orders')
-    result['items']=[order_data(x) for x in result['items']]
+    from .services import order_summary,ResidenceMemo
+    result=paginate_queryset(request,order_summary(Order.objects.filter(user=request.user).select_related('offer','user')),'orders')
+    memo=ResidenceMemo();result['items']=[order_data(x,memo) for x in result['items']]
     return api_response(result)
 
 
 @json_endpoint(('GET',))
 def order(request,order_id):
-    row=Order.objects.filter(pk=order_id,user=request.user).select_related('offer').first()
+    from .services import order_summary
+    row=order_summary(Order.objects.filter(pk=order_id,user=request.user).select_related('offer','user')).first()
     if not row:raise DomainError('not_found','Order not found.',404)
     return api_response(order_data(row),version=row.version)
 

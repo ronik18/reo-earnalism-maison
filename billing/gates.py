@@ -8,7 +8,7 @@ when a payment completes, because a pending order does not lock the declared res
 from django.conf import settings
 
 from core.api import DomainError
-from .markets import MARKETS, resolve_market
+from .markets import MARKETS, resolve_market, _UNLOADED
 
 # provider -> (sandbox/test mode name, live mode name); BillingCustomer.mode stores these values (preflight F8).
 _MODES = {'razorpay': ('test', 'live'), 'paddle': ('sandbox', 'live'), 'xendit': ('test', 'live')}
@@ -63,8 +63,8 @@ def purchase_gate(user, offer) -> None:
     raise DomainError('free_access_enabled', 'Maison access is free; new purchases are disabled.', 409)
 
 
-def order_market_holds(order) -> bool:
+def order_market_holds(order, residence=_UNLOADED) -> bool:
     """True when the member's current declared residence still resolves (at the order's edge territory) to the
     order's market, provider and currency. A residence changed after the order was created fails."""
-    market = resolve_market(order.user, order.offer_snapshot.get('territory'))
+    market = resolve_market(order.user, order.offer_snapshot.get('territory'), residence)
     return market is not None and market.code == order.market and MARKETS.get(market.code) == (order.provider, order.currency)

@@ -79,3 +79,6 @@ select{appearance:none;padding-right:42px;background-image:url("data:image/svg+x
 @media(prefers-reduced-motion:reduce){.episode-countdown-ring{display:none}.episode-overlays>*{animation:none}}.reduced-motion .episode-countdown-ring{display:none}.reduced-motion .episode-overlays>*{animation:none}
 .reader-paper,.reader-light{--follow-bg:#c8dde8}.reader-sepia{--follow-bg:#bdd3d6}.reader-ink,.reader-dark{--follow-bg:#2f4558}.reader-true_black{--follow-bg:#1d3a52}
 ::highlight(follow-sentence),mark.follow-sentence{background:var(--follow-bg);color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}::highlight(follow-paragraph),mark.follow-paragraph{background:var(--follow-bg);color:inherit}mark.follow-sentence,mark.follow-paragraph{padding:0}
+
+/* Phone: the next-episode countdown stays one compact line instead of covering the picture */
+@media (max-width:520px){.episode-overlays{max-height:40%}.episode-overlays>*{padding:4px 10px;font-size:.8125rem;line-height:1.3}.episode-countdown{flex-wrap:nowrap;gap:6px}.episode-overlays .episode-countdown button{min-height:44px;padding:2px 12px}}
