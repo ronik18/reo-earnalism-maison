@@ -1730,6 +1730,42 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:21:22.423546+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "424062b9e15734e51d48f61bc035cb94aea04248a0268568412d2216b17c3ef6",
+        "path": "review/still-review.json",
+        "reviewer": "canon-review-subagent",
+        "target": "sheets-selfish-giant-20261214-l1"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T05:21:23.003632+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "7bb77f44c8a81e79fdfb495fa707e8cc611f98cbc3bbda47cfddd26d76c3b396",
+        "path": "review/still-review.json",
+        "reviewer": "canon-review-subagent",
+        "target": "sheets-selfish-giant-20261214-l2"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T05:21:23.365409+00:00",
+      "detail": {
+        "items": 3,
+        "json_sha256": "e6fdb5fabe955fbc06d3dca3a3432e0ebec5995d3a93d31ac618f5223aeb272d",
+        "path": "review/still-review.json",
+        "reviewer": "canon-review-subagent",
+        "target": "sheets-selfish-giant-20261214-l3"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

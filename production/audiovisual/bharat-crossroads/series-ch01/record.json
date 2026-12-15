@@ -435141,6 +435141,66 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-15T05:21:25.432602+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "1ceb63927397e53653a3d016df658cd9f498e2e158d2e2092a4b7e5d023f6795",
+        "path": "review/still-review.json",
+        "reviewer": "canon-review-subagent",
+        "target": "bharat-ch01-sheets-l1of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T05:21:27.564574+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "dc6d978db2ae53f2aa88ca547d86b78fdcafbab535bf6a55c99627a8a1fb003e",
+        "path": "review/still-review.json",
+        "reviewer": "canon-review-subagent",
+        "target": "bharat-ch01-sheets-l2of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T05:21:31.687410+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "e87fa1d4600d3fad0d43d2017b462b8d8097a382ec0c28e17cf3e886a7d3fccd",
+        "path": "review/still-review.json",
+        "reviewer": "canon-review-subagent",
+        "target": "bharat-ch01-sheets-l3of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T05:21:35.613047+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "f5c47eb3b7bb894ddb1b0ead1f2edde8ccf50426082a62a4a8b8ff4cd42e65de",
+        "path": "review/still-review.json",
+        "reviewer": "canon-review-subagent",
+        "target": "bharat-ch01-sheets-l4of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-15T05:21:38.146682+00:00",
+      "detail": {
+        "items": 9,
+        "json_sha256": "874a1967a1b458c52f60026bb9b58b452322ea8dc1a0f9dc85206bde930aa1a2",
+        "path": "review/still-review.json",
+        "reviewer": "canon-review-subagent",
+        "target": "bharat-ch01-sheets-l5of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../../allowance-ledger.json",
