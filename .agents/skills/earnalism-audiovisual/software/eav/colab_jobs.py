@@ -1221,8 +1221,50 @@ def _confirmed_pack(record):
     if doc is None:
         return None
     d = doc["definition"]
-    return {"id": doc["pack"], "version": d["version"], "sha256": doc["sha256"],
+    pack = {"id": doc["pack"], "version": d["version"], "sha256": doc["sha256"],
             "prefix": d["visual"]["prompt_prefix"]}
+    return _apply_style_override(pack, Path(root))
+
+
+STYLE_OVERRIDE_FILE = "style-override.json"
+STYLE_OVERRIDE_SCHEMA = "eav.style-override/1"
+
+
+def _apply_style_override(pack: dict, root: Path) -> dict:
+    """The confirmed pack with the title's owner-approved light override applied, or the pack as it is when the title
+    has no <root>/style-override.json. A shared pack's light (e.g. classic-literature's "candle-warm amber light")
+    can be wrong for one title's world (Kabuliwala's daylight Calcutta lane, 15 Dec 2026), and changing the pack
+    would change every other title that uses it. The file names the pack id and the pack sha256 it was approved for,
+    and exact phrases of the prefix to replace: a changed pack, a phrase the prefix no longer holds, or an override
+    without the owner's approval is refused, never silently skipped. The override's own sha256 goes with the pack."""
+    path = root / STYLE_OVERRIDE_FILE
+    if not path.is_file():
+        return pack
+    raw = path.read_bytes()
+    try:
+        o = json.loads(raw)
+    except ValueError as e:
+        raise ValueError(f"{path} is not JSON: {e}") from None
+    if not isinstance(o, dict) or o.get("schema") != STYLE_OVERRIDE_SCHEMA:
+        raise ValueError(f"{path} must be a {STYLE_OVERRIDE_SCHEMA} object")
+    if o.get("pack") != pack["id"] or o.get("pack_sha256") != pack["sha256"]:
+        raise ValueError(f"{path} was approved for style pack {o.get('pack')!r} sha256 {o.get('pack_sha256')!r}, "
+                         f"but the title's confirmed pack is {pack['id']!r} sha256 {pack['sha256']!r}: the owner "
+                         "reviews the override again against the pack as it is now")
+    if o.get("approved_by") != "owner" or not isinstance(o.get("approved_on"), str) or not o["approved_on"]:
+        raise ValueError(f"{path} needs approved_by \"owner\" and approved_on (a style override is the owner's call)")
+    replace = o.get("replace")
+    if not isinstance(replace, dict) or not replace:
+        raise ValueError(f"{path} needs replace: {{phrase in the pack prefix: new phrase}}")
+    prefix = pack["prefix"]
+    for old, new in replace.items():
+        if not isinstance(old, str) or not old or not isinstance(new, str) or not new.strip():
+            raise ValueError(f"{path} replace entries are non-empty phrases, not {old!r}: {new!r}")
+        if prefix.count(old) != 1:
+            raise ValueError(f"{path} replaces {old!r}, which the pack prefix holds {prefix.count(old)} times "
+                             f"(it must hold it once): {prefix!r}")
+        prefix = prefix.replace(old, new.strip())
+    return {**pack, "prefix": prefix, "override_sha256": hashlib.sha256(raw).hexdigest()}
 
 
 def _check_prompt(kind: str, key, prompt) -> None:
@@ -2151,7 +2193,8 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
             raise ValueError("no stills requested")
         period_check = _period_check(record, spec)
         return {"payload": {"items": items, **_scenes_payload(spec),
-                            **({"style_pack": {k: pack[k] for k in ("id", "version", "sha256")}} if pack else {})},
+                            **({"style_pack": {k: pack[k] for k in ("id", "version", "sha256", "override_sha256") if k in pack}}
+                               if pack else {})},
                 "files": files, "repo": STILLS_REPO,
                 "revision": "resolved-at-run-time", "steps": STILLS_STEPS, "compute": compute,
                 "period_check": period_check}
@@ -2205,8 +2248,11 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
         items = _sheets_items(record, spec)
         basis = rate_basis(rates, kind)
         extra = {"rate_basis": basis} if basis else {}
+        pack = _confirmed_pack(record)   # the plates' prefix; recorded only when the title overrides it
+        over = ({"style_pack": {k: pack[k] for k in ("id", "version", "sha256", "override_sha256")}}
+                if pack and "override_sha256" in pack else {})
         return {"payload": {"items": items, "target": SHEETS_TARGET, "pipeline": SHEETS_PIPELINE,
-                            "steps": SHEETS_STEPS, "true_cfg_scale": SHEETS_CFG, **extra}, **extra,
+                            "steps": SHEETS_STEPS, "true_cfg_scale": SHEETS_CFG, **extra, **over}, **extra,
                 "repo": SHEETS_REPO, "revision": "resolved-at-run-time", "steps": SHEETS_STEPS,
                 "compute": compute, "diffusers": SHEETS_DIFFUSERS,
                 "licences": {"recorded": dict(SHEETS_LICENCES), "allowlist": list(SHEETS_LICENCE_ALLOWLIST)}}
